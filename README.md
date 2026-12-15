@@ -14,7 +14,9 @@ without pasting your data into a website.
 ![Platform](https://img.shields.io/badge/platform-Android%208.0%2B-lightgrey.svg)
 ![License](https://img.shields.io/badge/license-Apache--2.0-green.svg)
 
-[**F-Droid**](https://f-droid.org/packages/com.cir0cuit.devtoys/) · [**Download**](https://github.com/Cir0cuit/devtoys-android/releases/latest) · 57 tools · no network access
+[<img src="https://f-droid.org/badge/get-it-on.png" alt="Get it on F-Droid" height="80">](https://f-droid.org/packages/com.cir0cuit.devtoys/)
+
+[**Download APK**](https://github.com/Cir0cuit/devtoys-android/releases/latest) · 57 tools · no network access
 
 ![DevToys for Android](docs/images/hero.jpg)
 
@@ -143,6 +145,8 @@ The text encoders share a few behaviours. They encode and decode live and can se
 - **Settings:** theme, accent color, AMOLED black, high contrast and a hidden status bar. Settings also show the app's license, privacy policy and open source licenses.
 
 ## Install
+
+[<img src="https://f-droid.org/badge/get-it-on.png" alt="Get it on F-Droid" height="80">](https://f-droid.org/packages/com.cir0cuit.devtoys/)
 
 Install it from [F-Droid](https://f-droid.org/packages/com.cir0cuit.devtoys/), or download `DevToys-<version>.apk` from the [latest release](https://github.com/Cir0cuit/devtoys-android/releases/latest) and open it on your device. You may need to allow installs from your browser or file manager. Requires Android 8.0 (API 26) or newer. Each release lists the APK's SHA-256 checksum in `SHA256SUMS.txt`.
 
