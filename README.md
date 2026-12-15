@@ -14,7 +14,7 @@ without pasting your data into a website.
 ![Platform](https://img.shields.io/badge/platform-Android%208.0%2B-lightgrey.svg)
 ![License](https://img.shields.io/badge/license-Apache--2.0-green.svg)
 
-[**Download**](https://github.com/Cir0cuit/devtoys-android/releases/latest) · 57 tools · no network access
+[**F-Droid**](https://f-droid.org/packages/com.cir0cuit.devtoys/) · [**Download**](https://github.com/Cir0cuit/devtoys-android/releases/latest) · 57 tools · no network access
 
 ![DevToys for Android](docs/images/hero.jpg)
 
@@ -144,7 +144,7 @@ The text encoders share a few behaviours. They encode and decode live and can se
 
 ## Install
 
-Download `DevToys-<version>.apk` from the [latest release](https://github.com/Cir0cuit/devtoys-android/releases/latest) and open it on your device. You may need to allow installs from your browser or file manager. Requires Android 8.0 (API 26) or newer. Each release lists the APK's SHA-256 checksum in `SHA256SUMS.txt`.
+Install it from [F-Droid](https://f-droid.org/packages/com.cir0cuit.devtoys/), or download `DevToys-<version>.apk` from the [latest release](https://github.com/Cir0cuit/devtoys-android/releases/latest) and open it on your device. You may need to allow installs from your browser or file manager. Requires Android 8.0 (API 26) or newer. Each release lists the APK's SHA-256 checksum in `SHA256SUMS.txt`.
 
 Releases are signed with the certificate below. `apksigner verify --print-certs DevToys-<version>.apk` prints it as the `certificate SHA-256 digest`:
 
@@ -152,7 +152,9 @@ Releases are signed with the certificate below. `apksigner verify --print-certs 
 c9680cf469fc025144b51139198f5b1109e1cbbcc497b0d9da56ad9f757e000b
 ```
 
-Updates are published as new releases. Installing a newer APK over the old one keeps your favorites and settings.
+F-Droid builds the app from source and ships it signed with the same certificate, so you can update from either F-Droid or GitHub.
+
+Updates are published as new releases, and F-Droid offers each one once it has built and verified it. Installing a newer APK over the old one keeps your favorites and settings.
 
 DevToys is no longer published on Google Play.
 
