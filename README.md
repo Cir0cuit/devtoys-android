@@ -18,6 +18,8 @@ without pasting your data into a website.
 
 [**Download APK**](https://github.com/Cir0cuit/devtoys-android/releases/latest) · 57 tools · no network access
 
+Project page: https://cir0cuit.dev/devtoys
+
 ![DevToys for Android](docs/images/hero.jpg)
 
 </div>
