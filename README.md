@@ -9,7 +9,6 @@
 Decode a JWT, check a subnet, format JSON or generate a UUID on your phone,
 without pasting your data into a website.
 
-[![CI](https://github.com/Cir0cuit/devtoys-android/actions/workflows/ci.yml/badge.svg)](https://github.com/Cir0cuit/devtoys-android/actions/workflows/ci.yml)
 ![Kotlin](https://img.shields.io/badge/kotlin-2.0-blue.svg)
 ![Platform](https://img.shields.io/badge/platform-Android%208.0%2B-lightgrey.svg)
 ![License](https://img.shields.io/badge/license-Apache--2.0-green.svg)
