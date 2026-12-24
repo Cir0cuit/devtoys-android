@@ -12,6 +12,8 @@ without pasting your data into a website.
 ![Kotlin](https://img.shields.io/badge/kotlin-2.0-blue.svg)
 ![Platform](https://img.shields.io/badge/platform-Android%208.0%2B-lightgrey.svg)
 ![License](https://img.shields.io/badge/license-Apache--2.0-green.svg)
+[![Version on F-Droid](https://img.shields.io/f-droid/v/com.cir0cuit.devtoys?logo=fdroid&logoColor=white)](https://f-droid.org/packages/com.cir0cuit.devtoys/)
+[![Build status](https://img.shields.io/github/actions/workflow/status/Cir0cuit/devtoys-android/ci.yml?branch=master&event=push&label=build&logo=github&logoColor=white)](https://github.com/Cir0cuit/devtoys-android/actions/workflows/ci.yml)
 
 [<img src="https://f-droid.org/badge/get-it-on.png" alt="Get it on F-Droid" height="80">](https://f-droid.org/packages/com.cir0cuit.devtoys/)
 
