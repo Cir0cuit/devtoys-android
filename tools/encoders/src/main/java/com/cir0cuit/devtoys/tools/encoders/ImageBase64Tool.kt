@@ -36,6 +36,7 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
@@ -149,6 +150,9 @@ private class LoadedImage(val bytes: ByteArray, val mime: String, val preview: B
 
 private const val PREVIEW_MAX_SIDE = 2048
 private const val PREVIEW_MAX_CHARS = 500
+
+/** Android passes the clipboard between apps in one transaction of at most 1 MB, with up to 2 bytes per character. */
+private const val MAX_CLIPBOARD_CHARS = 400_000
 private const val MAX_BASE64_FILE_BYTES = 32 * 1024 * 1024
 
 private fun encodeBase64(bytes: ByteArray, mime: String, addPrefix: Boolean): String =
@@ -449,8 +453,18 @@ class ImageBase64Tool : Tool {
                         IconButton(onClick = { saveText("image_base64.txt", encodeOutputBase64.toByteArray()) }) {
                             Icon(Icons.Default.Save, contentDescription = "Save as .txt", modifier = Modifier.size(20.dp))
                         }
-                        IconButton(onClick = { clipboard.setText(AnnotatedString(encodeOutputBase64)) }) {
-                            Icon(Icons.Default.ContentCopy, contentDescription = "Copy all", modifier = Modifier.size(20.dp))
+                        // Looks disabled but stays tappable, so it can say why.
+                        val tooLong = encodeOutputBase64.length > MAX_CLIPBOARD_CHARS
+                        IconButton(onClick = {
+                            if (tooLong) Toast.makeText(context, "Too long for Android's clipboard. Save it as a text file.", Toast.LENGTH_LONG).show()
+                            else clipboard.setText(AnnotatedString(encodeOutputBase64))
+                        }) {
+                            Icon(
+                                Icons.Default.ContentCopy,
+                                contentDescription = if (tooLong) "Copy all, not available: too long for the clipboard" else "Copy all",
+                                tint = LocalContentColor.current.copy(alpha = if (tooLong) 0.38f else 1f),
+                                modifier = Modifier.size(20.dp)
+                            )
                         }
                     }
                 }

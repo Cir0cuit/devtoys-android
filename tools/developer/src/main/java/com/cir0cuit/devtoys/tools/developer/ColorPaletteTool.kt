@@ -75,6 +75,11 @@ class ColorPaletteTool : Tool {
                     IconButton(onClick = image.clear) { Icon(Icons.Default.Close, contentDescription = "Remove image") }
                 }
             }
+            // Right under the button, so the result is in view on short screens too.
+            if (imageSwatches.isNotEmpty()) {
+                PaletteRow("From image", imageSwatches.map { it.second }, copy, useAsBase)
+                Spacer(modifier = Modifier.height(8.dp))
+            }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 "Tap a swatch to copy it. Long-press to make it the base color.",
@@ -120,9 +125,6 @@ class ColorPaletteTool : Tool {
                 PaletteRow("Analogous", listOf(Color.HSVToColor(ana2Hsv), baseColorInt, Color.HSVToColor(ana1Hsv)), copy, useAsBase)
                 PaletteRow("Triadic", listOf(baseColorInt, Color.HSVToColor(tri1Hsv), Color.HSVToColor(tri2Hsv)), copy, useAsBase)
                 PaletteRow("Monochromatic", mono, copy, useAsBase)
-                if (imageSwatches.isNotEmpty()) {
-                    PaletteRow("From image", imageSwatches.map { it.second }, copy, useAsBase)
-                }
                 PaletteRow("Tints and shades", scale.map { it.second }, copy, useAsBase, captions = scale.map { it.first.toString() })
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                     SelectField("Export as", exportFormat, ScaleFormat.entries, { exportFormat = it }, Modifier.weight(1f)) { it.label }
