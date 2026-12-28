@@ -15,23 +15,32 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.designsystem.LocalSlabColor
+import java.util.Locale
 
-/** Recessed, selectable mono pane for tool results. */
+/**
+ * Recessed, selectable mono pane for tool results. Only the first [MAX_SHOWN_CHARS] characters are laid out;
+ * the copy button still copies all of [content]. Set [sensitive] for keys, passwords and decrypted text.
+ */
 @Composable
 fun OutputPanel(
     content: String,
     modifier: Modifier = Modifier,
     isCopyable: Boolean = true,
-    label: String = "Output"
+    label: String = "Output",
+    sensitive: Boolean = false
 ) {
+    val context = LocalContext.current
     val clipboardManager = LocalClipboardManager.current
+    val shown = remember(content) { previewOf(content) }
     Surface(
         modifier = modifier.fillMaxWidth(),
         color = LocalSlabColor.current,
@@ -49,19 +58,31 @@ fun OutputPanel(
                     modifier = Modifier.weight(1f)
                 )
                 if (isCopyable && content.isNotEmpty()) {
-                    IconButton(onClick = { clipboardManager.setText(AnnotatedString(content)) }) {
+                    IconButton(onClick = { if (sensitive) copySensitive(context, content) else clipboardManager.setText(AnnotatedString(content)) }) {
                         Icon(Icons.Default.ContentCopy, contentDescription = "Copy $label", modifier = Modifier.size(20.dp))
                     }
                 }
             }
             SelectionContainer {
                 Text(
-                    text = content.ifEmpty { "The result appears here." },
+                    text = shown.ifEmpty { "The result appears here." },
                     style = CodeTextStyle,
                     color = if (content.isEmpty()) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp)
                 )
             }
+            if (shown.length < content.length) LongTextNote(shown.length, content.length)
         }
     }
+}
+
+/** Says that a result is longer than what is on screen. */
+@Composable
+fun LongTextNote(shown: Int, total: Int, modifier: Modifier = Modifier) {
+    Text(
+        "Showing the first ${"%,d".format(Locale.US, shown)} of ${"%,d".format(Locale.US, total)} characters. Copy or save to get everything.",
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp)
+    )
 }

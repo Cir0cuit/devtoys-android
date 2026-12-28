@@ -9,23 +9,26 @@ import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.File
 
 /** Largest text file a tool loads into memory. */
 const val MAX_TEXT_FILE_BYTES = 2 * 1024 * 1024
 
 /**
  * Returns a function that opens the system file picker and delivers the chosen file's name and
- * UTF-8 text on the main thread. Files over [maxBytes] are rejected with a toast.
+ * text on the main thread. Files over [maxBytes] are rejected with a toast.
  */
 @Composable
 fun rememberTextFileOpener(
@@ -34,65 +37,139 @@ fun rememberTextFileOpener(
     onLoaded: (name: String, text: String) -> Unit,
 ): () -> Unit {
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri == null) return@rememberLauncherForActivityResult
-        scope.launch {
+    val deliver by rememberUpdatedState(onLoaded)
+    // Saved, so a rotation while a slow file loads starts the load again instead of dropping it.
+    var loading by rememberSaveable { mutableStateOf<Uri?>(null) }
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) loading = uri }
+    LaunchedEffect(loading) {
+        loading?.let { uri ->
             val result = withContext(Dispatchers.IO) {
                 runCatching {
                     val bytes = context.contentResolver.openInputStream(uri)?.use { input ->
                         val data = input.readNBytesCompat(maxBytes + 1)
-                        require(data.size <= maxBytes) { "File is larger than ${maxBytes / 1024 / 1024} MB" }
+                        require(data.size <= maxBytes) { tooLarge(maxBytes) }
                         data
                     } ?: error("Could not open the file")
-                    displayName(context, uri) to bytes.toString(Charsets.UTF_8)
+                    displayName(context, uri) to decodeText(bytes)
                 }
             }
-            result.onSuccess { (name, text) -> onLoaded(name, text) }
+            loading = null
+            result.onSuccess { (name, text) -> deliver(name, text) }
                 .onFailure { Toast.makeText(context, it.message ?: "Could not open the file", Toast.LENGTH_LONG).show() }
         }
     }
-    return { launcher.launch(mimeTypes) }
+    return {
+        try {
+            launcher.launch(mimeTypes)
+        } catch (e: ActivityNotFoundException) {
+            Toast.makeText(context, "No file manager found", Toast.LENGTH_LONG).show()
+        }
+    }
 }
+
+private fun tooLarge(maxBytes: Int) =
+    "File is larger than " + if (maxBytes >= 1024 * 1024) "${maxBytes / 1024 / 1024} MB" else "${maxBytes / 1024} KB"
+
+/** Text of a file: UTF-16 when it starts with a UTF-16 byte order mark, otherwise UTF-8. The mark itself is dropped. */
+fun decodeText(bytes: ByteArray): String {
+    fun at(i: Int) = bytes.getOrNull(i)?.toInt()?.and(0xFF)
+    val charset = when {
+        at(0) == 0xFF && at(1) == 0xFE -> Charsets.UTF_16LE
+        at(0) == 0xFE && at(1) == 0xFF -> Charsets.UTF_16BE
+        else -> Charsets.UTF_8
+    }
+    return bytes.toString(charset).removePrefix("\uFEFF")
+}
+
+/** Replaces the content of [uri] with [bytes] and reports whether that worked. Call off the main thread. */
+fun writeUri(context: Context, uri: Uri, bytes: ByteArray): Boolean = runCatching {
+    // Plain "w" does not cut off the rest of a longer existing file since Android 10; some providers reject "wt".
+    val out = runCatching { context.contentResolver.openOutputStream(uri, "wt") }.getOrNull() ?: context.contentResolver.openOutputStream(uri)
+    out?.use { it.write(bytes) } != null
+}.getOrDefault(false)
+
+/** Holds content while the user picks where to save it. */
+internal fun pendingSaveDir(context: Context) = File(context.cacheDir, "saves")
+
+private var pendingSecret: ByteArray? = null
 
 /**
  * Returns a function that asks where to save a file and writes the given bytes there.
- * Call it with the suggested file name and the content to write.
+ * Call it with the suggested file name and the content to write. [secret] content is kept in memory only
+ * while the picker is open; other content waits in a cache file, so it survives the activity being recreated.
  */
 @Composable
-fun rememberFileSaver(mimeType: String): (fileName: String, content: ByteArray) -> Unit {
+fun rememberFileSaver(mimeType: String, secret: Boolean = false): (fileName: String, content: ByteArray) -> Unit {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    // Kept across the picker round trip; the activity can be recreated while it is open.
-    var pending by rememberSaveable { mutableStateOf<ByteArray?>(null) }
+    var pendingPath by rememberSaveable { mutableStateOf<String?>(null) }
+    // A second tap while the picker opens would start another picker for the same content.
+    val picking = remember { booleanArrayOf(false) }
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(mimeType)) { uri ->
-        val bytes = pending
-        pending = null
-        if (uri == null || bytes == null) return@rememberLauncherForActivityResult
+        picking[0] = false
+        val file = pendingPath?.let(::File)
+        val inMemory = pendingSecret
+        pendingPath = null
+        pendingSecret = null
+        if (uri == null) {
+            file?.delete()
+            return@rememberLauncherForActivityResult
+        }
         scope.launch {
             val ok = withContext(Dispatchers.IO) {
-                runCatching { context.contentResolver.openOutputStream(uri)?.use { it.write(bytes) } != null }.getOrDefault(false)
+                val bytes = if (secret) inMemory else runCatching { file?.readBytes() }.getOrNull()
+                file?.delete()
+                bytes != null && writeUri(context, uri, bytes)
             }
             Toast.makeText(context, if (ok) "Saved" else "Could not save the file", Toast.LENGTH_SHORT).show()
         }
     }
-    return remember(launcher) {
+    return remember(launcher, secret) {
         { fileName, content ->
-            pending = content
-            launcher.launch(fileName)
+            if (!picking[0]) scope.launch {
+                picking[0] = true
+                val ready = if (secret) {
+                    pendingSecret = content
+                    true
+                } else withContext(Dispatchers.IO) {
+                    runCatching {
+                        File.createTempFile("save", null, pendingSaveDir(context).also { it.mkdirs() }).also { it.writeBytes(content) }.path
+                    }.getOrNull()
+                }?.also { pendingPath = it } != null
+                if (!ready) {
+                    picking[0] = false
+                    Toast.makeText(context, "Could not save the file", Toast.LENGTH_SHORT).show()
+                } else try {
+                    launcher.launch(fileName)
+                } catch (e: ActivityNotFoundException) {
+                    picking[0] = false
+                    pendingSecret = null
+                    pendingPath = null
+                    Toast.makeText(context, "No file manager found", Toast.LENGTH_LONG).show()
+                }
+            }
         }
     }
 }
 
-/** Reads a content URI as UTF-8 text, failing with a readable message when it is larger than [maxBytes]. Call off the main thread. */
+/** Reads a content URI as text (see [decodeText]), failing with a readable message when it is larger than [maxBytes]. Call off the main thread. */
 fun readTextFile(context: Context, uri: Uri, maxBytes: Int = MAX_TEXT_FILE_BYTES): Result<String> = runCatching {
     val bytes = context.contentResolver.openInputStream(uri)?.use { it.readNBytesCompat(maxBytes + 1) } ?: error("Could not open the file")
-    require(bytes.size <= maxBytes) { "File is larger than ${maxBytes / 1024} KB" }
-    bytes.toString(Charsets.UTF_8)
+    require(bytes.size <= maxBytes) { tooLarge(maxBytes) }
+    decodeText(bytes)
 }
+
+// The share intent carries the text twice, and the Binder limit is about 500 KB.
+private const val MAX_SHARED_CHARS = 100_000
+
+private const val TOO_LARGE_TO_SHARE = "Too large to share as text. Save it as a file instead."
 
 /** Opens the share sheet for plain text. */
 fun shareText(context: Context, text: String, subject: String? = null) {
+    if (text.length > MAX_SHARED_CHARS) {
+        Toast.makeText(context, TOO_LARGE_TO_SHARE, Toast.LENGTH_LONG).show()
+        return
+    }
     val send = Intent(Intent.ACTION_SEND).apply {
         type = "text/plain"
         putExtra(Intent.EXTRA_TEXT, text)
@@ -102,6 +179,9 @@ fun shareText(context: Context, text: String, subject: String? = null) {
         context.startActivity(Intent.createChooser(send, null))
     } catch (e: ActivityNotFoundException) {
         Toast.makeText(context, "No app can receive shared text", Toast.LENGTH_SHORT).show()
+    } catch (e: RuntimeException) {
+        // TransactionTooLargeException arrives wrapped in a RuntimeException.
+        Toast.makeText(context, TOO_LARGE_TO_SHARE, Toast.LENGTH_LONG).show()
     }
 }
 
