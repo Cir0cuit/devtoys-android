@@ -8,6 +8,7 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.Period
 import java.time.ZoneId
+import java.time.ZoneOffset
 import java.time.ZonedDateTime
 import java.time.temporal.ChronoUnit
 
@@ -38,6 +39,18 @@ private const val DAY_SECONDS = 86_400L
 private val EXCEL_1900_BASE = LocalDateTime.of(1899, 12, 30, 0, 0)
 private val EXCEL_1904_BASE = LocalDateTime.of(1904, 1, 1, 0, 0)
 
+private val MIN_INSTANT = LocalDate.of(-999_999, 1, 1).atStartOfDay().toInstant(ZoneOffset.UTC)
+private val MAX_INSTANT = LocalDate.of(999_999, 12, 31).atStartOfDay().toInstant(ZoneOffset.UTC)
+
+/** Null for years beyond 999999, where zone and millisecond arithmetic would overflow. */
+internal fun Instant.orNullIfExtreme(): Instant? = takeIf { it in MIN_INSTANT..MAX_INSTANT }
+
+/** A decimal number of sane size; arithmetic on something like 1e99999999 would never finish. */
+internal fun decimalOf(s: String): BigDecimal {
+    require(s.length <= 60)
+    return BigDecimal(s).also { require(it.precision().toLong() - it.scale() in -30L..30L) }
+}
+
 private fun Instant.unixSeconds() = BigDecimal.valueOf(epochSecond).add(BigDecimal.valueOf(nano.toLong(), 9))
 
 private fun instantOfSeconds(s: BigDecimal): Instant {
@@ -60,18 +73,19 @@ internal fun fromEpoch(epoch: Epoch, text: String, zone: ZoneId): Instant? = run
                 .atZone(zone).toInstant()
         }
         Epoch.EXCEL_1900, Epoch.EXCEL_1904 -> {
-            var days = BigDecimal(s)
+            var days = decimalOf(s)
             // Excel counts a 29 Feb 1900 that never existed, so serials before 61 are one day early.
             if (epoch == Epoch.EXCEL_1900 && days < BigDecimal(61)) days = days.add(BigDecimal.ONE)
-            val secs = days.multiply(BigDecimal.valueOf(DAY_SECONDS))
+            // Serials carry about 8 decimals; whole milliseconds bring the original second back.
+            val secs = days.multiply(BigDecimal.valueOf(DAY_SECONDS)).setScale(3, RoundingMode.HALF_UP)
             val whole = secs.setScale(0, RoundingMode.FLOOR)
             excelBase(epoch).plusSeconds(whole.longValueExact())
-                .plusNanos(secs.subtract(whole).movePointRight(9).setScale(0, RoundingMode.HALF_UP).toLong())
+                .plusNanos(secs.subtract(whole).movePointRight(9).toLong())
                 .atZone(zone).toInstant()
         }
-        else -> instantOfSeconds(BigDecimal.valueOf(epoch.origin).add(BigDecimal(s).multiply(epoch.unit)))
+        else -> instantOfSeconds(BigDecimal.valueOf(epoch.origin).add(decimalOf(s).multiply(epoch.unit)))
     }
-}.getOrNull()
+}.getOrNull()?.orNullIfExtreme()
 
 /** [t] written in [epoch]; throws when out of range for it. Sub-second units are whole numbers. */
 internal fun toEpoch(epoch: Epoch, t: Instant, zone: ZoneId): String = when (epoch) {
@@ -118,7 +132,9 @@ internal fun calendarDiff(start: ZonedDateTime, end: ZonedDateTime): String {
     var cursor = start
     val parts = listOf(ChronoUnit.YEARS to "y", ChronoUnit.MONTHS to "mo", ChronoUnit.DAYS to "d", ChronoUnit.HOURS to "h", ChronoUnit.MINUTES to "min", ChronoUnit.SECONDS to "s")
         .mapNotNull { (unit, name) ->
-            val n = cursor.until(end, unit)
+            var n = cursor.until(end, unit)
+            // A local time skipped by a DST change moves forward and can land after the end.
+            if (n > 0 && cursor.plus(n, unit).isAfter(end)) n--
             cursor = cursor.plus(n, unit)
             if (n == 0L) null else "$n $name"
         }
@@ -143,15 +159,15 @@ private fun decimal(v: Double) = BigDecimal(v).setScale(2, RoundingMode.HALF_UP)
 /** Labeled rows for A - B. */
 internal fun dateDiffRows(a: Instant, b: Instant, zone: ZoneId): List<Pair<String, String>> {
     val d = Duration.between(b, a)
-    val sign = if (d.isNegative) "-" else ""
+    fun signed(text: String) = if (d.isNegative && !text.startsWith("0")) "-$text" else text
     val (start, end) = if (d.isNegative) a to b else b to a
     val secs = d.seconds + if (d.isNegative && d.nano > 0) 1 else 0 // truncate toward zero
     return listOf(
         "Duration (ISO 8601)" to d.toString(),
-        "Calendar difference" to sign + calendarDiff(start.atZone(zone), end.atZone(zone)),
+        "Calendar difference" to signed(calendarDiff(start.atZone(zone), end.atZone(zone))),
         "Total seconds" to secs.toString(),
         "Total hours" to decimal(d.toMillis() / 3_600_000.0),
         "Total days" to decimal(d.toMillis() / 86_400_000.0),
-        "Business days (Mon-Fri)" to sign + businessDays(start.atZone(zone).toLocalDate(), end.atZone(zone).toLocalDate())
+        "Business days (Mon-Fri)" to signed(businessDays(start.atZone(zone).toLocalDate(), end.atZone(zone).toLocalDate()).toString())
     )
 }

@@ -21,6 +21,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.designsystem.LocalSlabColor
+import com.cir0cuit.devtoys.core.ui.WithoutBreakMarks
 
 private val BIT_GROUPS = Regex("[01]+([.:][01]+)+")
 private val HEX_COLON_GROUPS = Regex("[0-9a-fA-F]*(:+[0-9a-fA-F]*)+")
@@ -46,7 +47,9 @@ internal fun LabeledValueSlab(rows: List<Pair<String, String>>, modifier: Modifi
                 Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f).padding(vertical = 6.dp)) {
                         Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        SelectionContainer { Text(wrapAtSeparators(value), style = CodeTextStyle) }
+                        val shown = wrapAtSeparators(value)
+                        if (shown == value) SelectionContainer { Text(shown, style = CodeTextStyle) }
+                        else WithoutBreakMarks { SelectionContainer { Text(shown, style = CodeTextStyle) } }
                     }
                     IconButton(onClick = { clipboard.setText(AnnotatedString(value)) }) {
                         Icon(Icons.Default.ContentCopy, contentDescription = "Copy $label", modifier = Modifier.size(20.dp))

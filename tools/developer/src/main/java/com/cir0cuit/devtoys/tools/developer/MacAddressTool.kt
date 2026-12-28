@@ -12,7 +12,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.SettingsEthernet
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.*
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -20,9 +19,12 @@ import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.LocalSlabColor
 import com.cir0cuit.devtoys.core.ui.*
 import com.cir0cuit.devtoys.tools.base.*
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import java.io.File
 import java.io.IOException
 import java.io.InputStream
@@ -31,7 +33,6 @@ import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
-private const val MAX_MAC_INPUT = 20_000
 private const val MAX_MAC_ROWS = 200
 private const val OUI_URL = "https://standards-oui.ieee.org/oui/oui.txt"
 private const val MIN_OUI_PREFIXES = 1000
@@ -50,33 +51,19 @@ class MacAddressTool : Tool {
 
     @Composable
     override fun Content(modifier: Modifier) {
-        var input by rememberSaveable { mutableStateOf("00:1A:2B:3C:4D:5E") }
+        var input by rememberText("00:1A:2B:3C:4D:5E")
         val context = LocalContext.current
-        // Null while the vendor list loads; empty map if none is imported or it could not be read.
-        var vendors by remember { mutableStateOf<Map<String, String>?>(null) }
-        var importedAt by remember { mutableLongStateOf(0L) }
-        // Bumped after an import or removal to reload the list.
-        var listVersion by remember { mutableIntStateOf(0) }
-        LaunchedEffect(listVersion) {
-            val (map, time) = withContext(Dispatchers.IO) {
-                runCatching { OuiIndex.get(context) }.getOrDefault(emptyMap()) to OuiIndex.file(context).lastModified()
-            }
-            vendors = map
-            importedAt = time
-        }
+        LaunchedEffect(Unit) { OuiIndex.load(context.applicationContext) }
+        val vendors = OuiIndex.list?.vendors
+        fun vendorOf(mac: String) = vendorName(mac, vendors)
 
-        val parsed = remember(input) { macsFromInput(input) }
-        fun vendorOf(mac: String): String = when {
-            isLocalMac(mac) -> "None: locally administered"
-            vendors == null -> "Looking up..."
-            vendors!!.isEmpty() -> "No vendor list imported"
-            else -> vendors!![mac.take(6)] ?: "Not in the imported list"
-        }
+        val parsed = rememberNetResult(input) { macsFromInput(input) }?.getOrNull()
 
         ToolScaffold(descriptor.title, modifier = modifier) {
-            MonoInputField(input, { input = it.take(MAX_MAC_INPUT) }, "MAC address, EUI-64 IPv6 or pasted text", isError = input.isNotBlank() && parsed.macs.isEmpty(), maxLines = 8)
+            MonoInputField(input, { input = it }, "MAC address, EUI-64 IPv6 or pasted text", isError = input.isNotBlank() && parsed?.macs?.isEmpty() == true, maxLines = 8)
             Spacer(modifier = Modifier.height(16.dp))
             when {
+                parsed == null -> {}
                 parsed.macs.isEmpty() -> Text(
                     "Enter 12 hex digits like 00:1A:2B:3C:4D:5E, an EUI-64 IPv6 address, or paste arp -a or ip neigh output.",
                     color = if (input.isBlank()) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.error,
@@ -85,7 +72,7 @@ class MacAddressTool : Tool {
                 parsed.macs.size == 1 -> {
                     val mac = parsed.macs[0]
                     LabeledValueSlab(macRows(mac, vendorOf(mac), parsed.fromIpv6))
-                    if (isLocalMac(mac)) {
+                    if (isLocalMac(mac) && macKind(mac) == "unicast") {
                         Spacer(Modifier.height(8.dp))
                         Text(
                             "The locally administered bit is set. This is usually a randomized privacy MAC (Android, iOS and Windows Wi-Fi), so no vendor applies.",
@@ -121,68 +108,52 @@ class MacAddressTool : Tool {
                 }
             }
             Spacer(Modifier.height(16.dp))
-            VendorListCard(vendors, importedAt, onChanged = { listVersion++ })
+            VendorListCard(OuiIndex.list)
         }
     }
 }
 
 /** Shows whether a vendor list is imported and lets the user download, import, replace or remove it. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun VendorListCard(vendors: Map<String, String>?, importedAt: Long, onChanged: () -> Unit) {
+private fun VendorListCard(list: OuiList?) {
     val context = LocalContext.current
-    // The import can outlive this composition (rotation); don't hold the Activity meanwhile.
-    val appContext = context.applicationContext
-    val scope = rememberCoroutineScope()
-    var busy by remember { mutableStateOf(false) }
-    var message by remember { mutableStateOf<String?>(null) }
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri == null) return@rememberLauncherForActivityResult
-        busy = true
-        message = null
-        scope.launch {
-            val accepted = withContext(Dispatchers.IO) { runCatching { OuiIndex.import(appContext, uri) }.getOrNull() }
-            busy = false
-            message = when (accepted) {
-                true -> null
-                false -> "This doesn't look like the IEEE oui.txt. Download oui.txt from the IEEE and import that file."
-                null -> "Could not read the file."
-            }
-            if (accepted == true) onChanged()
+        if (uri != null) OuiIndex.import(context.applicationContext, uri)
+    }
+    // An old error is of no use when the tool is opened again, but it stays when the phone is rotated.
+    DisposableEffect(Unit) { onDispose { if (context.findActivity()?.isChangingConfigurations != true) OuiIndex.message = null } }
+    val pick = {
+        try {
+            launcher.launch(arrayOf("text/plain", "text/*", "application/octet-stream"))
+        } catch (e: ActivityNotFoundException) {
+            Toast.makeText(context, "No file manager found", Toast.LENGTH_LONG).show()
         }
     }
-    val pick = { launcher.launch(arrayOf("text/plain", "text/*", "application/octet-stream")) }
-    val imported = !vendors.isNullOrEmpty()
+    val busy = OuiIndex.busy
+    val imported = !list?.vendors.isNullOrEmpty()
 
     Surface(Modifier.fillMaxWidth(), color = LocalSlabColor.current, shape = MaterialTheme.shapes.medium) {
         Column(Modifier.padding(16.dp)) {
             Text("Vendor list", style = MaterialTheme.typography.titleSmall)
             Spacer(Modifier.height(4.dp))
             Text(
-                if (vendors == null) {
+                if (list == null) {
                     "Loading the vendor list..."
                 } else if (imported) {
-                    val date = DateTimeFormatter.ofPattern("d MMM yyyy").format(Instant.ofEpochMilli(importedAt).atZone(ZoneId.systemDefault()))
-                    "%,d vendor prefixes, imported %s.".format(vendors.size, date)
+                    val date = DateTimeFormatter.ofPattern("d MMM yyyy").format(Instant.ofEpochMilli(list.importedAt).atZone(ZoneId.systemDefault()))
+                    "%,d vendor prefixes, imported %s.".format(list.vendors.size, date)
                 } else {
                     "Vendor names come from the IEEE public OUI listing, which DevToys doesn't include. Tap Download to open oui.txt in your browser, save it with the browser's download option, then import it here. The file stays on this device."
                 },
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
-            if (vendors != null) Spacer(Modifier.height(12.dp))
-            if (vendors != null) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (list != null) Spacer(Modifier.height(12.dp))
+            if (list != null) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (imported) {
                     OutlinedButton(onClick = pick, enabled = !busy) { Text("Replace") }
-                    OutlinedButton(
-                        onClick = {
-                            message = null
-                            scope.launch {
-                                withContext(Dispatchers.IO) { OuiIndex.remove(appContext) }
-                                onChanged()
-                            }
-                        },
-                        enabled = !busy
-                    ) { Text("Remove") }
+                    OutlinedButton(onClick = { OuiIndex.remove(context.applicationContext) }, enabled = !busy) { Text("Remove") }
                 } else {
                     OutlinedButton(onClick = { openUrl(context, OUI_URL) }) { Text("Download") }
                     FilledTonalButton(onClick = pick, enabled = !busy) { Text("Import") }
@@ -192,7 +163,7 @@ private fun VendorListCard(vendors: Map<String, String>?, importedAt: Long, onCh
                 Spacer(Modifier.height(12.dp))
                 LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
             }
-            message?.let {
+            OuiIndex.message?.let {
                 Spacer(Modifier.height(8.dp))
                 Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
             }
@@ -208,26 +179,61 @@ private fun openUrl(context: Context, url: String) {
     }
 }
 
+/** Organization names by 6-hex-digit prefix; empty when nothing is imported. */
+private class OuiList(val vendors: Map<String, String>, val importedAt: Long)
+
 /**
- * The oui.txt the user imported into app-private storage, indexed once per process:
- * 6-hex-digit prefix to organization name. Empty when nothing is imported.
+ * The oui.txt the user imported into app-private storage, indexed once per process. It is Compose state and works in
+ * its own scope, so an import goes on across rotation and the new screen shows its progress and result.
  */
 private object OuiIndex {
-    @Volatile private var map: Map<String, String>? = null
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val lock = Mutex()
 
-    fun file(context: Context) = File(context.filesDir, "oui.txt")
+    /** Null until [load] has finished. */
+    var list by mutableStateOf<OuiList?>(null)
+        private set
+    var busy by mutableStateOf(false)
+        private set
+    var message by mutableStateOf<String?>(null)
 
-    fun get(context: Context): Map<String, String> = map ?: synchronized(this) {
-        map ?: file(context).let { f -> if (f.exists()) f.bufferedReader().useLines { parseOui(it) } else emptyMap() }.also { map = it }
+    private fun file(context: Context) = File(context.filesDir, "oui.txt")
+
+    fun load(context: Context) = enqueue {
+        if (list == null) {
+            val f = file(context)
+            list = OuiList(runCatching { if (f.exists()) f.bufferedReader().useLines { parseOui(it) } else emptyMap() }.getOrDefault(emptyMap()), f.lastModified())
+        }
+    }
+
+    fun import(context: Context, uri: Uri) {
+        busy = true
+        message = null
+        enqueue {
+            message = when (runCatching { replaceFile(context, uri) }.getOrNull()) {
+                true -> null
+                false -> "This doesn't look like the IEEE oui.txt. Download oui.txt from the IEEE and import that file."
+                null -> "Could not read the file."
+            }
+            busy = false
+        }
+    }
+
+    fun remove(context: Context) = enqueue {
+        message = null
+        file(context).delete()
+        list = OuiList(emptyMap(), 0)
+    }
+
+    private fun enqueue(work: () -> Unit) {
+        scope.launch { lock.withLock { work() } }
     }
 
     /**
      * Streams [uri] into a temporary file and moves it over oui.txt only if it parses as an IEEE
      * listing. Returns false when the file is rejected; throws when it cannot be read.
      */
-    fun import(context: Context, uri: Uri): Boolean = synchronized(this) { importLocked(context, uri) }
-
-    private fun importLocked(context: Context, uri: Uri): Boolean {
+    private fun replaceFile(context: Context, uri: Uri): Boolean {
         val tmp = File(context.filesDir, "oui.txt.tmp")
         try {
             val withinLimit = context.contentResolver.openInputStream(uri)?.use { input ->
@@ -237,16 +243,11 @@ private object OuiIndex {
             val parsed = tmp.bufferedReader().useLines { parseOui(it) }
             if (!isOuiListing(parsed)) return false
             if (!tmp.renameTo(file(context))) throw IOException("Could not save the file")
-            map = parsed
+            list = OuiList(parsed, file(context).lastModified())
             return true
         } finally {
             tmp.delete()
         }
-    }
-
-    fun remove(context: Context) = synchronized(this) {
-        file(context).delete()
-        map = emptyMap()
     }
 }
 
@@ -280,22 +281,34 @@ internal fun parseOui(lines: Sequence<String>): Map<String, String> {
     return map
 }
 
+// macOS and BSD arp leave out leading zeros (0:1a:2b:3c:4d:5e), so only the colon form takes single digits.
 private val MAC_REGEX = Regex(
-    "(?i)(?<![0-9a-f:])(?:[0-9a-f]{2}([:-])(?:[0-9a-f]{2}\\1){4}[0-9a-f]{2}|[0-9a-f]{4}\\.[0-9a-f]{4}\\.[0-9a-f]{4}|[0-9a-f]{12})(?![0-9a-f:])"
+    "(?i)(?<![0-9a-f:])(?:[0-9a-f]{1,2}(?::[0-9a-f]{1,2}){5}|[0-9a-f]{2}(?:-[0-9a-f]{2}){5}|[0-9a-f]{4}\\.[0-9a-f]{4}\\.[0-9a-f]{4}|[0-9a-f]{12})(?![0-9a-f:])"
 )
 
 internal data class MacInput(val macs: List<String>, val fromIpv6: Boolean = false)
 
-/** Every MAC in the text as 12 uppercase hex digits, or the MAC inside an EUI-64 IPv6 address. */
+/** Every MAC in the text as 12 uppercase hex digits, or, when there is none, the MACs inside EUI-64 IPv6 addresses. */
 internal fun macsFromInput(text: String): MacInput {
     val t = text.trim()
-    if (t.contains("::") || t.count { it == ':' } == 7 && t.length > 17) {
-        parseIpv6Bytes(t)?.let { b -> eui64ToMac(b)?.let { return MacInput(listOf(it), fromIpv6 = true) } }
-    }
-    val found = MAC_REGEX.findAll(t).map { m -> m.value.filter { it.isLetterOrDigit() }.uppercase() }.distinct().toList()
+    val found = MAC_REGEX.findAll(t).map { m ->
+        m.value.split(':').joinToString("") { it.padStart(2, '0') }.filter { it.isLetterOrDigit() }.uppercase()
+    }.distinct().toList()
     if (found.isNotEmpty()) return MacInput(found)
+    val fromIpv6 = t.split(Regex("[\\s,]+")).filter { ':' in it }
+        .mapNotNull { token -> parseIpv6Bytes(token.substringBefore('/'))?.let(::eui64ToMac) }.distinct()
+    if (fromIpv6.isNotEmpty()) return MacInput(fromIpv6, fromIpv6 = true)
     val hex = t.filter { it in '0'..'9' || it in 'a'..'f' || it in 'A'..'F' }.uppercase()
     return MacInput(if (hex.length == 12) listOf(hex) else emptyList())
+}
+
+/** Vendor of [mac], or why there is none; [vendors] is null while the list loads. */
+internal fun vendorName(mac: String, vendors: Map<String, String>?): String = when {
+    macKind(mac) == "broadcast" -> "None: broadcast address"
+    isLocalMac(mac) -> if (macKind(mac) == "multicast") "None: multicast address" else "None: locally administered"
+    vendors == null -> "Looking up..."
+    vendors.isEmpty() -> "No vendor list imported"
+    else -> vendors[mac.take(6)] ?: "Not in the imported list"
 }
 
 internal fun formatMac(mac: String, sep: String) = mac.chunked(2).joinToString(sep)

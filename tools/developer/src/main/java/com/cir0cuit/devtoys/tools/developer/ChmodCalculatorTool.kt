@@ -8,6 +8,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.ui.*
@@ -30,6 +32,7 @@ class ChmodCalculatorTool : Tool {
         keywords = listOf("chmod", "permissions", "linux", "octal", "umask", "setuid", "sticky")
     )
 
+    @OptIn(ExperimentalLayoutApi::class)
     @Composable
     override fun Content(modifier: Modifier) {
         var tab by rememberSaveable { mutableIntStateOf(0) }
@@ -38,9 +41,9 @@ class ChmodCalculatorTool : Tool {
         // Mode that a chmod expression like u+x is applied to; updated by every non-expression edit.
         var base by rememberSaveable { mutableIntStateOf(0b111_101_101) }
         var fileType by rememberSaveable { mutableStateOf("") }
-        var text by rememberSaveable { mutableStateOf("755") }
-        var umaskText by rememberSaveable { mutableStateOf("022") }
-        var desiredText by rememberSaveable { mutableStateOf("644") }
+        var text by rememberText("755")
+        var umaskText by rememberText("022")
+        var desiredText by rememberText("644")
 
         fun setFromGrid(newMode: Int) {
             mode = newMode
@@ -49,7 +52,7 @@ class ChmodCalculatorTool : Tool {
         }
 
         ToolScaffold(descriptor.title, modifier = modifier) {
-            NetChoiceRow(listOf("Permissions", "umask"), tab, { tab = it })
+            SegmentedRow(listOf(0, 1), tab, { tab = it }) { if (it == 0) "Permissions" else "umask" }
             Spacer(Modifier.height(16.dp))
             if (tab == 1) {
                 UmaskMode(umaskText, { umaskText = it }, desiredText, { desiredText = it })
@@ -78,27 +81,34 @@ class ChmodCalculatorTool : Tool {
                     style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.padding(start = 16.dp, top = 4.dp)
                 )
+            } else if (text.isNotBlank() && parseChmodLiteral(text) == null) {
+                Text(
+                    "Applied to ${octalMode(base)} (${chmodSymbolic(base)})",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.padding(start = 16.dp, top = 4.dp)
+                )
             }
             Spacer(modifier = Modifier.height(16.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Spacer(Modifier.width(72.dp))
                 listOf("Read", "Write", "Execute").forEach {
-                    Text(it, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center, modifier = Modifier.weight(1f))
+                    FitText(it, Modifier.weight(1f), MaterialTheme.typography.labelMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center))
                 }
             }
             listOf("Owner", "Group", "Public").forEachIndexed { row, who ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(who, style = MaterialTheme.typography.titleSmall, modifier = Modifier.width(72.dp))
-                    for (col in 0..2) {
+                    FitText(who, Modifier.width(72.dp), MaterialTheme.typography.titleSmall)
+                    listOf("read", "write", "execute").forEachIndexed { col, what ->
                         val bit = 1 shl (8 - row * 3 - col)
                         Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                            Checkbox(checked = mode and bit != 0, onCheckedChange = { setFromGrid(mode xor bit) })
+                            Checkbox(checked = mode and bit != 0, onCheckedChange = { setFromGrid(mode xor bit) }, modifier = Modifier.semantics { contentDescription = "$who, $what" })
                         }
                     }
                 }
             }
             Spacer(Modifier.height(8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf("setuid" to SETUID, "setgid" to SETGID, "sticky" to STICKY).forEach { (label, bit) ->
                     FilterChip(selected = mode and bit != 0, onClick = { setFromGrid(mode xor bit) }, label = { Text(label) })
                 }

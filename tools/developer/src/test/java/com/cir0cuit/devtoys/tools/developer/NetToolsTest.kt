@@ -51,6 +51,23 @@ class NetToolsTest {
         assertEquals("IPv4-mapped", classifyIp(ip("::ffff:1.2.3.4")))
         assertEquals("Public", classifyIp(ip("8.8.8.8")))
         assertEquals("Limited broadcast", classifyIp(ip("255.255.255.255")))
+        assertEquals("Documentation", classifyIp(ip("3fff::1")))
+        assertEquals("Discard-only (RFC 6666)", classifyIp(ip("100::1")))
+        assertEquals("Local-use NAT64 (RFC 8215)", classifyIp(ip("64:ff9b:1::1")))
+        assertEquals("NAT64 (RFC 6052)", classifyIp(ip("64:ff9b::1")))
+        assertEquals("6to4 relay anycast, deprecated (RFC 7526)", classifyIp(ip("192.88.99.1")))
+        assertEquals("All addresses", subnetRows(parseCidr("0.0.0.0/0")).toMap()["Address type"])
+        assertEquals("All addresses", subnetRows(parseCidr("::/0")).toMap()["Address type"])
+    }
+
+    // RFC 3021: both addresses of a /31 are hosts.
+    @Test fun linksAndSingleHostsHaveNoBroadcast() {
+        val link = subnetRows(parseCidr("10.0.0.0/31")).toMap()
+        assertEquals("None (point-to-point link)", link["Broadcast"])
+        assertEquals("10.0.0.1", link["Last host"])
+        assertEquals("None (single host)", subnetRows(parseCidr("10.0.0.1/32")).toMap()["Broadcast"])
+        assertEquals("10.0.0.0,31,10.0.0.0,10.0.0.1,,2,", subnetsCsv(listOf(Subnet(parseCidr("10.0.0.0/31")))).lines()[1])
+        assertEquals("10.0.0.0,30,10.0.0.1,10.0.0.2,10.0.0.3,2,", subnetsCsv(listOf(Subnet(parseCidr("10.0.0.0/30")))).lines()[1])
     }
 
     @Test fun rangeToCidr() {
@@ -75,6 +92,12 @@ class NetToolsTest {
     @Test fun membershipNamesTheMatch() {
         val out = membership("10.1.2.3\n11.0.0.1\nx", cidrs("192.168.0.0/16", "10.0.0.0/8"))
         assertEquals("10.1.2.3: in 10.0.0.0/8\n11.0.0.1: not in any range\nx: not an IP address", out)
+    }
+
+    @Test fun membershipNamesTheFirstOfSeveralMatches() {
+        assertEquals("10.1.2.3: in 10.0.0.0/8", membership("10.1.2.3", cidrs("::/0", "10.0.0.0/8", "10.1.0.0/16")))
+        assertEquals("10.1.2.3: in 10.1.0.0/16", membership("10.1.2.3", cidrs("10.1.0.0/16", "10.0.0.0/8", "10.1.0.0/16")))
+        assertEquals("fe80::1: in ::/0", membership("fe80::1", cidrs("10.0.0.0/8", "::/0")))
     }
 
     @Test fun splitByPrefixCaps() {
@@ -147,6 +170,33 @@ class NetToolsTest {
             fe80::aa:bb:cc:dd:ee:ff
         """.trimIndent()
         assertEquals(listOf("001A2B3C4D5E", "DAA119001122", "001A2B3C4D5F", "001A2B3C4D60"), macsFromInput(text).macs)
+    }
+
+    @Test fun readsMacOsArpWithoutLeadingZeros() {
+        val text = "? (192.168.1.1) at 0:1a:2b:3c:4d:5e on en0 ifscope [ethernet]\n? (192.168.1.2) at 90:1a:2b:3c:4d:5f on en0"
+        assertEquals(listOf("001A2B3C4D5E", "901A2B3C4D5F"), macsFromInput(text).macs)
+        assertEquals(listOf("001A2B3C4D5E"), macsFromInput("0:1a:2b:3c:4d:5e").macs)
+        assertEquals(emptyList<String>(), macsFromInput("1-2-3-4-5-6").macs)
+        assertEquals(emptyList<String>(), macsFromInput("1:2:3:4:5:6:7:8").macs)
+    }
+
+    @Test fun readsEui64WithPrefixLength() {
+        for (s in listOf("fe80::21a:2bff:fe3c:4d5e/64", "inet6 fe80::21a:2bff:fe3c:4d5e/64 scope link")) {
+            assertEquals(s, MacInput(listOf("001A2B3C4D5E"), fromIpv6 = true), macsFromInput(s))
+        }
+        // MACs in the text win over the addresses next to them.
+        val neigh = "fe80::21a:2bff:fe3c:4d5e dev wlan0 lladdr 00:1a:2b:3c:4d:5e\n10.0.0.2 dev wlan0 lladdr da:a1:19:00:11:22"
+        assertEquals(listOf("001A2B3C4D5E", "DAA119001122"), macsFromInput(neigh).macs)
+    }
+
+    @Test fun vendorOfGroupAndLocalAddresses() {
+        val vendors = mapOf("001A2B" to "Ayecom")
+        assertEquals("None: broadcast address", vendorName("FFFFFFFFFFFF", vendors))
+        assertEquals("None: multicast address", vendorName("333300000001", vendors))
+        assertEquals("None: locally administered", vendorName("DAA119001122", vendors))
+        assertEquals("Ayecom", vendorName("001A2B3C4D5E", vendors))
+        assertEquals("Not in the imported list", vendorName("901A2B3C4D5E", vendors))
+        assertEquals("Looking up...", vendorName("001A2B3C4D5E", null))
     }
 
     @Test fun singleMacFormats() {

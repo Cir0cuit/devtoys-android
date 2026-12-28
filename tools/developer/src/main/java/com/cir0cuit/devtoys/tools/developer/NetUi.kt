@@ -1,37 +1,16 @@
 package com.cir0cuit.devtoys.tools.developer
 
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextOverflow
 import com.cir0cuit.devtoys.core.ui.MonoTextField
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
-
-/** Segmented row for up to four short options. */
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-internal fun NetChoiceRow(options: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
-    SingleChoiceSegmentedButtonRow(modifier.fillMaxWidth()) {
-        options.forEachIndexed { i, label ->
-            SegmentedButton(
-                selected = selected == i,
-                onClick = { onSelect(i) },
-                shape = SegmentedButtonDefaults.itemShape(i, options.size),
-                label = { Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis) }
-            )
-        }
-    }
-}
 
 /** Single-line MonoTextField; [isError] marks the field whose value caused the error shown below it. */
 @Composable
@@ -50,13 +29,18 @@ internal fun NetError(message: String, modifier: Modifier = Modifier) {
     Text(message, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium, modifier = modifier)
 }
 
+/** Keys up to this many characters get their first result at once. */
+private const val INSTANT_CHARS = 10_000
+
 /**
  * Runs [compute] on Dispatchers.Default after a short debounce whenever [keys] change; a newer
- * key cancels the previous run. Null until the first result arrives.
+ * key cancels the previous run. The first result is there at once, so the page keeps its height and scroll
+ * position on rotation; only for long input it is null until it arrives.
  */
 @Composable
 internal fun <T> rememberNetResult(vararg keys: Any?, compute: () -> T): Result<T>? {
-    val state by produceState<Result<T>?>(null, *keys) {
+    val first = remember { if (keys.sumOf { it.toString().length } <= INSTANT_CHARS) runCatching(compute) else null }
+    val state by produceState(first, *keys) {
         delay(200)
         value = withContext(Dispatchers.Default) { runCatching(compute) }
     }

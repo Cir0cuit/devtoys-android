@@ -83,6 +83,37 @@ class DateMathTest {
         assertEquals("1.5", dateDiffRows(Instant.ofEpochSecond(5400), Instant.EPOCH, utc).toMap()["Total hours"])
     }
 
+    @Test fun calendarDifferenceAcrossSkippedHour() {
+        // 02:30 does not exist on 2026-03-29 in Amsterdam, so a whole day would overshoot 03:15.
+        val ams = ZoneId.of("Europe/Amsterdam")
+        val rows = dateDiffRows(Instant.parse("2026-03-29T01:15:00Z"), Instant.parse("2026-03-28T01:30:00Z"), ams).toMap()
+        assertEquals("23 h 45 min", rows["Calendar difference"])
+        assertEquals("PT23H45M", rows["Duration (ISO 8601)"])
+    }
+
+    @Test fun zeroHasNoSign() {
+        val rows = dateDiffRows(Instant.EPOCH, Instant.ofEpochSecond(5400), utc).toMap()
+        assertEquals("0", rows["Business days (Mon-Fri)"])
+        assertEquals("-1 h 30 min", rows["Calendar difference"])
+        assertEquals("0 s", dateDiffRows(Instant.EPOCH, Instant.ofEpochMilli(500), utc).toMap()["Calendar difference"])
+    }
+
+    @Test fun excelSerialsReturnTheSameSecond() {
+        val day = Instant.parse("2026-10-16T00:00:00Z")
+        for (s in 0L until 86_400L step 7) {
+            val t = day.plusSeconds(s)
+            assertEquals(t, fromEpoch(Epoch.EXCEL_1900, toEpoch(Epoch.EXCEL_1900, t, utc), utc))
+        }
+    }
+
+    @Test(timeout = 5000) fun refusesExtremeValues() {
+        assertNull(fromEpoch(Epoch.UNIX_S, "1e99999999", utc))
+        assertNull(fromEpoch(Epoch.UNIX_S, "1e-99999999", utc))
+        assertNull(fromEpoch(Epoch.UNIX_S, "1e2147483647", utc))
+        assertNull(fromEpoch(Epoch.UNIX_S, "31556889864403199", utc)) // Instant.MAX
+        assertEquals(Instant.ofEpochSecond(1000), fromEpoch(Epoch.UNIX_S, "1e3", utc))
+    }
+
     @Test fun businessDaysCountWeekdays() {
         val mon = LocalDate.of(2026, 10, 12)
         assertEquals(5L, businessDays(mon, mon.plusDays(7)))

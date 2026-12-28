@@ -24,7 +24,7 @@ class IpConverterTool : Tool {
 
     @Composable
     override fun Content(modifier: Modifier) {
-        var input by rememberSaveable { mutableStateOf("192.168.1.1") }
+        var input by rememberText("192.168.1.1")
         var ula by rememberSaveable { mutableStateOf("") }
         val addr = remember(input) { parseIpFlexible(input) }
 

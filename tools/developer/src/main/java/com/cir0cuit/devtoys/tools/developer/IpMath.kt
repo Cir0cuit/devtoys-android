@@ -88,6 +88,7 @@ private val SPECIAL_RANGES: List<Pair<Cidr, String>> by lazy {
         "172.16.0.0/12" to "Private (RFC 1918)",
         "192.0.0.0/24" to "IETF protocol assignments",
         "192.0.2.0/24" to "Documentation (TEST-NET-1)",
+        "192.88.99.0/24" to "6to4 relay anycast, deprecated (RFC 7526)",
         "192.168.0.0/16" to "Private (RFC 1918)",
         "198.18.0.0/15" to "Benchmarking (RFC 2544)",
         "198.51.100.0/24" to "Documentation (TEST-NET-2)",
@@ -99,8 +100,11 @@ private val SPECIAL_RANGES: List<Pair<Cidr, String>> by lazy {
         "::1/128" to "Loopback",
         "::ffff:0:0/96" to "IPv4-mapped",
         "64:ff9b::/96" to "NAT64 (RFC 6052)",
+        "64:ff9b:1::/48" to "Local-use NAT64 (RFC 8215)",
+        "100::/64" to "Discard-only (RFC 6666)",
         "2001::/32" to "Teredo",
         "2001:db8::/32" to "Documentation",
+        "3fff::/20" to "Documentation",
         "2002::/16" to "6to4",
         "fc00::/7" to "Unique local (ULA)",
         "fe80::/10" to "Link-local",
@@ -169,18 +173,26 @@ internal fun parseCidrList(text: String): List<Cidr> =
     }
 
 /** One line per tested address: which block it falls in, if any. */
-internal fun membership(addresses: String, blocks: List<Cidr>): String =
-    addresses.lines().map { it.trim() }.filter { it.isNotEmpty() }.joinToString("\n") { s ->
+internal fun membership(addresses: String, blocks: List<Cidr>): String {
+    // One lookup per prefix length instead of a scan of all blocks, so two long lists stay fast.
+    val index = HashMap<Cidr, Int>()
+    blocks.forEachIndexed { i, b -> index.putIfAbsent(Cidr(b.first, b.prefix), i) }
+    val prefixes = blocks.map { it.prefix }.distinct()
+    return addresses.lines().map { it.trim() }.filter { it.isNotEmpty() }.joinToString("\n") { s ->
         val a = parseIp(s) ?: return@joinToString "$s: not an IP address"
-        val hit = blocks.firstOrNull { a in it }
-        if (hit != null) "$s: in ${hit.first}/${hit.prefix}" else "$s: not in any range"
+        val hit = prefixes.filter { it <= a.bits }.mapNotNull { index[Cidr(Cidr(a, it).first, it)] }.minOrNull()
+        if (hit != null) "$s: in ${blocks[hit]}" else "$s: not in any range"
     }
+}
 
-internal fun firstHost(c: Cidr): IpAddr = if (!c.ip.v6 && c.prefix < 31) IpAddr(c.first.value.add(BigInteger.ONE), false) else c.first
+internal fun firstHost(c: Cidr): IpAddr = if (hasBroadcast(c)) IpAddr(c.first.value.add(BigInteger.ONE), false) else c.first
 
-internal fun lastHost(c: Cidr): IpAddr = if (!c.ip.v6 && c.prefix < 31) IpAddr(c.last.value.subtract(BigInteger.ONE), false) else c.last
+internal fun lastHost(c: Cidr): IpAddr = if (hasBroadcast(c)) IpAddr(c.last.value.subtract(BigInteger.ONE), false) else c.last
 
-internal fun usableHosts(c: Cidr): BigInteger = if (!c.ip.v6 && c.prefix < 31) c.size.subtract(BigInteger.valueOf(2)) else c.size
+/** Point-to-point links (RFC 3021) and single hosts have no broadcast address, nor has IPv6. */
+internal fun hasBroadcast(c: Cidr) = !c.ip.v6 && c.prefix < 31
+
+internal fun usableHosts(c: Cidr): BigInteger = if (hasBroadcast(c)) c.size.subtract(BigInteger.valueOf(2)) else c.size
 
 internal data class Subnet(val cidr: Cidr, val needed: Int? = null)
 
