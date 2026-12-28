@@ -75,7 +75,7 @@ The text encoders share a few behaviours. They encode and decode live and can se
 - **Base64 Encoder / Decoder:** standard or URL-safe alphabet, with optional padding and 76-character lines. Decoding accepts either alphabet, missing padding, whitespace and `data:` URIs.
 - **Base32 / Base58 / Base85:** Base32, Base32hex, Base58 (Bitcoin), Ascii85, Z85 and Base36.
 - **URL Encoder / Decoder:** encodes as a URL component, a full URL or form data. Decodes repeatedly for double-encoded input and warns about broken escapes. Parse mode splits a URL into its parts and query parameters and removes tracking parameters such as `utm_*` and `fbclid`.
-- **HTML Entity Encoder:** escapes and unescapes named and numeric entities. Includes a searchable reference of named entities and emoji that copies the symbol or its code.
+- **HTML Entity Encoder:** escapes and unescapes named and numeric entities. The Symbols tab is a searchable list of symbols and emoji that copies the character or its code.
 - **Hex Encoder / Decoder:** plain, spaced, colon-separated, `\x` escapes, `0x` lists, C, Kotlin and Python byte arrays, or a full hex dump.
 - **GZip / Deflate:** compresses text or files to GZip, Zlib or raw Deflate as Base64 or hex, and decompresses with automatic format detection. Shows the compression ratio and saves the result. Handles files up to 16 MB.
 - **ROT13 / Classic Ciphers:** Caesar with any shift (and a ranked view of all 25), ROT13, ROT47, ROT18, Atbash, Vigenère and repeating-key XOR.
@@ -99,7 +99,7 @@ The text encoders share a few behaviours. They encode and decode live and can se
 ### Cryptography
 
 - **Hash / Checksum:** MD5, SHA-1, SHA-224, SHA-256, SHA-384, SHA-512, CRC32, CRC32C and Adler-32 for text, hex, Base64 or several files at once. Compares against a given checksum and verifies `sha256sum`-style checksum files.
-- **HMAC Calculator:** HMAC-MD5, SHA-1, SHA-256 and SHA-512 with text, hex or Base64 keys and messages. Verifies a signature in constant time, including webhook formats such as `sha256=`.
+- **HMAC Calculator:** HMAC with MD5, SHA-1, SHA-224, SHA-256, SHA-384 or SHA-512 and text, hex or Base64 keys and messages. Verifies a signature in constant time, including webhook formats such as `sha256=`.
 - **OTP Generator:** TOTP and HOTP codes from a Base32 secret or an `otpauth://` URI, with a countdown, previous and next codes, and a code checker that tolerates one step of clock drift.
 - **Text Encryption:** AES-GCM or AES-CBC with a password (PBKDF2) or a raw key. CBC output is compatible with `openssl enc -aes-256-cbc -pbkdf2`.
 - **Key Pair Generator:** RSA 2048 to 4096 and EC P-256 to P-521 keys as OpenSSH, PEM (SPKI and PKCS#8) and JWK, with the SSH fingerprint.
@@ -134,7 +134,7 @@ The text encoders share a few behaviours. They encode and decode live and can se
 
 ### Graphics
 
-- **Color Converter:** reads hex, `rgb()`, `hsl()`, `hwb()`, `oklab()`, `oklch()` and CSS color names, or picks a color from an image with a magnifier. Converts it to HEX, RGB, HSL, HSV, HWB, CMYK, Lab, LCH, OKLab, OKLCH, Android, Compose and SwiftUI formats, and names the nearest CSS color.
+- **Color Converter:** reads hex, `rgb()`, `hsl()`, `hsv()`, `hwb()`, `oklab()`, `oklch()` and CSS color names, or picks a color from an image with a magnifier. Converts it to HEX, RGB, HSL, HSV, HWB, CMYK, Lab, LCH, OKLab, OKLCH, Android, Compose and SwiftUI formats, and names the nearest CSS color.
 - **Color Palette Generator:** builds complementary, analogous, triadic and monochromatic colors, a Tailwind-style 50–950 scale and palettes taken from an image. Exports as CSS variables, Tailwind config, Android `colors.xml`, Compose or design tokens.
 - **Contrast Checker:** WCAG 2.x contrast ratio with AA, AAA and UI component checks. Can adjust the text color to pass, and simulates protanopia, deuteranopia and tritanopia.
 - **Image ↔ Base64:** turns a picture or camera photo into Base64 or a data URI, and Base64 back into an image you can save or share.
@@ -207,7 +207,7 @@ Without a keystore, `assembleRelease` produces an unsigned APK. Release builds a
 
 - `app/`: `MainActivity`, the main screen and tool host, settings, favorites, share and open-file handling, privacy policy text.
 - `core/designsystem/`: theme, colors and the bundled IBM Plex fonts.
-- `core/ui/`: shared composables such as `ToolScaffold`, `MonoTextField`, `SelectField` and `OutputPanel`.
+- `core/ui/`: shared composables such as `ToolScaffold`, `MonoTextField`, `SelectField` and `OutputPanel`, plus the state, clipboard and file helpers all tools use.
 - `tools/base/`: the `Tool` interface, `ToolDescriptor`, `ToolCategory` and the tool registry.
 - `tools/<group>/`: one file per tool, grouped as `encoders`, `text`, `data`, `generators`, `crypto`, `developer` and `reference`. Unit tests (JUnit 4) live in each module's `src/test`.
 
