@@ -1,7 +1,8 @@
 package com.cir0cuit.devtoys.tools.generators
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.material.icons.Icons
@@ -11,17 +12,23 @@ import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.ui.OutputPanel
+import com.cir0cuit.devtoys.core.ui.SegmentedRow
 import com.cir0cuit.devtoys.core.ui.SelectField
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.copySensitive
+import com.cir0cuit.devtoys.core.ui.rememberSecret
+import com.cir0cuit.devtoys.core.ui.rememberText
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
 import com.cir0cuit.devtoys.tools.base.ToolDescriptor
@@ -84,42 +91,51 @@ class IdGeneratorTool : Tool {
     @Composable
     override fun Content(modifier: Modifier) {
         var tab by rememberSaveable { mutableStateOf(0) }
+        val panes = rememberSaveableStateHolder()
+        val secrets = rememberSecret()
         ToolScaffold(title = descriptor.title, modifier = modifier) {
             TabRow(selectedTabIndex = tab) {
                 Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text("Generate") })
                 Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text("Inspect") })
             }
             Spacer(Modifier.height(16.dp))
-            if (tab == 0) GeneratePane() else InspectPane("UUID, ULID, KSUID, ObjectId or Snowflake")
+            panes.SaveableStateProvider(tab) {
+                if (tab == 0) GeneratePane(secrets) else InspectPane("ID")
+            }
         }
     }
 
+    /** [secrets] keeps the last tokens and NanoIDs in memory. */
+    @OptIn(ExperimentalLayoutApi::class)
     @Composable
-    private fun GeneratePane() {
+    private fun GeneratePane(secrets: MutableState<String>) {
         var kind by rememberSaveable { mutableStateOf(IdKind.ULID) }
         var count by rememberSaveable { mutableStateOf(1) }
         var nanoSize by rememberSaveable { mutableStateOf(21) }
         var alphabetChoice by rememberSaveable { mutableStateOf(NanoAlphabet.URL) }
-        var customAlphabet by rememberSaveable { mutableStateOf("") }
+        var customAlphabet by rememberText()
         var discordEpoch by rememberSaveable { mutableStateOf(true) }
         var machineText by rememberSaveable { mutableStateOf("0") }
         var tokenBytes by rememberSaveable { mutableStateOf(32) }
         var encoding by rememberSaveable { mutableStateOf(TokenEncoding.BASE64URL) }
-        var prefix by rememberSaveable { mutableStateOf("") }
+        var prefix by rememberText()
         var nonce by rememberSaveable { mutableStateOf(0) }
         val context = LocalContext.current
 
-        val alphabet = if (alphabetChoice == NanoAlphabet.CUSTOM) customAlphabet.toSet().joinToString("") else alphabetChoice.chars
+        val alphabet = if (alphabetChoice == NanoAlphabet.CUSTOM) nanoAlphabet(customAlphabet) else alphabetChoice.chars
         val machine = machineText.toIntOrNull()?.takeIf { it in 0..1023 }
         val error = when {
-            kind == IdKind.NANOID && alphabet.length < 2 -> "The custom alphabet needs at least 2 different characters."
+            kind == IdKind.NANOID && alphabet.length < 2 -> "The custom alphabet needs at least 2 different characters. Spaces and emoji do not count."
             kind == IdKind.SNOWFLAKE && machine == null -> "Machine ID must be a whole number from 0 to 1023."
             else -> null
         }
         val options = IdOptions(nanoSize, alphabet, if (discordEpoch) DISCORD_EPOCH else TWITTER_EPOCH, machine ?: 0, tokenBytes, encoding, prefix.take(32))
-        // Not saveable on purpose: tokens are secrets and must not reach saved instance state.
-        val output = remember(kind, count, options, nonce) {
-            if (error != null) "" else generateIds(kind, count, options, System.currentTimeMillis(), SecureRandom()).joinToString("\n")
+        val generate = { generateIds(kind, count, options, System.currentTimeMillis(), SecureRandom()).joinToString("\n") }
+        val output = when {
+            error != null -> ""
+            // Tokens, and NanoIDs used as such, are secrets and must not reach saved instance state.
+            kind == IdKind.TOKEN || kind == IdKind.NANOID -> keptSecret(secrets, listOf(kind, count, options, nonce), generate)
+            else -> rememberSaveable(kind, count, options, nonce) { generate() }
         }
 
         SelectField("Type", kind, IdKind.entries.toList(), { kind = it }, optionLabel = { it.label })
@@ -138,15 +154,15 @@ class IdGeneratorTool : Tool {
                 Spacer(Modifier.height(16.dp))
                 Text("Epoch", style = MaterialTheme.typography.titleSmall)
                 Spacer(Modifier.height(8.dp))
-                ChoiceRow(listOf(true, false), discordEpoch, { discordEpoch = it }, { if (it) "Discord" else "Twitter" })
+                SegmentedRow(listOf(true, false), discordEpoch, { discordEpoch = it }) { if (it) "Discord" else "Twitter" }
                 Spacer(Modifier.height(8.dp))
-                SingleLineField(machineText, { machineText = it.filter(Char::isDigit).take(4) }, "Machine ID (0-1023)", isError = machine == null)
+                SingleLineField(machineText, { machineText = it.filter(Char::isDigit).take(4) }, "Machine ID (0-1023)", isError = machine == null, keyboardType = KeyboardType.Number)
             }
             IdKind.TOKEN -> {
                 Spacer(Modifier.height(16.dp))
                 Text("Bytes", style = MaterialTheme.typography.titleSmall)
                 Spacer(Modifier.height(8.dp))
-                ChoiceRow(TOKEN_BYTES, tokenBytes, { tokenBytes = it })
+                SegmentedRow(TOKEN_BYTES, tokenBytes, { tokenBytes = it })
                 Spacer(Modifier.height(8.dp))
                 SelectField("Encoding", encoding, TokenEncoding.entries.toList(), { encoding = it }, optionLabel = { it.label })
                 Spacer(Modifier.height(8.dp))
@@ -157,11 +173,11 @@ class IdGeneratorTool : Tool {
         Spacer(Modifier.height(16.dp))
         Text("How many", style = MaterialTheme.typography.titleSmall)
         Spacer(Modifier.height(8.dp))
-        ChoiceRow(ID_COUNTS, count, { count = it })
+        SegmentedRow(ID_COUNTS, count, { count = it })
         Spacer(Modifier.height(16.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             RegenerateButton("Generate", enabled = error == null) { nonce++ }
-            if (kind == IdKind.TOKEN) SensitiveCopyButton(enabled = output.isNotEmpty()) { copySensitive(context, "token", output) }
+            if (kind == IdKind.TOKEN) SensitiveCopyButton(enabled = output.isNotEmpty()) { copySensitive(context, output) }
         }
         Spacer(Modifier.height(16.dp))
         if (error != null) {

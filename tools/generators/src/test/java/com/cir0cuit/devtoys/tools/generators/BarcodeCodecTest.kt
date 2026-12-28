@@ -1,12 +1,18 @@
 package com.cir0cuit.devtoys.tools.generators
 
 import com.google.zxing.BarcodeFormat
+import com.google.zxing.BinaryBitmap
+import com.google.zxing.MultiFormatReader
+import com.google.zxing.RGBLuminanceSource
+import com.google.zxing.ResultMetadataType
 import com.google.zxing.common.BitMatrix
+import com.google.zxing.common.HybridBinarizer
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.util.Random
 
 class BarcodeCodecTest {
 
@@ -26,14 +32,15 @@ class BarcodeCodecTest {
     }
 
     @Test
-    fun everyFormatRoundTripsItsSample() {
+    fun everyFormatRoundTripsItsExample() {
         val expected = mapOf(
             BarcodeKind.EAN_13 to "5901234123457", BarcodeKind.EAN_8 to "96385074", BarcodeKind.UPC_A to "036000291452",
             BarcodeKind.UPC_E to "01234565", BarcodeKind.CODABAR to "40156",
         )
         for (kind in BarcodeKind.entries) {
-            val hits = roundTrip(kind.sample, kind)
-            assertEquals(kind.name, listOf(ScanHit(kind.format, expected[kind] ?: kind.sample, hits.firstOrNull()?.ecLevel)), hits)
+            val text = kind.example.ifEmpty { "DevToys" }
+            val hits = roundTrip(text, kind)
+            assertEquals(kind.name, listOf(ScanHit(kind.format, expected[kind] ?: text, hits.firstOrNull()?.ecLevel)), hits)
         }
     }
 
@@ -44,8 +51,89 @@ class BarcodeCodecTest {
                 assertEquals("$kind $s", s, roundTrip(s, kind).single().text)
             }
         }
-        for (kind in listOf(BarcodeKind.QR, BarcodeKind.AZTEC)) assertEquals("ok 😀👍", roundTrip("ok 😀👍", kind).single().text)
+        for (kind in listOf(BarcodeKind.QR, BarcodeKind.AZTEC, BarcodeKind.DATA_MATRIX)) assertEquals("ok 😀👍", roundTrip("ok 😀👍", kind).single().text)
         assertTrue(validateBarcodeInput("ok 😀", BarcodeKind.PDF_417)!!.contains("cannot encode emoji"))
+    }
+
+    @Test
+    fun shortAccentedQrTextsAreNotMisread() {
+        for (s in listOf("21°", "£5", "½", "°C", "ÄÖ", "5 µm")) assertEquals(s, roundTrip(s, BarcodeKind.QR).single().text)
+    }
+
+    @Test
+    fun dataMatrixUtf8RoundTripsAtEveryLengthAndShape() {
+        val rng = Random(7)
+        val alphabet = "Łódź日本語abcXYZ0123 €ж"
+        for (length in (1..60) + listOf(120, 249, 250, 251, 400)) {
+            val text = "Ł" + String(CharArray(length) { alphabet[rng.nextInt(alphabet.length)] })
+            for (shape in DmShape.entries) {
+                // The largest rectangle holds 49 data codewords.
+                if (shape == DmShape.RECTANGLE && text.toByteArray().size > 45) continue
+                assertEquals("$shape $text", text, roundTrip(text, BarcodeKind.DATA_MATRIX, BarcodeOptions(dmShape = shape)).single().text)
+            }
+        }
+    }
+
+    private fun symbology(input: String, kind: BarcodeKind, opts: BarcodeOptions): Any? {
+        val img = image(encodeBarcode(input, kind, opts), kind)
+        val result = MultiFormatReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(img.w, img.h, img.px))))
+        return result.resultMetadata[ResultMetadataType.SYMBOLOGY_IDENTIFIER]
+    }
+
+    @Test
+    fun gs1CodesCarryTheGs1SymbologyIdentifier() {
+        // GS1 General Specifications: ]C1 is GS1-128 and ]d2 is GS1 DataMatrix; ]C0 and ]d1 are the plain codes.
+        val gs1 = BarcodeOptions(gs1 = true)
+        val withLot = "010950110153000317261017" + "10ABC-12x"
+        for (s in listOf("0109501101530003", withLot)) {
+            assertEquals("]C1", symbology(s, BarcodeKind.CODE_128, gs1))
+            assertEquals("]C0", symbology(s, BarcodeKind.CODE_128, BarcodeOptions()))
+            assertEquals("]d1", symbology(s, BarcodeKind.DATA_MATRIX, BarcodeOptions()))
+            assertEquals(s, roundTrip(s, BarcodeKind.CODE_128, gs1).single().text)
+            for (shape in DmShape.entries) {
+                val opts = gs1.copy(dmShape = shape)
+                assertEquals("]d2", symbology(s, BarcodeKind.DATA_MATRIX, opts))
+                assertEquals(s, roundTrip(s, BarcodeKind.DATA_MATRIX, opts).single().text)
+            }
+        }
+        val separated = "10ABC123\u001D21987654"
+        assertEquals(separated, roundTrip(separated, BarcodeKind.DATA_MATRIX, gs1).single().text)
+        assertTrue(runCatching { encodeBarcode("10Ł", BarcodeKind.DATA_MATRIX, gs1) }.exceptionOrNull()!!.message!!.contains("ASCII"))
+    }
+
+    @Test
+    fun gs1DataMatrixRoundTripsAtEverySize() {
+        val rng = Random(11)
+        for (length in 1..300 step 7) {
+            val text = "10" + String(CharArray(length) { (if (rng.nextBoolean()) '0' + rng.nextInt(10) else 'A' + rng.nextInt(26)) })
+            assertEquals(text, roundTrip(text, BarcodeKind.DATA_MATRIX, BarcodeOptions(gs1 = true)).single().text)
+        }
+    }
+
+    @Test
+    fun transparentCodesAreReadWithDarkAndLightModules() {
+        for (fg in listOf(black, white, 0xFF1A237E.toInt())) {
+            val img = image(encodeBarcode("clear", BarcodeKind.QR), BarcodeKind.QR, fg = fg, bg = 0)
+            assertEquals("clear", decodeBarcodes(img.px, img.w, img.h).single().text)
+        }
+    }
+
+    @Test
+    fun flattenBlendsByAlpha() {
+        val px = intArrayOf(0, 0xFF102030.toInt(), 0x80000000.toInt())
+        assertEquals(listOf(white, 0xFF102030.toInt(), 0xFF7F7F7F.toInt()), flatten(px, 0xFFFFFF).toList())
+        assertEquals(listOf(black, 0xFF102030.toInt(), black), flatten(px, 0).toList())
+    }
+
+    @Test
+    fun hitsSurvivePacking() {
+        val hits = listOf(
+            ScanHit(BarcodeFormat.QR_CODE, "WIFI:T:WPA;S:a b;P:x\ny 12 ;;", "M"), ScanHit(BarcodeFormat.CODE_128, "", null),
+            ScanHit(BarcodeFormat.PDF_417, "QR_CODE M 3 abc\u0000😀", "2"),
+        )
+        assertEquals(hits, unpackHits(packHits(hits)))
+        assertEquals(listOf(true, false, false), hits.map { it.isSecret })
+        assertTrue(unpackHits("").isEmpty())
     }
 
     @Test
@@ -76,10 +164,22 @@ class BarcodeCodecTest {
     }
 
     @Test
-    fun dataMatrixRectangleAndGs1() {
+    fun textOverTheKeptLimitIsRejectedNotCut() {
+        for (kind in listOf(BarcodeKind.QR, BarcodeKind.AZTEC, BarcodeKind.PDF_417, BarcodeKind.DATA_MATRIX)) {
+            val e = runCatching { encodeBarcode("1".repeat(7100), kind, BarcodeOptions(ec = EcLevel.L)) }.exceptionOrNull()
+            assertTrue("$kind $e", e!!.message!!.startsWith("The content is too long for ${kind.label}."))
+        }
+        assertEquals("Code 128 holds at most 80 characters. You entered 81.", validateBarcodeInput("a".repeat(81), BarcodeKind.CODE_128))
+        assertNull(validateBarcodeInput("a".repeat(80), BarcodeKind.CODE_128))
+        assertEquals("ITF holds at most 80 characters. You entered 82.", validateBarcodeInput("1".repeat(82), BarcodeKind.ITF))
+        val expanded = runCatching { encodeBarcode("a".repeat(60), BarcodeKind.CODE_93) }.exceptionOrNull()
+        assertEquals("The content is too long for Code 93. Shorten it.", expanded!!.message)
+    }
+
+    @Test
+    fun dataMatrixRectangle() {
         val rect = encodeBarcode("hello", BarcodeKind.DATA_MATRIX, BarcodeOptions(dmShape = DmShape.RECTANGLE))
         assertTrue(rect.width > rect.height)
-        assertEquals("0109501101530003", roundTrip("0109501101530003", BarcodeKind.CODE_128, BarcodeOptions(gs1 = true)).single().text)
     }
 
     @Test
@@ -188,5 +288,14 @@ class BarcodeCodecTest {
     fun formatLabels() {
         assertEquals("QR code", formatLabel(BarcodeFormat.QR_CODE))
         assertEquals("GS1 DataBar", formatLabel(BarcodeFormat.RSS_14))
+    }
+
+    @Test
+    fun codesWithPasswordsOrOtpSecretsAreSecret() {
+        fun secret(text: String) = ScanHit(com.google.zxing.BarcodeFormat.QR_CODE, text, null).isSecret
+        assertTrue(secret("WIFI:T:WPA;S:net;P:pass;;"))
+        assertTrue(secret("otpauth://totp/ACME:ada?secret=JBSWY3DPEHPK3PXP"))
+        assertTrue(secret("OTPAUTH-MIGRATION://offline?data=abc"))
+        assertFalse(secret("https://example.com/otpauth://"))
     }
 }

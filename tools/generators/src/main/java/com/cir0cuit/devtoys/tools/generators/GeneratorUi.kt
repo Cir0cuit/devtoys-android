@@ -1,10 +1,7 @@
 package com.cir0cuit.devtoys.tools.generators
 
-import android.content.ClipData
-import android.content.ClipboardManager
-import android.content.Context
-import android.os.PersistableBundle
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -18,33 +15,23 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.designsystem.LocalSlabColor
-
-/** Copies [text] with the IS_SENSITIVE flag so keyboards and clipboard previews hide it (API 33+). */
-internal fun copySensitive(context: Context, label: String, text: String) {
-    val clip = ClipData.newPlainText(label, text)
-    // Value of ClipDescription.EXTRA_IS_SENSITIVE (API 33); older versions ignore it.
-    clip.description.extras = PersistableBundle().apply { putBoolean("android.content.extra.IS_SENSITIVE", true) }
-    context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(clip)
-}
+import com.cir0cuit.devtoys.core.ui.MonoTextField
 
 @Composable
 internal fun SensitiveCopyButton(enabled: Boolean, onClick: () -> Unit) {
@@ -55,19 +42,18 @@ internal fun SensitiveCopyButton(enabled: Boolean, onClick: () -> Unit) {
     }
 }
 
-/** Segmented row for up to four options. */
-@OptIn(ExperimentalMaterial3Api::class)
+/** Two fields side by side, or stacked at large font sizes, where half a row cuts their text. [secondWeight] is the second width relative to the first. */
 @Composable
-internal fun <T> ChoiceRow(options: List<T>, selected: T, onSelect: (T) -> Unit, label: (T) -> String = { it.toString() }) {
-    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-        options.forEachIndexed { i, option ->
-            SegmentedButton(
-                selected = option == selected,
-                onClick = { onSelect(option) },
-                shape = SegmentedButtonDefaults.itemShape(i, options.size),
-                icon = {},
-                label = { Text(label(option), maxLines = 1) }
-            )
+internal fun FieldPair(first: @Composable (Modifier) -> Unit, second: @Composable (Modifier) -> Unit, secondWeight: Float = 1f) {
+    if (LocalDensity.current.fontScale > 1.3f) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            first(Modifier.fillMaxWidth())
+            second(Modifier.fillMaxWidth())
+        }
+    } else {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            first(Modifier.weight(1f))
+            second(Modifier.weight(secondWeight))
         }
     }
 }
@@ -112,16 +98,13 @@ internal fun LabeledValueSlab(rows: List<Pair<String, String>>, modifier: Modifi
     }
 }
 
-/** Single-line mono field for an ID or name. */
+/** Single-line mono field for an ID or name. Line breaks inside a paste become spaces. */
 @Composable
-internal fun SingleLineField(value: String, onValueChange: (String) -> Unit, label: String, modifier: Modifier = Modifier, isError: Boolean = false) {
-    OutlinedTextField(
-        value = value,
-        onValueChange = onValueChange,
-        label = { Text(label) },
-        singleLine = true,
-        isError = isError,
-        textStyle = CodeTextStyle,
-        modifier = modifier.fillMaxWidth()
+internal fun SingleLineField(
+    value: String, onValueChange: (String) -> Unit, label: String, isError: Boolean = false, keyboardType: KeyboardType = KeyboardType.Text
+) {
+    MonoTextField(
+        value, onValueChange, label,
+        maxLines = 1, isError = isError, keyboardType = keyboardType
     )
 }

@@ -86,11 +86,45 @@ class BarcodePayloadsTest {
     }
 
     @Test
+    fun linksGetASchemeOnlyWhenTheyHaveNone() {
+        fun link(s: String) = buildPayload(PayloadType.URL, mapOf("url" to s))
+        assertEquals("https://example.com/?next=https://a.b", link("example.com/?next=https://a.b"))
+        assertEquals("https://example.com:8080/x", link("example.com:8080/x"))
+        for (s in listOf("tel:+31201234567", "MAILTO:a@b.co", "HTTPS://EXAMPLE.COM", "geo:1,2")) assertEquals(s, link(s))
+    }
+
+    @Test
+    fun impossibleEventDatesAreRejected() {
+        for (date in listOf("2026-02-31 18:00", "2026-04-31 09:00", "2026-02-29 09:00")) {
+            assertTrue(date, error(PayloadType.EVENT, mapOf("summary" to "x", "start" to date)).startsWith("Enter the start as"))
+        }
+        assertEquals("", error(PayloadType.EVENT, mapOf("summary" to "x", "start" to "2028-02-29 09:00")))
+    }
+
+    @Test
+    fun allDayEventsKeepTheirDatesInEveryZone() {
+        fun rows(end: String, zone: String) = describeScan(
+            ScanHit(BarcodeFormat.QR_CODE, "BEGIN:VEVENT\nSUMMARY:x\nDTSTART;VALUE=DATE:20261017\n${end}END:VEVENT", null), ZoneId.of(zone)
+        ).rows.toMap()
+        for (zone in listOf("America/New_York", "UTC", "Pacific/Auckland")) {
+            // RFC 5545: DTEND is the day after the last one.
+            val twoDays = rows("DTEND;VALUE=DATE:20261019\n", zone)
+            assertEquals("2026-10-17", twoDays["Starts"])
+            assertEquals("2026-10-18", twoDays["Ends"])
+            assertEquals("2026-10-17", rows("DTEND;VALUE=DATE:20261017\n", zone)["Ends"])
+        }
+    }
+
+    @Test
     fun geoValidatesRanges() {
         assertEquals("geo:52.3731,4.8922", buildPayload(PayloadType.GEO, mapOf("lat" to "52.3731", "lon" to "4.8922")))
         assertTrue(error(PayloadType.GEO, mapOf("lat" to "91", "lon" to "0")).startsWith("Latitude is a number from -90 to 90"))
         assertTrue(error(PayloadType.GEO, mapOf("lat" to "0", "lon" to "east")).startsWith("Longitude is a number"))
         assertEquals("Location", scan("geo:52.3731,4.8922").typeLabel)
+        assertEquals("geo:52.1,-74.006", buildPayload(PayloadType.GEO, mapOf("lat" to "+52.1", "lon" to "-74.006")))
+        for (bad in listOf("5e1", "52.3731f", "0x1p3", "1e-999999999", "NaN", "90.1", "-91")) {
+            assertTrue(bad, error(PayloadType.GEO, mapOf("lat" to bad, "lon" to "4")).startsWith("Latitude is a number"))
+        }
     }
 
     @Test

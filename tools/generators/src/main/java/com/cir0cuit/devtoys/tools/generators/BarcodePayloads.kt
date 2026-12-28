@@ -24,6 +24,7 @@ import java.time.ZoneId
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeParseException
+import java.time.format.ResolverStyle
 
 internal enum class FieldKind { TEXT, MULTILINE, URL, EMAIL, PHONE, DECIMAL, PASSWORD }
 
@@ -75,14 +76,23 @@ private fun escapeVcard(s: String) = s.replace("\\", "\\\\").replace(",", "\\,")
 
 private fun encodeQuery(s: String) = URLEncoder.encode(s, "UTF-8").replace("+", "%20")
 
-private val EVENT_INPUT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")
+private val EVENT_INPUT = DateTimeFormatter.ofPattern("uuuu-MM-dd HH:mm").withResolverStyle(ResolverStyle.STRICT)
 private val ICAL_UTC = DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmss'Z'")
 
 private fun parseLocal(value: String, label: String): LocalDateTime = try {
     LocalDateTime.parse(value.trim(), EVENT_INPUT)
 } catch (e: DateTimeParseException) {
-    throw IllegalArgumentException("Enter $label as year-month-day hour:minute, for example 2026-10-17 18:00.")
+    throw IllegalArgumentException("Enter $label as year-month-day hour:minute, for example 2026-10-17 18:00. The date must exist.")
 }
+
+/** Starts with a scheme: anything before "://", or one that is written without slashes. */
+private val HAS_SCHEME = Regex("^([a-z][a-z0-9+.-]*://|(mailto|tel|sms|smsto|geo):)", RegexOption.IGNORE_CASE)
+
+private val PLAIN_DEGREES = Regex("""[+-]?[0-9]{1,3}(\.[0-9]+)?""")
+
+/** [text] as map apps read it (no plus sign or exponent), or null when it is not a number from -[max] to [max]. */
+private fun degrees(text: String, max: Double): String? =
+    text.takeIf { PLAIN_DEGREES.matches(it) && it.toDouble() in -max..max }?.removePrefix("+")
 
 /** Builds the text a scanner app understands for [type]; throws [IllegalArgumentException] naming the field to fix. */
 internal fun buildPayload(type: PayloadType, f: Map<String, String>, zone: ZoneId = ZoneId.systemDefault()): String {
@@ -92,7 +102,7 @@ internal fun buildPayload(type: PayloadType, f: Map<String, String>, zone: ZoneI
         PayloadType.URL -> {
             val url = v("url")
             require(url.isNotEmpty()) { "Enter a link." }
-            if (url.contains("://") || url.startsWith("mailto:")) url else "https://$url"
+            if (HAS_SCHEME.containsMatchIn(url)) url else "https://$url"
         }
         PayloadType.WIFI -> {
             val ssid = f["ssid"].orEmpty()
@@ -145,11 +155,11 @@ internal fun buildPayload(type: PayloadType, f: Map<String, String>, zone: ZoneI
             "tel:$number"
         }
         PayloadType.GEO -> {
-            val lat = v("lat").toDoubleOrNull()
-            val lon = v("lon").toDoubleOrNull()
-            require(lat != null && lat in -90.0..90.0) { "Latitude is a number from -90 to 90, for example 52.3731." }
-            require(lon != null && lon in -180.0..180.0) { "Longitude is a number from -180 to 180, for example 4.8922." }
-            "geo:${v("lat")},${v("lon")}"
+            val lat = degrees(v("lat"), 90.0)
+            val lon = degrees(v("lon"), 180.0)
+            require(lat != null) { "Latitude is a number from -90 to 90, for example 52.3731." }
+            require(lon != null) { "Longitude is a number from -180 to 180, for example 4.8922." }
+            "geo:$lat,$lon"
         }
         PayloadType.EVENT -> {
             require(v("summary").isNotEmpty()) { "Enter a title for the event." }
@@ -201,13 +211,15 @@ internal fun describeScan(hit: ScanHit, zone: ZoneId = ZoneId.systemDefault()): 
             "Location"
         }
         is CalendarParsedResult -> {
-            fun time(ts: Long, allDay: Boolean): String {
-                val t = Instant.ofEpochMilli(ts).atZone(zone)
-                return if (allDay) LocalDate.from(t).toString() else t.format(EVENT_INPUT)
-            }
+            // ZXing gives all-day dates as midnight UTC.
+            fun day(ts: Long) = LocalDate.from(Instant.ofEpochMilli(ts).atZone(ZoneOffset.UTC))
+            fun time(ts: Long) = Instant.ofEpochMilli(ts).atZone(zone).format(EVENT_INPUT)
+            val start = parsed.startTimestamp
+            val end = parsed.endTimestamp
             row("Title", parsed.summary)
-            if (parsed.startTimestamp >= 0) row("Starts", time(parsed.startTimestamp, parsed.isStartAllDay))
-            if (parsed.endTimestamp >= 0) row("Ends", time(parsed.endTimestamp, parsed.isEndAllDay))
+            if (start >= 0) row("Starts", if (parsed.isStartAllDay) day(start).toString() else time(start))
+            // The end of an all-day event is the day after its last one.
+            if (end >= 0) row("Ends", if (parsed.isStartAllDay || parsed.isEndAllDay) day(end).minusDays(if (end > start) 1 else 0).toString() else time(end))
             row("Location", parsed.location); row("Description", parsed.description)
             "Event"
         }

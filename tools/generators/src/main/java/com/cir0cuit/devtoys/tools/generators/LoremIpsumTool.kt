@@ -75,7 +75,7 @@ class LoremIpsumTool : Tool {
         val output = remember(blocks, format) { blocks?.let { formatLorem(it, format) } }
 
         ToolScaffold(descriptor.title, modifier = modifier) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FieldPair({ m ->
                 OutlinedTextField(
                     value = countText,
                     onValueChange = { countText = it.filter(Char::isDigit).take(6) },
@@ -83,14 +83,15 @@ class LoremIpsumTool : Tool {
                     singleLine = true,
                     isError = count == null,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    modifier = Modifier.weight(1f)
+                    modifier = m
                 )
-                SelectField("Unit", unit, LoremUnit.entries.toList(), { unit = it }, Modifier.weight(1.3f), optionLabel = { it.label })
-            }
+            }, { m ->
+                SelectField("Unit", unit, LoremUnit.entries.toList(), { unit = it }, m, optionLabel = { it.label })
+            }, secondWeight = 1.3f)
             Spacer(Modifier.height(16.dp))
             Text("Output", style = MaterialTheme.typography.titleSmall)
             Spacer(Modifier.height(8.dp))
-            ChoiceRow(LoremFormat.entries.toList(), format, { format = it }, { it.label })
+            SegmentedRow(LoremFormat.entries, format, { format = it }) { it.label }
             Spacer(Modifier.height(8.dp))
             FilterChip(classic, { classic = !classic }, { Text("Start with \"Lorem ipsum\"") })
             Spacer(Modifier.height(8.dp))

@@ -154,11 +154,19 @@ internal fun formatUuid(u: UUID, format: UuidFormat, uppercase: Boolean, hyphens
     }
 }
 
-/** Accepts canonical, braced, URN and 32-hex forms. */
+/** Accepts canonical, braced, URN and 32-hex forms, also when a line wrap left spaces inside. */
 internal fun parseUuid(text: String): UUID? {
-    val s = text.trim().removePrefix("urn:uuid:").removePrefix("{").removeSuffix("}").replace("-", "")
+    val s = text.filterNot(Char::isWhitespace).let { if (it.startsWith("urn:uuid:", ignoreCase = true)) it.drop(9) else it }.removePrefix("{").removeSuffix("}").replace("-", "")
     if (s.length != 32 || !s.all { it.isDigit() || it.lowercaseChar() in 'a'..'f' }) return null
     return UUID(java.lang.Long.parseUnsignedLong(s.substring(0, 16), 16), java.lang.Long.parseUnsignedLong(s.substring(16), 16))
+}
+
+private val UUID_BASE64 = Regex("[A-Za-z0-9+/_-]{22}(==)?")
+
+/** Accepts the 16 bytes in Base64 or Base64url, with or without padding. */
+internal fun parseUuidBase64(text: String): UUID? {
+    if (!UUID_BASE64.matches(text)) return null
+    return bytesToUuid(Base64.getUrlDecoder().decode(text.replace('+', '-').replace('/', '_')))
 }
 
 /** Unix milliseconds embedded in a v1, v6 or v7 UUID, else null. */
@@ -195,6 +203,9 @@ internal fun ulidTimestampMs(text: String): Long? = parseUlid(text)?.shiftRight(
 
 internal const val NANOID_URL = "_-0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
 internal const val NANOID_NO_LOOKALIKES = "346789ABCDEFGHJKLMNPQRTUVWXYabcdefghijkmnpqrtwxyz"
+
+/** The different characters of [text] without whitespace; emoji are left out because half of a surrogate pair is not a character. */
+internal fun nanoAlphabet(text: String): String = text.filterNot { it.isWhitespace() || it.isSurrogate() }.toSet().joinToString("")
 
 /** [Random.nextInt] with a bound is already unbiased (rejection sampling), so no mask is needed. */
 internal fun nanoId(size: Int, alphabet: String, rng: Random): String =
@@ -269,14 +280,15 @@ private fun uuidRows(u: UUID, type: String): List<Pair<String, String>> {
 }
 
 /**
- * Detects the ID type of [input] and returns label/value rows.
+ * Detects the ID type of [input], ignoring the spaces a wrapped ID has inside, and returns label/value rows.
  * Throws [IllegalArgumentException] with a user-facing message when nothing matches.
  */
 internal fun inspectId(input: String): List<Pair<String, String>> {
-    val s = input.trim()
+    val s = input.filterNot(Char::isWhitespace)
     require(s.isNotEmpty()) { "Paste an ID to inspect it." }
     val isHex = s.all { it.isDigit() || it.lowercaseChar() in 'a'..'f' }
     parseUuid(s)?.let { return uuidRows(it, "UUID") }
+    parseUuidBase64(s)?.let { return uuidRows(it, "UUID (Base64)") }
     if (s.length == 24 && isHex) {
         val seconds = s.substring(0, 8).toLong(16)
         return listOf("Type" to "MongoDB ObjectId") + timeRows(seconds * 1000) +
@@ -285,7 +297,7 @@ internal fun inspectId(input: String): List<Pair<String, String>> {
     parseUlid(s)?.let { v ->
         val uuid = bytesToUuid(v.toFixedBytes(16))
         return listOf("Type" to "ULID") + timeRows(v.shiftRight(80).toLong()) +
-            listOf("Randomness" to s.trim().uppercase().substring(10), "As UUID" to uuid.toString())
+            listOf("Randomness" to s.uppercase().substring(10), "As UUID" to uuid.toString())
     }
     parseKsuid(s)?.let { b ->
         val seconds = ByteBuffer.wrap(b).int.toLong() and 0xFFFFFFFFL
@@ -304,6 +316,6 @@ internal fun inspectId(input: String): List<Pair<String, String>> {
         )
     }
     throw IllegalArgumentException(
-        "Not a recognized ID. Paste a UUID (32 hex digits), ULID (26 chars), KSUID (27 chars), ObjectId (24 hex digits) or Snowflake (15-19 digits)."
+        "Not a recognized ID. Paste a UUID (32 hex digits or Base64), ULID (26 chars), KSUID (27 chars), ObjectId (24 hex digits) or Snowflake (15-19 digits)."
     )
 }

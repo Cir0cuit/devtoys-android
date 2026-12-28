@@ -46,6 +46,29 @@ class PasswordModesTest {
     }
 
     @Test
+    fun passwordBitsCountWhatTheRulesAllow() {
+        assertEquals(8 * log2(10.0), passwordBits(8, listOf(PASSWORD_DIGITS)), 1e-9)
+        assertEquals(log2(3_628_800.0), passwordBits(10, listOf(PASSWORD_DIGITS), noRepeat = true), 1e-9) // 10!
+        assertEquals(88.38, passwordBits(26, listOf(PASSWORD_LOWER), noRepeat = true), 0.01) // 26!
+        // 20! / 5!^4 * 26^15 * 10^5
+        assertEquals(120.57, passwordBits(20, allSets, minEach = 5), 0.01)
+        assertEquals(120.57, passwordBits(8, allSets, minEach = 5), 0.01) // raised to 20 characters
+        // 27 strings of 3 over "abc", less 8 without c and 1 without a and b.
+        assertEquals(log2(18.0), passwordBits(3, listOf("ab", "c")), 1e-9)
+        // Permutations of "abc".
+        assertEquals(log2(6.0), passwordBits(3, listOf("ab", "c"), noRepeat = true), 1e-9)
+        assertEquals(0.0, passwordBits(8, emptyList()), 0.0)
+    }
+
+    @Test
+    fun allowedSymbolsAreCleaned() {
+        assertEquals(listOf(PASSWORD_LOWER, "!A?"), passwordSets(false, true, false, "!a A?😀!", false))
+        assertEquals(listOf(PASSWORD_DIGITS), passwordSets(false, false, true, "😀 7", false))
+        assertEquals(listOf("23456789", "#"), passwordSets(false, false, true, "|#", true))
+        assertTrue(passwordSets(false, false, false, null, false).isEmpty())
+    }
+
+    @Test
     fun passphraseShape() {
         val words = listOf("alpha", "bravo", "charlie")
         val p = generatePassphrase(words, 5, ".", capitalize = true, addDigit = true, rng = Random(3))

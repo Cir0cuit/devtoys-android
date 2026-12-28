@@ -145,6 +145,34 @@ class IdCodecsTest {
     }
 
     @Test
+    fun uuidIsReadBackFromBase64AndUppercaseUrn() {
+        // The bytes 12 3e 45 67 ... 00 of this UUID in Base64.
+        val uuid = "123e4567-e89b-12d3-a456-426614174000"
+        for (s in listOf("Ej5FZ+ibEtOkVkJmFBdAAA==", "Ej5FZ+ibEtOkVkJmFBdAAA", "Ej5FZ-ibEtOkVkJmFBdAAA", "URN:UUID:123E4567-E89B-12D3-A456-426614174000")) {
+            assertEquals(s, uuid, inspectId(s).toMap()["Canonical"])
+        }
+        assertNull(parseUuidBase64("Ej5FZ+ibEtOkVkJmFBdAAA="))
+    }
+
+    @Test
+    fun customAlphabetKeepsDistinctWholeCharacters() {
+        assertEquals("abc", nanoAlphabet("abca😀b"))
+        assertEquals("", nanoAlphabet("😀"))
+        assertEquals("abcdefghijkl", nanoAlphabet("abcdef ghijkl"))
+    }
+
+    @Test
+    fun wrappedIdsAreReadWithoutTheirSpaces() {
+        // The UUID of the RFC 9562 URN example and the segmentio/ksuid README example, each broken in two.
+        val uuid = "f81d4fae-7dec-11d0-a765-00a0c91e6bf6"
+        assertEquals(UUID.fromString(uuid), parseUuid("f81d4fae-7dec-11d0- a765-00a0c91e6bf6"))
+        assertEquals(uuid, inspectId("f81d4fae-7dec-11d0- a765-00a0c91e6bf6").toMap()["Canonical"])
+        val ksuid = inspectId("0ujtsYcgvSTl8 PAuAdqWYSMnLOv").toMap()
+        assertEquals("KSUID", ksuid["Type"])
+        assertEquals("b5a1cd34b5f99d1154fb6853345c9735", ksuid["Payload"])
+    }
+
+    @Test
     fun ulidAndUuidViewsAgree() {
         val rows = inspectId("01ARYZ6S41TSV4RRFFQ69G5FAV").toMap()
         assertEquals("01ARYZ6S41TSV4RRFFQ69G5FAV", inspectId(rows.getValue("As UUID")).toMap()["As ULID"])

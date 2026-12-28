@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.designsystem.LocalSlabColor
+import com.cir0cuit.devtoys.core.ui.copySensitive
 import com.cir0cuit.devtoys.core.ui.shareText
 import com.google.zxing.client.result.AddressBookParsedResult
 import com.google.zxing.client.result.CalendarParsedResult
@@ -73,8 +74,8 @@ internal fun ScanResultCard(hit: ScanHit, modifier: Modifier = Modifier) {
     val rows = info.rows + ((if (info.rows.isEmpty()) "Text" else "Raw text") to hit.text)
     Surface(modifier.fillMaxWidth(), color = LocalSlabColor.current, shape = MaterialTheme.shapes.medium) {
         Column(Modifier.padding(vertical = 8.dp)) {
-            Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(info.typeLabel, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+            FlowRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                Text(info.typeLabel, style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(end = 12.dp))
                 val format = formatLabel(hit.format) + (hit.ecLevel?.let { " · EC $it" } ?: "")
                 Text(format, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
@@ -84,7 +85,7 @@ internal fun ScanResultCard(hit: ScanHit, modifier: Modifier = Modifier) {
                         Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         SelectionContainer { Text(value, style = CodeTextStyle) }
                     }
-                    IconButton(onClick = { clipboard.setText(AnnotatedString(value)) }) {
+                    IconButton(onClick = { if (hit.isSecret) copySensitive(context, value) else clipboard.setText(AnnotatedString(value)) }) {
                         Icon(Icons.Default.ContentCopy, contentDescription = "Copy $label", modifier = Modifier.size(20.dp))
                     }
                 }
@@ -116,15 +117,12 @@ private fun startSafely(context: Context, intent: Intent) {
 
 /** Actions for a parsed scan; none of them needs a permission. */
 private fun scanActions(p: ParsedResult): List<Pair<String, (Context) -> Unit>> = when (p) {
-    is URIParsedResult -> listOf("Open link" to { c: Context -> startSafely(c, Intent(Intent.ACTION_VIEW, Uri.parse(p.getURI()))) })
+    is URIParsedResult -> listOf("Open link" to { c: Context -> startSafely(c, Intent(Intent.ACTION_VIEW, Uri.parse(p.getURI()).normalizeScheme())) })
     is WifiParsedResult -> buildList<Pair<String, (Context) -> Unit>> {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && !p.networkEncryption.equals("WEP", true)) {
             add("Join network" to { c: Context -> joinWifi(c, p) })
         }
-        if (!p.password.isNullOrEmpty()) add("Copy password" to { c: Context ->
-            copySensitive(c, "Wi-Fi password", p.password)
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) Toast.makeText(c, "Copied", Toast.LENGTH_SHORT).show()
-        })
+        if (!p.password.isNullOrEmpty()) add("Copy password" to { c: Context -> copySensitive(c, p.password) })
     }
     is AddressBookParsedResult -> listOf("Add contact" to { c: Context ->
         startSafely(c, Intent(ContactsContract.Intents.Insert.ACTION).apply {

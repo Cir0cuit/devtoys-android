@@ -16,11 +16,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.cir0cuit.devtoys.core.ui.SegmentedRow
 import com.cir0cuit.devtoys.core.ui.SelectField
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.rememberText
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
 import com.cir0cuit.devtoys.tools.base.ToolDescriptor
@@ -57,13 +60,16 @@ class UUIDTool : Tool {
     @Composable
     override fun Content(modifier: Modifier) {
         var tab by rememberSaveable { mutableStateOf(0) }
+        val panes = rememberSaveableStateHolder()
         ToolScaffold(title = descriptor.title, modifier = modifier) {
             TabRow(selectedTabIndex = tab) {
                 Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text("Generate") })
                 Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text("Decode") })
             }
             Spacer(Modifier.height(16.dp))
-            if (tab == 0) GeneratePane() else InspectPane("UUID")
+            panes.SaveableStateProvider(tab) {
+                if (tab == 0) GeneratePane() else InspectPane("UUID")
+            }
         }
     }
 
@@ -73,8 +79,8 @@ class UUIDTool : Tool {
         var version by rememberSaveable { mutableStateOf(UuidVersion.V4) }
         var count by rememberSaveable { mutableStateOf(1) }
         var namespaceKey by rememberSaveable { mutableStateOf("DNS") }
-        var customNamespace by rememberSaveable { mutableStateOf("") }
-        var name by rememberSaveable { mutableStateOf("") }
+        var customNamespace by rememberText()
+        var name by rememberText()
         var format by rememberSaveable { mutableStateOf(UuidFormat.STANDARD) }
         var isUppercase by rememberSaveable { mutableStateOf(false) }
         var hyphens by rememberSaveable { mutableStateOf(true) }
@@ -103,12 +109,12 @@ class UUIDTool : Tool {
             Spacer(Modifier.height(16.dp))
             Text("How many", style = MaterialTheme.typography.titleSmall)
             Spacer(Modifier.height(8.dp))
-            ChoiceRow(UUID_COUNTS, count, { count = it })
+            SegmentedRow(UUID_COUNTS, count, { count = it })
         }
         Spacer(Modifier.height(16.dp))
         Text("Format", style = MaterialTheme.typography.titleSmall)
         Spacer(Modifier.height(8.dp))
-        ChoiceRow(UuidFormat.entries.toList(), format, { format = it }, { it.label })
+        SegmentedRow(UuidFormat.entries, format, { format = it }) { it.label }
         Spacer(Modifier.height(8.dp))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (format != UuidFormat.BASE64) {
@@ -135,12 +141,14 @@ class UUIDTool : Tool {
 
 /** Paste-an-ID pane shared by the UUID and ID tools; decoding is cheap, so it runs inline. */
 @Composable
-internal fun InspectPane(what: String) {
-    var input by rememberSaveable { mutableStateOf("") }
+internal fun InspectPane(label: String) {
+    var input by rememberText()
     val result = if (input.isNotBlank()) runCatching { inspectId(input) } else null
-    SingleLineField(input.take(200), { input = it.take(200) }, what, isError = result?.isFailure == true)
+    SingleLineField(input, { input = it }, label, isError = result?.isFailure == true)
     Spacer(Modifier.height(16.dp))
-    if (result != null) {
+    if (result == null) {
+        Text("Recognizes UUID, ULID, KSUID, ObjectId and Snowflake IDs.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+    } else {
         result.onSuccess { LabeledValueSlab(it) }
         result.onFailure { Text(it.message ?: "Not a recognized ID.", color = MaterialTheme.colorScheme.error) }
     }

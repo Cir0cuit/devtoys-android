@@ -17,6 +17,9 @@ import com.cir0cuit.devtoys.tools.base.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.security.SecureRandom
+import kotlin.math.exp
+import kotlin.math.ln
+import kotlin.math.ln1p
 import kotlin.math.log2
 import kotlin.math.pow
 import kotlin.random.asKotlinRandom
@@ -29,6 +32,16 @@ internal const val PASSWORD_LOOKALIKES = "0O1lI|"
 internal const val EFF_WORDLIST_ASSET = "eff_large_wordlist.txt"
 
 /**
+ * Character sets without characters in common, so each one is picked equally often. [symbols] loses whitespace,
+ * emoji (half a surrogate pair is not a character) and whatever another set already has.
+ */
+internal fun passwordSets(upper: Boolean, lower: Boolean, digits: Boolean, symbols: String?, noLookalikes: Boolean): List<String> {
+    val fixed = listOfNotNull(PASSWORD_UPPER.takeIf { upper }, PASSWORD_LOWER.takeIf { lower }, PASSWORD_DIGITS.takeIf { digits })
+    val extra = symbols.orEmpty().toSet().filterNot { c -> c.isWhitespace() || c.isSurrogate() || fixed.any { c in it } }.joinToString("")
+    return (fixed + extra).map { s -> if (noLookalikes) s.filterNot { it in PASSWORD_LOOKALIKES } else s }.filter { it.isNotEmpty() }
+}
+
+/**
  * Returns a password of max(length, sets.size * minEach) characters containing at least [minEach]
  * characters from every set in [sets]. With [noRepeat] no character occurs twice.
  * Returns null when no set is selected or the constraints cannot be met.
@@ -36,9 +49,9 @@ internal const val EFF_WORDLIST_ASSET = "eff_large_wordlist.txt"
 internal fun generatePassword(length: Int, sets: List<String>, rng: java.util.Random, minEach: Int = 1, noRepeat: Boolean = false): String? {
     val sets = sets.filter { it.isNotEmpty() }
     if (sets.isEmpty()) return null
-    val pool = sets.joinToString("").toMutableList()
+    val pool = sets.joinToString("").toSet().toMutableList()
     val len = length.coerceAtLeast(sets.size * minEach)
-    if (noRepeat && len > pool.toSet().size) return null
+    if (noRepeat && len > pool.size) return null
     val result = ArrayList<Char>(len)
     fun take(from: List<Char>): Char? {
         if (from.isEmpty()) return null
@@ -53,6 +66,33 @@ internal fun generatePassword(length: Int, sets: List<String>, rng: java.util.Ra
 }
 
 internal fun entropyBits(symbols: Int, poolSize: Int): Double = if (poolSize < 2) 0.0 else symbols * log2(poolSize.toDouble())
+
+private fun logAdd(a: Double, b: Double): Double {
+    val high = maxOf(a, b)
+    return if (high == Double.NEGATIVE_INFINITY) high else high + ln1p(exp(minOf(a, b) - high))
+}
+
+/**
+ * Bits for one of all passwords that [generatePassword] can return for disjoint [sets]: log2 of the sum, over every
+ * split k1 + k2 + ... of the length with at least [minEach] per set, of the ways to fill and order it.
+ */
+internal fun passwordBits(length: Int, sets: List<String>, minEach: Int = 1, noRepeat: Boolean = false): Double {
+    if (sets.isEmpty()) return 0.0
+    val n = maxOf(length, sets.size * minEach)
+    val lnFactorial = DoubleArray(maxOf(n, sets.maxOf { it.length }) + 1)
+    for (i in 1..lnFactorial.lastIndex) lnFactorial[i] = lnFactorial[i - 1] + ln(i.toDouble())
+    // ways[i] is ln(passwords of i characters from the sets so far / i!).
+    var ways = DoubleArray(n + 1) { if (it == 0) 0.0 else Double.NEGATIVE_INFINITY }
+    for (set in sets) {
+        val next = DoubleArray(n + 1) { Double.NEGATIVE_INFINITY }
+        for (k in minEach..if (noRepeat) minOf(n, set.length) else n) {
+            val picks = if (noRepeat) lnFactorial[set.length] - lnFactorial[set.length - k] else k * ln(set.length.toDouble())
+            for (i in 0..n - k) next[i + k] = logAdd(next[i + k], ways[i] + picks - lnFactorial[k])
+        }
+        ways = next
+    }
+    return ((ways[n] + lnFactorial[n]) / ln(2.0)).coerceAtLeast(0.0)
+}
 
 internal fun strengthLabel(bits: Double): String = when {
     bits < 40 -> "Weak"
@@ -116,7 +156,7 @@ class PasswordGeneratorTool : Tool {
         var includeLower by rememberSaveable { mutableStateOf(true) }
         var includeNumbers by rememberSaveable { mutableStateOf(true) }
         var includeSymbols by rememberSaveable { mutableStateOf(true) }
-        var symbols by rememberSaveable { mutableStateOf(PASSWORD_SYMBOLS) }
+        var symbols by rememberText(PASSWORD_SYMBOLS)
         var noLookalikes by rememberSaveable { mutableStateOf(false) }
         var noRepeat by rememberSaveable { mutableStateOf(false) }
         var minEach by rememberSaveable { mutableStateOf(1) }
@@ -135,33 +175,36 @@ class PasswordGeneratorTool : Tool {
                 context.assets.open(EFF_WORDLIST_ASSET).bufferedReader().useLines(::parseWordlist)
             }
         }
-        val sets = buildList {
-            if (includeUpper) add(PASSWORD_UPPER)
-            if (includeLower) add(PASSWORD_LOWER)
-            if (includeNumbers) add(PASSWORD_DIGITS)
-            if (includeSymbols) add(symbols.toSet().filterNot { it.isWhitespace() }.joinToString(""))
-        }.map { s -> if (noLookalikes) s.filterNot { it in PASSWORD_LOOKALIKES } else s }.filter { it.isNotEmpty() }
-        val poolSize = sets.joinToString("").toSet().size
+        val sets = passwordSets(includeUpper, includeLower, includeNumbers, symbols.takeIf { includeSymbols }, noLookalikes)
+        val minimumLength = sets.size * minEach
 
-        // Not saveable on purpose: the password is not written to saved instance state.
-        val items: List<String>? = remember(mode, length, sets, noRepeat, minEach, wordCount, separator, capitalize, addDigit, pinLength, rejectTrivial, batch, words, nonce) {
-            val rng = SecureRandom()
-            when (mode) {
-                PasswordMode.CHARACTERS -> List(batch) { generatePassword(length, sets, rng, minEach, noRepeat) ?: return@remember null }
-                PasswordMode.PASSPHRASE -> if (words.isEmpty()) return@remember null else List(batch) { generatePassphrase(words, wordCount, separator, capitalize, addDigit, rng) }
-                PasswordMode.PIN -> List(batch) { generatePin(pinLength, rejectTrivial, rng) }
-            }
+        val rng = remember { SecureRandom() }
+        // Kept in memory only: a password is not written to saved instance state.
+        val secrets = rememberSecret()
+        val inputs = listOf(mode, length, sets, noRepeat, minEach, wordCount, separator, capitalize, addDigit, pinLength, rejectTrivial, batch, nonce)
+        val possible = when (mode) {
+            PasswordMode.CHARACTERS -> remember(length, sets, minEach, noRepeat) { generatePassword(length, sets, rng, minEach, noRepeat) != null }
+            PasswordMode.PASSPHRASE -> words.isNotEmpty()
+            PasswordMode.PIN -> true
         }
-        // Copied one per line; shown with a blank line between items so wrapped ones stay apart.
-        val output = items?.joinToString("\n")
+        // One per line, as it is copied; shown with a blank line between items so wrapped ones stay apart.
+        val output = if (!possible) null else keptSecret(secrets, inputs) {
+            List(batch) {
+                when (mode) {
+                    PasswordMode.CHARACTERS -> generatePassword(length, sets, rng, minEach, noRepeat).orEmpty()
+                    PasswordMode.PASSPHRASE -> generatePassphrase(words, wordCount, separator, capitalize, addDigit, rng)
+                    PasswordMode.PIN -> generatePin(pinLength, rejectTrivial, rng)
+                }
+            }.joinToString("\n")
+        }
         val bits = when (mode) {
-            PasswordMode.CHARACTERS -> entropyBits(length.coerceAtLeast(sets.size * minEach), poolSize)
+            PasswordMode.CHARACTERS -> remember(length, sets, minEach, noRepeat) { passwordBits(length, sets, minEach, noRepeat) }
             PasswordMode.PASSPHRASE -> passphraseBits(words.size, wordCount, addDigit)
             PasswordMode.PIN -> entropyBits(pinLength, 10)
         }
 
         ToolScaffold(descriptor.title, modifier = modifier) {
-            ChoiceRow(PasswordMode.entries.toList(), mode, { mode = it }, { it.label })
+            SegmentedRow(PasswordMode.entries, mode, { mode = it }) { it.label }
             Spacer(Modifier.height(16.dp))
             when (mode) {
                 PasswordMode.CHARACTERS -> {
@@ -180,16 +223,28 @@ class PasswordGeneratorTool : Tool {
                     if (includeSymbols) {
                         Spacer(Modifier.height(8.dp))
                         SingleLineField(symbols, { symbols = it.take(64) }, "Allowed symbols")
+                        if (passwordSets(includeUpper, includeLower, includeNumbers, symbols, noLookalikes).size == passwordSets(includeUpper, includeLower, includeNumbers, null, noLookalikes).size) {
+                            Text(
+                                "No usable symbol. Spaces, emoji and characters from the other sets are left out.",
+                                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(top = 4.dp)
+                            )
+                        }
                     }
                     Spacer(Modifier.height(8.dp))
                     SliderSetting("Minimum from each set", minEach, 1..5) { minEach = it }
+                    if (minimumLength > length) {
+                        Text(
+                            "Length raised to $minimumLength to fit $minEach from each of ${sets.size} sets.",
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                 }
                 PasswordMode.PASSPHRASE -> {
                     SliderSetting("Words", wordCount, 4..10) { wordCount = it }
                     Spacer(Modifier.height(8.dp))
                     Text("Separator", style = MaterialTheme.typography.titleSmall)
                     Spacer(Modifier.height(8.dp))
-                    ChoiceRow(SEPARATORS, separator, { separator = it }, { if (it == " ") "Space" else it })
+                    SegmentedRow(SEPARATORS, separator, { separator = it }) { if (it == " ") "Space" else it }
                     Spacer(Modifier.height(8.dp))
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         FilterChip(capitalize, { capitalize = !capitalize }, { Text("Capitalize") })
@@ -205,26 +260,25 @@ class PasswordGeneratorTool : Tool {
             Spacer(Modifier.height(16.dp))
             Text("How many", style = MaterialTheme.typography.titleSmall)
             Spacer(Modifier.height(8.dp))
-            ChoiceRow(BATCH_SIZES, batch, { batch = it })
+            SegmentedRow(BATCH_SIZES, batch, { batch = it })
             Spacer(Modifier.height(16.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 RegenerateButton("Generate", enabled = output != null) { nonce++ }
-                SensitiveCopyButton(enabled = output != null) { output?.let { copySensitive(context, "password", it) } }
+                SensitiveCopyButton(enabled = output != null) { output?.let { copySensitive(context, it) } }
             }
             Spacer(Modifier.height(16.dp))
             when {
                 output != null -> {
                     val label = if (batch == 1) mode.output else "$batch × ${mode.output}"
                     if (mode == PasswordMode.PASSPHRASE) {
-                        PassphrasePanel(items!!, separator, label)
+                        PassphrasePanel(output.split("\n"), separator, label)
                     } else {
-                        OutputPanel(items!!.joinToString("\n\n"), isCopyable = false, label = label)
+                        OutputPanel(output.replace("\n", "\n\n"), isCopyable = false, label = label)
                     }
                     Spacer(Modifier.height(16.dp))
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("${strengthLabel(bits)} · %.0f bits".format(bits), style = MaterialTheme.typography.titleSmall, maxLines = 1, modifier = Modifier.padding(end = 12.dp))
-                        LinearProgressIndicator(progress = { (bits / 128).toFloat().coerceIn(0f, 1f) }, modifier = Modifier.weight(1f))
-                    }
+                    Text("${strengthLabel(bits)} · %.0f bits".format(bits), style = MaterialTheme.typography.titleSmall)
+                    Spacer(Modifier.height(4.dp))
+                    LinearProgressIndicator(progress = { (bits / 128).toFloat().coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
                     Spacer(Modifier.height(4.dp))
                     Text(
                         "${crackTime(bits).replaceFirstChar(Char::uppercase)} to guess at 10 billion guesses per second.",
