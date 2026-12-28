@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.ContentPaste
 import androidx.compose.material3.ButtonDefaults
@@ -22,9 +23,9 @@ import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 
-/** Section header: title on the left, optional Paste and Copy actions on the right. */
+/** Section header: title on the left, optional Paste, Clear and Copy actions on the right. */
 @Composable
-internal fun PaneHeader(title: String, onPaste: ((String) -> Unit)? = null, copyText: String? = null) {
+internal fun PaneHeader(title: String, onPaste: ((String) -> Unit)? = null, onClear: (() -> Unit)? = null, copyText: String? = null) {
     val clipboard = LocalClipboardManager.current
     Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(title, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
@@ -33,6 +34,11 @@ internal fun PaneHeader(title: String, onPaste: ((String) -> Unit)? = null, copy
                 Icon(Icons.Default.ContentPaste, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                 Spacer(Modifier.width(ButtonDefaults.IconSpacing))
                 Text("Paste")
+            }
+        }
+        if (onClear != null) {
+            IconButton(onClick = onClear) {
+                Icon(Icons.Default.Clear, contentDescription = "Clear $title", modifier = Modifier.size(20.dp))
             }
         }
         if (!copyText.isNullOrEmpty()) {

@@ -1,6 +1,8 @@
 package com.cir0cuit.devtoys.tools.text
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -8,7 +10,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
@@ -31,8 +33,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
+import com.cir0cuit.devtoys.core.ui.FitText
 import com.cir0cuit.devtoys.core.ui.MonoTextField
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.rememberText
+import com.cir0cuit.devtoys.tools.base.OnSharedText
+import com.cir0cuit.devtoys.tools.base.ShareKind
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
 import com.cir0cuit.devtoys.tools.base.ToolDescriptor
@@ -50,25 +56,30 @@ internal data class CodePointInfo(
     val suspicious: Boolean
 )
 
-internal class Inspection(val codePoints: IntArray, val suspiciousCount: Int, val scripts: List<String>)
+/** [suspicious] marks each code point; [mixedScripts] are the scripts of the first word that mixes look-alike scripts. */
+internal class Inspection(val codePoints: IntArray, val suspicious: BooleanArray, val scripts: List<String>, val mixedScripts: List<String>) {
+    val suspiciousCount = suspicious.count { it }
+}
 
-private val EMPTY_INSPECTION = Inspection(IntArray(0), 0, emptyList())
+private val EMPTY_INSPECTION = Inspection(IntArray(0), BooleanArray(0), emptyList(), emptyList())
 
 class UnicodeInspectorTool : Tool {
     override val descriptor = ToolDescriptor(
         "unicode-inspector", "Unicode Inspector", "Inspect code points and find hidden characters",
         Icons.Default.Translate, ToolCategory.TEXT,
-        listOf("unicode", "ascii", "table", "code point", "invisible", "zero width", "bidi", "homoglyph", "normalize", "nfc", "utf-8", "character")
+        listOf("unicode", "ascii", "table", "code point", "invisible", "zero width", "bidi", "homoglyph", "normalize", "nfc", "utf-8", "character"),
+        accepts = setOf(ShareKind.TEXT)
     )
 
     @Composable override fun Content(modifier: Modifier) {
         var tab by rememberSaveable { mutableStateOf(0) }
-        var input by rememberSaveable(saver = boundedTextSaver) { mutableStateOf("pay" + Char(0x200B) + "pal " + Char(0x0430) + "pple") }
+        var input by rememberText("pay" + Char(0x200B) + "pal " + Char(0x0430) + "pple")
+        OnSharedText { input = it; tab = 0 }
 
         ToolScaffold(descriptor.title, modifier = modifier, scrollable = false) {
             TabRow(selectedTabIndex = tab) {
                 listOf("Inspect", "Normalize", "ASCII table").forEachIndexed { i, label ->
-                    Tab(selected = tab == i, onClick = { tab = i }, text = { Text(label, maxLines = 1) })
+                    Tab(selected = tab == i, onClick = { tab = i }, text = { FitText(label) })
                 }
             }
             Spacer(Modifier.height(8.dp))
@@ -104,15 +115,17 @@ private fun ColumnScope.InspectPane(input: String, onInput: (String) -> Unit) {
         }
     }
     if (inspection.scripts.size > 1) {
+        val mixed = inspection.mixedScripts.isNotEmpty()
         Text(
-            "Mixed scripts: ${inspection.scripts.joinToString()}. Look-alike letters may differ.",
-            color = MaterialTheme.colorScheme.error,
+            if (mixed) "Mixed scripts in one word: ${inspection.mixedScripts.joinToString()}. Look-alike letters may differ."
+            else "Scripts: ${inspection.scripts.joinToString()}",
+            color = if (mixed) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
             style = MaterialTheme.typography.bodySmall
         )
     }
     Spacer(Modifier.height(8.dp))
     LazyColumn(Modifier.weight(1f).fillMaxWidth()) {
-        items(inspection.codePoints.size) { i -> CodePointRow(codePointInfo(inspection.codePoints[i])) }
+        items(inspection.codePoints.size) { i -> CodePointRow(codePointInfo(inspection.codePoints[i], inspection.suspicious[i])) }
     }
 }
 
@@ -120,7 +133,7 @@ private fun ColumnScope.InspectPane(input: String, onInput: (String) -> Unit) {
 private fun CodePointRow(info: CodePointInfo) {
     val bg = if (info.suspicious) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.background
     Row(Modifier.fillMaxWidth().background(bg).padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(info.glyph, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center, modifier = Modifier.width(48.dp))
+        Text(info.glyph, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center, modifier = Modifier.widthIn(min = 48.dp))
         SelectionContainer(Modifier.weight(1f)) {
             Column {
                 Text("${info.hex}  ${info.name}", style = CodeTextStyle)
@@ -148,13 +161,18 @@ private fun ColumnScope.NormalizePane(input: String, onInput: (String) -> Unit) 
 
 @Composable
 private fun AsciiTable(modifier: Modifier) {
-    LazyColumn(modifier.fillMaxWidth()) {
-        item {
-            Text("Dec  Hex  Oct  Binary   Char", style = CodeTextStyle, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(vertical = 8.dp))
-            HorizontalDivider()
-        }
-        items(128) { cp ->
-            SelectionContainer { Text(asciiRow(cp), style = CodeTextStyle, modifier = Modifier.padding(vertical = 4.dp)) }
+    // The columns only line up unwrapped, so wide rows scroll sideways at large font sizes.
+    Box(modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), propagateMinConstraints = true) {
+        LazyColumn {
+            item {
+                Text(
+                    "Dec  Hex  Oct  Binary   Char", style = CodeTextStyle, softWrap = false,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(vertical = 8.dp)
+                )
+            }
+            items(128) { cp ->
+                SelectionContainer { Text(asciiRow(cp), style = CodeTextStyle, softWrap = false, modifier = Modifier.padding(vertical = 4.dp)) }
+            }
         }
     }
 }
@@ -174,23 +192,120 @@ internal fun asciiRow(cp: Int): String =
     cp.toString().padStart(3) + "  " + Integer.toHexString(cp).uppercase().padStart(2, '0') + "   " +
         Integer.toOctalString(cp).padStart(3, '0') + "  " + Integer.toBinaryString(cp).padStart(7, '0') + "  " + asciiName(cp)
 
-private val INVISIBLE_LETTERS = setOf(0x115F, 0x1160, 0x3164, 0xFFA0)
+private val INVISIBLE_LETTERS = setOf(0x034F, 0x115F, 0x1160, 0x17B4, 0x17B5, 0x2800, 0x3164, 0xFFA0)
 
-/** True for format (zero-width, bidi), separator and control characters other than tab and newlines. */
+private fun isVariationSelector(cp: Int) = cp in 0xFE00..0xFE0F || cp in 0xE0100..0xE01EF || cp in 0x180B..0x180D || cp == 0x180F
+
+/**
+ * True for characters that show nothing or change the direction: format (zero-width, bidi), separator and control
+ * characters other than tab and newlines, variation selectors and blank letters. See [suspiciousFlags] for their context.
+ */
 internal fun isInvisibleOrBidi(cp: Int): Boolean = when (Character.getType(cp)) {
     Character.FORMAT.toInt(), Character.LINE_SEPARATOR.toInt(), Character.PARAGRAPH_SEPARATOR.toInt() -> true
     Character.SPACE_SEPARATOR.toInt() -> cp != 0x20
     Character.CONTROL.toInt() -> cp != 0x09 && cp != 0x0A && cp != 0x0D
-    else -> cp in INVISIBLE_LETTERS
+    else -> cp in INVISIBLE_LETTERS || isVariationSelector(cp)
 }
 
-/** Turns odd spaces into plain spaces and drops the other invisible or bidi characters. */
-internal fun removeInvisible(s: String): String = buildString {
-    s.codePoints().forEach { cp ->
-        when {
-            !isInvisibleOrBidi(cp) -> appendCodePoint(cp)
-            Character.getType(cp) == Character.SPACE_SEPARATOR.toInt() -> append(' ')
-            else -> {}
+/** Scripts whose spelling needs ZWJ and ZWNJ. */
+private val JOINER_SCRIPTS = setOf(
+    Character.UnicodeScript.ARABIC, Character.UnicodeScript.SYRIAC, Character.UnicodeScript.MONGOLIAN, Character.UnicodeScript.DEVANAGARI,
+    Character.UnicodeScript.BENGALI, Character.UnicodeScript.GURMUKHI, Character.UnicodeScript.GUJARATI, Character.UnicodeScript.ORIYA,
+    Character.UnicodeScript.TAMIL, Character.UnicodeScript.TELUGU, Character.UnicodeScript.KANNADA, Character.UnicodeScript.MALAYALAM,
+    Character.UnicodeScript.SINHALA, Character.UnicodeScript.KHMER, Character.UnicodeScript.MYANMAR
+)
+
+private fun isMark(cp: Int) = when (Character.getType(cp)) {
+    Character.NON_SPACING_MARK.toInt(), Character.COMBINING_SPACING_MARK.toInt(), Character.ENCLOSING_MARK.toInt() -> true
+    else -> false
+}
+
+private fun isSymbol(cp: Int) = when (Character.getType(cp)) {
+    Character.OTHER_SYMBOL.toInt(), Character.MATH_SYMBOL.toInt() -> true
+    else -> false
+}
+
+// By range, because emoji newer than the system's Unicode data have no type.
+private fun isEmoji(cp: Int) = cp in 0x1F000..0x1FAFF || cp in 0x2190..0x2BFF && isSymbol(cp)
+
+/** Emoji that are punctuation or letters by type: keycaps # and *, double exclamation marks, wavy dash, information sign. */
+private val OTHER_EMOJI_BASES = setOf(0x23, 0x2A, 0x203C, 0x2049, 0x2139, 0x3030)
+
+private fun isMongolianLetter(cp: Int) = Character.isLetter(cp) && Character.UnicodeScript.of(cp) == Character.UnicodeScript.MONGOLIAN
+
+/** Whether the variation selector [vs] can follow [base]; everything else is a stray or stacked selector. */
+private fun takesSelector(base: Int, vs: Int): Boolean = when (vs) {
+    in 0xE0100..0xE01EF -> Character.isIdeographic(base)
+    in 0x180B..0x180F -> isMongolianLetter(base)
+    else -> isEmoji(base) || isSymbol(base) || Character.isDigit(base) || Character.isIdeographic(base) || base in OTHER_EMOJI_BASES
+}
+
+private const val BLACK_FLAG = 0x1F3F4
+private const val CANCEL_TAG = 0xE007F
+
+/** Number of tag characters after the black flag at [flag] that spell a region flag (England is "gbeng"), or 0. */
+private fun regionTags(cps: IntArray, flag: Int): Int {
+    var end = flag + 1
+    while (end < cps.size && (cps[end] in 0xE0030..0xE0039 || cps[end] in 0xE0061..0xE007A)) end++
+    val letters = end - flag - 1
+    return if (letters in 3..6 && cps.getOrNull(end) == CANCEL_TAG) letters + 1 else 0
+}
+
+private fun isNeededJoiner(cps: IntArray, i: Int): Boolean {
+    val next = cps.getOrNull(i + 1) ?: return false
+    var p = i - 1
+    if (cps[i] == 0x200D && isEmoji(next)) {
+        if (p >= 0 && cps[p] == 0xFE0F) p--
+        // A region flag can be joined too; its tags lead back to the flag.
+        return p >= 0 && (isEmoji(cps[p]) || cps[p] == CANCEL_TAG)
+    }
+    // Arabic vowel signs belong to no script of their own; the letter before them decides.
+    while (p >= 0 && isMark(cps[p]) && Character.UnicodeScript.of(cps[p]) == Character.UnicodeScript.INHERITED) p--
+    fun joins(cp: Int) = (Character.isLetter(cp) || isMark(cp)) && Character.UnicodeScript.of(cp) in JOINER_SCRIPTS
+    return p >= 0 && joins(cps[p]) && joins(next)
+}
+
+/** The Mongolian vowel separator stands between a letter, which may carry a variation selector, and a final vowel. */
+private fun isNeededVowelSeparator(cps: IntArray, i: Int): Boolean {
+    val before = if (i > 1 && isVariationSelector(cps[i - 1])) i - 2 else i - 1
+    return before >= 0 && i + 1 < cps.size && isMongolianLetter(cps[before]) && isMongolianLetter(cps[i + 1])
+}
+
+/** Blank Braille cells next to other Braille are spaces of that text. */
+private fun isInBraille(cps: IntArray, i: Int): Boolean {
+    var before = i
+    while (before >= 0 && cps[before] == 0x2800) before--
+    var after = i
+    while (after < cps.size && cps[after] == 0x2800) after++
+    return cps.getOrNull(before) in 0x2801..0x28FF || cps.getOrNull(after) in 0x2801..0x28FF
+}
+
+/** Marks the invisible and direction-changing characters, except where emoji or the spelling of a language need them. */
+internal fun suspiciousFlags(cps: IntArray): BooleanArray {
+    val flags = BooleanArray(cps.size)
+    var i = 0
+    while (i < cps.size) {
+        val cp = cps[i]
+        flags[i] = isInvisibleOrBidi(cp) && !when {
+            cp == 0x200C || cp == 0x200D -> isNeededJoiner(cps, i)
+            cp == 0x180E -> isNeededVowelSeparator(cps, i)
+            cp == 0x2800 -> isInBraille(cps, i)
+            isVariationSelector(cp) -> i > 0 && takesSelector(cps[i - 1], cp)
+            else -> false
+        }
+        i += if (cp == BLACK_FLAG) 1 + regionTags(cps, i) else 1
+    }
+    return flags
+}
+
+/** Turns odd spaces into plain spaces and drops the other suspicious characters. */
+internal fun removeInvisible(s: String): String {
+    val cps = s.codePoints().toArray()
+    val flags = suspiciousFlags(cps)
+    return buildString {
+        cps.forEachIndexed { i, cp ->
+            if (!flags[i]) appendCodePoint(cp)
+            else if (Character.getType(cp) == Character.SPACE_SEPARATOR.toInt()) append(' ')
         }
     }
 }
@@ -210,25 +325,44 @@ internal fun titleName(s: String): String = s.split('_').joinToString(" ") { w -
     }
 }
 
+/** Scripts that are normally written together, also with Latin (the "highly restrictive" sets of UTS #39). */
+private val COMBINED_SCRIPTS = listOf(
+    setOf(Character.UnicodeScript.LATIN, Character.UnicodeScript.HAN, Character.UnicodeScript.HIRAGANA, Character.UnicodeScript.KATAKANA),
+    setOf(Character.UnicodeScript.LATIN, Character.UnicodeScript.HAN, Character.UnicodeScript.HANGUL),
+    setOf(Character.UnicodeScript.LATIN, Character.UnicodeScript.HAN, Character.UnicodeScript.BOPOMOFO)
+)
+
 internal fun inspect(s: String): Inspection {
     val cps = s.codePoints().toArray()
-    val scripts = cps.asSequence().filter { Character.isLetter(it) }.map { Character.UnicodeScript.of(it) }
-        .filter { it != Character.UnicodeScript.COMMON && it != Character.UnicodeScript.INHERITED }
-        .distinct().map { titleName(it.name) }.toList()
-    return Inspection(cps, cps.count(::isInvisibleOrBidi), scripts)
+    val all = LinkedHashSet<Character.UnicodeScript>()
+    val word = LinkedHashSet<Character.UnicodeScript>()
+    var mixed = emptySet<Character.UnicodeScript>()
+    fun endWord() {
+        if (mixed.isEmpty() && word.size > 1 && COMBINED_SCRIPTS.none { it.containsAll(word) }) mixed = word.toSet()
+        word.clear()
+    }
+    for (cp in cps) {
+        if (Character.isLetter(cp)) {
+            val script = Character.UnicodeScript.of(cp)
+            if (script != Character.UnicodeScript.COMMON && script != Character.UnicodeScript.INHERITED) { all += script; word += script }
+        } else if (!Character.isDigit(cp) && !isMark(cp) && Character.getType(cp) != Character.FORMAT.toInt()) {
+            endWord() // digits, marks and hidden characters do not end a word
+        }
+    }
+    endWord()
+    return Inspection(cps, suspiciousFlags(cps), all.map { titleName(it.name) }, mixed.map { titleName(it.name) })
 }
 
-internal fun codePointInfo(cp: Int): CodePointInfo {
+internal fun codePointInfo(cp: Int, suspicious: Boolean = isInvisibleOrBidi(cp)): CodePointInfo {
     val type = Character.getType(cp)
     val category = CharCategory.entries.firstOrNull { it.value == type }
     val text = String(Character.toChars(cp))
     val utf8 = text.toByteArray(Charsets.UTF_8)
     val hex = Integer.toHexString(cp).uppercase().padStart(4, '0')
-    val suspicious = isInvisibleOrBidi(cp)
     return CodePointInfo(
         glyph = when {
             type == Character.CONTROL.toInt() && cp < 0x20 -> String(Character.toChars(0x2400 + cp)) // Control Pictures block
-            suspicious -> "·"
+            isInvisibleOrBidi(cp) -> "·"
             type == Character.NON_SPACING_MARK.toInt() || type == Character.ENCLOSING_MARK.toInt() -> String(Character.toChars(0x25CC)) + text
             else -> text
         },

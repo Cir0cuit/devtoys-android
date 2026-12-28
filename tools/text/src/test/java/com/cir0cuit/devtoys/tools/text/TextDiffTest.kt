@@ -3,7 +3,10 @@ package com.cir0cuit.devtoys.tools.text
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import org.junit.Assert.fail
 import org.junit.Test
+import kotlin.random.Random
+import java.util.concurrent.CancellationException
 import java.util.Locale
 
 class TextDiffTest {
@@ -112,15 +115,15 @@ class TextDiffTest {
 
     @Test
     fun ignoreOptionsTreatNormalizedLinesAsEqual() {
-        assertEquals("Texts are identical.", diff("Foo\nbar", "foo\nBAR", DiffOptions(ignoreCase = true)))
-        assertEquals("Texts are identical.", diff("  a\nb  ", "a\nb", DiffOptions(trim = true)))
-        assertEquals("Texts are identical.", diff("f(a, b)", "f( a,b )", DiffOptions(ignoreAllSpace = true)))
+        assertEquals("No differences with the current ignore options.", diff("Foo\nbar", "foo\nBAR", DiffOptions(ignoreCase = true)))
+        assertEquals("No differences with the current ignore options.", diff("  a\nb  ", "a\nb", DiffOptions(trim = true)))
+        assertEquals("No differences with the current ignore options.", diff("f(a, b)", "f( a,b )", DiffOptions(ignoreAllSpace = true)))
         assertTrue(diff("a\nb", "A\nb").contains("- a\n"))
     }
 
     @Test
     fun ignoringBlankLinesKeepsOriginalLineNumbers() {
-        assertEquals("Texts are identical.", diff("a\n\nb", "a\nb\n\n", DiffOptions(ignoreBlankLines = true)))
+        assertEquals("No differences with the current ignore options.", diff("a\n\nb", "a\nb\n\n", DiffOptions(ignoreBlankLines = true)))
         val out = diff("a\n\nb\nc", "a\nb\nX", DiffOptions(ignoreBlankLines = true))
         assertTrue(out, out.contains("   3 |    2 |   b\n"))
         assertTrue(out, out.contains("   4 |      | - c\n"))
@@ -156,5 +159,98 @@ class TextDiffTest {
         assertEquals("--- a/text\n+++ b/text\n@@ -0,0 +1,1 @@\n+x\n", unifiedDiff("", "x\n").first)
         assertEquals("", unifiedDiff("same\n", "same\n").first)
         assertEquals("", unifiedDiff("A \n", "a\n", DiffOptions(ignoreCase = true, trim = true)).first)
+    }
+
+    @Test
+    fun differencesOutsideTheLinesAreNotCalledIdentical() {
+        assertEquals("All lines match. Only the line endings differ.", diff("a\r\nb\r\n", "a\nb\n"))
+        assertEquals("No differences with the current ignore options.", unifiedDiffResult("a\nb", "a\nb\n", DiffOptions(trim = true)).text)
+        assertEquals("Texts are identical.", unifiedDiffResult("a\nb", "a\nb", DiffOptions()).text)
+    }
+
+    @Test
+    fun patchKeepsCarriageReturnsAndMarksAMissingFinalLineBreak() {
+        // Expected output of `git diff --no-index` for the same files.
+        val header = "--- a/text\n+++ b/text\n"
+        assertEquals(
+            header + "@@ -1,2 +1,2 @@\n a\n-b\n\\ No newline at end of file\n+c\n\\ No newline at end of file\n",
+            unifiedDiff("a\nb", "a\nc").first
+        )
+        assertEquals(header + "@@ -1,2 +1,2 @@\n a\r\n-b\r\n+c\r\n", unifiedDiff("a\r\nb\r\n", "a\r\nc\r\n").first)
+        assertEquals(header + "@@ -1,1 +1,1 @@\n-b\n\\ No newline at end of file\n+b\n", unifiedDiff("b", "b\n").first)
+    }
+
+    @Test
+    fun patchColoursOnlyTheFirstTwoLinesAsFileHeaders() {
+        val view = unifiedDiffResult("-- drop table\nx\n", "x\n++i;\n", DiffOptions()).view
+        fun colorOf(line: String) = view.spanStyles.first { view.text.substring(it.start, it.end) == line }.item.color
+        val header = colorOf("--- a/text")
+        assertTrue(colorOf("--- drop table") != header)
+        assertTrue(colorOf("+++i;") != header)
+        assertTrue(colorOf("--- drop table") != colorOf("+++i;"))
+    }
+
+    @Test
+    fun characterModeKeepsSurrogatePairsTogether() {
+        val (a, b) = changedRanges("x\uD83D\uDE00", "x\uD83D\uDE01", byChar = true)
+        assertEquals(listOf(1..2), a)
+        assertEquals(listOf(1..2), b)
+    }
+
+    @Test
+    fun entirelyDifferentLargeTextsAreComparedQuickly() {
+        val old = (1..20_000).joinToString("\n") { "old $it" }
+        val new = (1..20_000).joinToString("\n") { "new $it" }
+        val start = System.nanoTime()
+        val result = computeDiff(old, new)
+        assertTrue((System.nanoTime() - start) / 1_000_000 < 5_000)
+        assertEquals("+20000 \u221220000 lines, 1 change", result.summary)
+        assertTrue(result.view.length <= 50_000)
+        assertTrue(result.text.endsWith("+ new 20000\n"))
+    }
+
+    @Test
+    fun inlineHighlightsDoNotHoldUpAFinishedComparison() {
+        val old = (1..2_000).joinToString("\n") { "x$it" }
+        val new = (1..2_000).joinToString("\n") { "$it ".padEnd(3_000, 'y') }
+        val start = System.nanoTime()
+        val result = computeDiff(old, new, DiffOptions(charLevel = true))
+        assertTrue((System.nanoTime() - start) / 1_000_000 < 10_000)
+        assertEquals("+2000 \u22122000 lines, 1 change", result.summary)
+    }
+
+    @Test
+    fun aCancelledComparisonStops() {
+        val lines = (1..2_000).map { "$it" }
+        var steps = 0
+        try {
+            computeDiff(lines.joinToString("\n"), lines.shuffled(Random(1)).joinToString("\n")) { if (++steps == 5) throw CancellationException() }
+            fail("not cancelled")
+        } catch (e: CancellationException) {
+            assertEquals(5, steps)
+        }
+    }
+
+    @Test
+    fun setAsideLinesDoNotChangeWhichLinesMatch() {
+        val random = Random(7)
+        repeat(300) {
+            val a = List(random.nextInt(12)) { "${random.nextInt(6)}" }
+            val b = List(random.nextInt(12)) { "${random.nextInt(3, 9)}" }
+            val changes = diffLines(a, b)
+            // Applying the changes to a gives b.
+            val out = a.toMutableList()
+            changes.asReversed().forEach { c ->
+                repeat(c.oldEnd - c.oldStart) { out.removeAt(c.oldStart) }
+                out.addAll(c.oldStart, b.subList(c.newStart, c.newEnd))
+            }
+            assertEquals(b, out)
+            // As many lines are kept as the longest common subsequence has.
+            val lcs = Array(a.size + 1) { IntArray(b.size + 1) }
+            for (i in a.indices) for (j in b.indices) {
+                lcs[i + 1][j + 1] = if (a[i] == b[j]) lcs[i][j] + 1 else maxOf(lcs[i][j + 1], lcs[i + 1][j])
+            }
+            assertEquals(lcs[a.size][b.size], a.size - changes.sumOf { it.oldEnd - it.oldStart })
+        }
     }
 }

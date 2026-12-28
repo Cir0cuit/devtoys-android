@@ -3,6 +3,8 @@ package com.cir0cuit.devtoys.tools.text
 import com.cir0cuit.devtoys.tools.base.OnSharedText
 import com.cir0cuit.devtoys.tools.base.ShareKind
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -10,19 +12,14 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Sort
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -30,15 +27,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.ui.NumberedTextField
+import com.cir0cuit.devtoys.core.ui.SegmentedRow
 import com.cir0cuit.devtoys.core.ui.SelectField
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.rememberText
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
 import com.cir0cuit.devtoys.tools.base.ToolDescriptor
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.withContext
 import java.util.regex.PatternSyntaxException
+import kotlin.random.Random
 
 // Operation key (saved state, applyLineOperation) to menu label.
 private val operations = listOf(
@@ -68,7 +65,7 @@ private val operations = listOf(
     "Remove BOM" to "Remove BOM"
 )
 
-private val quotes = listOf("" to "None", "'" to "'a'", "\"" to "\"a\"")
+private val quotes = listOf("" to "None", "'" to "'a' (doubles ' inside)", "\"" to "\"a\" (\\\" inside)")
 private val wraps = listOf("" to "None", "()" to "( )", "[]" to "[ ]", "{}" to "{ }")
 
 /** Settings used by some operations; the defaults suit every other operation. */
@@ -81,7 +78,8 @@ internal data class LineOptions(
     val quote: String = "",
     val wrap: String = "",
     val delimiter: String = ",",
-    val tabWidth: Int = 4
+    val tabWidth: Int = 4,
+    val seed: Int = 0
 )
 
 class LineToolsTool : Tool {
@@ -93,34 +91,37 @@ class LineToolsTool : Tool {
         fileTypes = setOf("txt", "log", "text")
     )
 
-    @OptIn(ExperimentalMaterial3Api::class)
+    @OptIn(ExperimentalLayoutApi::class)
     @Composable override fun Content(modifier: Modifier) {
-        var input by rememberSaveable(saver = boundedTextSaver) { mutableStateOf("banana\napple\ncherry\napple") }
+        var input by rememberText("banana\napple\ncherry\napple")
         OnSharedText { input = it }
         var operation by rememberSaveable { mutableStateOf("Sort") }
         val op = operation.takeIf { saved -> operations.any { it.first == saved } } ?: "Sort"
-        var pattern by rememberSaveable { mutableStateOf("") }
+        var pattern by rememberText()
         var regex by rememberSaveable { mutableStateOf(false) }
         var ignoreCase by rememberSaveable { mutableStateOf(false) }
         var invert by rememberSaveable { mutableStateOf(false) }
-        var separator by rememberSaveable { mutableStateOf(", ") }
+        var separator by rememberText(", ")
         var quote by rememberSaveable { mutableStateOf("") }
         var wrap by rememberSaveable { mutableStateOf("") }
-        var delimiter by rememberSaveable { mutableStateOf(",") }
+        var delimiter by rememberText(",")
         var tabWidth by rememberSaveable { mutableStateOf(4) }
-        val options = LineOptions(pattern, regex, ignoreCase, invert, separator, quote, wrap, delimiter, tabWidth)
+        var seed by rememberSaveable { mutableStateOf(Random.nextInt()) }
+        val options = LineOptions(pattern, regex, ignoreCase, invert, separator, quote, wrap, delimiter, tabWidth, seed)
 
-        var result by remember { mutableStateOf<LineResult?>(null) }
-        LaunchedEffect(input, op, options) {
-            if (result != null) delay(200)
-            result = withContext(Dispatchers.Default) { computeLines(input, op, options) }
+        val result by rememberDebounced<LineResult?>(null, input, op, options) {
+            try {
+                if (regex && (op == "Filter" || op == "Split")) regexRunner.run { computeLines(input, op, options) } else computeLines(input, op, options)
+            } catch (e: SlowRegexException) {
+                LineResult("", 0, 0, false, e.message)
+            }
         }
         val output = result?.output.orEmpty()
         val error = result?.error
 
         ToolScaffold(descriptor.title, modifier = modifier, scrollable = false) {
-            PaneHeader("Input", onPaste = { input = it })
-            NumberedTextField(input, { input = it }, modifier = Modifier.weight(1f).fillMaxWidth())
+            PaneHeader("Input", onPaste = { input = it }, onClear = { input = "" }.takeIf { input.isNotEmpty() })
+            NumberedTextField(input, { input = it }, modifier = Modifier.weight(1f).fillMaxWidth(), label = "Input")
             Spacer(Modifier.height(8.dp))
             OptionDropdown("Operation", op, operations, { operation = it }, Modifier.fillMaxWidth())
             when (op) {
@@ -135,23 +136,26 @@ class LineToolsTool : Tool {
                         supportingText = if (error != null) { { Text(error) } } else null,
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
                     )
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         FilterChip(regex, { regex = !regex }, label = { Text("Regex", maxLines = 1) })
                         FilterChip(ignoreCase, { ignoreCase = !ignoreCase }, label = { Text("Ignore case", maxLines = 1) })
                         FilterChip(invert, { invert = !invert }, label = { Text("Invert", maxLines = 1) })
                     }
                 }
-                "Join" -> Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(
-                        value = separator,
-                        onValueChange = { separator = it },
-                        label = { Text("Separator", maxLines = 1) },
-                        singleLine = true,
-                        textStyle = CodeTextStyle,
-                        modifier = Modifier.weight(1f)
-                    )
-                    OptionDropdown("Quote", quote, quotes, { quote = it }, Modifier.weight(1f))
-                    OptionDropdown("Wrap", wrap, wraps, { wrap = it }, Modifier.weight(1f))
+                "Shuffle" -> TextButton(onClick = { seed = Random.nextInt() }) { Text("Shuffle again") }
+                "Join" -> {
+                    Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedTextField(
+                            value = separator,
+                            onValueChange = { separator = it },
+                            label = { Text("Separator", maxLines = 1) },
+                            singleLine = true,
+                            textStyle = CodeTextStyle,
+                            modifier = Modifier.weight(1f)
+                        )
+                        OptionDropdown("Wrap", wrap, wraps, { wrap = it }, Modifier.weight(1f))
+                    }
+                    OptionDropdown("Quote", quote, quotes, { quote = it }, Modifier.fillMaxWidth().padding(top = 8.dp))
                 }
                 "Split" -> Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     OutlinedTextField(
@@ -168,19 +172,11 @@ class LineToolsTool : Tool {
                 }
                 "Tabs To Spaces", "Spaces To Tabs" -> Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text("Tab width", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-                    SingleChoiceSegmentedButtonRow {
-                        listOf(2, 4, 8).forEachIndexed { i, w ->
-                            SegmentedButton(
-                                selected = tabWidth == w,
-                                onClick = { tabWidth = w },
-                                shape = SegmentedButtonDefaults.itemShape(i, 3)
-                            ) { Text("$w") }
-                        }
-                    }
+                    SegmentedRow(listOf(2, 4, 8), tabWidth, { tabWidth = it }, Modifier.weight(2f))
                 }
             }
             PaneHeader(outputTitle(result), copyText = output)
-            NumberedTextField(output, { }, modifier = Modifier.weight(1f).fillMaxWidth(), readOnly = true)
+            NumberedTextField(output, { }, modifier = Modifier.weight(1f).fillMaxWidth(), readOnly = true, label = "Output")
         }
     }
 }
@@ -214,7 +210,13 @@ internal fun computeLines(input: String, operation: String, options: LineOptions
     LineResult(out, countLines(input), countLines(out), operation == "Filter")
 } catch (e: PatternSyntaxException) {
     LineResult("", countLines(input), 0, false, "Invalid regex: ${regexErrorDescription(e)}. Escape special characters such as ( [ . * with \\.")
+} catch (e: StackOverflowError) {
+    LineResult("", countLines(input), 0, false, DEEP_REGEX)
+} catch (e: OutOfMemoryError) {
+    LineResult("", countLines(input), 0, false, RESULT_TOO_LARGE)
 }
+
+internal const val RESULT_TOO_LARGE = "The result is too large for the memory of this device."
 
 /** The parser's description, except for an unclosed '[', which Java and ICU report as an illegal or reversed range. */
 internal fun regexErrorDescription(e: PatternSyntaxException): String =
@@ -243,19 +245,20 @@ private fun hasUnclosedClass(p: String): Boolean {
     return depth > 0
 }
 
+/** The kinds of line break in [s] with their counts, without the kinds that do not occur. */
+internal fun lineBreaks(s: String): List<Pair<String, Int>> {
+    val crlf = (0 until s.length - 1).count { s[it] == '\r' && s[it + 1] == '\n' }
+    return listOf("LF" to s.count { it == '\n' } - crlf, "CRLF" to crlf, "CR" to s.count { it == '\r' } - crlf).filter { it.second > 0 }
+}
+
 /** Number of lines; a final line break ends the last line instead of starting a new one. */
 internal fun countLines(s: String): Int =
-    if (s.isEmpty()) 0 else s.count { it == '\n' } + if (s.endsWith("\n")) 0 else 1
+    if (s.isEmpty()) 0 else lineBreaks(s).sumOf { it.second } + if (s.endsWith("\n") || s.endsWith("\r")) 0 else 1
 
-/** "CRLF", "Mixed line endings" and/or "BOM"; empty for plain LF text without a BOM. */
+/** "CRLF", "CR", "Mixed line endings" and/or "BOM"; empty for plain LF text without a BOM. */
 internal fun describeLineEnding(s: String): String {
-    val crlf = Regex("\r\n").findAll(s).count()
-    val lf = s.count { it == '\n' } - crlf
-    val ending = when {
-        crlf > 0 && lf > 0 -> "Mixed line endings"
-        crlf > 0 -> "CRLF"
-        else -> null
-    }
+    val kinds = lineBreaks(s).map { it.first }
+    val ending = if (kinds.size > 1) "Mixed line endings" else kinds.firstOrNull { it != "LF" }
     return listOfNotNull(ending, "BOM".takeIf { s.startsWith(Char(0xFEFF)) }).joinToString(", ")
 }
 
@@ -283,7 +286,18 @@ internal val naturalOrder = Comparator<String> { a, b ->
 private val LINE_NUMBER = Regex("^\\s*\\d+[.:)|]?[ \\t]+")
 
 /** Resolves \n, \t and \\ escapes typed into a separator field. */
-private fun unescape(s: String) = s.replace("\\n", "\n").replace("\\t", "\t").replace("\\\\", "\\")
+private fun unescape(s: String) = SEPARATOR_ESCAPE.replace(s) {
+    when (it.groupValues[1]) { "n" -> "\n"; "t" -> "\t"; else -> "\\" }
+}
+
+private val SEPARATOR_ESCAPE = Regex("\\\\([nt\\\\])")
+
+/** Puts [quote] around [s]: inner ' is doubled (SQL), inner " and \ get a backslash (JSON and code). */
+private fun quoted(s: String, quote: String) = when (quote) {
+    "'" -> "'" + s.replace("'", "''") + "'"
+    "\"" -> "\"" + s.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
+    else -> s
+}
 
 private fun expandTabs(line: String, width: Int) = buildString {
     line.forEach { c -> if (c == '\t') repeat(width - length % width) { append(' ') } else append(c) }
@@ -297,18 +311,22 @@ private fun leadingSpacesToTabs(line: String, width: Int): String {
 internal fun applyLineOperation(input: String, operation: String, options: LineOptions = LineOptions()): String {
     if (input.isEmpty()) return ""
     when (operation) {
-        "To LF" -> return input.replace("\r\n", "\n")
-        "To CRLF" -> return input.replace("\r\n", "\n").replace("\n", "\r\n")
+        "To LF" -> return input.replace("\r\n", "\n").replace('\r', '\n')
+        "To CRLF" -> return input.replace("\r\n", "\n").replace('\r', '\n').replace("\n", "\r\n")
         "Remove BOM" -> return input.removePrefix(Char(0xFEFF).toString())
     }
+    // A BOM belongs to the file, not to its first line.
+    val bom = if (input.startsWith(Char(0xFEFF))) input.take(1) else ""
+    val body = input.removePrefix(bom)
     val trailing = when {
-        input.endsWith("\r\n") -> "\r\n"
-        input.endsWith("\n") -> "\n"
+        body.endsWith("\r\n") -> "\r\n"
+        body.endsWith("\n") -> "\n"
+        body.endsWith("\r") -> "\r"
         else -> ""
     }
-    val sep = if (input.contains("\r\n")) "\r\n" else "\n"
-    val lines = input.removeSuffix(trailing).lines()
-    fun join(l: List<String>) = if (l.isEmpty()) "" else l.joinToString(sep) + trailing
+    val sep = if ("\r\n" in body) "\r\n" else if ('\r' in body && '\n' !in body) "\r" else "\n"
+    val lines = body.removeSuffix(trailing).lines()
+    fun join(l: List<String>) = if (l.isEmpty()) "" else bom + l.joinToString(sep) + trailing
     return when (operation) {
         "Sort" -> join(lines.sorted())
         "Sort Desc" -> join(lines.sortedDescending())
@@ -316,7 +334,7 @@ internal fun applyLineOperation(input: String, operation: String, options: LineO
         "Sort Ci" -> join(lines.sortedWith(String.CASE_INSENSITIVE_ORDER))
         "Sort Length" -> join(lines.sortedBy { it.length })
         "Reverse" -> join(lines.reversed())
-        "Shuffle" -> join(lines.shuffled())
+        "Shuffle" -> join(lines.shuffled(Random(options.seed)))
         "Dedupe" -> join(lines.distinct())
         "Dedupe Ci" -> join(lines.distinctBy { it.lowercase() })
         "Duplicates" -> join(lines.groupingBy { it }.eachCount().filterValues { it > 1 }.keys.toList())
@@ -329,7 +347,8 @@ internal fun applyLineOperation(input: String, operation: String, options: LineO
         "Filter" -> {
             val matches: (String) -> Boolean = if (options.regex) {
                 val re = if (options.ignoreCase) Regex(options.pattern, RegexOption.IGNORE_CASE) else Regex(options.pattern)
-                re::containsMatchIn
+                val pattern = re.toPattern();
+                { line -> re.containsMatchIn(line) || (searchGaveUp(pattern, line) && throw SlowRegexException(DEEP_REGEX)) }
             } else {
                 { it.contains(options.pattern, options.ignoreCase) }
             }
@@ -339,7 +358,7 @@ internal fun applyLineOperation(input: String, operation: String, options: LineO
             val open = options.wrap.take(1)
             val close = options.wrap.drop(1)
             lines.map { it.trim() }.filter { it.isNotEmpty() }
-                .joinToString(unescape(options.separator), open, close) { options.quote + it + options.quote }
+                .joinToString(unescape(options.separator), open, close) { quoted(it, options.quote) }
         }
         "Split" -> {
             val delimiter = when {
@@ -347,7 +366,12 @@ internal fun applyLineOperation(input: String, operation: String, options: LineO
                 options.regex -> Regex(options.delimiter)
                 else -> Regex(Regex.escape(unescape(options.delimiter)))
             }
-            join(lines.flatMap { delimiter.split(it) }.map { it.trim() }.filter { it.isNotEmpty() })
+            val pattern = delimiter.toPattern()
+            join(lines.flatMap { line ->
+                delimiter.split(line).also {
+                    if (options.regex && searchGaveUp(pattern, line, line.length - it.last().length)) throw SlowRegexException(DEEP_REGEX)
+                }
+            }.map { it.trim() }.filter { it.isNotEmpty() })
         }
         "Remove Blank" -> join(lines.filter { it.isNotBlank() })
         "Trim" -> join(lines.map { it.trim() })

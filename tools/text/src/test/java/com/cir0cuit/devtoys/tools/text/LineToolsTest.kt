@@ -179,4 +179,46 @@ class LineToolsTest {
         assertEquals("CRLF", describeLineEnding("a\r\nb"))
         assertEquals("Mixed line endings, BOM", describeLineEnding("\uFEFFa\r\nb\n"))
     }
+
+    @Test
+    fun bomStaysAtTheStartAndDoesNotBelongToTheFirstLine() {
+        val file = "\uFEFFapple\nbanana\napple"
+        assertEquals("\uFEFFapple\napple\nbanana", applyLineOperation(file, "Sort"))
+        assertEquals("\uFEFFapple\nbanana", applyLineOperation(file, "Dedupe"))
+        assertEquals("\uFEFFapple\napple", applyLineOperation(file, "Filter", LineOptions(pattern = "^apple", regex = true)))
+        assertEquals("", applyLineOperation(file, "Filter", LineOptions(pattern = "zzz")))
+        assertEquals("apple, banana, apple", applyLineOperation(file, "Join"))
+    }
+
+    @Test
+    fun loneCarriageReturnsAreLineBreaks() {
+        assertEquals("a\nb\nc", applyLineOperation("a\rb\rc", "To LF"))
+        assertEquals("a\r\nb\r\nc", applyLineOperation("a\rb\nc", "To CRLF"))
+        assertEquals("b\ra\r", applyLineOperation("a\rb\r", "Reverse"))
+        assertEquals(3, countLines("a\rb\rc"))
+        assertEquals(2, countLines("a\rb\r"))
+        assertEquals("CR", describeLineEnding("a\rb"))
+        assertEquals("Mixed line endings", describeLineEnding("a\rb\n"))
+    }
+
+    @Test
+    fun separatorEscapesAreReadLeftToRight() {
+        assertEquals("a\\nb", applyLineOperation("a\nb", "Join", LineOptions(separator = "\\\\n")))
+        assertEquals("a\nb", applyLineOperation("a\nb", "Join", LineOptions(separator = "\\n")))
+        assertEquals("a\nb", applyLineOperation("a\\nb", "Split", LineOptions(delimiter = "\\\\n")))
+    }
+
+    @Test
+    fun joinEscapesQuotesInsideItems() {
+        assertEquals("('O''Brien', 'Smith')", applyLineOperation("O'Brien\nSmith", "Join", LineOptions(quote = "'", wrap = "()")))
+        assertEquals("[\"5\\\"\", \"a\\\\b\"]", applyLineOperation("5\"\na\\b", "Join", LineOptions(quote = "\"", wrap = "[]")))
+        assertEquals("O'Brien, 5\"", applyLineOperation("O'Brien\n5\"", "Join"))
+    }
+
+    @Test
+    fun shuffleOrderDependsOnlyOnTheSeed() {
+        val text = (1..50).joinToString("\n")
+        assertEquals(applyLineOperation(text, "Shuffle", LineOptions(seed = 1)), applyLineOperation(text, "Shuffle", LineOptions(seed = 1)))
+        assertTrue(applyLineOperation(text, "Shuffle", LineOptions(seed = 1)) != applyLineOperation(text, "Shuffle", LineOptions(seed = 2)))
+    }
 }

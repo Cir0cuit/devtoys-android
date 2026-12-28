@@ -19,9 +19,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.cir0cuit.devtoys.core.ui.FitText
 import com.cir0cuit.devtoys.core.ui.NumberedTextField
 import com.cir0cuit.devtoys.core.ui.SelectField
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.rememberText
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
 import com.cir0cuit.devtoys.tools.base.ToolDescriptor
@@ -50,8 +52,8 @@ class ListCompareTool : Tool {
     @OptIn(ExperimentalLayoutApi::class)
     @Composable override fun Content(modifier: Modifier) {
         var tab by rememberSaveable { mutableStateOf(0) }
-        var listA by rememberSaveable(saver = boundedTextSaver) { mutableStateOf("") }
-        var listB by rememberSaveable(saver = boundedTextSaver) { mutableStateOf("") }
+        var listA by rememberText()
+        var listB by rememberText()
         var ignoreCase by rememberSaveable { mutableStateOf(false) }
         var trim by rememberSaveable { mutableStateOf(true) }
         var skipEmpty by rememberSaveable { mutableStateOf(true) }
@@ -65,19 +67,19 @@ class ListCompareTool : Tool {
         ToolScaffold(descriptor.title, modifier = modifier, scrollable = false) {
             TabRow(selectedTabIndex = tab) {
                 listOf("List A", "List B", "Result").forEachIndexed { i, label ->
-                    Tab(selected = tab == i, onClick = { tab = i }, text = { Text(label, maxLines = 1) })
+                    Tab(selected = tab == i, onClick = { tab = i }, text = { FitText(label) })
                 }
             }
             Spacer(Modifier.height(8.dp))
             val paneModifier = Modifier.weight(1f).fillMaxWidth()
             when (tab) {
                 0 -> {
-                    PaneHeader("List A, one item per line", onPaste = { listA = it })
-                    NumberedTextField(listA, { listA = it }, modifier = paneModifier)
+                    PaneHeader("List A, one item per line", onPaste = { listA = it }, onClear = { listA = "" }.takeIf { listA.isNotEmpty() })
+                    NumberedTextField(listA, { listA = it }, modifier = paneModifier, label = "List A")
                 }
                 1 -> {
-                    PaneHeader("List B, one item per line", onPaste = { listB = it })
-                    NumberedTextField(listB, { listB = it }, modifier = paneModifier)
+                    PaneHeader("List B, one item per line", onPaste = { listB = it }, onClear = { listB = "" }.takeIf { listB.isNotEmpty() })
+                    NumberedTextField(listB, { listB = it }, modifier = paneModifier, label = "List B")
                 }
                 else -> {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -91,7 +93,7 @@ class ListCompareTool : Tool {
                     val result = set.pick(comparison)
                     val text = result.joinToString("\n")
                     PaneHeader(if (result.size == 1) "1 item" else "${result.size} items", copyText = text)
-                    NumberedTextField(text, {}, modifier = paneModifier, readOnly = true)
+                    NumberedTextField(text, {}, modifier = paneModifier, readOnly = true, label = "Result")
                 }
             }
         }

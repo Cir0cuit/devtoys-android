@@ -36,6 +36,8 @@ import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.designsystem.LocalSlabColor
 import com.cir0cuit.devtoys.core.ui.MonoTextField
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.previewOf
+import com.cir0cuit.devtoys.core.ui.rememberText
 import com.cir0cuit.devtoys.core.ui.shareText
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
@@ -46,9 +48,17 @@ import kotlinx.coroutines.withContext
 import java.text.Normalizer
 import java.util.Locale
 
-private val WORD = Regex("\\p{Lu}+(?!\\p{Ll})\\p{N}*|\\p{Lu}?\\p{Ll}+\\p{N}*|\\p{N}+|\\p{L}+\\p{N}*")
-private val WORD_START = Regex("(?<![\\p{L}\\p{N}'])\\p{L}")
-private val SENTENCE_START = Regex("(^|[.!?]\\s+)(\\p{L})")
+// Combining marks (\p{M}) belong to the letter before them.
+private val WORD = Regex(
+    "\\p{Lu}[\\p{Lu}\\p{M}]*(?![\\p{Ll}\\p{M}])\\p{N}*|(?:\\p{Lu}\\p{M}*)?\\p{Ll}[\\p{Ll}\\p{M}]*\\p{N}*|\\p{N}+|\\p{L}[\\p{L}\\p{M}]*\\p{N}*"
+)
+// An apostrophe continues a word only after a letter or digit: don't, but 'hello'.
+private val WORD_START = Regex("(?<![\\p{L}\\p{N}\\p{M}])(?<![\\p{L}\\p{N}\\p{M}]['’])\\p{L}")
+// A sentence starts at the beginning, after . ! ? (closing quotes and brackets may follow only a full stop: "Stop!" he said), after a blank line and at a list item; other line breaks may be wrapped prose.
+private val SENTENCE_START = Regex(
+    "(^\\s*+(?:\\d+[.)][ \\t]+)?|(?:\\.[\"'”’)\\]]*+|[!?])\\s++|\\n[ \\t\\r]*+\\n\\s*+|\\n[ \\t]*+(?:[-*+•–]|\\d+[.)])[ \\t]++)" +
+        "([^\\p{L}\\p{N}\\n]*+)(\\p{L})"
+)
 private val MARKS = Regex("\\p{Mn}+")
 private val NON_SLUG = Regex("[^a-z0-9]+")
 
@@ -59,7 +69,7 @@ private val FOLD = mapOf(
 )
 
 // Kotlin's uppercase()/lowercase() without a locale argument are locale-invariant (Locale.ROOT).
-private fun words(line: String) = WORD.findAll(line).map { it.value.lowercase() }.toList()
+private fun words(line: String) = WORD.findAll(Normalizer.normalize(line, Normalizer.Form.NFC)).map { it.value.lowercase() }.toList()
 private fun String.cap() = replaceFirstChar { it.uppercase() }
 
 /** Removes diacritics and folds common ligatures and special letters to ASCII. */
@@ -79,7 +89,7 @@ internal fun caseConversions(locale: Locale = Locale.ROOT): List<Pair<String, (S
     "Lowercase" to { s: String -> s.lowercase(locale) },
     "Title case" to { s: String -> WORD_START.replace(s.lowercase(locale)) { it.value.uppercase(locale) } },
     "Sentence case" to { s: String ->
-        SENTENCE_START.replace(s.lowercase(locale)) { it.groupValues[1] + it.groupValues[2].uppercase(locale) }
+        SENTENCE_START.replace(s.lowercase(locale)) { it.groupValues[1] + it.groupValues[2] + it.groupValues[3].uppercase(locale) }
     },
     "camelCase" to perLine { w -> w.mapIndexed { i, x -> if (i == 0) x else x.cap() }.joinToString("") },
     "PascalCase" to perLine { w -> w.joinToString("") { it.cap() } },
@@ -146,7 +156,7 @@ class CaseConverterTool : Tool {
 
     @OptIn(ExperimentalFoundationApi::class)
     @Composable override fun Content(modifier: Modifier) {
-        var input by rememberSaveable(saver = boundedTextSaver) { mutableStateOf("The quick brown fox") }
+        var input by rememberText("The quick brown fox")
         OnSharedText { input = it }
         var deviceLocale by rememberSaveable { mutableStateOf(false) }
         val clipboard = LocalClipboardManager.current
@@ -163,7 +173,7 @@ class CaseConverterTool : Tool {
 
         ToolScaffold(descriptor.title, modifier = modifier) {
             PaneHeader("Input", onPaste = { input = it })
-            MonoTextField(input, { input = it }, "Text", minLines = 3)
+            MonoTextField(input, { input = it }, "Text", minLines = 3, pasteButton = false)
             result?.first?.let {
                 Text(
                     "Detected: $it",
@@ -175,7 +185,7 @@ class CaseConverterTool : Tool {
             FilterChip(
                 selected = deviceLocale,
                 onClick = { deviceLocale = !deviceLocale },
-                label = { Text("Use device locale for prose cases", maxLines = 1) }
+                label = { Text("Use device locale for prose cases") }
             )
             Spacer(modifier = Modifier.height(8.dp))
             Surface(color = LocalSlabColor.current, shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth()) {
@@ -195,7 +205,7 @@ class CaseConverterTool : Tool {
                         ) {
                             Column(Modifier.weight(1f)) {
                                 Text(name, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                Text(value.ifEmpty { "–" }, style = CodeTextStyle, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                                Text(previewOf(value, 1_000).ifEmpty { "–" }, style = CodeTextStyle, maxLines = 3, overflow = TextOverflow.Ellipsis)
                             }
                             if (value.isNotEmpty()) {
                                 Icon(

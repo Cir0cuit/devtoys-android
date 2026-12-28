@@ -82,4 +82,33 @@ class CaseConverterTest {
         assertEquals("Sentence case", detectCase("Hello world. Bye now"))
         assertNull(detectCase("   "))
     }
+
+    @Test
+    fun titleCaseHandlesApostrophesAndCombiningMarks() {
+        assertEquals("Don’t Stop", convert("Title case", "don’t stop"))
+        assertEquals("'Hello' World", convert("Title case", "'hello' world"))
+        assertEquals("Re\u0301sume\u0301's", convert("Title case", "re\u0301sume\u0301's"))
+    }
+
+    @Test
+    fun identifierCasesKeepCombiningMarks() {
+        assertEquals("r\u00E9sum\u00E9_file", convert("snake_case", "re\u0301sume\u0301 file"))
+        assertEquals("हिन्दी_पाठ", convert("snake_case", "हिन्दी पाठ"))
+        // x with a tilde has no composed form, so the mark stays separate.
+        assertEquals("ax\u0303_b", convert("snake_case", "ax\u0303B"))
+        assertEquals("ax\u0303_bcd", convert("snake_case", "AX\u0303 bcd"))
+    }
+
+    @Test
+    fun sentenceCaseStartsAfterQuotesBlankLinesAndListMarkers() {
+        assertEquals("  Hello world", convert("Sentence case", "  HELLO WORLD"))
+        assertEquals("\"Hello\" he said", convert("Sentence case", "\"HELLO\" HE SAID"))
+        assertEquals("He said \"stop.\" Then left", convert("Sentence case", "he said \"stop.\" then left"))
+        assertEquals("\"Stop!\" he said.", convert("Sentence case", "\"STOP!\" HE SAID."))
+        assertEquals("He asked (why?) and left", convert("Sentence case", "he asked (why?) and left"))
+        assertEquals("- First item\n- Second item\n1) Third\n2. Fourth", convert("Sentence case", "- FIRST ITEM\n- SECOND ITEM\n1) THIRD\n2. FOURTH"))
+        assertEquals("Heading\n\nText", convert("Sentence case", "HEADING\n\nTEXT"))
+        assertEquals("This is wrapped\nprose here", convert("Sentence case", "this is wrapped\nprose here"))
+        assertEquals("Version 3.5b is out", convert("Sentence case", "version 3.5b is out"))
+    }
 }

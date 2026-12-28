@@ -4,6 +4,7 @@ import android.widget.Toast
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -22,25 +23,19 @@ import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.SwapVert
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -56,9 +51,15 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.designsystem.LocalSlabColor
+import com.cir0cuit.devtoys.core.ui.FitText
+import com.cir0cuit.devtoys.core.ui.LongTextNote
+import com.cir0cuit.devtoys.core.ui.MAX_SHOWN_CHARS
 import com.cir0cuit.devtoys.core.ui.NumberedTextField
+import com.cir0cuit.devtoys.core.ui.SegmentedRow
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.previewOf
 import com.cir0cuit.devtoys.core.ui.rememberFileSaver
+import com.cir0cuit.devtoys.core.ui.rememberText
 import com.cir0cuit.devtoys.core.ui.rememberTextFileOpener
 import com.cir0cuit.devtoys.core.ui.shareText
 import com.cir0cuit.devtoys.tools.base.Tool
@@ -66,39 +67,14 @@ import com.cir0cuit.devtoys.tools.base.ToolCategory
 import com.cir0cuit.devtoys.tools.base.ToolDescriptor
 import com.github.difflib.DiffUtils
 import com.github.difflib.UnifiedDiffUtils
+import com.github.difflib.algorithm.DiffAlgorithmListener
+import com.github.difflib.patch.ChangeDelta
+import com.github.difflib.patch.Chunk
 import com.github.difflib.patch.Patch
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import java.util.Locale
-import java.util.function.BiPredicate
-
-private const val MAX_SAVED_CHARS = 20_000
-private const val MAX_RETAINED_TEXTS = 8
-
-private object RetainedTexts {
-    private var nextId = 0L
-    // Access-ordered so entries that are re-saved or restored stay newest and are evicted last.
-    private val texts = object : LinkedHashMap<Long, String>(16, 0.75f, true) {
-        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<Long, String>?) = size > MAX_RETAINED_TEXTS
-    }
-
-    @Synchronized fun put(text: String): Long {
-        val existing = texts.entries.firstOrNull { it.value === text }?.key
-        if (existing != null) {
-            texts[existing]
-            return existing
-        }
-        return nextId++.also { texts[it] = text }
-    }
-
-    @Synchronized fun get(id: Long): String = texts[id] ?: ""
-}
-
-internal val boundedTextSaver = Saver<MutableState<String>, Any>(
-    save = { if (it.value.length <= MAX_SAVED_CHARS) it.value else RetainedTexts.put(it.value) },
-    restore = { mutableStateOf(if (it is Long) RetainedTexts.get(it) else it as String) }
-)
-
 
 private val diffModes = listOf("Words", "Chars", "Patch")
 
@@ -108,13 +84,13 @@ class TextDiffTool : Tool {
         Icons.Default.Difference, ToolCategory.TEXT, listOf("diff", "compare", "patch", "unified")
     )
 
-    @OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
+    @OptIn(ExperimentalLayoutApi::class)
     @Composable override fun Content(modifier: Modifier) {
         val context = LocalContext.current
         val clipboard = LocalClipboardManager.current
         var tabIndex by rememberSaveable { mutableStateOf(0) }
-        var oldText by rememberSaveable(saver = boundedTextSaver) { mutableStateOf("") }
-        var newText by rememberSaveable(saver = boundedTextSaver) { mutableStateOf("") }
+        var oldText by rememberText()
+        var newText by rememberText()
         var mode by rememberSaveable { mutableStateOf(0) }
         var ignoreCase by rememberSaveable { mutableStateOf(false) }
         var trim by rememberSaveable { mutableStateOf(false) }
@@ -142,38 +118,31 @@ class TextDiffTool : Tool {
         LaunchedEffect(key, tabIndex) {
             if (tabIndex != 2 || ready) return@LaunchedEffect
             result = withContext(Dispatchers.Default) {
-                if (patchMode) unifiedDiffResult(oldText, newText, options) else computeDiff(oldText, newText, options)
+                if (patchMode) unifiedDiffResult(oldText, newText, options) { ensureActive() }
+                else computeDiff(oldText, newText, options) { ensureActive() }
             }
             resultKey = key
         }
 
         ToolScaffold(descriptor.title, modifier = modifier, scrollable = false) {
             TabRow(selectedTabIndex = tabIndex) {
-                Tab(selected = tabIndex == 0, onClick = { tabIndex = 0 }, text = { Text("Old text") })
-                Tab(selected = tabIndex == 1, onClick = { tabIndex = 1 }, text = { Text("New text") })
-                Tab(selected = tabIndex == 2, onClick = { tabIndex = 2 }, text = { Text("Differences") })
+                Tab(selected = tabIndex == 0, onClick = { tabIndex = 0 }, text = { FitText("Old text") })
+                Tab(selected = tabIndex == 1, onClick = { tabIndex = 1 }, text = { FitText("New text") })
+                Tab(selected = tabIndex == 2, onClick = { tabIndex = 2 }, text = { FitText("Differences") })
             }
             Spacer(modifier = Modifier.height(8.dp))
             val paneModifier = Modifier.weight(1f).fillMaxWidth()
             when (tabIndex) {
                 0 -> {
-                    InputHeader("Old text", onPaste = { oldText = it }, onOpen = openOld, onSwap = swap)
-                    NumberedTextField(oldText, { oldText = it }, modifier = paneModifier)
+                    InputHeader("Old text", onPaste = { oldText = it }, onClear = { oldText = "" }.takeIf { oldText.isNotEmpty() }, onOpen = openOld, onSwap = swap)
+                    NumberedTextField(oldText, { oldText = it }, modifier = paneModifier, label = "Old text")
                 }
                 1 -> {
-                    InputHeader("New text", onPaste = { newText = it }, onOpen = openNew, onSwap = swap)
-                    NumberedTextField(newText, { newText = it }, modifier = paneModifier)
+                    InputHeader("New text", onPaste = { newText = it }, onClear = { newText = "" }.takeIf { newText.isNotEmpty() }, onOpen = openNew, onSwap = swap)
+                    NumberedTextField(newText, { newText = it }, modifier = paneModifier, label = "New text")
                 }
                 else -> {
-                    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                        diffModes.forEachIndexed { i, label ->
-                            SegmentedButton(
-                                selected = mode == i,
-                                onClick = { mode = i },
-                                shape = SegmentedButtonDefaults.itemShape(i, diffModes.size)
-                            ) { Text(label, maxLines = 1) }
-                        }
-                    }
+                    SegmentedRow(diffModes.indices.toList(), mode, { mode = it }) { diffModes[it] }
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         FilterChip(ignoreCase, { ignoreCase = !ignoreCase }, label = { Text("Ignore case", maxLines = 1) })
                         FilterChip(trim, { trim = !trim }, label = { Text("Trim lines", maxLines = 1) })
@@ -185,7 +154,7 @@ class TextDiffTool : Tool {
                         )
                     }
                     val shown = result.takeIf { ready }
-                    val text = shown?.view?.text.orEmpty()
+                    val text = shown?.text.orEmpty()
                     Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text(
                             shown?.summary ?: "Differences",
@@ -209,8 +178,11 @@ class TextDiffTool : Tool {
                         }
                     }
                     Surface(modifier = paneModifier, color = LocalSlabColor.current, shape = MaterialTheme.shapes.medium) {
-                        Box(modifier = Modifier.padding(16.dp).horizontalScroll(rememberScrollState()).verticalScroll(rememberScrollState())) {
-                            Text(shown?.view ?: AnnotatedString("Computing…"), style = CodeTextStyle)
+                        Column {
+                            Box(Modifier.weight(1f).padding(16.dp).horizontalScroll(rememberScrollState()).verticalScroll(rememberScrollState())) {
+                                Text(shown?.view ?: AnnotatedString("Computing…"), style = CodeTextStyle)
+                            }
+                            if (shown != null && shown.view.length < text.length) LongTextNote(shown.view.length, text.length)
                         }
                     }
                 }
@@ -219,11 +191,11 @@ class TextDiffTool : Tool {
     }
 }
 
-/** Pane header with Paste, plus Open file and Swap old/new actions. */
+/** Pane header with Paste and Clear, plus Open file and Swap old/new actions. */
 @Composable
-private fun InputHeader(title: String, onPaste: (String) -> Unit, onOpen: () -> Unit, onSwap: () -> Unit) {
+private fun InputHeader(title: String, onPaste: (String) -> Unit, onClear: (() -> Unit)?, onOpen: () -> Unit, onSwap: () -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.weight(1f)) { PaneHeader(title, onPaste = onPaste) }
+        Box(Modifier.weight(1f)) { PaneHeader(title, onPaste = onPaste, onClear = onClear) }
         IconButton(onClick = onOpen) {
             Icon(Icons.Default.FolderOpen, contentDescription = "Open file as ${title.lowercase()}", modifier = Modifier.size(20.dp))
         }
@@ -249,8 +221,21 @@ internal data class DiffOptions(
     }
 }
 
-/** [summary] is null when there is nothing to report (empty input or identical texts). */
-internal data class DiffResult(val view: AnnotatedString, val summary: String?)
+/**
+ * [view] is what fits on screen, [text] the complete result for Copy, Share and Save.
+ * [summary] is null when there is nothing to report (empty input or no differences).
+ */
+internal class DiffResult(val view: AnnotatedString, val summary: String?, val text: String = view.text)
+
+/** Lines [oldStart, oldEnd) were replaced by lines [newStart, newEnd); one of the ranges may be empty. */
+internal data class LineChange(val oldStart: Int, val oldEnd: Int, val newStart: Int, val newEnd: Int)
+
+private class TooManyDifferences : RuntimeException()
+
+private const val MAX_DIFF_MILLIS = 10_000L
+/** Time for the highlights inside lines; the lines left after it are only coloured as a whole. */
+private const val MAX_INLINE_MILLIS = 2_000L
+private const val MAX_SHOWN_LINES = 3_000
 
 private val WHITESPACE = Regex("\\s+")
 private val TOKEN = Regex("[\\p{L}\\p{N}_]+|\\s+|.")
@@ -258,18 +243,75 @@ private const val MAX_INLINE_TOKENS = 4_000
 private val RED = Color(0xFFE53935)
 private val GREEN = Color(0xFF43A047)
 
-private fun summary(patch: Patch<String>): String {
-    val added = patch.deltas.sumOf { it.target.lines.size }
-    val removed = patch.deltas.sumOf { it.source.lines.size }
-    val changes = patch.deltas.size
-    return "+$added −$removed lines, $changes ${if (changes == 1) "change" else "changes"}"
+private fun message(text: String) = DiffResult(AnnotatedString(text), null)
+
+private fun summary(changes: List<LineChange>): String {
+    val added = changes.sumOf { it.newEnd - it.newStart }
+    val removed = changes.sumOf { it.oldEnd - it.oldStart }
+    return "+$added −$removed lines, ${changes.size} ${if (changes.size == 1) "change" else "changes"}"
 }
+
+/** Calls [check] on every step of the diff, so a cancelled run stops, and gives up after [MAX_DIFF_MILLIS]. */
+private inline fun limited(noinline check: () -> Unit, compare: (onStep: () -> Unit) -> DiffResult): DiffResult {
+    val deadline = System.nanoTime() + MAX_DIFF_MILLIS * 1_000_000
+    return try {
+        compare {
+            check()
+            if (System.nanoTime() > deadline) throw TooManyDifferences()
+        }
+    } catch (e: TooManyDifferences) {
+        message("The texts differ in too many places to compare. Compare shorter parts.")
+    } catch (e: OutOfMemoryError) {
+        message("The texts are too large to compare. Compare shorter parts.")
+    }
+}
+
+/**
+ * Myers diff of two line lists. Lines that occur on one side only cannot match, so they are set aside first;
+ * that changes nothing in the result and keeps very different texts fast.
+ */
+internal fun diffLines(a: List<String>, b: List<String>, onStep: () -> Unit = {}): List<LineChange> {
+    val inA = a.toHashSet()
+    val inB = b.toHashSet()
+    val commonA = a.indices.filter { a[it] in inB }
+    val commonB = b.indices.filter { b[it] in inA }
+    val keptA = BooleanArray(a.size).also { kept -> commonA.forEach { kept[it] = true } }
+    val keptB = BooleanArray(b.size).also { kept -> commonB.forEach { kept[it] = true } }
+    val listener = object : DiffAlgorithmListener {
+        override fun diffStart() {}
+        override fun diffStep(value: Int, max: Int) = onStep()
+        override fun diffEnd() {}
+    }
+    DiffUtils.diff(commonA.map { a[it] }, commonB.map { b[it] }, listener).deltas.forEach { d ->
+        repeat(d.source.size()) { keptA[commonA[d.source.position + it]] = false }
+        repeat(d.target.size()) { keptB[commonB[d.target.position + it]] = false }
+    }
+    // The kept lines pair up in order; everything between two pairs is one change.
+    val changes = mutableListOf<LineChange>()
+    var i = 0
+    var j = 0
+    while (i < a.size || j < b.size) {
+        val oldStart = i
+        val newStart = j
+        while (i < a.size && !keptA[i]) i++
+        while (j < b.size && !keptB[j]) j++
+        if (i > oldStart || j > newStart) {
+            changes += LineChange(oldStart, i, newStart, j)
+        } else {
+            i++
+            j++
+        }
+    }
+    return changes
+}
+
+private fun characters(s: String) = s.codePoints().toArray().map { String(Character.toChars(it)) }
 
 /** Character ranges that differ between two lines, compared by word or by character. */
 internal fun changedRanges(a: String, b: String, byChar: Boolean): Pair<List<IntRange>, List<IntRange>> {
-    val ta = if (byChar) a.map { it.toString() } else TOKEN.findAll(a).map { it.value }.toList()
-    val tb = if (byChar) b.map { it.toString() } else TOKEN.findAll(b).map { it.value }.toList()
-    // ponytail: long lines fall back to whole-line highlighting; Myers is O(N*D) per line pair.
+    val ta = if (byChar) characters(a) else TOKEN.findAll(a).map { it.value }.toList()
+    val tb = if (byChar) characters(b) else TOKEN.findAll(b).map { it.value }.toList()
+    // Long lines fall back to whole-line highlighting; Myers is O(N*D) per line pair.
     if (ta.size + tb.size > MAX_INLINE_TOKENS) return emptyList<IntRange>() to emptyList()
     val offA = ta.runningFold(0) { acc, t -> acc + t.length }
     val offB = tb.runningFold(0) { acc, t -> acc + t.length }
@@ -284,22 +326,36 @@ internal fun changedRanges(a: String, b: String, byChar: Boolean): Pair<List<Int
     return ra to rb
 }
 
+/** The part of a result that is laid out on screen: whole lines, up to [MAX_SHOWN_CHARS] characters and [MAX_SHOWN_LINES] lines. */
+private fun shownPart(full: AnnotatedString): AnnotatedString {
+    val limit = previewOf(full.text).length
+    var lines = 0
+    for (i in 0 until limit) {
+        if (full.text[i] == '\n' && ++lines == MAX_SHOWN_LINES) return full.subSequence(0, i + 1)
+    }
+    return if (limit == full.length) full else full.subSequence(0, limit)
+}
+
 internal fun buildDiff(oldText: String, newText: String, options: DiffOptions = DiffOptions()): AnnotatedString =
     computeDiff(oldText, newText, options).view
 
-internal fun computeDiff(oldText: String, newText: String, options: DiffOptions = DiffOptions()): DiffResult {
-    if (oldText.isEmpty() && newText.isEmpty()) return DiffResult(AnnotatedString("Please enter text to compare."), null)
-    return try {
+/** Line diff with context and inline highlights. [check] is called often and may throw to stop the work. */
+internal fun computeDiff(oldText: String, newText: String, options: DiffOptions = DiffOptions(), check: () -> Unit = {}): DiffResult {
+    if (oldText.isEmpty() && newText.isEmpty()) return message("Please enter text to compare.")
+    if (oldText == newText) return message("Texts are identical.")
+    return limited(check) { onStep ->
         val oldAll = oldText.lines()
         val newAll = newText.lines()
         // Indexes of the lines taking part in the comparison; skipped blank lines keep their original numbers.
         val oldIdx = oldAll.indices.filter { !options.ignoreBlankLines || oldAll[it].isNotBlank() }
         val newIdx = newAll.indices.filter { !options.ignoreBlankLines || newAll[it].isNotBlank() }
-        val patch = DiffUtils.diff(oldIdx.map { options.normalize(oldAll[it]) }, newIdx.map { options.normalize(newAll[it]) })
-        if (patch.deltas.isEmpty()) return DiffResult(AnnotatedString("Texts are identical."), null)
+        val changes = diffLines(oldIdx.map { options.normalize(oldAll[it]) }, newIdx.map { options.normalize(newAll[it]) }, onStep)
+        if (changes.isEmpty()) {
+            return message(if (oldAll == newAll) "All lines match. Only the line endings differ." else NONE_WITH_OPTIONS)
+        }
 
-        val view = buildAnnotatedString {
-            val deltas = patch.deltas
+        val inlineDeadline = System.nanoTime() + MAX_INLINE_MILLIS * 1_000_000
+        val full = buildAnnotatedString {
             var printed = 0
             var offset = 0
             fun gap() = withStyle(SpanStyle(color = Color.Gray)) { append(" ... |  ... | \n") }
@@ -311,91 +367,107 @@ internal fun computeDiff(oldText: String, newText: String, options: DiffOptions 
                 }
             }
             fun changed(prefix: String, text: String, color: Color, ranges: List<IntRange>) {
-                withStyle(SpanStyle(color = color, background = color.copy(alpha = 0.13f))) {
-                    append(prefix)
-                    val start = length
-                    append(text)
-                    ranges.forEach { addStyle(SpanStyle(background = color.copy(alpha = 0.4f)), start + it.first, start + it.last + 1) }
-                    append("\n")
-                }
+                val from = length
+                append(prefix)
+                val start = length
+                append(text)
+                append("\n")
+                if (from >= MAX_SHOWN_CHARS) return
+                addStyle(SpanStyle(color = color, background = color.copy(alpha = 0.13f)), from, length)
+                ranges.forEach { addStyle(SpanStyle(background = color.copy(alpha = 0.4f)), start + it.first, start + it.last + 1) }
             }
 
-            deltas.forEachIndexed { index, delta ->
-                val src = delta.source
-                val tgt = delta.target
-                val start = maxOf(printed, src.position - 3)
+            changes.forEachIndexed { index, change ->
+                check()
+                val start = maxOf(printed, change.oldStart - 3)
                 if (start > printed) gap()
-                context(start, src.position)
+                context(start, change.oldStart)
 
-                val oldLines = src.lines.indices.map { oldAll[oldIdx[src.position + it]] }
-                val newLines = tgt.lines.indices.map { newAll[newIdx[tgt.position + it]] }
-                // Inline highlights pair the n-th removed line with the n-th added line.
-                val inline = (0 until minOf(oldLines.size, newLines.size))
-                    .map { changedRanges(oldLines[it], newLines[it], options.charLevel) }
+                val oldLines = (change.oldStart until change.oldEnd).map { oldAll[oldIdx[it]] }
+                val newLines = (change.newStart until change.newEnd).map { newAll[newIdx[it]] }
+                // Inline highlights pair the n-th removed line with the n-th added line; what is not shown needs none.
+                var estimate = length
+                val inline = (0 until minOf(oldLines.size, newLines.size)).asSequence()
+                    .takeWhile { i -> (System.nanoTime() < inlineDeadline && estimate < MAX_SHOWN_CHARS).also { estimate += oldLines[i].length } }
+                    .map { check(); changedRanges(oldLines[it], newLines[it], options.charLevel) }
+                    .toList()
                 oldLines.forEachIndexed { i, line ->
-                    val number = String.format(Locale.ROOT, "%4d | %4s | - ", oldIdx[src.position + i] + 1, "")
+                    val number = String.format(Locale.ROOT, "%4d | %4s | - ", oldIdx[change.oldStart + i] + 1, "")
                     changed(number, line, RED, inline.getOrNull(i)?.first.orEmpty())
                 }
                 newLines.forEachIndexed { i, line ->
-                    val number = String.format(Locale.ROOT, "%4s | %4d | + ", "", newIdx[tgt.position + i] + 1)
+                    val number = String.format(Locale.ROOT, "%4s | %4d | + ", "", newIdx[change.newStart + i] + 1)
                     changed(number, line, GREEN, inline.getOrNull(i)?.second.orEmpty())
                 }
 
-                val after = src.position + src.lines.size
-                offset = tgt.position + tgt.lines.size - after
-                val end = minOf(after + 3, deltas.getOrNull(index + 1)?.source?.position ?: oldIdx.size)
-                context(after, end)
+                offset = change.newEnd - change.oldEnd
+                val end = minOf(change.oldEnd + 3, changes.getOrNull(index + 1)?.oldStart ?: oldIdx.size)
+                context(change.oldEnd, end)
                 printed = end
             }
             if (printed < oldIdx.size) gap()
         }
-        DiffResult(view, summary(patch))
-    } catch (e: Exception) {
-        DiffResult(AnnotatedString("Could not compare the texts: ${e.message}"), null)
+        DiffResult(shownPart(full), summary(changes), full.text)
     }
 }
 
-/** Unified diff (`diff -u`, `git apply` format) over the original lines; blank lines always take part. */
-internal fun unifiedDiff(oldText: String, newText: String, options: DiffOptions = DiffOptions()): Pair<String, Patch<String>> {
-    // A final line break ends the last line; it does not start an empty one.
-    fun split(s: String) = s.lines().let { if (s.isEmpty() || s.endsWith("\n")) it.dropLast(1) else it }
+private const val NONE_WITH_OPTIONS = "No differences with the current ignore options."
+private const val NO_FINAL_BREAK = "\n\\ No newline at end of file"
+
+/**
+ * Unified diff (`diff -u`, `git apply` format) over the original lines; blank lines always take part.
+ * A \r stays part of its line, and a last line without a line break carries the marker git expects after it.
+ */
+internal fun unifiedDiff(
+    oldText: String, newText: String, options: DiffOptions = DiffOptions(), onStep: () -> Unit = {}
+): Pair<String, List<LineChange>> {
+    fun split(s: String): List<String> {
+        val lines = s.split('\n')
+        return if (lines.last().isEmpty()) lines.dropLast(1) else lines.dropLast(1) + (lines.last() + NO_FINAL_BREAK)
+    }
     val a = split(oldText)
     val b = split(newText)
-    val patch = if (options.plain) {
-        DiffUtils.diff(a, b)
+    val changes = if (options.plain) {
+        diffLines(a, b, onStep)
     } else {
-        DiffUtils.diff(a, b, BiPredicate<String, String> { x, y -> options.normalize(x) == options.normalize(y) })
+        diffLines(a.map { options.normalize(it.removeSuffix(NO_FINAL_BREAK)) }, b.map { options.normalize(it.removeSuffix(NO_FINAL_BREAK)) }, onStep)
     }
-    if (patch.deltas.isEmpty()) return "" to patch
+    if (changes.isEmpty()) return "" to changes
+    val patch = Patch<String>()
+    changes.forEach {
+        patch.addDelta(ChangeDelta(Chunk(it.oldStart, a.subList(it.oldStart, it.oldEnd)), Chunk(it.newStart, b.subList(it.newStart, it.newEnd))))
+    }
     // java-diff-utils writes an empty range as "-1,0"; diff and git apply expect the line before it ("-0,0").
     val lines = UnifiedDiffUtils.generateUnifiedDiff("a/text", "b/text", a, patch, 3).map { line ->
         if (!line.startsWith("@@")) line
         else EMPTY_RANGE.replace(line) { "${it.groupValues[1]}${it.groupValues[2].toInt() - 1},0 " }
     }
-    return lines.joinToString("\n", postfix = "\n") to patch
+    return lines.joinToString("\n", postfix = "\n") to changes
 }
 
 private val EMPTY_RANGE = Regex("([-+])(\\d+),0 ")
 
-private fun unifiedDiffResult(oldText: String, newText: String, options: DiffOptions): DiffResult {
-    if (oldText.isEmpty() && newText.isEmpty()) return DiffResult(AnnotatedString("Please enter text to compare."), null)
-    val (text, patch) = try {
-        unifiedDiff(oldText, newText, options)
-    } catch (e: Exception) {
-        return DiffResult(AnnotatedString("Could not compare the texts: ${e.message}"), null)
-    }
-    if (text.isEmpty()) return DiffResult(AnnotatedString("Texts are identical."), null)
-    val view = buildAnnotatedString {
-        text.removeSuffix("\n").split("\n").forEach { line ->
-            val color = when {
-                line.startsWith("+++") || line.startsWith("---") || line.startsWith("@@") -> Color.Gray
-                line.startsWith("+") -> GREEN
-                line.startsWith("-") -> RED
-                else -> null
+internal fun unifiedDiffResult(oldText: String, newText: String, options: DiffOptions, check: () -> Unit = {}): DiffResult {
+    if (oldText.isEmpty() && newText.isEmpty()) return message("Please enter text to compare.")
+    if (oldText == newText) return message("Texts are identical.")
+    return limited(check) { onStep ->
+        val (text, changes) = unifiedDiff(oldText, newText, options, onStep)
+        if (changes.isEmpty()) return message(NONE_WITH_OPTIONS)
+        val full = buildAnnotatedString {
+            text.removeSuffix("\n").split("\n").forEachIndexed { i, line ->
+                val color = when {
+                    // Only the first two lines are file headers: a removed "-- x" also starts with "---".
+                    i < 2 || line.startsWith("@@") || line.startsWith("\\") -> Color.Gray
+                    line.startsWith("+") -> GREEN
+                    line.startsWith("-") -> RED
+                    else -> null
+                }
+                // Like git, show a carriage return only where a line changed.
+                val shown = line.replace('\r', if (color == GREEN || color == RED) '␍' else ' ')
+                if (color != null && length < MAX_SHOWN_CHARS) withStyle(SpanStyle(color = color)) { append(shown) } else append(shown)
+                append("\n")
             }
-            if (color != null) withStyle(SpanStyle(color = color)) { append(line) } else append(line)
-            append("\n")
         }
+        DiffResult(shownPart(full), summary(changes), text)
     }
-    return DiffResult(view, summary(patch))
 }

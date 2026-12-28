@@ -24,6 +24,8 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.designsystem.LocalSlabColor
+import com.cir0cuit.devtoys.core.ui.LongTextNote
+import com.cir0cuit.devtoys.core.ui.previewOf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -34,7 +36,7 @@ import kotlinx.coroutines.withContext
  * tool opened with saved input shows its result at once.
  */
 @Composable
-internal fun <T> rememberDebounced(initial: T, vararg keys: Any?, compute: () -> T): State<T> {
+internal fun <T> rememberDebounced(initial: T, vararg keys: Any?, compute: suspend () -> T): State<T> {
     val computed = remember { booleanArrayOf(false) }
     return produceState(initial, *keys) {
         if (computed[0]) delay(200)
@@ -43,6 +45,8 @@ internal fun <T> rememberDebounced(initial: T, vararg keys: Any?, compute: () ->
     }
 }
 
+private const val MAX_ROW_CHARS = 10_000
+
 /** One recessed slab of label-over-value rows, each value selectable and copyable. */
 @Composable
 internal fun ValueRowsSlab(rows: List<Pair<String, String>>, modifier: Modifier = Modifier) {
@@ -50,10 +54,12 @@ internal fun ValueRowsSlab(rows: List<Pair<String, String>>, modifier: Modifier 
     Surface(modifier.fillMaxWidth(), color = LocalSlabColor.current, shape = MaterialTheme.shapes.medium) {
         Column(Modifier.padding(vertical = 8.dp)) {
             rows.forEach { (label, value) ->
+                val shown = remember(value) { previewOf(value, MAX_ROW_CHARS) }
                 Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f).padding(vertical = 6.dp)) {
                         Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        SelectionContainer { Text(value, style = CodeTextStyle) }
+                        SelectionContainer { Text(shown, style = CodeTextStyle) }
+                        if (shown.length < value.length) LongTextNote(shown.length, value.length)
                     }
                     IconButton(onClick = { clipboard.setText(AnnotatedString(value)) }) {
                         Icon(Icons.Default.ContentCopy, contentDescription = "Copy $label", modifier = Modifier.size(20.dp))

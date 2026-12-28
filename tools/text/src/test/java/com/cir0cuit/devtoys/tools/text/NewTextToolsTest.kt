@@ -7,6 +7,12 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.atomic.AtomicInteger
 
 class StringEscapeTest {
     private val sample = "Say \"hi\"\n\tto caf" + Char(0xE9) + " \\ $5 'quoted' " + String(Character.toChars(0x1F600)) + Char(1)
@@ -57,6 +63,30 @@ class StringEscapeTest {
         assertFails { unescapeString("\"a\"b\"", EscapeFormat.CSV) }
     }
 
+    @Test fun octalEscapes() {
+        val esc = Char(27).toString()
+        listOf(EscapeFormat.JAVA, EscapeFormat.PYTHON, EscapeFormat.JAVASCRIPT).forEach { f ->
+            assertEquals(esc + "[31mred", unescapeString("\\033[31mred", f))
+            assertEquals("A", unescapeString("\\101", f))
+            assertEquals(Char(0) + "x", unescapeString("\\0x", f))
+        }
+        // JLS 3.10.7: three digits only when the first is 0 to 3.
+        assertEquals("'7", unescapeString("\\477", EscapeFormat.JAVA))
+        assertEquals(Char(0xFF).toString(), unescapeString("\\377", EscapeFormat.JAVA))
+        assertEquals(Char(0) + "33", unescapeString("\\033", EscapeFormat.KOTLIN))
+        assertFails { unescapeString("\\101", EscapeFormat.JSON) }
+    }
+
+    @Test fun shellLineContinuationAndTrailingBackslash() {
+        assertEquals("abcdef", unescapeString("abc\\\ndef", EscapeFormat.SHELL))
+        assertEquals("abcdef", unescapeString("\"abc\\\ndef\"", EscapeFormat.SHELL))
+        assertEquals("abc\\\ndef", unescapeString("'abc\\\ndef'", EscapeFormat.SHELL))
+        assertEquals("a ", unescapeString("a\\ ", EscapeFormat.SHELL))
+        assertEquals("a\\", unescapeString("a\\\\ ", EscapeFormat.SHELL))
+        assertEquals("abc", unescapeString(" 'abc' ", EscapeFormat.SHELL))
+        assertFails { unescapeString("a\\", EscapeFormat.SHELL) }
+    }
+
     private fun assertFails(block: () -> Unit) {
         try { block(); fail() } catch (e: IllegalArgumentException) {}
     }
@@ -81,6 +111,18 @@ class TextStatsTest {
         assertNull(s.latin1Bytes)
         assertEquals(1, computeTextStats("caf" + Char(0xE9)).words)
         assertEquals(4, computeTextStats("caf" + Char(0xE9)).latin1Bytes)
+    }
+
+    @Test fun lettersOutsideTheBasicPlane() {
+        val styled = listOf(0x1D4D7, 0x1D4EE).joinToString("") { String(Character.toChars(it)) } // mathematical script "He"
+        assertEquals(2, computeTextStats("$styled $styled").words)
+        assertEquals(2, computeTextStats("\uD83D\uDE00\uD83D\uDE00\na").longestLine)
+    }
+
+    @Test fun wrappedLinesAreOneSentence() {
+        assertEquals(1, computeTextStats("This is a hard\nwrapped sentence.").sentences)
+        assertEquals(1, computeTextStats("This is a hard\r\nwrapped sentence.").sentences)
+        assertEquals(2, computeTextStats("First sentence.\nSecond sentence.").sentences)
     }
 
     @Test fun emptyAndMixed() {
@@ -113,6 +155,65 @@ class UnicodeInspectorTest {
         val inspection = inspect(s)
         assertEquals(3, inspection.suspiciousCount)
         assertEquals(listOf("Latin", "Cyrillic"), inspection.scripts)
+    }
+
+    private fun text(vararg cps: Int) = String(cps, 0, cps.size)
+    private fun flagged(vararg cps: Int) = suspiciousFlags(cps).count { it }
+
+    @Test fun flagsHiddenVariationSelectorsAndBlanks() {
+        assertEquals(2, flagged('a'.code, 0xE0100, 0xE01EF))
+        assertEquals(1, flagged('a'.code, 0x034F, 'b'.code))
+        assertEquals(1, flagged('a'.code, 0x2800, 'b'.code))
+        assertEquals(1, flagged('a'.code, 0xFE0F))
+        assertEquals(1, flagged(0x2764, 0xFE0F, 0xFE0F))
+        assertEquals("ab", removeInvisible(text('a'.code, 0xE0100, 0xE0101, 'b'.code)))
+    }
+
+    @Test fun keepsSelectorsWhereTheyBelong() {
+        assertEquals(0, flagged(0x2764, 0xFE0F)) // red heart
+        assertEquals(0, flagged('1'.code, 0xFE0F, 0x20E3)) // keycap
+        assertEquals(0, flagged(0x845B, 0xE0100)) // Japanese name variant
+        assertEquals(0, flagged(0x182D, 0x180B)) // Mongolian letter
+        assertEquals(0, flagged(0x2813, 0x2800, 0x2801)) // Braille words
+    }
+
+    @Test fun keepsJoinersThatEmojiAndLanguagesNeed() {
+        val family = intArrayOf(0x1F468, 0x200D, 0x1F469, 0x200D, 0x1F467)
+        assertEquals(1, flagged(*family, 0x200B))
+        assertEquals(text(*family), removeInvisible(text(*family, 0x200B)))
+        assertEquals(0, flagged(0x1F3C3, 0x1F3FD, 0x200D, 0x2640, 0xFE0F)) // woman running, medium skin
+        assertEquals(0, flagged(0x1F441, 0xFE0F, 0x200D, 0x1F5E8, 0xFE0F)) // eye in speech bubble
+        assertEquals(0, flagged(0x0645, 0x06CC, 0x200C, 0x062E, 0x0648, 0x0627, 0x0647, 0x0645)) // Persian "mikhaham"
+        assertEquals(0, flagged(0x0915, 0x094D, 0x200D, 0x0937)) // Devanagari half form
+        assertEquals(1, flagged('a'.code, 0x200D, 'b'.code))
+        assertEquals(1, flagged('a'.code, 0x200C, 'b'.code))
+    }
+
+    @Test fun keepsTheVowelSeparatorOnlyInsideMongolianWords() {
+        assertEquals(0, flagged(0x182A, 0x180E, 0x1820)) // Unicode core specification, Mongolian: separates the final a or e
+        assertEquals(0, flagged(0x182D, 0x180B, 0x180E, 0x1820))
+        assertEquals(1, flagged('a'.code, 0x180E, 'b'.code))
+        assertEquals(1, flagged(0x182A, 0x180E))
+        assertEquals(1, flagged(0x180E, 0x1820))
+    }
+
+    @Test fun keepsRegionFlagsButNotHiddenTagText() {
+        val england = intArrayOf(0x1F3F4, 0xE0067, 0xE0062, 0xE0065, 0xE006E, 0xE0067, 0xE007F)
+        assertEquals(0, flagged(*england))
+        assertEquals(6, flagged(*england.copyOf(6), 0xE0061)) // no cancel tag
+        assertEquals(9, flagged(0x1F3F4, *IntArray(8) { 0xE0061 }, 0xE007F)) // too long
+        assertEquals(1, flagged('a'.code, 0xE0061))
+    }
+
+    @Test fun mixedScriptsAreJudgedPerWord() {
+        val cyrillicA = Char(0x0430)
+        assertTrue(inspect("日本語のテキスト").mixedScripts.isEmpty())
+        assertTrue(inspect("Tシャツ").mixedScripts.isEmpty())
+        val separate = inspect("hello Москва")
+        assertTrue(separate.mixedScripts.isEmpty())
+        assertEquals(listOf("Latin", "Cyrillic"), separate.scripts)
+        assertEquals(listOf("Cyrillic", "Latin"), inspect("an ${cyrillicA}pple").mixedScripts)
+        assertEquals(listOf("Latin", "Cyrillic"), inspect("p" + Char(0x200B) + cyrillicA).mixedScripts)
     }
 
     @Test fun asciiTable() {
@@ -172,6 +273,36 @@ class FindReplaceTest {
         assertTrue(r.highlights.isEmpty())
     }
 
+    @Test fun replacementEscapes() {
+        val regex = ReplaceOptions(regex = true)
+        assertEquals("a\nb", findAndReplace("a,b", ",", "\\n", regex).text)
+        assertEquals("a\tb", findAndReplace("a,b", ",", "\\t", regex).text)
+        assertEquals("a\\nb", findAndReplace("a,b", ",", "\\\\n", regex).text)
+        assertEquals("a\$b", findAndReplace("a,b", ",", "\\$", regex).text)
+        assertEquals("a\\nb", findAndReplace("a,b", ",", "\\n", ReplaceOptions()).text)
+    }
+
+    @Test fun wholeWordErrorsReferToTheTypedPattern() {
+        val plain = findAndReplace("abc", "(a", "", ReplaceOptions(regex = true)).error
+        assertEquals(plain, findAndReplace("abc", "(a", "", ReplaceOptions(regex = true, wholeWord = true)).error)
+        assertNotNull(findAndReplace("ab", "a)(b", "", ReplaceOptions(regex = true, wholeWord = true)).error)
+    }
+
+    @Test fun deepRecursionIsAnErrorNotACrash() {
+        assertEquals(DEEP_REGEX, findAndReplace("a\n".repeat(200_000), "(.|\\n)*x", "", ReplaceOptions(regex = true)).error)
+    }
+
+    @Test fun longTextWithoutAFurtherMatchIsNotAnError() {
+        val regex = ReplaceOptions(regex = true)
+        val long = "a".repeat(20_000)
+        assertEquals(ReplaceResult(long, 0, emptyList()), findAndReplace(long, "b", "", regex))
+        assertEquals(ReplaceResult("c$long", 1, listOf(0..0)), findAndReplace("b$long", "^b", "c", regex))
+        assertEquals(20_001, findAndReplace(long, "x*", "-", regex).count)
+        assertEquals(ReplaceResult(long, 0, emptyList()), findAndReplace(long, "\\Qb", "", regex))
+        assertEquals(long, applyLineOperation("$long\nb", "Filter", LineOptions("b", regex = true, invert = true)))
+        assertEquals("b\n$long", applyLineOperation("b,$long", "Split", LineOptions(delimiter = "[,;]", regex = true)))
+    }
+
     @Test fun errors() {
         assertNotNull(findAndReplace("abc", "(a", "", ReplaceOptions(regex = true)).error)
         assertNotNull(findAndReplace("abc", "(a)", "$2", ReplaceOptions(regex = true)).error)
@@ -212,5 +343,57 @@ class TextToolFixesTest {
     @Test fun lineOutputTitleHasNoCountOnError() {
         assertEquals("Output", outputTitle(computeLines("a\nb", "Filter", LineOptions(pattern = "a(", regex = true))))
         assertEquals("Output, 1 of 2 lines", outputTitle(computeLines("a\nb", "Filter", LineOptions(pattern = "a"))))
+    }
+}
+
+class RegexRunnerTest {
+    private fun endless(release: CountDownLatch): () -> Int = { release.await(); 0 }
+
+    private fun slow(block: suspend () -> Unit) = runBlocking {
+        try { block(); fail("no timeout") } catch (e: SlowRegexException) {}
+    }
+
+    @Test fun returnsResultsAndErrors() = runBlocking {
+        val runner = RegexRunner()
+        assertEquals(5, runner.run { 5 })
+        try {
+            runner.run { throw IllegalStateException("x") }
+            fail()
+        } catch (e: IllegalStateException) {
+            assertEquals("x", e.message)
+        }
+    }
+
+    @Test fun refusesNewMatchesOnlyWhileTooManyAreStuck() {
+        val runner = RegexRunner(maxStuck = 2)
+        val release = CountDownLatch(1)
+        slow { runner.run(50, endless(release)) }
+        assertEquals(1, runBlocking { runner.run { 1 } })
+        slow { runner.run(50, endless(release)) }
+        slow { runner.run { 1 } }
+        release.countDown()
+        val deadline = System.nanoTime() + 5_000_000_000
+        while (true) {
+            try {
+                assertEquals(1, runBlocking { runner.run { 1 } })
+                break
+            } catch (e: SlowRegexException) {
+                assertTrue("still refused", System.nanoTime() < deadline)
+                Thread.sleep(10)
+            }
+        }
+    }
+
+    @Test fun aCancelledMatchBlocksTheNextUntilItTimesOut() = runBlocking {
+        val runner = RegexRunner()
+        val release = CountDownLatch(1)
+        val running = AtomicInteger()
+        val first = launch(Dispatchers.Default) { runner.run(300) { running.incrementAndGet(); release.await() } }
+        while (running.get() == 0) delay(5)
+        first.cancel()
+        val start = System.nanoTime()
+        assertEquals(1, runner.run { 1 })
+        assertTrue((System.nanoTime() - start) / 1_000_000 >= 100)
+        release.countDown()
     }
 }

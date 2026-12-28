@@ -8,14 +8,13 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.QueryStats
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.ui.MonoTextField
 import com.cir0cuit.devtoys.core.ui.OutputPanel
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.rememberText
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
 import com.cir0cuit.devtoys.tools.base.ToolDescriptor
@@ -37,6 +36,9 @@ internal data class TextStats(
     val topWords: List<Pair<String, Int>>
 )
 
+// The sentence iterator ends a sentence at every line break. A line that goes on in lower case is wrapped text.
+private val WRAPPED_LINE = Regex("\\r?\\n(?=[ \\t]*\\p{Ll})")
+
 private val EMPTY_STATS = computeTextStats("")
 
 class TextStatsTool : Tool {
@@ -49,7 +51,7 @@ class TextStatsTool : Tool {
     )
 
     @Composable override fun Content(modifier: Modifier) {
-        var input by rememberSaveable(saver = boundedTextSaver) { mutableStateOf("") }
+        var input by rememberText()
         OnSharedText { input = it }
         val stats by rememberDebounced(EMPTY_STATS, input) { computeTextStats(input) }
 
@@ -95,21 +97,18 @@ private fun BreakIterator.segments(text: String): Sequence<String> {
 
 internal fun computeTextStats(text: String, topWordLimit: Int = 10): TextStats {
     val words = BreakIterator.getWordInstance(Locale.ROOT).segments(text)
-        .filter { w -> w.any { it.isLetterOrDigit() } }.toList()
+        .filter { w -> w.codePoints().anyMatch { Character.isLetterOrDigit(it) } }.toList()
     val lines = if (text.isEmpty()) emptyList() else text.removeSuffix("\n").removeSuffix("\r").lines()
-    val crlf = (0 until text.length - 1).count { text[it] == '\r' && text[it + 1] == '\n' }
-    val lf = text.count { it == '\n' } - crlf
-    val cr = text.count { it == '\r' } - crlf
-    val endings = listOf("LF" to lf, "CRLF" to crlf, "CR" to cr).filter { it.second > 0 }
+    val endings = lineBreaks(text)
     return TextStats(
         chars = text.length,
         codePoints = text.codePointCount(0, text.length),
         graphemes = BreakIterator.getCharacterInstance(Locale.ROOT).segments(text).count(),
         words = words.size,
-        sentences = BreakIterator.getSentenceInstance(Locale.ROOT).segments(text).count { it.isNotBlank() },
+        sentences = BreakIterator.getSentenceInstance(Locale.ROOT).segments(WRAPPED_LINE.replace(text, " ")).count { it.isNotBlank() },
         lines = lines.size,
         nonBlankLines = lines.count { it.isNotBlank() },
-        longestLine = lines.maxOfOrNull { it.length } ?: 0,
+        longestLine = lines.maxOfOrNull { it.codePointCount(0, it.length) } ?: 0,
         utf8Bytes = text.toByteArray(Charsets.UTF_8).size,
         latin1Bytes = text.length.takeIf { text.all { it.code <= 0xFF } },
         lineEndings = when (endings.size) {

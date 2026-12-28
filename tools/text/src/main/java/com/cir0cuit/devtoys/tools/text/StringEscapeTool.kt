@@ -3,14 +3,15 @@ package com.cir0cuit.devtoys.tools.text
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.FormatQuote
-import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material.icons.filled.SwapVert
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -20,8 +21,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.ui.MonoTextField
 import com.cir0cuit.devtoys.core.ui.OutputPanel
+import com.cir0cuit.devtoys.core.ui.SegmentedRow
 import com.cir0cuit.devtoys.core.ui.SelectField
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.rememberText
+import com.cir0cuit.devtoys.tools.base.OnSharedText
+import com.cir0cuit.devtoys.tools.base.ShareKind
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
 import com.cir0cuit.devtoys.tools.base.ToolDescriptor
@@ -45,12 +50,13 @@ class StringEscapeTool : Tool {
     override val descriptor = ToolDescriptor(
         "string-escape", "String Escape", "Escape strings for code, SQL, shell or CSV",
         Icons.Default.FormatQuote, ToolCategory.TEXT,
-        listOf("escape", "unescape", "string", "json", "java", "kotlin", "sql", "shell", "csv", "regex", "unicode", "quote")
+        listOf("escape", "unescape", "string", "json", "java", "kotlin", "sql", "shell", "csv", "regex", "unicode", "quote"),
+        accepts = setOf(ShareKind.TEXT)
     )
 
-    @OptIn(ExperimentalMaterial3Api::class)
     @Composable override fun Content(modifier: Modifier) {
-        var input by rememberSaveable(saver = boundedTextSaver) { mutableStateOf("Say \"hi\"\n\tto café") }
+        var input by rememberText("Say \"hi\"\n\tto café")
+        OnSharedText { input = it }
         var formatName by rememberSaveable { mutableStateOf(EscapeFormat.JSON.name) }
         var unescape by rememberSaveable { mutableStateOf(false) }
         val format = EscapeFormat.entries.firstOrNull { it.name == formatName } ?: EscapeFormat.JSON
@@ -64,22 +70,21 @@ class StringEscapeTool : Tool {
             Spacer(Modifier.height(16.dp))
             SelectField("Format", format, EscapeFormat.entries, { formatName = it.name }, Modifier.fillMaxWidth()) { it.label }
             Spacer(Modifier.height(8.dp))
-            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                listOf("Escape", "Unescape").forEachIndexed { i, label ->
-                    SegmentedButton(
-                        selected = unescape == (i == 1),
-                        onClick = { unescape = i == 1 },
-                        shape = SegmentedButtonDefaults.itemShape(i, 2),
-                        label = { Text(label, maxLines = 1) }
-                    )
-                }
-            }
+            SegmentedRow(listOf(false, true), unescape, { unescape = it }) { if (it) "Unescape" else "Escape" }
             Spacer(Modifier.height(16.dp))
             val error = result.exceptionOrNull()
             if (error != null) {
                 Text(error.message ?: "Could not unescape the text.", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
             } else {
-                OutputPanel(result.getOrDefault(""), label = if (unescape) "Unescaped" else "Escaped")
+                val output = result.getOrDefault("")
+                OutputPanel(output, label = if (unescape) "Unescaped" else "Escaped")
+                if (output.isNotEmpty()) {
+                    TextButton(onClick = { input = output; unescape = !unescape }) {
+                        Icon(Icons.Default.SwapVert, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                        Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+                        Text("Use result as input")
+                    }
+                }
             }
         }
     }
@@ -129,7 +134,7 @@ internal fun unescapeString(s: String, format: EscapeFormat): String = when (for
             val hex = m.groupValues.drop(1).first { it.isNotEmpty() }
             codePointString(hex.toLong(16).toInt(), m.range.first)
         }
-    else -> unescapeCStyle(s)
+    else -> unescapeCStyle(s, octal = format == EscapeFormat.JAVA || format == EscapeFormat.PYTHON || format == EscapeFormat.JAVASCRIPT)
 }
 
 private fun codePointString(cp: Int, index: Int): String {
@@ -137,7 +142,7 @@ private fun codePointString(cp: Int, index: Int): String {
     return String(Character.toChars(cp))
 }
 
-private fun unescapeCStyle(s: String): String = buildString {
+private fun unescapeCStyle(s: String, octal: Boolean): String = buildString {
     var i = 0
     fun hexAt(start: Int, len: Int): Int {
         val digits = s.substring(start, minOf(start + len, s.length))
@@ -152,6 +157,14 @@ private fun unescapeCStyle(s: String): String = buildString {
         require(i + 1 < s.length) { "Lone backslash at position ${i + 1}. Write a literal backslash as \\\\." }
         val e = s[i + 1]
         i += 2
+        if (octal && e in '0'..'7') {
+            // Java's rule: up to three digits, but only two when the first is above 3 (\377 is the highest).
+            val max = if (e <= '3') 3 else 2
+            val digits = s.substring(i - 1, minOf(i - 1 + max, s.length)).takeWhile { it in '0'..'7' }
+            append(digits.toInt(8).toChar())
+            i += digits.length - 1
+            continue
+        }
         when (e) {
             'n' -> append('\n'); 'r' -> append('\r'); 't' -> append('\t'); 'b' -> append('\b')
             'f' -> append('\u000C'); 'v' -> append('\u000B'); '0' -> append('\u0000'); 'a' -> append('\u0007')
@@ -175,7 +188,10 @@ private fun unescapeCStyle(s: String): String = buildString {
 /** Decodes one POSIX shell word: single quotes, double quotes and backslashes. */
 private fun unescapeShell(s: String): String = buildString {
     var i = 0
-    val t = s.trim()
+    val start = s.trimStart()
+    var t = start.trimEnd()
+    // The last space of "a\ " is escaped and belongs to the word.
+    if (t.length < start.length && t.takeLastWhile { it == '\\' }.length % 2 == 1) t = start.take(t.length + 1)
     while (i < t.length) {
         when (val c = t[i]) {
             '\'' -> {
@@ -189,10 +205,17 @@ private fun unescapeShell(s: String): String = buildString {
                     require(i < t.length) { "Unclosed double quote. Add the closing \"." }
                     val d = t[i]
                     if (d == '"') { i++; break }
-                    if (d == '\\' && i + 1 < t.length && t[i + 1] in "$`\"\\\n") { append(t[i + 1]); i += 2 } else { append(d); i++ }
+                    if (d == '\\' && i + 1 < t.length && t[i + 1] in "$`\"\\\n") {
+                        if (t[i + 1] != '\n') append(t[i + 1]) // backslash and line break: the line goes on
+                        i += 2
+                    } else { append(d); i++ }
                 }
             }
-            '\\' -> { if (i + 1 < t.length) append(t[i + 1]); i += 2 }
+            '\\' -> {
+                require(i + 1 < t.length) { "Lone backslash at position ${i + 1}. Write a literal backslash as \\\\." }
+                if (t[i + 1] != '\n') append(t[i + 1])
+                i += 2
+            }
             else -> { append(c); i++ }
         }
     }
