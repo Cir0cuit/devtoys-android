@@ -126,6 +126,26 @@ class XmlFormatterTest {
     }
 
     @Test
+    fun meaningfulWhitespaceIsKept() {
+        // XSLT 1.0 sec 3.4 keeps blank text in xsl:text; XML 1.0 sec 2.10 defines xml:space.
+        val xsl = "<x:s xmlns:x=\"http://www.w3.org/1999/XSL/Transform\"><x:text> </x:text></x:s>"
+        assertTrue(fmt(xsl), fmt(xsl).contains("\n  <x:text> </x:text>\n"))
+        assertTrue(formatXml(xsl, null).contains("<x:text> </x:text>"))
+        val preserve = "<r><a xml:space=\"preserve\"> <b/> </a></r>"
+        assertTrue(fmt(preserve), fmt(preserve).contains("<r>\n  <a xml:space=\"preserve\"> <b/> </a>\n</r>"))
+        assertTrue(formatXml(preserve, null).endsWith(preserve))
+        val reset = "<a xml:space=\"preserve\"> <b xml:space=\"default\"> <c/> </b> </a>"
+        assertTrue(formatXml(reset, null).endsWith("<a xml:space=\"preserve\"> <b xml:space=\"default\"><c/></b> </a>"))
+    }
+
+    @Test
+    fun deepNestingIsAnErrorAndNotACrash() {
+        val deep = "<a>".repeat(20_000) + "</a>".repeat(20_000)
+        assertTrue(formatXml(deep).startsWith("Error: "))
+        evaluateXPath(deep, "/a")
+    }
+
+    @Test
     fun parseErrorReportsLineAndColumn() {
         val out = formatXml("<a>\n<b></a>")
         assertTrue(out, out.startsWith("Error: Line 2, column "))

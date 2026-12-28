@@ -1,5 +1,6 @@
 package com.cir0cuit.devtoys.tools.data
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.IntegrationInstructions
 import androidx.compose.material3.*
@@ -41,12 +42,11 @@ internal val XML_TYPES = arrayOf("text/xml", "application/xml", "text/*", "appli
 
 class XmlFormatterTool : Tool {
     override val descriptor = ToolDescriptor("xml-formatter", "XML Formatter", "Format, minify and query XML with XPath", Icons.Default.IntegrationInstructions, ToolCategory.FORMATTERS, listOf("xml", "format", "minify", "xpath"), accepts = setOf(ShareKind.TEXT), fileTypes = setOf("xml", "xsd", "xsl", "xslt", "svg", "plist"))
-    @OptIn(ExperimentalMaterial3Api::class)
     @Composable override fun Content(modifier: Modifier) {
-        var input by rememberCappedText("<note><to>Tove</to><from>Jani</from><body>Don't forget me this weekend!</body></note>")
+        var input by rememberText("<note><to>Tove</to><from>Jani</from><body>Don't forget me this weekend!</body></note>")
         OnSharedText { input = it }
         var layout by rememberSaveable { mutableStateOf(0) }
-        var xpath by rememberSaveable { mutableStateOf("") }
+        var xpath by rememberText()
         var output by remember { mutableStateOf("") }
         var xpathResult by remember { mutableStateOf<XPathResult?>(null) }
         val debounce = rememberDebounce()
@@ -67,18 +67,10 @@ class XmlFormatterTool : Tool {
             xpathDebounce.await(300)
             xpathResult = withContext(Dispatchers.Default) { evaluateXPath(input, xpath) }
         }
+        val error = if (output.startsWith("Error: ")) "Couldn't parse the input. ${output.removePrefix("Error: ")}" else null
         ToolScaffold(descriptor.title, modifier = modifier) {
-            FileInput(input, { input = it }, "XML input", mimeTypes = XML_TYPES)
-            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                XML_LAYOUTS.forEachIndexed { i, label ->
-                    SegmentedButton(
-                        selected = layout == i,
-                        onClick = { layout = i },
-                        shape = SegmentedButtonDefaults.itemShape(i, XML_LAYOUTS.size),
-                        icon = {}
-                    ) { Text(label, maxLines = 1) }
-                }
-            }
+            FileInput(input, { input = it }, "XML input", mimeTypes = XML_TYPES, isError = error != null)
+            SegmentedRow(XML_LAYOUTS.indices.toList(), layout, { layout = it }) { XML_LAYOUTS[it] }
             Spacer(modifier = Modifier.height(8.dp))
             OutlinedTextField(
                 value = xpath,
@@ -87,20 +79,18 @@ class XmlFormatterTool : Tool {
                 placeholder = { Text("//item/@id", style = CodeTextStyle) },
                 supportingText = { Text("Use d: for a default namespace") },
                 singleLine = true,
+                isError = xpathResult?.error != null,
+                keyboardOptions = KeyboardOptions(autoCorrect = false),
                 textStyle = CodeTextStyle,
                 modifier = Modifier.fillMaxWidth()
             )
             xpathResult?.let { r ->
                 Spacer(modifier = Modifier.height(8.dp))
-                if (r.error != null) {
-                    Text(r.error, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
-                } else {
-                    OutputPanel(r.text, label = r.label)
-                }
+                ResultPanel(r.text, r.error, label = r.label)
             }
             Spacer(modifier = Modifier.height(16.dp))
-            ResultPanel(output, label = if (layout == 2) "Minified XML" else "Formatted XML")
-            if (output.isNotEmpty() && !output.startsWith("Error: ")) OutputActions(output, "formatted.xml", "application/xml")
+            ResultPanel(output, error, label = if (layout == 2) "Minified XML" else "Formatted XML")
+            if (output.isNotEmpty() && error == null) OutputActions(output, "formatted.xml", "application/xml")
         }
     }
 }
@@ -108,7 +98,11 @@ class XmlFormatterTool : Tool {
 /** Formats [input] with [indentUnit] per level, or minifies it when [indentUnit] is null. Errors start with "Error: ". */
 internal fun formatXml(input: String, indentUnit: String? = "  "): String = try {
     serializeXml(parseXmlDocument(input), indentUnit)
-} catch (e: Exception) { "Error: ${xmlErrorMessage(e)}" }
+} catch (e: Exception) {
+    "Error: ${xmlErrorMessage(e)}"
+} catch (e: StackOverflowError) {
+    "Error: $TOO_DEEP"
+}
 
 /** Document builder hardened against XXE and entity expansion. */
 internal fun secureDocumentBuilder(): DocumentBuilder = DocumentBuilderFactory.newInstance().apply {
@@ -123,7 +117,7 @@ internal fun secureDocumentBuilder(): DocumentBuilder = DocumentBuilderFactory.n
 /** Parses untrusted XML; documents with an internal DTD subset are rejected. */
 internal fun parseXmlDocument(input: String): Document {
     require(!hasInternalDtdSubset(input)) { "DTD internal subsets are not supported" }
-    return secureDocumentBuilder().parse(InputSource(StringReader(input)))
+    return secureDocumentBuilder().parse(InputSource(StringReader(input.removePrefix("\uFEFF"))))
 }
 
 // Android's XmlPullParser appends "(position:END_TAG </a>@1:12 in java.io.StringReader@250ebe8)".
@@ -151,7 +145,7 @@ private fun nodeToString(node: Node, transformer: Transformer): String =
 internal fun serializeXml(doc: Document, indentUnit: String?): String {
     // Indentation is done in the DOM (Android's and the JDK's indent=yes differ, and both
     // mangle mixed content); top-level nodes are serialized one per line.
-    if (indentUnit == null) minifyNode(doc) else doc.documentElement?.let { indentElement(it, 0, indentUnit) }
+    if (indentUnit == null) minifyNode(doc, preserve = false) else doc.documentElement?.let { indentElement(it, 0, indentUnit, preserve = false) }
     val transformer = newXmlTransformer()
     val parts = mutableListOf("<?xml version=\"1.0\" encoding=\"UTF-8\"?>")
     var node = doc.firstChild
@@ -210,29 +204,44 @@ private fun children(node: Node): List<Node> = generateSequence(node.firstChild)
 private fun hasText(children: List<Node>) =
     children.any { it.nodeType == Node.CDATA_SECTION_NODE || (it.nodeType == Node.TEXT_NODE && it.nodeValue.isNotBlank()) }
 
-/** Re-indents element-only content; mixed content (XML 1.0 sec 2.10) is left untouched. */
-private fun indentElement(element: Node, depth: Int, unit: String) {
+/** xml:space on [node] itself, or what its nearest ancestor said (XML 1.0 sec 2.10). */
+private fun preservesSpace(node: Node, inherited: Boolean): Boolean = when ((node as? Element)?.getAttribute("xml:space")) {
+    "preserve" -> true
+    "default" -> false
+    else -> inherited
+}
+
+/** An element with nothing but text, even blank text as in <xsl:text> </xsl:text>, holds content and not indentation. */
+private fun onlyText(children: List<Node>) = children.all { it.nodeType == Node.TEXT_NODE }
+
+/** Re-indents element-only content; mixed content, plain text and xml:space="preserve" (XML 1.0 sec 2.10) are left untouched. */
+private fun indentElement(element: Node, depth: Int, unit: String, preserve: Boolean) {
     val children = children(element)
-    if (hasText(children)) return
+    val keep = preservesSpace(element, preserve)
+    if (keep) {
+        // A descendant can switch back with xml:space="default".
+        children.filter { it.nodeType == Node.ELEMENT_NODE }.forEach { indentElement(it, depth + 1, unit, keep) }
+        return
+    }
+    if (hasText(children) || onlyText(children)) return
     children.filter { it.nodeType == Node.TEXT_NODE }.forEach { element.removeChild(it) }
-    val kept = children.filter { it.nodeType != Node.TEXT_NODE }
-    if (kept.isEmpty()) return
     val doc = element.ownerDocument
-    for (child in kept) {
+    for (child in children.filter { it.nodeType != Node.TEXT_NODE }) {
         element.insertBefore(doc.createTextNode("\n" + unit.repeat(depth + 1)), child)
-        if (child.nodeType == Node.ELEMENT_NODE) indentElement(child, depth + 1, unit)
+        if (child.nodeType == Node.ELEMENT_NODE) indentElement(child, depth + 1, unit, keep)
     }
     element.appendChild(doc.createTextNode("\n" + unit.repeat(depth)))
 }
 
-/** Drops comments everywhere and whitespace in element-only content; mixed content keeps its text. */
-private fun minifyNode(node: Node) {
+/** Drops comments everywhere and whitespace in element-only content; other text is kept as in [indentElement]. */
+private fun minifyNode(node: Node, preserve: Boolean) {
     val children = children(node)
-    val elementOnly = !hasText(children)
+    val keep = preservesSpace(node, preserve)
+    val dropText = !keep && !hasText(children) && !onlyText(children)
     for (child in children) when {
         child.nodeType == Node.COMMENT_NODE -> node.removeChild(child)
-        child.nodeType == Node.TEXT_NODE && elementOnly -> node.removeChild(child)
-        child.nodeType == Node.ELEMENT_NODE -> minifyNode(child)
+        child.nodeType == Node.TEXT_NODE && dropText -> node.removeChild(child)
+        child.nodeType == Node.ELEMENT_NODE -> minifyNode(child, keep)
     }
 }
 
@@ -240,7 +249,15 @@ private fun minifyNode(node: Node) {
 internal data class XPathResult(val label: String, val text: String, val error: String? = null)
 
 /** Evaluates [expression] against [input]; returns null when the XML itself does not parse. */
-internal fun evaluateXPath(input: String, expression: String): XPathResult? {
+internal fun evaluateXPath(input: String, expression: String): XPathResult? = try {
+    queryXml(input, expression)
+} catch (e: Exception) {
+    XPathResult("", "", "Couldn't run the query. ${e.message ?: e.javaClass.simpleName}")
+} catch (e: StackOverflowError) {
+    XPathResult("", "", TOO_DEEP)
+}
+
+private fun queryXml(input: String, expression: String): XPathResult? {
     val doc = try { parseXmlDocument(input) } catch (e: Exception) { return null }
     val xpath = XPathFactory.newInstance().newXPath().apply { namespaceContext = namespacesOf(doc) }
     return try {

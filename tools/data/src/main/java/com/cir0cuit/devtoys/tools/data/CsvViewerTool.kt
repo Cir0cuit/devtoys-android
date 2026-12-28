@@ -1,13 +1,15 @@
 package com.cir0cuit.devtoys.tools.data
 
 import android.widget.Toast
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.ContentPaste
@@ -16,14 +18,17 @@ import androidx.compose.material.icons.filled.GridOn
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
@@ -37,6 +42,7 @@ import com.google.gson.JsonNull
 import com.google.gson.JsonObject
 import com.google.gson.JsonPrimitive
 import java.math.BigDecimal
+import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -54,37 +60,26 @@ private val CSV_EXPORTS = listOf(
     CsvExport("SQL INSERT", "application/sql", "table.sql"),
 )
 
-/** Rows shown in the on-screen table; exports always use every row. */
+/** Rows and columns shown in the on-screen table; exports always use all of them. */
 private const val DISPLAY_ROWS = 1000
-/** Larger input is shown as a summary instead of an editable field. */
-private const val EDITABLE_CHARS = 100_000
-private const val CSV_MAX_SAVED_CHARS = 20_000
-private const val RETAINED_MARKER = "\u0000retained"
-
-// ponytail: one in-process slot, so large input survives rotation but not process death.
-private object RetainedCsvInput { @Volatile var text = "" }
-
-private val csvInputSaver = Saver<MutableState<String>, String>(
-    save = {
-        if (it.value.length <= CSV_MAX_SAVED_CHARS) it.value
-        else { RetainedCsvInput.text = it.value; RETAINED_MARKER }
-    },
-    restore = { mutableStateOf(if (it == RETAINED_MARKER) RetainedCsvInput.text else it) }
-)
+private const val DISPLAY_COLUMNS = 100
 
 class CsvViewerTool : Tool {
     override val descriptor = ToolDescriptor("csv-viewer", "CSV Viewer & Converter", "View CSV or JSON as a table and convert it", Icons.Default.GridOn, ToolCategory.CONVERTERS, listOf("csv", "tsv", "table", "viewer", "html", "markdown", "json", "sql"), accepts = setOf(ShareKind.TEXT), fileTypes = setOf("csv", "tsv"))
+    @OptIn(ExperimentalLayoutApi::class)
     @Composable override fun Content(modifier: Modifier) {
-        var input by rememberSaveable(saver = csvInputSaver) { mutableStateOf("id,name,age\n1,Alice,30\n2,Bob,25") }
-        OnSharedText { input = it }
+        var input by rememberText("id,name,age\n1,Alice,30\n2,Bob,25")
         var fileName by rememberSaveable { mutableStateOf<String?>(null) }
+        OnSharedText { input = it; fileName = null }
         var delimiterChoice by rememberSaveable { mutableStateOf(0) }
         var hasHeader by rememberSaveable { mutableStateOf(true) }
         var exportIndex by rememberSaveable { mutableStateOf(1) }
         var inferTypes by rememberSaveable { mutableStateOf(true) }
-        var tableName by rememberSaveable { mutableStateOf("my_table") }
+        var tableName by rememberText("my_table")
         var emptyAsNull by rememberSaveable { mutableStateOf(false) }
         var table by remember { mutableStateOf<CsvTable?>(null) }
+        // Row and column of the cell opened in full.
+        var openCell by rememberSaveable { mutableStateOf<Pair<Int, Int>?>(null) }
         val debounce = rememberDebounce()
         LaunchedEffect(input, delimiterChoice, hasHeader) {
             debounce.await(200)
@@ -106,18 +101,13 @@ class CsvViewerTool : Tool {
                 else -> toSqlInsert(rows, tableName, emptyAsNull)
             }
         }
-        val saveLaunchers = CSV_EXPORTS.mapIndexed { index, export ->
-            rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(export.mimeType)) { uri ->
-                if (uri == null) return@rememberLauncherForActivityResult
-                scope.launch {
-                    val ok = withContext(Dispatchers.IO) {
-                        runCatching {
-                            val bytes = exportText(index).toByteArray(Charsets.UTF_8)
-                            context.contentResolver.openOutputStream(uri)?.use { it.write(bytes) } != null
-                        }.getOrDefault(false)
-                    }
-                    Toast.makeText(context, if (ok) "Saved" else "Couldn't save the file. Try another location.", Toast.LENGTH_SHORT).show()
-                }
+        val savers = CSV_EXPORTS.map { rememberFileSaver(it.mimeType) }
+        fun export(deliver: (String) -> Unit) {
+            val format = exportIndex
+            scope.launch {
+                // Also an OutOfMemoryError: an export can be several times larger than its input.
+                val text = withContext(Dispatchers.Default) { runCatching { exportText(format) }.getOrNull() }
+                if (text != null) deliver(text) else Toast.makeText(context, "Couldn't create the ${CSV_EXPORTS[format].label} export.", Toast.LENGTH_LONG).show()
             }
         }
         val openFile = rememberTextFileOpener(arrayOf("text/*", "application/vnd.ms-excel", "application/json", "application/octet-stream")) { name, text ->
@@ -125,54 +115,33 @@ class CsvViewerTool : Tool {
             input = text
         }
 
-        ToolScaffold(descriptor.title, modifier = modifier, scrollable = false) {
-            if (input.length > EDITABLE_CHARS) {
-                Surface(color = LocalSlabColor.current, shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth()) {
-                    Row(Modifier.padding(start = 16.dp, end = 4.dp, top = 4.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            "${fileName ?: "Pasted text"}, ${input.length / 1024} KB. Too large to edit here.",
-                            style = MaterialTheme.typography.bodyMedium,
-                            modifier = Modifier.weight(1f)
-                        )
-                        TextButton(onClick = { input = ""; fileName = null }) { Text("Clear") }
-                    }
-                }
-            } else {
-                MonoTextField(input, { input = it }, "CSV, TSV or JSON input", minLines = 4, maxLines = 6)
-            }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                TextButton(onClick = openFile) {
-                    Icon(Icons.Default.FileOpen, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
-                    Spacer(Modifier.size(ButtonDefaults.IconSpacing))
-                    Text("Open file")
-                }
-                TextButton(onClick = { clipboard.getText()?.text?.let { input = it; fileName = null } }) {
-                    Icon(Icons.Default.ContentPaste, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
-                    Spacer(Modifier.size(ButtonDefaults.IconSpacing))
-                    Text("Paste")
-                }
+        ToolScaffold(descriptor.title, modifier = modifier) {
+            MonoTextField(
+                input, { input = it; if (it.isEmpty()) fileName = null }, fileName ?: "CSV, TSV or JSON input",
+                minLines = 4, maxLines = 6, isError = table?.error != null, pasteButton = false
+            )
+            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                IconTextButton(Icons.Default.FileOpen, "Open file", openFile)
+                IconTextButton(Icons.Default.ContentPaste, "Paste") { clipboard.getText()?.text?.let { input = it; fileName = null } }
             }
 
             val current = table
             val fromJson = current?.fromJson == true
-            // What Auto would pick, whichever delimiter is selected; detection only scans the first record.
-            val autoDelimiter = remember(input) { detectCsvDelimiter(input) }
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 SelectField(
                     label = "Delimiter",
                     selected = delimiterChoice,
                     options = DELIMITER_LABELS.indices.toList(),
                     optionLabel = { i ->
-                        if (i == 0 && current != null && !fromJson) "Auto: ${DELIMITER_LABELS[CSV_DELIMITERS.indexOf(autoDelimiter) + 1].lowercase()}"
+                        val auto = current?.autoDelimiter
+                        if (i == 0 && auto != null) "Auto: ${CSV_DELIMITERS.indexOf(auto).let { if (it < 0) "$auto" else DELIMITER_LABELS[it + 1].lowercase() }}"
                         else DELIMITER_LABELS[i]
                     },
                     onSelect = { delimiterChoice = it },
                     modifier = Modifier.weight(1f)
                 )
                 Spacer(Modifier.width(12.dp))
-                Text("Header", style = MaterialTheme.typography.bodyMedium, maxLines = 1)
-                Spacer(Modifier.width(8.dp))
-                Switch(checked = hasHeader || fromJson, onCheckedChange = { hasHeader = it }, enabled = !fromJson)
+                SwitchRow("Header", hasHeader || fromJson, { hasHeader = it }, enabled = !fromJson)
             }
             Spacer(Modifier.height(8.dp))
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -185,121 +154,186 @@ class CsvViewerTool : Tool {
                     modifier = Modifier.weight(1f)
                 )
                 val export = CSV_EXPORTS[exportIndex]
+                val saver = savers[exportIndex]
                 val enabled = !current?.rows.isNullOrEmpty()
-                IconButton(enabled = enabled, onClick = {
-                    scope.launch {
-                        val text = withContext(Dispatchers.Default) { exportText(exportIndex) }
-                        clipboard.setText(AnnotatedString(text))
-                    }
-                }) {
+                IconButton(enabled = enabled, onClick = { export { clipboard.setText(AnnotatedString(it)) } }) {
                     Icon(Icons.Default.ContentCopy, contentDescription = "Copy ${export.label}")
                 }
-                IconButton(enabled = enabled, onClick = { saveLaunchers[exportIndex].launch(export.fileName) }) {
+                IconButton(enabled = enabled, onClick = { export { saver(export.fileName, it.toByteArray()) } }) {
                     Icon(Icons.Default.Save, contentDescription = "Save ${export.label} file")
                 }
             }
             when (exportIndex) {
-                3 -> Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text("Detect numbers, booleans and null", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Switch(checked = inferTypes, onCheckedChange = { inferTypes = it })
-                }
-                4 -> Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    OutlinedTextField(
-                        value = tableName,
-                        onValueChange = { tableName = it },
-                        label = { Text("Table name") },
-                        singleLine = true,
-                        textStyle = CodeTextStyle,
-                        modifier = Modifier.weight(1f)
-                    )
-                    Spacer(Modifier.width(12.dp))
-                    Text("Empty is NULL", style = MaterialTheme.typography.bodyMedium, maxLines = 1)
-                    Spacer(Modifier.width(8.dp))
-                    Switch(checked = emptyAsNull, onCheckedChange = { emptyAsNull = it })
+                3 -> SwitchRow("Detect numbers, booleans and null", inferTypes, { inferTypes = it }, Modifier.fillMaxWidth())
+                4 -> {
+                    Spacer(Modifier.height(8.dp))
+                    MonoTextField(tableName, { tableName = it }, "Table name", maxLines = 1, pasteButton = false)
+                    SwitchRow("Empty is NULL", emptyAsNull, { emptyAsNull = it }, Modifier.fillMaxWidth())
                 }
             }
             Spacer(modifier = Modifier.height(16.dp))
 
             if (current == null) return@ToolScaffold
             if (current.error != null) {
-                Text(current.error, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
+                ErrorText(current.error)
                 return@ToolScaffold
             }
             if (current.rows.isEmpty()) {
                 Text("Enter CSV or a JSON array of objects to see it as a table.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 return@ToolScaffold
             }
+            if (current.notice != null) {
+                NoticeText(current.notice)
+                Spacer(Modifier.height(8.dp))
+            }
             val rows = current.rows
-            val shown = remember(rows) { rows.take(DISPLAY_ROWS + 1) }
-            val columns = remember(shown) { shown.maxOf { it.size } }
+            val columns = remember(rows) { rows.maxOf { it.size } }
             val dataRows = rows.size - 1
+            val firsts = listOfNotNull(
+                if (dataRows > DISPLAY_ROWS) "%,d rows".format(DISPLAY_ROWS) else null,
+                if (columns > DISPLAY_COLUMNS) "$DISPLAY_COLUMNS columns" else null
+            ).joinToString(" and ")
             Text(
-                "%,d data %s, %d %s".format(dataRows, if (dataRows == 1) "row" else "rows", columns, if (columns == 1) "column" else "columns") +
-                    (if (dataRows > DISPLAY_ROWS) ", showing the first %,d".format(DISPLAY_ROWS) else "") +
-                    (if (fromJson) ", read as JSON" else ""),
+                "%,d data %s, %,d %s".format(dataRows, if (dataRows == 1) "row" else "rows", columns, if (columns == 1) "column" else "columns") +
+                    (if (firsts.isNotEmpty()) ", showing the first $firsts" else "") +
+                    (if (fromJson) ", read as JSON" else "") + ". Tap a cell to see all of it.",
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(modifier = Modifier.height(8.dp))
-            // Fixed per-column widths from the longest cell, so every row lines up under one shared horizontal scroll.
-            val widths = remember(shown) {
-                (0 until columns).map { c -> (shown.maxOf { it.getOrNull(c)?.length ?: 0 }.coerceIn(3, 24) * 9 + 24).dp }
-            }
-            val hScroll = rememberScrollState()
-            Surface(color = LocalSlabColor.current, shape = MaterialTheme.shapes.medium, modifier = Modifier.weight(1f).fillMaxWidth()) {
-                LazyColumn(contentPadding = PaddingValues(vertical = 8.dp)) {
-                    itemsIndexed(shown) { index, row ->
-                        Row(Modifier.horizontalScroll(hScroll).padding(horizontal = 4.dp)) {
-                            widths.forEachIndexed { c, w ->
-                                Text(
-                                    row.getOrNull(c) ?: "",
-                                    style = if (index == 0) CodeTextStyle.copy(fontWeight = FontWeight.SemiBold) else CodeTextStyle,
-                                    color = if (index == 0) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.width(w).padding(horizontal = 12.dp, vertical = 6.dp)
-                                )
-                            }
-                        }
-                        if (index == 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                    }
-                }
+            CsvGrid(rows, columns) { row, column -> openCell = row to column }
+            openCell?.let { (row, column) ->
+                val value = rows.getOrNull(row)?.getOrNull(column) ?: ""
+                CellDialog(rows.first().getOrNull(column).orEmpty().ifEmpty { "Column ${column + 1}" }, value, { clipboard.setText(AnnotatedString(value)) }) { openCell = null }
             }
         }
     }
 }
 
-/** Parsed input: [rows] with the header first, the [delimiter] used, or an [error] to show. */
-internal class CsvTable(val rows: List<List<String>>, val delimiter: Char?, val fromJson: Boolean, val error: String? = null)
+/** A label and its switch as one control. */
+@Composable
+private fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
+    Row(
+        modifier.toggleable(checked, enabled, Role.Switch, onChange),
+        horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(label, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f, fill = false))
+        Spacer(Modifier.width(8.dp))
+        Switch(checked = checked, onCheckedChange = null, enabled = enabled, modifier = Modifier.padding(vertical = 8.dp))
+    }
+}
+
+/** The first rows and columns of the table under one shared horizontal scroll. */
+@Composable
+private fun CsvGrid(rows: List<List<String>>, columns: Int, onOpen: (row: Int, column: Int) -> Unit) {
+    val shown = remember(rows) { rows.take(DISPLAY_ROWS + 1) }
+    // Fixed widths from the longest cell, so the columns of all rows line up. Measured, because they have to grow with the font size.
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val headerStyle = remember { CodeTextStyle.copy(fontWeight = FontWeight.SemiBold) }
+    val widths = remember(shown, density) {
+        (0 until minOf(columns, DISPLAY_COLUMNS)).map { c ->
+            val chars = shown.maxOf { it.getOrNull(c)?.length ?: 0 }.coerceIn(3, 24)
+            // The spare character absorbs rounding, which otherwise cuts the longest cell at large font sizes.
+            with(density) { measurer.measure("0".repeat(chars + 1), headerStyle).size.width.toDp() } + 24.dp
+        }
+    }
+    val hScroll = rememberScrollState()
+    val maxHeight = (LocalConfiguration.current.screenHeightDp * 0.6f).dp.coerceAtLeast(240.dp)
+    Surface(color = LocalSlabColor.current, shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth()) {
+        // The page scrolls too, so the list needs a limit of its own to stay lazy.
+        LazyColumn(Modifier.heightIn(max = maxHeight), contentPadding = PaddingValues(vertical = 8.dp)) {
+            itemsIndexed(shown) { index, row ->
+                Row(Modifier.horizontalScroll(hScroll).padding(horizontal = 4.dp)) {
+                    widths.forEachIndexed { c, width ->
+                        Text(
+                            previewOf(row.getOrNull(c) ?: "", 100),
+                            style = if (index == 0) headerStyle else CodeTextStyle,
+                            color = if (index == 0) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier
+                                .width(width)
+                                .clickable(onClickLabel = "Show the whole cell") { onOpen(index, c) }
+                                .padding(horizontal = 12.dp, vertical = 6.dp)
+                        )
+                    }
+                }
+                if (index == 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            }
+        }
+    }
+}
+
+@Composable
+private fun CellDialog(column: String, value: String, onCopy: () -> Unit, onDismiss: () -> Unit) {
+    val shown = remember(value) { previewOf(value) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(column, maxLines = 2, overflow = TextOverflow.Ellipsis) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                SelectionContainer { Text(shown.ifEmpty { "(empty)" }, style = CodeTextStyle) }
+                if (shown.length < value.length) LongTextNote(shown.length, value.length)
+            }
+        },
+        confirmButton = { TextButton(onClick = onCopy, enabled = value.isNotEmpty()) { Text("Copy") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Close") } }
+    )
+}
+
+/** Parsed input: [rows] with the header first, the [delimiter] used and the one Auto picks, a [notice] about the data, or an [error] to show. */
+internal class CsvTable(
+    val rows: List<List<String>>, val delimiter: Char?, val fromJson: Boolean, val error: String? = null,
+    val notice: String? = null, val autoDelimiter: Char? = null
+)
+
+// A first header such as [ID] or {3F-1} followed by a delimiter; [1, or {"a": is JSON with a mistake.
+private val BRACKETED_HEADER = Regex("""^\s*(\[\p{L}[^\]"\r\n]*]|\{[^}":\r\n]*\})[ ]*[,;\t|]""")
 
 /**
  * Reads [input] as JSON when it starts with '[' or '{', otherwise as delimited text using [delimiter]
  * (auto-detected when null). Without a header row, "Column 1".."Column N" is added as the header.
  */
 internal fun readCsvTable(input: String, delimiter: Char?, hasHeader: Boolean): CsvTable {
-    val start = input.trimStart()
-    if (start.startsWith("[") || start.startsWith("{")) {
-        return try {
-            CsvTable(jsonToCsvRows(input), null, true)
+    val text = input.removePrefix("\uFEFF")
+    if (looksLikeJson(text)) {
+        try {
+            return CsvTable(jsonToCsvRows(text), null, true, notice = jsonNotice(text, lenient = true))
+        } catch (e: StackOverflowError) {
+            return CsvTable(emptyList(), null, true, TOO_DEEP)
+        } catch (e: TooManyCellsException) {
+            return CsvTable(emptyList(), null, true, e.message)
         } catch (e: Exception) {
-            CsvTable(emptyList(), null, true, "Couldn't read the input as JSON. ${describeJsonError(e, input)} Use an array of objects, or CSV text.")
+            if (delimiter == null && !BRACKETED_HEADER.containsMatchIn(text)) {
+                return CsvTable(emptyList(), null, true, "Couldn't read the input as JSON. ${describeJsonError(e, text)} Use an array of objects, or CSV text.")
+            }
         }
     }
-    val d = delimiter ?: detectCsvDelimiter(input)
-    val rows = parseCsv(input, d)
-    if (hasHeader || rows.isEmpty()) return CsvTable(rows, d, false)
+    val auto = detectCsvDelimiter(text)
+    val d = delimiter ?: auto
+    val hint = SEP_LINE.find(text)
+    var notice: String? = null
+    val rows = parseCsv(text.substring(hint?.range?.let { it.last + 1 } ?: 0), d) { line ->
+        notice = "The quote opened on line ${line + if (hint != null) 1 else 0} is never closed, so everything after it is one cell."
+    }
+    if (hasHeader || rows.isEmpty()) return CsvTable(rows, d, false, notice = notice, autoDelimiter = auto)
     val columns = rows.maxOf { it.size }
-    return CsvTable(listOf((1..columns).map { "Column $it" }) + rows, d, false)
+    return CsvTable(listOf((1..columns).map { "Column $it" }) + rows, d, false, notice = notice, autoDelimiter = auto)
 }
 
-/** Picks the delimiter that occurs most often outside quotes in the first record; comma on a tie or none. */
+// Excel's first line that names the delimiter; it is not data.
+private val SEP_LINE = Regex("""^sep=([^\r\n])(\r\n|\r|\n|$)""")
+
+/** The delimiter named by a "sep=" line, or the one that occurs most often outside quotes in the first record; comma on a tie or none. */
 internal fun detectCsvDelimiter(text: String): Char {
+    SEP_LINE.find(text)?.let { return it.groupValues[1][0] }
     val counts = IntArray(CSV_DELIMITERS.size)
     var inQuotes = false
     for (c in text) {
         if (c == '"') inQuotes = !inQuotes
         else if (!inQuotes) {
-            if (c == '\n') break
+            if (c == '\n' || c == '\r') break
             val k = CSV_DELIMITERS.indexOf(c)
             if (k >= 0) counts[k]++
         }
@@ -308,12 +342,14 @@ internal fun detectCsvDelimiter(text: String): Char {
     return if (counts[best] == 0) ',' else CSV_DELIMITERS[best]
 }
 
-internal fun parseCsv(text: String, delimiter: Char = ','): List<List<String>> {
+/** Rows of [text]; lines may end in LF, CRLF or a single CR. [onUnclosedQuote] gets the line of a quote that never ends. */
+internal fun parseCsv(text: String, delimiter: Char = ',', onUnclosedQuote: (line: Int) -> Unit = {}): List<List<String>> {
     val rows = mutableListOf<List<String>>()
     var row = mutableListOf<String>()
     val field = StringBuilder()
     var inQuotes = false
     var fieldStarted = false
+    var quoteAt = 0
     var i = 0
     while (i < text.length) {
         val c = text[i]
@@ -330,15 +366,18 @@ internal fun parseCsv(text: String, delimiter: Char = ','): List<List<String>> {
             }
         } else {
             when (c) {
-                '"' -> if (fieldStarted) field.append(c) else { inQuotes = true; fieldStarted = true }
+                '"' -> if (fieldStarted) field.append(c) else { inQuotes = true; fieldStarted = true; quoteAt = i }
                 delimiter -> { row.add(field.toString()); field.clear(); fieldStarted = false }
-                '\r' -> {}
-                '\n' -> { row.add(field.toString()); field.clear(); fieldStarted = false; rows.add(row); row = mutableListOf() }
+                '\r', '\n' -> if (c == '\n' || text.getOrNull(i + 1) != '\n') {
+                    row.add(field.toString()); field.clear(); fieldStarted = false
+                    rows.add(row); row = mutableListOf()
+                }
                 else -> { field.append(c); fieldStarted = true }
             }
         }
         i++
     }
+    if (inQuotes) onUnclosedQuote(LINE_BREAK.findAll(text.substring(0, quoteAt)).count() + 1)
     if (field.isNotEmpty() || row.isNotEmpty()) {
         row.add(field.toString())
         rows.add(row)
@@ -353,20 +392,36 @@ internal fun toCsv(rows: List<List<String>>, delimiter: Char = ','): String = ro
     }
 }
 
-private fun csvColumnName(header: List<String>, index: Int) = header.getOrNull(index)?.takeIf { it.isNotEmpty() } ?: "column${index + 1}"
+/** One name per column for exports that need them unique: blank headers become "columnN", repeats get a free suffix. */
+internal fun csvColumnNames(header: List<String>, columns: Int): List<String> {
+    val names = (0 until columns).map { header.getOrNull(it)?.takeIf { name -> name.isNotEmpty() } ?: "column${it + 1}" }
+    val taken = names.toHashSet()
+    val lastSuffix = HashMap<String, Int>()
+    return names.map { name ->
+        val last = lastSuffix[name]
+        if (last == null) name.also { lastSuffix[name] = 1 }
+        else {
+            var n = last + 1
+            while (!taken.add("${name}_$n")) n++
+            lastSuffix[name] = n
+            "${name}_$n"
+        }
+    }
+}
 
-private val CSV_JSON_NUMBER = Regex("-?(0|[1-9]\\d*)(\\.\\d+)?([eE][+-]?\\d+)?")
+// An exponent only counts after decimals: 7e10 is more likely an id, and a huge exponent does not fit a BigDecimal.
+private val CSV_JSON_NUMBER = Regex("-?(0|[1-9]\\d*)(\\.\\d+([eE][+-]?\\d{1,3})?)?")
 
 /** Array of objects keyed by the header row; [inferTypes] turns numbers, true/false and empty or "null" cells into JSON types. */
 internal fun csvToJson(rows: List<List<String>>, inferTypes: Boolean): String {
-    val header = rows.first()
     val columns = rows.maxOf { it.size }
+    val names = csvColumnNames(rows.first(), columns)
     val array = JsonArray()
     for (row in rows.drop(1)) {
         val obj = JsonObject()
         for (c in 0 until columns) {
             val v = row.getOrElse(c) { "" }
-            obj.add(csvColumnName(header, c), if (inferTypes) csvInferJsonValue(v) else JsonPrimitive(v))
+            obj.add(names[c], if (inferTypes) csvInferJsonValue(v) else JsonPrimitive(v))
         }
         array.add(obj)
     }
@@ -380,6 +435,11 @@ private fun csvInferJsonValue(v: String): JsonElement = when {
     else -> JsonPrimitive(v)
 }
 
+private const val MAX_JSON_CELLS = 2_000_000L
+
+private class TooManyCellsException(rows: Int, columns: Int) :
+    Exception("This JSON needs a table of ${"%,d".format(Locale.US, rows)} rows and ${"%,d".format(Locale.US, columns)} columns, which is too large. Its objects may each use different keys.")
+
 /**
  * Rows from a JSON array of objects (or one object): nested keys become dot paths, the header is
  * the union of keys in first-seen order. An array of arrays is taken as rows as-is.
@@ -391,6 +451,7 @@ internal fun jsonToCsvRows(json: String): List<List<String>> {
     if (items.all { it.isJsonArray }) return items.map { row -> row.asJsonArray.map(::csvJsonCell) }
     val flat = items.map { LinkedHashMap<String, String>().also { map -> csvFlattenJson(it, "", map) } }
     val header = LinkedHashSet<String>().apply { flat.forEach { addAll(it.keys) } }.toList()
+    if (flat.size.toLong() * header.size > MAX_JSON_CELLS) throw TooManyCellsException(flat.size, header.size)
     return listOf(header) + flat.map { m -> header.map { m[it] ?: "" } }
 }
 
@@ -415,10 +476,9 @@ private fun csvSqlName(name: String) = if (CSV_SIMPLE_SQL_NAME.matches(name)) na
 /** One multi-row INSERT; every value is a quoted string literal, empty cells become NULL when [emptyAsNull]. */
 internal fun toSqlInsert(rows: List<List<String>>, table: String, emptyAsNull: Boolean): String {
     if (rows.size < 2) return "-- No data rows to insert"
-    val header = rows.first()
     val columns = rows.maxOf { it.size }
     val tableSql = table.trim().ifEmpty { "my_table" }.split('.').joinToString(".") { csvSqlName(it) }
-    val columnSql = (0 until columns).joinToString(", ") { csvSqlName(csvColumnName(header, it)) }
+    val columnSql = csvColumnNames(rows.first(), columns).joinToString(", ") { csvSqlName(it) }
     val values = rows.drop(1).joinToString(",\n") { row ->
         "  (" + (0 until columns).joinToString(", ") { c ->
             val v = row.getOrElse(c) { "" }
@@ -434,8 +494,14 @@ internal fun mdEscape(s: String) = s.replace("\\", "\\\\").replace("|", "\\|").r
 
 internal fun htmlEscape(s: String) = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;")
 
+/** Pads every row to the widest one; Markdown viewers hide cells beyond the header. */
+private fun padded(rows: List<List<String>>): List<List<String>> {
+    val columns = rows.maxOfOrNull { it.size } ?: 0
+    return rows.map { row -> if (row.size == columns) row else List(columns) { row.getOrElse(it) { "" } } }
+}
+
 internal fun toMarkdown(rows: List<List<String>>): String = buildString {
-    rows.forEachIndexed { index, cols ->
+    padded(rows).forEachIndexed { index, cols ->
         append("| " + cols.joinToString(" | ") { mdEscape(it) } + " |\n")
         if (index == 0) {
             append("|" + cols.joinToString("|") { "---" } + "|\n")
@@ -445,7 +511,7 @@ internal fun toMarkdown(rows: List<List<String>>): String = buildString {
 
 internal fun toHtmlTable(rows: List<List<String>>): String = buildString {
     append("<table>\n")
-    rows.forEachIndexed { index, cols ->
+    padded(rows).forEachIndexed { index, cols ->
         val tag = if (index == 0) "th" else "td"
         append("  <tr>")
         cols.forEach { append("<$tag>${htmlEscape(it)}</$tag>") }

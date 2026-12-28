@@ -38,7 +38,7 @@ class JsonLogicTest {
         val trailing = describeJsonError(errorOf { parseJson("{} []", lenient = true) })
         assertTrue(trailing, trailing.startsWith("Line 1, column ") && trailing.contains("Unexpected content"))
         val strictTrailing = runCatching { runJsonTool("{} x", JsonMode.FORMAT, JsonIndent.TWO, false, false) }.exceptionOrNull()!!.message!!
-        assertTrue(strictTrailing, strictTrailing.startsWith("Line 1, column ") && strictTrailing.contains("Lenient"))
+        assertTrue(strictTrailing, strictTrailing.startsWith("Line 1, column ") && !strictTrailing.contains("Lenient"))
     }
 
     @Test
@@ -176,5 +176,133 @@ class JsonLogicTest {
         assertEquals(1, diffJson(parseJson("9007199254740993"), parseJson("9007199254740992"), false).size)
         val (summary, _) = compareJson("{\"a\":[{\"x\":1},{\"y\":2}]}", "{\"a\":[{\"y\":2},{\"x\":1.0}]}", true)
         assertEquals("No differences", summary)
+    }
+
+    @Test
+    fun yamlWithoutContentIsAnErrorAndNotAnEmptyResult() {
+        for (input in listOf("# my config", "%YAML 1.2", "\uFEFF# only a comment\n")) {
+            val result = convertYamlToJson(input, JsonIndent.TWO, false)
+            assertTrue(input, result.error!!.contains("no content") && result.text.isEmpty())
+        }
+        assertEquals(null, convertYamlToJson(" \n", JsonIndent.TWO, false).error)
+        assertEquals("null", yamlToJson("---\n", JsonIndent.TWO, false))
+    }
+
+    @Test
+    fun yamlDuplicateKeysAreAnError() {
+        // YAML 1.2.2 sec 3.2.1.1: mapping keys are unique.
+        val error = convertYamlToJson("a: 1\na: 2", JsonIndent.TWO, false).error!!
+        assertTrue(error, error.contains("Line 2, column 1"))
+        assertEquals("{\"b\":{\"x\":1},\"m\":{\"x\":2}}", yamlToJson("b: &b {x: 1}\nm:\n  <<: *b\n  x: 2", JsonIndent.MINIFY, false))
+    }
+
+    @Test
+    fun yamlDecimalsAndNumericKeysStayExact() {
+        assertEquals("{\"3.10\":\"x\",\"3.1\":\"y\",\"1e3\":1}", yamlToJson("3.10: x\n3.1: y\n1e3: 1", JsonIndent.MINIFY, false))
+        assertEquals(
+            "{\"n\":3.14159265358979323846,\"v\":3.10,\"k\":12345678.9}",
+            yamlToJson("n: 3.14159265358979323846\nv: 3.10\nk: 12345678.9", JsonIndent.MINIFY, false)
+        )
+        val big = parseJson(yamlToJson("m: 1e400", JsonIndent.MINIFY, false)).asJsonObject["m"].asBigDecimal
+        assertEquals(0, big.compareTo(java.math.BigDecimal.TEN.pow(400)))
+        assertTrue(convertYamlToJson("m: 1e99999999999", JsonIndent.TWO, false).error!!.contains("1e99999999999"))
+    }
+
+    @Test
+    fun yamlNumericKeyDoesNotRetypeItsAnchor() {
+        // YAML 1.2.2 sec 7.1: an alias stands for the anchored node, so its type is the same everywhere.
+        assertEquals("{\"port\":8080,\"map\":{\"8080\":\"web\"}}", yamlToJson("port: &p 8080\nmap:\n  *p : web", JsonIndent.MINIFY, false))
+        assertEquals("{\"3.10\":\"foo\",\"bar\":3.10}", yamlToJson("&x 3.10: foo\nbar: *x", JsonIndent.MINIFY, false))
+    }
+
+    @Test
+    fun negativeZeroKeepsItsSign() {
+        // IEEE 754: -0.0 and 0.0 are different values.
+        assertEquals("{\"n\":-0.0,\"p\":0.0}", yamlToJson("n: -0.0\np: 0.0", JsonIndent.MINIFY, false))
+        assertEquals("n: -0.0\n", jsonToYaml("{\"n\":-0.0}", 2, false, false))
+    }
+
+    @Test
+    fun yamlLocalTagsAreKept() {
+        val result = convertYamlToJson("a: !Ref Foo\nb: !Sub [x, 1]\nc: !Map {k: v}", JsonIndent.MINIFY, false)
+        assertEquals("{\"a\":{\"!Ref\":\"Foo\"},\"b\":{\"!Sub\":[\"x\",1]},\"c\":{\"!Map\":{\"k\":\"v\"}}}", result.text)
+        assertTrue(result.notice!!.contains("!Ref"))
+        assertTrue(convertYamlToJson("a: !!itn 1", JsonIndent.TWO, false).error != null)
+    }
+
+    @Test
+    fun yamlAliasesWorkInNumbersButCannotExplode() {
+        val many = "d: &d {x: 1}\nl:\n" + "  - *d\n".repeat(200)
+        assertEquals(200, parseJson(yamlToJson(many, JsonIndent.MINIFY, false)).asJsonObject["l"].asJsonArray.size())
+        val nested = "[".repeat(60) + "]".repeat(60)
+        assertEquals(nested, yamlToJson(nested, JsonIndent.MINIFY, false))
+        val bomb = "a0: &a0 [x,x]\n" + (1..22).joinToString("\n") { "a$it: &a$it [*a${it - 1},*a${it - 1}]" }
+        assertTrue(convertYamlToJson(bomb, JsonIndent.TWO, false).error!!.contains("too large"))
+        val text = "s: &s ${"x".repeat(100_000)}\nl:\n" + "  - *s\n".repeat(200)
+        assertTrue(convertYamlToJson(text, JsonIndent.TWO, false).error!!.contains("too large"))
+    }
+
+    @Test
+    fun jsonToYamlEmptyArrayAndLongStrings() {
+        assertEquals(emptyList<Any>(), Yaml().load<Any>(jsonToYaml("[]", 2, false, split = true)))
+        val long = "word ".repeat(40).trim()
+        assertEquals("d: $long\n", jsonToYaml("{\"d\":\"$long\"}", 2, false, false))
+    }
+
+    @Test
+    fun resultThatStartsWithErrorIsNotAnError() {
+        val yaml = convertJsonToYaml("{\"Error\":\"disk full\"}", 2, false, false)
+        assertEquals("Error: disk full\n", yaml.text)
+        assertEquals(null, yaml.error)
+        val plain = jsonResult("Error: disk full", JsonMode.UNESCAPE, JsonIndent.TWO, false, false)
+        assertEquals("Error: disk full" to null, plain.text to plain.error)
+    }
+
+    @Test
+    fun duplicateJsonKeysAreReported() {
+        val notice = jsonNotice("{\"a\":1,\n\"b\":{\"a\":1},\n\"a\":2}")!!
+        assertTrue(notice, notice.contains("\"a\" on line 3"))
+        assertEquals(null, jsonNotice("[{\"a\":1},{\"a\":{\"a\":[]}}]"))
+        assertTrue(diffNotice("{\"a\":1,\"a\":2}", "{\"a\":2}")!!.startsWith("Original JSON: "))
+    }
+
+    @Test
+    fun lenientDropsTrailingCommasOnly() {
+        fun lenient(s: String) = formatJson(parseJson(s, lenient = true), JsonIndent.MINIFY)
+        assertEquals("[1,2]", lenient("[1,2,]"))
+        assertEquals("{\"a\":[1]}", lenient("{\"a\":[1, // one,\n], /* , */ # x\n}"))
+        assertEquals("[\",]\",\"it's,]\"]", lenient("[\",]\",'it\\'s,]',]"))
+        assertEquals("[1,null,2]", lenient("[1,,2]"))
+        val hint = jsonResult("{\"a\":1,}", JsonMode.FORMAT, JsonIndent.TWO, false, false).error!!
+        assertTrue(hint, hint.contains("trailing commas"))
+    }
+
+    @Test
+    fun lenientReportsNumbersThatBecameStrings() {
+        for (n in listOf("0xFF", ".5", "+1", "NaN", "-Infinity", "012")) assertTrue(n, jsonNotice("{a: $n}", lenient = true) != null)
+        for (n in listOf("foo", "'0xFF'", "-0.5e+3", "true", "10")) assertEquals(n, null, jsonNotice("{a: $n}", lenient = true))
+        assertEquals(null, jsonNotice("{0x1: 1}", lenient = true))
+    }
+
+    @Test
+    fun invalidEscapesAreLocatedInTheInput() {
+        fun unescapeError(input: String) = errorOf { unescapeJsonString(input) }.message!!
+        assertTrue(unescapeError("a\\qb"), unescapeError("a\\qb").startsWith("Line 1, column 3:"))
+        assertTrue(unescapeError("\n  a\\qb").startsWith("Line 2, column 5:"))
+        assertTrue(unescapeError("  \"a\\qb\"").startsWith("Line 1, column 6:"))
+        val input = "{\"a\":\"\\q\"}"
+        assertTrue(describeJsonError(errorOf { parseJson(input) }, input).startsWith("Line 1, column 8:"))
+    }
+
+    @Test
+    fun deepNestingIsAnErrorAndNotACrash() {
+        val deep = "[".repeat(50_000) + "]".repeat(50_000)
+        assertEquals(TOO_DEEP, jsonResult(deep, JsonMode.FORMAT, JsonIndent.TWO, false, false).error)
+    }
+
+    @Test
+    fun diffNamesTheDocumentThatFailed() {
+        assertEquals(true, (errorOf { compareJson("{", "{}", false) } as JsonDiffException).inOriginal)
+        assertEquals(false, (errorOf { compareJson("{}", "{", false) } as JsonDiffException).inOriginal)
     }
 }

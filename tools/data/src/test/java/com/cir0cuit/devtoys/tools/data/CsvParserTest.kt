@@ -189,4 +189,74 @@ class CsvParserTest {
         )
         assertTrue(toSqlInsert(rows, "", emptyAsNull = false).endsWith("('2', '');"))
     }
+
+    @Test
+    fun exportsKeepColumnsWithTheSameHeader() {
+        assertEquals(listOf("name", "name_3", "name_2"), csvColumnNames(listOf("name", "name", "name_2"), 3))
+        assertEquals(listOf("column2", "column2_2"), csvColumnNames(listOf("column2", ""), 2))
+        val rows = parseCsv("name,name\nA,B")
+        assertEquals(JsonParser.parseString("[{\"name\":\"A\",\"name_2\":\"B\"}]"), JsonParser.parseString(csvToJson(rows, true)))
+        assertTrue(toSqlInsert(rows, "t", false).startsWith("INSERT INTO t (name, name_2) VALUES"))
+    }
+
+    @Test
+    fun idsThatLookLikeExponentsStayStrings() {
+        val json = csvToJson(parseCsv("v\n7e12345678901\n7e10\n0.0000001\n1.5e3"), true)
+        val values = JsonParser.parseString(json).asJsonArray.map { it.asJsonObject["v"].asJsonPrimitive }
+        assertEquals(listOf(true, true, false, false), values.map { it.isString })
+        assertEquals("7e12345678901", values[0].asString)
+        assertEquals(0, values[2].asBigDecimal.compareTo(java.math.BigDecimal("0.0000001")))
+        assertEquals(0, values[3].asBigDecimal.compareTo(java.math.BigDecimal(1500)))
+    }
+
+    @Test
+    fun bracketedHeadersAreCsv() {
+        val expected = listOf(listOf("[ID]", "[Name]"), listOf("1", "2"))
+        assertEquals(expected, readCsvTable("[ID],[Name]\n1,2", null, true).rows)
+        assertEquals(expected, readCsvTable("[ID],[Name]\n1,2", ',', true).rows)
+        assertEquals(listOf("{3F-1}", "x"), readCsvTable("{3F-1},x\n1,2", null, true).rows.first())
+        assertTrue(readCsvTable("[{\"a\":1}]", ',', true).fromJson)
+        assertTrue(readCsvTable("{\"a\":1,,}", null, true).error != null)
+    }
+
+    @Test
+    fun jsonWithATrailingCommaHasNoExtraRow() {
+        assertEquals(listOf(listOf("a"), listOf("1")), readCsvTable("[{\"a\":1},]", null, true).rows)
+    }
+
+    @Test
+    fun shortHeadersArePaddedInMarkdownAndHtml() {
+        val rows = parseCsv("a,b\n1,2,3")
+        assertEquals("| a | b |  |\n|---|---|---|\n| 1 | 2 | 3 |\n", toMarkdown(rows))
+        assertTrue(toHtmlTable(rows).contains("<tr><th>a</th><th>b</th><th></th></tr>"))
+    }
+
+    @Test
+    fun unclosedQuoteIsReportedWithItsLine() {
+        assertTrue(readCsvTable("a,b\n1,\"x\n2,y", null, true).notice!!.contains("line 2 "))
+        assertTrue(readCsvTable("sep=,\na,b\n1,\"x\n2,y", null, true).notice!!.contains("line 3 "))
+        assertEquals(null, readCsvTable("a,b\n1,\"x\"\n2,y", null, true).notice)
+    }
+
+    @Test
+    fun separatorLineAndLoneCarriageReturns() {
+        val expected = listOf(listOf("a", "b"), listOf("1", "2"))
+        assertEquals(expected, readCsvTable("\uFEFFsep=;\r\na;b\r\n1;2", null, true).rows)
+        assertEquals(expected, readCsvTable("sep=;\na,b\n1,2", ',', true).rows)
+        assertEquals(listOf(listOf("a"), listOf("b"), listOf("c")), parseCsv("a\rb\rc"))
+        assertEquals(';', detectCsvDelimiter("a;b\r1,2,3,4"))
+    }
+
+    @Test
+    fun deepJsonIsAnErrorAndNotACrash() {
+        assertTrue(readCsvTable("[".repeat(50_000) + "]".repeat(50_000), null, true).error != null)
+    }
+
+    @Test
+    fun jsonObjectsThatShareNoKeysAreRefusedInsteadOfFillingTheMemory() {
+        val json = (0 until 3_000).joinToString(",", "[", "]") { "{\"key$it\":\"v\"}" }
+        val table = readCsvTable(json, null, true)
+        assertTrue(table.error.orEmpty(), table.error.orEmpty().contains("3,000 rows and 3,000 columns"))
+        assertTrue(table.rows.isEmpty())
+    }
 }

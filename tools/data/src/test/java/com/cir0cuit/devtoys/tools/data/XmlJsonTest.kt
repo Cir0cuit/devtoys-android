@@ -2,6 +2,7 @@ package com.cir0cuit.devtoys.tools.data
 
 import com.google.gson.JsonParser
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -57,7 +58,31 @@ class XmlJsonTest {
         assertTrue(shape, shape.startsWith("The JSON needs exactly one top-level key"))
         val xml = convertXmlJson("<a><b>x</a>", toXml = false, rootName = "")
         assertTrue(xml.error!!, xml.error!!.startsWith("Couldn't parse the input. Line 1, column "))
-        assertEquals(false, xml.toXml)
+    }
+
+    @Test
+    fun emptyArrayBecomesAnEmptyElement() {
+        val xml = jsonToXml("{\"a\":{\"b\":[],\"c\":{}}}", "").replace("\r\n", "\n")
+        assertTrue(xml, xml.contains("<a>\n  <b/>\n  <c/>\n</a>"))
+    }
+
+    @Test
+    fun blankTextSurvivesTheConversion() {
+        assertTrue(jsonToXml("{\"a\":{\"b\":\"  \"}}", "").contains("<b>  </b>"))
+    }
+
+    @Test
+    fun sharedTextPicksTheDirection() {
+        assertTrue(looksLikeJson(" {\"a\":1}"))
+        assertTrue(looksLikeJson("[1]"))
+        assertFalse(looksLikeJson("<a/>"))
+    }
+
+    @Test
+    fun duplicateKeysAreReportedAndDeepNestingIsAnError() {
+        assertTrue(convertXmlJson("{\"r\":{\"a\":1,\"a\":2}}", toXml = true, rootName = "").notice!!.contains("\"a\""))
+        val deep = "<a>".repeat(20_000) + "</a>".repeat(20_000)
+        assertTrue(convertXmlJson(deep, toXml = false, rootName = "").error!!.isNotEmpty())
     }
 
     @Test

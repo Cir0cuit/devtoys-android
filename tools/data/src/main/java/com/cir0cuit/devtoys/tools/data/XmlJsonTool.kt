@@ -1,12 +1,11 @@
 package com.cir0cuit.devtoys.tools.data
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material.icons.filled.Transform
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
@@ -27,40 +26,27 @@ import org.w3c.dom.Element
 import org.w3c.dom.Node
 
 class XmlJsonTool : Tool {
-    override val descriptor = ToolDescriptor("xml-json", "XML ↔ JSON", "Convert between XML and JSON", Icons.Default.Transform, ToolCategory.CONVERTERS, listOf("xml", "json", "converter", "soap", "rss"))
-    @OptIn(ExperimentalMaterial3Api::class)
+    override val descriptor = ToolDescriptor("xml-json", "XML ↔ JSON", "Convert between XML and JSON", Icons.Default.Transform, ToolCategory.CONVERTERS, listOf("xml", "json", "converter", "soap", "rss"), accepts = setOf(ShareKind.TEXT))
     @Composable override fun Content(modifier: Modifier) {
-        var xmlInput by rememberCappedText("<book id=\"1\"><title>Dune</title><tag>sf</tag><tag>classic</tag></book>")
-        var jsonInput by rememberCappedText("")
-        var rootName by rememberSaveable { mutableStateOf("") }
-        var toXml by rememberSaveable { mutableStateOf(false) }
-        var result by remember { mutableStateOf(XmlJsonResult(toXml, "")) }
+        val io = rememberTwoWayInput("<book id=\"1\"><title>Dune</title><tag>sf</tag><tag>classic</tag></book>")
+        OnSharedText { io.open(it, reversed = looksLikeJson(it)) }
+        val toXml = io.reversed
+        val input = io.current
+        var rootName by rememberText()
+        fun convert(text: String, toXml: Boolean) = convertXmlJson(text, toXml, rootName)
+        var conversion by remember { mutableStateOf(Conversion("", false, Converted(""))) }
         val debounce = rememberDebounce()
-        LaunchedEffect(toXml, xmlInput, jsonInput, rootName) {
-            val input = if (toXml) jsonInput else xmlInput
-            if (input.isBlank()) {
-                result = XmlJsonResult(toXml, "")
-                return@LaunchedEffect
-            }
-            debounce.await(300)
-            result = withContext(Dispatchers.Default) { convertXmlJson(input, toXml, rootName) }
+        LaunchedEffect(toXml, input, rootName) {
+            if (input.isNotBlank()) debounce.await(300)
+            conversion = Conversion(input, toXml, withContext(Dispatchers.Default) { convert(input, toXml) })
         }
         // A result is never shown under the other direction while the next one is pending.
-        val current = result.takeIf { it.toXml == toXml } ?: XmlJsonResult(toXml, "")
-        val output = current.text
+        val result = conversion.takeIf { it.reversed == toXml }?.result ?: Converted("")
         ToolScaffold(descriptor.title, modifier = modifier) {
-            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                listOf("XML to JSON", "JSON to XML").forEachIndexed { i, label ->
-                    SegmentedButton(
-                        selected = toXml == (i == 1),
-                        onClick = { toXml = i == 1 },
-                        shape = SegmentedButtonDefaults.itemShape(i, 2)
-                    ) { Text(label, maxLines = 1) }
-                }
-            }
+            SegmentedRow(listOf(false, true), toXml, { io.select(it, conversion, ::convert) }) { if (it) "JSON to XML" else "XML to JSON" }
             Spacer(modifier = Modifier.height(16.dp))
             if (toXml) {
-                FileInput(jsonInput, { jsonInput = it }, "JSON input")
+                FileInput(input, io::type, "JSON input", isError = result.error != null)
                 OutlinedTextField(
                     value = rootName,
                     onValueChange = { rootName = it },
@@ -68,43 +54,33 @@ class XmlJsonTool : Tool {
                     supportingText = { Text("Empty uses the single top-level key") },
                     singleLine = true,
                     textStyle = CodeTextStyle,
+                    keyboardOptions = KeyboardOptions(autoCorrect = false),
                     modifier = Modifier.fillMaxWidth()
                 )
             } else {
-                FileInput(xmlInput, { xmlInput = it }, "XML input", mimeTypes = XML_TYPES)
+                FileInput(input, io::type, "XML input", mimeTypes = XML_TYPES, isError = result.error != null)
             }
             Spacer(modifier = Modifier.height(8.dp))
-            if (current.error != null) ErrorText(current.error)
-            else ResultPanel(output, label = if (toXml) "XML" else "JSON")
-            if (output.isNotEmpty()) {
-                OutputActions(output, if (toXml) "converted.xml" else "converted.json", if (toXml) "application/xml" else "application/json")
-                TextButton(onClick = {
-                    if (toXml) xmlInput = output else jsonInput = output
-                    toXml = !toXml
-                }) {
-                    Icon(Icons.Default.SwapVert, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
-                    Spacer(Modifier.size(ButtonDefaults.IconSpacing))
-                    Text("Use result as input")
-                }
-            }
+            ConvertedPanel(
+                result, if (toXml) "XML" else "JSON",
+                if (toXml) "converted.xml" else "converted.json", if (toXml) "application/xml" else "application/json"
+            ) { io.useResult(result.text) }
         }
     }
 }
 
-/** Converted [text], or an [error] to show instead; [toXml] is the direction it was made for. */
-internal class XmlJsonResult(val toXml: Boolean, val text: String, val error: String? = null)
+internal fun looksLikeJson(text: String): Boolean = text.removePrefix("\uFEFF").trimStart().let { it.startsWith("{") || it.startsWith("[") }
 
-internal fun convertXmlJson(input: String, toXml: Boolean, rootName: String): XmlJsonResult = try {
-    XmlJsonResult(toXml, if (toXml) jsonToXml(input, rootName) else xmlToJson(input))
-} catch (e: Exception) {
-    val error = when {
+internal fun convertXmlJson(input: String, toXml: Boolean, rootName: String): Converted = if (input.isBlank()) Converted("") else converting({ e ->
+    when {
         !toXml -> "Couldn't parse the input. ${xmlErrorMessage(e)}"
         // Gson reports trailing content as MalformedJsonException, an IOException.
         e is JsonParseException || e is IOException -> "Couldn't parse the input. ${describeJsonError(e, input)}"
         // The JSON parsed, but its keys or shape cannot become XML; the message says what to change.
         else -> e.message ?: "Couldn't convert the JSON."
     }
-    XmlJsonResult(toXml, "", error)
+}) {
+    if (toXml) Converted(jsonToXml(input, rootName), notice = jsonNotice(input)) else Converted(xmlToJson(input))
 }
 
 /**
@@ -146,7 +122,7 @@ private fun xmlElementToJson(element: Element): JsonElement {
 /**
  * Reverse of [xmlToJson]. With a blank [rootName] the JSON must be an object with one key, which
  * names the root element; otherwise the whole JSON goes inside <rootName>. Array items under the
- * root element are named "item".
+ * root element are named "item". An empty array becomes one empty element, like null and {}.
  */
 internal fun jsonToXml(input: String, rootName: String): String {
     val json = parseJson(input)
@@ -180,7 +156,7 @@ private fun fillXml(doc: Document, element: Element, value: JsonElement) {
                 throw IllegalArgumentException("\"${key.substring(1)}\" is not a valid XML attribute name. Rename the key.")
             }
             key == "#text" -> element.appendChild(doc.createTextNode(if (v.isJsonPrimitive) v.asString else if (v.isJsonNull) "" else v.toString()))
-            v.isJsonArray -> v.asJsonArray.forEach { item -> element.appendChild(xmlElement(doc, key).also { fillXml(doc, it, item) }) }
+            v.isJsonArray && !v.asJsonArray.isEmpty -> v.asJsonArray.forEach { item -> element.appendChild(xmlElement(doc, key).also { fillXml(doc, it, item) }) }
             else -> element.appendChild(xmlElement(doc, key).also { fillXml(doc, it, v) })
         }
     }

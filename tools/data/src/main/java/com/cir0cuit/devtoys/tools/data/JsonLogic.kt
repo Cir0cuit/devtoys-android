@@ -14,6 +14,7 @@ import com.google.gson.stream.JsonReader
 import com.google.gson.stream.JsonToken
 import com.google.gson.stream.MalformedJsonException
 import org.yaml.snakeyaml.error.MarkedYAMLException
+import org.yaml.snakeyaml.error.YAMLException
 import java.io.StringReader
 import java.math.BigDecimal
 import java.time.format.DateTimeFormatter
@@ -21,9 +22,15 @@ import java.util.Date
 
 internal enum class JsonIndent(val label: String) { TWO("2"), FOUR("4"), TAB("Tab"), MINIFY("Minify") }
 
-/** Parses one JSON document and rejects anything after it. Lenient accepts comments, single quotes and unquoted keys. */
+private fun jsonReader(text: String, lenient: Boolean) =
+    JsonReader(StringReader(text)).apply { setStrictness(if (lenient) Strictness.LENIENT else Strictness.STRICT) }
+
+/**
+ * Parses one JSON document and rejects anything after it. Lenient accepts comments, single quotes,
+ * unquoted keys and trailing commas.
+ */
 internal fun parseJson(input: String, lenient: Boolean = false): JsonElement {
-    val reader = JsonReader(StringReader(input)).apply { setStrictness(if (lenient) Strictness.LENIENT else Strictness.STRICT) }
+    val reader = jsonReader(if (lenient) scanLenientJson(input).text else input, lenient)
     val element = JsonParser.parseReader(reader)
     // JsonReader.toString() is "JsonReader at line X column Y path $"
     val location = try {
@@ -37,6 +44,93 @@ internal fun parseJson(input: String, lenient: Boolean = false): JsonElement {
         "at line ${m.groupValues[1]} column $column"
     }
     throw JsonSyntaxException("Unexpected content after the JSON value $location")
+}
+
+/** Lenient input as Gson should read it, and whether it holds unquoted numbers that JSON does not know. */
+internal class LenientScan(val text: String, val hasForeignNumber: Boolean)
+
+private val JSON_NUMBER = Regex("""-?(0|[1-9]\d*)(\.\d+)?([eE][+-]?\d+)?""")
+
+private fun isForeignNumber(token: String) =
+    (token[0].isDigit() || token[0] in "+-." || token == "NaN" || token == "Infinity") && !JSON_NUMBER.matches(token)
+
+/**
+ * Blanks trailing commas, which Gson would read as an extra null in arrays and reject in objects. The length stays
+ * the same, so reported positions still fit [input]. Strings and all comment forms Gson accepts are skipped.
+ */
+internal fun scanLenientJson(input: String): LenientScan {
+    var out: StringBuilder? = null
+    var foreign = false
+    var number = false // the last token looks like a number; it counts once it turns out not to be a key
+    var last = '[' // last significant character: a structural one, or 'v' after a value or name
+    var comma = -1
+    var i = 0
+    while (i < input.length) {
+        val c = input[i]
+        val next = input.getOrNull(i + 1)
+        when {
+            c == '#' || (c == '/' && next == '/') -> i = input.indexOf('\n', i).let { if (it < 0) input.length else it }
+            c == '/' && next == '*' -> i = input.indexOf("*/", i + 2).let { if (it < 0) input.length else it + 2 }
+            c == '"' || c == '\'' -> {
+                i++
+                while (i < input.length && input[i] != c) i += if (input[i] == '\\') 2 else 1
+                i++
+                last = 'v'
+                number = false
+            }
+            isJsonLiteralChar(c) -> {
+                val start = i
+                while (i < input.length && isJsonLiteralChar(input[i])) i++
+                number = isForeignNumber(input.substring(start, i))
+                last = 'v'
+            }
+            else -> {
+                if (!c.isWhitespace()) {
+                    if (number && c != ':' && c != '=') foreign = true
+                    number = false
+                    val closes = c == ']' || c == '}'
+                    if (closes && last == ',' && comma >= 0) out = (out ?: StringBuilder(input)).apply { setCharAt(comma, ' ') }
+                    val separates = c == ',' || c == ';' // lenient Gson takes both
+                    comma = if (separates && last == 'v') i else -1
+                    last = if (closes) 'v' else if (separates) ',' else c
+                }
+                i++
+            }
+        }
+    }
+    return LenientScan(out?.toString() ?: input, foreign || number)
+}
+
+/** "Duplicate key ..." for the first repeated name in [input], which must have parsed. RFC 8259 allows it, but only the last value survives. */
+private fun duplicateKeyNotice(input: String, lenient: Boolean): String? {
+    val reader = jsonReader(input, lenient)
+    val names = ArrayDeque<HashSet<String>>()
+    while (true) {
+        when (reader.peek()) {
+            JsonToken.BEGIN_OBJECT -> { reader.beginObject(); names.addLast(HashSet()) }
+            JsonToken.END_OBJECT -> { reader.endObject(); names.removeLast() }
+            JsonToken.BEGIN_ARRAY -> reader.beginArray()
+            JsonToken.END_ARRAY -> reader.endArray()
+            JsonToken.NAME -> {
+                val name = reader.nextName()
+                if (!names.last().add(name)) {
+                    val line = Regex("""at line (\d+)""").find(reader.toString())?.groupValues?.get(1)
+                    return "Duplicate key \"${name.take(60)}\" on line $line. Only the last value is kept."
+                }
+            }
+            JsonToken.END_DOCUMENT, null -> return null
+            else -> reader.skipValue()
+        }
+    }
+}
+
+/** What parsing [input] changed without failing: repeated keys, and in [lenient] mode numbers that became strings. */
+internal fun jsonNotice(input: String, lenient: Boolean = false): String? {
+    val scan = if (lenient) scanLenientJson(input) else LenientScan(input, false)
+    return listOfNotNull(
+        duplicateKeyNotice(scan.text, lenient),
+        if (scan.hasForeignNumber) "Unquoted values that are not JSON numbers, such as 0xFF, .5 or NaN, became strings." else null
+    ).joinToString("\n").ifEmpty { null }
 }
 
 /**
@@ -61,7 +155,7 @@ internal fun describeJsonError(e: Throwable, input: String? = null): String {
     return "Line $line, column $column: $reason."
 }
 
-private val GSON_READ_AHEAD_REASONS = Regex("""^(Unterminated (object|array)|Expected name|Expected ':'|Unexpected value)""")
+private val GSON_READ_AHEAD_REASONS = Regex("""^(Unterminated (object|array)|Expected name|Expected ':'|Unexpected value|Invalid escape)""")
 
 private fun isJsonLiteralChar(c: Char) = c !in "/\\;#={}[]:, \t\u000c\r\n"
 
@@ -109,10 +203,22 @@ internal fun formatJson(e: JsonElement, indent: JsonIndent = JsonIndent.TWO, sor
 /** Text as a JSON string literal, ready to embed in another document. */
 internal fun escapeJsonString(text: String): String = formatJson(JsonPrimitive(text), JsonIndent.MINIFY)
 
-/** Decodes a JSON string literal; the surrounding quotes are optional. */
+/** Decodes a JSON string literal; the surrounding quotes are optional. Throws IllegalArgumentException with the position in [input]. */
 internal fun unescapeJsonString(input: String): String {
-    val t = input.trim()
-    return parseJson(if (t.startsWith("\"")) t else "\"$t\"").asString
+    val body = input.trim()
+    if (body.startsWith("\"")) {
+        val text = input.trimEnd()
+        return try { parseJson(text).asString } catch (e: Exception) { throw IllegalArgumentException(describeJsonError(e, text)) }
+    }
+    return try { parseJson("\"$body\"").asString } catch (e: Exception) {
+        // Positions count from the added quote; move them back onto the input.
+        val m = Regex("""^Line (\d+), column (\d+)(.*)""", RegexOption.DOT_MATCHES_ALL).find(describeJsonError(e, "\"$body\""))
+            ?: throw IllegalArgumentException(describeJsonError(e))
+        val lead = input.takeWhile { it.isWhitespace() }
+        val line = m.groupValues[1].toInt()
+        val column = m.groupValues[2].toInt() + if (line == 1) lead.length - lead.lastIndexOf('\n') - 2 else 0
+        throw IllegalArgumentException("Line ${line + lead.count { it == '\n' }}, column ${column.coerceAtLeast(1)}${m.groupValues[3]}")
+    }
 }
 
 private val identifier = Regex("[A-Za-z_$][A-Za-z0-9_$]*")
@@ -150,20 +256,46 @@ internal fun summarize(e: JsonElement, max: Int = 200): String = when {
 
 // ---- YAML ----
 
+private const val MAX_YAML_VALUES = 1_000_000
+private const val MAX_YAML_CHARS = 10_000_000
+
+/** Counts what a YAML document expands to: a few lines of nested aliases can stand for billions of values. */
+private class YamlBudget {
+    private var values = 0
+    private var chars = 0
+
+    fun spend(length: Int) {
+        values++
+        chars += length
+        if (values > MAX_YAML_VALUES || chars > MAX_YAML_CHARS) throw YAMLException("The document is too large once its anchors are expanded.")
+    }
+}
+
 /** Converts SnakeYAML's loaded objects to a Gson tree (keeps BigInteger and decimals exact, no "\/" escaping). */
-internal fun yamlToJsonElement(v: Any?): JsonElement = when (v) {
-    null -> JsonNull.INSTANCE
-    is Map<*, *> -> JsonObject().also { o -> v.forEach { (k, x) -> o.add(k?.toString() ?: "null", yamlToJsonElement(x)) } }
-    is Collection<*> -> JsonArray().also { a -> v.forEach { a.add(yamlToJsonElement(it)) } }
-    is Array<*> -> yamlToJsonElement(v.asList())
-    is ByteArray -> JsonPrimitive(java.util.Base64.getEncoder().encodeToString(v))
-    is Date -> JsonPrimitive(DateTimeFormatter.ISO_INSTANT.format(v.toInstant()))
-    is Double -> if (v.isNaN() || v.isInfinite()) JsonPrimitive(v.toString()) else JsonPrimitive(v)
-    is Float -> if (v.isNaN() || v.isInfinite()) JsonPrimitive(v.toString()) else JsonPrimitive(v)
-    is Number -> JsonPrimitive(v)
-    is Boolean -> JsonPrimitive(v)
-    is String -> JsonPrimitive(v)
-    else -> JsonPrimitive(v.toString())
+internal fun yamlToJsonElement(v: Any?): JsonElement = yamlToJsonElement(v, YamlBudget())
+
+private fun yamlToJsonElement(v: Any?, budget: YamlBudget): JsonElement {
+    budget.spend(if (v is String) v.length else 0)
+    return when (v) {
+        null -> JsonNull.INSTANCE
+        is Map<*, *> -> JsonObject().also { o ->
+            v.forEach { (k, x) ->
+                val key = k?.toString() ?: "null"
+                budget.spend(key.length)
+                o.add(key, yamlToJsonElement(x, budget))
+            }
+        }
+        is Collection<*> -> JsonArray().also { a -> v.forEach { a.add(yamlToJsonElement(it, budget)) } }
+        is Array<*> -> yamlToJsonElement(v.asList(), budget)
+        is ByteArray -> JsonPrimitive(java.util.Base64.getEncoder().encodeToString(v))
+        is Date -> JsonPrimitive(DateTimeFormatter.ISO_INSTANT.format(v.toInstant()))
+        is Double -> if (v.isNaN() || v.isInfinite()) JsonPrimitive(v.toString()) else JsonPrimitive(v)
+        is Float -> if (v.isNaN() || v.isInfinite()) JsonPrimitive(v.toString()) else JsonPrimitive(v)
+        is Number -> JsonPrimitive(v)
+        is Boolean -> JsonPrimitive(v)
+        is String -> JsonPrimitive(v)
+        else -> JsonPrimitive(v.toString())
+    }
 }
 
 // ---- Structural diff ----
