@@ -27,7 +27,7 @@ object LegalTexts {
     val PRIVACY_POLICY = """
         DEVTOYS PRIVACY POLICY
 
-        Last Updated: October 2026
+        Last Updated: December 2026
 
         DevToys is an open-source application maintained by Bartłomiej Aleksander Smolnik (Cir0cuit) ("I", "me", or "my"). This page informs you of my policies regarding the collection, use, and disclosure of personal data when you use the application (the "Application").
 
@@ -35,7 +35,7 @@ object LegalTexts {
         The Application is built upon a fundamental commitment to privacy and data minimization. I do not collect, process, log, or transmit any personal data, usage analytics, telemetry data, or crash reports.
 
         2. LOCAL PROCESSING ONLY
-        All operations and utilities provided by the Application process data strictly and exclusively on your local device. Your input data, configurations, and generated outputs never leave your device and are never routed through my servers or any third-party infrastructure.
+        All operations and utilities provided by the Application process data strictly and exclusively on your local device. Your input data, configurations, and generated outputs never leave your device and are never routed through my servers or any third-party infrastructure. The Application is excluded from Android cloud backup. If you move to a new device with Android's direct transfer, your settings, favorites and an imported vendor list are copied to it.
 
         3. NO DATA COLLECTION OR SHARING
         Because the Application does not collect any data, there is absolutely no data sharing, selling, or distribution to any third parties, advertisers, or analytics providers. I do not track your behavior, nor do I build profiles based on your use of the Application.
@@ -44,7 +44,7 @@ object LegalTexts {
         The Application does not request any device permissions and has no network access. Taking a photo, picking an image and opening or saving a file go through Android's own screens, and the Application receives only the item you choose. The Application reads the clipboard only when you tap a Paste button, and writes to it only when you copy a result. If you import a MAC vendor list, it is stored only in the app's private storage and never leaves your device.
 
         5. CONTENT SHARED FROM OTHER APPS
-        You can send text, images or files to the Application through the Android share menu, or open files with it from a file manager. Shared or opened content is only passed to the tool you choose (or the one tool that handles that file type), processed on your device and kept no longer than that tool keeps its input. It is never stored elsewhere or transmitted. The Application receives only what you explicitly share or open.
+        You can send text, images or files to the Application through the Android share menu, or open files with it from a file manager. Shared or opened content is only passed to the tool you choose (or the one tool that handles that file type), processed on your device and kept no longer than that tool keeps its input. Long texts may remain in the Application's private cache for about a day. It is never stored elsewhere or transmitted. The Application receives only what you explicitly share or open.
 
         6. CHILDREN'S PRIVACY
         My strict zero-data policy applies universally. I do not collect any personally identifiable information from anyone, including children under the age of 13.
