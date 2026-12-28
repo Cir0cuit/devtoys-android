@@ -1,0 +1,7 @@
+- Fixed crashes with long text and when saving or copying large results
+- Input stays when you rotate the screen or reopen a tool
+- YAML ↔ JSON and Timestamp Converter carry your input over when you switch modes
+- The barcode scanner reads more codes and no longer guesses
+- Corrected results in many tools, such as Cron, Math Evaluator and SQL
+- Labels stay readable at large font sizes
+- App data is no longer part of Android's cloud backup
