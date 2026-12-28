@@ -6,12 +6,9 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ContentPaste
 import androidx.compose.material.icons.filled.EnhancedEncryption
-import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -26,13 +23,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
-import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.ui.MonoTextField
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.rememberSecret
+import com.cir0cuit.devtoys.core.ui.rememberText
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
 import com.cir0cuit.devtoys.tools.base.ToolDescriptor
@@ -41,7 +37,7 @@ import java.util.Base64
 import javax.crypto.Mac
 import javax.crypto.spec.SecretKeySpec
 
-private val HMAC_ALGORITHMS = listOf("HmacMD5", "HmacSHA1", "HmacSHA256", "HmacSHA512")
+private val HMAC_ALGORITHMS = listOf("HmacMD5", "HmacSHA1", "HmacSHA224", "HmacSHA256", "HmacSHA384", "HmacSHA512")
 
 /** HMAC of [data] keyed with [key]; throws when the algorithm is unavailable or [key] is empty. */
 internal fun computeHmac(algo: String, key: ByteArray, data: ByteArray): ByteArray =
@@ -57,7 +53,7 @@ internal fun hmacRows(mac: ByteArray): List<Pair<String, String>> = listOf(
     "Base64url" to Base64.getUrlEncoder().withoutPadding().encodeToString(mac),
 )
 
-private val SIGNATURE_PREFIX = Regex("^(sha(1|256|384|512)|md5|v0|v1)=", RegexOption.IGNORE_CASE)
+private val SIGNATURE_PREFIX = Regex("^(sha(1|224|256|384|512)|md5|v0|v1)=", RegexOption.IGNORE_CASE)
 
 /**
  * Constant-time check of a webhook-style signature against [mac]. Accepts hex or Base64(url),
@@ -84,14 +80,12 @@ class HmacCalculatorTool : Tool {
     @Composable
     override fun Content(modifier: Modifier) {
         val clipboard = LocalClipboardManager.current
-        var input by rememberSaveableText()
+        var input by rememberText()
         var inputEncoding by rememberSaveable { mutableStateOf(0) }
-        // Not saveable on purpose: the secret is not written to saved instance state.
-        var secret by remember { mutableStateOf("") }
+        var secret by rememberSecret()
         var keyEncoding by rememberSaveable { mutableStateOf(0) }
         var algo by rememberSaveable { mutableStateOf("HmacSHA256") }
-        var expected by rememberSaveable { mutableStateOf("") }
-        var showSecret by remember { mutableStateOf(false) }
+        var expected by rememberText()
 
         // null: no key yet. Failure: message for the user.
         val result: Result<ByteArray>? = remember(input, inputEncoding, secret, keyEncoding, algo) {
@@ -110,25 +104,7 @@ class HmacCalculatorTool : Tool {
         ToolScaffold(descriptor.title, modifier = modifier) {
             MonoTextField(input, { input = it }, "Message", minLines = 4)
             Spacer(Modifier.height(8.dp))
-            OutlinedTextField(
-                value = secret,
-                onValueChange = { secret = it },
-                label = { Text("Secret key") },
-                modifier = Modifier.fillMaxWidth(),
-                textStyle = CodeTextStyle,
-                singleLine = true,
-                shape = MaterialTheme.shapes.medium,
-                visualTransformation = if (showSecret) VisualTransformation.None else PasswordVisualTransformation(),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, autoCorrect = false),
-                trailingIcon = {
-                    IconButton(onClick = { showSecret = !showSecret }) {
-                        Icon(
-                            if (showSecret) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                            contentDescription = if (showSecret) "Hide key" else "Show key"
-                        )
-                    }
-                }
-            )
+            SecretField(secret, { secret = it }, "Secret key")
             Spacer(Modifier.height(16.dp))
             ChoiceRow("Message", INPUT_ENCODINGS, inputEncoding, { inputEncoding = it })
             Spacer(Modifier.height(8.dp))

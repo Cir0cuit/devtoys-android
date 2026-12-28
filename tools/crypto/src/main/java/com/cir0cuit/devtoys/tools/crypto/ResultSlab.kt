@@ -21,19 +21,32 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.designsystem.LocalSlabColor
+import com.cir0cuit.devtoys.core.ui.WithoutBreakMarks
+import com.cir0cuit.devtoys.core.ui.copySensitive
 
 private val COLON_HEX = Regex("[0-9A-Fa-f]{2}(:[0-9A-Fa-f]{2})+")
 
 /** Colon-separated hex (fingerprints) wraps only after a colon: a zero-width space there gives the line breaker a place to break. */
 internal fun wrapAtColons(value: String): String = if (COLON_HEX.matches(value)) value.replace(":", ":\u200B") else value
 
-/** One recessed slab of label/value rows, each value selectable with its own copy button; [marked] gets a check. */
+/**
+ * One recessed slab of label/value rows, each value selectable with its own copy button; [marked] gets a check.
+ * Rows named in [sensitive] are hidden in the clipboard preview; [shownAs] replaces the text on screen of a row, not what is copied.
+ */
 @Composable
-internal fun ResultSlab(rows: List<Pair<String, String>>, modifier: Modifier = Modifier, marked: String? = null) {
+internal fun ResultSlab(
+    rows: List<Pair<String, String>>,
+    modifier: Modifier = Modifier,
+    marked: String? = null,
+    sensitive: Set<String> = emptySet(),
+    shownAs: Map<String, String> = emptyMap(),
+) {
+    val context = LocalContext.current
     val clipboard = LocalClipboardManager.current
     Surface(modifier.fillMaxWidth(), color = LocalSlabColor.current, shape = MaterialTheme.shapes.medium) {
         Column(Modifier.padding(vertical = 8.dp)) {
@@ -50,16 +63,18 @@ internal fun ResultSlab(rows: List<Pair<String, String>>, modifier: Modifier = M
                                 Icon(Icons.Default.CheckCircle, contentDescription = "Matches", tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(14.dp))
                             }
                         }
-                        SelectionContainer {
-                            Text(
-                                wrapAtColons(value).ifEmpty { "—" },
-                                style = CodeTextStyle,
-                                color = if (value.isEmpty()) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface
-                            )
+                        WithoutBreakMarks {
+                            SelectionContainer {
+                                Text(
+                                    wrapAtColons(shownAs[label] ?: value).ifEmpty { "—" },
+                                    style = CodeTextStyle,
+                                    color = if (value.isEmpty()) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface
+                                )
+                            }
                         }
                     }
                     if (value.isNotEmpty()) {
-                        IconButton(onClick = { clipboard.setText(AnnotatedString(value)) }) {
+                        IconButton(onClick = { if (label in sensitive) copySensitive(context, value) else clipboard.setText(AnnotatedString(value)) }) {
                             Icon(Icons.Default.ContentCopy, contentDescription = "Copy $label", modifier = Modifier.size(20.dp))
                         }
                     }

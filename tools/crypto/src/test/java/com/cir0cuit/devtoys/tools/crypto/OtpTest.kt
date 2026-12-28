@@ -86,4 +86,14 @@ class OtpTest {
     fun rejectsUriWithoutSecret() {
         parseOtpAuthUri("otpauth://totp/alice?issuer=x")
     }
+
+    @Test
+    fun maskHidesOnlyTheSecret() {
+        assertEquals(
+            "otpauth://totp/A:b?secret=••••••••&issuer=A&digits=6",
+            maskOtpSecret("otpauth://totp/A:b?secret=JBSWY3DPEHPK3PXP&issuer=A&digits=6"),
+        )
+        // The parameters may come in any order, and "secret=" inside a name is encoded.
+        assertEquals("otpauth://totp/b?issuer=secret%3Dx&secret=••••••••", maskOtpSecret("otpauth://totp/b?issuer=secret%3Dx&secret=MZXW6"))
+    }
 }

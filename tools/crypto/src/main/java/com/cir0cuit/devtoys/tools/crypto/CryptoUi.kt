@@ -1,22 +1,20 @@
 package com.cir0cuit.devtoys.tools.crypto
 
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.widget.Toast
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.MutableState
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.Saver
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
+import com.cir0cuit.devtoys.core.ui.SegmentedRow
 import java.util.Base64
 
 internal fun ByteArray.toLowerHex(): String = joinToString("") { "%02x".format(it) }
@@ -60,34 +58,31 @@ internal fun formatBytes(bytes: ByteArray, format: Int): String = when (format) 
     else -> bytes.toLowerHex()
 }
 
-private const val MAX_SAVED_CHARS = 32_000
+/** Runs [launch] for an activity launcher and says so when no app can handle it. */
+internal fun launchPicker(context: Context, launch: () -> Unit) {
+    try {
+        launch()
+    } catch (e: ActivityNotFoundException) {
+        Toast.makeText(context, "No file manager found", Toast.LENGTH_LONG).show()
+    }
+}
 
-/** Saves text across recreation only while it is small enough for the saved-state bundle. */
-private val CappedTextSaver: Saver<MutableState<String>, String> = Saver(
-    save = { state -> if (state.value.length <= MAX_SAVED_CHARS) state.value else "" },
-    restore = { mutableStateOf(it) }
-)
-
-@Composable
-internal fun rememberSaveableText(initial: String = ""): MutableState<String> =
-    rememberSaveable(saver = CappedTextSaver) { mutableStateOf(initial) }
-
-/** A short label followed by a single-choice segmented row. */
-@OptIn(ExperimentalMaterial3Api::class)
+/** A short label with a single-choice segmented row: beside it, or above it when large text needs the width. */
 @Composable
 internal fun ChoiceRow(label: String, options: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
-    Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(label, Modifier.width(72.dp), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        SingleChoiceSegmentedButtonRow(Modifier.weight(1f)) {
-            options.forEachIndexed { i, option ->
-                SegmentedButton(
-                    selected = i == selected,
-                    onClick = { onSelect(i) },
-                    shape = SegmentedButtonDefaults.itemShape(i, options.size),
-                    icon = {},
-                    label = { Text(option, maxLines = 1) }
-                )
-            }
+    val choices = @Composable { m: Modifier -> SegmentedRow(options.indices.toList(), selected, onSelect, m) { options[it] } }
+    val title = @Composable { m: Modifier ->
+        Text(label, m, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+    if (LocalDensity.current.fontScale > 1.15f) {
+        Column(modifier.fillMaxWidth()) {
+            title(Modifier)
+            choices(Modifier)
+        }
+    } else {
+        Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            title(Modifier.width(72.dp))
+            choices(Modifier.weight(1f))
         }
     }
 }

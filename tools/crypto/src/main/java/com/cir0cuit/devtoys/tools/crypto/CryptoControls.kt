@@ -6,16 +6,13 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -24,26 +21,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextOverflow
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 
-/** Full-width single-choice segmented row without the check icon, so short labels never wrap. */
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-internal fun Segmented(options: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
-    SingleChoiceSegmentedButtonRow(modifier.fillMaxWidth()) {
-        options.forEachIndexed { i, label ->
-            SegmentedButton(
-                selected = selected == i,
-                onClick = { onSelect(i) },
-                shape = SegmentedButtonDefaults.itemShape(i, options.size),
-                icon = {},
-                label = { Text(label, maxLines = 1) }
-            )
-        }
-    }
-}
-
-/** Single-line mono field that hides its value until the eye button is pressed. */
+/** Single-line mono field that hides its value until the eye button sets [revealed]. */
 @Composable
 internal fun SecretField(
     value: String,
@@ -52,13 +33,14 @@ internal fun SecretField(
     modifier: Modifier = Modifier,
     supportingText: String? = null,
     isError: Boolean = false,
+    revealed: MutableState<Boolean> = remember { mutableStateOf(false) },
     extraAction: (@Composable () -> Unit)? = null,
 ) {
-    var show by remember { mutableStateOf(false) }
+    var show by revealed
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
-        label = { Text(label) },
+        label = { Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
         modifier = modifier.fillMaxWidth(),
         textStyle = CodeTextStyle,
         singleLine = true,

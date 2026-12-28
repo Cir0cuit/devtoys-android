@@ -29,7 +29,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
+import com.cir0cuit.devtoys.core.ui.SegmentedRow
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.rememberSecret
+import com.cir0cuit.devtoys.core.ui.rememberText
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
 import com.cir0cuit.devtoys.tools.base.ToolDescriptor
@@ -164,6 +167,9 @@ internal fun buildOtpAuthUri(p: OtpParams): String {
     return "otpauth://${p.type}/$label?${params.joinToString("&")}"
 }
 
+/** An otpauth URI with its secret replaced by dots, for showing on screen. */
+internal fun maskOtpSecret(uri: String): String = uri.replace(Regex("([?&]secret=)[^&]*"), "$1••••••••")
+
 class OtpTool : Tool {
     override val descriptor = ToolDescriptor(
         id = "otp",
@@ -176,17 +182,16 @@ class OtpTool : Tool {
 
     @Composable
     override fun Content(modifier: Modifier) {
-        // Not saveable on purpose: the secret is not written to saved instance state.
-        var secret by remember { mutableStateOf("") }
-        var importError by remember { mutableStateOf<String?>(null) }
-        var issuer by rememberSaveable { mutableStateOf("") }
-        var account by rememberSaveable { mutableStateOf("") }
+        var secret by rememberSecret()
+        val secretRevealed = remember { mutableStateOf(false) }
+        var issuer by rememberText()
+        var account by rememberText()
         var isHotp by rememberSaveable { mutableStateOf(false) }
         var algorithm by rememberSaveable { mutableStateOf("SHA1") }
         var digits by rememberSaveable { mutableStateOf(6) }
         var periodText by rememberSaveable { mutableStateOf("30") }
         var counterText by rememberSaveable { mutableStateOf("0") }
-        var check by rememberSaveable { mutableStateOf("") }
+        var check by rememberText()
 
         var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
         LaunchedEffect(Unit) {
@@ -201,6 +206,16 @@ class OtpTool : Tool {
         val period = periodText.toIntOrNull()?.takeIf { it in 1..86_400 }
         val counter = counterText.toLongOrNull()?.takeIf { it >= 0 }
         val keyBytes = key.getOrNull()?.takeIf { it.isNotEmpty() }
+        val secretError = remember(secret) {
+            val uriError = if (isOtpAuthUri(secret)) runCatching { parseOtpAuthUri(secret) }.exceptionOrNull()?.message else null
+            when {
+                secret.isBlank() -> null
+                uriError != null -> uriError
+                key.isFailure -> key.exceptionOrNull()?.message
+                keyBytes == null -> "The secret is too short. Enter at least 2 Base32 characters."
+                else -> null
+            }
+        }
         val step = if (isHotp) counter else period?.let { totpCounter(now / 1000, it) }
 
         ToolScaffold(descriptor.title, modifier = modifier) {
@@ -210,36 +225,34 @@ class OtpTool : Tool {
                 // partial URI parsed made the following keystrokes land in the secret.
                 onValueChange = { text ->
                     secret = text
-                    importError = null
                     if (isOtpAuthUri(text)) {
-                        runCatching { parseOtpAuthUri(text) }
-                            .onSuccess { p ->
-                                issuer = p.issuer; account = p.account
-                                isHotp = p.type == "hotp"; algorithm = p.algorithm; digits = p.digits
-                                periodText = p.period.toString(); counterText = p.counter.toString()
-                            }
-                            .onFailure { importError = it.message }
+                        runCatching { parseOtpAuthUri(text) }.onSuccess { p ->
+                            issuer = p.issuer; account = p.account
+                            isHotp = p.type == "hotp"; algorithm = p.algorithm; digits = p.digits
+                            periodText = p.period.toString(); counterText = p.counter.toString()
+                        }
                     }
                 },
                 label = "Secret (Base32) or otpauth URI",
-                isError = importError != null || key.isFailure,
-                supportingText = importError ?: key.exceptionOrNull()?.message,
+                isError = secretError != null,
+                supportingText = secretError,
+                revealed = secretRevealed,
                 extraAction = {
-                    IconButton(onClick = { secret = randomBase32Secret(); importError = null }) {
+                    IconButton(onClick = { secret = randomBase32Secret() }) {
                         Icon(Icons.Default.Refresh, contentDescription = "Generate a secret")
                     }
                 }
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(issuer, { issuer = it }, Modifier.weight(1f), label = { Text("Issuer") }, singleLine = true, shape = MaterialTheme.shapes.medium)
-                OutlinedTextField(account, { account = it }, Modifier.weight(1f), label = { Text("Account") }, singleLine = true, shape = MaterialTheme.shapes.medium)
+                OutlinedTextField(issuer, { issuer = it }, Modifier.weight(1f), label = { Text("Issuer", maxLines = 1) }, singleLine = true, shape = MaterialTheme.shapes.medium)
+                OutlinedTextField(account, { account = it }, Modifier.weight(1f), label = { Text("Account", maxLines = 1) }, singleLine = true, shape = MaterialTheme.shapes.medium)
             }
             Spacer(Modifier.height(16.dp))
-            Segmented(listOf("TOTP (time)", "HOTP (counter)"), if (isHotp) 1 else 0, { isHotp = it == 1 })
+            SegmentedRow(listOf(false, true), isHotp, { isHotp = it }) { if (it) "HOTP (counter)" else "TOTP (time)" }
             Spacer(Modifier.height(8.dp))
-            Segmented(listOf("SHA-1", "SHA-256", "SHA-512"), OTP_ALGORITHMS.indexOf(algorithm), { algorithm = OTP_ALGORITHMS[it] })
+            SegmentedRow(OTP_ALGORITHMS, algorithm, { algorithm = it }) { it.replace("SHA", "SHA-") }
             Spacer(Modifier.height(8.dp))
-            Segmented(listOf("6 digits", "7 digits", "8 digits"), digits - 6, { digits = it + 6 })
+            SegmentedRow(listOf(6, 7, 8), digits, { digits = it }) { "$it digits" }
             Spacer(Modifier.height(8.dp))
             if (isHotp) {
                 OutlinedTextField(
@@ -279,9 +292,12 @@ class OtpTool : Tool {
                 val uri = buildOtpAuthUri(
                     OtpParams(if (isHotp) "hotp" else "totp", base32, issuer, account, algorithm, digits, period ?: 30, counter ?: 0L)
                 )
+                val rows = if (isHotp) listOf("Code (counter $step)" to code(step), "Next code (counter ${step + 1})" to code(step + 1), "otpauth URI" to uri)
+                else listOf("Current code" to code(step), "Previous code" to code(step - 1), "Next code" to code(step + 1), "otpauth URI" to uri)
                 ResultSlab(
-                    if (isHotp) listOf("Code (counter $step)" to code(step), "Next code (counter ${step + 1})" to code(step + 1), "otpauth URI" to uri)
-                    else listOf("Current code" to code(step), "Previous code" to code(step - 1), "Next code" to code(step + 1), "otpauth URI" to uri)
+                    rows,
+                    sensitive = rows.mapTo(mutableSetOf()) { it.first },
+                    shownAs = if (secretRevealed.value) emptyMap() else mapOf("otpauth URI" to maskOtpSecret(uri))
                 )
                 Spacer(Modifier.height(16.dp))
                 val offset = if (check.isBlank()) null else otpMatchOffset(check, keyBytes, step, algorithm, digits)

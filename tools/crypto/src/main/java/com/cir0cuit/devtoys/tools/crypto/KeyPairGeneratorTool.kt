@@ -14,8 +14,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -24,12 +22,10 @@ import com.cir0cuit.devtoys.core.ui.OutputPanel
 import com.cir0cuit.devtoys.core.ui.SelectField
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
 import com.cir0cuit.devtoys.core.ui.rememberFileSaver
+import com.cir0cuit.devtoys.core.ui.rememberText
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
 import com.cir0cuit.devtoys.tools.base.ToolDescriptor
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
 import java.io.DataOutputStream
 import java.math.BigInteger
@@ -151,13 +147,13 @@ class KeyPairGeneratorTool : Tool {
     @Composable
     override fun Content(modifier: Modifier) {
         var type by rememberSaveable { mutableStateOf(KeyType.EC_P256) }
-        var comment by rememberSaveable { mutableStateOf("") }
+        var comment by rememberText()
         // Keys stay in memory only; they are not written to saved instance state.
-        var result by remember { mutableStateOf<KeyOutput?>(null) }
-        var error by remember { mutableStateOf<String?>(null) }
-        var running by remember { mutableStateOf(false) }
-        val scope = rememberCoroutineScope()
-        val saveFile = rememberFileSaver("application/x-pem-file")
+        val job = rememberRetainedJob<KeyOutput>("keypair")
+        val running = job.isRunning(type)
+        val result = job.result(type)
+        val savePublic = rememberFileSaver("application/x-pem-file")
+        val savePrivate = rememberFileSaver("application/x-pem-file", secret = true)
 
         ToolScaffold(descriptor.title, modifier = modifier) {
             SelectField(
@@ -165,7 +161,7 @@ class KeyPairGeneratorTool : Tool {
                 selected = type,
                 options = KeyType.entries,
                 // A key of the old type would sit under the new type's label.
-                onSelect = { if (it != type) { type = it; result = null; error = null } },
+                onSelect = { if (it != type) { type = it; job.clear() } },
                 enabled = !running,
                 modifier = Modifier.fillMaxWidth(),
                 optionLabel = { it.label }
@@ -180,25 +176,15 @@ class KeyPairGeneratorTool : Tool {
             Button(
                 onClick = {
                     val t = type
-                    error = null
-                    result = null
-                    running = true
-                    scope.launch {
-                        val r = runCatching {
-                            withContext(Dispatchers.Default) {
-                                val pair = generateKeyPair(t)
-                                KeyOutput(
-                                    pair,
-                                    toPem("PRIVATE KEY", pair.private.encoded),
-                                    toPem("PUBLIC KEY", pair.public.encoded),
-                                    toJwk(pair, includePrivate = false),
-                                    toJwk(pair, includePrivate = true)
-                                )
-                            }
-                        }
-                        // Cancellation only happens when the screen leaves composition; nothing to update then.
-                        r.onSuccess { result = it }.onFailure { error = "Could not generate the key (${it.message}). Try another key type." }
-                        running = false
+                    job.start(t) {
+                        val pair = generateKeyPair(t)
+                        KeyOutput(
+                            pair,
+                            toPem("PRIVATE KEY", pair.private.encoded),
+                            toPem("PUBLIC KEY", pair.public.encoded),
+                            toJwk(pair, includePrivate = false),
+                            toJwk(pair, includePrivate = true)
+                        )
                     }
                 },
                 enabled = !running,
@@ -210,8 +196,9 @@ class KeyPairGeneratorTool : Tool {
                 Spacer(Modifier.height(8.dp))
                 LinearProgressIndicator(Modifier.fillMaxWidth())
             }
-            error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-            result?.let { r ->
+            result?.onFailure {
+                Text("Could not generate the key (${it.message}). Try another key type.", color = MaterialTheme.colorScheme.error)
+            }?.onSuccess { r ->
                 ResultSlab(
                     listOf(
                         "OpenSSH public key" to sshPublicKeyLine(r.pair.public, comment),
@@ -220,18 +207,18 @@ class KeyPairGeneratorTool : Tool {
                 )
                 Spacer(Modifier.height(16.dp))
                 OutputPanel(r.publicPem, label = "Public key (SPKI PEM)")
-                OutlinedButton(onClick = { saveFile("public_key.pem", r.publicPem.toByteArray()) }, Modifier.fillMaxWidth()) {
+                OutlinedButton(onClick = { savePublic("public_key.pem", r.publicPem.toByteArray()) }, Modifier.fillMaxWidth()) {
                     Text("Save public key")
                 }
                 Spacer(Modifier.height(16.dp))
-                OutputPanel(r.privatePem, label = "Private key (PKCS#8 PEM)")
-                OutlinedButton(onClick = { saveFile("private_key.pem", r.privatePem.toByteArray()) }, Modifier.fillMaxWidth()) {
+                OutputPanel(r.privatePem, label = "Private key (PKCS#8 PEM)", sensitive = true)
+                OutlinedButton(onClick = { savePrivate("private_key.pem", r.privatePem.toByteArray()) }, Modifier.fillMaxWidth()) {
                     Text("Save private key")
                 }
                 Spacer(Modifier.height(16.dp))
                 OutputPanel(r.publicJwk, label = "Public JWK")
                 Spacer(Modifier.height(16.dp))
-                OutputPanel(r.privateJwk, label = "Private JWK")
+                OutputPanel(r.privateJwk, label = "Private JWK", sensitive = true)
             }
         }
     }

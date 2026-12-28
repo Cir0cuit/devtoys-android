@@ -16,7 +16,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -24,14 +23,15 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.ui.MonoTextField
 import com.cir0cuit.devtoys.core.ui.OutputPanel
+import com.cir0cuit.devtoys.core.ui.SegmentedRow
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.rememberSecret
+import com.cir0cuit.devtoys.core.ui.rememberText
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
 import com.cir0cuit.devtoys.tools.base.ToolDescriptor
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
+import java.nio.ByteBuffer
+import java.nio.charset.CharacterCodingException
 import java.security.GeneralSecurityException
 import java.security.SecureRandom
 import java.util.Base64
@@ -99,7 +99,7 @@ internal fun encryptText(plain: String, gcm: Boolean, usePassword: Boolean, secr
 }
 
 /** Reverses [encryptText]; the input may contain line breaks. */
-internal fun decryptText(blob: String, gcm: Boolean, usePassword: Boolean, secret: String, iterations: Int): String {
+internal fun decryptBytes(blob: String, gcm: Boolean, usePassword: Boolean, secret: String, iterations: Int): ByteArray {
     val data = try {
         // Encrypted output is always padded, so a length that is not a multiple of 4 is not ours.
         val cleaned = blob.filterNot { it.isWhitespace() }
@@ -108,7 +108,7 @@ internal fun decryptText(blob: String, gcm: Boolean, usePassword: Boolean, secre
     } catch (e: IllegalArgumentException) {
         throw IllegalArgumentException("The input is not valid Base64. Paste the whole encrypted text.")
     }
-    val plain = if (!usePassword) {
+    return if (!usePassword) {
         val ivLen = if (gcm) 12 else 16
         require(data.size > ivLen) { "The input is too short to hold an IV and ciphertext." }
         aes(gcm, Cipher.DECRYPT_MODE, parseRawAesKey(secret), data.copyOf(ivLen)).doFinal(data, ivLen, data.size - ivLen)
@@ -126,7 +126,15 @@ internal fun decryptText(blob: String, gcm: Boolean, usePassword: Boolean, secre
             aes(true, Cipher.DECRYPT_MODE, key, data.copyOfRange(16, 28)).doFinal(data, 28, data.size - 28)
         }
     }
-    return plain.toString(Charsets.UTF_8)
+}
+
+/** Text to show for an encryption or decryption; [isUtf8] is false when decrypted bytes had to be replaced to show them as text. */
+internal class CipherText(val text: String, val isUtf8: Boolean = true)
+
+internal fun decryptedText(bytes: ByteArray): CipherText = try {
+    CipherText(Charsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString())
+} catch (e: CharacterCodingException) {
+    CipherText(bytes.toString(Charsets.UTF_8), isUtf8 = false)
 }
 
 internal fun cipherErrorMessage(e: Throwable, usePassword: Boolean): String = when (e) {
@@ -138,6 +146,10 @@ internal fun cipherErrorMessage(e: Throwable, usePassword: Boolean): String = wh
     is GeneralSecurityException -> "The cipher failed (${e.message}). Check the key and the input."
     else -> e.message ?: "Something went wrong. Check the input."
 }
+
+private data class CipherInputs(
+    val decrypt: Boolean, val text: String, val secret: String, val usePassword: Boolean, val gcm: Boolean, val iterations: Int
+)
 
 class TextEncryptionTool : Tool {
     override val descriptor = ToolDescriptor(
@@ -152,39 +164,38 @@ class TextEncryptionTool : Tool {
     @Composable
     override fun Content(modifier: Modifier) {
         var decrypt by rememberSaveable { mutableStateOf(false) }
-        var input by rememberSaveableText()
-        // Not saveable on purpose: passwords and keys are not written to saved instance state.
-        var secret by remember { mutableStateOf("") }
+        var input by rememberText(secret = true)
+        var secret by rememberSecret()
         var usePassword by rememberSaveable { mutableStateOf(true) }
         var gcm by rememberSaveable { mutableStateOf(true) }
         var iterationsText by rememberSaveable { mutableStateOf(DEFAULT_PBKDF2_ITERATIONS.toString()) }
-        var output by remember { mutableStateOf<Result<String>?>(null) }
-        var running by remember { mutableStateOf(false) }
-        var job by remember { mutableStateOf<Job?>(null) }
-        val scope = rememberCoroutineScope()
 
         val iterations = iterationsText.toIntOrNull()?.takeIf { it in 1_000..10_000_000 }
-        LaunchedEffect(decrypt, input, secret, usePassword, gcm, iterationsText) {
-            job?.cancel()
-            running = false
-            output = null
+        val keyError = remember(secret, usePassword) {
+            if (usePassword || secret.isEmpty()) null else runCatching { parseRawAesKey(secret) }.exceptionOrNull()?.message
         }
+        val inputs = CipherInputs(decrypt, input, secret, usePassword, gcm, if (usePassword) iterations ?: 0 else 0)
+        val job = rememberRetainedJob<CipherText>("encrypt")
+        val running = job.isRunning(inputs)
+        val output = job.result(inputs)
+        LaunchedEffect(inputs) { job.clearUnless(inputs) }
 
         ToolScaffold(descriptor.title, modifier = modifier) {
-            Segmented(listOf("Encrypt", "Decrypt"), if (decrypt) 1 else 0, { decrypt = it == 1 })
+            SegmentedRow(listOf(false, true), decrypt, { decrypt = it }) { if (it) "Decrypt" else "Encrypt" }
             Spacer(Modifier.height(16.dp))
             MonoTextField(input, { input = it }, if (decrypt) "Encrypted text (Base64)" else "Plain text", minLines = 4,
-                isError = output?.exceptionOrNull() is IllegalArgumentException)
+                isError = decrypt && output?.exceptionOrNull() is IllegalArgumentException)
             Spacer(Modifier.height(8.dp))
             SecretField(
                 secret, { secret = it },
                 label = if (usePassword) "Password" else "Key (hex or Base64)",
-                supportingText = if (usePassword) null else "AES-128, 192 or 256 key: 16, 24 or 32 bytes"
+                supportingText = if (usePassword) null else keyError ?: "AES-128, 192 or 256 key: 16, 24 or 32 bytes",
+                isError = keyError != null
             )
             Spacer(Modifier.height(16.dp))
-            Segmented(listOf("Password", "Raw key"), if (usePassword) 0 else 1, { usePassword = it == 0 })
+            SegmentedRow(listOf(true, false), usePassword, { usePassword = it }) { if (it) "Password" else "Raw key" }
             Spacer(Modifier.height(8.dp))
-            Segmented(listOf("AES-GCM", "AES-CBC"), if (gcm) 0 else 1, { gcm = it == 0 })
+            SegmentedRow(listOf(true, false), gcm, { gcm = it }) { if (it) "AES-GCM" else "AES-CBC" }
             if (usePassword) {
                 Spacer(Modifier.height(8.dp))
                 OutlinedTextField(
@@ -206,31 +217,33 @@ class TextEncryptionTool : Tool {
             Spacer(Modifier.height(16.dp))
             Button(
                 onClick = {
-                    job?.cancel()
-                    val text = input
-                    val key = secret
-                    val dec = decrypt
-                    val isGcm = gcm
-                    val pw = usePassword
-                    val iter = iterations ?: 0
-                    running = true
-                    job = scope.launch {
-                        val r = withContext(Dispatchers.Default) {
-                            runCatching {
-                                if (dec) decryptText(text, isGcm, pw, key, iter) else encryptText(text, isGcm, pw, key, iter)
-                            }
+                    job.start(inputs) {
+                        // Only the values from the moment of the tap; the fields can change while this runs.
+                        inputs.run {
+                            if (this.decrypt) decryptedText(decryptBytes(this.text, this.gcm, this.usePassword, this.secret, this.iterations))
+                            else CipherText(encryptText(this.text, this.gcm, this.usePassword, this.secret, this.iterations))
                         }
-                        output = r
-                        running = false
                     }
                 },
-                enabled = !running && input.isNotEmpty() && secret.isNotEmpty() && (iterations != null || !usePassword),
+                enabled = !running && input.isNotEmpty() && secret.isNotEmpty() && keyError == null && (iterations != null || !usePassword),
                 modifier = Modifier.fillMaxWidth()
             ) { Text(if (decrypt) "Decrypt" else "Encrypt") }
             Spacer(Modifier.height(16.dp))
             if (running) LinearProgressIndicator(Modifier.fillMaxWidth())
-            output?.onSuccess { OutputPanel(it, label = if (decrypt) "Plain text" else "Encrypted (Base64)") }
-                ?.onFailure { Text(cipherErrorMessage(it, usePassword), color = MaterialTheme.colorScheme.error) }
+            output?.onSuccess {
+                if (!it.isUtf8) {
+                    Text(
+                        "The result is not valid UTF-8 text." + when {
+                            gcm -> ""
+                            usePassword -> " The password or iteration count may be wrong."
+                            else -> " The key may be wrong."
+                        },
+                        color = MaterialTheme.colorScheme.error
+                    )
+                    Spacer(Modifier.height(8.dp))
+                }
+                OutputPanel(it.text, label = if (decrypt) "Plain text" else "Encrypted (Base64)", sensitive = decrypt)
+            }?.onFailure { Text(cipherErrorMessage(it, usePassword), color = MaterialTheme.colorScheme.error) }
         }
     }
 }

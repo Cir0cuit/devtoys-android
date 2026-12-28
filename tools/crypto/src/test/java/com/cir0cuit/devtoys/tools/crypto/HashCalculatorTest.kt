@@ -150,4 +150,82 @@ class HashCalculatorTest {
             verifyChecksums(parseChecksumFile(tagged), files).map { it.second },
         )
     }
+
+    @Test
+    fun checksumMatchingAcceptsChecksumLinesAndSri() {
+        val md5 = hashBytes("abc".toByteArray(), listOf("MD5"))["MD5"]!!
+        val sha256 = hashBytes("abc".toByteArray(), listOf("SHA-256"))["SHA-256"]!!
+        val hex = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        assertTrue(checksumMatches("$hex  file.iso", sha256))
+        assertTrue(checksumMatches("${hex.uppercase()} *file.iso", sha256))
+        assertTrue(checksumMatches("SHA256 (file.iso) = $hex", sha256))
+        assertTrue(checksumMatches("900150983cd24fb0d6963f7d28e17f72  a\n$hex  b", sha256))
+        assertFalse(checksumMatches("$hex  file.iso", md5))
+        // printf 'alert("hi")' | openssl dgst -sha384 -binary | base64
+        val script = hashBytes("alert(\"hi\")".toByteArray(), listOf("SHA-384"))["SHA-384"]!!
+        assertTrue(checksumMatches("sha384-2hfzhYdzPuHgtKQ6VOzPiMlCv79wX3577qL4wyjf5hLbA/qmAdxBmwq4izatpG/w", script))
+        assertFalse(checksumMatches("sha384-2hfzhYdzPuHgtKQ6VOzPiMlCv79wX3577qL4wyjf5hLbA/qmAdxBmwq4izatpG/x", script))
+    }
+
+    @Test
+    fun checksumMatchingAcceptsEveryHashOfAnSriValue() {
+        // printf 'abc' | openssl dgst -sha1 -binary | base64
+        val sha1 = hashBytes("abc".toByteArray(), listOf("SHA-1"))["SHA-1"]!!
+        assertTrue(checksumMatches("sha1-qZk+NkcGgWq6PiVxeFDCbJzQ2J0=", sha1))
+        // The same for 'Hello, world.' with -sha384 and -sha512.
+        val sri = "sha384-S7LmUoguRQsq3IHIZ0Xhm5jjCDqH6uUQbumuj5CnrIFDk+RyBW/dWuqzEiV4mPaB " +
+            "sha512-rQw3wx1psxXzqB8TyM3nAQlK2RcluhsNwxmcqXE2YbgoDW735o8TPmIR4uWpoxUERddvFwjgRSGw7gNPCwuvJg=="
+        val digests = hashBytes("Hello, world.".toByteArray(), listOf("SHA-256", "SHA-384", "SHA-512"))
+        assertTrue(checksumMatches(sri, digests["SHA-384"]!!))
+        assertTrue(checksumMatches(sri, digests["SHA-512"]!!))
+        assertTrue(checksumMatches("$sri?ct=text/plain", digests["SHA-512"]!!))
+        assertFalse(checksumMatches(sri, digests["SHA-256"]!!))
+    }
+
+    @Test
+    fun hashOnlyFileBelongsToTheOnlyChosenFile() {
+        val hex = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        val entries = checksumEntries("${hex.uppercase()}\r\n", "app.zip.sha256")
+        assertEquals(listOf(SumEntry("SHA-256", "app.zip", hex, guessedName = true)), entries)
+        val renamed = FileHashes("app (1).zip", hashBytes("abc".toByteArray(), listOf("SHA-256")))
+        val other = FileHashes("app.zip", hashBytes("x".toByteArray(), listOf("SHA-256")))
+        assertEquals(listOf("app (1).zip" to VerifyStatus.OK), verifyChecksums(entries, listOf(renamed)))
+        // With several files only the name can tell which one is meant.
+        assertEquals(listOf("app.zip" to VerifyStatus.FAILED), verifyChecksums(entries, listOf(renamed, other)))
+        assertEquals(listOf("app.zip" to VerifyStatus.MISSING), verifyChecksums(entries, emptyList()))
+        assertEquals(emptyList<SumEntry>(), checksumEntries("not a hash", "a.txt"))
+        assertEquals(emptyList<SumEntry>(), checksumEntries("z".repeat(64), "a.txt"))
+    }
+
+    @Test
+    fun digestsStillBeingComputedArePending() {
+        val entries = listOf(SumEntry("SHA-384", "a.txt", "00"), SumEntry("SHA-256", "b.txt", "00"))
+        val file = FileHashes("a.txt", hashBytes("abc".toByteArray(), listOf("SHA-256")))
+        assertEquals(listOf(VerifyStatus.PENDING, VerifyStatus.PENDING), verifyChecksums(entries, emptyList(), hashing = true).map { it.second })
+        assertEquals(listOf(VerifyStatus.PENDING, VerifyStatus.MISSING), verifyChecksums(entries, listOf(file)).map { it.second })
+    }
+
+    @Test
+    fun longVerificationListsShowTheChosenFilesAndSumUpTheRest() {
+        val missing = List(2000) { "f$it" to VerifyStatus.MISSING }
+        val entries = missing + ("a.txt" to VerifyStatus.OK) + ("b.txt" to VerifyStatus.FAILED)
+        assertEquals(entries.takeLast(2) to "2,000 listed files were not chosen", verifyRows(entries))
+        assertEquals(entries.takeLast(2) + missing.take(3) to null, verifyRows(missing.take(3) + entries.takeLast(2)))
+        assertEquals("2,000 listed files are being checked", verifyRows(missing.map { it.first to VerifyStatus.PENDING }).second)
+        // A chosen file whose digest is still being computed is listed, not counted among the others.
+        val pending = "a.txt" to VerifyStatus.PENDING
+        assertEquals(listOf(pending) to "2,000 listed files were not chosen", verifyRows(missing + pending))
+    }
+
+    @Test
+    fun newDigestsAreMergedPerFile() {
+        val md5 = listOf(FileHashes("a", hashBytes("abc".toByteArray(), listOf("MD5"))), FileHashes("b", hashBytes("x".toByteArray(), listOf("MD5"))))
+        val sha = listOf(FileHashes("a", hashBytes("abc".toByteArray(), listOf("SHA-1"))), FileHashes("b", hashBytes("x".toByteArray(), listOf("SHA-1"))))
+        assertEquals(md5, mergeHashes(emptyList(), md5))
+        val merged = mergeHashes(md5, sha)
+        assertEquals(listOf("a", "b"), merged.map { it.name })
+        assertEquals("900150983cd24fb0d6963f7d28e17f72", merged[0].digests["MD5"]!!.toLowerHex())
+        assertEquals("a9993e364706816aba3e25717850c26c9cd0d89d", merged[0].digests["SHA-1"]!!.toLowerHex())
+        assertEquals(sha[1].digests["SHA-1"]!!.toLowerHex(), merged[1].digests["SHA-1"]!!.toLowerHex())
+    }
 }

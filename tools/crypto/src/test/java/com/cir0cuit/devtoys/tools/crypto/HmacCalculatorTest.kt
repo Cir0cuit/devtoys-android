@@ -6,7 +6,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.security.MessageDigest
 
-/** Vectors from RFC 2202 (HMAC-MD5/SHA-1) and RFC 4231 (HMAC-SHA-256/512). */
+/** Vectors from RFC 2202 (HMAC-MD5/SHA-1) and RFC 4231 (HMAC-SHA-224/256/384/512). */
 class HmacCalculatorTest {
 
     private val key = "Jefe".toByteArray()
@@ -27,6 +27,15 @@ class HmacCalculatorTest {
     @Test
     fun rfc4231HmacSha256TestCase2() {
         assertEquals("5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843", hmacHex("HmacSHA256", key, msg))
+    }
+
+    @Test
+    fun rfc4231HmacSha224And384TestCase2() {
+        assertEquals("a30e01098bc6dbbf45690f3a7e9e6d0f8bbea2a39e6148008fd05e44", hmacHex("HmacSHA224", key, msg))
+        val sha384 = "af45d2e376484031617f78d2b58a6b1b9c7ef464f5a01b47e42ec3736322445e8e2240ca5e69e2c78b3239ecfab21649"
+        assertEquals(sha384, hmacHex("HmacSHA384", key, msg))
+        assertTrue(signatureMatches("sha384=$sha384", computeHmac("HmacSHA384", key, msg)))
+        assertTrue(signatureMatches("sha224=a30e01098bc6dbbf45690f3a7e9e6d0f8bbea2a39e6148008fd05e44", computeHmac("HmacSHA224", key, msg)))
     }
 
     @Test

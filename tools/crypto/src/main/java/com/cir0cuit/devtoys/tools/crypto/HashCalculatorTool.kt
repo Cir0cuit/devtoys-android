@@ -28,7 +28,6 @@ import androidx.compose.material.icons.filled.FileOpen
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -36,15 +35,15 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -56,10 +55,15 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.designsystem.LocalSlabColor
 import com.cir0cuit.devtoys.core.ui.MonoTextField
+import com.cir0cuit.devtoys.core.ui.SegmentedRow
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.findActivity
+import com.cir0cuit.devtoys.core.ui.rememberText
 import com.cir0cuit.devtoys.core.ui.rememberTextFileOpener
 import com.cir0cuit.devtoys.core.ui.shareText
 import com.cir0cuit.devtoys.tools.base.Tool
@@ -71,6 +75,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import java.io.IOException
 import java.security.MessageDigest
+import java.util.Locale
 import java.util.zip.Adler32
 import java.util.zip.CRC32
 import java.util.zip.CRC32C
@@ -107,19 +112,29 @@ internal fun hashBytes(bytes: ByteArray, algorithms: List<String>): Map<String, 
 
 internal data class FileHashes(val name: String, val digests: Map<String, ByteArray>)
 
-private val CHECKSUM_PREFIX = Regex("^(md5|sha-?\\d+|crc32c?|adler-?32)[:=]", RegexOption.IGNORE_CASE)
+/** [old] with the digests of [added] merged in; both list the same files in the same order, or [old] is empty. */
+internal fun mergeHashes(old: List<FileHashes>, added: List<FileHashes>): List<FileHashes> =
+    if (old.isEmpty()) added else old.zip(added) { a, b -> a.copy(digests = a.digests + b.digests) }
 
-/** True when a pasted checksum (hex with optional colons/spaces, Base64, or an "sha256:" prefix) equals [digest]. */
+private val CHECKSUM_PREFIX = Regex("^(sha(1|256|384|512)-|(md5|sha-?\\d+|crc32c?|adler-?32)[:=])", RegexOption.IGNORE_CASE)
+private val NEXT_SRI_HASH = Regex("\\s+(?=sha\\d+-)", RegexOption.IGNORE_CASE)
+
+/**
+ * True when a pasted checksum equals [digest]: hex with optional colons/spaces or Base64, with an optional
+ * "sha256:" prefix, any hash of an SRI value ("sha256-... sha512-...?option"), or any line of a checksum file.
+ */
 internal fun checksumMatches(pasted: String, digest: ByteArray): Boolean {
-    val clean = pasted.trim().replace(CHECKSUM_PREFIX, "").filterNot { it.isWhitespace() || it == ':' }
-    if (clean.isEmpty()) return false
-    return clean.equals(digest.toLowerHex(), ignoreCase = true) ||
-        runCatching { parseBase64(clean) }.getOrNull()?.contentEquals(digest) == true
+    if (parseChecksumFile(pasted).any { it.hex == digest.toLowerHex() }) return true
+    return pasted.trim().split(NEXT_SRI_HASH).any { hash ->
+        val clean = hash.substringBefore('?').replace(CHECKSUM_PREFIX, "").filterNot { it.isWhitespace() || it == ':' }
+        clean.equals(digest.toLowerHex(), ignoreCase = true) || runCatching { parseBase64(clean) }.getOrNull()?.contentEquals(digest) == true
+    }
 }
 
-internal data class SumEntry(val algorithm: String, val name: String, val hex: String)
+/** [guessedName]: the checksum file held only the hash, so [name] comes from the checksum file's own name. */
+internal data class SumEntry(val algorithm: String, val name: String, val hex: String, val guessedName: Boolean = false)
 
-internal enum class VerifyStatus(val label: String) { OK("OK"), FAILED("Failed"), MISSING("Missing") }
+internal enum class VerifyStatus(val label: String) { OK("OK"), FAILED("Failed"), PENDING("Checking"), MISSING("Missing") }
 
 private val GNU_LINE = Regex("^([0-9a-fA-F]+) [ *](.+)$")
 private val BSD_LINE = Regex("^([A-Za-z0-9-]+) ?\\((.+)\\) ?= ?([0-9a-fA-F]+)$")
@@ -138,11 +153,23 @@ internal fun parseChecksumFile(text: String): List<SumEntry> = text.lineSequence
     }
 }.toList()
 
-/** Each entry's status; files are matched by display name against the entry's last path segment. */
-internal fun verifyChecksums(entries: List<SumEntry>, files: List<FileHashes>): List<Pair<String, VerifyStatus>> = entries.map { e ->
-    val file = files.firstOrNull { it.name == e.name.substringAfterLast('/') }
-    e.name to when {
-        file == null -> VerifyStatus.MISSING
+/** Entries of the checksum file [fileName], which may also hold nothing but one hash ("app.zip.sha256"). */
+internal fun checksumEntries(text: String, fileName: String): List<SumEntry> = parseChecksumFile(text).ifEmpty {
+    val hex = text.trim().lowercase()
+    val algorithm = ALGORITHM_BY_HEX_LENGTH[hex.length]?.takeIf { hex.all { c -> c in '0'..'9' || c in 'a'..'f' } }
+    listOfNotNull(algorithm?.let { SumEntry(it, fileName.substringBeforeLast('.'), hex, guessedName = true) })
+}
+
+/**
+ * Each entry's status; files are matched by display name against the entry's last path segment. A hash without
+ * a name belongs to the only chosen file. [hashing]: the names and digests of the chosen files are not known yet.
+ */
+internal fun verifyChecksums(entries: List<SumEntry>, files: List<FileHashes>, hashing: Boolean = false): List<Pair<String, VerifyStatus>> = entries.map { e ->
+    val file = files.singleOrNull()?.takeIf { e.guessedName } ?: files.firstOrNull { it.name == e.name.substringAfterLast('/') }
+    val name = if (e.guessedName && file != null) file.name else e.name
+    name to when {
+        file == null -> if (hashing) VerifyStatus.PENDING else VerifyStatus.MISSING
+        e.algorithm !in file.digests -> VerifyStatus.PENDING
         file.digests[e.algorithm]?.toLowerHex() == e.hex -> VerifyStatus.OK
         else -> VerifyStatus.FAILED
     }
@@ -183,6 +210,11 @@ private suspend fun hashFiles(context: Context, uris: List<Uri>, algorithms: Lis
     }
 }
 
+/** Finished file hashes. Kept across rotation, because hashing large files again takes minutes. */
+internal class FileHashViewModel : ViewModel() {
+    var results by mutableStateOf<List<FileHashes>>(emptyList())
+}
+
 class HashCalculatorTool : Tool {
     override val descriptor = ToolDescriptor(
         id = "hash",
@@ -195,52 +227,69 @@ class HashCalculatorTool : Tool {
         fileTypes = setOf("*")
     )
 
-    @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+    @OptIn(ExperimentalLayoutApi::class)
     @Composable
     override fun Content(modifier: Modifier) {
         val context = LocalContext.current
         val clipboard = LocalClipboardManager.current
 
-        var textInput by rememberSaveableText()
+        val fileHashes: FileHashViewModel = viewModel()
+
+        var textInput by rememberText()
         var inputEncoding by rememberSaveable { mutableStateOf(0) }
         var outputFormat by rememberSaveable { mutableStateOf(0) }
         var selected by rememberSaveable { mutableStateOf(DEFAULT_HASH_ALGORITHMS.joinToString(",")) }
         // Newline-separated content URIs.
         var fileUris by rememberSaveable { mutableStateOf("") }
         var isFileMode by rememberSaveable { mutableStateOf(false) }
-        OnSharedText { textInput = it; isFileMode = false }
-        OnSharedFile { fileUris = it.uri.toString(); isFileMode = true }
-        var compareHash by rememberSaveable { mutableStateOf("") }
-        var sumsName by rememberSaveable { mutableStateOf<String?>(null) }
-        var sumsText by rememberSaveableText()
+        var compareHash by rememberText()
+        var openedSums by rememberSaveable { mutableStateOf<String?>(null) }
+        var sumsText by rememberText()
+        // The text can be gone after the process was killed; then no checksum file is open.
+        val sumsName = openedSums?.takeIf { sumsText.isNotEmpty() }
 
-        var results by remember { mutableStateOf<List<FileHashes>>(emptyList()) }
+        var textResults by remember { mutableStateOf<List<FileHashes>>(emptyList()) }
         var errorMessage by remember { mutableStateOf<String?>(null) }
-        var progress by remember { mutableStateOf<Float?>(null) }
+        var hashing by remember { mutableStateOf(false) }
+        var progress by remember { mutableFloatStateOf(0f) }
+        // Counts choices, so choosing the same file again after it changed hashes it again.
+        var choice by remember { mutableIntStateOf(0) }
 
+        fun chooseFiles(uris: List<Uri>) {
+            fileUris = uris.joinToString("\n")
+            fileHashes.results = emptyList()
+            choice++
+        }
+        OnSharedText { textInput = it; inputEncoding = 0; isFileMode = false }
+        OnSharedFile { chooseFiles(listOf(it.uri)); isFileMode = true }
+        DisposableEffect(fileHashes) {
+            onDispose { if (context.findActivity()?.isChangingConfigurations != true) fileHashes.results = emptyList() }
+        }
+
+        val results = if (isFileMode) fileHashes.results else textResults
         val selectedSet = selected.split(',').toSet()
-        val algorithms = HASH_ALGORITHMS.filter { it in selectedSet }
-        val sumEntries = remember(sumsText) { parseChecksumFile(sumsText) }
+        val algorithms = remember(selected) { HASH_ALGORITHMS.filter { it in selectedSet } }
+        val sumEntries = remember(sumsText, openedSums) { checksumEntries(sumsText, openedSums.orEmpty()) }
         val needed = (algorithms + if (isFileMode) sumEntries.map { it.algorithm } else emptyList()).distinct()
 
         val filePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
-            if (uris.isNotEmpty()) fileUris = uris.joinToString("\n")
+            if (uris.isNotEmpty()) chooseFiles(uris)
         }
         val openSums = rememberTextFileOpener(mimeTypes = arrayOf("*/*"), maxBytes = 256 * 1024) { name, text ->
-            sumsName = name
-            sumsText = text
+            openedSums = name
+            sumsText = text.ifEmpty { "\n" } // an empty file still counts as opened
         }
 
-        LaunchedEffect(isFileMode, textInput, inputEncoding, fileUris, needed) {
+        LaunchedEffect(isFileMode, textInput, inputEncoding, fileUris, choice, needed) {
             errorMessage = null
-            progress = null
+            hashing = false
             if (!isFileMode) {
                 if (textInput.isEmpty()) {
-                    results = emptyList()
+                    textResults = emptyList()
                     return@LaunchedEffect
                 }
                 delay(200)
-                results = try {
+                textResults = try {
                     withContext(Dispatchers.Default) { listOf(FileHashes("", hashBytes(decodeInput(textInput, inputEncoding), needed))) }
                 } catch (e: IllegalArgumentException) {
                     errorMessage = e.message
@@ -249,53 +298,53 @@ class HashCalculatorTool : Tool {
                 return@LaunchedEffect
             }
             val uris = fileUris.lines().filter { it.isNotEmpty() }.map(Uri::parse)
-            if (uris.isEmpty()) {
-                results = emptyList()
-                return@LaunchedEffect
-            }
+            // Digests that are already known are kept, so changing the algorithms does not read the files again for them.
+            val known = fileHashes.results
+            val missing = needed.filter { a -> known.isEmpty() || known.any { a !in it.digests } }
+            if (uris.isEmpty() || missing.isEmpty()) return@LaunchedEffect
             progress = 0f
-            results = try {
-                withContext(Dispatchers.IO) { hashFiles(context, uris, needed) { progress = it } }
+            hashing = true
+            val run = choice
+            val updated = try {
+                mergeHashes(known, withContext(Dispatchers.IO) { hashFiles(context, uris, missing) { progress = it } })
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 errorMessage = "Could not read the files. Choose them again."
                 emptyList()
             }
-            progress = null
+            // Other files may have been chosen just now, before this effect is cancelled for them.
+            if (choice != run) return@LaunchedEffect
+            fileHashes.results = updated
+            hashing = false
         }
 
         // One labeled row per (file, algorithm) pair.
-        val rows: List<Pair<String, ByteArray?>> = if (results.isEmpty()) algorithms.map { it to null } else results.flatMap { f ->
-            algorithms.map { a ->
-                val label = when {
-                    results.size == 1 -> a
-                    algorithms.size == 1 -> f.name
-                    else -> "${f.name} · $a"
+        val rows: List<Pair<String, ByteArray?>> = remember(results, algorithms) {
+            if (results.isEmpty()) algorithms.map { it to null } else results.flatMap { f ->
+                algorithms.map { a ->
+                    val label = when {
+                        results.size == 1 -> a
+                        algorithms.size == 1 -> f.name
+                        else -> "${f.name} · $a"
+                    }
+                    label to f.digests[a]
                 }
-                label to f.digests[a]
             }
         }
-        val match = rows.firstOrNull { (_, v) -> v != null && checksumMatches(compareHash, v) }?.first
+        val match = remember(rows, compareHash) { rows.firstOrNull { (_, v) -> v != null && checksumMatches(compareHash, v) }?.first }
+        // While a digest is still being computed, a missing match means nothing yet.
+        val noMatch = compareHash.isNotBlank() && match == null && results.isNotEmpty() && rows.all { it.second != null }
         val allText = if (isFileMode) checksumList(results, algorithms)
         else rows.joinToString("\n") { (label, v) -> "$label: ${v?.let { formatBytes(it, outputFormat) }.orEmpty()}" }
 
         ToolScaffold(descriptor.title, modifier = modifier) {
-            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                listOf("Text", "Files").forEachIndexed { i, label ->
-                    SegmentedButton(
-                        selected = isFileMode == (i == 1),
-                        onClick = { isFileMode = i == 1 },
-                        shape = SegmentedButtonDefaults.itemShape(i, 2),
-                        label = { Text(label) }
-                    )
-                }
-            }
+            SegmentedRow(listOf(false, true), isFileMode, { isFileMode = it }) { if (it) "Files" else "Text" }
             Spacer(Modifier.height(16.dp))
 
             if (isFileMode) {
                 val count = fileUris.lines().count { it.isNotEmpty() }
-                OutlinedButton(onClick = { filePicker.launch(arrayOf("*/*")) }, modifier = Modifier.fillMaxWidth()) {
+                OutlinedButton(onClick = { launchPicker(context) { filePicker.launch(arrayOf("*/*")) } }, modifier = Modifier.fillMaxWidth()) {
                     Icon(Icons.Default.FileOpen, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                     Spacer(Modifier.width(ButtonDefaults.IconSpacing))
                     val label = when {
@@ -316,7 +365,7 @@ class HashCalculatorTool : Tool {
                             overflow = TextOverflow.Ellipsis,
                             style = MaterialTheme.typography.bodyMedium
                         )
-                        IconButton(onClick = { sumsName = null; sumsText = "" }) {
+                        IconButton(onClick = { openedSums = null; sumsText = "" }) {
                             Icon(Icons.Default.Close, contentDescription = "Stop verifying")
                         }
                     }
@@ -355,11 +404,11 @@ class HashCalculatorTool : Tool {
                         Icon(Icons.Default.ContentPaste, contentDescription = "Paste checksum")
                     }
                 },
-                supportingText = if (compareHash.isBlank() || results.isEmpty()) null else {
-                    {
-                        if (match != null) Text("Matches $match", color = MaterialTheme.colorScheme.primary)
-                        else Text("No match. Check that the checksum is complete and its algorithm is selected.")
-                    }
+                isError = noMatch,
+                supportingText = when {
+                    match != null -> { { Text("Matches $match", color = MaterialTheme.colorScheme.primary) } }
+                    noMatch -> { { Text("No match. Check that the checksum is complete and its algorithm is selected.", color = MaterialTheme.colorScheme.error) } }
+                    else -> null
                 }
             )
             Spacer(Modifier.height(16.dp))
@@ -368,12 +417,12 @@ class HashCalculatorTool : Tool {
                 Text(it, color = MaterialTheme.colorScheme.error)
                 Spacer(Modifier.height(16.dp))
             }
-            progress?.let { p ->
-                LinearProgressIndicator(progress = { p }, modifier = Modifier.fillMaxWidth())
+            if (hashing) {
+                LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth())
                 Spacer(Modifier.height(8.dp))
             }
             if (isFileMode && sumEntries.isNotEmpty()) {
-                VerifySlab(verifyChecksums(sumEntries, results))
+                VerifySlab(remember(sumEntries, results, hashing) { verifyChecksums(sumEntries, results, hashing && results.isEmpty()) })
                 Spacer(Modifier.height(16.dp))
             } else if (isFileMode && sumsName != null) {
                 Text("No checksum lines found in $sumsName. Use the sha256sum or BSD format.", color = MaterialTheme.colorScheme.error)
@@ -381,7 +430,7 @@ class HashCalculatorTool : Tool {
             }
             ResultSlab(rows.map { (label, v) -> label to (v?.let { formatBytes(it, outputFormat) } ?: "") }, marked = match)
             if (results.isNotEmpty()) {
-                Row {
+                FlowRow {
                     TextButton(onClick = { clipboard.setText(AnnotatedString(allText)) }) {
                         Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                         Spacer(Modifier.width(ButtonDefaults.IconSpacing))
@@ -398,8 +447,25 @@ class HashCalculatorTool : Tool {
     }
 }
 
+/** Missing entries listed one by one; more of them are summed up in one line. */
+private const val MAX_OPEN_ENTRIES = 10
+
+/**
+ * Entries of chosen files first, then the missing ones unless there are more than [MAX_OPEN_ENTRIES], with a line that
+ * sums up what is left out. Without missing entries, for example while the file names are not known yet, the same
+ * goes for the unfinished ones.
+ */
+internal fun verifyRows(entries: List<Pair<String, VerifyStatus>>): Pair<List<Pair<String, VerifyStatus>>, String?> {
+    val openStatus = if (entries.any { it.second == VerifyStatus.MISSING }) VerifyStatus.MISSING else VerifyStatus.PENDING
+    val (open, listed) = entries.partition { it.second == openStatus }
+    if (open.size <= MAX_OPEN_ENTRIES) return listed + open to null
+    val count = "%,d".format(Locale.US, open.size)
+    return listed to if (openStatus == VerifyStatus.PENDING) "$count listed files are being checked" else "$count listed files were not chosen"
+}
+
 @Composable
-private fun VerifySlab(rows: List<Pair<String, VerifyStatus>>) {
+private fun VerifySlab(entries: List<Pair<String, VerifyStatus>>) {
+    val (rows, summary) = remember(entries) { verifyRows(entries) }
     Surface(Modifier.fillMaxWidth(), color = LocalSlabColor.current, shape = MaterialTheme.shapes.medium) {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             rows.forEach { (name, status) ->
@@ -412,11 +478,12 @@ private fun VerifySlab(rows: List<Pair<String, VerifyStatus>>) {
                         color = when (status) {
                             VerifyStatus.OK -> MaterialTheme.colorScheme.primary
                             VerifyStatus.FAILED -> MaterialTheme.colorScheme.error
-                            VerifyStatus.MISSING -> MaterialTheme.colorScheme.onSurfaceVariant
+                            VerifyStatus.PENDING, VerifyStatus.MISSING -> MaterialTheme.colorScheme.onSurfaceVariant
                         }
                     )
                 }
             }
+            if (summary != null) Text(summary, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

@@ -7,8 +7,11 @@ import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -25,11 +28,13 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -42,7 +47,9 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.ui.MonoTextField
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.decodeText
 import com.cir0cuit.devtoys.core.ui.rememberFileSaver
+import com.cir0cuit.devtoys.core.ui.rememberText
 import com.cir0cuit.devtoys.core.ui.shareText
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
@@ -171,23 +178,57 @@ internal fun X509Certificate.fields(now: Date = Date()): List<Pair<String, Strin
 /** Uses toPem(label, der) from KeyPairGeneratorTool.kt. */
 internal fun X509Certificate.toPem(): String = toPem("CERTIFICATE", encoded)
 
-/** Certificates in PEM text (one or more blocks, or PKCS#7) or a bare Base64 DER body. */
-internal fun parseCertificates(text: String): List<X509Certificate> {
-    val trimmed = text.trim().removePrefix(Char(0xFEFF).toString())
-    val bytes = if ("-----BEGIN" in trimmed) trimmed.toByteArray() else parseBase64(trimmed)
-    val certs = CertificateFactory.getInstance("X.509").generateCertificates(bytes.inputStream()).map { it as X509Certificate }
-    require(certs.isNotEmpty()) { "No certificate found" }
-    return certs
+/** Certificates found in a text, and how many certificate blocks in it could not be read. */
+internal class ParsedCertificates(val certificates: List<X509Certificate>, val unreadable: Int)
+
+private val PEM_BEGIN = Regex("-----BEGIN ([A-Z0-9 ]+)-----")
+private val CERTIFICATE_LABELS = setOf("CERTIFICATE", "X509 CERTIFICATE", "TRUSTED CERTIFICATE")
+private val BUNDLE_LABELS = setOf("PKCS7", "CMS")
+
+private fun certificateFactory() = CertificateFactory.getInstance("X.509")
+
+/** Certificates in a DER certificate or a DER or PEM PKCS#7 bundle; empty when unreadable, for which Android and the JVM behave differently. */
+internal fun readCertificates(data: ByteArray): List<X509Certificate> =
+    runCatching { certificateFactory().generateCertificates(data.inputStream()).filterIsInstance<X509Certificate>() }.getOrDefault(emptyList())
+
+/** Certificates in one DER certificate or PKCS#7 bundle. Android 8 to 10 recognise a bundle over 64 KB only in PEM form. */
+private fun derCertificates(der: ByteArray): List<X509Certificate> =
+    readCertificates(der).ifEmpty { readCertificates(toPem("PKCS7", der).toByteArray()) }
+        .also { require(it.isNotEmpty()) { "No certificate found" } }
+
+/**
+ * Certificates in PEM text (one or more certificate or PKCS#7 blocks) or a bare Base64 DER body.
+ * Blocks are cut out here because Android's parser stops at the first text between two blocks.
+ */
+internal fun parseCertificates(text: String): ParsedCertificates {
+    if ("-----BEGIN" !in text) return ParsedCertificates(derCertificates(parseBase64(text.trim().removePrefix("\uFEFF"))), 0)
+    var unreadable = 0
+    val markers = PEM_BEGIN.findAll(text).toList()
+    val certificates = markers.flatMapIndexed { i, begin ->
+        val label = begin.groupValues[1]
+        if (label !in CERTIFICATE_LABELS && label !in BUNDLE_LABELS) return@flatMapIndexed emptyList()
+        val body = text.substring(begin.range.last + 1, markers.getOrNull(i + 1)?.range?.first ?: text.length)
+        runCatching {
+            require("-----END $label-----" in body) { "The block has no end" }
+            val der = parseBase64(body.substringBefore("-----END $label-----"))
+            // A single certificate may be followed by trust settings, which only this call ignores.
+            if (label in BUNDLE_LABELS) derCertificates(der) else listOf(certificateFactory().generateCertificate(der.inputStream()) as X509Certificate)
+        }.getOrElse { unreadable++; emptyList() }
+    }
+    require(certificates.isNotEmpty()) { "No certificate found" }
+    return ParsedCertificates(certificates, unreadable)
 }
 
 /** A certificate file's content as text: PEM files as is, binary DER or PKCS#7 converted to PEM blocks. */
-internal fun certificateFileToText(bytes: ByteArray): String =
-    if (bytes.firstOrNull() == 0x30.toByte()) {
-        CertificateFactory.getInstance("X.509").generateCertificates(bytes.inputStream())
-            .joinToString("") { (it as X509Certificate).toPem() }
-    } else {
-        bytes.toString(Charsets.UTF_8)
-    }
+internal fun certificateFileToText(bytes: ByteArray): String {
+    val text = decodeText(bytes)
+    return if (bytes.firstOrNull() == 0x30.toByte() && "-----BEGIN" !in text) derCertificates(bytes).joinToString("") { it.toPem() } else text
+}
+
+/** Certificates laid out at first; a CA bundle holds well over a hundred. */
+private const val CERTS_PER_PAGE = 10
+
+private class Decoded(val certs: List<DecodedCert>, val unreadable: Int)
 
 private class DecodedCert(val cert: X509Certificate, val fields: List<Pair<String, String>>) {
     val text = fields.joinToString("\n") { (label, value) -> "$label: $value" }
@@ -204,20 +245,22 @@ class X509DecoderTool : Tool {
         category = ToolCategory.CRYPTOGRAPHY,
         keywords = listOf("x509", "certificate", "pem", "der", "crt", "cer", "p7b", "ssl", "tls", "pin"),
         accepts = setOf(ShareKind.FILE),
-        fileTypes = setOf("pem", "crt", "cer", "der", "cert")
+        fileTypes = setOf("pem", "crt", "cer", "der", "cert", "p7b", "p7c")
     )
 
+    @OptIn(ExperimentalLayoutApi::class)
     @Composable
     override fun Content(modifier: Modifier) {
-        var input by rememberSaveableText()
+        var input by rememberText()
         val context = LocalContext.current
         val clipboard = LocalClipboardManager.current
         val scope = rememberCoroutineScope()
         val savePem = rememberFileSaver("application/x-pem-file")
-        val saveDer = rememberFileSaver("application/pkix-cert")
+        // Android appends .cer to a .crt name when the type is application/pkix-cert.
+        val saveDer = rememberFileSaver("application/x-x509-ca-cert")
 
         // null while the input is blank; failure when it is not a certificate.
-        var decoded by remember { mutableStateOf<Result<List<DecodedCert>>?>(null) }
+        var decoded by remember { mutableStateOf<Result<Decoded>?>(null) }
         LaunchedEffect(input) {
             if (input.isBlank()) {
                 decoded = null
@@ -225,7 +268,12 @@ class X509DecoderTool : Tool {
             }
             delay(150)
             decoded = withContext(Dispatchers.Default) {
-                runCatching { parseCertificates(input).map { DecodedCert(it, it.fields()) } }
+                runCatching {
+                    val parsed = parseCertificates(input)
+                    val certs = parsed.certificates.mapNotNull { cert -> runCatching { DecodedCert(cert, cert.fields()) }.getOrNull() }
+                    require(certs.isNotEmpty()) { "No certificate found" }
+                    Decoded(certs, parsed.unreadable + parsed.certificates.size - certs.size)
+                }
             }
         }
 
@@ -255,8 +303,8 @@ class X509DecoderTool : Tool {
         OnSharedFile { loadFile(it.uri) }
 
         ToolScaffold(descriptor.title, modifier = modifier) {
-            MonoTextField(input, { input = it }, "PEM or Base64 certificate", minLines = 5, maxLines = 10)
-            Row {
+            MonoTextField(input, { input = it }, "PEM or Base64 certificate", minLines = 5, maxLines = 10, pasteButton = false)
+            FlowRow {
                 TextButton(
                     onClick = { clipboard.getText()?.text?.let { input = it } },
                     contentPadding = ButtonDefaults.TextButtonWithIconContentPadding
@@ -267,12 +315,14 @@ class X509DecoderTool : Tool {
                 }
                 TextButton(
                     onClick = {
-                        openFile.launch(
-                            arrayOf(
-                                "application/x-x509-ca-cert", "application/pkix-cert", "application/x-pem-file",
-                                "application/pkcs7-mime", "application/x-pkcs7-certificates", "*/*"
+                        launchPicker(context) {
+                            openFile.launch(
+                                arrayOf(
+                                    "application/x-x509-ca-cert", "application/pkix-cert", "application/x-pem-file",
+                                    "application/pkcs7-mime", "application/x-pkcs7-certificates", "*/*"
+                                )
                             )
-                        )
+                        }
                     },
                     contentPadding = ButtonDefaults.TextButtonWithIconContentPadding
                 ) {
@@ -282,54 +332,78 @@ class X509DecoderTool : Tool {
                 }
             }
             Spacer(Modifier.height(8.dp))
-            val certs = decoded?.getOrNull()
+            val result = decoded?.getOrNull()
             when {
-                decoded == null -> Text(
+                input.isBlank() -> Text(
                     "Paste a certificate or open a .pem, .crt, .cer or .p7b file to see its fields.",
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                certs == null -> Text(
+                decoded == null -> Unit
+                result == null -> Text(
                     "Could not read the certificate. Paste a full PEM block or its Base64 body.",
                     color = MaterialTheme.colorScheme.error
                 )
-                else -> certs.forEachIndexed { i, c ->
-                    var menuOpen by remember { mutableStateOf(false) }
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            if (certs.size == 1) "Certificate" else "Certificate ${i + 1} of ${certs.size}",
-                            Modifier.weight(1f),
-                            style = MaterialTheme.typography.titleSmall
-                        )
-                        IconButton(onClick = { clipboard.setText(AnnotatedString(c.text)) }) {
-                            Icon(Icons.Default.ContentCopy, contentDescription = "Copy all fields")
-                        }
-                        IconButton(onClick = { shareText(context, c.text) }) {
-                            Icon(Icons.Default.Share, contentDescription = "Share fields")
-                        }
-                        Box {
-                            IconButton(onClick = { menuOpen = true }) {
-                                Icon(Icons.Default.MoreVert, contentDescription = "More actions")
-                            }
-                            DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
-                                DropdownMenuItem(text = { Text("Copy Base64 body") }, onClick = {
-                                    menuOpen = false
-                                    clipboard.setText(AnnotatedString(Base64.getEncoder().encodeToString(c.cert.encoded)))
-                                })
-                                DropdownMenuItem(text = { Text("Save as PEM") }, onClick = {
-                                    menuOpen = false
-                                    savePem("${c.fileName}.pem", c.cert.toPem().toByteArray())
-                                })
-                                DropdownMenuItem(text = { Text("Save as DER (.crt)") }, onClick = {
-                                    menuOpen = false
-                                    saveDer("${c.fileName}.crt", c.cert.encoded)
-                                })
-                            }
-                        }
-                    }
-                    ResultSlab(c.fields)
-                    Spacer(Modifier.height(16.dp))
+                else -> CertificateList(result, savePem, saveDer)
+            }
+        }
+    }
+}
+
+@Composable
+private fun CertificateList(
+    decoded: Decoded,
+    savePem: (fileName: String, content: ByteArray) -> Unit,
+    saveDer: (fileName: String, content: ByteArray) -> Unit
+) {
+    val context = LocalContext.current
+    val clipboard = LocalClipboardManager.current
+    val certs = decoded.certs
+    var shown by remember(decoded) { mutableIntStateOf(CERTS_PER_PAGE) }
+    if (decoded.unreadable > 0) {
+        Text(
+            if (decoded.unreadable == 1) "1 certificate block could not be read and is not shown." else "${decoded.unreadable} certificate blocks could not be read and are not shown.",
+            color = MaterialTheme.colorScheme.error
+        )
+        Spacer(Modifier.height(8.dp))
+    }
+    certs.take(shown).forEachIndexed { i, c ->
+        var menuOpen by remember { mutableStateOf(false) }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                if (certs.size == 1) "Certificate" else "Certificate ${i + 1} of ${certs.size}",
+                Modifier.weight(1f),
+                style = MaterialTheme.typography.titleSmall
+            )
+            IconButton(onClick = { clipboard.setText(AnnotatedString(c.text)) }) {
+                Icon(Icons.Default.ContentCopy, contentDescription = "Copy all fields")
+            }
+            IconButton(onClick = { shareText(context, c.text) }) {
+                Icon(Icons.Default.Share, contentDescription = "Share fields")
+            }
+            Box {
+                IconButton(onClick = { menuOpen = true }) {
+                    Icon(Icons.Default.MoreVert, contentDescription = "More actions")
+                }
+                DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                    DropdownMenuItem(text = { Text("Copy Base64 body") }, onClick = {
+                        menuOpen = false
+                        clipboard.setText(AnnotatedString(Base64.getEncoder().encodeToString(c.cert.encoded)))
+                    })
+                    DropdownMenuItem(text = { Text("Save as PEM") }, onClick = {
+                        menuOpen = false
+                        savePem("${c.fileName}.pem", c.cert.toPem().toByteArray())
+                    })
+                    DropdownMenuItem(text = { Text("Save as DER (.crt)") }, onClick = {
+                        menuOpen = false
+                        saveDer("${c.fileName}.crt", c.cert.encoded)
+                    })
                 }
             }
         }
+        ResultSlab(c.fields)
+        Spacer(Modifier.height(16.dp))
+    }
+    if (shown < certs.size) {
+        OutlinedButton(onClick = { shown += CERTS_PER_PAGE }, Modifier.fillMaxWidth()) { Text("Show more (${certs.size - shown} left)") }
     }
 }

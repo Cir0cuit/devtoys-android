@@ -8,8 +8,10 @@ import java.io.ByteArrayInputStream
 import java.io.DataInputStream
 import java.math.BigInteger
 import java.security.KeyFactory
+import java.security.KeyPair
 import java.security.interfaces.ECPublicKey
 import java.security.interfaces.RSAPublicKey
+import java.security.spec.PKCS8EncodedKeySpec
 import java.security.spec.X509EncodedKeySpec
 import java.util.Base64
 
@@ -69,5 +71,34 @@ class KeyPairGeneratorTest {
         val body = pem.lines().filter { !it.startsWith("-----") }.joinToString("")
         val decoded = Base64.getDecoder().decode(body)
         assertArrayEquals(pair.public.encoded, KeyFactory.getInstance("EC").generatePublic(X509EncodedKeySpec(decoded)).encoded)
+    }
+
+    /** A key from `openssl ecparam -name prime256v1 -genkey`, with the values `ssh-keygen` and `openssl pkey -text` print for it. */
+    @Test
+    fun knownEcKeyMatchesSshKeygenAndOpenssl() {
+        val factory = KeyFactory.getInstance("EC")
+        fun der(base64: String) = Base64.getDecoder().decode(base64)
+        val pair = KeyPair(
+            factory.generatePublic(X509EncodedKeySpec(der(
+                "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEz2PLRwJUqBwKaU/UfXAdCQ5PVaFA" +
+                    "PN7BczFmkBCTX3oe/pl8Id2BIwtxskWAzI6/gjiy5sSL+gF7fjrXIts8vQ=="
+            ))),
+            factory.generatePrivate(PKCS8EncodedKeySpec(der(
+                "MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgLKiHyWh4PaiOGVjL" +
+                    "1dchSq7RiFp0Mff2BjKahGO3ONKhRANCAATPY8tHAlSoHAppT9R9cB0JDk9VoUA8" +
+                    "3sFzMWaQEJNfeh7+mXwh3YEjC3GyRYDMjr+COLLmxIv6AXt+Otci2zy9"
+            ))),
+        )
+        assertEquals(
+            "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBM9jy0cCVKgcCmlP1H" +
+                "1wHQkOT1WhQDzewXMxZpAQk196Hv6ZfCHdgSMLcbJFgMyOv4I4subEi/oBe3461yLbPL0= test",
+            sshPublicKeyLine(pair.public, "test"),
+        )
+        assertEquals("SHA256:c3rPUMcRdTgQjC+7liyaW3B1myA+ONdKanY1/ay9/+A", sshFingerprint(pair.public))
+        val jwk = toJwk(pair, includePrivate = true)
+        fun member(name: String) = Base64.getUrlDecoder().decode(Regex("\"$name\": \"([^\"]+)\"").find(jwk)!!.groupValues[1]).toLowerHex()
+        assertEquals("cf63cb470254a81c0a694fd47d701d090e4f55a1403cdec17331669010935f7a", member("x"))
+        assertEquals("1efe997c21dd81230b71b24580cc8ebf8238b2e6c48bfa017b7e3ad722db3cbd", member("y"))
+        assertEquals("2ca887c968783da88e1958cbd5d7214aaed1885a7431f7f606329a8463b738d2", member("d"))
     }
 }

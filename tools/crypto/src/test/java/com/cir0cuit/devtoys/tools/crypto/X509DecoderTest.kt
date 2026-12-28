@@ -30,7 +30,7 @@ class X509DecoderTest {
 
     @Test
     fun decodesExtensionsFingerprintsAndPin() {
-        val fields = parseCertificates(pem).single().fields().toMap()
+        val fields = parseCertificates(pem).certificates.single().fields().toMap()
         assertEquals("DNS:test.example, IP:10.0.0.1, email:a@b.c", fields["Subject alternative names"])
         assertEquals("digitalSignature, keyCertSign", fields["Key usage"])
         assertEquals("serverAuth, clientAuth", fields["Extended key usage"])
@@ -57,16 +57,16 @@ class X509DecoderTest {
     @Test
     fun acceptsBareBase64BodyWithLineBreaks() {
         val body = pem.lines().filterNot { it.startsWith("-----") }.joinToString("\n")
-        assertEquals(parseCertificates(pem).single(), parseCertificates(body).single())
+        assertEquals(parseCertificates(pem).certificates.single(), parseCertificates(body).certificates.single())
     }
 
     @Test
     fun derFileBecomesPemAndRoundTrips() {
-        val cert = parseCertificates(pem).single()
+        val cert = parseCertificates(pem).certificates.single()
         val text = certificateFileToText(cert.encoded)
         assertTrue(text.startsWith("-----BEGIN CERTIFICATE-----\n"))
-        assertEquals(cert, parseCertificates(text).single())
-        assertEquals(cert, parseCertificates(cert.toPem()).single())
+        assertEquals(cert, parseCertificates(text).certificates.single())
+        assertEquals(cert, parseCertificates(cert.toPem()).certificates.single())
     }
 
     @Test
@@ -76,7 +76,7 @@ class X509DecoderTest {
 
     @Test
     fun readsSeveralConcatenatedPemBlocks() {
-        assertEquals(2, parseCertificates(pem + "\n" + pem).size)
+        assertEquals(2, parseCertificates(pem + "\n" + pem).certificates.size)
     }
 
     @Test(expected = Exception::class)
@@ -89,4 +89,81 @@ class X509DecoderTest {
         assertEquals("AB:\u200B0F:\u200B12", wrapAtColons("AB:0F:12"))
         assertEquals("12:30:45 UTC", wrapAtColons("12:30:45 UTC"))
     }
+
+    @Test
+    fun readsEveryBlockAroundOtherText() {
+        // The shapes of cacert.pem, `openssl s_client -showcerts` and `openssl pkcs12` output.
+        val text = "## CA bundle\r\n\r\nBag Attributes\n    friendlyName: a\n$pem\n\n 1 s:CN=test.example\n   i:CN=test.example\n" +
+            pem.replace("\n", "\r\n") + "\r\n---\nServer certificate\n-----BEGIN PRIVATE KEY-----\nAAAA\n-----END PRIVATE KEY-----\n"
+        val parsed = parseCertificates(text)
+        assertEquals(2, parsed.certificates.size)
+        assertEquals(0, parsed.unreadable)
+    }
+
+    @Test
+    fun countsBlocksThatCannotBeRead() {
+        val truncated = pem.substringBefore("-----END")
+        val damaged = "-----BEGIN CERTIFICATE-----\nMIIB\n-----END CERTIFICATE-----"
+        val parsed = parseCertificates("$truncated\n$pem\n$damaged")
+        assertEquals(1, parsed.certificates.size)
+        assertEquals(2, parsed.unreadable)
+    }
+
+    @Test
+    fun readsPkcs7AndTrustedCertificateBlocks() {
+        val expected = parseCertificates(pem).certificates.single()
+        assertEquals(expected, parseCertificates(pkcs7).certificates.single())
+        assertEquals(expected, parseCertificates(trusted).certificates.single())
+        val der = Base64.getMimeDecoder().decode(pkcs7.lines().filterNot { it.startsWith("-----") }.joinToString(""))
+        assertEquals(expected, parseCertificates(certificateFileToText(der)).certificates.single())
+        // The form that large bundles need on Android 8 to 10.
+        assertEquals(expected, readCertificates(toPem("PKCS7", der).toByteArray()).single())
+    }
+
+    @Test(expected = Exception::class)
+    fun derFileWithoutACertificateIsRejected() {
+        certificateFileToText(generateKeyPair(KeyType.EC_P256).private.encoded)
+    }
+
+    @Test(expected = IllegalArgumentException::class)
+    fun privateKeyBlockIsNotACertificate() {
+        parseCertificates(toPem("PRIVATE KEY", generateKeyPair(KeyType.EC_P256).private.encoded))
+    }
+
+    // openssl crl2pkcs7 -nocrl -certfile cert.pem
+    private val pkcs7 = """
+        -----BEGIN PKCS7-----
+        MIICDgYJKoZIhvcNAQcCoIIB/zCCAfsCAQExADALBgkqhkiG9w0BBwGgggHjMIIB
+        3zCCAYWgAwIBAgIUalaUKlAsJlMOzWGsKOdERVSVY60wCgYIKoZIzj0EAwIwFzEV
+        MBMGA1UEAwwMdGVzdC5leGFtcGxlMCAXDTI2MTAxNjIyMjcyNloYDzIxMjYwOTIy
+        MjIyNzI2WjAXMRUwEwYDVQQDDAx0ZXN0LmV4YW1wbGUwWTATBgcqhkjOPQIBBggq
+        hkjOPQMBBwNCAAR95FksVWcyeLg1uEkD1oiRlr39u+xlhNEPZmm3UQY78XuRyk6c
+        HzRTZc63zpGmzKwt6eTQU6Sfx9RndGSutlSzo4GsMIGpMB0GA1UdDgQWBBTdmJtb
+        e8M0BxV6sgw7kMDVnCTqgzAfBgNVHSMEGDAWgBTdmJtbe8M0BxV6sgw7kMDVnCTq
+        gzAkBgNVHREEHTAbggx0ZXN0LmV4YW1wbGWHBAoAAAGBBWFAYi5jMA4GA1UdDwEB
+        /wQEAwIChDAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwEgYDVR0TAQH/
+        BAgwBgEB/wIBAjAKBggqhkjOPQQDAgNIADBFAiEAuDHdk0k3ZgGplAOJYPMuvBYe
+        sVlJMwRaQGV0BXUZrMMCIHDEZ192xaxsAcvLBNHCduYuT0WZmymC+BNrz1MXMPGf
+        MQA=
+        -----END PKCS7-----
+    """.trimIndent()
+
+    // openssl x509 -in cert.pem -trustout -addtrust serverAuth
+    private val trusted = """
+        Certificate may not verify: error certificate rejected
+        Ignoring certificate rejection error
+        -----BEGIN TRUSTED CERTIFICATE-----
+        MIIB3zCCAYWgAwIBAgIUalaUKlAsJlMOzWGsKOdERVSVY60wCgYIKoZIzj0EAwIw
+        FzEVMBMGA1UEAwwMdGVzdC5leGFtcGxlMCAXDTI2MTAxNjIyMjcyNloYDzIxMjYw
+        OTIyMjIyNzI2WjAXMRUwEwYDVQQDDAx0ZXN0LmV4YW1wbGUwWTATBgcqhkjOPQIB
+        BggqhkjOPQMBBwNCAAR95FksVWcyeLg1uEkD1oiRlr39u+xlhNEPZmm3UQY78XuR
+        yk6cHzRTZc63zpGmzKwt6eTQU6Sfx9RndGSutlSzo4GsMIGpMB0GA1UdDgQWBBTd
+        mJtbe8M0BxV6sgw7kMDVnCTqgzAfBgNVHSMEGDAWgBTdmJtbe8M0BxV6sgw7kMDV
+        nCTqgzAkBgNVHREEHTAbggx0ZXN0LmV4YW1wbGWHBAoAAAGBBWFAYi5jMA4GA1Ud
+        DwEB/wQEAwIChDAdBgNVHSUEFjAUBggrBgEFBQcDAQYIKwYBBQUHAwIwEgYDVR0T
+        AQH/BAgwBgEB/wIBAjAKBggqhkjOPQQDAgNIADBFAiEAuDHdk0k3ZgGplAOJYPMu
+        vBYesVlJMwRaQGV0BXUZrMMCIHDEZ192xaxsAcvLBNHCduYuT0WZmymC+BNrz1MX
+        MPGfMAwwCgYIKwYBBQUHAwE=
+        -----END TRUSTED CERTIFICATE-----
+    """.trimIndent()
 }
