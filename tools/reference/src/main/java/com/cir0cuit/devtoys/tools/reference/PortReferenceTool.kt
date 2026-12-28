@@ -3,11 +3,14 @@ package com.cir0cuit.devtoys.tools.reference
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -26,7 +29,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
@@ -246,38 +248,33 @@ class PortReferenceTool : Tool {
         listOf("port", "ports", "tcp", "udp", "service", "firewall", "random port")
     )
 
+    @OptIn(ExperimentalLayoutApi::class)
     @Composable
     override fun Content(modifier: Modifier) {
         var query by rememberSaveable { mutableStateOf("") }
         var randomPort by rememberSaveable { mutableStateOf<Int?>(null) }
         val clipboardManager = LocalClipboardManager.current
-        val context = LocalContext.current
-        val copyPort: (Int) -> Unit = {
-            clipboardManager.setText(AnnotatedString(it.toString()))
-            confirmCopied(context, "Port")
-        }
+        val copyPort: (Int) -> Unit = { clipboardManager.setText(AnnotatedString(it.toString())) }
         val groups = remember(query) { filterPorts(query).groupBy { portRange(it.number) }.toList() }
 
         ToolScaffold(descriptor.title, modifier = modifier, scrollable = false) {
             SearchField(query, { query = it }, "Search by port, service or protocol")
-            Row(
+            FlowRow(
                 Modifier.fillMaxWidth().padding(top = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 OutlinedButton(onClick = { randomPort = randomFreePort() }) { Text("Random free port") }
                 randomPort?.let { port ->
-                    Text(
-                        port.toString(),
-                        style = CodeTextStyle,
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier
-                            .clickable(onClickLabel = "Copy port") { copyPort(port) }
-                            .padding(8.dp)
-                    )
+                    Row(
+                        Modifier.clickable(onClickLabel = "Copy port") { copyPort(port) }.heightIn(min = 48.dp).padding(start = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(port.toString(), style = CodeTextStyle, color = MaterialTheme.colorScheme.primary)
+                        CopyIcon()
+                    }
                 }
             }
-            LazyColumn(modifier = Modifier.fillMaxSize()) {
+            LazyColumn(state = rememberTopListState(query.trim()), modifier = Modifier.fillMaxSize()) {
                 if (groups.isEmpty()) {
                     item { EmptyHint("No port matches \"${query.trim()}\". Try a number like 5432 or a name like redis.") }
                 }
@@ -288,18 +285,20 @@ class PortReferenceTool : Tool {
                             Modifier
                                 .fillMaxWidth()
                                 .clickable(onClickLabel = "Copy port") { copyPort(port.number) }
-                                .padding(vertical = 8.dp)
+                                .padding(vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
                                 port.number.toString(),
                                 style = CodeTextStyle,
                                 color = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.width(64.dp)
+                                modifier = Modifier.width(codeColumnWidth(5))
                             )
                             Column(Modifier.weight(1f)) {
                                 Text("${port.service}  ·  ${port.protocol}", style = MaterialTheme.typography.bodyLarge)
                                 Text(port.note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
+                            CopyIcon()
                         }
                     }
                 }

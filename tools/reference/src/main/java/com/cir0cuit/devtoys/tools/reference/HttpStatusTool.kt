@@ -3,6 +3,7 @@ package com.cir0cuit.devtoys.tools.reference
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -18,27 +19,27 @@ import androidx.compose.material.icons.filled.Http
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.designsystem.LocalSlabColor
+import com.cir0cuit.devtoys.core.ui.FitText
+import com.cir0cuit.devtoys.core.ui.SegmentedRow
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
@@ -89,14 +90,14 @@ internal val HTTP_STATUSES = listOf(
         HttpStatus(410, "Gone", "The resource was removed permanently."),
         HttpStatus(411, "Length Required", "The request needs a Content-Length header."),
         HttpStatus(412, "Precondition Failed", "A conditional header, such as If-Match, did not hold."),
-        HttpStatus(413, "Payload Too Large", "The request body is larger than the server allows."),
+        HttpStatus(413, "Content Too Large", "The request body is larger than the server allows. Formerly Payload Too Large."),
         HttpStatus(414, "URI Too Long", "The URL is longer than the server will process."),
         HttpStatus(415, "Unsupported Media Type", "The server does not accept this Content-Type."),
         HttpStatus(416, "Range Not Satisfiable", "The requested byte range is outside the resource."),
         HttpStatus(417, "Expectation Failed", "The Expect header cannot be met."),
         HttpStatus(418, "I'm a teapot", "April Fools' joke from RFC 2324; the server refuses to brew coffee."),
         HttpStatus(421, "Misdirected Request", "The request reached a server that cannot answer for this host."),
-        HttpStatus(422, "Unprocessable Entity", "The syntax is valid, but the content fails validation."),
+        HttpStatus(422, "Unprocessable Content", "The syntax is valid, but the content fails validation. Formerly Unprocessable Entity."),
         HttpStatus(423, "Locked", "WebDAV: the resource is locked."),
         HttpStatus(424, "Failed Dependency", "WebDAV: an action this request depends on failed."),
         HttpStatus(425, "Too Early", "The server will not process a request that might be replayed."),
@@ -162,79 +163,70 @@ class HttpStatusTool : Tool {
         var collapsed by rememberSaveable { mutableStateOf(listOf<String>()) }
         var detailCode by rememberSaveable { mutableStateOf<Int?>(null) }
         val clipboardManager = LocalClipboardManager.current
-        val context = LocalContext.current
         val focusManager = LocalFocusManager.current
-        val copy: (String, String) -> Unit = { text, what ->
-            clipboardManager.setText(AnnotatedString(text))
-            confirmCopied(context, what)
-        }
+        val copy: (String) -> Unit = { clipboardManager.setText(AnnotatedString(it)) }
+        val listStates = queries.map { rememberTopListState(it.trim()) } // each tab keeps its own position
         val q = query.trim()
 
         ToolScaffold(descriptor.title, modifier = modifier, scrollable = false) {
-            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                TABS.forEachIndexed { index, label ->
-                    SegmentedButton(
-                        selected = tab == index,
-                        onClick = { tab = index },
-                        shape = SegmentedButtonDefaults.itemShape(index, TABS.size)
-                    ) { Text(label, maxLines = 1) }
-                }
-            }
+            SegmentedRow(TABS.indices.toList(), tab, { tab = it }) { TABS[it] }
             Spacer(Modifier.height(8.dp))
             SearchField(
                 query,
                 { value -> queries = queries.mapIndexed { i, old -> if (i == tab) value else old } },
                 when (tab) { 0 -> "Search by code or name"; 1 -> "Search methods"; else -> "Search headers" }
             )
-            LazyColumn(modifier = Modifier.fillMaxSize()) {
-                when (tab) {
-                    0 -> {
-                        val groups = filterStatuses(q)
-                        if (groups.isEmpty()) item { EmptyHint("No status code matches \"$q\". Try a number like 404 or a word like redirect.") }
-                        groups.forEach { (group, statuses) ->
-                            // While searching every match is shown, so collapsing is disabled.
-                            val isExpanded = q.isNotEmpty() || group !in collapsed
-                            item(key = group) {
-                                SectionHeader(group, isExpanded, onToggle = if (q.isNotEmpty()) null else {
-                                    { collapsed = if (isExpanded) collapsed + group else collapsed - group }
-                                })
+            key(tab) {
+                LazyColumn(state = listStates[tab], modifier = Modifier.fillMaxSize()) {
+                    when (tab) {
+                        0 -> {
+                            val groups = filterStatuses(q)
+                            if (groups.isEmpty()) item { EmptyHint("No status code matches \"$q\". Try a number like 404 or a word like redirect.") }
+                            groups.forEach { (group, statuses) ->
+                                // While searching every match is shown, so collapsing is disabled.
+                                val isExpanded = q.isNotEmpty() || group !in collapsed
+                                item(key = group) {
+                                    SectionHeader(group, isExpanded, onToggle = if (q.isNotEmpty()) null else {
+                                        { collapsed = if (isExpanded) collapsed + group else collapsed - group }
+                                    })
+                                }
+                                if (isExpanded) {
+                                    items(statuses, key = { it.code }) { status ->
+                                        StatusRow(
+                                            status,
+                                            // Drops the keyboard, which would otherwise cover the bottom of the sheet.
+                                            onOpen = { focusManager.clearFocus(); detailCode = status.code },
+                                            onCopy = { copy("${status.code} ${status.name}") }
+                                        )
+                                    }
+                                }
                             }
-                            if (isExpanded) {
-                                items(statuses, key = { it.code }) { status ->
-                                    StatusRow(
-                                        status,
-                                        // Drops the keyboard, which would otherwise cover the bottom of the sheet.
-                                        onOpen = { focusManager.clearFocus(); detailCode = status.code },
-                                        onCopy = { copy("${status.code} ${status.name}", "Status") }
-                                    )
+                        }
+                        1 -> {
+                            val methods = HTTP_METHODS.filter { q.isEmpty() || it.name.contains(q, true) || it.description.contains(q, true) }
+                            if (methods.isEmpty()) item { EmptyHint("No method matches \"$q\". Try a name like PATCH or a word like tunnel.") }
+                            items(methods, key = { it.name }) { MethodRow(it) { copy(it.name) } }
+                        }
+                        else -> {
+                            val groups = filterHeaders(q)
+                            if (groups.isEmpty()) item { EmptyHint("No header matches \"$q\". Try a name like Cache-Control or a word like cookie.") }
+                            groups.forEach { (group, headers) ->
+                                item(key = "h/$group") { SectionHeader(group, true, onToggle = null) }
+                                items(headers, key = { "h/${it.name}" }) { header ->
+                                    HeaderRow(header) { copy("${header.name}: ${header.example}") }
                                 }
                             }
                         }
                     }
-                    1 -> {
-                        val methods = HTTP_METHODS.filter { q.isEmpty() || it.name.contains(q, true) || it.description.contains(q, true) }
-                        if (methods.isEmpty()) item { EmptyHint("No method matches \"$q\". Try a name like PATCH or a word like tunnel.") }
-                        items(methods, key = { it.name }) { MethodRow(it) { copy(it.name, "Method") } }
-                    }
-                    else -> {
-                        val groups = filterHeaders(q)
-                        if (groups.isEmpty()) item { EmptyHint("No header matches \"$q\". Try a name like Cache-Control or a word like cookie.") }
-                        groups.forEach { (group, headers) ->
-                            item(key = "h/$group") { SectionHeader(group, true, onToggle = null) }
-                            items(headers, key = { "h/${it.name}" }) { header ->
-                                HeaderRow(header) { copy("${header.name}: ${header.example}", "Header") }
-                            }
-                        }
-                    }
+                    item { Spacer(Modifier.height(16.dp)) }
                 }
-                item { Spacer(Modifier.height(16.dp)) }
             }
         }
 
         val detail = detailCode?.let { code -> HTTP_STATUSES.flatMap { it.second }.find { it.code == code } }
         if (detail != null) {
             ModalBottomSheet(onDismissRequest = { detailCode = null }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
-                StatusDetail(detail) { copy("${detail.code} ${detail.name}", "Status") }
+                StatusDetail(detail) { copy("${detail.code} ${detail.name}") }
             }
         }
     }
@@ -253,7 +245,7 @@ private fun StatusRow(status: HttpStatus, onOpen: () -> Unit, onCopy: () -> Unit
             status.code.toString(),
             style = CodeTextStyle,
             color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.width(48.dp)
+            modifier = Modifier.width(codeColumnWidth(3))
         )
         Column(Modifier.weight(1f)) {
             Text(status.name, style = MaterialTheme.typography.bodyLarge)
@@ -297,9 +289,14 @@ private fun MethodRow(method: HttpMethod, onCopy: () -> Unit) {
             .clickable(onClickLabel = "Copy method", onClick = onCopy)
             .padding(vertical = 8.dp)
     ) {
-        Text(method.name, style = CodeTextStyle, color = MaterialTheme.colorScheme.primary)
-        Text(method.description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Row(Modifier.fillMaxWidth().padding(top = 6.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(method.name, style = CodeTextStyle, color = MaterialTheme.colorScheme.primary)
+                Text(method.description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            CopyIcon()
+        }
+        Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Flag("Safe", if (method.safe) "Yes" else "No", Modifier.weight(1f))
             Flag("Idempotent", if (method.idempotent) "Yes" else "No", Modifier.weight(1f))
             Flag("Cacheable", method.cacheable, Modifier.weight(1f))
@@ -311,8 +308,8 @@ private fun MethodRow(method: HttpMethod, onCopy: () -> Unit) {
 @Composable
 private fun Flag(label: String, value: String, modifier: Modifier) {
     Column(modifier) {
-        Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
-        Text(value, style = MaterialTheme.typography.bodySmall, maxLines = 1)
+        FitText(label, style = MaterialTheme.typography.labelSmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant))
+        FitText(value, style = MaterialTheme.typography.bodySmall)
     }
 }
 
@@ -331,11 +328,14 @@ private fun HeaderRow(header: HttpHeader, onCopy: () -> Unit) {
             shape = MaterialTheme.shapes.medium,
             modifier = Modifier.fillMaxWidth().clickable(onClickLabel = "Copy header", onClick = onCopy)
         ) {
-            Text(
-                "${header.name}: ${header.example}",
-                style = CodeTextStyle,
-                modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
-            )
+            Row(Modifier.padding(start = 12.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    "${header.name}: ${header.example}",
+                    style = CodeTextStyle,
+                    modifier = Modifier.weight(1f).padding(vertical = 10.dp)
+                )
+                CopyIcon()
+            }
         }
     }
 }

@@ -8,6 +8,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -22,11 +23,13 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
@@ -195,12 +198,16 @@ internal val MIME_TYPES = listOf(
     m("model/obj", "obj")
 )
 
+/** The part of [query] to look for: no header name, parameters or wildcard. */
+internal fun mimeQuery(query: String): String =
+    query.trim().lowercase().removePrefix("content-type:").substringBefore(';').trim().removePrefix("*").removeSuffix("*")
+
 /**
- * Matches a MIME type fragment, an extension (with or without the dot) or a file name.
+ * Matches a MIME type fragment, a Content-Type header, an extension (with or without the dot) or a file name.
  * Exact extension matches come first.
  */
 internal fun lookupMime(query: String): List<MimeType> {
-    val q = query.trim().lowercase().removePrefix("*")
+    val q = mimeQuery(query)
     if (q.isEmpty()) return MIME_TYPES
     val ext = if ('/' in q) "" else q.substringAfterLast('.')
     return MIME_TYPES
@@ -223,16 +230,23 @@ private val SIGNATURES = listOf(
     sig("WAV audio (audio/wav)", 0 to ascii("RIFF"), 8 to ascii("WAVE")),
     sig("AVI video (video/x-msvideo)", 0 to ascii("RIFF"), 8 to ascii("AVI ")),
     sig("AVIF image (image/avif)", 4 to ascii("ftypavif")),
+    sig("Animated AVIF image (image/avif)", 4 to ascii("ftypavis")),
     sig("HEIC image (image/heic)", 4 to ascii("ftypheic")),
+    sig("HEIC image (image/heic)", 4 to ascii("ftypheix")),
+    sig("HEIC image sequence (image/heic-sequence)", 4 to ascii("ftyphevc")),
+    sig("HEIC image sequence (image/heic-sequence)", 4 to ascii("ftyphevx")),
     sig("HEIF image (image/heif)", 4 to ascii("ftypmif1")),
+    sig("HEIF image sequence (image/heif-sequence)", 4 to ascii("ftypmsf1")),
     sig("QuickTime video (video/quicktime)", 4 to ascii("ftypqt  ")),
     sig("M4A audio (audio/mp4)", 4 to ascii("ftypM4A ")),
     sig("MP4 / ISO media (video/mp4)", 4 to ascii("ftyp")),
     sig("JPEG XL image (image/jxl)", 0 to hex("FF0A")),
+    sig("JPEG XL image (image/jxl)", 0 to hex("0000000C4A584C20")),
     sig("PDF document (application/pdf)", 0 to ascii("%PDF-")),
     sig("SQLite database (application/vnd.sqlite3)", 0 to ascii("SQLite format 3")),
     sig("ZIP archive: also docx, xlsx, jar, apk, epub (application/zip)", 0 to hex("504B0304")),
     sig("Empty ZIP archive (application/zip)", 0 to hex("504B0506")),
+    sig("Legacy Office document (doc, xls, ppt, msg) or MSI installer", 0 to hex("D0CF11E0A1B11AE1")),
     sig("gzip (application/gzip)", 0 to hex("1F8B")),
     sig("bzip2 (application/x-bzip2)", 0 to ascii("BZh")),
     sig("xz (application/x-xz)", 0 to hex("FD377A585A00")),
@@ -252,7 +266,13 @@ private val SIGNATURES = listOf(
     sig("Ogg container (audio/ogg)", 0 to ascii("OggS")),
     sig("FLAC audio (audio/flac)", 0 to ascii("fLaC")),
     sig("MP3 audio with ID3 tag (audio/mpeg)", 0 to ascii("ID3")),
+    // MPEG-1, 2 and 2.5 Layer III frames, with and without a checksum.
     sig("MP3 audio (audio/mpeg)", 0 to hex("FFFB")),
+    sig("MP3 audio (audio/mpeg)", 0 to hex("FFFA")),
+    sig("MP3 audio (audio/mpeg)", 0 to hex("FFF3")),
+    sig("MP3 audio (audio/mpeg)", 0 to hex("FFF2")),
+    sig("MP3 audio (audio/mpeg)", 0 to hex("FFE3")),
+    sig("MP3 audio (audio/mpeg)", 0 to hex("FFE2")),
     sig("MIDI audio (audio/midi)", 0 to ascii("MThd")),
     sig("Matroska / WebM (video/x-matroska)", 0 to hex("1A45DFA3")),
     sig("Photoshop image (image/vnd.adobe.photoshop)", 0 to ascii("8BPS")),
@@ -265,6 +285,7 @@ private val SIGNATURES = listOf(
     sig("TrueType font (font/ttf)", 0 to hex("0001000000")),
     sig("pcap capture", 0 to hex("D4C3B2A1")),
     sig("pcap capture", 0 to hex("A1B2C3D4")),
+    sig("pcapng capture", 0 to hex("0A0D0D0A")),
     sig("PEM text (certificate or key)", 0 to ascii("-----BEGIN")),
     sig("XML document (application/xml)", 0 to ascii("<?xml")),
     sig("UTF-8 text with byte order mark", 0 to hex("EFBBBF")),
@@ -315,7 +336,7 @@ private fun inspectFile(context: Context, uri: Uri): List<Pair<String, String>> 
 
 /** What Android's own table says for an extension or a MIME type. */
 private fun platformLookup(query: String): String? {
-    val q = query.trim().lowercase().removePrefix("*")
+    val q = mimeQuery(query)
     if (q.isEmpty()) return null
     val map = MimeTypeMap.getSingleton()
     return if ('/' in q) {
@@ -340,22 +361,27 @@ class MimeTypeTool : Tool {
     override fun Content(modifier: Modifier) {
         var query by rememberSaveable { mutableStateOf("") }
         var fileInfo by rememberSaveable { mutableStateOf(listOf<Pair<String, String>>()) }
+        var inspected by rememberSaveable { mutableIntStateOf(0) } // counts results, so each one scrolls into view
         val context = LocalContext.current
         val clipboardManager = LocalClipboardManager.current
         val scope = rememberCoroutineScope()
         val launcher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-            if (uri != null) scope.launch { fileInfo = withContext(Dispatchers.IO) { inspectFile(context, uri) } }
+            if (uri != null) scope.launch {
+                fileInfo = withContext(Dispatchers.IO) { inspectFile(context, uri) }
+                inspected++
+            }
         }
 
         val results = remember(query) { lookupMime(query) }
         val platform = remember(query) { platformLookup(query) }
+        val listState = rememberTopListState("$inspected/${query.trim()}")
 
         ToolScaffold(descriptor.title, modifier = modifier, scrollable = false) {
             SearchField(query, { query = it }, "Extension, file name or MIME type")
             OutlinedButton(onClick = { launcher.launch(arrayOf("*/*")) }, modifier = Modifier.padding(top = 8.dp)) {
                 Text("Inspect a file")
             }
-            LazyColumn(modifier = Modifier.fillMaxSize()) {
+            LazyColumn(state = listState, modifier = Modifier.fillMaxSize()) {
                 if (fileInfo.isNotEmpty()) {
                     item(key = "file") { LabeledValueSlab(fileInfo, Modifier.padding(top = 8.dp)) }
                 }
@@ -366,21 +392,22 @@ class MimeTypeTool : Tool {
                     item { EmptyHint("No common type matches \"${query.trim()}\". Try an extension like png or a type like image/.") }
                 }
                 items(results, key = { it.type }) { type ->
-                    Column(
+                    Row(
                         Modifier
                             .fillMaxWidth()
-                            .clickable(onClickLabel = "Copy MIME type") {
-                                clipboardManager.setText(AnnotatedString(type.type))
-                                confirmCopied(context, "MIME type")
-                            }
-                            .padding(vertical = 8.dp)
+                            .clickable(onClickLabel = "Copy MIME type") { clipboardManager.setText(AnnotatedString(type.type)) }
+                            .padding(vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text(type.type, style = CodeTextStyle, color = MaterialTheme.colorScheme.primary)
-                        Text(
-                            if (type.extensions.isEmpty()) "No file extension" else type.extensions.joinToString("  ") { ".$it" },
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
+                        Column(Modifier.weight(1f)) {
+                            Text(type.type, style = CodeTextStyle, color = MaterialTheme.colorScheme.primary)
+                            Text(
+                                if (type.extensions.isEmpty()) "No file extension" else type.extensions.joinToString("  ") { ".$it" },
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        CopyIcon()
                     }
                 }
                 item { Spacer(Modifier.height(16.dp)) }

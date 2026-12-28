@@ -1,9 +1,14 @@
 package com.cir0cuit.devtoys.tools.developer
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.ImageDecoder
+import android.graphics.Matrix
+import android.media.ExifInterface
 import android.net.Uri
+import android.os.Build
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -70,15 +75,52 @@ internal fun rememberPickedImage(): PickedImage {
     )
 }
 
-// ponytail: ignores EXIF rotation, so some camera photos show sideways; read ExifInterface if that matters.
+/** Decodes the image upright, scaled down by a power of two so its longer side stays below twice [maxSide]. */
 private fun decodeSampled(context: Context, uri: Uri, maxSide: Int): Bitmap? {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+        return ImageDecoder.decodeBitmap(ImageDecoder.createSource(context.contentResolver, uri)) { decoder, info, _ ->
+            decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE // getPixel cannot read hardware bitmaps
+            decoder.setTargetSampleSize(sampleSize(info.size.width, info.size.height, maxSide))
+            decoder.setOnPartialImageListener { true } // show what there is of a damaged file
+        }
+    }
     val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
     context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
     if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
+    val options = BitmapFactory.Options().apply { inSampleSize = sampleSize(bounds.outWidth, bounds.outHeight, maxSide) }
+    val bitmap = context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, options) } ?: return null
+    val turn = exifMatrix(context, uri) ?: return bitmap
+    return Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, turn, true)
+}
+
+internal fun sampleSize(width: Int, height: Int, maxSide: Int): Int {
     var sample = 1
-    while (maxOf(bounds.outWidth, bounds.outHeight) / (sample * 2) >= maxSide) sample *= 2
-    val options = BitmapFactory.Options().apply { inSampleSize = sample }
-    return context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, options) }
+    while (maxOf(width, height) / (sample * 2) >= maxSide) sample *= 2
+    return sample
+}
+
+/** The turn that puts a camera photo upright, or null when it already is. ImageDecoder does this itself. */
+@SuppressLint("ExifInterface") // The androidx version would be a new dependency for two old Android versions.
+private fun exifMatrix(context: Context, uri: Uri): Matrix? {
+    val orientation = runCatching {
+        context.contentResolver.openInputStream(uri)?.use {
+            ExifInterface(it).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)
+        }
+    }.getOrNull()
+    val (degrees, mirrored) = when (orientation) {
+        ExifInterface.ORIENTATION_FLIP_HORIZONTAL -> 0f to true
+        ExifInterface.ORIENTATION_ROTATE_180 -> 180f to false
+        ExifInterface.ORIENTATION_FLIP_VERTICAL -> 180f to true
+        ExifInterface.ORIENTATION_TRANSPOSE -> 90f to true
+        ExifInterface.ORIENTATION_ROTATE_90 -> 90f to false
+        ExifInterface.ORIENTATION_TRANSVERSE -> 270f to true
+        ExifInterface.ORIENTATION_ROTATE_270 -> 270f to false
+        else -> return null
+    }
+    return Matrix().apply {
+        setRotate(degrees)
+        if (mirrored) postScale(-1f, 1f)
+    }
 }
 
 /** Swatches androidx.palette finds in [bitmap], as (label, ARGB) in a fixed order; missing ones are left out. */

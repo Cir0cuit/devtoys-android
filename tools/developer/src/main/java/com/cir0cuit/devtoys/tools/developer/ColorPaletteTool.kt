@@ -35,12 +35,13 @@ class ColorPaletteTool : Tool {
         keywords = listOf("color", "palette", "hex", "rgb", "scheme", "tailwind", "shades", "tints", "image")
     )
 
+    @OptIn(ExperimentalLayoutApi::class)
     @Composable
     override fun Content(modifier: Modifier) {
         var red by rememberSaveable { mutableStateOf(52f) }
         var green by rememberSaveable { mutableStateOf(152f) }
         var blue by rememberSaveable { mutableStateOf(219f) }
-        var hexInput by rememberSaveable { mutableStateOf("#3498DB") }
+        var hexInput by rememberText("#3498DB")
         var exportFormat by rememberSaveable { mutableStateOf(ScaleFormat.CSS) }
 
         fun syncHex() { hexInput = formatHex(argb(255, red.toInt(), green.toInt(), blue.toInt())) }
@@ -64,7 +65,7 @@ class ColorPaletteTool : Tool {
             ColorChannelSlider("Red", red) { red = it; syncHex() }
             ColorChannelSlider("Green", green) { green = it; syncHex() }
             ColorChannelSlider("Blue", blue) { blue = it; syncHex() }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 TextButton(onClick = image.pick, contentPadding = ButtonDefaults.TextButtonWithIconContentPadding) {
                     Icon(Icons.Default.Image, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                     Spacer(Modifier.width(ButtonDefaults.IconSpacing))
@@ -165,11 +166,11 @@ class ColorPaletteTool : Tool {
                             ),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text(
-                            text = captions?.getOrNull(index) ?: hex,
-                            color = if (Color.luminance(colorInt) > 0.5) ComposeColor.Black else ComposeColor.White,
-                            style = MaterialTheme.typography.labelSmall.copy(fontFamily = PlexMono),
-                            maxLines = 1
+                        // 0.179 is the luminance at which black and white text have the same contrast.
+                        val onSwatch = if (Color.luminance(colorInt) > 0.179) ComposeColor.Black else ComposeColor.White
+                        FitText(
+                            captions?.getOrNull(index) ?: hex,
+                            style = MaterialTheme.typography.labelSmall.copy(fontFamily = PlexMono, color = onSwatch)
                         )
                     }
                 }

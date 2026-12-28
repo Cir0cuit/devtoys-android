@@ -25,6 +25,13 @@ class ReferenceLogicTest {
         assertTrue(hits.all { it.name.startsWith("Git · ") })
         assertTrue(searchCheatsheets(CHEATSHEETS, "port").map { it.name.substringBefore(" · ") }.toSet().size > 1)
         assertTrue(searchCheatsheets(CHEATSHEETS, "zzzz-no-match").isEmpty())
+        // The name of a sheet or category finds everything on it.
+        listOf("SQL", "Regex", "PowerShell", "systemd", "Kubernetes").forEach { title ->
+            val all = CHEATSHEETS.first { it.title == title }.categories.sumOf { it.commands.size }
+            val found = searchCheatsheets(CHEATSHEETS, title.lowercase()).filter { it.name.startsWith("$title · ") }.sumOf { it.commands.size }
+            assertEquals(title, all, found)
+        }
+        assertTrue(searchCheatsheets(CHEATSHEETS, "docker compose").flatMap { it.commands }.any { it.command == "docker compose up -d" })
     }
 
     @Test
@@ -52,6 +59,9 @@ class ReferenceLogicTest {
     fun httpFlagsAndFilters() {
         assertTrue(!httpHasBody(204) && !httpHasBody(304) && !httpHasBody(101) && httpHasBody(404))
         assertEquals(listOf(404), filterStatuses("404").flatMap { it.second }.map { it.code })
+        assertEquals(listOf(413), filterStatuses("content too large").flatMap { it.second }.map { it.code })
+        assertEquals(listOf(413), filterStatuses("payload too large").flatMap { it.second }.map { it.code })
+        assertEquals(listOf(422), filterStatuses("unprocessable entity").flatMap { it.second }.map { it.code })
         assertTrue(filterHeaders("access-control").flatMap { it.second }.size >= 7)
         assertEquals(HTTP_HEADERS.flatMap { it.second }.size, HTTP_HEADERS.flatMap { it.second }.map { it.name }.toSet().size)
     }
@@ -62,6 +72,9 @@ class ReferenceLogicTest {
         assertEquals("image/png", lookupMime(".png").first().type)
         assertEquals("application/json", lookupMime("json").first().type)
         assertTrue(lookupMime("image/").all { it.type.startsWith("image/") })
+        assertEquals(lookupMime("image/"), lookupMime("image/*"))
+        assertEquals("text/html", lookupMime("text/html; charset=utf-8").first().type)
+        assertEquals("text/html", lookupMime("Content-Type: text/html; charset=utf-8").first().type)
         assertTrue(lookupMime("nope-nothing").isEmpty())
         assertEquals(MIME_TYPES.size, MIME_TYPES.map { it.type }.toSet().size)
     }
@@ -74,6 +87,14 @@ class ReferenceLogicTest {
         assertTrue(detectFileType("\u0000\u0000\u0000\u0018ftypisom".toByteArray(Charsets.ISO_8859_1))!!.startsWith("MP4"))
         assertTrue(detectFileType("RIFF\u0000\u0000\u0000\u0000WEBPVP8 ".toByteArray(Charsets.ISO_8859_1))!!.startsWith("WebP"))
         assertTrue(detectFileType(bytes(0x50, 0x4B, 0x03, 0x04))!!.startsWith("ZIP"))
+        fun ftyp(brand: String) = detectFileType("\u0000\u0000\u0000\u0018ftyp$brand".toByteArray(Charsets.ISO_8859_1))!!
+        assertTrue(ftyp("heix").startsWith("HEIC") && ftyp("hevc").startsWith("HEIC") && ftyp("msf1").startsWith("HEIF"))
+        assertTrue("image/avif" in ftyp("avis"))
+        listOf(0xFB, 0xFA, 0xF3, 0xF2, 0xE3, 0xE2).forEach { assertTrue(detectFileType(bytes(0xFF, it, 0x90, 0))!!.startsWith("MP3")) }
+        assertTrue("Office" in detectFileType(bytes(0xD0, 0xCF, 0x11, 0xE0, 0xA1, 0xB1, 0x1A, 0xE1))!!)
+        assertTrue("image/jxl" in detectFileType(bytes(0, 0, 0, 0x0C, 0x4A, 0x58, 0x4C, 0x20, 0x0D, 0x0A, 0x87, 0x0A))!!)
+        assertTrue(detectFileType(bytes(0x0A, 0x0D, 0x0D, 0x0A))!!.startsWith("pcapng"))
+        assertTrue(detectFileType(bytes(0xFF, 0xFE, 0x41, 0))!!.startsWith("UTF-16"))
         assertNull(detectFileType(bytes(0x12, 0x34)))
         assertNull(detectFileType(ByteArray(0)))
         assertEquals("00 FF 10", toHex(bytes(0, 255, 16)))

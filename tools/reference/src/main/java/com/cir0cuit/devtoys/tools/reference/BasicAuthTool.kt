@@ -8,14 +8,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Badge
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -30,7 +26,10 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.ui.MonoTextField
+import com.cir0cuit.devtoys.core.ui.SegmentedRow
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.rememberSecret
+import com.cir0cuit.devtoys.core.ui.rememberText
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
 import com.cir0cuit.devtoys.tools.base.ToolDescriptor
@@ -69,34 +68,27 @@ class BasicAuthTool : Tool {
         listOf("basic", "auth", "authorization", "header", "http", "base64", "credentials", "curl")
     )
 
-    @OptIn(ExperimentalMaterial3Api::class)
     @Composable
     override fun Content(modifier: Modifier) {
         var decodeMode by rememberSaveable { mutableStateOf(false) }
-        var user by rememberSaveable { mutableStateOf("") }
+        var user by rememberText()
         // Credentials stay out of saved instance state.
-        var password by remember { mutableStateOf("") }
-        var header by remember { mutableStateOf("") }
+        var password by rememberSecret()
+        var header by rememberSecret()
         var showPassword by remember { mutableStateOf(false) }
+
+        val decoded = remember(header) { if (header.isBlank()) null else runCatching { parseBasicAuth(header) } }
 
         ToolScaffold(descriptor.title, modifier = modifier) {
             // Above the fields so it does not move when the field count changes.
-            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                listOf("Encode", "Decode").forEachIndexed { i, label ->
-                    SegmentedButton(
-                        selected = decodeMode == (i == 1),
-                        onClick = { decodeMode = i == 1 },
-                        shape = SegmentedButtonDefaults.itemShape(i, 2)
-                    ) { Text(label, maxLines = 1) }
-                }
-            }
+            SegmentedRow(listOf(false, true), decodeMode, { decodeMode = it }) { if (it) "Decode" else "Encode" }
             Spacer(Modifier.height(16.dp))
             if (decodeMode) {
-                MonoTextField(header, { header = it.take(8192) }, "Authorization header or token", minLines = 3, isError = header.isNotBlank() && runCatching { parseBasicAuth(header) }.isFailure)
+                MonoTextField(header, { header = it }, "Authorization header or token", minLines = 3, isError = decoded?.isFailure == true)
             } else {
                 OutlinedTextField(
                     value = user,
-                    onValueChange = { user = it.take(1024) },
+                    onValueChange = { user = it },
                     label = { Text("Username") },
                     singleLine = true,
                     isError = ':' in user,
@@ -108,7 +100,7 @@ class BasicAuthTool : Tool {
                 Spacer(Modifier.height(8.dp))
                 OutlinedTextField(
                     value = password,
-                    onValueChange = { password = it.take(1024) },
+                    onValueChange = { password = it },
                     label = { Text("Password") },
                     singleLine = true,
                     textStyle = CodeTextStyle,
@@ -128,11 +120,8 @@ class BasicAuthTool : Tool {
             }
             Spacer(Modifier.height(16.dp))
             if (decodeMode) {
-                if (header.isNotBlank()) {
-                    runCatching { parseBasicAuth(header) }
-                        .onSuccess { (u, p) -> LabeledValueSlab(listOf("Username" to u, "Password" to p)) }
-                        .onFailure { ErrorText(it.message.orEmpty()) }
-                }
+                decoded?.onSuccess { (u, p) -> LabeledValueSlab(listOf("Username" to u, "Password" to p), sensitive = true) }
+                    ?.onFailure { ErrorText(it.message.orEmpty()) }
             } else if (user.isNotEmpty() || password.isNotEmpty()) {
                 runCatching { basicAuthToken(user, password) }
                     .onSuccess { token ->
@@ -141,7 +130,8 @@ class BasicAuthTool : Tool {
                                 "Header" to "Authorization: Basic $token",
                                 "Value" to "Basic $token",
                                 "curl" to "curl -H \"Authorization: Basic $token\""
-                            )
+                            ),
+                            sensitive = true
                         )
                     }
                     .onFailure { ErrorText(it.message.orEmpty()) }

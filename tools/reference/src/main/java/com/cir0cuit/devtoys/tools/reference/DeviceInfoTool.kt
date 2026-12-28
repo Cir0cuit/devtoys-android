@@ -29,6 +29,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
+import com.cir0cuit.devtoys.core.ui.FitText
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
 import com.cir0cuit.devtoys.core.ui.shareText
 import com.cir0cuit.devtoys.tools.base.Tool
@@ -143,14 +144,11 @@ class DeviceInfoTool : Tool {
         ToolScaffold(descriptor.title, modifier = modifier) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(
-                    onClick = {
-                        clipboard.setText(AnnotatedString(infoMarkdown(sections)))
-                        confirmCopied(context, "Device information")
-                    },
+                    onClick = { clipboard.setText(AnnotatedString(infoMarkdown(sections))) },
                     modifier = Modifier.weight(1f)
-                ) { Text("Copy Markdown", maxLines = 1) }
+                ) { FitText("Copy Markdown") }
                 OutlinedButton(onClick = { shareText(context, infoMarkdown(sections)) }, modifier = Modifier.weight(1f)) {
-                    Text("Share", maxLines = 1)
+                    FitText("Share")
                 }
             }
             sections.forEach { (title, rows) ->

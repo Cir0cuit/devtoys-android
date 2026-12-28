@@ -82,7 +82,7 @@ val CHEATSHEETS = listOf(
         )),
         CheatCategory("Networking", listOf(
             CheatCommand("Ping", "ping <host>", "Send ICMP ECHO_REQUEST to network hosts to check connectivity."),
-            CheatCommand("Open ports", "netstat -tuln", "Show all listening TCP and UDP ports and their corresponding services."),
+            CheatCommand("Open ports", "ss -tulpn", "Show listening TCP and UDP ports and the process behind each (needs sudo for other users' processes)."),
             CheatCommand("Download file", "wget <url>", "Download a file from the internet via HTTP, HTTPS, or FTP."),
             CheatCommand("HTTP request", "curl -X GET <url>", "Transfer data from or to a server using HTTP.")
         )),
@@ -245,9 +245,9 @@ val CHEATSHEETS = listOf(
             CheatCommand("Prune system", "docker system prune -a", "Remove all unused containers, networks, images, and optionally, volumes.")
         )),
         CheatCategory("Docker Compose", listOf(
-            CheatCommand("Start services", "docker-compose up -d", "Create and start containers defined in docker-compose.yml in the background."),
-            CheatCommand("Stop services", "docker-compose down", "Stop and remove containers and networks. Add -v to also remove volumes, --rmi all to remove images."),
-            CheatCommand("View Compose logs", "docker-compose logs -f", "Follow log output from services defined in the compose file.")
+            CheatCommand("Start services", "docker compose up -d", "Create and start containers defined in compose.yaml or docker-compose.yml in the background."),
+            CheatCommand("Stop services", "docker compose down", "Stop and remove containers and networks. Add -v to also remove volumes, --rmi all to remove images."),
+            CheatCommand("View Compose logs", "docker compose logs -f", "Follow log output from services defined in the compose file.")
         ))
     )),
     Cheatsheet("Kubernetes", listOf(

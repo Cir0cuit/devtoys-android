@@ -54,17 +54,21 @@ internal val CSS_NAMED_COLORS: Map<String, Int> by lazy {
 
 // ---------- Parsing ----------
 
-private val FUNCTION = Regex("""^(rgba?|hsla?|hwb|oklch|oklab)\((.*)\)$""")
+private val FUNCTION = Regex("""^(rgba?|hsla?|hsva?|hsba?|hwb|lab|lch|oklch|oklab|cmyk)\((.*)\)$""")
+
+/** No notation of a color is longer; skips needless work on a pasted document. */
+private const val MAX_COLOR_CHARS = 200
 
 /**
  * Parses #RGB, #RGBA, #RRGGBB, #RRGGBBAA (also without #), 0xRRGGBB, 0xAARRGGBB, rgb()/rgba(), hsl()/hsla(),
- * hwb(), oklab(), oklch() and CSS color names. Returns ARGB, or null when the text is not a color.
+ * hsv()/hsb(), hwb(), lab(), lch(), oklab(), oklch(), cmyk(), Compose Color(0x...) and CSS color names. Returns ARGB, or null when the text is not a color.
  */
 internal fun parseColor(input: String): Int? {
     val s = input.trim().lowercase()
-    if (s.isEmpty()) return null
+    if (s.isEmpty() || s.length > MAX_COLOR_CHARS) return null
     if (s == "transparent") return 0
     CSS_NAMED_COLORS[s]?.let { return it or (0xFF shl 24) }
+    if (s.startsWith("color(0x") && s.endsWith(")")) return parseColor(s.substring(6, s.length - 1))
     if (s.startsWith("0x")) {
         val hex = s.substring(2)
         if (!hex.all { it.isHexDigit() }) return null
@@ -87,6 +91,11 @@ internal fun parseColor(input: String): Int? {
     }
     val m = FUNCTION.matchEntire(s) ?: return null
     val args = m.groupValues[2].split(Regex("""[\s,/]+""")).filter { it.isNotEmpty() }
+    if (m.groupValues[1] == "cmyk") { // the fourth component is black, not alpha
+        if (args.size != 4) return null
+        val (c, mg, y, k) = args.map { ((number(it, 1.0) ?: return null) / 100).coerceIn(0.0, 1.0) }
+        return fromUnitRgb(doubleArrayOf((1 - c) * (1 - k), (1 - mg) * (1 - k), (1 - y) * (1 - k)))
+    }
     if (args.size !in 3..4) return null
     val alpha = if (args.size == 4) (number(args[3], 0.01) ?: return null).coerceIn(0.0, 1.0) else 1.0
     val a = (alpha * 255).roundToInt()
@@ -105,9 +114,25 @@ internal fun parseColor(input: String): Int? {
             val h = hueOf(args[0]) ?: return null
             val w = ((number(args[1], 1.0) ?: return null) / 100).coerceIn(0.0, 1.0)
             val bl = ((number(args[2], 1.0) ?: return null) / 100).coerceIn(0.0, 1.0)
-            val rgb = if (w + bl >= 1) DoubleArray(3) { w / (w + bl) }
-            else hslToRgb(h, 1.0, 0.5).map { it * (1 - w - bl) + w }.toDoubleArray()
-            fromUnitRgb(rgb, a)
+            fromUnitRgb(hwbToRgb(h, w, bl), a)
+        }
+        "hsv", "hsva", "hsb", "hsba" -> {
+            val h = hueOf(args[0]) ?: return null
+            val sat = ((number(args[1], 1.0) ?: return null) / 100).coerceIn(0.0, 1.0)
+            val v = ((number(args[2], 1.0) ?: return null) / 100).coerceIn(0.0, 1.0)
+            fromUnitRgb(hwbToRgb(h, (1 - sat) * v, 1 - v), a)
+        }
+        "lab" -> {
+            val l = number(args[0], 1.0) ?: return null
+            val la = number(args[1], 1.25) ?: return null
+            val lb = number(args[2], 1.25) ?: return null
+            labToArgb(l, la, lb, a)
+        }
+        "lch" -> {
+            val l = number(args[0], 1.0) ?: return null
+            val c = (number(args[1], 1.5) ?: return null).coerceIn(0.0, MAX_LAB_AXIS)
+            val h = Math.toRadians(hueOf(args[2]) ?: return null)
+            labToArgb(l, c * cos(h), c * sin(h), a)
         }
         "oklab" -> {
             val l = number(args[0], 0.01) ?: return null
@@ -124,20 +149,21 @@ internal fun parseColor(input: String): Int? {
     }
 }
 
-/** A CSS number; "50%" is multiplied by [percentScale]. "none" is 0. */
+/** A finite CSS number; "50%" is multiplied by [percentScale]. "none" is 0. */
 private fun number(token: String, percentScale: Double): Double? = when {
     token == "none" -> 0.0
     token.endsWith("%") -> token.dropLast(1).toDoubleOrNull()?.times(percentScale)
     else -> token.toDoubleOrNull()
-}
+}?.takeIf { it.isFinite() }
 
 private fun hueOf(token: String): Double? = when {
     token == "none" -> 0.0
     token.endsWith("deg") -> token.dropLast(3).toDoubleOrNull()
     token.endsWith("turn") -> token.dropLast(4).toDoubleOrNull()?.times(360)
+    token.endsWith("grad") -> token.dropLast(4).toDoubleOrNull()?.times(0.9)
     token.endsWith("rad") -> token.dropLast(3).toDoubleOrNull()?.let { Math.toDegrees(it) }
     else -> token.toDoubleOrNull()
-}
+}?.takeIf { it.isFinite() }
 
 private fun Char.isHexDigit() = this in '0'..'9' || this in 'a'..'f' || this in 'A'..'F'
 
@@ -181,9 +207,16 @@ internal fun hslToRgb(h: Double, s: Double, l: Double): DoubleArray {
     return doubleArrayOf(r + m, g + m, b + m)
 }
 
+/** RGB for a hue with [w] white and [b] black mixed in, all 0..1. */
+private fun hwbToRgb(h: Double, w: Double, b: Double): DoubleArray =
+    if (w + b >= 1) DoubleArray(3) { w / (w + b) }
+    else hslToRgb(h, 1.0, 0.5).map { it * (1 - w - b) + w }.toDoubleArray()
+
 /** OKLab (L, a, b) of the color, ignoring alpha. */
-internal fun toOklab(c: Int): DoubleArray {
-    val (r, g, b) = linearRgb(c).toList()
+internal fun toOklab(c: Int): DoubleArray = linearToOklab(linearRgb(c))
+
+private fun linearToOklab(rgb: DoubleArray): DoubleArray {
+    val (r, g, b) = rgb.toList()
     val l = cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b)
     val m = cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b)
     val s = cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b)
@@ -214,21 +247,35 @@ private fun oklchToLinear(l: Double, c: Double, h: Double): DoubleArray {
     )
 }
 
-/** OKLCH to sRGB; out-of-gamut colors keep lightness and hue and lose chroma until they fit. */
+/** Difference in OKLab that is just noticeable (CSS Color 4, gamut mapping). */
+private const val OKLAB_JND = 0.02
+
+private const val MAX_OKLCH_CHROMA = 10.0
+
+/**
+ * OKLCH to sRGB. Out-of-gamut colors keep lightness and hue and lose chroma until clipping the channels
+ * makes no noticeable difference, so a rounded value on the edge of the gamut gives its own color back.
+ */
 internal fun oklchToArgb(l: Double, c: Double, h: Double, alpha: Int = 255): Int {
-    val lc = l.coerceIn(0.0, 1.0)
-    fun fits(rgb: DoubleArray) = rgb.all { it in -1e-4..1.0001 }
-    var rgb = oklchToLinear(lc, c, h)
-    if (!fits(rgb)) {
-        var lo = 0.0
-        var hi = c
+    if (l <= 0) return argb(alpha, 0, 0, 0)
+    if (l >= 1) return argb(alpha, 255, 255, 255)
+    fun clipped(chroma: Double): DoubleArray? {
+        val rgb = oklchToLinear(l, chroma, h).map { it.coerceIn(0.0, 1.0) }.toDoubleArray()
+        val (l2, a2, b2) = linearToOklab(rgb).toList()
+        val da = a2 - chroma * cos(Math.toRadians(h))
+        val db = b2 - chroma * sin(Math.toRadians(h))
+        return rgb.takeIf { hypot(l2 - l, hypot(da, db)) < OKLAB_JND }
+    }
+    var lo = 0.0
+    var hi = c.coerceIn(0.0, MAX_OKLCH_CHROMA)
+    val rgb = clipped(hi) ?: run {
         repeat(20) {
             val mid = (lo + hi) / 2
-            if (fits(oklchToLinear(lc, mid, h))) lo = mid else hi = mid
+            if (clipped(mid) != null) lo = mid else hi = mid
         }
-        rgb = oklchToLinear(lc, lo, h)
+        clipped(lo) ?: DoubleArray(3) { l.pow(3) } // the gray of this lightness
     }
-    return fromUnitRgb(rgb.map { toGamma(it.coerceIn(0.0, 1.0)) }.toDoubleArray(), alpha)
+    return fromUnitRgb(rgb.map(::toGamma).toDoubleArray(), alpha)
 }
 
 /** CIE Lab with the D50 white point, as CSS lab() uses. */
@@ -248,11 +295,34 @@ internal fun toLab(c: Int): DoubleArray {
     return doubleArrayOf(116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz))
 }
 
+/** Far outside any real color, small enough for the cubes in [labToArgb]. */
+private const val MAX_LAB_AXIS = 1000.0
+
+/** CIE Lab (D50) to sRGB, gamut-mapped like [oklchToArgb]. */
+internal fun labToArgb(l: Double, a: Double, b: Double, alpha: Int = 255): Int {
+    if (l <= 0) return argb(alpha, 0, 0, 0)
+    if (l >= 100) return argb(alpha, 255, 255, 255)
+    val fy = (l + 16) / 116
+    fun inverse(t: Double) = if (t.pow(3) > 216.0 / 24389) t.pow(3) else (116 * t - 16) * 27 / 24389
+    val x = inverse(fy + a.coerceIn(-MAX_LAB_AXIS, MAX_LAB_AXIS) / 500) * (0.3457 / 0.3585)
+    val y = inverse(fy)
+    val z = inverse(fy - b.coerceIn(-MAX_LAB_AXIS, MAX_LAB_AXIS) / 200) * ((1 - 0.3457 - 0.3585) / 0.3585)
+    // Inverse of the matrices in toLab, multiplied together.
+    val (okL, okA, okB) = linearToOklab(
+        doubleArrayOf(
+            3.1341357598926773 * x - 1.617385676966263 * y - 0.4906624202927374 * z,
+            -0.9787954559040327 * x + 1.916254188588353 * y + 0.033442984116202286 * z,
+            0.07195541298945822 * x - 0.22897667482785783 * y + 1.4053860110387872 * z
+        )
+    ).toList()
+    return oklchToArgb(okL, hypot(okA, okB), Math.toDegrees(atan2(okB, okA)), alpha)
+}
+
 // ---------- Formats ----------
 
 /** Rounds to at most [decimals] places and drops trailing zeros. */
-internal fun num(v: Double, decimals: Int): String {
-    val s = BigDecimal(v).setScale(decimals, RoundingMode.HALF_UP).stripTrailingZeros().toPlainString()
+internal fun num(v: Double, decimals: Int, rounding: RoundingMode = RoundingMode.HALF_UP): String {
+    val s = BigDecimal(v).setScale(decimals, rounding).stripTrailingZeros().toPlainString()
     return if (s == "-0") "0" else s
 }
 
@@ -284,6 +354,8 @@ internal fun colorFormats(c: Int): List<Pair<String, String>> {
     val k = 1 - max
     val cmy = if (k >= 1.0) DoubleArray(3) else DoubleArray(3) { (1 - unit[it] - k) / (1 - k) }
     val (labL, labA, labB) = toLab(c).toList()
+    val labC = hypot(labA, labB)
+    val labH = if (labC < 0.01) 0.0 else (Math.toDegrees(atan2(labB, labA)) + 360) % 360 // the hue of a gray is noise
     val (okL, okA, okB) = toOklab(c).toList()
     val (_, okC, okH) = toOklch(c).toList()
     val name = nearestNamedColor(c)
@@ -297,7 +369,7 @@ internal fun colorFormats(c: Int): List<Pair<String, String>> {
         "HWB" to "hwb($h ${pct(min)} ${pct(1 - max)}$slashAlpha)",
         "CMYK" to "cmyk(${pct(cmy[0])}, ${pct(cmy[1])}, ${pct(cmy[2])}, ${pct(k)})",
         "Lab" to "lab(${num(labL, 2)} ${num(labA, 2)} ${num(labB, 2)}$slashAlpha)",
-        "LCH" to "lch(${num(labL, 2)} ${num(hypot(labA, labB), 2)} ${num((Math.toDegrees(atan2(labB, labA)) + 360) % 360, 1)}$slashAlpha)",
+        "LCH" to "lch(${num(labL, 2)} ${num(labC, 2)} ${num(labH, 1)}$slashAlpha)",
         "OKLab" to "oklab(${num(okL, 4)} ${num(okA, 4)} ${num(okB, 4)}$slashAlpha)",
         "OKLCH" to "oklch(${num(okL, 4)} ${num(okC, 4)} ${num(okH, 1)}$slashAlpha)",
         "Android hex" to "#$argbHex",
@@ -334,13 +406,16 @@ internal val SCALE_STEPS = listOf(50, 100, 200, 300, 400, 500, 600, 700, 800, 90
 /** Tailwind-style 50..950 scale; the base stays at 500, the others move lightness in OKLCH. */
 internal fun tintScale(base: Int): List<Pair<Int, Int>> {
     val (l, c, h) = toOklch(base).toList()
+    // Beyond the base when it is nearly white or black itself, so the scale stays in order.
+    val lightest = maxOf(l, 0.975)
+    val darkest = minOf(0.2, l * 0.5)
     // How far each step moves from the base toward white (positive) or toward a deep shade (negative).
     val moves = listOf(0.92, 0.82, 0.64, 0.44, 0.22, 0.0, -0.18, -0.38, -0.56, -0.74, -0.86)
     return SCALE_STEPS.zip(moves) { step, f ->
         step to when {
             f == 0.0 -> base or (0xFF shl 24)
-            f > 0 -> oklchToArgb(l + (0.975 - l) * f, c * (1 - 0.7 * f), h)
-            else -> oklchToArgb(l + (l - 0.2).coerceAtLeast(0.0) * f, c * (1 + 0.3 * f), h)
+            f > 0 -> oklchToArgb(l + (lightest - l) * f, c * (1 - 0.7 * f), h)
+            else -> oklchToArgb(l + (l - darkest) * f, c * (1 + 0.3 * f), h)
         }
     }
 }
@@ -364,6 +439,9 @@ internal fun exportScale(scale: List<Pair<Int, Int>>, format: ScaleFormat, name:
 }
 
 // ---------- Contrast ----------
+
+/** "4.49:1". Rounded down, so a ratio that misses a limit never reads as if it met it. */
+internal fun ratioText(ratio: Double) = "${num(ratio, 2, RoundingMode.DOWN)}:1"
 
 /** [fg] drawn over [bg] (both ARGB); the result is opaque. A translucent [bg] is first drawn over white. */
 internal fun compositeOver(fg: Int, bg: Int): Int {
@@ -407,6 +485,20 @@ internal fun suggestForeground(fg: Int, bg: Int, target: Double): Int? {
         }
         pass
     }.minByOrNull { abs(it - l) }?.let(::at)
+}
+
+/** [suggestForeground], raising the opacity as little as needed when [fg] is too transparent to reach [target]. */
+internal fun suggestReadable(fg: Int, bg: Int, target: Double): Int? {
+    fun at(alpha: Int) = suggestForeground((fg and 0xFFFFFF) or (alpha shl 24), bg, target)
+    at(alphaOf(fg))?.let { return it }
+    if (at(255) == null) return null
+    var fail = alphaOf(fg)
+    var pass = 255
+    while (pass - fail > 1) {
+        val mid = (fail + pass) / 2
+        if (at(mid) != null) pass = mid else fail = mid
+    }
+    return at(pass)
 }
 
 /** Above this ratio text starts to glare (halation), which tires readers with astigmatism or dyslexia. */

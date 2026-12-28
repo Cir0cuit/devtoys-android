@@ -36,12 +36,13 @@ class ColorPickerTool : Tool {
         keywords = listOf("color", "hex", "rgb", "hsl", "hsv", "oklch", "lab", "cmyk", "eyedropper")
     )
 
+    @OptIn(ExperimentalLayoutApi::class)
     @Composable override fun Content(modifier: Modifier) {
         var red by rememberSaveable { mutableStateOf(100f) }
         var green by rememberSaveable { mutableStateOf(150f) }
         var blue by rememberSaveable { mutableStateOf(255f) }
         var alpha by rememberSaveable { mutableStateOf(255f) }
-        var colorText by rememberSaveable { mutableStateOf("#6496FF") }
+        var colorText by rememberText("#6496FF")
 
         val current = argb(alpha.toInt(), red.toInt(), green.toInt(), blue.toInt())
         fun syncText() { colorText = formatHex(argb(alpha.toInt(), red.toInt(), green.toInt(), blue.toInt())) }
@@ -56,7 +57,7 @@ class ColorPickerTool : Tool {
 
         ToolScaffold(descriptor.title, modifier = modifier) {
             ColorHeader(Color(current), colorText, { colorText = it }, ::setColor)
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 TextButton(onClick = image.pick, contentPadding = ButtonDefaults.TextButtonWithIconContentPadding) {
                     Icon(Icons.Default.Image, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                     Spacer(Modifier.width(ButtonDefaults.IconSpacing))

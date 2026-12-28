@@ -20,12 +20,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.designsystem.LocalSlabColor
+import com.cir0cuit.devtoys.core.ui.FitText
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.rememberText
 import com.cir0cuit.devtoys.tools.base.*
 
 class ContrastCheckerTool : Tool {
@@ -41,14 +42,14 @@ class ContrastCheckerTool : Tool {
     @Composable override fun Content(modifier: Modifier) {
         var fg by rememberSaveable { mutableStateOf(0xFF6B7280.toInt()) }
         var bg by rememberSaveable { mutableStateOf(0xFFFFFFFF.toInt()) }
-        var fgText by rememberSaveable { mutableStateOf("#6B7280") }
-        var bgText by rememberSaveable { mutableStateOf("#FFFFFF") }
+        var fgText by rememberText("#6B7280")
+        var bgText by rememberText("#FFFFFF")
         val context = LocalContext.current
 
         val ratio = contrastRatio(fg, bg)
         val opaqueBg = compositeOver(bg, 0xFFFFFFFF.toInt()) // a translucent background sits on white
         fun suggest(target: Double, name: String) {
-            val fixed = suggestForeground(fg, bg, target)
+            val fixed = suggestReadable(fg, bg, target)
             if (fixed == null) {
                 Toast.makeText(context, "No shade of this text color reaches $name here. Pick a lighter or darker background.", Toast.LENGTH_LONG).show()
             } else {
@@ -67,10 +68,10 @@ class ContrastCheckerTool : Tool {
             Spacer(Modifier.height(12.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(onClick = { suggest(4.5, "4.5:1") }, enabled = ratio < 4.5, modifier = Modifier.weight(1f), contentPadding = PaddingValues(horizontal = 8.dp)) {
-                    Text("Fix for AA", maxLines = 1)
+                    FitText("Fix for AA")
                 }
                 OutlinedButton(onClick = { suggest(7.0, "7:1") }, enabled = ratio < 7.0, modifier = Modifier.weight(1f), contentPadding = PaddingValues(horizontal = 8.dp)) {
-                    Text("Fix for AAA", maxLines = 1)
+                    FitText("Fix for AAA")
                 }
                 OutlinedButton(
                     onClick = { softenForeground(fg, bg, COMFORT_MAX_CONTRAST).let { fg = it; fgText = formatHex(it) } },
@@ -78,7 +79,7 @@ class ContrastCheckerTool : Tool {
                     modifier = Modifier.weight(1f),
                     contentPadding = PaddingValues(horizontal = 8.dp)
                 ) {
-                    Text("Soften", maxLines = 1)
+                    FitText("Soften")
                 }
             }
             Spacer(Modifier.height(16.dp))
@@ -91,7 +92,7 @@ class ContrastCheckerTool : Tool {
                     .border(1.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.medium)
                     .padding(16.dp)
             ) {
-                Text("${num(ratio, 2)}:1", color = Color(fg), fontSize = 32.sp, fontWeight = FontWeight.Bold)
+                Text(ratioText(ratio), color = Color(fg), fontSize = 32.sp, fontWeight = FontWeight.Bold)
                 Text("Large text, 24 px or 19 px bold", color = Color(fg), fontSize = 19.sp, fontWeight = FontWeight.Bold)
                 Text("Normal body text looks like this.", color = Color(fg), fontSize = 14.sp)
             }
@@ -155,8 +156,8 @@ class ContrastCheckerTool : Tool {
                         ) {
                             Text("Aa", color = Color(simFg), fontSize = 22.sp, fontWeight = FontWeight.Bold)
                         }
-                        Text(vision.label, style = MaterialTheme.typography.labelSmall, maxLines = 1, textAlign = TextAlign.Center)
-                        Text("${num(contrastRatio(simFg, simBg), 2)}:1", style = CodeTextStyle.copy(fontSize = 12.sp))
+                        FitText(vision.label, style = MaterialTheme.typography.labelSmall)
+                        FitText(ratioText(contrastRatio(simFg, simBg)), style = CodeTextStyle.copy(fontSize = 12.sp))
                     }
                 }
             }

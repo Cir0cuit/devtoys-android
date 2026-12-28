@@ -11,12 +11,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuBook
-import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
@@ -27,7 +25,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -36,7 +33,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
@@ -57,15 +53,19 @@ internal fun placeholdersIn(command: String): List<String> =
 internal fun fillPlaceholders(command: String, values: Map<String, String>): String =
     PLACEHOLDER.replace(command) { m -> values[m.groupValues[1]]?.takeIf { it.isNotBlank() } ?: m.value }
 
-/** Categories whose commands match [query], titled "Sheet · Category" so results from every sheet stay apart. */
+/** Categories whose commands match [query], all of them when the sheet or category name matches, titled "Sheet · Category" so results from every sheet stay apart. */
 internal fun searchCheatsheets(sheets: List<Cheatsheet>, query: String): List<CheatCategory> =
     sheets.flatMap { sheet ->
         sheet.categories.mapNotNull { cat ->
+            val named = sheet.title.contains(query, ignoreCase = true) || cat.name.contains(query, ignoreCase = true)
             cat.commands.filter { cmd ->
-                listOf(cmd.title, cmd.command, cmd.description).any { it.contains(query, ignoreCase = true) }
+                named || listOf(cmd.title, cmd.command, cmd.description).any { it.contains(query, ignoreCase = true) }
             }.takeIf { it.isNotEmpty() }?.let { CheatCategory("${sheet.title} · ${cat.name}", it) }
         }
     }
+
+/** The values are kept in the saved-state bundle, which must stay small. */
+private const val MAX_PLACEHOLDER_CHARS = 2_000
 
 private val CHEATSHEET_TITLES = CHEATSHEETS.map { it.title }
 
@@ -88,7 +88,6 @@ class CheatsheetTool : Tool {
         var placeholderValues by rememberSaveable { mutableStateOf(mapOf<String, String>()) }
         var editing by rememberSaveable { mutableStateOf<String?>(null) }
         val clipboardManager = LocalClipboardManager.current
-        val context = LocalContext.current
 
         val activeSheet = CHEATSHEETS.find { it.title == selected } ?: CHEATSHEETS.first()
         val q = query.trim()
@@ -97,21 +96,8 @@ class CheatsheetTool : Tool {
             if (q.isEmpty()) activeSheet.categories.map { it.copy(name = "${activeSheet.title} · ${it.name}") }
             else searchCheatsheets(CHEATSHEETS, q)
         }
-        val copy: (String) -> Unit = {
-            clipboardManager.setText(AnnotatedString(it))
-            confirmCopied(context, "Command")
-        }
-        // A new query or sheet starts at its first row, not where the old list was scrolled to.
-        // shownKey survives rotation, so a restored scroll position is kept.
-        val listState = rememberLazyListState()
-        val listKey = "${activeSheet.title}/$q"
-        var shownKey by rememberSaveable { mutableStateOf(listKey) }
-        LaunchedEffect(listKey) {
-            if (listKey != shownKey) {
-                shownKey = listKey
-                listState.scrollToItem(0)
-            }
-        }
+        val copy: (String) -> Unit = { clipboardManager.setText(AnnotatedString(it)) }
+        val listState = rememberTopListState("${activeSheet.title}/$q")
 
         ToolScaffold(descriptor.title, modifier = modifier, scrollable = false) {
             SearchField(query, { query = it }, "Search all cheatsheets")
@@ -193,7 +179,7 @@ private fun PlaceholderDialog(
                 placeholdersIn(command).forEach { name ->
                     OutlinedTextField(
                         value = values[name].orEmpty(),
-                        onValueChange = { onValueChange(name, it) },
+                        onValueChange = { onValueChange(name, it.take(MAX_PLACEHOLDER_CHARS)) },
                         label = { Text(name) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)
@@ -244,14 +230,8 @@ private fun CommandRow(cmd: CheatCommand, onCopy: () -> Unit, onEdit: (() -> Uni
                             modifier = Modifier.size(18.dp)
                         )
                     }
-                } else {
-                    Icon(
-                        Icons.Default.ContentCopy,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(8.dp).size(18.dp)
-                    )
                 }
+                CopyIcon()
             }
         }
     }
