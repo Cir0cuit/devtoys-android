@@ -93,4 +93,19 @@ class BaseNCodecTest {
             assertArrayEquals(codec.name, bytes, codec.decode(codec.encode(bytes)))
         }
     }
+
+    @Test
+    fun bigNumberCodecsLimitTheirInput() {
+        val largest = ByteArray(16 * 1024) { -1 }
+        for (codec in listOf(BaseN.BASE58, BaseN.BASE36)) {
+            assertArrayEquals(largest, codec.decode(codec.encode(largest)))
+            assertRejected(codec, "2".repeat(100_000))
+            try {
+                codec.encode(ByteArray(16 * 1024 + 1))
+                throw AssertionError("expected $codec to reject more than 16 KB")
+            } catch (e: IllegalArgumentException) {
+                assertEquals(true, e.message!!.contains("16 KB"))
+            }
+        }
+    }
 }

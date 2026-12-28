@@ -21,7 +21,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.ui.MonoTextField
 import com.cir0cuit.devtoys.core.ui.OutputPanel
+import com.cir0cuit.devtoys.core.ui.SegmentedRow
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.rememberText
 import com.cir0cuit.devtoys.tools.base.ShareKind
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
@@ -50,13 +52,11 @@ internal fun urlEncode(input: String, mode: UrlMode = UrlMode.COMPONENT): String
     UrlMode.FORM -> URLEncoder.encode(input, "UTF-8")
 }
 
-internal fun urlDecode(input: String): String =
-    try {
-        // Escape lone '%' so URLDecoder does not reject the whole string.
-        URLDecoder.decode(input.replace(LONE_PERCENT, "%25"), "UTF-8")
-    } catch (e: Exception) {
-        "Error: could not decode this text (${e.message})."
-    }
+// Escape lone '%' so URLDecoder does not reject the whole string.
+internal fun urlDecode(input: String): String = URLDecoder.decode(input.replace(LONE_PERCENT, "%25"), "UTF-8")
+
+/** Decodes a path or fragment, where '+' is a plus sign and not a space. */
+internal fun urlDecodeLiteralPlus(input: String): String = urlDecode(input.replace("+", "%2B"))
 
 private val LONE_PERCENT = Regex("%(?![0-9A-Fa-f]{2})")
 
@@ -78,7 +78,7 @@ internal fun urlDecodeRepeatedly(input: String): String {
     var current = input
     repeat(10) {
         val next = urlDecode(current)
-        if (next == current || next.startsWith("Error: ")) return current
+        if (next == current) return current
         current = next
     }
     return current
@@ -136,7 +136,7 @@ internal fun stripTracking(url: String): String {
 
 @Composable
 private fun UrlParser() {
-    var input by rememberSaveableText()
+    var input by rememberText()
     val parts = remember(input) { if (input.isBlank()) null else parseUrl(input) }
     Column(Modifier.verticalScroll(rememberScrollState())) {
         MonoTextField(input, { input = it }, "URL to parse", minLines = 3)
@@ -148,11 +148,11 @@ private fun UrlParser() {
                     parts.userInfo?.let { "User info" to it },
                     "Host" to parts.host.orEmpty(),
                     parts.port?.let { "Port" to it },
-                    "Path" to urlDecode(parts.path.replace("+", "%2B")),
-                    "Fragment" to parts.fragment?.let(::urlDecode).orEmpty()
+                    "Path" to urlDecodeLiteralPlus(parts.path),
+                    "Fragment" to parts.fragment?.let(::urlDecodeLiteralPlus).orEmpty()
                 )
             )
-            val params = parts.params
+            val params = remember(parts) { parts.params }
             if (params.isNotEmpty()) {
                 Spacer(Modifier.height(16.dp))
                 Text("Query parameters", style = MaterialTheme.typography.titleSmall)
@@ -191,7 +191,7 @@ class UrlEncoderTool : Tool {
                 decodeWarning = ::urlDecodeWarning,
                 options = { isEncode ->
                     if (isEncode) {
-                        ModeSelector(UrlMode.entries.map { it.label }, mode.ordinal, { mode = UrlMode.entries[it] })
+                        SegmentedRow(UrlMode.entries, mode, { mode = it }) { it.label }
                     } else {
                         FilterChip(selected = repeatDecode, onClick = { repeatDecode = !repeatDecode }, label = { Text("Decode repeatedly") })
                     }

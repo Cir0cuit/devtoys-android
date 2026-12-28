@@ -3,7 +3,8 @@ package com.cir0cuit.devtoys.tools.encoders
 import com.cir0cuit.devtoys.tools.base.OnSharedText
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
@@ -19,47 +20,30 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
-import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.ui.MonoTextField
 import com.cir0cuit.devtoys.core.ui.OutputPanel
+import com.cir0cuit.devtoys.core.ui.SegmentedRow
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.rememberText
 import com.cir0cuit.devtoys.tools.base.ShareKind
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
 import com.cir0cuit.devtoys.tools.base.ToolDescriptor
 import java.util.Base64
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.withContext
-
-private const val MAX_SAVED_CHARS = 32_000
-
-private val CappedTextSaver: Saver<MutableState<String>, String> = Saver(
-    save = { state -> if (state.value.length <= MAX_SAVED_CHARS) state.value else "" },
-    restore = { mutableStateOf(it) }
-)
-
-@Composable
-internal fun rememberSaveableText(initial: String = ""): MutableState<String> =
-    rememberSaveable(saver = CappedTextSaver) { mutableStateOf(initial) }
-
-/** Result of one pane computation: [text] or [bytes], or an [error] to show instead. */
-private class PaneOutput(val key: Any?, val text: String = "", val bytes: ByteArray? = null, val error: String? = null, val warning: String? = null)
 
 /**
  * Encode / decode modes, each with its own saved input and a live output slab.
  * [options] renders between input and output; [optionsKey] must change whenever an option the
  * codecs read changes. With [decodeBytes] the decoded result is shown as text when it is UTF-8 and
- * as a hex dump otherwise; it signals bad input by throwing IllegalArgumentException with a message.
+ * as a hex dump otherwise. All codecs signal bad input by throwing IllegalArgumentException with a message.
  * [extraMode] adds a third segment rendering [extraContent]; the host scaffold must then be
  * non-scrollable, so the encode/decode body scrolls itself.
  * With [encodedIsDump] the encoded text is shown unwrapped and scrolls sideways.
@@ -77,45 +61,40 @@ internal fun EncodeDecodePane(
     extraMode: String? = null,
     extraContent: @Composable () -> Unit = {}
 ) {
-    var encodeInput by rememberSaveableText()
-    var decodeInput by rememberSaveableText()
+    var encodeInput by rememberText()
+    var decodeInput by rememberText()
     var mode by rememberSaveable { mutableStateOf(0) }
+    val extraState = rememberSaveableStateHolder()
     OnSharedText { text ->
         // Shared text that decodes to something different is treated as encoded; anything else is encoded.
-        val decoded = runCatching { decodeBytes?.invoke(text)?.let(::utf8OrNull) ?: decode(text) }.getOrNull()
-        if (decoded != null && !decoded.startsWith("Error: ") && decoded != text) {
+        val isEncoded = runCatching { if (decodeBytes != null) isMeaningful(decodeBytes(text)) else decode(text) != text }.getOrDefault(false)
+        if (isEncoded) {
             decodeInput = text; mode = 1
         } else {
             encodeInput = text; mode = 0
         }
     }
 
-    ModeSelector(listOfNotNull("Encode", "Decode", extraMode), mode, { mode = it })
+    val modes = listOfNotNull("Encode", "Decode", extraMode)
+    SegmentedRow(modes.indices.toList(), mode, { new ->
+        // Carry text pasted under the wrong direction over, so it does not look lost.
+        if (mode == 0 && new == 1 && decodeInput.isEmpty()) decodeInput = encodeInput
+        if (mode == 1 && new == 0 && encodeInput.isEmpty()) encodeInput = decodeInput
+        mode = new
+    }) { modes[it] }
     Spacer(Modifier.height(16.dp))
     if (mode == 2) {
-        extraContent()
+        extraState.SaveableStateProvider("extra") { extraContent() }
     } else {
         val isEncode = mode == 0
         val input = if (isEncode) encodeInput else decodeInput
-        val key = listOf(input, isEncode, optionsKey)
-        val output by produceState(PaneOutput(null), key) {
-            // Debounce typing in large inputs (the key change cancels this), but not the first run after opening.
-            if (value.key != null && input.length > 2_000) delay(150)
-            value = withContext(Dispatchers.Default) {
-                when {
-                    input.isEmpty() -> PaneOutput(key)
-                    isEncode -> encode(input).let { if (it.startsWith("Error: ")) PaneOutput(key, error = it) else PaneOutput(key, it) }
-                    decodeBytes != null -> try {
-                        val bytes = decodeBytes(input)
-                        utf8OrNull(bytes)?.let { PaneOutput(key, it) } ?: PaneOutput(key, bytes = bytes)
-                    } catch (e: IllegalArgumentException) {
-                        PaneOutput(key, error = e.message ?: "This input could not be decoded.")
-                    }
-                    else -> decode(input).let { if (it.startsWith("Error: ")) PaneOutput(key, error = it) else PaneOutput(key, it, warning = decodeWarning(input)) }
-                }
+        val current = rememberConversion(input, listOf(isEncode, optionsKey)) { text ->
+            when {
+                isEncode -> Conversion(encode(text))
+                decodeBytes != null -> conversionOf(decodeBytes(text))
+                else -> Conversion(decode(text), warning = decodeWarning(text))
             }
         }
-        val current = output.takeIf { it.key == key }
         Column(if (extraMode != null) Modifier.verticalScroll(rememberScrollState()) else Modifier) {
             MonoTextField(
                 input,
@@ -128,8 +107,8 @@ internal fun EncodeDecodePane(
             options(isEncode)
             val bytes = current?.bytes
             when {
-                current?.error != null -> ErrorText(current.error.removePrefix("Error: ").replaceFirstChar { it.uppercase() })
-                bytes != null -> BytesOutput(bytes, "Decoded")
+                current?.error != null -> ErrorText(current.error)
+                bytes != null -> BinaryOutput(bytes)
                 else -> {
                     val text = current?.text.orEmpty()
                     current?.warning?.let { ErrorText(it); Spacer(Modifier.height(8.dp)) }
@@ -193,7 +172,7 @@ class Base64Tool : Tool {
         accepts = setOf(ShareKind.TEXT)
     )
 
-    @OptIn(ExperimentalMaterial3Api::class) // FilterChip
+    @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class) // FilterChip, FlowRow
     @Composable
     override fun Content(modifier: Modifier) {
         var urlSafe by rememberSaveable { mutableStateOf(false) }
@@ -207,8 +186,8 @@ class Base64Tool : Tool {
                 options = { isEncode ->
                     // Decoding accepts every variant, so the options only apply to encoding.
                     if (isEncode) {
-                        ModeSelector(listOf("Standard", "URL-safe"), if (urlSafe) 1 else 0, { urlSafe = it == 1 })
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        SegmentedRow(listOf(false, true), urlSafe, { urlSafe = it }) { if (it) "URL-safe" else "Standard" }
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             FilterChip(selected = padding, onClick = { padding = !padding }, label = { Text("= padding") })
                             FilterChip(selected = wrap, onClick = { wrap = !wrap }, label = { Text("Wrap at 76") })
                         }

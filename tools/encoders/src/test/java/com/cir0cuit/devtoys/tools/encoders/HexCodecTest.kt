@@ -58,9 +58,9 @@ class HexCodecTest {
     }
 
     @Test
-    fun everyFormatExceptCodeOnesDecodesBack() {
-        val s = "Grüße 😀"
-        for (f in listOf(HexFormat.PLAIN, HexFormat.SPACED, HexFormat.COLONS, HexFormat.ESCAPED, HexFormat.LIST, HexFormat.C_ARRAY)) {
+    fun everyFormatDecodesBack() {
+        val s = "Grüße 😀, and more than sixteen bytes"
+        for (f in HexFormat.entries) {
             assertEquals(f.name, s, hexDecode(hexEncode(s, f, upper = f.ordinal % 2 == 0)))
         }
     }
@@ -109,5 +109,40 @@ class HexCodecTest {
     fun decodeEmptyOrSeparatorsOnlyIsEmpty() {
         assertEquals("", hexDecode(""))
         assertEquals("", hexDecode("  \n"))
+    }
+
+    @Test
+    fun singleDigitsBetweenSeparatorsAreWholeBytes() {
+        assertArrayEquals(byteArrayOf(0, 1, 2, 3), hexDecodeBytes("{0x0, 0x1, 0x2, 0x3}"))
+        assertArrayEquals(byteArrayOf(1, 2, 3, 4), hexDecodeBytes("1:2:3:4"))
+        assertArrayEquals(byteArrayOf(1, 2, 3, 4), hexDecodeBytes("1-2-3-4"))
+        assertArrayEquals(byteArrayOf(1, 2, 10), hexDecodeBytes("0x1, 0x2, 0xA"))
+        assertArrayEquals(byteArrayOf(0x12, 0x34), hexDecodeBytes("0x1234"))
+        assertArrayEquals(byteArrayOf(0x12, 0x34), hexDecodeBytes("1 2 3 4"))
+    }
+
+    @Test
+    fun decodesPastedDumps() {
+        // printf 'Hello\n' | hexdump -C, and | xxd
+        assertEquals("Hello\n", hexDecode("00000000  48 65 6c 6c 6f 0a                                 |Hello.|\n00000006"))
+        assertEquals("Hello\n", hexDecode("00000000: 4865 6c6c 6f0a                           Hello."))
+        val twoLines = "00000000: 3031 3233 3435 3637 3839 6162 6364 6566  0123456789abcdef\n00000010: 6768                                     gh\n"
+        assertEquals("0123456789abcdefgh", hexDecode(twoLines))
+        assertRejected("00000000  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |................|\n*\n00000020")
+        // Eight-digit words are data, not offsets.
+        assertArrayEquals(byteArrayOf(0xDE.toByte(), 0xAD.toByte(), 0xBE.toByte(), 0xEF.toByte(), 1, 2, 3, 4), hexDecodeBytes("deadbeef 01020304"))
+    }
+
+    @Test
+    fun codeLiteralsAreCheckedBeforeDecoding() {
+        assertArrayEquals(byteArrayOf(-61, -87, 72), hexDecodeBytes("byteArrayOf(-61, 0xA9.toByte(), 72)"))
+        assertRejected("byteArrayOf(300)")
+        // Plain characters in a bytes literal are not hex.
+        assertRejected("b'ab'")
+    }
+
+    @Test
+    fun dumpFollowsUppercase() {
+        assertEquals("00000000  C3 A9" + " ".repeat(3 * 14 + 1) + "  |..|", hexEncode("é", HexFormat.DUMP, upper = true))
     }
 }

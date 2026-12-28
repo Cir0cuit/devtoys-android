@@ -14,7 +14,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -23,21 +23,28 @@ import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.ui.MonoTextField
 import com.cir0cuit.devtoys.core.ui.OutputPanel
+import com.cir0cuit.devtoys.core.ui.SegmentedRow
 import com.cir0cuit.devtoys.core.ui.SelectField
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.previewOf
+import com.cir0cuit.devtoys.core.ui.rememberText
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
 import com.cir0cuit.devtoys.tools.base.ToolDescriptor
 import kotlin.experimental.xor
+import kotlin.math.roundToInt
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 
 internal fun rotN(input: String, s: Int): String =
-    input.map { c ->
-        when (c) {
+    String(CharArray(input.length) { i ->
+        when (val c = input[i]) {
             in 'a'..'z' -> 'a' + (c - 'a' + s) % 26
             in 'A'..'Z' -> 'A' + (c - 'A' + s) % 26
             else -> c
         }
-    }.joinToString("")
+    })
 
 /** ROT47: rotates the 94 printable ASCII characters `!`..`~`. */
 internal fun rot47(input: String): String =
@@ -132,11 +139,11 @@ class Rot13Tool : Tool {
     @OptIn(ExperimentalMaterial3Api::class) // FilterChip
     @Composable
     override fun Content(modifier: Modifier) {
-        var input by rememberSaveableText()
+        var input by rememberText()
         var cipher by rememberSaveable { mutableStateOf(Cipher.CAESAR) }
         var shift by rememberSaveable { mutableStateOf(13f) }
         var showAll by rememberSaveable { mutableStateOf(false) }
-        var key by rememberSaveable { mutableStateOf("") }
+        var key by rememberText()
         var decrypt by rememberSaveable { mutableStateOf(false) }
 
         ToolScaffold(descriptor.title, modifier = modifier) {
@@ -156,58 +163,64 @@ class Rot13Tool : Tool {
                         // ROT13 is the common case; offer a way back after sliding away from it.
                         TextButton(onClick = { shift = 13f }, enabled = shift.toInt() != 13) { Text("ROT13") }
                     }
-                    Slider(value = shift, onValueChange = { shift = it }, valueRange = 1f..25f, steps = 23)
+                    // The slider reports values just below a step, such as 5.9999995.
+                    Slider(value = shift, onValueChange = { shift = it.roundToInt().toFloat() }, valueRange = 1f..25f, steps = 23)
                     FilterChip(selected = showAll, onClick = { showAll = !showAll }, label = { Text("Show all shifts") })
                     Spacer(Modifier.height(8.dp))
                 }
                 Cipher.VIGENERE, Cipher.XOR -> {
                     MonoTextField(key, { key = it }, "Key", minLines = 1, maxLines = 1)
                     Spacer(Modifier.height(8.dp))
-                    ModeSelector(listOf("Encrypt", "Decrypt"), if (decrypt) 1 else 0, { decrypt = it == 1 })
+                    SegmentedRow(listOf(false, true), decrypt, { decrypt = it }) { if (it) "Decrypt" else "Encrypt" }
                     Spacer(Modifier.height(16.dp))
                 }
                 else -> Unit
             }
 
-            if (cipher == Cipher.XOR) {
-                val result = remember(input, key, decrypt) {
-                    runCatching {
-                        when {
-                            input.isEmpty() -> ByteArray(0)
-                            key.isEmpty() -> throw IllegalArgumentException("Enter a key to XOR with.")
-                            decrypt -> xorBytes(hexDecodeBytes(input), key.toByteArray())
-                            else -> xorBytes(input.toByteArray(), key.toByteArray())
-                        }
+            val result = rememberConversion(input, listOf(cipher, decrypt), live = shift to key) { text ->
+                when (cipher) {
+                    Cipher.CAESAR -> Conversion(rotN(text, shift.toInt()))
+                    Cipher.ROT47 -> Conversion(rot47(text))
+                    Cipher.ROT18 -> Conversion(rot18(text))
+                    Cipher.ATBASH -> Conversion(atbash(text))
+                    Cipher.VIGENERE -> Conversion(requireNotNull(vigenere(text, key, decrypt)) { "Enter a key that contains letters A-Z." })
+                    Cipher.XOR -> {
+                        require(key.isNotEmpty()) { "Enter a key to XOR with." }
+                        if (decrypt) conversionOf(xorBytes(hexDecodeBytes(text), key.toByteArray()))
+                        else Conversion(xorBytes(text.toByteArray(), key.toByteArray()).toHex())
                     }
                 }
-                result.fold(
-                    onSuccess = { bytes ->
-                        if (decrypt) BytesOutput(bytes, "Decrypted")
-                        else OutputPanel(bytes.joinToString("") { "%02x".format(it) }, label = "Encrypted (hex)")
-                    },
-                    onFailure = { ErrorText(it.message ?: "Could not XOR this input.") }
+            }
+            val bytes = result?.bytes
+            when {
+                result?.error != null -> ErrorText(result.error)
+                bytes != null -> BinaryOutput(bytes)
+                else -> OutputPanel(
+                    result?.text.orEmpty(),
+                    label = when {
+                        cipher == Cipher.XOR && !decrypt -> "Encrypted (hex)"
+                        (cipher == Cipher.XOR || cipher == Cipher.VIGENERE) && decrypt -> "Decrypted"
+                        else -> "Result"
+                    }
                 )
-            } else {
-                val output = remember(input, cipher, shift, key, decrypt) {
-                    when (cipher) {
-                        Cipher.CAESAR -> rotN(input, shift.toInt())
-                        Cipher.ROT47 -> rot47(input)
-                        Cipher.ROT18 -> rot18(input)
-                        Cipher.ATBASH -> atbash(input)
-                        Cipher.VIGENERE -> vigenere(input, key, decrypt)
-                        Cipher.XOR -> ""
-                    }
-                }
-                if (output == null) ErrorText("Enter a key that contains letters A-Z.")
-                else OutputPanel(output, label = if (cipher == Cipher.VIGENERE && decrypt) "Decrypted" else "Result")
+            }
 
-                if (cipher == Cipher.CAESAR && showAll && input.isNotEmpty()) {
-                    val shifts = remember(input) { allShifts(input.take(SHIFTS_PREVIEW_CHARS)) }
-                    Spacer(Modifier.height(16.dp))
-                    Text("All shifts, most English-like first", style = MaterialTheme.typography.titleSmall)
-                    Spacer(Modifier.height(8.dp))
-                    ValueSlab(shifts.map { (s, text) -> "ROT$s" to text })
+            if (cipher == Cipher.CAESAR && showAll && input.isNotEmpty()) {
+                val shifts by produceState(emptyList<Pair<Int, String>>(), input) {
+                    if (value.isNotEmpty()) delay(150)
+                    value = withContext(Dispatchers.Default) { allShifts(previewOf(input, SHIFTS_PREVIEW_CHARS)) }
                 }
+                Spacer(Modifier.height(16.dp))
+                Text("All shifts, most English-like first", style = MaterialTheme.typography.titleSmall)
+                if (input.length > SHIFTS_PREVIEW_CHARS) {
+                    Text(
+                        "First 2,000 characters. Copying a row copies the whole text.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                Spacer(Modifier.height(8.dp))
+                ValueSlab(shifts.map { (s, text) -> "ROT$s" to text }, copyText = { rotN(input, shifts[it].first) })
             }
         }
     }

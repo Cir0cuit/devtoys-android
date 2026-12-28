@@ -83,8 +83,15 @@ internal fun base32Decode(text: String, alphabet: String): ByteArray {
     return out.toByteArray()
 }
 
+// Both directions take quadratic time: 16 KB is quick, 100 KB runs for many seconds.
+private const val MAX_BIG_BASE_BYTES = 16 * 1024
+private const val MAX_BIG_BASE_CHARS = 26 * 1024 // 16 KB in Base36, the longer of the two
+
+private fun tooLong(alphabet: String) = "Base${alphabet.length} is meant for short data such as keys and hashes. Use up to 16 KB."
+
 /** Big-number encoding (Base58, Base36); each leading zero byte becomes one leading zero digit. */
 internal fun bigBaseEncode(bytes: ByteArray, alphabet: String): String {
+    require(bytes.size <= MAX_BIG_BASE_BYTES) { tooLong(alphabet) }
     val zeros = bytes.takeWhile { it == 0.toByte() }.size
     var n = BigInteger(1, bytes)
     val base = BigInteger.valueOf(alphabet.length.toLong())
@@ -99,6 +106,7 @@ internal fun bigBaseEncode(bytes: ByteArray, alphabet: String): String {
 }
 
 internal fun bigBaseDecode(text: String, alphabet: String): ByteArray {
+    require(text.length <= MAX_BIG_BASE_CHARS) { tooLong(alphabet) }
     val base = BigInteger.valueOf(alphabet.length.toLong())
     var n = BigInteger.ZERO
     for (c in text) {
@@ -175,7 +183,7 @@ class BaseNTool : Tool {
         var codec by rememberSaveable { mutableStateOf(BaseN.BASE32) }
         ToolScaffold(descriptor.title, modifier = modifier) {
             EncodeDecodePane(
-                encode = { s -> runCatching { codec.encode(s.toByteArray()) }.getOrElse { "Error: ${it.message}" } },
+                encode = { codec.encode(it.toByteArray()) },
                 decodeBytes = { codec.decode(it) },
                 optionsKey = codec,
                 options = {

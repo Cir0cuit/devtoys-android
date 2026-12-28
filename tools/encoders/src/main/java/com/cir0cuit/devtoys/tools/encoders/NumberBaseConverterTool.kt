@@ -1,6 +1,8 @@
 package com.cir0cuit.devtoys.tools.encoders
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -22,11 +24,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.ui.MonoTextField
+import com.cir0cuit.devtoys.core.ui.SegmentedRow
 import com.cir0cuit.devtoys.core.ui.SelectField
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.rememberText
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
 import com.cir0cuit.devtoys.tools.base.ToolDescriptor
@@ -82,10 +87,10 @@ class NumberBaseConverterTool : Tool {
         keywords = listOf("base", "converter", "binary", "hex", "two's complement", "signed", "endian", "radix")
     )
 
-    @OptIn(ExperimentalMaterial3Api::class) // FilterChip
+    @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class) // FilterChip, FlowRow
     @Composable
     override fun Content(modifier: Modifier) {
-        var input by rememberSaveable { mutableStateOf("42") }
+        var input by rememberText("42")
         var radixIndex by rememberSaveable { mutableStateOf(0) }
         var width by rememberSaveable { mutableStateOf(0) } // 0 = any
         var otherBase by rememberSaveable { mutableStateOf("36") }
@@ -101,18 +106,18 @@ class NumberBaseConverterTool : Tool {
             Spacer(Modifier.height(16.dp))
             Text("Input base", style = MaterialTheme.typography.titleSmall)
             Spacer(Modifier.height(8.dp))
-            ModeSelector(RADIXES.map { it.first }, radixIndex, { i ->
-                // Keep the same number when switching base, so the choice only changes how it is read.
-                (pattern ?: value)?.let { input = formatRadix(it, RADIXES[i].second) }
+            SegmentedRow(RADIXES.indices.toList(), radixIndex, { i ->
+                // Keep the same number, with its sign, when switching base, so the choice only changes how it is read.
+                value?.let { input = formatRadix(it, RADIXES[i].second) }
                 radixIndex = i
-            })
+            }) { RADIXES[it].first }
             Spacer(Modifier.height(16.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 SelectField("Bit width", width, WIDTHS, { width = it }, Modifier.weight(1f), optionLabel = { if (it == 0) "Any" else "$it-bit" })
                 Spacer(Modifier.width(8.dp))
                 OutlinedTextField(
                     otherBase, { otherBase = it.filter(Char::isDigit).take(2) },
-                    label = { Text("Other base") },
+                    label = { Text("Other base", maxLines = 1, overflow = TextOverflow.Ellipsis) },
                     singleLine = true,
                     isError = other == null,
                     textStyle = CodeTextStyle,
@@ -121,7 +126,7 @@ class NumberBaseConverterTool : Tool {
                 )
             }
             Spacer(Modifier.height(8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(selected = group, onClick = { group = !group }, label = { Text("Group digits") })
                 FilterChip(selected = prefix, onClick = { prefix = !prefix }, label = { Text("Prefix") })
             }

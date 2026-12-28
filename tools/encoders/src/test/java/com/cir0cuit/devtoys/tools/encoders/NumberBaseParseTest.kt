@@ -106,4 +106,10 @@ class NumberBaseParseTest {
         assertEquals("78 56 34 12", byteOrder(BigInteger.valueOf(0x12345678), 32, littleEndian = true))
         assertEquals("00 01", byteOrder(BigInteger.ONE, 16, littleEndian = false))
     }
+
+    @Test
+    fun negativeNumbersKeepTheirSignThroughEveryBase() {
+        val minusOne = BigInteger.valueOf(-1)
+        for (radix in listOf(16, 2, 8, 10)) assertEquals(minusOne, parseBig(formatRadix(minusOne, radix), radix))
+    }
 }

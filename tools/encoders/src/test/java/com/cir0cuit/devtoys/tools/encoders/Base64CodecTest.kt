@@ -2,6 +2,7 @@ package com.cir0cuit.devtoys.tools.encoders
 
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -71,5 +72,30 @@ class Base64CodecTest {
         assertEquals("png", detectFileType(byteArrayOf(0x89.toByte(), 0x50, 0x4E, 0x47, 0x0D))?.second)
         assertEquals("gz", detectFileType(byteArrayOf(0x1F, 0x8B.toByte(), 8))?.second)
         assertNull(detectFileType(byteArrayOf(1, 2, 3)))
+    }
+
+    @Test
+    fun ordinaryWordsAreNotTakenForEncodedText() {
+        // Both are valid Base64, but the bytes are neither text nor a known file type.
+        assertFalse(isMeaningful(base64DecodeBytes("password")))
+        assertFalse(isMeaningful(base64DecodeBytes("Hello world")))
+        assertFalse(isMeaningful(hexDecodeBytes("cafe")))
+        assertFalse(isMeaningful(base64DecodeBytes("  ")))
+        assertTrue(isMeaningful(base64DecodeBytes("SGVsbG8=")))
+        assertTrue(isMeaningful(base64DecodeBytes("iVBORw0KGgo=")))
+    }
+
+    @Test
+    fun imageBodyDropsThePrefixAndUsesTheStandardAlphabet() {
+        assertEquals("ab+/", imageBase64Body("data:image/png;base64,ab-_"))
+        assertEquals("ab+/", imageBase64Body("ab+/"))
+    }
+
+    @Test
+    fun exifOrientations() {
+        // EXIF 2.3, tag 274: 1 upright, 3 upside down, 6 needs 90 degrees clockwise, 8 needs 270; 2, 4, 5 and 7 are mirrored.
+        assertEquals(listOf(0, 0, 180, 180, 90, 90, 270, 270), (1..8).map { exifTransform(it).first })
+        assertEquals(listOf(2, 4, 5, 7), (1..8).filter { exifTransform(it).second })
+        assertEquals(0 to false, exifTransform(0))
     }
 }

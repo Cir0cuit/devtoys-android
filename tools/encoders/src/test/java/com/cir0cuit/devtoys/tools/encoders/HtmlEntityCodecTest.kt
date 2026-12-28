@@ -114,4 +114,13 @@ class HtmlEntityCodecTest {
         assertEquals("€", decode("&#128;"))
         assertEquals("’", decode("&#x92;"))
     }
+
+    @Test
+    fun prefersTheHtml4NameWhenThereAreSeveral() {
+        // HTML 4.01, section 24
+        assertEquals("it&rsquo;s &ldquo;5 &plusmn; &frac12; &Aring;&rdquo; &hellip;", encode("it’s “5 ± ½ Å” …"))
+        assertEquals("&bull; &le; &ge; &larr; &rarr; &hearts;", encode("• ≤ ≥ ← → ♥"))
+        // HTML 4 used lang for U+2329, HTML5 uses it for U+27E8.
+        assertEquals("&#9001;", encode("\u2329"))
+    }
 }

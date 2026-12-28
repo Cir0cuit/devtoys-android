@@ -20,13 +20,34 @@ internal fun utf8OrNull(bytes: ByteArray): String? =
         null
     }
 
+/** Whether decoded [bytes] make sense, so that the text they came from was really encoded and not an ordinary word. */
+internal fun isMeaningful(bytes: ByteArray): Boolean =
+    bytes.isNotEmpty() && (utf8OrNull(bytes) != null || detectFileType(bytes) != null)
+
+private fun hexDigits(upper: Boolean) = if (upper) "0123456789ABCDEF" else "0123456789abcdef"
+
+/** Two hex digits per byte. A table, because String.format takes seconds on large data. */
+internal fun ByteArray.toHex(upper: Boolean = false, separator: String = "", prefix: String = ""): String {
+    val bytes = this
+    val digits = hexDigits(upper)
+    return buildString(bytes.size * (2 + separator.length + prefix.length)) {
+        for (i in bytes.indices) {
+            if (i > 0) append(separator)
+            val b = bytes[i].toInt()
+            append(prefix).append(digits[(b shr 4) and 15]).append(digits[b and 15])
+        }
+    }
+}
+
 /** `hexdump -C` style lines: offset, 16 hex bytes, printable ASCII. */
-internal fun hexDump(bytes: ByteArray): String = buildString {
+internal fun hexDump(bytes: ByteArray, upper: Boolean = false): String = buildString {
+    val digits = hexDigits(upper)
     for (offset in bytes.indices step 16) {
         val row = bytes.copyOfRange(offset, minOf(offset + 16, bytes.size))
         append("%08x  ".format(offset))
         for (i in 0 until 16) {
-            append(if (i < row.size) "%02x ".format(row[i]) else "   ")
+            if (i < row.size) append(digits[(row[i].toInt() shr 4) and 15]).append(digits[row[i].toInt() and 15]).append(' ')
+            else append("   ")
             if (i == 7) append(' ')
         }
         append(" |")

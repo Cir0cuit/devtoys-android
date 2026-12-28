@@ -1,14 +1,12 @@
 package com.cir0cuit.devtoys.tools.encoders
 
-import com.cir0cuit.devtoys.tools.base.OnSharedImage
-import com.cir0cuit.devtoys.tools.base.ShareKind
-import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Context
-import android.content.ContextWrapper
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Matrix
+import android.media.ExifInterface
 import android.net.Uri
 import android.util.Base64
 import android.widget.Toast
@@ -27,7 +25,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.ContentPaste
 import androidx.compose.material.icons.filled.Image
@@ -38,6 +35,7 @@ import androidx.compose.material.icons.filled.Upload
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
@@ -65,13 +63,25 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.designsystem.LocalSlabColor
+import com.cir0cuit.devtoys.core.ui.FitText
 import com.cir0cuit.devtoys.core.ui.MonoTextField
+import com.cir0cuit.devtoys.core.ui.SegmentedRow
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.findActivity
+import com.cir0cuit.devtoys.core.ui.readTextFile
+import com.cir0cuit.devtoys.core.ui.rememberFileSaver
+import com.cir0cuit.devtoys.core.ui.rememberText
+import com.cir0cuit.devtoys.tools.base.OnSharedImage
+import com.cir0cuit.devtoys.tools.base.ShareKind
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
 import com.cir0cuit.devtoys.tools.base.ToolDescriptor
+import java.io.ByteArrayInputStream
 import java.io.File
+import java.io.IOException
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -83,8 +93,10 @@ class ImageBase64ViewModel : ViewModel() {
     var encodeBitmap by mutableStateOf<Bitmap?>(null)
     var encodeOutputBase64 by mutableStateOf("")
     var encodeErrorMessage by mutableStateOf("")
+    var isLoading by mutableStateOf(false)
+        private set
+    private var loading: Job? = null
 
-    var decodeBase64String by mutableStateOf("")
     var decodedBase64String: String? = null
     var decodeBitmap by mutableStateOf<Bitmap?>(null)
     var decodePreview by mutableStateOf<Bitmap?>(null)
@@ -97,23 +109,47 @@ class ImageBase64ViewModel : ViewModel() {
         encodeBitmap = null
         encodeOutputBase64 = ""
         encodeErrorMessage = ""
-        decodeBase64String = ""
+        isLoading = false
         decodedBase64String = null
         decodeBitmap = null
         decodePreview = null
         decodeErrorMessage = ""
     }
+
+    /** Loads [uri] in place of the current image; a load that is still running is dropped, so it cannot replace a newer one. */
+    fun loadImage(context: Context, uri: Uri, addPrefix: Boolean) {
+        val resolver = context.applicationContext.contentResolver
+        loading?.cancel()
+        isLoading = true
+        loading = viewModelScope.launch {
+            val result = withContext(Dispatchers.IO) {
+                runCatching {
+                    val bytes = resolver.openInputStream(uri)?.use { s -> s.readBytes() } ?: error("the file could not be opened")
+                    val bounds = decodeBounds(bytes)
+                    val mime = resolver.getType(uri)?.takeIf { t -> t.startsWith("image/") } ?: bounds.outMimeType ?: "image/png"
+                    LoadedImage(bytes, mime, decodePreviewBitmap(bytes, bounds), encodeBase64(bytes, mime, addPrefix))
+                }
+            }
+            isLoading = false
+            result.onSuccess {
+                encodeBytes = it.bytes
+                encodeMime = it.mime
+                encodeBitmap = it.preview
+                encodeOutputBase64 = it.base64
+                encodeErrorMessage = if (it.preview == null) "This file could not be read as an image, so the output encodes its raw bytes." else ""
+            }.onFailure {
+                encodeErrorMessage = if (it is OutOfMemoryError) "This image is too large to load. Try a smaller one."
+                else "Could not load the image: ${it.message}. Try another file."
+            }
+        }
+    }
 }
 
-internal tailrec fun Context.findActivity(): Activity? = when (this) {
-    is Activity -> this
-    is ContextWrapper -> baseContext.findActivity()
-    else -> null
-}
+private class LoadedImage(val bytes: ByteArray, val mime: String, val preview: Bitmap?, val base64: String)
 
 private const val PREVIEW_MAX_SIDE = 2048
 private const val PREVIEW_MAX_CHARS = 500
-private const val EDIT_MAX_CHARS = 20_000
+private const val MAX_BASE64_FILE_BYTES = 32 * 1024 * 1024
 
 private fun encodeBase64(bytes: ByteArray, mime: String, addPrefix: Boolean): String =
     (if (addPrefix) "data:$mime;base64," else "") + Base64.encodeToString(bytes, Base64.NO_WRAP)
@@ -126,9 +162,58 @@ private fun decodePreviewBitmap(bytes: ByteArray, bounds: BitmapFactory.Options)
     var sample = 1
     while (maxOf(bounds.outWidth, bounds.outHeight) / sample > PREVIEW_MAX_SIDE) sample *= 2
     return BitmapFactory.decodeByteArray(bytes, 0, bytes.size, BitmapFactory.Options().apply { inSampleSize = sample })
+        ?.let { upright(it, bytes, bounds.outMimeType) }
 }
 
-private fun previewOf(src: Bitmap): Bitmap {
+/** Clockwise rotation in degrees, then a left-right mirror, that turn an image with this EXIF orientation (1-8) upright. */
+internal fun exifTransform(orientation: Int): Pair<Int, Boolean> = when (orientation) {
+    2 -> 0 to true
+    3 -> 180 to false
+    4 -> 180 to true
+    5 -> 90 to true
+    6 -> 90 to false
+    7 -> 270 to true
+    8 -> 270 to false
+    else -> 0 to false
+}
+
+/** Applies the EXIF orientation, which BitmapFactory ignores. Only for JPEG: other decoders may have rotated the image already. */
+private fun upright(bitmap: Bitmap, bytes: ByteArray, mime: String?): Bitmap {
+    if (mime != "image/jpeg") return bitmap
+    val orientation = try {
+        ExifInterface(ByteArrayInputStream(bytes)).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)
+    } catch (e: IOException) {
+        return bitmap
+    }
+    val (degrees, mirror) = exifTransform(orientation)
+    if (degrees == 0 && !mirror) return bitmap
+    val matrix = Matrix().apply {
+        setRotate(degrees.toFloat())
+        if (mirror) postScale(-1f, 1f)
+    }
+    return Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, matrix, true)
+}
+
+/** The Base64 after an optional data URI prefix, in the standard alphabet. The Android decoder skips anything else without an error. */
+internal fun imageBase64Body(text: String): String = text.substringAfter(",").replace('-', '+').replace('_', '/')
+
+/** Writes the bitmap to [file] as a PNG. It is never held in memory, because a large photo can exceed the heap. Call off the main thread. */
+private fun writePng(bitmap: Bitmap, file: File) {
+    if (!file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }) {
+        file.delete()
+        throw IOException("The PNG could not be written")
+    }
+}
+
+/** Copies [file] to a document the user picked. Call off the main thread. */
+private fun copyToUri(context: Context, file: File, uri: Uri) {
+    val resolver = context.contentResolver
+    // Plain "w" does not cut off the rest of a longer existing file since Android 10; some providers reject "wt".
+    val out = runCatching { resolver.openOutputStream(uri, "wt") }.getOrNull() ?: resolver.openOutputStream(uri) ?: throw IOException()
+    out.use { target -> file.inputStream().use { it.copyTo(target) } }
+}
+
+private fun scaledPreview(src: Bitmap): Bitmap {
     val longest = maxOf(src.width, src.height)
     if (longest <= PREVIEW_MAX_SIDE) return src
     val scale = PREVIEW_MAX_SIDE.toFloat() / longest
@@ -136,11 +221,11 @@ private fun previewOf(src: Bitmap): Bitmap {
 }
 
 @Composable
-private fun IconTextButton(icon: ImageVector, text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    FilledTonalButton(onClick = onClick, modifier = modifier) {
+private fun IconTextButton(icon: ImageVector, text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
+    FilledTonalButton(onClick = onClick, modifier = modifier, enabled = enabled) {
         Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(8.dp))
-        Text(text, maxLines = 1)
+        FitText(text)
     }
 }
 
@@ -189,9 +274,7 @@ class ImageBase64Tool : Tool {
     override fun Content(modifier: Modifier) {
         var isEncodeMode by rememberSaveable { mutableStateOf(true) }
         val vm: ImageBase64ViewModel = viewModel()
-        // The view model is cleared when the tool closes; this capped saved copy brings typed Base64 back on reopen.
-        var savedDecodeInput by rememberSaveableText()
-        val setDecodeInput: (String) -> Unit = { vm.decodeBase64String = it; savedDecodeInput = it }
+        var decodeInput by rememberText()
 
         var addPrefix by rememberSaveable { mutableStateOf(true) }
         val context = LocalContext.current
@@ -204,29 +287,7 @@ class ImageBase64Tool : Tool {
         }
 
         val scope = rememberCoroutineScope()
-        val loadImage: (Uri) -> Unit = { uri ->
-            val resolver = context.applicationContext.contentResolver
-            vm.viewModelScope.launch(Dispatchers.IO) {
-                try {
-                    val bytes = resolver.openInputStream(uri)?.use { s -> s.readBytes() } ?: error("the file could not be opened")
-                    val bounds = decodeBounds(bytes)
-                    val mime = resolver.getType(uri)?.takeIf { t -> t.startsWith("image/") } ?: bounds.outMimeType ?: "image/png"
-                    val preview = decodePreviewBitmap(bytes, bounds)
-                    val encoded = encodeBase64(bytes, mime, addPrefix)
-                    withContext(Dispatchers.Main) {
-                        vm.encodeBytes = bytes
-                        vm.encodeMime = mime
-                        vm.encodeBitmap = preview
-                        vm.encodeOutputBase64 = encoded
-                        vm.encodeErrorMessage = if (preview == null) "This file could not be read as an image, so the output encodes its raw bytes." else ""
-                    }
-                } catch (e: Throwable) {
-                    withContext(Dispatchers.Main) {
-                        vm.encodeErrorMessage = "Could not load the image: ${e.message}. Try another file."
-                    }
-                }
-            }
-        }
+        val loadImage: (Uri) -> Unit = { vm.loadImage(context, it, addPrefix) }
         OnSharedImage { isEncodeMode = true; loadImage(it) }
         // System photo picker; falls back to the document picker where it is unavailable.
         val imagePicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri: Uri? -> uri?.let(loadImage) }
@@ -237,113 +298,114 @@ class ImageBase64Tool : Tool {
         }
         val takePicture = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { saved -> if (saved) loadImage(cameraUri) }
 
-        // Re-encode if addPrefix changes
-        LaunchedEffect(addPrefix) {
+        // Re-encode when the prefix setting no longer matches the output, also after it changed during a load.
+        LaunchedEffect(addPrefix, vm.encodeBytes) {
             val bytes = vm.encodeBytes ?: return@LaunchedEffect
             if (vm.encodeOutputBase64.startsWith("data:") == addPrefix) return@LaunchedEffect
             val mime = vm.encodeMime
             vm.encodeOutputBase64 = withContext(Dispatchers.Default) { encodeBase64(bytes, mime, addPrefix) }
         }
 
-        val saveLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("image/png")) { uri: Uri? ->
-            uri?.let {
-                scope.launch(Dispatchers.IO) {
-                    try {
-                        context.contentResolver.openOutputStream(it)?.use { out ->
-                            vm.decodeBitmap?.compress(Bitmap.CompressFormat.PNG, 100, out)
-                        }
-                    } catch (e: Throwable) {
-                        e.printStackTrace()
-                    }
-                }
-            }
-        }
-
-        val saveTextLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri: Uri? ->
-            uri?.let {
-                scope.launch(Dispatchers.IO) {
-                    try {
-                        context.contentResolver.openOutputStream(it)?.bufferedWriter()?.use { writer -> writer.write(vm.encodeOutputBase64) }
-                    } catch (e: Throwable) {
-                        e.printStackTrace()
-                    }
-                }
-            }
-        }
+        val saveText = rememberFileSaver("text/plain")
 
         val loadTextLauncher = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
             uri?.let {
-                scope.launch(Dispatchers.IO) {
-                    try {
-                        val text = context.contentResolver.openInputStream(it)?.bufferedReader()?.use { reader -> reader.readText() }.orEmpty()
-                        withContext(Dispatchers.Main) {
-                            setDecodeInput(text)
-                        }
-                    } catch (e: Throwable) {
-                        withContext(Dispatchers.Main) {
-                            vm.decodeErrorMessage = "Could not read the text file: ${e.message}"
-                        }
-                    }
+                scope.launch {
+                    withContext(Dispatchers.IO) { readTextFile(context, it, MAX_BASE64_FILE_BYTES) }
+                        .onSuccess { text -> decodeInput = text }
+                        .onFailure { e -> vm.decodeErrorMessage = "Could not read the text file: ${e.message}" }
                 }
             }
         }
 
-        val shareBitmap = {
-            vm.decodeBitmap?.let { bmp ->
-                scope.launch(Dispatchers.IO) {
-                    try {
-                        val file = File(File(context.cacheDir, "images").apply { mkdirs() }, "shared_image.png")
-                        file.outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
-                        val contentUri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
-                        val shareIntent = Intent(Intent.ACTION_SEND).apply {
-                            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                            type = "image/png"
-                            putExtra(Intent.EXTRA_STREAM, contentUri)
-                        }
-                        withContext(Dispatchers.Main) {
-                            context.startActivity(Intent.createChooser(shareIntent, "Share image"))
-                        }
-                    } catch (e: Throwable) {
-                        e.printStackTrace()
-                    }
+        // Writing a large PNG takes seconds, so the buttons show that it is under way.
+        var isExporting by remember { mutableStateOf(false) }
+        fun export(failure: String, action: suspend () -> Unit) {
+            isExporting = true
+            scope.launch {
+                try {
+                    action()
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Toast.makeText(context, failure, Toast.LENGTH_LONG).show()
+                } finally {
+                    isExporting = false
                 }
             }
         }
+        // The PNG waits in the folder of rememberFileSaver, which is emptied when the app starts afresh.
+        var pendingPng by rememberSaveable { mutableStateOf<String?>(null) }
+        val pngLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("image/png")) { uri: Uri? ->
+            val file = pendingPng?.let(::File)
+            pendingPng = null
+            if (uri == null) file?.delete()
+            else export("Could not save the file") {
+                withContext(Dispatchers.IO) {
+                    try {
+                        copyToUri(context, file ?: throw IOException(), uri)
+                    } finally {
+                        file?.delete()
+                    }
+                }
+                Toast.makeText(context, "Saved", Toast.LENGTH_SHORT).show()
+            }
+        }
+        fun saveBitmap(bitmap: Bitmap) = export("Could not save the file") {
+            pendingPng = withContext(Dispatchers.IO) {
+                File.createTempFile("save", null, File(context.cacheDir, "saves").apply { mkdirs() }).also { writePng(bitmap, it) }.path
+            }
+            launchPicker(context) { pngLauncher.launch("decoded_image.png") }
+        }
+        fun shareBitmap(bitmap: Bitmap) = export("Could not share the image") {
+            val contentUri = withContext(Dispatchers.IO) {
+                val file = File(File(context.cacheDir, "images").apply { mkdirs() }, "shared_image.png")
+                writePng(bitmap, file)
+                FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+            }
+            val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                type = "image/png"
+                putExtra(Intent.EXTRA_STREAM, contentUri)
+            }
+            context.startActivity(Intent.createChooser(shareIntent, "Share image"))
+        }
 
-        val decodeBase64String = vm.decodeBase64String.ifEmpty { savedDecodeInput }
-        LaunchedEffect(decodeBase64String) {
-            if (vm.decodedBase64String == decodeBase64String) return@LaunchedEffect
-            val result: Triple<Bitmap?, Bitmap?, String> = if (decodeBase64String.isEmpty()) {
+        LaunchedEffect(decodeInput) {
+            if (vm.decodedBase64String == decodeInput) return@LaunchedEffect
+            val result: Triple<Bitmap?, Bitmap?, String> = if (decodeInput.isEmpty()) {
                 Triple(null, null, "")
             } else {
                 // Debounce typing, but not the first decode after opening; the next keystroke restarts this effect.
                 if (vm.decodedBase64String != null) delay(250)
-                withContext(Dispatchers.IO) {
+                withContext(Dispatchers.Default) {
                     try {
-                        // substringAfter keeps the whole string when there is no data URI prefix.
-                        val decodedBytes = Base64.decode(decodeBase64String.substringAfter(","), Base64.DEFAULT)
-                        val bitmap = BitmapFactory.decodeByteArray(decodedBytes, 0, decodedBytes.size)
-                        if (bitmap != null) Triple(bitmap, previewOf(bitmap), "")
+                        val decodedBytes = Base64.decode(imageBase64Body(decodeInput), Base64.DEFAULT)
+                        val options = BitmapFactory.Options()
+                        val bitmap = BitmapFactory.decodeByteArray(decodedBytes, 0, decodedBytes.size, options)?.let { upright(it, decodedBytes, options.outMimeType) }
+                        if (bitmap != null) Triple(bitmap, scaledPreview(bitmap), "")
                         else Triple(null, null, "This Base64 is not an image this device can read. Check that it is complete.")
-                    } catch (e: Throwable) {
-                        Triple(null, null, "Could not decode this Base64. Check that it is complete, or try a smaller image.")
+                    } catch (e: Exception) {
+                        Triple(null, null, "Could not decode this Base64. Check that it is complete.")
+                    } catch (e: OutOfMemoryError) {
+                        Triple(null, null, "This image is too large for this device. Try a smaller one.")
                     }
                 }
             }
             vm.decodeBitmap = result.first
             vm.decodePreview = result.second
             vm.decodeErrorMessage = result.third
-            vm.decodedBase64String = decodeBase64String
+            vm.decodedBase64String = decodeInput
         }
 
         ToolScaffold(descriptor.title, modifier = modifier) {
-            ModeSelector(listOf("To Base64", "To image"), if (isEncodeMode) 0 else 1, { isEncodeMode = it == 0 })
+            SegmentedRow(listOf(true, false), isEncodeMode, { isEncodeMode = it }) { if (it) "To Base64" else "To image" }
             Spacer(Modifier.height(16.dp))
 
             if (isEncodeMode) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                     IconTextButton(Icons.Default.Upload, "Pick image", {
-                        imagePicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                        launchPicker(context) { imagePicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
                     }, Modifier.weight(1f))
                     IconTextButton(Icons.Default.PhotoCamera, "Take photo", {
                         try {
@@ -362,6 +424,10 @@ class ImageBase64Tool : Tool {
                     Switch(checked = addPrefix, onCheckedChange = { addPrefix = it })
                 }
                 Spacer(Modifier.height(16.dp))
+                if (vm.isLoading) {
+                    LinearProgressIndicator(Modifier.fillMaxWidth())
+                    Spacer(Modifier.height(16.dp))
+                }
                 if (vm.encodeErrorMessage.isNotEmpty()) {
                     ErrorText(vm.encodeErrorMessage)
                     Spacer(Modifier.height(16.dp))
@@ -380,21 +446,10 @@ class ImageBase64Tool : Tool {
                     Spacer(Modifier.height(16.dp))
                     val encodeOutputBase64 = vm.encodeOutputBase64
                     Base64Preview("Base64", encodeOutputBase64) {
-                        IconButton(onClick = { saveTextLauncher.launch("image_base64.txt") }) {
+                        IconButton(onClick = { saveText("image_base64.txt", encodeOutputBase64.toByteArray()) }) {
                             Icon(Icons.Default.Save, contentDescription = "Save as .txt", modifier = Modifier.size(20.dp))
                         }
-                        IconButton(onClick = {
-                            if (encodeOutputBase64.length > 500_000) {
-                                Toast.makeText(context, "Too large for the clipboard. Save it as a .txt file instead.", Toast.LENGTH_LONG).show()
-                            } else {
-                                try {
-                                    clipboard.setText(AnnotatedString(encodeOutputBase64))
-                                    Toast.makeText(context, "Copied the full Base64", Toast.LENGTH_SHORT).show()
-                                } catch (e: Exception) {
-                                    Toast.makeText(context, "Could not copy to the clipboard. Save it as a .txt file instead.", Toast.LENGTH_SHORT).show()
-                                }
-                            }
-                        }) {
+                        IconButton(onClick = { clipboard.setText(AnnotatedString(encodeOutputBase64)) }) {
                             Icon(Icons.Default.ContentCopy, contentDescription = "Copy all", modifier = Modifier.size(20.dp))
                         }
                     }
@@ -405,7 +460,7 @@ class ImageBase64Tool : Tool {
                         try {
                             val clipText = clipboard.getText()?.text
                             if (!clipText.isNullOrEmpty()) {
-                                setDecodeInput(clipText)
+                                decodeInput = clipText
                             } else {
                                 vm.decodeErrorMessage = "The clipboard has no text. Copy the Base64 first."
                             }
@@ -413,20 +468,11 @@ class ImageBase64Tool : Tool {
                             vm.decodeErrorMessage = "Could not read the clipboard. Try loading a .txt file instead."
                         }
                     }, Modifier.weight(1f))
-                    IconTextButton(Icons.Default.Upload, "Load .txt", { loadTextLauncher.launch("text/plain") }, Modifier.weight(1f))
+                    IconTextButton(Icons.Default.Upload, "Load .txt", { launchPicker(context) { loadTextLauncher.launch("text/plain") } }, Modifier.weight(1f))
                 }
                 Spacer(Modifier.height(16.dp))
 
-                // Large pasted or loaded images stay read-only: a multi-MB TextField is too slow to edit.
-                if (decodeBase64String.length <= EDIT_MAX_CHARS) {
-                    MonoTextField(decodeBase64String, setDecodeInput, "Base64 or data URI", minLines = 4, maxLines = 10)
-                } else {
-                    Base64Preview("Base64 input", decodeBase64String) {
-                        IconButton(onClick = { setDecodeInput("") }) {
-                            Icon(Icons.Default.Clear, contentDescription = "Clear input", modifier = Modifier.size(20.dp))
-                        }
-                    }
-                }
+                MonoTextField(decodeInput, { decodeInput = it }, "Base64 or data URI", minLines = 4, maxLines = 10, pasteButton = false)
                 Spacer(Modifier.height(16.dp))
 
                 if (vm.decodeErrorMessage.isNotEmpty()) {
@@ -441,9 +487,10 @@ class ImageBase64Tool : Tool {
                     Image(bitmap = decodePreview.asImageBitmap(), contentDescription = "Decoded image", modifier = Modifier.fillMaxWidth().height(200.dp))
                     Spacer(Modifier.height(16.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                        IconTextButton(Icons.Default.Save, "Save PNG", { saveLauncher.launch("decoded_image.png") }, Modifier.weight(1f))
-                        IconTextButton(Icons.Default.Share, "Share", { shareBitmap() }, Modifier.weight(1f))
+                        IconTextButton(Icons.Default.Save, "Save PNG", { saveBitmap(decodeBitmap) }, Modifier.weight(1f), enabled = !isExporting)
+                        IconTextButton(Icons.Default.Share, "Share", { shareBitmap(decodeBitmap) }, Modifier.weight(1f), enabled = !isExporting)
                     }
+                    if (isExporting) LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 8.dp))
                 }
             }
         }

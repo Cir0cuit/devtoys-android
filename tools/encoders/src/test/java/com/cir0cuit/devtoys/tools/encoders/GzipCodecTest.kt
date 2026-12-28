@@ -66,4 +66,23 @@ class GzipCodecTest {
             assertTrue(e.message!!.contains("larger than"))
         }
     }
+
+    @Test
+    fun hexWithSeparatorsAndPrefixesIsAccepted() {
+        val expected = byteArrayOf(0x1F, 0x8B.toByte(), 8, 0)
+        for (s in listOf("1f:8b:08:00", "0x1f, 0x8b, 0x08, 0x00", "\\x1f\\x8b\\x08\\x00", "{0x1f, 0x8b, 0x8, 0x0}")) {
+            assertArrayEquals(s, expected, parseBinaryText(s))
+        }
+        // '-' is URL-safe Base64 here: RFC 4648 value 62.
+        assertArrayEquals(byteArrayOf(0xFB.toByte()), parseBinaryText("-w"))
+    }
+
+    @Test
+    fun unpackedFileNames() {
+        assertEquals("app.log", unpackedName("app.log.gz", "x.txt"))
+        assertEquals("backup.tar", unpackedName("backup.TGZ", "x.txt"))
+        assertEquals("x.txt", unpackedName("file", "x.txt"))
+        assertEquals("x.txt", unpackedName(".gz", "x.txt"))
+        assertEquals("x.txt", unpackedName(null, "x.txt"))
+    }
 }

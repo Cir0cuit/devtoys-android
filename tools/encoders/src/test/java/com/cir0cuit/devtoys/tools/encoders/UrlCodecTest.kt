@@ -134,4 +134,16 @@ class UrlCodecTest {
         assertNotNull(urlDecodeWarning("off %E2%82"))
         assertNull(urlDecodeWarning("caf%C3%A9 100%25 a+b"))
     }
+
+    @Test
+    fun plusStaysAPlusOutsideTheQuery() {
+        // RFC 3986 gives '+' no special meaning; only form-encoded queries use it for a space.
+        assertEquals("C++ é", urlDecodeLiteralPlus("C++%20%C3%A9"))
+    }
+
+    @Test
+    fun textStartingWithErrorIsOrdinaryText() {
+        assertEquals("Error: timeout", urlDecodeRepeatedly("Error%3A%20timeout"))
+        assertEquals("Error: 50%", urlDecodeRepeatedly("Error%253A%252050%25"))
+    }
 }

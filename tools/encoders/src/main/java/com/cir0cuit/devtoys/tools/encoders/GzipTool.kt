@@ -1,12 +1,12 @@
 package com.cir0cuit.devtoys.tools.encoders
 
-import com.cir0cuit.devtoys.tools.base.OnSharedFile
-import com.cir0cuit.devtoys.tools.base.ShareKind
+import android.content.Context
 import android.net.Uri
 import android.provider.OpenableColumns
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -16,8 +16,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Compress
 import androidx.compose.material.icons.filled.FileOpen
-import androidx.compose.material.icons.filled.Save
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -29,20 +27,26 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.ui.MonoTextField
 import com.cir0cuit.devtoys.core.ui.OutputPanel
+import com.cir0cuit.devtoys.core.ui.SegmentedRow
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.findActivity
 import com.cir0cuit.devtoys.core.ui.rememberFileSaver
+import com.cir0cuit.devtoys.core.ui.rememberText
+import com.cir0cuit.devtoys.tools.base.OnSharedFile
+import com.cir0cuit.devtoys.tools.base.ShareKind
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
 import com.cir0cuit.devtoys.tools.base.ToolDescriptor
@@ -57,6 +61,7 @@ import java.util.zip.GZIPOutputStream
 import java.util.zip.Inflater
 import java.util.zip.InflaterInputStream
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -115,22 +120,73 @@ internal fun decompress(data: ByteArray, maxBytes: Int = MAX_ZIP_BYTES): Pair<Zi
     }
 }
 
-/** Hex when the text is only hex digits (and separators), Base64 otherwise. */
+/** Hex when the text is only hex digits, separators and byte prefixes, Base64 otherwise. A '-' is left to URL-safe Base64. */
 internal fun parseBinaryText(text: String): ByteArray {
-    val compact = text.filterNot { it.isWhitespace() }
-    return if (compact.length % 2 == 0 && compact.all { it in '0'..'9' || it in 'a'..'f' || it in 'A'..'F' }) hexDecodeBytes(compact)
+    val digits = text.replace(Regex("""0[xX]|\\x|[\s:,{}]"""), "")
+    val marked = text.any { it in ":,\\" } || text.trimStart().startsWith("0x", ignoreCase = true)
+    return if ((marked || digits.length % 2 == 0) && digits.all(::isHexDigit)) hexDecodeBytes(text)
     else base64DecodeBytes(text)
+}
+
+/** Name for the content of the opened file [packed]: app.log.gz becomes app.log and x.tgz becomes x.tar. [fallback] when it has no such ending. */
+internal fun unpackedName(packed: String?, fallback: String): String {
+    val base = packed?.substringBeforeLast('.').orEmpty()
+    return when (packed?.substringAfterLast('.', "")?.lowercase()) {
+        "gz", "gzip", "z", "zz", "deflate" -> base.ifEmpty { fallback }
+        "tgz" -> "${base.ifEmpty { "archive" }}.tar"
+        else -> fallback
+    }
 }
 
 class GzipViewModel : ViewModel() {
     /** The opened file as (name, bytes); kept out of saved state because it can be large. */
     var file by mutableStateOf<Pair<String, ByteArray>?>(null)
+        private set
+    private var loading: Job? = null
+
+    /** Opens [uri] in place of the current file; a load that is still running is dropped. */
+    fun load(context: Context, uri: Uri) {
+        val app = context.applicationContext
+        loading?.cancel()
+        loading = viewModelScope.launch {
+            withContext(Dispatchers.IO) { runCatching { read(app, uri) } }
+                .onSuccess { file = it }
+                .onFailure { Toast.makeText(app, it.message ?: "Could not open the file", Toast.LENGTH_LONG).show() }
+        }
+    }
+
+    fun close() {
+        loading?.cancel()
+        file = null
+    }
+
+    private fun read(context: Context, uri: Uri): Pair<String, ByteArray> {
+        val resolver = context.contentResolver
+        val name = resolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
+            ?.use { c -> if (c.moveToFirst()) c.getString(0) else null } ?: "file"
+        val bytes = resolver.openInputStream(uri)?.use { s ->
+            val out = ByteArrayOutputStream()
+            val buf = ByteArray(8192)
+            while (true) {
+                val n = s.read(buf)
+                if (n < 0) break
+                out.write(buf, 0, n)
+                require(out.size() <= MAX_ZIP_BYTES) { "This file is larger than 16 MB." }
+            }
+            out.toByteArray()
+        } ?: error("The file could not be opened.")
+        return name to bytes
+    }
 }
 
-private class ZipResult(val key: Any?, val error: String? = null, val inSize: Int = 0, val output: ByteArray? = null, val format: ZipFormat? = null, val text: String = "")
+/** [text] is the compressed data as Base64 or hex, or the decompressed text; null when it is too large or binary. */
+private class ZipResult(val key: Pair<String, Any?>?, val error: String? = null, val inSize: Int = 0, val output: ByteArray? = null, val format: ZipFormat? = null, val text: String? = null)
 
-private const val MAX_SHOWN_CHARS = 200_000
-private const val SYNC_INPUT_CHARS = 64 * 1024
+/** Longest Base64 or hex text made from compressed data; more does not fit on the clipboard anyway. */
+private const val MAX_ENCODED_CHARS = 1_000_000
+
+/** Small enough that even the most compressed input unpacks within a frame or two. */
+private const val SYNC_INPUT_CHARS = 2 * 1024
 
 class GzipTool : Tool {
     override val descriptor = ToolDescriptor(
@@ -148,58 +204,34 @@ class GzipTool : Tool {
     override fun Content(modifier: Modifier) {
         val vm: GzipViewModel = viewModel()
         val context = LocalContext.current
-        val scope = rememberCoroutineScope()
         var decompressMode by rememberSaveable { mutableStateOf(false) }
-        var compressInput by rememberSaveableText()
-        var decompressInput by rememberSaveableText()
+        var compressInput by rememberText()
+        var decompressInput by rememberText()
         var format by rememberSaveable { mutableStateOf(ZipFormat.GZIP) }
         var asHex by rememberSaveable { mutableStateOf(false) }
         val file = vm.file
         val save = rememberFileSaver("application/octet-stream")
 
         DisposableEffect(vm) {
-            onDispose { if (context.findActivity()?.isChangingConfigurations != true) vm.file = null }
+            onDispose { if (context.findActivity()?.isChangingConfigurations != true) vm.close() }
         }
 
-        val loadFile: (Uri) -> Unit = { uri ->
-            scope.launch {
-                val loaded = withContext(Dispatchers.IO) {
-                    runCatching {
-                        val resolver = context.contentResolver
-                        val name = resolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
-                            ?.use { c -> if (c.moveToFirst()) c.getString(0) else null } ?: "file"
-                        val bytes = resolver.openInputStream(uri)?.use { s ->
-                            val out = ByteArrayOutputStream()
-                            val buf = ByteArray(8192)
-                            while (true) {
-                                val n = s.read(buf)
-                                if (n < 0) break
-                                out.write(buf, 0, n)
-                                require(out.size() <= MAX_ZIP_BYTES) { "This file is larger than 16 MB." }
-                            }
-                            out.toByteArray()
-                        } ?: error("The file could not be opened.")
-                        name to bytes
-                    }
-                }
-                loaded.onSuccess { vm.file = it }
-                    .onFailure { Toast.makeText(context, it.message ?: "Could not open the file", Toast.LENGTH_LONG).show() }
-            }
-        }
-        val openFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? -> uri?.let(loadFile) }
-        OnSharedFile { loadFile(it.uri) }
+        val openFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? -> uri?.let { vm.load(context, it) } }
+        // Every file type this tool is registered for is compressed.
+        OnSharedFile { decompressMode = true; vm.load(context, it.uri) }
 
         val input = if (decompressMode) decompressInput else compressInput
-        val key = listOf(decompressMode, input, file, format, asHex)
+        val settings = listOf(decompressMode, file, format, asHex)
+        val key = input to settings
         fun compute(): ZipResult = try {
             if (decompressMode) {
                 val data = file?.second ?: parseBinaryText(input)
                 val (detected, out) = decompress(data)
-                ZipResult(key, inSize = data.size, output = out, format = detected)
+                ZipResult(key, inSize = data.size, output = out, format = detected, text = utf8OrNull(out))
             } else {
                 val data = file?.second ?: input.toByteArray()
                 val out = compress(data, format)
-                val text = if (out.size * 2 > MAX_SHOWN_CHARS) "" else if (asHex) out.joinToString("") { "%02x".format(it) } else java.util.Base64.getEncoder().encodeToString(out)
+                val text = if (out.size * 2 > MAX_ENCODED_CHARS) null else if (asHex) out.toHex() else java.util.Base64.getEncoder().encodeToString(out)
                 ZipResult(key, inSize = data.size, output = out, format = format, text = text)
             }
         } catch (e: IllegalArgumentException) {
@@ -216,20 +248,24 @@ class GzipTool : Tool {
             if (value.key != null) delay(250) // debounce typing, not the first run after opening; a newer key cancels this run
             value = withContext(Dispatchers.Default) { compute() }
         }
-        val current = result.takeIf { it.key == key }
+        // The previous result stays up while only the text changes.
+        val current = result.takeIf { it.key?.second == settings && (file != null || input.isNotEmpty()) }
 
         ToolScaffold(descriptor.title, modifier = modifier) {
-            ModeSelector(listOf("Compress", "Decompress"), if (decompressMode) 1 else 0, { decompressMode = it == 1 })
+            SegmentedRow(listOf(false, true), decompressMode, { new ->
+                // Carry text pasted under the wrong direction over, so it does not look lost.
+                if (new && decompressInput.isEmpty()) decompressInput = compressInput
+                if (!new && compressInput.isEmpty()) compressInput = decompressInput
+                decompressMode = new
+            }) { if (it) "Decompress" else "Compress" }
             Spacer(Modifier.height(16.dp))
             if (file != null) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        "${file.first} · ${formatSize(file.second.size)}",
-                        style = CodeTextStyle,
-                        maxLines = 1,
-                        modifier = Modifier.weight(1f)
-                    )
-                    IconButton(onClick = { vm.file = null }) { Icon(Icons.Default.Clear, contentDescription = "Close file") }
+                    Column(Modifier.weight(1f)) {
+                        Text(file.first, style = CodeTextStyle, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        Text(formatSize(file.second.size), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    IconButton(onClick = { vm.close() }) { Icon(Icons.Default.Clear, contentDescription = "Close file") }
                 }
             } else {
                 MonoTextField(
@@ -239,7 +275,7 @@ class GzipTool : Tool {
                     minLines = 5
                 )
                 Spacer(Modifier.height(8.dp))
-                OutlinedButton(onClick = { openFile.launch(arrayOf("*/*")) }) {
+                OutlinedButton(onClick = { launchPicker(context) { openFile.launch(arrayOf("*/*")) } }) {
                     Icon(Icons.Default.FileOpen, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
                     Text("Open file")
@@ -247,9 +283,9 @@ class GzipTool : Tool {
             }
             Spacer(Modifier.height(16.dp))
             if (!decompressMode) {
-                ModeSelector(ZipFormat.entries.map { it.label }, format.ordinal, { format = ZipFormat.entries[it] })
+                SegmentedRow(ZipFormat.entries, format, { format = it }) { it.label }
                 Spacer(Modifier.height(8.dp))
-                ModeSelector(listOf("Base64", "Hex"), if (asHex) 1 else 0, { asHex = it == 1 })
+                SegmentedRow(listOf(false, true), asHex, { asHex = it }) { if (it) "Hex" else "Base64" }
                 Spacer(Modifier.height(16.dp))
             }
 
@@ -266,19 +302,15 @@ class GzipTool : Tool {
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.weight(1f)
                         )
-                        if (!decompressMode) {
-                            FilledTonalButton(onClick = { save("compressed.${format.extension}", output) }) {
-                                Icon(Icons.Default.Save, contentDescription = null, modifier = Modifier.size(18.dp))
-                                Spacer(Modifier.width(8.dp))
-                                Text("Save", maxLines = 1)
-                            }
-                        }
+                        // Binary content has its own button, next to its detected type.
+                        if (!decompressMode) SaveButton { save("compressed.${format.extension}", output) }
+                        else if (current.text != null) SaveButton { save(unpackedName(file?.first, "decompressed.txt"), output) }
                     }
                     Spacer(Modifier.height(8.dp))
-                    if (decompressMode) {
-                        BytesOutput(output, "Decompressed")
-                    } else if (current.text.isNotEmpty()) {
-                        OutputPanel(current.text, label = if (asHex) "Compressed (hex)" else "Compressed (Base64)")
+                    if (current.text != null) {
+                        OutputPanel(current.text, label = if (decompressMode) "Decompressed" else if (asHex) "Compressed (hex)" else "Compressed (Base64)")
+                    } else if (decompressMode) {
+                        BinaryOutput(output, fileName = file?.first?.let { name -> unpackedName(name, "").ifEmpty { null } }, save = save)
                     } else {
                         Text("Too large to show here. Save it as a file instead.", style = MaterialTheme.typography.bodyMedium)
                     }
