@@ -1,7 +1,9 @@
 package com.cir0cuit.devtoys.data
 
 import android.content.Context
+import android.util.Log
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
+import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
@@ -45,6 +47,15 @@ class SettingsRepository @Inject constructor(
     private val prefs: Flow<Preferences> = context.dataStore.data
         .catch { e -> if (e is IOException) emit(emptyPreferences()) else throw e }
 
+    /** Stores a change. When storage fails, for example because it is full, the change is skipped instead of crashing the app. */
+    private suspend fun save(change: (MutablePreferences) -> Unit) {
+        try {
+            context.dataStore.edit { change(it) }
+        } catch (e: IOException) {
+            Log.w("SettingsRepository", "Setting not saved", e)
+        }
+    }
+
     val isLoaded: StateFlow<Boolean> = prefs.map { true }
         .stateIn(scope, SharingStarted.Eagerly, false)
 
@@ -52,34 +63,34 @@ class SettingsRepository @Inject constructor(
         .stateIn(scope, SharingStarted.Eagerly, 0)
 
     suspend fun setThemeMode(mode: Int) {
-        context.dataStore.edit { it[THEME_MODE_KEY] = mode }
+        save { it[THEME_MODE_KEY] = mode }
     }
 
     val amoledMode: StateFlow<Boolean> = prefs.map { it[AMOLED_MODE_KEY] ?: false }
         .stateIn(scope, SharingStarted.Eagerly, false)
         
-    suspend fun setAmoledMode(enabled: Boolean) { context.dataStore.edit { it[AMOLED_MODE_KEY] = enabled } }
+    suspend fun setAmoledMode(enabled: Boolean) { save { it[AMOLED_MODE_KEY] = enabled } }
     
     val highContrast: StateFlow<Boolean> = prefs.map { it[HIGH_CONTRAST_KEY] ?: false }
         .stateIn(scope, SharingStarted.Eagerly, false)
         
-    suspend fun setHighContrast(enabled: Boolean) { context.dataStore.edit { it[HIGH_CONTRAST_KEY] = enabled } }
+    suspend fun setHighContrast(enabled: Boolean) { save { it[HIGH_CONTRAST_KEY] = enabled } }
 
     val hideStatusBar: StateFlow<Boolean> = prefs.map { it[HIDE_STATUS_BAR_KEY] ?: false }
         .stateIn(scope, SharingStarted.Eagerly, false)
 
-    suspend fun setHideStatusBar(enabled: Boolean) { context.dataStore.edit { it[HIDE_STATUS_BAR_KEY] = enabled } }
+    suspend fun setHideStatusBar(enabled: Boolean) { save { it[HIDE_STATUS_BAR_KEY] = enabled } }
     
     val accentColor: StateFlow<Int> = prefs.map { it[ACCENT_COLOR_KEY] ?: 0 }
         .stateIn(scope, SharingStarted.Eagerly, 0)
         
-    suspend fun setAccentColor(color: Int) { context.dataStore.edit { it[ACCENT_COLOR_KEY] = color } }
+    suspend fun setAccentColor(color: Int) { save { it[ACCENT_COLOR_KEY] = color } }
 
     val favoriteTools: StateFlow<Set<String>> = prefs.map { it[FAVORITES_KEY] ?: emptySet() }
         .stateIn(scope, SharingStarted.Eagerly, emptySet())
 
     suspend fun toggleFavorite(toolId: String) {
-        context.dataStore.edit { prefs ->
+        save { prefs ->
             val current = prefs[FAVORITES_KEY] ?: emptySet()
             val newSet = if (current.contains(toolId)) current - toolId else current + toolId
             prefs[FAVORITES_KEY] = newSet
@@ -91,7 +102,7 @@ class SettingsRepository @Inject constructor(
         .stateIn(scope, SharingStarted.Eagerly, emptyList())
 
     suspend fun addRecent(toolId: String) {
-        context.dataStore.edit { prefs ->
+        save { prefs ->
             val current = prefs[RECENTS_KEY]?.split(',')?.filter { it.isNotEmpty() } ?: emptyList()
             prefs[RECENTS_KEY] = (listOf(toolId) + (current - toolId)).take(MAX_RECENTS).joinToString(",")
         }

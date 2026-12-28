@@ -15,6 +15,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
@@ -101,7 +103,7 @@ private val baseLight = lightColorScheme(
     outline = Steel.lightOutline, outlineVariant = Color(0xFFDDE1E5),
 )
 
-/** Accent presets in Settings order; index 0 is dynamic color (system default). */
+/** Accent presets in Settings order; index 0 is dynamic color (system default). The theme shows them darker or lighter where text needs it. */
 val AccentPresets: List<Pair<String, Color>> = listOf(
     "Dynamic" to Color.Unspecified,
     "Blue" to Color(0xFF2F7DE1),
@@ -130,6 +132,58 @@ private fun ColorScheme.withAccent(accent: Color, dark: Boolean): ColorScheme {
     )
 }
 
+/** WCAG contrast ratio of two opaque colors, from 1 to 21. */
+private fun contrast(a: Color, b: Color): Float {
+    val x = a.luminance() + 0.05f
+    val y = b.luminance() + 0.05f
+    return maxOf(x, y) / minOf(x, y)
+}
+
+/** Moves the accent roles toward black (light theme) or white (dark theme) just far enough to be read as text and as a button. */
+private fun ColorScheme.readableAccents(dark: Boolean, ratio: Float): ColorScheme {
+    val end = if (dark) Color.White else Color.Black
+    // The neutral surface closest to the accents; the page and the cards contrast more.
+    fun readable(accent: Color) =
+        (0..50).asSequence().map { lerp(accent, end, it / 50f) }.firstOrNull { contrast(it, surfaceContainerHigh) >= ratio } ?: end
+    fun inkOn(accent: Color, ink: Color) =
+        if (contrast(accent, ink) >= ratio) ink else maxOf(Color.Black, Color.White, compareBy { contrast(accent, it) })
+    val p = readable(primary)
+    val s = readable(secondary)
+    val t = readable(tertiary)
+    return copy(
+        primary = p, onPrimary = inkOn(p, onPrimary),
+        secondary = s, onSecondary = inkOn(s, onSecondary),
+        tertiary = t, onTertiary = inkOn(t, onTertiary),
+    )
+}
+
+/** The final colors for [base], whose accent roles come from the wallpaper or from a preset. */
+internal fun adjustScheme(base: ColorScheme, dark: Boolean, amoled: Boolean, highContrast: Boolean): ColorScheme {
+    var scheme = base
+    if (dark && amoled) {
+        scheme = scheme.copy(
+            background = Color.Black, surface = Color.Black,
+            surfaceContainerLow = Color(0xFF0B0C0E), surfaceContainer = Color(0xFF0B0C0E),
+            surfaceContainerLowest = Color(0xFF070809),
+        )
+    }
+    if (highContrast) {
+        val ink = if (dark) Color.White else Color.Black
+        scheme = scheme.copy(
+            onBackground = ink, onSurface = ink, onSurfaceVariant = ink,
+            outline = ink, outlineVariant = if (dark) Color.LightGray else Color.DarkGray,
+        )
+    }
+    // Without its own value surfaceTint is Material's purple, which colors every elevated surface.
+    return scheme.readableAccents(dark, if (highContrast) 7f else 4.5f).copy(surfaceTint = scheme.surface)
+}
+
+/** Steel neutrals with the accent roles of preset [accent], or of Material's default for index 0. */
+internal fun presetScheme(accent: Int, dark: Boolean): ColorScheme {
+    val base = if (dark) baseDark else baseLight
+    return if (accent in 1 until AccentPresets.size) base.withAccent(AccentPresets[accent].second, dark) else base
+}
+
 @Composable
 fun DevToysTheme(
     darkTheme: Boolean,
@@ -139,38 +193,21 @@ fun DevToysTheme(
     content: @Composable () -> Unit,
 ) {
     val context = LocalContext.current
-    var scheme = when {
-        accent == 0 && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val dynamic = if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-            val base = if (darkTheme) baseDark else baseLight
-            // Keep the steel neutrals; take only the accent roles from the wallpaper.
-            base.copy(
-                primary = dynamic.primary, onPrimary = dynamic.onPrimary,
-                primaryContainer = dynamic.primaryContainer, onPrimaryContainer = dynamic.onPrimaryContainer,
-                secondary = dynamic.secondary, onSecondary = dynamic.onSecondary,
-                secondaryContainer = dynamic.secondaryContainer, onSecondaryContainer = dynamic.onSecondaryContainer,
-                tertiary = dynamic.tertiary, onTertiary = dynamic.onTertiary,
-                tertiaryContainer = dynamic.tertiaryContainer, onTertiaryContainer = dynamic.onTertiaryContainer,
-            )
-        }
-        accent in 1 until AccentPresets.size ->
-            (if (darkTheme) baseDark else baseLight).withAccent(AccentPresets[accent].second, darkTheme)
-        else -> if (darkTheme) baseDark else baseLight
-    }
-    if (darkTheme && amoled) {
-        scheme = scheme.copy(
-            background = Color.Black, surface = Color.Black,
-            surfaceContainerLow = Color(0xFF0B0C0E), surfaceContainer = Color(0xFF0B0C0E),
-            surfaceContainerLowest = Color(0xFF070809),
+    val base = if (accent == 0 && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        val dynamic = if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+        // Keep the steel neutrals; take only the accent roles from the wallpaper.
+        (if (darkTheme) baseDark else baseLight).copy(
+            primary = dynamic.primary, onPrimary = dynamic.onPrimary,
+            primaryContainer = dynamic.primaryContainer, onPrimaryContainer = dynamic.onPrimaryContainer,
+            secondary = dynamic.secondary, onSecondary = dynamic.onSecondary,
+            secondaryContainer = dynamic.secondaryContainer, onSecondaryContainer = dynamic.onSecondaryContainer,
+            tertiary = dynamic.tertiary, onTertiary = dynamic.onTertiary,
+            tertiaryContainer = dynamic.tertiaryContainer, onTertiaryContainer = dynamic.onTertiaryContainer,
         )
+    } else {
+        presetScheme(accent, darkTheme)
     }
-    if (highContrast) {
-        val ink = if (darkTheme) Color.White else Color.Black
-        scheme = scheme.copy(
-            onBackground = ink, onSurface = ink, onSurfaceVariant = ink,
-            outline = ink, outlineVariant = if (darkTheme) Color.LightGray else Color.DarkGray,
-        )
-    }
+    val scheme = adjustScheme(base, darkTheme, amoled, highContrast)
     val slab = if (darkTheme) scheme.surfaceContainerLowest else scheme.surfaceContainerHigh
 
     CompositionLocalProvider(LocalSlabColor provides slab) {

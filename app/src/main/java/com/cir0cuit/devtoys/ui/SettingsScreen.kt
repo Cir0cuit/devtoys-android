@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -14,10 +15,13 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
@@ -38,9 +42,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -52,6 +53,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -68,6 +70,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.cir0cuit.devtoys.core.designsystem.AccentPresets
+import com.cir0cuit.devtoys.core.ui.FitText
+import com.cir0cuit.devtoys.core.ui.ScreenInsets
+import com.cir0cuit.devtoys.core.ui.SegmentedRow
 import com.cir0cuit.devtoys.data.SettingsRepository
 import com.mikepenz.aboutlibraries.ui.compose.m3.LibrariesContainer
 import kotlinx.coroutines.launch
@@ -80,10 +85,18 @@ private fun openUrl(context: Context, url: String) {
     }
 }
 
+/** Full-screen pages opened from the About section. */
+private enum class AboutPage(val title: String) {
+    LIBRARIES("Open source licenses"),
+    LICENSE("License (Apache 2.0)"),
+    PRIVACY("Privacy policy")
+}
+
 @Composable
 fun SettingsScreen(
     settingsRepository: SettingsRepository,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    scrollState: ScrollState = rememberScrollState()
 ) {
     val themeMode by settingsRepository.themeMode.collectAsState()
     val accentColor by settingsRepository.accentColor.collectAsState()
@@ -102,29 +115,28 @@ fun SettingsScreen(
         runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull()
     }
 
-    var showLicenses by remember { mutableStateOf(false) }
-    var displayedLegalText by remember { mutableStateOf<Pair<String, String>?>(null) }
-
-    displayedLegalText?.let { (legalTitle, legalBody) ->
-        FullScreenDialog(title = legalTitle, onClose = { displayedLegalText = null }) {
-            SelectionContainer(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
-                    .padding(16.dp)
-            ) {
-                Text(text = legalBody, style = MaterialTheme.typography.bodyMedium)
+    var openPage by rememberSaveable { mutableStateOf<AboutPage?>(null) }
+    openPage?.let { page ->
+        FullScreenDialog(title = page.title, onClose = { openPage = null }) {
+            if (page == AboutPage.LIBRARIES) {
+                LibrariesContainer(modifier = Modifier.fillMaxSize())
+            } else {
+                SelectionContainer(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .verticalScroll(rememberScrollState())
+                        .padding(16.dp)
+                ) {
+                    Text(
+                        text = if (page == AboutPage.LICENSE) LegalTexts.LICENSE else LegalTexts.PRIVACY_POLICY,
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                }
             }
         }
     }
 
-    if (showLicenses) {
-        FullScreenDialog(title = "Open source licenses", onClose = { showLicenses = false }) {
-            LibrariesContainer(modifier = Modifier.fillMaxSize())
-        }
-    }
-
-    Column(modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+    Column(modifier = modifier.fillMaxSize().verticalScroll(scrollState)) {
         ScreenTitle("Settings")
 
         SectionHeader("Appearance")
@@ -156,13 +168,9 @@ fun SettingsScreen(
             openUrl(context, LegalTexts.ISSUES_URL)
         }
         LinkRow(Icons.Outlined.Code, "Source code") { openUrl(context, LegalTexts.REPO_URL) }
-        LinkRow(Icons.Outlined.Description, "Open source licenses") { showLicenses = true }
-        LinkRow(Icons.Outlined.Gavel, "License (Apache 2.0)") {
-            displayedLegalText = "License (Apache 2.0)" to LegalTexts.LICENSE
-        }
-        LinkRow(Icons.Outlined.Lock, "Privacy policy") {
-            displayedLegalText = "Privacy policy" to LegalTexts.PRIVACY_POLICY
-        }
+        LinkRow(Icons.Outlined.Description, AboutPage.LIBRARIES.title) { openPage = AboutPage.LIBRARIES }
+        LinkRow(Icons.Outlined.Gavel, AboutPage.LICENSE.title) { openPage = AboutPage.LICENSE }
+        LinkRow(Icons.Outlined.Lock, AboutPage.PRIVACY.title) { openPage = AboutPage.PRIVACY }
         if (versionName != null) {
             Text(
                 "Version $versionName",
@@ -183,22 +191,10 @@ private fun SettingLabel(text: String) {
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ThemeSelector(themeMode: Int, onSelect: (Int) -> Unit) {
-    val options = listOf("System", "Light", "Dark")
-    SingleChoiceSegmentedButtonRow(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)
-    ) {
-        options.forEachIndexed { index, label ->
-            SegmentedButton(
-                selected = themeMode == index,
-                onClick = { onSelect(index) },
-                shape = SegmentedButtonDefaults.itemShape(index = index, count = options.size),
-                label = { Text(label) }
-            )
-        }
-    }
+    val labels = listOf("System", "Light", "Dark")
+    SegmentedRow(labels.indices.toList(), themeMode, onSelect, Modifier.padding(horizontal = 16.dp)) { labels[it] }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -287,7 +283,8 @@ private fun FullScreenDialog(title: String, onClose: () -> Unit, content: @Compo
         Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Column(modifier = Modifier.fillMaxSize()) {
                 TopAppBar(
-                    title = { Text(title) },
+                    windowInsets = ScreenInsets.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top),
+                    title = { FitText(title) },
                     navigationIcon = {
                         IconButton(onClick = onClose) {
                             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
@@ -295,7 +292,7 @@ private fun FullScreenDialog(title: String, onClose: () -> Unit, content: @Compo
                     },
                     colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background)
                 )
-                content()
+                Box(Modifier.windowInsetsPadding(ScreenInsets.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))) { content() }
             }
         }
     }

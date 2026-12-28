@@ -6,7 +6,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material3.Icon
@@ -30,6 +32,7 @@ fun FavoritesScreen(
     toolRegistry: ToolRegistry,
     settingsRepository: SettingsRepository,
     modifier: Modifier = Modifier,
+    listState: LazyListState = rememberLazyListState(),
     onToolClick: (Tool) -> Unit
 ) {
     val favorites by settingsRepository.favoriteTools.collectAsState()
@@ -65,7 +68,7 @@ fun FavoritesScreen(
             }
         }
     } else {
-        LazyColumn(modifier = modifier.fillMaxSize()) {
+        LazyColumn(modifier = modifier.fillMaxSize(), state = listState) {
             item(key = "title") { ScreenTitle("Favorites") }
             items(favoriteTools, key = { it.descriptor.id }) { tool ->
                 ToolRow(

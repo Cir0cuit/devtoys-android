@@ -39,9 +39,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.LocalSlabColor
+import com.cir0cuit.devtoys.core.ui.FitText
 import com.cir0cuit.devtoys.data.SettingsRepository
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolRegistry
@@ -74,6 +76,10 @@ internal fun searchTools(tools: List<Tool>, query: String): List<Tool> =
         .sortedBy { it.second }
         .map { it.first }
 
+/** A screen so short (a phone in landscape) that the keyboard leaves room for little else. */
+internal val isShortScreen: Boolean
+    @Composable get() = LocalConfiguration.current.screenHeightDp < 480
+
 @Composable
 fun ToolsListScreen(
     toolRegistry: ToolRegistry,
@@ -98,10 +104,9 @@ fun ToolsListScreen(
         onToggleFavorite = { scope.launch { settingsRepository.toggleFavorite(tool.descriptor.id) } }
     )
 
-    // On a short screen (a phone in landscape) the keyboard leaves room for little more than the
-    // title and the search field, so the title gives way while searching and results stay visible.
+    // On a short screen the title gives way while searching, so results stay visible above the keyboard.
     var searchFocused by remember { mutableStateOf(false) }
-    val shortScreen = LocalConfiguration.current.screenHeightDp < 480
+    val shortScreen = isShortScreen
     val showTitle = !searchFocused || !shortScreen
     // The list stays anchored on the search field when the title comes back above it
     // (search unfocused, or back from a tool), which would leave the title off-screen.
@@ -162,7 +167,7 @@ private fun SearchField(query: String, onQueryChange: (String) -> Unit, toolCoun
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 8.dp),
-        placeholder = { Text("Search $toolCount tools") },
+        placeholder = { Text("Search $toolCount tools", maxLines = 1, overflow = TextOverflow.Ellipsis) },
         leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
         trailingIcon = if (query.isNotEmpty()) {
             {
@@ -186,7 +191,8 @@ private fun SearchField(query: String, onQueryChange: (String) -> Unit, toolCoun
 private fun RecentTile(tool: Tool, onClick: () -> Unit) {
     Column(
         modifier = Modifier
-            .width(112.dp)
+            // Grows with the font size, otherwise long words break in the middle.
+            .width(112.dp * LocalDensity.current.fontScale.coerceAtLeast(1f))
             .background(MaterialTheme.colorScheme.surfaceContainer, MaterialTheme.shapes.medium)
             .clip(MaterialTheme.shapes.medium)
             .clickable(onClick = onClick)
@@ -211,10 +217,10 @@ private fun RecentTile(tool: Tool, onClick: () -> Unit) {
 
 @Composable
 internal fun ScreenTitle(text: String) {
-    Text(
+    FitText(
         text,
-        style = MaterialTheme.typography.displaySmall,
-        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 8.dp)
+        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 8.dp),
+        style = MaterialTheme.typography.displaySmall
     )
 }
 
@@ -225,9 +231,9 @@ internal fun SectionHeader(text: String, count: Int? = null) {
             .fillMaxWidth()
             .padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        Text(text, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+        Text(text, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
         if (count != null) {
             Text(
                 count.toString(),

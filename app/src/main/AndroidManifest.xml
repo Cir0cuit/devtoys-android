@@ -15,7 +15,8 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:theme="@style/Theme.App.Starting">
+            android:theme="@style/Theme.App.Starting"
+            android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -45,6 +46,8 @@
                 <data android:mimeType="application/x-pem-file" />
                 <data android:mimeType="application/x-x509-ca-cert" />
                 <data android:mimeType="application/pkix-cert" />
+                <data android:mimeType="application/x-pkcs7-certificates" />
+                <data android:mimeType="application/pkcs7-mime" />
                 <data android:mimeType="application/gzip" />
                 <data android:mimeType="application/x-gzip" />
                 <data android:mimeType="application/octet-stream" />
@@ -61,6 +64,8 @@
                 <data android:mimeType="application/x-pem-file" />
                 <data android:mimeType="application/x-x509-ca-cert" />
                 <data android:mimeType="application/pkix-cert" />
+                <data android:mimeType="application/x-pkcs7-certificates" />
+                <data android:mimeType="application/pkcs7-mime" />
                 <data android:mimeType="application/gzip" />
                 <data android:mimeType="application/x-gzip" />
                 <data android:mimeType="application/octet-stream" />
