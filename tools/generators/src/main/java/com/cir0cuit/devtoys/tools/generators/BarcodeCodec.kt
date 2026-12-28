@@ -1,21 +1,11 @@
 package com.cir0cuit.devtoys.tools.generators
 
 import com.google.zxing.BarcodeFormat
-import com.google.zxing.BinaryBitmap
-import com.google.zxing.DecodeHintType
 import com.google.zxing.EncodeHintType
-import com.google.zxing.MultiFormatReader
 import com.google.zxing.MultiFormatWriter
-import com.google.zxing.RGBLuminanceSource
-import com.google.zxing.ReaderException
-import com.google.zxing.Result
-import com.google.zxing.ResultMetadataType
 import com.google.zxing.WriterException
 import com.google.zxing.common.BitMatrix
-import com.google.zxing.common.GlobalHistogramBinarizer
-import com.google.zxing.common.HybridBinarizer
 import com.google.zxing.datamatrix.encoder.SymbolShapeHint
-import com.google.zxing.multi.GenericMultipleBarcodeReader
 import com.google.zxing.oned.UPCEReader
 import java.nio.charset.StandardCharsets
 import java.util.EnumMap
@@ -266,58 +256,12 @@ internal fun unpackHits(packed: String): List<ScanHit> = buildList {
     }
 }
 
-internal fun rotate90(px: IntArray, w: Int, h: Int): IntArray {
-    val out = IntArray(px.size)
-    for (y in 0 until h) for (x in 0 until w) out[x * h + (h - 1 - y)] = px[y * w + x]
-    return out
-}
-
 /** ARGB [pixels] drawn over a white or black background. */
 internal fun flatten(pixels: IntArray, background: Int): IntArray = IntArray(pixels.size) { i ->
     val p = pixels[i]
     val alpha = p ushr 24
     fun channel(shift: Int) = (((p shr shift) and 0xFF) * alpha + ((background shr shift) and 0xFF) * (255 - alpha)) / 255 shl shift
     (0xFF shl 24) or channel(16) or channel(8) or channel(0)
-}
-
-/**
- * Finds every barcode in an ARGB image. An image with transparency is read over white, then over black,
- * because the code itself may be dark or light.
- */
-internal fun decodeBarcodes(pixels: IntArray, width: Int, height: Int): List<ScanHit> {
-    if (pixels.all { it ushr 24 == 0xFF }) return decodeOpaque(pixels, width, height)
-    return decodeOpaque(flatten(pixels, 0xFFFFFF), width, height).ifEmpty { decodeOpaque(flatten(pixels, 0), width, height) }
-}
-
-/**
- * Tries both binarizers, then the image turned 90 degrees so vertical 1D codes are found too.
- * Inverted (light on dark) codes are included.
- */
-private fun decodeOpaque(pixels: IntArray, width: Int, height: Int): List<ScanHit> {
-    val hints = mapOf<DecodeHintType, Any>(DecodeHintType.TRY_HARDER to true, DecodeHintType.ALSO_INVERTED to true)
-    var px = pixels
-    var w = width
-    var h = height
-    repeat(2) {
-        val source = RGBLuminanceSource(w, h, px)
-        for (binarizer in listOf(HybridBinarizer(source), GlobalHistogramBinarizer(source))) {
-            val found: Array<Result> = try {
-                GenericMultipleBarcodeReader(MultiFormatReader()).decodeMultiple(BinaryBitmap(binarizer), hints)
-            } catch (e: ReaderException) {
-                emptyArray()
-            }
-            if (found.isNotEmpty()) {
-                return found.distinctBy { it.barcodeFormat to it.text }.map {
-                    // The reader turns the FNC1 that marks a GS1 Data Matrix into a leading separator.
-                    val text = if (it.barcodeFormat == BarcodeFormat.DATA_MATRIX) it.text.removePrefix("\u001D") else it.text
-                    ScanHit(it.barcodeFormat, text, it.resultMetadata?.get(ResultMetadataType.ERROR_CORRECTION_LEVEL)?.toString())
-                }
-            }
-        }
-        px = rotate90(px, w, h)
-        w = h.also { h = w }
-    }
-    return emptyList()
 }
 
 internal fun formatLabel(format: BarcodeFormat): String =

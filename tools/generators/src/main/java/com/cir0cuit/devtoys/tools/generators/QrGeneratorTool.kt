@@ -85,6 +85,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -135,8 +136,12 @@ class QrGeneratorTool : Tool {
             showHits(emptyList())
             job[0] = scope.launch {
                 try {
-                    val (px, w, h) = withContext(Dispatchers.IO) { loadScanPixels(context, uri) }
-                    val found = withContext(Dispatchers.Default) { decodeBarcodes(px, w, h) }
+                    var found = emptyList<ScanHit>()
+                    for (edge in SCAN_EDGES) {
+                        val image = withContext(Dispatchers.IO) { loadScanPixels(context, uri, edge) }
+                        found = withContext(Dispatchers.Default) { decodeBarcodes(image.pixels, image.width, image.height) { ensureActive() } }
+                        if (found.isNotEmpty() || !image.reduced) break
+                    }
                     showHits(found)
                     if (found.isEmpty()) message = "No code found. Use a sharp, well-lit photo where the code fills more of the frame, or crop the image to the code."
                 } catch (e: CancellationException) {

@@ -182,17 +182,22 @@ private fun joinWifi(context: Context, p: WifiParsedResult) {
     }
 }
 
-/** Longest image edge the scanner works on; bigger photos are downscaled first. */
-private const val MAX_SCAN_EDGE = 2000
+/** Longest image edges the scanner works on, tried in this order: a small code in a large photo only survives the second. */
+internal val SCAN_EDGES = listOf(2000, 4000)
 
-/** Decodes [uri] into ARGB pixels at most [MAX_SCAN_EDGE] on the long edge. Call off the main thread. */
-internal fun loadScanPixels(context: Context, uri: Uri): Triple<IntArray, Int, Int> {
+/** ARGB [pixels] of a photo; [reduced] tells that the original is larger. */
+internal class ScanImage(val pixels: IntArray, val width: Int, val height: Int, val reduced: Boolean)
+
+/** Decodes [uri] with at most [maxEdge] pixels on the long edge. Call off the main thread. */
+internal fun loadScanPixels(context: Context, uri: Uri, maxEdge: Int): ScanImage {
+    var reduced = false
     val bitmap = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
         ImageDecoder.decodeBitmap(ImageDecoder.createSource(context.contentResolver, uri)) { decoder, info, _ ->
             decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
             val long = maxOf(info.size.width, info.size.height)
-            if (long > MAX_SCAN_EDGE) {
-                val f = MAX_SCAN_EDGE.toFloat() / long
+            if (long > maxEdge) {
+                reduced = true
+                val f = maxEdge.toFloat() / long
                 decoder.setTargetSize((info.size.width * f).toInt().coerceAtLeast(1), (info.size.height * f).toInt().coerceAtLeast(1))
             }
         }
@@ -200,13 +205,14 @@ internal fun loadScanPixels(context: Context, uri: Uri): Triple<IntArray, Int, I
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
         var sample = 1
-        while (maxOf(bounds.outWidth, bounds.outHeight) / sample > MAX_SCAN_EDGE) sample *= 2
+        while (maxOf(bounds.outWidth, bounds.outHeight) / sample > maxEdge) sample *= 2
+        reduced = sample > 1
         context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = sample }) }
             ?: error("the image could not be read")
     }
     val pixels = IntArray(bitmap.width * bitmap.height)
     bitmap.getPixels(pixels, 0, bitmap.width, 0, 0, bitmap.width, bitmap.height)
-    return Triple(pixels, bitmap.width, bitmap.height).also { bitmap.recycle() }
+    return ScanImage(pixels, bitmap.width, bitmap.height, reduced).also { bitmap.recycle() }
 }
 
 /** Renders [m] at [size], plus the human-readable line under 1D codes. */

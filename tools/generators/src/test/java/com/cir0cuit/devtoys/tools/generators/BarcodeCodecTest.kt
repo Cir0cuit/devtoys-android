@@ -298,4 +298,10 @@ class BarcodeCodecTest {
         assertTrue(secret("OTPAUTH-MIGRATION://offline?data=abc"))
         assertFalse(secret("https://example.com/otpauth://"))
     }
+
+    private fun rotate90(px: IntArray, w: Int, h: Int): IntArray {
+        val out = IntArray(px.size)
+        for (y in 0 until h) for (x in 0 until w) out[x * h + (h - 1 - y)] = px[y * w + x]
+        return out
+    }
 }
