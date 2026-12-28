@@ -22,10 +22,22 @@ import com.cir0cuit.devtoys.core.designsystem.LocalSlabColor
 import com.cir0cuit.devtoys.core.ui.*
 import com.cir0cuit.devtoys.tools.base.*
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.util.concurrent.atomic.AtomicBoolean
 import java.util.regex.Pattern
+
+/**
+ * A running match cannot be stopped, also not by closing the tool, so at most this many run at once. More
+ * than one, so a corrected pattern still works while an earlier one is stuck.
+ */
+private const val MAX_RUNS = 3
+
+@OptIn(ExperimentalCoroutinesApi::class)
+private val regexDispatcher = Dispatchers.IO.limitedParallelism(MAX_RUNS)
 
 /** Longest sample text shown with inline highlights; longer text only gets the match list. */
 private const val MAX_HIGHLIGHT_CHARS = 20_000
@@ -42,11 +54,11 @@ class RegexTesterTool : Tool {
 
     @OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
     @Composable override fun Content(modifier: Modifier) {
-        var regex by rememberSaveable { mutableStateOf("""(?<user>\w+)@(\w+\.\w+)""") }
-        var input by rememberSaveable { mutableStateOf("Write to ada@example.com or grace@example.org.") }
+        var regex by rememberText("""(?<user>\w+)@(\w+\.\w+)""")
+        var input by rememberText("Write to ada@example.com or grace@example.org.")
         var flags by rememberSaveable { mutableIntStateOf(Pattern.MULTILINE) }
         var mode by rememberSaveable { mutableStateOf(RegexMode.MATCH) }
-        var replacement by rememberSaveable { mutableStateOf("\${user} at $2") }
+        var replacement by rememberText("\${user} at $2")
         var outcome by remember { mutableStateOf(RegexRun("")) }
         var copyMenu by remember { mutableStateOf(false) }
         val clipboard = LocalClipboardManager.current
@@ -57,11 +69,18 @@ class RegexTesterTool : Tool {
                 return@LaunchedEffect
             }
             delay(250)
+            val started = AtomicBoolean()
             val slowNotice = launch {
                 delay(2000)
-                outcome = RegexRun("Still matching. The pattern may backtrack heavily; simplify nested repeats like (a+)+.")
+                outcome = RegexRun(
+                    if (started.get()) "Still matching. The pattern may backtrack heavily; simplify nested repeats like (a+)+."
+                    else "$MAX_RUNS earlier patterns are still running and cannot be stopped. Close the app in the recent apps list and open it again."
+                )
             }
-            outcome = withContext(Dispatchers.IO) { runRegex(mode, regex, input, flags, replacement) }
+            outcome = withContext(regexDispatcher) {
+                started.set(true)
+                runRegex(mode, regex, input, flags, replacement) { ensureActive() }
+            }
             slowNotice.cancel()
         }
 
@@ -106,23 +125,15 @@ class RegexTesterTool : Tool {
                 }
             }
             Spacer(Modifier.height(8.dp))
-            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                RegexMode.entries.forEachIndexed { i, m ->
-                    SegmentedButton(
-                        selected = mode == m,
-                        onClick = { mode = m },
-                        shape = SegmentedButtonDefaults.itemShape(i, RegexMode.entries.size),
-                        label = { Text(m.name.lowercase().replaceFirstChar { it.uppercase() }) }
-                    )
-                }
-            }
+            SegmentedRow(RegexMode.entries, mode, { mode = it }) { m -> m.name.lowercase().replaceFirstChar { it.uppercase() } }
             if (mode == RegexMode.REPLACE) {
                 Spacer(Modifier.height(8.dp))
                 MonoInputField(replacement, { replacement = it }, "Replace with (\$1, \${name}, \\\$)", isError = replacementError, maxLines = Int.MAX_VALUE)
             }
             Spacer(Modifier.height(16.dp))
-            if (mode == RegexMode.MATCH && outcome.hits.isNotEmpty() && input.length <= MAX_HIGHLIGHT_CHARS) {
-                HighlightedText(input, outcome.hits)
+            // The text the hits belong to, not the field's: while typing, that is already a different one.
+            if (mode == RegexMode.MATCH && outcome.hits.isNotEmpty() && outcome.input.length <= MAX_HIGHLIGHT_CHARS) {
+                HighlightedText(outcome.input, outcome.hits)
                 Spacer(Modifier.height(16.dp))
             }
             if (outcome.isError) {
@@ -146,9 +157,9 @@ private fun HighlightedText(text: String, hits: List<MatchHit>) {
         buildAnnotatedString {
             append(text)
             hits.forEachIndexed { i, h ->
-                if (h.end > h.start) addStyle(SpanStyle(background = if (i % 2 == 0) even else odd), h.start, h.end)
+                if (h.end > h.start && h.end <= text.length) addStyle(SpanStyle(background = if (i % 2 == 0) even else odd), h.start, h.end)
                 h.groups.forEach { g ->
-                    if (g.value != null && g.end > g.start) addStyle(SpanStyle(textDecoration = TextDecoration.Underline, fontWeight = FontWeight.Bold), g.start, g.end)
+                    if (g.value != null && g.end > g.start && g.end <= text.length) addStyle(SpanStyle(textDecoration = TextDecoration.Underline, fontWeight = FontWeight.Bold), g.start, g.end)
                 }
             }
         }

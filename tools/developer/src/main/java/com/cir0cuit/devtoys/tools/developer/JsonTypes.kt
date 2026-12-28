@@ -22,8 +22,40 @@ internal data class TArr(val item: JType) : JType
 internal class TObj(val fields: Map<String, JField>) : JType
 internal data class JField(val type: JType, val optional: Boolean)
 
-/** ponytail: only the first 500 array elements are merged; enough for real API samples. */
+/** Only the first 500 array elements are merged; enough for real API samples. */
 private const val MAX_MERGED_ELEMENTS = 500
+
+/** A JSON object with its keys in the order of the text; JSONObject scrambles them. */
+internal class JsonMap : LinkedHashMap<String, Any>()
+
+/** Reads objects as [JsonMap], also inside arrays, which call back into [nextValue]. */
+internal class OrderedTokener(json: String) : JSONTokener(json) {
+    override fun nextValue(): Any {
+        val first = nextClean()
+        if (first == END) throw syntaxError("Unexpected end of the JSON")
+        if (first != '{') { back(); return super.nextValue() }
+        val map = JsonMap()
+        while (true) {
+            // Also after a comma: org.json accepts a trailing one in arrays too.
+            val next = nextClean()
+            if (next == '}') return map
+            if (next != END) back() // at the end there is nothing to step back over
+            val key = nextValue() as? String ?: throw syntaxError("A key must be a string")
+            if (nextClean() != ':') throw syntaxError("Expected ':' after a key")
+            map[key] = nextValue()
+            when (nextClean()) {
+                ',' -> {}
+                '}' -> return map
+                else -> throw syntaxError("Expected ',' or '}'")
+            }
+        }
+    }
+
+    /** True when only whitespace is left. */
+    fun atEnd() = nextClean() == END
+
+    private companion object { const val END = '\u0000' }
+}
 
 internal fun inferType(v: Any?): JType = when (v) {
     null, JSONObject.NULL -> TNull
@@ -32,7 +64,7 @@ internal fun inferType(v: Any?): JType = when (v) {
     is Long -> TLong
     is Number -> TDouble
     is String -> TStr
-    is JSONObject -> TObj(LinkedHashMap<String, JField>().also { m -> v.keys().forEach { k -> m[k] = JField(inferType(v.opt(k)), false) } })
+    is JsonMap -> TObj(v.mapValues { JField(inferType(it.value), false) })
     is JSONArray -> TArr((0 until minOf(v.length(), MAX_MERGED_ELEMENTS)).fold<Int, JType>(TUnknown) { acc, i -> mergeTypes(acc, inferType(v.opt(i))) })
     else -> TStr
 }
@@ -124,7 +156,7 @@ private val RESERVED_TYPE_NAMES = setOf(
     "Float", "Double", "Number", "Array", "List", "Map", "Set", "Pair", "Triple", "Result", "Object", "Date",
     "Error", "Type", "Self", "Optional", "Option", "Vec", "Box", "Record", "Dictionary", "Function", "Null",
     "None", "True", "False", "Value", "SerialName", "Serializable", "Json", "JsonClass", "JsonElement", "JsonObject",
-    "Codable", "CodingKeys"
+    "Codable", "CodingKeys", "AnyCodable", "SerializedName", "JsonProperty"
 )
 
 internal class TypeModel(val root: JType, val classes: List<Pair<String, TObj>>, val names: Map<TObj, String>)
@@ -242,7 +274,9 @@ private val JAVA_KEYWORDS = setOf(
     "do", "double", "else", "enum", "extends", "final", "finally", "float", "for", "goto", "if", "implements", "import",
     "instanceof", "int", "interface", "long", "native", "new", "package", "private", "protected", "public", "return",
     "short", "static", "strictfp", "super", "switch", "synchronized", "this", "throw", "throws", "transient", "try",
-    "void", "volatile", "while", "true", "false", "null", "record", "var", "yield"
+    "void", "volatile", "while", "true", "false", "null", "record", "var", "yield",
+    // Not keywords, but a record component must not be named like a parameterless method of Object.
+    "clone", "finalize", "getClass", "hashCode", "notify", "notifyAll", "toString", "wait"
 )
 private val PYTHON_KEYWORDS = setOf(
     "false", "none", "true", "and", "as", "assert", "async", "await", "break", "class", "continue", "def", "del", "elif",
@@ -274,9 +308,12 @@ private fun props(obj: TObj, lang: TypeLang, syntax: TypeSyntax, model: TypeMode
         val nullable = opts.allNullable || (f.optional && lang != TypeLang.TYPESCRIPT)
         if (nullable && t !is TNullable && t !is TNull) t = TNullable(t)
         val base = when (lang) {
-            TypeLang.KOTLIN, TypeLang.SWIFT, TypeLang.JAVA, TypeLang.DART -> toPropertyName(key)
+            TypeLang.KOTLIN, TypeLang.SWIFT, TypeLang.JAVA -> toPropertyName(key)
+            // A leading underscore makes the field private in Dart and Go, so "2fa" gets a letter instead.
+            TypeLang.DART -> toPropertyName(key).replaceFirst("_", "n")
             TypeLang.TYPESCRIPT -> if (opts.camelCase) toPropertyName(key) else key
-            TypeLang.GO, TypeLang.CSHARP -> toClassName(key).let { if (lang == TypeLang.CSHARP && it == className) it + "Value" else it }
+            TypeLang.GO -> toClassName(key).replaceFirst("_", "N")
+            TypeLang.CSHARP -> toClassName(key).let { if (it == className) it + "Value" else it }
             TypeLang.PYTHON, TypeLang.RUST -> toSnakeName(key)
         }
         val unique = if (lang == TypeLang.TYPESCRIPT && !opts.camelCase) base else uniqueName(base, used)
@@ -315,13 +352,13 @@ internal fun generateTypes(json: String, lang: TypeLang, opts: TypeOptions = Typ
 
 /** The object or array in [json]; anything after it is an error. Error messages give the line and column, never the input. */
 internal fun parseJsonRoot(json: String): Any {
-    val tokener = JSONTokener(json)
+    val tokener = OrderedTokener(json)
     val value = try {
-        tokener.nextValue().also { if (tokener.nextClean() != '\u0000') throw tokener.syntaxError("Unexpected text after the end of the JSON") }
+        tokener.nextValue().also { if (!tokener.atEnd()) throw tokener.syntaxError("Unexpected text after the end of the JSON") }
     } catch (e: JSONException) {
         throw IllegalArgumentException(jsonErrorAt(json, e.message.orEmpty()))
     }
-    require(value is JSONObject || value is JSONArray) { "the top level must be an object or an array." }
+    require(value is JsonMap || value is JSONArray) { "the top level must be an object or an array." }
     return value
 }
 
@@ -344,23 +381,31 @@ internal fun emitTypes(model: TypeModel, lang: TypeLang, opts: TypeOptions): Str
     val rootIsClass = model.root is TObj && model.names[model.root] == "Root"
     val rootType = syntax.render(model.root, model.names)
     val out = StringBuilder()
-    fun header(vararg lines: String) { lines.forEach { out.append(it).append('\n') }; out.append('\n') }
+    fun header(vararg lines: String?) {
+        val shown = lines.filterNotNull()
+        if (shown.isNotEmpty()) shown.joinTo(out, "\n", postfix = "\n\n")
+    }
     val blocks = model.classes.map { (name, obj) -> name to props(obj, lang, syntax, model, opts, name) }
     val anyRenamed = blocks.any { (_, ps) -> ps.any { it.renamed } }
+    val fieldTypes = blocks.flatMap { (_, ps) -> ps.map { it.type } }
+    fun List<String>.use(type: String) = any { Regex("\\b$type\\b").containsMatchIn(it) }
 
     when (lang) {
         TypeLang.KOTLIN -> {
             val kw = if (opts.mutable) "var" else "val"
-            if (opts.kotlinLib == KotlinLib.KOTLINX) {
-                val types = blocks.flatMap { (_, ps) -> ps.map { it.type } } + rootType
-                fun uses(type: String) = types.any { Regex("\\b$type\\b").containsMatchIn(it) }
-                val imports = listOfNotNull(
+            when (opts.kotlinLib) {
+                KotlinLib.KOTLINX -> header(
                     "import kotlinx.serialization.SerialName".takeIf { anyRenamed },
                     "import kotlinx.serialization.Serializable".takeIf { blocks.isNotEmpty() },
-                    "import kotlinx.serialization.json.JsonElement".takeIf { uses("JsonElement") },
-                    "import kotlinx.serialization.json.JsonObject".takeIf { uses("JsonObject") }
+                    "import kotlinx.serialization.json.JsonElement".takeIf { (fieldTypes + rootType).use("JsonElement") },
+                    "import kotlinx.serialization.json.JsonObject".takeIf { (fieldTypes + rootType).use("JsonObject") }
                 )
-                if (imports.isNotEmpty()) header(*imports.toTypedArray())
+                KotlinLib.MOSHI -> header(
+                    "import com.squareup.moshi.Json".takeIf { anyRenamed },
+                    "import com.squareup.moshi.JsonClass".takeIf { blocks.isNotEmpty() }
+                )
+                KotlinLib.GSON -> header("import com.google.gson.annotations.SerializedName".takeIf { anyRenamed })
+                KotlinLib.NONE -> {}
             }
             blocks.forEach { (name, ps) ->
                 when (opts.kotlinLib) {
@@ -392,6 +437,7 @@ internal fun emitTypes(model: TypeModel, lang: TypeLang, opts: TypeOptions): Str
         }
         TypeLang.SWIFT -> {
             val kw = if (opts.mutable) "var" else "let"
+            header("// AnyCodable is not part of Swift. Add your own type-erased Codable type with this name.".takeIf { (fieldTypes + rootType).use("AnyCodable") })
             blocks.forEach { (name, ps) ->
                 out.append("struct $name: Codable {\n")
                 ps.forEach { p -> out.append("    $kw ${p.name}: ${p.type}\n") }
@@ -416,10 +462,18 @@ internal fun emitTypes(model: TypeModel, lang: TypeLang, opts: TypeOptions): Str
             if (!rootIsClass) out.append("type Root $rootType\n")
         }
         TypeLang.JAVA -> {
-            if (opts.javaLib == JavaLib.JACKSON && anyRenamed) header("import com.fasterxml.jackson.annotation.JsonProperty;")
-            if (opts.javaLib == JavaLib.GSON && anyRenamed) header("import com.google.gson.annotations.SerializedName;")
-            blocks.forEach { (name, ps) ->
-                out.append("public record $name(\n")
+            header(
+                when (opts.javaLib) {
+                    JavaLib.JACKSON -> "import com.fasterxml.jackson.annotation.JsonProperty;"
+                    JavaLib.GSON -> "import com.google.gson.annotations.SerializedName;"
+                    JavaLib.NONE -> null
+                }.takeIf { anyRenamed },
+                "import java.util.List;".takeIf { fieldTypes.use("List") },
+                "import java.util.Map;".takeIf { fieldTypes.use("Map") }
+            )
+            blocks.forEachIndexed { b, (name, ps) ->
+                // A Java file can hold only one public top-level type.
+                out.append("${if (b == 0) "public " else ""}record $name(\n")
                 ps.forEachIndexed { i, p ->
                     val ann = if (!p.renamed) "" else when (opts.javaLib) {
                         JavaLib.JACKSON -> "@JsonProperty(\"${quoteLiteral(p.key)}\") "
@@ -478,6 +532,8 @@ internal fun emitTypes(model: TypeModel, lang: TypeLang, opts: TypeOptions): Str
             blocks.forEach { (name, ps) ->
                 out.append("#[derive(Debug, Clone, Serialize, Deserialize)]\npub struct $name {\n")
                 ps.forEach { p ->
+                    // serde treats only a missing Option as None; a missing Value would be an error.
+                    if (p.optional && !p.type.startsWith("Option<")) out.append("    #[serde(default)]\n")
                     if (p.renamed) out.append("    #[serde(rename = \"${quoteLiteral(p.key)}\")]\n")
                     out.append("    pub ${p.name}: ${p.type},\n")
                 }

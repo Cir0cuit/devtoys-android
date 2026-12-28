@@ -10,7 +10,6 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -25,11 +24,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
-/** Inputs above this size are not saved across process death (Binder limit). */
-private const val MAX_SAVED_INPUT = 50_000
-
-private val CappedStringSaver = Saver<String, String>(save = { it.takeIf { s -> s.length <= MAX_SAVED_INPUT } }, restore = { it })
-
 class JsonToTypesTool : Tool {
     override val descriptor = ToolDescriptor(
         id = "json-types",
@@ -40,10 +34,9 @@ class JsonToTypesTool : Tool {
         keywords = listOf("json", "types", "kotlin", "typescript", "swift", "go", "java", "python", "csharp", "dart", "rust", "class", "model")
     )
 
+    @OptIn(ExperimentalLayoutApi::class)
     @Composable override fun Content(modifier: Modifier) {
-        var input by rememberSaveable(stateSaver = CappedStringSaver) {
-            mutableStateOf("{\n  \"id\": 1,\n  \"name\": \"Test\",\n  \"is_active\": true,\n  \"data\": {\"value\": 5}\n}")
-        }
+        var input by rememberText("{\n  \"id\": 1,\n  \"name\": \"Test\",\n  \"is_active\": true,\n  \"data\": {\"value\": 5}\n}")
         var lang by rememberSaveable { mutableStateOf(TypeLang.KOTLIN) }
         var kotlinLib by rememberSaveable { mutableStateOf(KotlinLib.KOTLINX) }
         var javaLib by rememberSaveable { mutableStateOf(JavaLib.JACKSON) }
@@ -75,7 +68,7 @@ class JsonToTypesTool : Tool {
                 }
             }
             Spacer(Modifier.height(8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OptionChip("All nullable", allNullable) { allNullable = it }
                 when (lang) {
                     TypeLang.KOTLIN, TypeLang.SWIFT, TypeLang.DART -> OptionChip("Mutable", mutable) { mutable = it }
@@ -99,6 +92,7 @@ class JsonToTypesTool : Tool {
 @Composable
 private fun CodePanel(code: String, label: String) {
     val clipboard = LocalClipboardManager.current
+    val shown = remember(code) { previewOf(code) }
     Surface(Modifier.fillMaxWidth(), color = LocalSlabColor.current, shape = MaterialTheme.shapes.medium) {
         Column(Modifier.fillMaxWidth()) {
             Row(Modifier.fillMaxWidth().heightIn(min = 40.dp).padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -111,13 +105,14 @@ private fun CodePanel(code: String, label: String) {
             }
             SelectionContainer(Modifier.horizontalScroll(rememberScrollState())) {
                 Text(
-                    code.ifEmpty { "The result appears here." },
+                    shown.ifEmpty { "The result appears here." },
                     style = CodeTextStyle,
                     softWrap = false,
                     color = if (code.isEmpty()) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp)
                 )
             }
+            if (shown.length < code.length) LongTextNote(shown.length, code.length)
         }
     }
 }

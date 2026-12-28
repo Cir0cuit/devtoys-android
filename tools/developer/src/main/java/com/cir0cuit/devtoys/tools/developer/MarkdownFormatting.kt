@@ -2,6 +2,12 @@ package com.cir0cuit.devtoys.tools.developer
 
 import org.commonmark.ext.gfm.strikethrough.StrikethroughExtension
 import org.commonmark.ext.gfm.tables.TablesExtension
+import org.commonmark.node.AbstractVisitor
+import org.commonmark.node.HtmlInline
+import org.commonmark.node.Image
+import org.commonmark.node.Link
+import org.commonmark.node.ListItem
+import org.commonmark.node.Text
 import org.commonmark.parser.Parser
 import org.commonmark.renderer.html.HtmlRenderer
 
@@ -18,7 +24,10 @@ internal fun wrapSelection(e: TextEdit, before: String, after: String, placehold
     val s = minOf(e.start, e.end).coerceIn(0, e.text.length)
     val en = maxOf(e.start, e.end).coerceIn(0, e.text.length)
     val t = e.text
-    if (s >= before.length && t.startsWith(before, s - before.length) && t.startsWith(after, en)) {
+    // One star is italic, two are bold, three are both: italic is there to remove only with one or three.
+    val stars = minOf(t.substring(0, s).takeLastWhile { it == '*' }.length, t.substring(en).takeWhile { it == '*' }.length)
+    val wrapped = s >= before.length && t.startsWith(before, s - before.length) && t.startsWith(after, en)
+    if (wrapped && (before != "*" || stars == 1 || stars == 3)) {
         val unwrapped = t.substring(0, s - before.length) + t.substring(s, en) + t.substring(en + after.length)
         return TextEdit(unwrapped, s - before.length, en - before.length)
     }
@@ -37,7 +46,8 @@ private val HEADING = Regex("^#{1,6} ")
 
 /**
  * Adds [prefix] to every line the selection touches, or removes it when all of them already have it.
- * Headings replace an existing heading level instead of stacking. The affected lines end up selected.
+ * Headings replace an existing heading level instead of stacking. A selection grows to the affected lines;
+ * a plain cursor stays where it was in the text, so typing goes on after the marker.
  */
 internal fun toggleLinePrefix(e: TextEdit, prefix: String): TextEdit {
     val t = e.text
@@ -52,7 +62,12 @@ internal fun toggleLinePrefix(e: TextEdit, prefix: String): TextEdit {
     } else {
         lines.map { line -> prefix + if (heading) line.replaceFirst(HEADING, "") else line }
     }.joinToString("\n")
-    return TextEdit(t.substring(0, blockStart) + changed + t.substring(blockEnd), blockStart, blockStart + changed.length)
+    val text = t.substring(0, blockStart) + changed + t.substring(blockEnd)
+    if (s == en) {
+        val cursor = maxOf(blockStart, s + changed.length - (blockEnd - blockStart))
+        return TextEdit(text, cursor, cursor)
+    }
+    return TextEdit(text, blockStart, blockStart + changed.length)
 }
 
 /** Replaces the selection with [snippet] on its own line and puts the cursor after it. */
@@ -65,12 +80,62 @@ internal fun insertBlock(e: TextEdit, snippet: String): TextEdit {
     return TextEdit(t.substring(0, s) + inserted + t.substring(en), s + inserted.length, s + inserted.length)
 }
 
+/** Table snippet with blank lines around it: without them it joins the paragraph above or takes in the line below. */
+internal const val TABLE_SNIPPET = "\n| Header 1 | Header 2 |\n|----------|----------|\n| Cell 1 | Cell 2 |\n"
+
 private val MD_EXTENSIONS = listOf(TablesExtension.create(), StrikethroughExtension.create())
 
-/** Renders Markdown (GFM tables and strikethrough) to an HTML fragment, or a standalone page with light styling. */
+private val TASK = Regex("^\\[([ xX])] ")
+private val URL = Regex("https?://[^\\s<>\"]+")
+
+/** Adds the task list boxes and links for bare URLs that the preview shows and the parser does not know. */
+private class PreviewExtras : AbstractVisitor() {
+    private var inHtmlLink = false
+
+    override fun visit(listItem: ListItem) {
+        val text = listItem.firstChild?.firstChild as? Text
+        val task = text?.let { TASK.find(it.literal) }
+        if (text != null && task != null) {
+            text.literal = text.literal.substring(task.value.length)
+            val checked = if (task.groupValues[1] == " ") "" else " checked"
+            text.insertBefore(HtmlInline().apply { literal = "<input type=\"checkbox\" disabled$checked> " })
+        }
+        visitChildren(listItem)
+    }
+
+    override fun visit(htmlInline: HtmlInline) {
+        if (htmlInline.literal.startsWith("<a ", ignoreCase = true)) inHtmlLink = true
+        if (htmlInline.literal.startsWith("</a", ignoreCase = true)) inHtmlLink = false
+    }
+
+    override fun visit(link: Link) {}
+    override fun visit(image: Image) {}
+
+    override fun visit(text: Text) {
+        if (inHtmlLink) return
+        val literal = text.literal
+        var from = 0
+        for (match in URL.findAll(literal)) {
+            val url = trimUrl(match.value)
+            if (match.range.first > from) text.insertBefore(Text(literal.substring(from, match.range.first)))
+            text.insertBefore(Link(url, null).apply { appendChild(Text(url)) })
+            from = match.range.first + url.length
+        }
+        text.literal = literal.substring(from)
+    }
+}
+
+/** Drops punctuation that belongs to the sentence, and a closing bracket without its opening one. */
+private fun trimUrl(url: String): String {
+    var end = url.length
+    while (url[end - 1] in "?!.,:;*_~'" || url[end - 1] == ')' && url.substring(0, end).let { u -> u.count { it == ')' } > u.count { it == '(' } }) end--
+    return url.substring(0, end)
+}
+
+/** Renders Markdown (GFM tables, strikethrough, task lists and bare URLs) to an HTML fragment, or a standalone page with light styling. */
 internal fun markdownToHtml(markdown: String, standalone: Boolean): String {
     val body = HtmlRenderer.builder().extensions(MD_EXTENSIONS).build()
-        .render(Parser.builder().extensions(MD_EXTENSIONS).build().parse(markdown))
+        .render(Parser.builder().extensions(MD_EXTENSIONS).build().parse(markdown).also { it.accept(PreviewExtras()) })
     if (!standalone) return body
     return """
         |<!doctype html>

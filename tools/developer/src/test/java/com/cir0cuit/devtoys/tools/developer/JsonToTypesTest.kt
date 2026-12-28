@@ -8,7 +8,6 @@ import org.junit.Test
 
 /**
  * Uses the real org.json artifact declared by the module (on device the platform copy is used).
- * The JVM artifact does not keep key order, so multi-key samples only assert with contains().
  */
 class JsonToTypesTest {
     private fun gen(json: String, lang: TypeLang = TypeLang.KOTLIN, opts: TypeOptions = TypeOptions(kotlinLib = KotlinLib.KOTLINX)) =
@@ -52,7 +51,7 @@ class JsonToTypesTest {
     // ---- inference ----
 
     @Test fun arrayElementsAreMerged() {
-        val t = inferType(JSONArray("[{\"a\":1,\"b\":null},{\"a\":2.5,\"b\":\"x\",\"c\":true}]")) as TArr
+        val t = inferType(parseJsonRoot("[{\"a\":1,\"b\":null},{\"a\":2.5,\"b\":\"x\",\"c\":true}]")) as TArr
         val o = t.item as TObj
         assertEquals(JField(TDouble, false), o.fields["a"])
         assertEquals(JField(TNullable(TStr), false), o.fields["b"])
@@ -200,5 +199,47 @@ class JsonToTypesTest {
         assertFalse(error, error.contains("secret"))
         // Android's message format.
         assertEquals("line 2, column 3: Unterminated object.", jsonErrorAt("{\n  \"a\"", "Unterminated object at character 5 of {\n  \"a\""))
+    }
+
+    // ---- order, names and code that compiles ----
+
+    @Test fun fieldsKeepTheOrderOfTheInput() {
+        val out = gen("{\"id\":1,\"name\":\"x\",\"is_active\":true,\"data\":{\"z\":1,\"y\":2,\"x\":[{\"q\":1,\"b\":2}]}}", TypeLang.TYPESCRIPT)
+        assertEquals(listOf("id", "name", "is_active", "data", "z", "y", "x", "q", "b"), Regex("(?m)^  (\\w+):").findAll(out).map { it.groupValues[1] }.toList())
+    }
+
+    @Test fun parserRejectsBrokenObjects() {
+        for (bad in listOf("{,}", "{\"a\":1,,}", "{\"a\":1,", "{\"a\" 1}", "{1:2}", "{\"a\":1 \"b\":2}", "{\"a\":}", "[{\"a\":1]", "{", "{\"a\"", ""))
+            assertTrue(bad, runCatching { parseJsonRoot(bad) }.isFailure)
+        assertEquals(JsonMap(), parseJsonRoot(" { } "))
+        // A trailing comma is accepted in objects as it is in arrays.
+        assertEquals(parseJsonRoot("{\"a\":{\"b\":1}}"), parseJsonRoot("{\"a\":{\"b\":1,},\n}"))
+    }
+
+    @Test fun keysStartingWithADigitStayPublicInGoAndDart() {
+        assertHas(gen("{\"2fa_enabled\":true}", TypeLang.GO), "\tN2faEnabled bool `json:\"2fa_enabled\"`")
+        assertHas(gen("{\"2fa_enabled\":true}", TypeLang.DART), "Root({required this.n2faEnabled});", "@JsonKey(name: \"2fa_enabled\")")
+    }
+
+    @Test fun javaImportsCollectionsAndHasOnePublicRecord() {
+        val out = gen("{\"notify\":true,\"ids\":[1],\"data\":{\"v\":{}}}", TypeLang.JAVA)
+        assertHas(out, "import java.util.List;\nimport java.util.Map;\n\n", "public record Root(", "@JsonProperty(\"notify\") boolean notify_")
+        assertEquals(1, Regex("public record").findAll(out).count())
+        assertHas(gen("[{\"a\":{\"b\":1}}]", TypeLang.JAVA), "public record RootItem(", "\nrecord A(")
+    }
+
+    @Test fun moshiAndGsonImportTheirAnnotations() {
+        assertTrue(gen("{\"first_name\":\"x\"}", opts = TypeOptions(kotlinLib = KotlinLib.MOSHI)).startsWith("import com.squareup.moshi.Json\nimport com.squareup.moshi.JsonClass\n\n"))
+        assertTrue(gen("{\"first_name\":\"x\"}", opts = TypeOptions(kotlinLib = KotlinLib.GSON)).startsWith("import com.google.gson.annotations.SerializedName\n\n"))
+    }
+
+    @Test fun rustValueMissingFromSomeElementsGetsADefault() {
+        assertHas(gen("[{\"v\":1},{\"v\":\"x\"},{}]", TypeLang.RUST), "    #[serde(default)]\n    pub v: serde_json::Value,")
+        assertFalse(gen("[{\"v\":1},{}]", TypeLang.RUST).contains("default"))
+    }
+
+    @Test fun swiftSaysWhenAnyCodableIsNeeded() {
+        assertTrue(gen("{\"x\":null}", TypeLang.SWIFT).startsWith("// AnyCodable is not part of Swift."))
+        assertFalse(gen("{\"x\":1}", TypeLang.SWIFT).contains("AnyCodable"))
     }
 }

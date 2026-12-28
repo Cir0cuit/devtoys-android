@@ -75,4 +75,22 @@ class SemverTest {
         assertTrue(!ok("1.3.0", "1.2.*", cargo = true))
         assertTrue(ok("1.2.3", "=1.2.3", cargo = true))
     }
+
+    @Test fun preReleaseReasonWinsOverAnEarlierSet() {
+        assertTrue(rangeFailure(v("2.5.0-beta"), parseRange("^1.0.0 || ^2.0.0"))!!.startsWith("Pre-release excluded"))
+    }
+
+    @Test fun bestMatchComesFromEveryLine() {
+        val list = (0..799).joinToString("\n") { "1.$it.0" } + "\nnope\n"
+        val check = checkRange(list, parseRange("^1.0.0"), 500)
+        assertEquals("1.799.0", check.best.toString())
+        assertEquals(801, check.total)
+        assertEquals(500, check.rows.size)
+        assertEquals("1.0.0" to "Satisfies", check.rows.first())
+        assertNull(checkRange("nope", parseRange("*"), 5).best)
+    }
+
+    @Test fun hugeNumberInRangeIsExplained() {
+        assertEquals("The number 99999999999999999999 is too large.", runCatching { parseRange("^99999999999999999999") }.exceptionOrNull()!!.message)
+    }
 }

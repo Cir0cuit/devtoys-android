@@ -10,9 +10,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.ui.*
 import com.cir0cuit.devtoys.tools.base.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 
-/** ponytail: range checks run on the main thread; capped so a huge paste stays cheap. */
-private const val MAX_VERSIONS = 500
+/** Most versions explained one by one; the best match still looks at all of them. */
+private const val MAX_ROWS = 500
 
 class SemverTool : Tool {
     override val descriptor = ToolDescriptor(
@@ -24,22 +27,17 @@ class SemverTool : Tool {
         keywords = listOf("semver", "version", "compare", "sort", "range", "npm", "cargo", "caret", "tilde", "dependency")
     )
 
-    @OptIn(ExperimentalMaterial3Api::class)
     @Composable override fun Content(modifier: Modifier) {
         var mode by rememberSaveable { mutableStateOf(0) }
-        var a by rememberSaveable { mutableStateOf("1.2.3") }
-        var b by rememberSaveable { mutableStateOf("1.10.0-rc.1") }
-        var list by rememberSaveable { mutableStateOf("1.10.0\n1.2.3\n1.10.0-rc.1\n2.0.0\n1.2.3-beta") }
-        var range by rememberSaveable { mutableStateOf("^1.2.3") }
+        var a by rememberText("1.2.3")
+        var b by rememberText("1.10.0-rc.1")
+        var list by rememberText("1.10.0\n1.2.3\n1.10.0-rc.1\n2.0.0\n1.2.3-beta")
+        var range by rememberText("^1.2.3")
         var cargo by rememberSaveable { mutableStateOf(false) }
         var descending by rememberSaveable { mutableStateOf(false) }
 
         ToolScaffold(descriptor.title, modifier = modifier) {
-            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                listOf("Compare", "Sort", "Range").forEachIndexed { i, label ->
-                    SegmentedButton(selected = mode == i, onClick = { mode = i }, shape = SegmentedButtonDefaults.itemShape(i, 3)) { Text(label) }
-                }
-            }
+            SegmentedRow(listOf(0, 1, 2), mode, { mode = it }) { listOf("Compare", "Sort", "Range")[it] }
             Spacer(Modifier.height(16.dp))
             when (mode) {
                 0 -> {
@@ -61,14 +59,14 @@ class SemverTool : Tool {
                 1 -> {
                     MonoTextField(list, { list = it }, "Versions, one per line", minLines = 4)
                     Spacer(Modifier.height(8.dp))
-                    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                        listOf("Ascending", "Descending").forEachIndexed { i, label ->
-                            SegmentedButton(selected = descending == (i == 1), onClick = { descending = i == 1 }, shape = SegmentedButtonDefaults.itemShape(i, 2)) { Text(label) }
-                        }
-                    }
+                    SegmentedRow(listOf(false, true), descending, { descending = it }) { if (it) "Descending" else "Ascending" }
                     Spacer(Modifier.height(16.dp))
-                    val (sorted, bad) = remember(list, descending) { sortVersions(list.lines().take(MAX_VERSIONS), descending) }
-                    OutputPanel(sorted.joinToString("\n"), label = "Sorted")
+                    val result by produceState("" to emptyList<String>(), list, descending) {
+                        if (value.first.isNotEmpty()) delay(200)
+                        value = withContext(Dispatchers.Default) { sortVersions(list.lines(), descending).let { (ok, bad) -> ok.joinToString("\n") to bad } }
+                    }
+                    val (sorted, bad) = result
+                    OutputPanel(sorted, label = "Sorted")
                     if (bad.isNotEmpty()) {
                         Spacer(Modifier.height(8.dp))
                         SemverError("Skipped ${bad.size} line(s) that are not SemVer: ${bad.take(3).joinToString(", ")}${if (bad.size > 3) ", ..." else ""}")
@@ -79,32 +77,28 @@ class SemverTool : Tool {
                     Spacer(Modifier.height(8.dp))
                     MonoTextField(range, { range = it }, if (cargo) "Requirement, like >=1.2, <1.5" else "Range, like ^1.2.3 || >=2.0 <3", minLines = 1, maxLines = 2)
                     Spacer(Modifier.height(8.dp))
-                    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                        listOf("npm", "Cargo").forEachIndexed { i, label ->
-                            SegmentedButton(selected = cargo == (i == 1), onClick = { cargo = i == 1 }, shape = SegmentedButtonDefaults.itemShape(i, 2)) { Text(label) }
-                        }
-                    }
+                    SegmentedRow(listOf(false, true), cargo, { cargo = it }) { if (it) "Cargo" else "npm" }
                     Spacer(Modifier.height(16.dp))
                     val parsedRange = remember(range, cargo) { runCatching { parseRange(range, cargo) } }
                     val sets = parsedRange.getOrNull()
                     if (sets == null) {
                         SemverError("${parsedRange.exceptionOrNull()?.message ?: "Can't read this range."} Use forms like ^1.2.3, ~1.2, 1.x or >=1.0 <2.0.")
                     } else {
-                        val lines = list.lines().map { it.trim() }.filter { it.isNotEmpty() }.take(MAX_VERSIONS)
-                        val rows = remember(lines, sets) {
-                            val checked = lines.map { line -> line to parseSemver(line)?.let { rangeFailure(it, sets) to it } }
-                            val best = checked.mapNotNull { (_, r) -> r?.takeIf { it.first == null }?.second }.maxOrNull()
-                            listOf("Range means" to sets.joinToString(" || ") { it.joinToString(" ") }) +
-                                ("Highest match" to (best?.toString() ?: "None")) +
-                                checked.map { (line, r) ->
-                                    line to when {
-                                        r == null -> "Not SemVer. Use MAJOR.MINOR.PATCH."
-                                        r.first == null -> "Satisfies"
-                                        else -> r.first!!
-                                    }
-                                }
+                        // Kept with its range, so the reasons below never belong to another one.
+                        val checked by produceState<Pair<String, RangeCheck>?>(null, list, sets) {
+                            if (value != null) delay(200)
+                            value = withContext(Dispatchers.Default) { sets.joinToString(" || ") { it.joinToString(" ") } to checkRange(list, sets, MAX_ROWS) }
                         }
-                        LabeledValueSlab(rows)
+                        checked?.let { (meaning, check) ->
+                            LabeledValueSlab(listOf("Range means" to meaning, "Highest match" to (check.best?.toString() ?: "None")) + check.rows)
+                            if (check.total > check.rows.size) {
+                                Spacer(Modifier.height(8.dp))
+                                Text(
+                                    "Showing the first ${check.rows.size} of ${check.total} versions. The highest match is from all of them.",
+                                    style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
                     }
                 }
             }

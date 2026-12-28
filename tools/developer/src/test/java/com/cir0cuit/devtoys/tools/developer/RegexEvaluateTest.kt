@@ -94,4 +94,38 @@ class RegexEvaluateTest {
         assertEquals("""/a\.b/g""", regexAsCode("a.b", Pattern.LITERAL, "JavaScript"))
         assertEquals("# no equivalent for: unix lines\nre.compile(r'a')", regexAsCode("a", Pattern.UNIX_LINES, "Python"))
     }
+
+    @Test fun runKeepsTheTextItsHitsBelongTo() {
+        val run = runRegex(RegexMode.MATCH, "b", "ab", 0)
+        assertEquals("ab", run.input)
+        assertEquals(2, run.hits.single().end)
+    }
+
+    @Test fun cancelledRunStopsBetweenMatches() {
+        var calls = 0
+        val stopped = runCatching {
+            runRegex(RegexMode.MATCH, "a", "aaaa", 0) { if (++calls == 2) throw kotlinx.coroutines.CancellationException() }
+        }
+        assertTrue(stopped.exceptionOrNull() is kotlinx.coroutines.CancellationException)
+        assertEquals(2, calls)
+    }
+
+    @Test fun groupNamesSkipQuotedTextAndComments() {
+        assertEquals(mapOf(1 to "year"), groupNames("""\Q(\E(?<year>\d+)"""))
+        assertEquals(mapOf(1 to "n"), groupNames("a # (note)\n(?<n>b)", Pattern.COMMENTS))
+        assertEquals(mapOf(2 to "n"), groupNames("a # (note)\n(?<n>b)"))
+        assertEquals("Match 1 (0-5): (2024\n  Group year (1-5): 2024", regexMatchText("""\Q(\E(?<year>\d+)""", "(2024"))
+    }
+
+    @Test fun copyAsCodeForPatternsOtherEnginesReadDifferently() {
+        assertEquals("""re.compile(r'(?P<q>[\'"]).*?(?P=q)')""", regexAsCode("""(?<q>['"]).*?\k<q>""", 0, "Python"))
+        assertEquals("""re.compile(r'it\'s')""", regexAsCode("""it\'s""", 0, "Python"))
+        assertEquals("""re.compile(r'\\k<q>')""", regexAsCode("""\\k<q>""", 0, "Python"))
+        assertEquals("""re.compile(r'\\k<q>')""", regexAsCode("""\k<q>""", Pattern.LITERAL, "Python"))
+        assertEquals("re.compile(r\'\'\'a # x\nb\'\'\', re.X)", regexAsCode("a # x\nb", Pattern.COMMENTS, "Python"))
+        assertEquals("""grep -oP -e '-\d+'""", regexAsCode("""-\d+""", 0, "grep"))
+        assertEquals("// no equivalent for: lookaround\nregexp.MustCompile(`(?<=a)b`)", regexAsCode("(?<=a)b", 0, "Go"))
+        assertEquals("// no equivalent for: backreferences\nregexp.MustCompile(`(a)\\1`)", regexAsCode("""(a)\1""", 0, "Go"))
+        assertEquals("""regexp.MustCompile(`\(?=a(?<n>b)`)""", regexAsCode("""\(?=a(?<n>b)""", 0, "Go"))
+    }
 }

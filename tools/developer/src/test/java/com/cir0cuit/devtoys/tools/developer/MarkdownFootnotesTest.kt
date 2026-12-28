@@ -12,7 +12,7 @@ class MarkdownFootnotesTest {
     @Test fun referenceAndDefinition() {
         assertEquals(
             "Text<sup><a href=\"#fn1\" id=\"ref1\">1</a></sup>\n\n" +
-                "<p><sup id=\"fn1\">1.</sup> Note <a href=\"#ref1\">↩</a></p>",
+                "\n<sup id=\"fn1\">1.</sup> Note <a href=\"#ref1\">↩</a>\n",
             render("Text[^1]\n\n[^1]: Note")
         )
     }
@@ -69,5 +69,26 @@ class MarkdownFootnotesTest {
 
     @Test fun nulIsNotPassedThrough() {
         assertFalse(render("a\u0000b").contains('\u0000'))
+    }
+
+    @Test fun markdownInsideAFootnoteIsRendered() {
+        val html = markdownToHtml(render("Text[^1]\n\n[^1]: See **bold** and [docs](http://a)\n[^2]: Two"), standalone = false)
+        assertTrue(html, html.contains("<strong>bold</strong> and <a href=\"http://a\">docs</a>"))
+        assertTrue(html, html.contains("<p><sup id=\"fn2\">2.</sup> Two"))
+    }
+
+    @Test fun wrappedFootnoteStaysOneParagraph() {
+        for (next in listOf("\n    wraps `here`.", "\n\twraps `here`.", "\nwraps `here`.", "\r\n    wraps `here`.")) {
+            val html = markdownToHtml(render("Text[^1] more.\n\n[^1]: A long footnote that" + next), standalone = false)
+            assertTrue(html, html.contains("<p><sup id=\"fn1\">1.</sup> A long footnote that wraps <code>here</code>. <a href=\"#ref1\">↩</a></p>"))
+        }
+    }
+
+    @Test fun blockAfterAFootnoteIsNotPartOfIt() {
+        // CommonMark 5.2, 4.2, 4.5 and 4.1: these can interrupt a paragraph.
+        for (block in listOf("- item", "# Title", "```\ncode\n```", "---", "> quote", "[^2]: Two", "| a |\n|---|\n| 1 |")) {
+            val out = render("[^1]: Note\n$block")
+            assertTrue(out, out.startsWith("\n<sup id=\"fn1\">1.</sup> Note <a href=\"#ref1\">↩</a>\n"))
+        }
     }
 }

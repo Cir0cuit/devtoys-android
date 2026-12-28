@@ -42,4 +42,43 @@ class MarkdownFormattingTest {
         val page = markdownToHtml("hi", standalone = true)
         assertTrue(page.startsWith("<!doctype html>") && page.contains("<p>hi</p>") && page.endsWith("</html>\n"))
     }
+
+    @Test fun cursorStaysBehindAnInsertedPrefix() {
+        assertEquals(TextEdit("- ", 2, 2), toggleLinePrefix(TextEdit("", 0, 0), "- "))
+        assertEquals(TextEdit("a\n> Groceries", 6, 6), toggleLinePrefix(TextEdit("a\nGroceries", 4, 4), "> "))
+        // Removing the prefix never moves the cursor to the line above.
+        assertEquals(TextEdit("a\nb", 2, 2), toggleLinePrefix(TextEdit("a\n- b", 3, 3), "- "))
+    }
+
+    @Test fun italicAndBoldCombine() {
+        val bold = TextEdit("**hi**", 2, 4)
+        val both = wrapSelection(bold, "*", "*", "x")
+        assertEquals(TextEdit("***hi***", 3, 5), both)
+        assertEquals(bold, wrapSelection(both, "*", "*", "x"))
+        assertEquals(TextEdit("*hi*", 1, 3), wrapSelection(both, "**", "**", "x"))
+        assertEquals(TextEdit("hi", 0, 2), wrapSelection(TextEdit("*hi*", 1, 3), "*", "*", "x"))
+    }
+
+    @Test fun tableStandsApartFromTheTextAroundIt() {
+        val html = markdownToHtml(insertBlock(TextEdit("Intro text\nfoo", 10, 10), TABLE_SNIPPET).text, standalone = false)
+        assertTrue(html, html.contains("<p>Intro text</p>\n<table>") && html.contains("<p>foo</p>"))
+        val before = markdownToHtml(insertBlock(TextEdit("foo", 0, 0), TABLE_SNIPPET).text, standalone = false)
+        assertTrue(before, before.contains("<p>foo</p>"))
+    }
+
+    @Test fun htmlHasTaskBoxesLikeThePreview() {
+        assertEquals(
+            "<ul>\n<li><input type=\"checkbox\" disabled checked> Done</li>\n<li><input type=\"checkbox\" disabled> <strong>Todo</strong></li>\n<li>[y] no</li>\n</ul>\n",
+            markdownToHtml("- [x] Done\n- [ ] **Todo**\n- [y] no", standalone = false)
+        )
+    }
+
+    @Test fun htmlLinksBareUrls() {
+        fun html(s: String) = markdownToHtml(s, standalone = false).trim()
+        assertEquals("<p>See <a href=\"https://example.com/a_b_c?x=1\">https://example.com/a_b_c?x=1</a>, ok</p>", html("See https://example.com/a_b_c?x=1, ok"))
+        assertEquals("<p>(<a href=\"http://a.b/c_(d)\">http://a.b/c_(d)</a>)</p>", html("(http://a.b/c_(d))"))
+        // Links and code stay as they are.
+        assertEquals("<p><a href=\"http://a\">http://b</a> <code>http://c</code></p>", html("[http://b](http://a) `http://c`"))
+        assertEquals("<p><a href=\"http://a\">http://a</a></p>", html("<a href=\"http://a\">http://a</a>"))
+    }
 }

@@ -82,7 +82,8 @@ private val PARTIAL = Regex("^[vV]?(\\d+|[xX*])(?:\\.(\\d+|[xX*]))?(?:\\.(\\d+|[
 private fun parsePartial(s: String): PartialVersion {
     if (s.isEmpty()) return PartialVersion(null, null, null, emptyList())
     val m = PARTIAL.matchEntire(s) ?: throw IllegalArgumentException("Can't read \"$s\" as a version.")
-    fun num(g: String) = g.takeIf { it.isNotEmpty() && it.first().isDigit() }?.toLong()
+    fun num(g: String) = g.takeIf { it.isNotEmpty() && it.first().isDigit() }
+        ?.let { it.toLongOrNull() ?: throw IllegalArgumentException("The number $it is too large.") }
     val ma = num(m.groupValues[1])
     val mi = if (ma == null) null else num(m.groupValues[2])
     val pa = if (mi == null) null else num(m.groupValues[3])
@@ -146,11 +147,30 @@ internal fun rangeFailure(v: Semver, range: List<List<RangeComparator>>): String
         val preBlocked = failed == null && v.pre.isNotEmpty() && set.none { it.v.pre.isNotEmpty() && it.v.core == v.core }
         when {
             failed == null && !preBlocked -> return null
-            preBlocked -> best = best ?: "Pre-release excluded: the range names no pre-release of ${v.core.toList().joinToString(".")}"
+            // Overrides an earlier reason: this set fits except for the pre-release rule.
+            preBlocked -> best = "Pre-release excluded: the range names no pre-release of ${v.core.toList().joinToString(".")}"
             else -> best = best ?: "Fails $failed"
         }
     }
     return best ?: "Fails the range"
+}
+
+/** A checked version list: [best] looks at every line, [rows] explains only the first ones. */
+internal data class RangeCheck(val best: Semver?, val total: Int, val rows: List<Pair<String, String>>)
+
+/** Checks every non-empty line of [list] against [range]; the reasons are kept for the first [maxRows] lines. */
+internal fun checkRange(list: String, range: List<List<RangeComparator>>, maxRows: Int): RangeCheck {
+    val rows = mutableListOf<Pair<String, String>>()
+    var best: Semver? = null
+    var total = 0
+    for (line in list.lineSequence().map { it.trim() }.filter { it.isNotEmpty() }) {
+        total++
+        val version = parseSemver(line)
+        val failure = version?.let { rangeFailure(it, range) }
+        if (version != null && failure == null && (best == null || version > best)) best = version
+        if (rows.size < maxRows) rows += line to if (version == null) "Not SemVer. Use MAJOR.MINOR.PATCH." else failure ?: "Satisfies"
+    }
+    return RangeCheck(best, total, rows)
 }
 
 /** Versions sorted by precedence; lines that are not SemVer come back separately. */

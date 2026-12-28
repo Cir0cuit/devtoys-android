@@ -1,6 +1,6 @@
 package com.cir0cuit.devtoys.tools.developer
 
-import com.cir0cuit.devtoys.tools.base.OnSharedText
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
@@ -9,6 +9,7 @@ import android.graphics.Picture
 import android.graphics.pdf.PdfDocument
 import android.net.Uri
 import android.provider.OpenableColumns
+import android.text.Spanned
 import android.util.DisplayMetrics
 import android.util.Log
 import android.view.View
@@ -16,8 +17,10 @@ import android.view.ViewGroup
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.BasicTextField
@@ -52,8 +55,15 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextRange
@@ -82,6 +92,14 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 private const val MAX_OPEN_BYTES = 256 * 1024
+
+/**
+ * A footnote definition and the lines that continue its paragraph. A line indented by less than 4 spaces does not
+ * when it starts a block: heading, quote, list, table, HTML, masked code fence (NUL), link or footnote definition, or rule.
+ */
+private val FOOTNOTE_LINES = Regex(
+    """(?m)^\[\^[^\]]+\]:.*(?:\r?\n(?:(?: {4}|\t)[ \t]*\S|(?! {0,3}(?:#{1,6}[ \t]|>|[-*+][ \t]|1[.)][ \t]|[|<\u0000]|\[[^\]]+\]:|(?:[-*_][ \t]*){3,}$)) {0,3}\S).*)++"""
+)
 
 private val CHEATS = listOf(
     "Heading 1" to "# Heading 1",
@@ -116,32 +134,53 @@ class MarkdownTool : Tool {
         fileTypes = setOf("md", "markdown", "mdown", "mkd", "mkdn")
     )
 
+    @OptIn(ExperimentalLayoutApi::class)
     @Composable override fun Content(modifier: Modifier) {
         var tabIndex by rememberSaveable { mutableStateOf(0) }
-        var field by rememberSaveable(stateSaver = TextFieldValue.Saver) {
-            mutableStateOf(TextFieldValue("# Hello World\n\nThis is **Markdown**."))
+        // The saved copy is split up, because a TextFieldValue with a long text is too large for the saved state.
+        var input by rememberText("# Hello World\n\nThis is **Markdown**.")
+        var selectionStart by rememberSaveable { mutableIntStateOf(0) }
+        var selectionEnd by rememberSaveable { mutableIntStateOf(0) }
+        var field by remember { mutableStateOf(TextFieldValue(input, TextRange(selectionStart, selectionEnd))) }
+        fun update(value: TextFieldValue) {
+            field = value
+            input = value.text
+            selectionStart = value.selection.start
+            selectionEnd = value.selection.end
         }
-        OnSharedText { field = TextFieldValue(it) }
-        val input = field.text
         var exportMenu by remember { mutableStateOf(false) }
 
         val context = LocalContext.current
         val scope = rememberCoroutineScope()
+        // The file that Save overwrites, and its name.
         var openedUri by rememberSaveable { mutableStateOf<Uri?>(null) }
+        var openedName by rememberSaveable { mutableStateOf<String?>(null) }
+        // Shared text is a new document, not an edit of the file opened before.
+        OnSharedText { update(TextFieldValue(it)); openedUri = null; openedName = null }
         var showSaveDialog by remember { mutableStateOf(false) }
 
         val clipboard = LocalClipboardManager.current
         fun toast(message: String) = Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
 
+        fun <T> pickFile(launcher: ActivityResultLauncher<T>, request: T) = try {
+            launcher.launch(request)
+        } catch (e: ActivityNotFoundException) {
+            toast("No file manager found")
+        }
+        fun attach(uri: Uri, name: String?) {
+            openedUri = uri
+            openedName = name
+            val flags = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+            runCatching { context.contentResolver.takePersistableUriPermission(uri, flags) }
+        }
+
         val openFileLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
             if (uri != null) {
                 scope.launch {
-                    val result = withContext(Dispatchers.IO) { runCatching { readTextFile(context, uri) } }
+                    val (result, name) = withContext(Dispatchers.IO) { readTextFile(context, uri, MAX_OPEN_BYTES) to fileName(context, uri) }
                     result.onSuccess { text ->
-                        field = TextFieldValue(text)
-                        openedUri = uri
-                        val flags = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
-                        runCatching { context.contentResolver.takePersistableUriPermission(uri, flags) }
+                        update(TextFieldValue(text))
+                        attach(uri, name)
                     }.onFailure { e ->
                         toast("Could not open the file: ${e.message}")
                     }
@@ -151,14 +190,15 @@ class MarkdownTool : Tool {
 
         val saveMdLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/markdown")) { uri: Uri? ->
             if (uri != null) {
-                val ok = runCatching {
-                    context.contentResolver.openOutputStream(uri)?.use { stream ->
-                        stream.write(input.toByteArray())
-                    } != null
-                }.getOrDefault(false)
-                toast(if (ok) "Saved" else "Could not save the file. Try another location.")
+                val text = input
+                scope.launch {
+                    val (ok, name) = withContext(Dispatchers.IO) { writeUri(context, uri, text.toByteArray()) to fileName(context, uri) }
+                    if (ok) attach(uri, name)
+                    toast(if (ok) "Saved" else "Could not save the file. Try another location.")
+                }
             }
         }
+        fun saveAs() = pickFile(saveMdLauncher, openedName ?: "document.md")
         val savePdfLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")) { uri: Uri? ->
             if (uri != null) {
                 val text = input
@@ -181,25 +221,22 @@ class MarkdownTool : Tool {
         }
         fun edit(change: (TextEdit) -> TextEdit) {
             val result = change(TextEdit(field.text, field.selection.min, field.selection.max))
-            field = TextFieldValue(result.text, TextRange(result.start, result.end))
+            update(TextFieldValue(result.text, TextRange(result.start, result.end)))
         }
 
         if (showSaveDialog) {
             AlertDialog(
                 onDismissRequest = { showSaveDialog = false },
                 title = { Text("Save changes") },
-                text = { Text("Overwrite the opened file, or save a new copy?") },
+                text = { Text("Overwrite ${openedName ?: "the opened file"}, or save a new copy?") },
                 confirmButton = {
                     TextButton(onClick = {
                         showSaveDialog = false
+                        val text = input
                         openedUri?.let { uri ->
-                            try {
-                                context.contentResolver.openOutputStream(uri, "wt")?.use { stream ->
-                                    stream.write(input.toByteArray())
-                                }
-                                toast("Saved")
-                            } catch (e: Exception) {
-                                toast("Could not overwrite the file. Use Save as instead.")
+                            scope.launch {
+                                val ok = withContext(Dispatchers.IO) { writeUri(context, uri, text.toByteArray()) }
+                                toast(if (ok) "Saved" else "Could not overwrite the file. Use Save as instead.")
                             }
                         }
                     }) { Text("Overwrite") }
@@ -207,7 +244,7 @@ class MarkdownTool : Tool {
                 dismissButton = {
                     TextButton(onClick = {
                         showSaveDialog = false
-                        saveMdLauncher.launch("document.md")
+                        saveAs()
                     }) { Text("Save as") }
                 }
             )
@@ -215,59 +252,58 @@ class MarkdownTool : Tool {
 
         ToolScaffold(descriptor.title, modifier = modifier, scrollable = false) {
             TabRow(selectedTabIndex = tabIndex) {
-                Tab(selected = tabIndex == 0, onClick = { tabIndex = 0 }, text = { Text("Code") })
-                Tab(selected = tabIndex == 1, onClick = { tabIndex = 1 }, text = { Text("Preview") })
-                Tab(selected = tabIndex == 2, onClick = { tabIndex = 2 }, text = { Text("Cheatsheet") })
+                Tab(selected = tabIndex == 0, onClick = { tabIndex = 0 }, text = { FitText("Code") })
+                Tab(selected = tabIndex == 1, onClick = { tabIndex = 1 }, text = { FitText("Preview") })
+                Tab(selected = tabIndex == 2, onClick = { tabIndex = 2 }, text = { FitText("Cheatsheet") })
             }
             Spacer(modifier = Modifier.height(16.dp))
-            if (tabIndex == 0) {
+            val editable = rememberEditable(input)
+            if (tabIndex == 0 && editable) {
                 FormattingToolbar(::edit)
                 Spacer(modifier = Modifier.height(8.dp))
             }
             Box(modifier = Modifier.weight(1f)) {
                 when (tabIndex) {
-                    0 -> MarkdownEditor(field, { field = it }, modifier = Modifier.fillMaxSize())
+                    0 -> if (editable) MarkdownEditor(field, ::update, modifier = Modifier.fillMaxSize())
+                    // Shows the size, the beginning and a clear button instead of an editor.
+                    else NumberedTextField(input, { update(TextFieldValue(it)) }, Modifier.fillMaxSize(), label = "Markdown")
                     1 -> PreviewMode(input)
                     else -> CheatsheetMode()
                 }
             }
             if (tabIndex == 0 || tabIndex == 1) {
                 Spacer(modifier = Modifier.height(8.dp))
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    ActionButton(Icons.Default.FolderOpen, "Open") {
-                        openFileLauncher.launch(arrayOf("text/*", "text/markdown", "application/octet-stream"))
+                // Two groups at the edges; the second one moves to its own line when large text leaves no room.
+                FlowRow(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        ActionButton(Icons.Default.FolderOpen, "Open") {
+                            pickFile(openFileLauncher, arrayOf("text/*", "text/markdown", "application/octet-stream"))
+                        }
+                        ActionButton(Icons.Default.Save, "Save") { if (openedUri != null) showSaveDialog = true else saveAs() }
                     }
-                    ActionButton(Icons.Default.Save, "Save") {
-                        if (openedUri != null) showSaveDialog = true else saveMdLauncher.launch("document.md")
-                    }
-                    Spacer(Modifier.weight(1f))
-                    IconButton(onClick = { shareText(context, input) }) {
-                        Icon(Icons.Default.Share, contentDescription = "Share Markdown")
-                    }
-                    Box {
-                        ActionButton(Icons.Default.SaveAlt, "Export") { exportMenu = true }
-                        DropdownMenu(expanded = exportMenu, onDismissRequest = { exportMenu = false }) {
-                            DropdownMenuItem(
-                                text = { Text("PDF file") },
-                                leadingIcon = { Icon(Icons.Default.PictureAsPdf, contentDescription = null) },
-                                onClick = { exportMenu = false; savePdfLauncher.launch("document.pdf") }
-                            )
-                            DropdownMenuItem(
-                                text = { Text("HTML file") },
-                                leadingIcon = { Icon(Icons.Default.Code, contentDescription = null) },
-                                onClick = { exportMenu = false; withHtml(standalone = true) { saveHtml("document.html", it.toByteArray()) } }
-                            )
-                            DropdownMenuItem(
-                                text = { Text("Copy as HTML") },
-                                leadingIcon = { Icon(Icons.Default.ContentCopy, contentDescription = null) },
-                                onClick = {
-                                    exportMenu = false
-                                    withHtml(standalone = false) {
-                                        clipboard.setText(AnnotatedString(it))
-                                        toast("Copied HTML")
-                                    }
-                                }
-                            )
+                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        IconButton(onClick = { shareText(context, input) }) {
+                            Icon(Icons.Default.Share, contentDescription = "Share Markdown")
+                        }
+                        Box {
+                            ActionButton(Icons.Default.SaveAlt, "Export") { exportMenu = true }
+                            DropdownMenu(expanded = exportMenu, onDismissRequest = { exportMenu = false }) {
+                                DropdownMenuItem(
+                                    text = { Text("PDF file") },
+                                    leadingIcon = { Icon(Icons.Default.PictureAsPdf, contentDescription = null) },
+                                    onClick = { exportMenu = false; pickFile(savePdfLauncher, "document.pdf") }
+                                )
+                                DropdownMenuItem(
+                                    text = { Text("HTML file") },
+                                    leadingIcon = { Icon(Icons.Default.Code, contentDescription = null) },
+                                    onClick = { exportMenu = false; withHtml(standalone = true) { saveHtml("document.html", it.toByteArray()) } }
+                                )
+                                DropdownMenuItem(
+                                    text = { Text("Copy as HTML") },
+                                    leadingIcon = { Icon(Icons.Default.ContentCopy, contentDescription = null) },
+                                    onClick = { exportMenu = false; withHtml(standalone = false) { clipboard.setText(AnnotatedString(it)) } }
+                                )
+                            }
                         }
                     }
                 }
@@ -293,7 +329,7 @@ class MarkdownTool : Tool {
             IconAction(Icons.Default.CheckBox, "Task list") { edit { toggleLinePrefix(it, "- [ ] ") } }
             IconAction(Icons.Default.FormatQuote, "Quote") { edit { toggleLinePrefix(it, "> ") } }
             IconAction(Icons.Default.TableChart, "Table") {
-                edit { insertBlock(it, "| Header 1 | Header 2 |\n|----------|----------|\n| Cell 1 | Cell 2 |") }
+                edit { insertBlock(it, TABLE_SNIPPET) }
             }
             IconAction(Icons.Default.HorizontalRule, "Horizontal rule") { edit { insertBlock(it, "\n---") } }
         }
@@ -316,20 +352,30 @@ class MarkdownTool : Tool {
     /** NumberedTextField's look, but with a TextFieldValue so the toolbar can read and set the selection. */
     @Composable private fun MarkdownEditor(value: TextFieldValue, onValueChange: (TextFieldValue) -> Unit, modifier: Modifier = Modifier) {
         val style = CodeTextStyle.copy(fontSize = 14.sp, lineHeight = 20.sp)
+        val lineNumbers = remember(value.text) { (1..value.text.count { it == '\n' } + 1).joinToString("\n") }
+        val focusRequester = remember { FocusRequester() }
+        val divider = MaterialTheme.colorScheme.outlineVariant
+        var gutterWidth by remember { mutableIntStateOf(0) }
         Box(
             modifier
                 .background(LocalSlabColor.current, MaterialTheme.shapes.medium)
+                .pointerInput(Unit) { detectTapGestures { focusRequester.requestFocus() } }
                 .verticalScroll(rememberScrollState())
         ) {
-            Row(Modifier.padding(8.dp).fillMaxWidth().defaultMinSize(minHeight = 100.dp).height(IntrinsicSize.Min)) {
+            // The divider is drawn, not laid out: a fixed height of a few thousand lines exceeds what layout can measure.
+            Row(Modifier.padding(8.dp).fillMaxWidth().defaultMinSize(minHeight = 100.dp).drawBehind {
+                drawLine(divider, Offset(gutterWidth.toFloat(), 0f), Offset(gutterWidth.toFloat(), size.height), 1.dp.toPx())
+            }) {
                 Text(
-                    (1..value.text.count { it == '\n' } + 1).joinToString("\n"),
+                    lineNumbers,
                     style = style,
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
                     textAlign = TextAlign.End,
-                    modifier = Modifier.padding(end = 8.dp, top = 4.dp, bottom = 4.dp)
+                    modifier = Modifier
+                        .onSizeChanged { gutterWidth = it.width }
+                        .padding(end = 8.dp, top = 4.dp, bottom = 4.dp)
+                        .clearAndSetSemantics {}
                 )
-                Box(Modifier.width(1.dp).fillMaxHeight().background(MaterialTheme.colorScheme.outlineVariant))
                 BasicTextField(
                     value = value,
                     onValueChange = onValueChange,
@@ -339,6 +385,8 @@ class MarkdownTool : Tool {
                         .weight(1f)
                         .padding(start = 8.dp, top = 4.dp, bottom = 4.dp)
                         .horizontalScroll(rememberScrollState())
+                        .focusRequester(focusRequester)
+                        .semantics { contentDescription = "Markdown" }
                 )
             }
         }
@@ -360,26 +408,9 @@ class MarkdownTool : Tool {
         .usePlugin(LinkifyPlugin.create())
         .build()
 
-    private fun readTextFile(context: Context, uri: Uri): String {
-        val tooLarge = "File is too large. Open files up to ${MAX_OPEN_BYTES / 1024} KB."
-        val size = context.contentResolver.query(uri, arrayOf(OpenableColumns.SIZE), null, null, null)?.use { c ->
-            if (c.moveToFirst() && !c.isNull(0)) c.getLong(0) else -1L
-        } ?: -1L
-        if (size > MAX_OPEN_BYTES) error(tooLarge)
-        val stream = context.contentResolver.openInputStream(uri) ?: error("The file could not be read.")
-        val bytes = stream.use { s ->
-            val out = ByteArrayOutputStream()
-            val buffer = ByteArray(8192)
-            while (true) {
-                val n = s.read(buffer)
-                if (n < 0) break
-                out.write(buffer, 0, n)
-                if (out.size() > MAX_OPEN_BYTES) error(tooLarge)
-            }
-            out.toByteArray()
-        }
-        return String(bytes, Charsets.UTF_8)
-    }
+    private fun fileName(context: Context, uri: Uri): String? = runCatching {
+        context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c -> if (c.moveToFirst()) c.getString(0) else null }
+    }.getOrNull()
 
     private fun writeHeadlessPdf(context: Context, markdownText: String, uri: Uri): Boolean {
         val config = Configuration(context.resources.configuration)
@@ -449,9 +480,7 @@ class MarkdownTool : Tool {
                 pageNumber++
             } while (startY < contentHeight)
 
-            val stream = context.contentResolver.openOutputStream(uri) ?: return false
-            stream.use { pdfDocument.writeTo(it) }
-            return true
+            return writeUri(context, uri, ByteArrayOutputStream().also(pdfDocument::writeTo).toByteArray())
         } finally {
             pdfDocument.close()
         }
@@ -459,15 +488,22 @@ class MarkdownTool : Tool {
 
     @Composable private fun PreviewMode(input: String) {
         val textColor = MaterialTheme.colorScheme.onSurface.toArgb()
-        Box(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+        val context = LocalContext.current
+        val markwon = remember(context) { markwon(context) }
+        val shown = remember(input) { previewOf(input) }
+        val rendered by produceState<Spanned?>(null, shown, markwon) {
+            value = withContext(Dispatchers.Default) { markwon.toMarkdown(renderFakeFootnotes(shown)) }
+        }
+        Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
             AndroidView(
                 modifier = Modifier.fillMaxWidth().padding(8.dp),
                 factory = { context -> TextView(context).apply { setTextColor(textColor) } },
                 update = { textView ->
                     textView.setTextColor(textColor)
-                    markwon(textView.context).setMarkdown(textView, renderFakeFootnotes(input))
+                    rendered?.let { markwon.setParsedMarkdown(textView, it) }
                 }
             )
+            if (shown.length < input.length) LongTextNote(shown.length, input.length)
         }
     }
 
@@ -476,15 +512,18 @@ class MarkdownTool : Tool {
         fun mask(regex: Regex, text: String) = regex.replace(text) { stash.add(it.value); "\u0000${stash.size - 1}\u0000" }
         fun esc(text: String) = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;")
         var processed = mask(Regex("""(?ms)^ {0,3}(`{3,}|~{3,})[^\n]*\n.*?(^ {0,3}\1[`~]*[ \t]*$|\z)"""), markdown.replace("\u0000", ""))
+        // A wrapped footnote becomes one line; otherwise its next lines are cut off, and indented ones turn into code.
+        processed = FOOTNOTE_LINES.replace(processed) { it.value.replace(Regex("[ \\t]*\\r?\\n[ \\t]*"), " ") }
         // CommonMark 4.4 indented code: 4-space/tab lines after a blank line or at document start.
-        // ponytail: also masks indented paragraphs inside list items; needs real block parsing to tell them apart.
+        // Also masks indented paragraphs inside list items; needs real block parsing to tell them apart.
         processed = mask(Regex("""(?:\A|\n[ \t]*\n)(?: {4}|\t)[^\n]*(?:\n(?:[ \t]*\n)*(?: {4}|\t)[^\n]*)*"""), processed)
         processed = mask(Regex("""(`+)(?!`).+?(?<!`)\1(?!`)""", RegexOption.DOT_MATCHES_ALL), processed)
         val defRegex = Regex("""(?m)^\[\^([^\]]+)\]:\s*(.+)""")
         processed = defRegex.replace(processed) { matchResult ->
             val id = esc(matchResult.groupValues[1])
             val text = matchResult.groupValues[2]
-            "<p><sup id=\"fn$id\">$id.</sup> $text <a href=\"#ref$id\">↩</a></p>"
+            // A paragraph of its own through blank lines: inside a <p> tag Markdown is not rendered.
+            "\n<sup id=\"fn$id\">$id.</sup> $text <a href=\"#ref$id\">↩</a>\n"
         }
         val refRegex = Regex("""\[\^([^\]]+)\]""")
         processed = refRegex.replace(processed) { matchResult ->
