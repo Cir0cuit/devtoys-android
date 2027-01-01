@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hash_title">Hash / suma kontrolna</string>
+    <string name="hash_description">Hashe MD5, SHA i CRC tekstu lub plików</string>
+    <string name="hash_keywords">md5, sha, checksum, skrót, funkcja skrótu, plik, crc32, sha256sum, weryfikacja, sprawdź</string>
+    <string name="hash_mode_text">Tekst</string>
+    <string name="hash_mode_files">Pliki</string>
+    <string name="hash_text_label">Tekst</string>
+    <string name="hash_input_encoding">Wejście</string>
+    <string name="hash_output_format">Wynik</string>
+    <string name="hash_choose_files">Wybierz pliki</string>
+    <plurals name="hash_file_count">
+        <item quantity="one">%1$d plik</item>
+        <item quantity="few">%1$d pliki</item>
+        <item quantity="many">%1$d plików</item>
+        <item quantity="other">%1$d pliku</item>
+    </plurals>
+    <string name="hash_files_read_failed">Nie udało się odczytać plików. Wybierz je ponownie.</string>
+    <string name="hash_compare_label">Porównaj z sumą kontrolną (opcjonalnie)</string>
+    <string name="hash_compare_paste">Wklej sumę kontrolną</string>
+    <string name="hash_compare_match">Zgodność: %1$s</string>
+    <string name="hash_compare_no_match">Brak zgodności. Sprawdź, czy suma kontrolna jest kompletna i czy wybrano jej algorytm.</string>
+    <string name="hash_verify_open">Zweryfikuj z plikiem sum kontrolnych</string>
+    <string name="hash_verify_against">Weryfikacja z plikiem %1$s</string>
+    <string name="hash_verify_stop">Zakończ weryfikację</string>
+    <string name="hash_verify_no_lines">W pliku %1$s nie znaleziono linii z sumami kontrolnymi. Użyj formatu sha256sum lub BSD.</string>
+    <string name="hash_status_ok">OK</string>
+    <string name="hash_status_failed">Niezgodny</string>
+    <string name="hash_status_pending">Sprawdzanie</string>
+    <string name="hash_status_missing">Brak</string>
+    <plurals name="hash_verify_rest_pending">
+        <item quantity="one">%1$,d plik z listy jest sprawdzany</item>
+        <item quantity="few">%1$,d pliki z listy są sprawdzane</item>
+        <item quantity="many">%1$,d plików z listy jest sprawdzanych</item>
+        <item quantity="other">%1$,d pliku z listy jest sprawdzane</item>
+    </plurals>
+    <plurals name="hash_verify_rest_missing">
+        <item quantity="one">Nie wybrano %1$,d pliku z listy</item>
+        <item quantity="few">Nie wybrano %1$,d plików z listy</item>
+        <item quantity="many">Nie wybrano %1$,d plików z listy</item>
+        <item quantity="other">Nie wybrano %1$,d pliku z listy</item>
+    </plurals>
+    <string name="hash_copy_all">Skopiuj wszystko</string>
+</resources>

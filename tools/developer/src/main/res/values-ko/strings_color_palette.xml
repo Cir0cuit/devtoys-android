@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_palette_title">색상 팔레트 생성기</string>
+    <string name="color_palette_description">한 가지 색상으로 어울리는 배색 생성</string>
+    <string name="color_palette_keywords">color, palette, hex, rgb, scheme, tailwind, shades, tints, image, 배색, 컬러, 색조합, 색조, 이미지</string>
+    <string name="color_palette_pick_image">이미지로 팔레트 생성</string>
+    <string name="color_palette_hint">색상을 탭하면 복사되고, 길게 누르면 기준 색상으로 설정됩니다.</string>
+    <string name="color_palette_use_as_base">%1$s 색상을 기준 색상으로 설정</string>
+    <string name="color_palette_from_image">이미지에서 추출</string>
+    <string name="color_palette_complementary">보색</string>
+    <string name="color_palette_analogous">유사색</string>
+    <string name="color_palette_triadic">삼각 배색</string>
+    <string name="color_palette_monochromatic">단색 배색</string>
+    <string name="color_palette_tints_and_shades">밝은 색조와 어두운 색조</string>
+    <string name="color_palette_export_as">내보내기 형식</string>
+    <string name="color_palette_share_scale">색상 단계 공유</string>
+    <string name="color_palette_scale">색상 단계</string>
+    <string name="color_palette_export_css">CSS 변수</string>
+    <string name="color_palette_export_tailwind">Tailwind 설정</string>
+    <string name="color_palette_export_json">디자인 토큰(JSON)</string>
+</resources>

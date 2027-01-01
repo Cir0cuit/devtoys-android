@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keypair_title">Γεννήτρια ζευγών κλειδιών</string>
+    <string name="keypair_description">Δημιουργία κλειδιών RSA και EC ως PEM, SSH ή JWK</string>
+    <string name="keypair_keywords">rsa, ec, ecdsa, ssh, pem, jwk, ζεύγος κλειδιών, δημόσιο κλειδί, ιδιωτικό κλειδί, public key, private key, openssh, key pair, δημιουργία</string>
+    <string name="keypair_type">Τύπος κλειδιού</string>
+    <string name="keypair_ssh_comment">Σχόλιο SSH (προαιρετικό)</string>
+    <string name="keypair_generate">Δημιουργία</string>
+    <string name="keypair_generating">Δημιουργία… Το RSA 4096 μπορεί να χρειαστεί αρκετά δευτερόλεπτα.</string>
+    <string name="keypair_error">Δεν ήταν δυνατή η δημιουργία του κλειδιού (%1$s). Δοκιμάστε άλλον τύπο κλειδιού.</string>
+    <string name="keypair_ssh_public">Δημόσιο κλειδί OpenSSH</string>
+    <string name="keypair_ssh_fingerprint">Δακτυλικό αποτύπωμα SSH</string>
+    <string name="keypair_public_pem">Δημόσιο κλειδί (SPKI PEM)</string>
+    <string name="keypair_private_pem">Ιδιωτικό κλειδί (PKCS#8 PEM)</string>
+    <string name="keypair_public_jwk">Δημόσιο JWK</string>
+    <string name="keypair_private_jwk">Ιδιωτικό JWK</string>
+    <string name="keypair_save_public">Αποθήκευση δημόσιου κλειδιού</string>
+    <string name="keypair_save_private">Αποθήκευση ιδιωτικού κλειδιού</string>
+</resources>

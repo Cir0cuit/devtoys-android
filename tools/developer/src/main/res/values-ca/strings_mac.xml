@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mac_title">Cerca d\'adreces MAC</string>
+    <string name="mac_description">Formata una adreça MAC i troba\'n el fabricant</string>
+    <string name="mac_keywords">mac, adreça, formatar, oui, fabricant, vendor, eui-64, arp</string>
+    <string name="mac_input">Adreça MAC, IPv6 EUI-64 o text enganxat</string>
+    <string name="mac_hint">Introdueix 12 dígits hex com 00:1A:2B:3C:4D:5E o una adreça IPv6 EUI-64, o enganxa la sortida d\'arp -a o d\'ip neigh.</string>
+    <plurals name="mac_found">
+        <item quantity="one">S\'ha trobat %1$d adreça</item>
+        <item quantity="many">S\'han trobat %1$d d\'adreces</item>
+        <item quantity="other">S\'han trobat %1$d adreces</item>
+    </plurals>
+    <plurals name="mac_found_capped">
+        <item quantity="one">S\'ha trobat %1$d adreça; se\'n mostren les primeres %2$d.</item>
+        <item quantity="many">S\'han trobat %1$d d\'adreces; se\'n mostren les primeres %2$d.</item>
+        <item quantity="other">S\'han trobat %1$d adreces; se\'n mostren les primeres %2$d.</item>
+    </plurals>
+    <string name="mac_share_title">Adreces MAC</string>
+    <string name="mac_share_csv">Comparteix com a CSV</string>
+    <string name="mac_address">Adreça MAC</string>
+    <string name="mac_vendor">Fabricant</string>
+    <string name="mac_type">Tipus</string>
+    <string name="mac_administration">Administració</string>
+    <string name="mac_administration_local">Local (bit U/L activat)</string>
+    <string name="mac_administration_universal">Universal (assignada pel fabricant)</string>
+    <string name="mac_format_colon">Separada per dos punts</string>
+    <string name="mac_format_hyphen">Separada per guionets</string>
+    <string name="mac_format_cisco">Format de Cisco amb punts</string>
+    <string name="mac_eui64">ID d\'interfície EUI-64</string>
+    <string name="mac_link_local">IPv6 d\'enllaç local (SLAAC)</string>
+    <string name="mac_type_unicast">Unicast</string>
+    <string name="mac_type_multicast">Multicast</string>
+    <string name="mac_type_broadcast">Broadcast</string>
+    <string name="mac_type_unicast_in_list">unicast</string>
+    <string name="mac_type_multicast_in_list">multicast</string>
+    <string name="mac_type_broadcast_in_list">broadcast</string>
+    <string name="mac_vendor_broadcast">Cap: adreça de broadcast</string>
+    <string name="mac_vendor_multicast">Cap: adreça de multicast</string>
+    <string name="mac_vendor_local">Cap: administrada localment</string>
+    <string name="mac_vendor_loading">S\'està cercant…</string>
+    <string name="mac_vendor_no_list">No s\'ha importat cap llista de fabricants</string>
+    <string name="mac_vendor_unknown">No és a la llista importada</string>
+    <string name="mac_local_note">El bit d\'administració local està activat. Normalment és una MAC aleatòria per privacitat (Wi-Fi d\'Android, iOS i Windows) i, per tant, no li correspon cap fabricant.</string>
+    <string name="mac_vendor_list">Llista de fabricants</string>
+    <string name="mac_vendor_list_loading">S\'està carregant la llista de fabricants…</string>
+    <plurals name="mac_vendor_list_imported">
+        <item quantity="one">%1$,d prefix de fabricant, importat: %2$s.</item>
+        <item quantity="many">%1$,d de prefixos de fabricants, importats: %2$s.</item>
+        <item quantity="other">%1$,d prefixos de fabricants, importats: %2$s.</item>
+    </plurals>
+    <string name="mac_vendor_list_none">Els noms dels fabricants provenen de la llista pública d\'OUI de l\'IEEE, que DevToys no inclou. Toca «Baixa» per obrir oui.txt al navegador, desa\'l amb l\'opció de baixada del navegador i després importa\'l aquí. El fitxer no surt d\'aquest dispositiu.</string>
+    <string name="mac_replace">Substitueix</string>
+    <string name="mac_remove">Elimina</string>
+    <string name="mac_download">Baixa</string>
+    <string name="mac_import">Importa</string>
+    <string name="mac_error_not_oui">No sembla el fitxer oui.txt de l\'IEEE. Baixa oui.txt de l\'IEEE i importa aquest fitxer.</string>
+    <string name="mac_error_read">No s\'ha pogut llegir el fitxer.</string>
+</resources>

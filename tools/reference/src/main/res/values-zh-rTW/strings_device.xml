@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_title">裝置資訊</string>
+    <string name="device_description">顯示作業系統、螢幕、ABI、記憶體和地區設定</string>
+    <string name="device_keywords">裝置, 手機, 系統, 螢幕, 解析度, 記憶體, 地區設定, 版本號碼, android, api, sdk, dpi, abi, user agent</string>
+    <string name="device_copy_markdown">複製 Markdown</string>
+    <string name="device_section_device">裝置</string>
+    <string name="device_section_screen">螢幕</string>
+    <string name="device_section_memory">記憶體</string>
+    <string name="device_section_locale">地區設定與時間</string>
+    <string name="device_manufacturer">製造商</string>
+    <string name="device_model">型號</string>
+    <string name="device_brand">品牌</string>
+    <string name="device_codename">裝置代號</string>
+    <string name="device_product">產品</string>
+    <string name="device_hardware">硬體</string>
+    <string name="device_soc">SoC</string>
+    <string name="device_abis">支援的 ABI</string>
+    <string name="device_android_version">Android 版本</string>
+    <string name="device_api_level">API 級別</string>
+    <string name="device_security_patch">安全性修補程式</string>
+    <string name="device_build">版本號碼</string>
+    <string name="device_fingerprint">版本指紋</string>
+    <string name="device_kernel">核心</string>
+    <string name="device_unknown">不明</string>
+    <string name="device_resolution">解析度</string>
+    <string name="device_app_window">應用程式視窗</string>
+    <string name="device_density">像素密度</string>
+    <string name="device_refresh_rate">更新頻率</string>
+    <string name="device_font_scale">字型縮放比例</string>
+    <string name="device_refresh_rate_value">%1$s Hz（最高 %2$s Hz）</string>
+    <string name="device_ram_total">RAM 總量</string>
+    <string name="device_ram_available">可用 RAM</string>
+    <string name="device_heap_limit">應用程式堆積上限</string>
+    <string name="device_locale">地區設定</string>
+    <string name="device_languages">偏好語言</string>
+    <string name="device_time_zone">時區</string>
+    <string name="device_user_agent">User agent</string>
+    <string name="device_loading">正在載入…</string>
+    <string name="device_not_available">無法取得</string>
+</resources>

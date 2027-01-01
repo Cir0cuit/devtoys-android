@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="case_title">Konwerter wielkości liter</string>
+    <string name="case_description">Wielkie i małe litery, title, camel, snake, kebab case</string>
+    <string name="case_keywords">case, upper, lower, camel, snake, kebab, title, slug, slugify, train, dot, wielkie litery, małe litery, wersaliki</string>
+    <string name="case_upper">Wielkie litery</string>
+    <string name="case_lower">Małe litery</string>
+    <string name="case_title_case">Każde słowo wielką literą</string>
+    <string name="case_sentence">Jak w zdaniu</string>
+    <string name="case_slug">Slug</string>
+    <string name="case_ascii_fold">Bez znaków diakrytycznych (ASCII)</string>
+    <string name="case_swap">Odwrócona wielkość liter</string>
+    <string name="case_alternating">Naprzemienna wielkość liter</string>
+    <string name="case_detected">Wykryto: %1$s</string>
+    <string name="case_share_named">Udostępnij: %1$s</string>
+    <string name="case_device_locale">Style zwykłego tekstu według ustawień regionalnych urządzenia</string>
+    <string name="case_hint">Kliknij wiersz, aby go skopiować, przytrzymaj, aby udostępnić.</string>
+</resources>

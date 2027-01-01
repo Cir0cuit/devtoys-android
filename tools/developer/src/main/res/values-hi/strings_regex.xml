@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="regex_title">Regex टेस्टर</string>
+    <string name="regex_description">Regex से टेक्स्ट टेस्ट करें, बदलें और बांटें</string>
+    <string name="regex_keywords">regex, tester, replace, split, pattern, रेगेक्स, रेगुलर एक्सप्रेशन, पैटर्न, बदलें</string>
+    <string name="regex_pattern">पैटर्न</string>
+    <string name="regex_engine_note">Java का regex इंजन। लुकबिहाइंड और पज़ेसिव क्वांटिफ़ायर JS और PCRE से अलग हैं।</string>
+    <string name="regex_copy_as">इस रूप में कॉपी करें</string>
+    <string name="regex_sample_text">सैंपल टेक्स्ट</string>
+    <string name="regex_replacement">इससे बदलें ($1, ${name}, \\$)</string>
+    <string name="regex_flag_ignore_case">केस अनदेखा करें</string>
+    <string name="regex_flag_multiline">मल्टीलाइन</string>
+    <string name="regex_flag_dot_all">डॉट ऑल</string>
+    <string name="regex_flag_comments">कमेंट</string>
+    <string name="regex_flag_literal">लिटरल</string>
+    <string name="regex_flag_unix_lines">Unix लाइनें</string>
+    <string name="regex_mode_match">मैच</string>
+    <string name="regex_mode_replace">बदलें</string>
+    <string name="regex_mode_split">बांटें</string>
+    <string name="regex_matches">मैच</string>
+    <string name="regex_result">नतीजा</string>
+    <string name="regex_parts">हिस्से</string>
+    <string name="regex_highlighted">हाइलाइट किया गया</string>
+    <string name="regex_no_matches">कोई मैच नहीं</string>
+    <string name="regex_match_line">मैच %1$d (%2$d-%3$d): %4$s</string>
+    <string name="regex_group_line">ग्रुप %1$s (%2$d-%3$d): %4$s</string>
+    <string name="regex_group_line_null">ग्रुप %1$s: null</string>
+    <plurals name="regex_matches_truncated">
+        <item quantity="one">… (%1$d मैच के बाद सूची काटी गई)</item>
+        <item quantity="other">… (%1$d मैच के बाद सूची काटी गई)</item>
+    </plurals>
+    <plurals name="regex_parts_truncated">
+        <item quantity="one">… (%1$d हिस्से के बाद सूची काटी गई)</item>
+        <item quantity="other">… (%1$d हिस्सों के बाद सूची काटी गई)</item>
+    </plurals>
+    <string name="regex_error">गड़बड़ी: %1$s</string>
+    <string name="regex_error_group">गड़बड़ी: %1$s। पैटर्न के ग्रुप के लिए $1 से $n तक या डॉलर के चिह्न के लिए \\$ इस्तेमाल करें।</string>
+    <string name="regex_slow">मैच करना अब भी जारी है। हो सकता है कि पैटर्न बहुत ज़्यादा बैकट्रैक कर रहा हो; (a+)+ जैसे नेस्ट किए गए दोहराव को आसान बनाएं।</string>
+    <plurals name="regex_too_many_running">
+        <item quantity="one">पहले का %1$d पैटर्न अब भी चल रहा है और उसे रोका नहीं जा सकता। हाल ही में इस्तेमाल हुए ऐप की सूची से इस ऐप को बंद करें और फिर से खोलें।</item>
+        <item quantity="other">पहले के %1$d पैटर्न अब भी चल रहे हैं और उन्हें रोका नहीं जा सकता। हाल ही में इस्तेमाल हुए ऐप की सूची से इस ऐप को बंद करें और फिर से खोलें।</item>
+    </plurals>
+</resources>

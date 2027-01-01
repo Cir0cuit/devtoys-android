@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="case_title">Convertidor de majúscules i minúscules</string>
+    <string name="case_description">Converteix text a majúscules, minúscules, títol, camel, snake o kebab case</string>
+    <string name="case_keywords">majúscules, minúscules, case, upper, lower, camel, snake, kebab, títol, slug, slugify, train, dot</string>
+    <string name="case_upper">Majúscules</string>
+    <string name="case_lower">Minúscules</string>
+    <string name="case_title_case">Tipus títol</string>
+    <string name="case_sentence">Tipus frase</string>
+    <string name="case_slug">Slug</string>
+    <string name="case_ascii_fold">ASCII sense accents</string>
+    <string name="case_swap">Majúscules i minúscules invertides</string>
+    <string name="case_alternating">Majúscules i minúscules alternes</string>
+    <string name="case_detected">Detectat: %1$s</string>
+    <string name="case_share_named">Comparteix «%1$s»</string>
+    <string name="case_device_locale">Usa la configuració regional del dispositiu per als formats de text corrent</string>
+    <string name="case_hint">Toca una fila per copiar-la, mantén-la premuda per compartir-la.</string>
+</resources>

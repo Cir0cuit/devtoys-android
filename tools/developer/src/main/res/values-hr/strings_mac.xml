@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mac_title">Provjera MAC adrese</string>
+    <string name="mac_description">Formatiranje MAC adrese i traženje proizvođača</string>
+    <string name="mac_keywords">mac, adresa, format, oui, proizvođač, vendor, eui-64, arp</string>
+    <string name="mac_input">MAC adresa, EUI-64 IPv6 ili zalijepljeni tekst</string>
+    <string name="mac_hint">Unesite 12 heksadecimalnih znamenki, npr. 00:1A:2B:3C:4D:5E, EUI-64 IPv6 adresu ili zalijepite izlaz naredbe arp -a ili ip neigh.</string>
+    <plurals name="mac_found">
+        <item quantity="one">Pronađena %1$d adresa</item>
+        <item quantity="few">Pronađene %1$d adrese</item>
+        <item quantity="other">Pronađeno %1$d adresa</item>
+    </plurals>
+    <plurals name="mac_found_capped">
+        <item quantity="one">Pronađena %1$d adresa, prikazan je početak popisa (%2$d).</item>
+        <item quantity="few">Pronađene %1$d adrese, prikazan je početak popisa (%2$d).</item>
+        <item quantity="other">Pronađeno %1$d adresa, prikazan je početak popisa (%2$d).</item>
+    </plurals>
+    <string name="mac_share_title">MAC adrese</string>
+    <string name="mac_share_csv">Podijeli kao CSV</string>
+    <string name="mac_address">MAC adresa</string>
+    <string name="mac_vendor">Proizvođač</string>
+    <string name="mac_type">Vrsta</string>
+    <string name="mac_administration">Administriranje</string>
+    <string name="mac_administration_local">Lokalno (postavljen U/L bit)</string>
+    <string name="mac_administration_universal">Univerzalno (dodijelio proizvođač)</string>
+    <string name="mac_format_colon">S dvotočkama</string>
+    <string name="mac_format_hyphen">Sa spojnicama</string>
+    <string name="mac_format_cisco">Cisco format s točkama</string>
+    <string name="mac_eui64">EUI-64 ID sučelja</string>
+    <string name="mac_link_local">IPv6 link-local (SLAAC)</string>
+    <string name="mac_type_unicast">Unicast</string>
+    <string name="mac_type_multicast">Multicast</string>
+    <string name="mac_type_broadcast">Broadcast</string>
+    <string name="mac_type_unicast_in_list">unicast</string>
+    <string name="mac_type_multicast_in_list">multicast</string>
+    <string name="mac_type_broadcast_in_list">broadcast</string>
+    <string name="mac_vendor_broadcast">Nema: broadcast adresa</string>
+    <string name="mac_vendor_multicast">Nema: multicast adresa</string>
+    <string name="mac_vendor_local">Nema: lokalno administrirana adresa</string>
+    <string name="mac_vendor_loading">Traženje…</string>
+    <string name="mac_vendor_no_list">Popis proizvođača nije uvezen</string>
+    <string name="mac_vendor_unknown">Nije na uvezenom popisu</string>
+    <string name="mac_local_note">Postavljen je bit lokalnog administriranja. To je obično nasumična MAC adresa radi privatnosti (Wi-Fi na Androidu, iOS-u i Windowsima), pa nema proizvođača.</string>
+    <string name="mac_vendor_list">Popis proizvođača</string>
+    <string name="mac_vendor_list_loading">Učitavanje popisa proizvođača…</string>
+    <plurals name="mac_vendor_list_imported">
+        <item quantity="one">%1$,d prefiks proizvođača, uvezeno %2$s.</item>
+        <item quantity="few">%1$,d prefiksa proizvođača, uvezeno %2$s.</item>
+        <item quantity="other">%1$,d prefiksa proizvođača, uvezeno %2$s.</item>
+    </plurals>
+    <string name="mac_vendor_list_none">Nazivi proizvođača dolaze iz javnog IEEE popisa OUI oznaka, koji DevToys ne sadrži. Dodirnite „Preuzmi” da biste otvorili oui.txt u pregledniku, spremite ga opcijom preglednika za preuzimanje, a zatim ga uvezite ovdje. Datoteka ostaje na ovom uređaju.</string>
+    <string name="mac_replace">Zamijeni</string>
+    <string name="mac_remove">Ukloni</string>
+    <string name="mac_download">Preuzmi</string>
+    <string name="mac_import">Uvezi</string>
+    <string name="mac_error_not_oui">Ovo ne izgleda kao IEEE datoteka oui.txt. Preuzmite oui.txt od IEEE-a i uvezite tu datoteku.</string>
+    <string name="mac_error_read">Čitanje datoteke nije uspjelo.</string>
+</resources>

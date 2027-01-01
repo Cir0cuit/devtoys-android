@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hex_title">Koder / dekoder hex</string>
+    <string name="hex_description">Zamiana tekstu na bajty hex i odwrotnie</string>
+    <string name="hex_keywords">szesnastkowo, szesnastkowy, heksadecymalny, kodowanie, dekodowanie, hexdump, bajty, tablica c</string>
+    <string name="hex_format">Format</string>
+    <string name="hex_format_plain">Ciągły</string>
+    <string name="hex_format_spaced">Ze spacjami</string>
+    <string name="hex_format_colons">Z dwukropkami</string>
+    <string name="hex_format_escaped">Sekwencje \\x</string>
+    <string name="hex_format_list">Lista 0x</string>
+    <string name="hex_format_c_array">Tablica C</string>
+    <string name="hex_format_kotlin">Bajty w Kotlinie</string>
+    <string name="hex_format_python">Bajty w Pythonie</string>
+    <string name="hex_format_dump">Zrzut hex</string>
+    <string name="hex_uppercase">Wielkie litery</string>
+    <string name="hex_error_not_hex">Dane wejściowe zawierają znaki, które nie są cyframi szesnastkowymi (0-9, a-f).</string>
+    <string name="hex_error_odd_length">Zapis hex wymaga parzystej liczby cyfr. Dodaj 0 na początku lub usuń cyfrę.</string>
+    <string name="hex_error_byte_value">„%1$s” nie jest wartością bajtu.</string>
+    <string name="hex_error_dump_repeated">W tym zrzucie pominięto powtarzające się linie (*). Utwórz go ponownie poleceniem hexdump -Cv.</string>
+    <string name="hex_error_dump_line">Ta linia nie jest częścią zrzutu hex: %1$s</string>
+</resources>

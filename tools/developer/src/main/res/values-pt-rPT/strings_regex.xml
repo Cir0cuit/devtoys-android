@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="regex_title">Testador de regex</string>
+    <string name="regex_description">Testar, substituir e dividir texto com uma regex</string>
+    <string name="regex_keywords">expressão regular, expressões regulares, testar, substituir, dividir, padrão, correspondência</string>
+    <string name="regex_pattern">Padrão</string>
+    <string name="regex_engine_note">Motor de regex do Java. O lookbehind e os quantificadores possessivos diferem dos de JS e PCRE.</string>
+    <string name="regex_copy_as">Copiar como</string>
+    <string name="regex_sample_text">Texto de exemplo</string>
+    <string name="regex_replacement">Substituir por ($1, ${nome}, \\$)</string>
+    <string name="regex_flag_ignore_case">Ignorar maiúsc.</string>
+    <string name="regex_flag_multiline">Multilinha</string>
+    <string name="regex_flag_dot_all">Dot all</string>
+    <string name="regex_flag_comments">Comentários</string>
+    <string name="regex_flag_literal">Literal</string>
+    <string name="regex_flag_unix_lines">Linhas Unix</string>
+    <string name="regex_mode_match">Procurar</string>
+    <string name="regex_mode_replace">Substituir</string>
+    <string name="regex_mode_split">Dividir</string>
+    <string name="regex_matches">Correspondências</string>
+    <string name="regex_result">Resultado</string>
+    <string name="regex_parts">Partes</string>
+    <string name="regex_highlighted">Realçado</string>
+    <string name="regex_no_matches">Sem correspondências</string>
+    <string name="regex_match_line">Correspondência %1$d (%2$d-%3$d): %4$s</string>
+    <string name="regex_group_line">Grupo %1$s (%2$d-%3$d): %4$s</string>
+    <string name="regex_group_line_null">Grupo %1$s: null</string>
+    <plurals name="regex_matches_truncated">
+        <item quantity="one">… (lista cortada após %1$d correspondência)</item>
+        <item quantity="many">… (lista cortada após %1$d de correspondências)</item>
+        <item quantity="other">… (lista cortada após %1$d correspondências)</item>
+    </plurals>
+    <plurals name="regex_parts_truncated">
+        <item quantity="one">… (lista cortada após %1$d parte)</item>
+        <item quantity="many">… (lista cortada após %1$d de partes)</item>
+        <item quantity="other">… (lista cortada após %1$d partes)</item>
+    </plurals>
+    <string name="regex_error">Erro: %1$s</string>
+    <string name="regex_error_group">Erro: %1$s. Use $1 a $n para os grupos do padrão ou \\$ para um cifrão literal.</string>
+    <string name="regex_slow">Ainda a procurar. O padrão pode causar muito backtracking; simplifique repetições aninhadas como (a+)+.</string>
+    <plurals name="regex_too_many_running">
+        <item quantity="one">%1$d padrão anterior ainda está em execução e não pode ser parado. Feche a aplicação na lista de aplicações recentes e volte a abri-la.</item>
+        <item quantity="many">%1$d de padrões anteriores ainda estão em execução e não podem ser parados. Feche a aplicação na lista de aplicações recentes e volte a abri-la.</item>
+        <item quantity="other">%1$d padrões anteriores ainda estão em execução e não podem ser parados. Feche a aplicação na lista de aplicações recentes e volte a abri-la.</item>
+    </plurals>
+</resources>

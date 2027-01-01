@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="image_base64_title">Bilde ↔ Base64</string>
+    <string name="image_base64_description">Gjør bilder om til Base64 og tilbake</string>
+    <string name="image_base64_keywords">bilde, foto, image, base64, kode, dekode, data uri</string>
+    <string name="image_base64_mode_encode">Til Base64</string>
+    <string name="image_base64_mode_decode">Til bilde</string>
+    <string name="image_base64_pick_image">Velg bilde</string>
+    <string name="image_base64_take_photo">Ta bilde</string>
+    <string name="image_base64_no_camera">Ingen kameraapp er tilgjengelig</string>
+    <string name="image_base64_add_prefix">Legg til data-URI-prefiks</string>
+    <string name="image_base64_selected_image">Valgt bilde</string>
+    <string name="image_base64_save_txt">Lagre som .txt</string>
+    <string name="image_base64_copy_all">Kopier alt</string>
+    <string name="image_base64_copy_all_unavailable">Kopier alt, ikke tilgjengelig: for langt for utklippstavlen</string>
+    <string name="image_base64_clipboard_too_long">For langt for Androids utklippstavle. Lagre det som en tekstfil.</string>
+    <string name="image_base64_shortened">Viser de %1$d første av %2$,d tegn.</string>
+    <string name="image_base64_warning_not_image">Denne filen kunne ikke leses som et bilde, så det er de rå bytene i filen som er kodet.</string>
+    <string name="image_base64_error_too_large">Dette bildet er for stort til å lastes inn. Prøv et mindre.</string>
+    <string name="image_base64_error_open">Kunne ikke laste inn bildet: filen kunne ikke åpnes. Prøv en annen fil.</string>
+    <string name="image_base64_error_load_reason">Kunne ikke laste inn bildet: %1$s. Prøv en annen fil.</string>
+    <string name="image_base64_error_load">Kunne ikke laste inn bildet. Prøv en annen fil.</string>
+    <string name="image_base64_load_txt">Last inn .txt</string>
+    <string name="image_base64_save_png">Lagre PNG</string>
+    <string name="image_base64_decode_input">Base64 eller data-URI</string>
+    <string name="image_base64_preview">Forhåndsvisning · %1$d × %2$d</string>
+    <string name="image_base64_decoded_image">Dekodet bilde</string>
+    <string name="image_base64_share_chooser">Del bildet</string>
+    <string name="image_base64_error_share">Kunne ikke dele bildet</string>
+    <string name="image_base64_error_not_image">Denne Base64-teksten er ikke et bilde som enheten kan lese. Kontroller at den er fullstendig.</string>
+    <string name="image_base64_error_invalid">Kunne ikke dekode denne Base64-teksten. Kontroller at den er fullstendig.</string>
+    <string name="image_base64_error_too_large_device">Dette bildet er for stort for denne enheten. Prøv et mindre.</string>
+    <string name="image_base64_error_clipboard_empty">Utklippstavlen inneholder ingen tekst. Kopier Base64-teksten først.</string>
+    <string name="image_base64_error_clipboard">Kunne ikke lese utklippstavlen. Prøv å laste inn en .txt-fil i stedet.</string>
+    <string name="image_base64_error_text_file_reason">Kunne ikke lese tekstfilen: %1$s</string>
+    <string name="image_base64_error_text_file">Kunne ikke lese tekstfilen.</string>
+</resources>

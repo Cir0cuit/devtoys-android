@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="regex_title">正規表示式測試</string>
+    <string name="regex_description">以正規表示式測試、取代和分割文字</string>
+    <string name="regex_keywords">regex, regexp, 正則表達式, 正規式, 測試器, 取代, 分割, 模式, 比對</string>
+    <string name="regex_pattern">正規表示式</string>
+    <string name="regex_engine_note">使用 Java 正規表示式引擎。後行斷言 (lookbehind) 和獨占量詞 (possessive) 與 JS 和 PCRE 不同。</string>
+    <string name="regex_copy_as">複製為</string>
+    <string name="regex_sample_text">範例文字</string>
+    <string name="regex_replacement">取代為 ($1, ${name}, \\$)</string>
+    <string name="regex_flag_ignore_case">忽略大小寫</string>
+    <string name="regex_flag_multiline">多行</string>
+    <string name="regex_flag_dot_all">點號含換行</string>
+    <string name="regex_flag_comments">註解</string>
+    <string name="regex_flag_literal">純文字</string>
+    <string name="regex_flag_unix_lines">Unix 換行</string>
+    <string name="regex_mode_match">比對</string>
+    <string name="regex_mode_replace">取代</string>
+    <string name="regex_mode_split">分割</string>
+    <string name="regex_matches">相符項目</string>
+    <string name="regex_result">結果</string>
+    <string name="regex_parts">分割結果</string>
+    <string name="regex_highlighted">醒目顯示</string>
+    <string name="regex_no_matches">沒有相符項目</string>
+    <string name="regex_match_line">相符項目 %1$d (%2$d-%3$d)：%4$s</string>
+    <string name="regex_group_line">群組 %1$s (%2$d-%3$d)：%4$s</string>
+    <string name="regex_group_line_null">群組 %1$s：null</string>
+    <plurals name="regex_matches_truncated">
+        <item quantity="other">…（僅列出前 %1$d 個相符項目）</item>
+    </plurals>
+    <plurals name="regex_parts_truncated">
+        <item quantity="other">…（僅列出前 %1$d 個部分）</item>
+    </plurals>
+    <string name="regex_error">錯誤：%1$s</string>
+    <string name="regex_error_group">錯誤：%1$s。請使用 $1 到 $n 表示正規表示式中的群組，或使用 \\$ 表示錢字號本身。</string>
+    <string name="regex_slow">仍在比對。此正規表示式可能造成大量回溯；請簡化 (a+)+ 這類巢狀重複。</string>
+    <plurals name="regex_too_many_running">
+        <item quantity="other">先前的 %1$d 個正規表示式仍在執行，且無法停止。請從最近使用的應用程式清單中關閉本應用程式，再重新開啟。</item>
+    </plurals>
+</resources>

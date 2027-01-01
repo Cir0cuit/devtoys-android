@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="math_title">गणितीय एक्सप्रेशन कैलकुलेटर</string>
+    <string name="math_description">Hex, बाइनरी और बिटवाइज़ के साथ गणना करें</string>
+    <string name="math_keywords">math, calculator, expression, programmer, hex, binary, bitwise, evaluate, गणित, हिसाब, बाइनरी</string>
+    <string name="math_expression">एक्सप्रेशन</string>
+    <string name="math_help">ऑपरेटर: %1$s (घात), %2$s। फ़ंक्शन: %3$s।</string>
+    <string name="math_decimal">दशमलव</string>
+    <string name="math_hex">Hex</string>
+    <string name="math_binary">बाइनरी</string>
+    <string name="math_octal">ऑक्टल</string>
+    <string name="math_hex_64">Hex (64-बिट)</string>
+    <string name="math_binary_64">बाइनरी (64-बिट)</string>
+    <string name="math_octal_64">ऑक्टल (64-बिट)</string>
+    <string name="math_error_too_long">एक्सप्रेशन बहुत लंबा है। सीमा %1$d कैरेक्टर है।</string>
+    <string name="math_error_too_large">यह एक्सप्रेशन गणना के लिए बहुत बड़ा है। छोटी संख्याएं इस्तेमाल करें।</string>
+    <string name="math_error_no_certain_digit">राउंडिंग के बाद इस नतीजे का कोई अंक निश्चित नहीं बचता। छोटी या पूर्ण संख्याएं इस्तेमाल करें।</string>
+    <string name="math_error_number_range">यहां कोई संख्या बहुत बड़ी या बहुत छोटी है। सीमा %1$s है।</string>
+    <string name="math_error_divisor_near_zero">राउंडिंग के बाद भाजक और शून्य में फ़र्क नहीं किया जा सकता। भाजक को बड़ी वैल्यू दें।</string>
+    <string name="math_error_division_by_zero">शून्य से भाग नहीं दिया जा सकता। भाजक को शून्य के अलावा कोई वैल्यू दें।</string>
+    <string name="math_error_ends_early">एक्सप्रेशन अधूरा है। छूटी हुई संख्या या बंद करने वाला गोल ब्रैकेट जोड़ें।</string>
+    <string name="math_error_unexpected">पोज़िशन %2$d पर “%1$s” अनपेक्षित है। देखें कि कोई ऑपरेटर या गोल ब्रैकेट छूट तो नहीं गया।</string>
+    <string name="math_error_unclosed">एक “(” बंद नहीं किया गया है। छूटा हुआ “)” जोड़ें।</string>
+    <string name="math_error_unclosed_call">%1$s( का कॉल बंद नहीं किया गया है। छूटा हुआ “)” जोड़ें।</string>
+    <string name="math_error_unknown_name">अज्ञात नाम “%1$s”। pi, e या sqrt(2) जैसा कोई फ़ंक्शन इस्तेमाल करें।</string>
+    <string name="math_error_unknown_function">अज्ञात फ़ंक्शन “%1$s”। sqrt, ln, log, log2, sin, abs, round, min या max आज़माएं।</string>
+    <string name="math_error_invalid_radix">“%1$s” आधार %2$d की मान्य संख्या नहीं है।</string>
+    <string name="math_error_invalid_number">“%1$s” मान्य संख्या नहीं है।</string>
+    <string name="math_error_undefined">%1$s(%2$s) परिभाषित नहीं है। आर्ग्युमेंट की रेंज जांचें।</string>
+    <string name="math_error_power">%1$s ^ %2$s परिभाषित नहीं है या बहुत बड़ा है।</string>
+    <plurals name="math_error_arguments">
+        <item quantity="one">%1$s में %2$d आर्ग्युमेंट होना चाहिए, %3$d नहीं।</item>
+        <item quantity="other">%1$s में %2$d आर्ग्युमेंट होने चाहिए, %3$d नहीं।</item>
+    </plurals>
+    <string name="math_operation_shift">शिफ़्ट</string>
+    <string name="math_error_shift_amount">4096 से ज़्यादा का शिफ़्ट समर्थित नहीं है।</string>
+    <string name="math_error_operand_size">“%1$s” में लगभग 4000 बिट तक की संख्याएं समर्थित हैं। छोटे ऑपरेंड इस्तेमाल करें।</string>
+    <string name="math_error_not_whole">“%1$s” के लिए पूर्ण संख्याएं चाहिए, लेकिन %2$s मिला। इसे round() में रखें।</string>
+    <string name="math_error_needs_more_digits">“%1$s” के लिए जितने अंक चाहिए, उतने यहां निश्चित नहीं हैं। छोटी या पूर्ण संख्याएं इस्तेमाल करें।</string>
+    <plurals name="math_error_uncertain_digits">
+        <item quantity="one">“%1$s” के लिए हर अंक निश्चित होना चाहिए, लेकिन %3$s का केवल %2$d अंक निश्चित है। छोटी या पूर्ण संख्याएं इस्तेमाल करें।</item>
+        <item quantity="other">“%1$s” के लिए हर अंक निश्चित होना चाहिए, लेकिन %3$s के केवल %2$d अंक निश्चित हैं। छोटी या पूर्ण संख्याएं इस्तेमाल करें।</item>
+    </plurals>
+</resources>

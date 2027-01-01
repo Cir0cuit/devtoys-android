@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="basen_description">Koda text som Base32, Base58, Base85 eller Base36</string>
+    <string name="basen_keywords">base32, base58, base85, ascii85, z85, base36, totp, bitcoin, koda, avkoda</string>
+    <string name="basen_encoding">Kodning</string>
+    <string name="basen_error_base32_character">”%1$s” är inte ett Base32-tecken. Använd A-Z och 2-7.</string>
+    <string name="basen_error_base32hex_character">”%1$s” är inte ett Base32-tecken. Använd 0-9 och A-V.</string>
+    <string name="basen_error_base32_length">Base32-texten har fel längd. Kontrollera att hela texten kopierades.</string>
+    <string name="basen_error_too_long">%1$s är avsett för korta data som nycklar och hashar. Använd högst 16 KB.</string>
+    <string name="basen_error_alphabet">”%1$s” finns inte i %2$s-alfabetet.</string>
+    <string name="basen_error_z85_bytes">Z85 kräver att antalet byte är en multipel av 4. Indata har %1$d. Använd Ascii85 för valfri längd.</string>
+    <string name="basen_error_z85_length">Antalet tecken i Z85-text måste vara en multipel av 5. Kontrollera att hela texten kopierades.</string>
+    <string name="basen_error_ascii85_length">Ascii85-texten har ett tecken för mycket eller för lite. Kontrollera att hela texten kopierades.</string>
+    <string name="basen_error_base85_character">”%1$s” är inte ett giltigt %2$s-tecken.</string>
+    <string name="basen_error_base85_range">En %1$s-grupp ligger utanför det giltiga intervallet. Kontrollera indata.</string>
+</resources>

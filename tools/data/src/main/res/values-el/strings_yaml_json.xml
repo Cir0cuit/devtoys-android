@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="yaml_json_description">Μετατροπή μεταξύ YAML και JSON</string>
+    <string name="yaml_json_keywords">yml, μετατροπή, μετατροπέας, converter, διαμόρφωση</string>
+    <string name="yaml_json_to_json">YAML σε JSON</string>
+    <string name="yaml_json_to_yaml">JSON σε YAML</string>
+    <string name="yaml_json_yaml_input">Είσοδος YAML</string>
+    <string name="yaml_json_split">Πίνακας ως χωριστά έγγραφα</string>
+    <string name="yaml_json_notice_custom_tags">Τα προσαρμοσμένα tag διατηρούνται ως κλειδιά: το %1$s γίνεται %2$s.</string>
+    <string name="yaml_json_error_not_integer">Το «%1$s» δεν είναι ακέραιος αριθμός.</string>
+    <string name="yaml_json_error_not_number">Το «%1$s» δεν είναι αριθμός που μπορεί να διαβάσει αυτό το εργαλείο.</string>
+    <string name="yaml_json_error_no_content">Το YAML δεν έχει περιεχόμενο, μόνο σχόλια ή οδηγίες (directives).</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_field">Boja</string>
+    <string name="color_paste">Zalijepi u: %1$s</string>
+    <string name="color_paste_none">U međuspremniku nema boje. Kopirajte hex kôd, rgb(), hsl() ili naziv boje.</string>
+    <string name="color_error_invalid">Ovo nije boja. Upotrijebite #RRGGBB, rgb(), hsl(), hsv(), lab(), oklch() ili CSS naziv boje.</string>
+    <string name="color_red">Crvena</string>
+    <string name="color_green">Zelena</string>
+    <string name="color_blue">Plava</string>
+    <string name="color_alpha">Alfa</string>
+    <string name="color_channel_value">%1$s, vrijednost</string>
+    <string name="color_image_remove">Ukloni sliku</string>
+    <string name="color_image_open_failed">Otvaranje slike nije uspjelo. Odaberite JPEG, PNG ili WebP sliku.</string>
+    <string name="color_swatch_light_vibrant">Svijetla živa</string>
+    <string name="color_swatch_vibrant">Živa</string>
+    <string name="color_swatch_dark_vibrant">Tamna živa</string>
+    <string name="color_swatch_light_muted">Svijetla prigušena</string>
+    <string name="color_swatch_muted">Prigušena</string>
+    <string name="color_swatch_dark_muted">Tamna prigušena</string>
+</resources>

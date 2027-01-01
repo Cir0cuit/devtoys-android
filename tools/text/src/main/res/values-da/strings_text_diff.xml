@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_diff_title">Tekstsammenligning</string>
+    <string name="text_diff_description">Sammenlign to tekster linje for linje</string>
+    <string name="text_diff_keywords">diff, compare, patch, unified, sammenligne, forskel, forskelle, ændringer</string>
+    <string name="text_diff_old_text">Gammel tekst</string>
+    <string name="text_diff_new_text">Ny tekst</string>
+    <string name="text_diff_differences">Forskelle</string>
+    <string name="text_diff_open_old">Åbn fil som gammel tekst</string>
+    <string name="text_diff_open_new">Åbn fil som ny tekst</string>
+    <string name="text_diff_swap">Byt om på gammel og ny tekst</string>
+    <string name="text_diff_copy_differences">Kopiér forskelle</string>
+    <string name="text_diff_share_patch">Del patch</string>
+    <string name="text_diff_save_patch">Gem patch</string>
+    <string name="text_diff_mode_words">Ord</string>
+    <string name="text_diff_mode_chars">Tegn</string>
+    <string name="text_diff_mode_patch">Patch</string>
+    <string name="text_diff_trim_lines">Trim linjer</string>
+    <string name="text_diff_ignore_spaces">Ignorér blanktegn</string>
+    <string name="text_diff_ignore_blank_lines">Ignorér tomme linjer</string>
+    <string name="text_diff_summary">%1$s, %2$s</string>
+    <plurals name="text_diff_summary_lines">
+        <item quantity="one">+%1$d −%2$d linje</item>
+        <item quantity="other">+%1$d −%2$d linjer</item>
+    </plurals>
+    <plurals name="text_diff_summary_changes">
+        <item quantity="one">%1$d ændring</item>
+        <item quantity="other">%1$d ændringer</item>
+    </plurals>
+    <string name="text_diff_computing">Beregner…</string>
+    <string name="text_diff_empty">Indtast tekst, der skal sammenlignes.</string>
+    <string name="text_diff_identical">Teksterne er identiske.</string>
+    <string name="text_diff_only_line_endings">Alle linjer stemmer overens. Kun linjeafslutningerne er forskellige.</string>
+    <string name="text_diff_none_with_options">Ingen forskelle med de valgte Ignorér-indstillinger.</string>
+    <string name="text_diff_too_many_differences">Der er for mange forskelle til at sammenligne teksterne. Sammenlign kortere afsnit.</string>
+    <string name="text_diff_too_large">Teksterne er for store til at sammenligne. Sammenlign kortere afsnit.</string>
+    <string name="text_diff_binary_file">Dette ligner en binær fil. Åbn en tekstfil i stedet.</string>
+</resources>

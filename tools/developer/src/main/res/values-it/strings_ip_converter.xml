@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ip_converter_title">Convertitore indirizzi IP</string>
+    <string name="ip_converter_description">Converti e ispeziona indirizzi IPv4 e IPv6</string>
+    <string name="ip_converter_keywords">ip, ipv4, ipv6, indirizzo, decimale, hex, esadecimale, binario, ptr, dns inverso, reverse dns, ula, 6to4, mapped</string>
+    <string name="ip_converter_input">Indirizzo IP, numero intero o hex con 0x</string>
+    <string name="ip_converter_error">Inserisci un indirizzo IPv4 come 192.168.1.1, un indirizzo IPv6 come 2001:db8::1 o un numero come 3232235777 o 0xC0A80101.</string>
+    <string name="ip_converter_dotted">Decimale puntato</string>
+    <string name="ip_converter_decimal">Decimale</string>
+    <string name="ip_converter_hex">Hex</string>
+    <string name="ip_converter_octal">Ottale</string>
+    <string name="ip_converter_binary">Binario</string>
+    <string name="ip_converter_compressed">Compresso</string>
+    <string name="ip_converter_expanded">Esteso</string>
+    <string name="ip_converter_mapped">IPv4-mapped in IPv6</string>
+    <string name="ip_converter_6to4">Prefisso 6to4</string>
+    <string name="ip_converter_embedded">IPv4 incorporato</string>
+    <string name="ip_converter_ptr">DNS inverso (PTR)</string>
+    <string name="ip_converter_url">Forma per URL</string>
+    <string name="ip_converter_generate_ula">Genera ULA /48</string>
+    <string name="ip_converter_ula">Prefisso unique local casuale (RFC 4193)</string>
+</resources>

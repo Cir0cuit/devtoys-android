@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="x509_title">X.509 सर्टिफ़िकेट डिकोडर</string>
+    <string name="x509_description">PEM, DER और PKCS#7 सर्टिफ़िकेट की जांच करें</string>
+    <string name="x509_keywords">x509, certificate, pem, der, crt, cer, p7b, ssl, tls, pin, प्रमाणपत्र, सर्टिफिकेट</string>
+    <string name="x509_input">PEM या Base64 सर्टिफ़िकेट</string>
+    <string name="x509_empty">सर्टिफ़िकेट के फ़ील्ड देखने के लिए उसे पेस्ट करें या .pem, .crt, .cer या .p7b फ़ाइल खोलें।</string>
+    <string name="x509_error_input">सर्टिफ़िकेट नहीं पढ़ा जा सका। पूरा PEM ब्लॉक या उसका Base64 हिस्सा पेस्ट करें।</string>
+    <string name="x509_error_file">इस फ़ाइल से सर्टिफ़िकेट नहीं पढ़ा जा सका। .pem, .crt, .cer या .p7b फ़ाइल चुनें।</string>
+    <plurals name="x509_unreadable">
+        <item quantity="one">%1$d सर्टिफ़िकेट ब्लॉक नहीं पढ़ा जा सका और नहीं दिखाया गया है।</item>
+        <item quantity="other">%1$d सर्टिफ़िकेट ब्लॉक नहीं पढ़े जा सके और नहीं दिखाए गए हैं।</item>
+    </plurals>
+    <string name="x509_certificate">सर्टिफ़िकेट</string>
+    <string name="x509_certificate_of">सर्टिफ़िकेट %2$d में से %1$d</string>
+    <string name="x509_copy_fields">सभी फ़ील्ड कॉपी करें</string>
+    <string name="x509_share_fields">फ़ील्ड शेयर करें</string>
+    <string name="x509_more_actions">ज़्यादा कार्रवाइयां</string>
+    <string name="x509_copy_base64">Base64 हिस्सा कॉपी करें</string>
+    <string name="x509_save_pem">PEM के रूप में सेव करें</string>
+    <string name="x509_save_der">DER (.crt) के रूप में सेव करें</string>
+    <string name="x509_show_more">और दिखाएं (%1$d बाकी)</string>
+    <string name="x509_field_subject">सब्जेक्ट</string>
+    <string name="x509_field_san">सब्जेक्ट के वैकल्पिक नाम</string>
+    <string name="x509_field_issuer">जारीकर्ता</string>
+    <string name="x509_field_status">स्थिति</string>
+    <string name="x509_field_valid_from">कब से मान्य</string>
+    <string name="x509_field_valid_to">कब तक मान्य</string>
+    <string name="x509_field_public_key">सार्वजनिक कुंजी</string>
+    <string name="x509_field_key_usage">कुंजी का इस्तेमाल</string>
+    <string name="x509_field_extended_key_usage">कुंजी का विस्तारित इस्तेमाल</string>
+    <string name="x509_field_basic_constraints">बेसिक कंस्ट्रेंट</string>
+    <string name="x509_field_serial">सीरियल नंबर</string>
+    <string name="x509_field_signature_algorithm">सिग्नेचर एल्गोरिदम</string>
+    <string name="x509_field_version">वर्शन</string>
+    <string name="x509_field_sha256">SHA-256 फ़िंगरप्रिंट</string>
+    <string name="x509_field_sha1">SHA-1 फ़िंगरप्रिंट</string>
+    <string name="x509_field_pin">सार्वजनिक कुंजी का पिन (SHA-256)</string>
+    <string name="x509_field_subject_key_id">सब्जेक्ट कुंजी आइडेंटिफ़ायर</string>
+    <string name="x509_field_authority_key_id">अथॉरिटी कुंजी आइडेंटिफ़ायर</string>
+    <string name="x509_copied_field">%1$s: %2$s</string>
+    <string name="x509_status_expired">समयसीमा खत्म</string>
+    <string name="x509_status_not_yet">अभी मान्य नहीं</string>
+    <plurals name="x509_status_valid">
+        <item quantity="one">मान्य, %1$d दिन में समयसीमा खत्म होगी</item>
+        <item quantity="other">मान्य, %1$d दिनों में समयसीमा खत्म होगी</item>
+    </plurals>
+    <plurals name="x509_key_bits">
+        <item quantity="one">%1$s %2$d बिट</item>
+        <item quantity="other">%1$s %2$d बिट</item>
+    </plurals>
+    <string name="x509_san_binary">(बाइनरी)</string>
+    <string name="x509_not_ca">CA नहीं है</string>
+    <string name="x509_ca_unlimited">CA, पाथ की लंबाई की कोई सीमा नहीं</string>
+    <string name="x509_ca_path_length">CA, पाथ की लंबाई %1$d</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_json_description">XML 与 JSON 互相转换</string>
+    <string name="xml_json_keywords">soap, rss, 转换, 互转, xml 转 json, json 转 xml</string>
+    <string name="xml_json_to_json">XML 转 JSON</string>
+    <string name="xml_json_to_xml">JSON 转 XML</string>
+    <string name="xml_json_root_element">根元素（可选）</string>
+    <string name="xml_json_root_element_hint">留空则使用唯一的顶层键</string>
+    <string name="xml_json_error_convert">无法转换此 JSON。</string>
+    <string name="xml_json_error_one_key">JSON 必须有且仅有一个顶层键，用作根元素的名称。请输入根元素名称，将内容包在其中。</string>
+    <string name="xml_json_error_root_array">“%1$s”的值是数组，会产生多个根元素。请输入根元素名称，将内容包在其中。</string>
+    <string name="xml_json_error_attribute_name">“%1$s”不是有效的 XML 属性名。请重命名该键。</string>
+    <string name="xml_json_error_element_name">“%1$s”不是有效的 XML 元素名。请重命名该键，使其以字母或下划线开头且不含空格。</string>
+</resources>

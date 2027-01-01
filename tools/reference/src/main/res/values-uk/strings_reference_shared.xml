@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reference_search_clear">Очистити пошук</string>
+    <string name="reference_collapse">Згорнути: %1$s</string>
+    <string name="reference_expand">Розгорнути: %1$s</string>
+</resources>

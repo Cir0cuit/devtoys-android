@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cidr_title">CIDR कैलकुलेटर</string>
+    <string name="cidr_description">सबनेट की एड्रेस रेंज निकालें</string>
+    <string name="cidr_keywords">cidr, ip, subnet, network, netmask, vlsm, split, range, aggregate, merge, wildcard, सबनेट, नेटवर्क, नेटमास्क, रेंज</string>
+    <string name="cidr_mode_subnet">सबनेट</string>
+    <string name="cidr_mode_split">बांटें</string>
+    <string name="cidr_mode_range">रेंज</string>
+    <string name="cidr_mode_merge">मर्ज</string>
+    <string name="cidr_input">एड्रेस और प्रीफ़िक्स या नेटमास्क</string>
+    <string name="cidr_network">नेटवर्क</string>
+    <string name="cidr_netmask">नेटमास्क</string>
+    <string name="cidr_wildcard">वाइल्डकार्ड मास्क</string>
+    <string name="cidr_netmask_hex">नेटमास्क hex</string>
+    <string name="cidr_netmask_binary">नेटमास्क बाइनरी</string>
+    <string name="cidr_broadcast">ब्रॉडकास्ट</string>
+    <string name="cidr_no_broadcast_link">कोई नहीं (पॉइंट-टू-पॉइंट लिंक)</string>
+    <string name="cidr_no_broadcast_host">कोई नहीं (एक ही होस्ट)</string>
+    <string name="cidr_first_host">पहला होस्ट</string>
+    <string name="cidr_last_host">आखिरी होस्ट</string>
+    <string name="cidr_usable_hosts">इस्तेमाल योग्य होस्ट</string>
+    <string name="cidr_first_address">पहला एड्रेस</string>
+    <string name="cidr_last_address">आखिरी एड्रेस</string>
+    <string name="cidr_total_addresses">कुल एड्रेस</string>
+    <string name="cidr_subnets_64">/64 सबनेट</string>
+    <string name="cidr_reverse_zone">रिवर्स DNS ज़ोन</string>
+    <string name="cidr_all_addresses">सभी एड्रेस</string>
+    <string name="cidr_tests">जांचने के लिए एड्रेस, हर लाइन में एक</string>
+    <string name="cidr_membership">किस नेटवर्क में है</string>
+    <string name="cidr_member_in">%1$s: %2$s में है</string>
+    <string name="cidr_member_none">%1$s: किसी रेंज में नहीं है</string>
+    <string name="cidr_member_invalid">%1$s: IP एड्रेस नहीं है</string>
+    <string name="cidr_split_input">बांटने के लिए नेटवर्क</string>
+    <string name="cidr_split_by_prefix">प्रीफ़िक्स से</string>
+    <string name="cidr_split_by_hosts">होस्ट संख्या से</string>
+    <string name="cidr_split_prefix">नए प्रीफ़िक्स की लंबाई</string>
+    <string name="cidr_split_hosts">हर सबनेट में होस्ट, जैसे 50, 20, 10</string>
+    <string name="cidr_subnets_label">सबनेट</string>
+    <plurals name="cidr_subnets">
+        <item quantity="one">%1$d सबनेट</item>
+        <item quantity="other">%1$d सबनेट</item>
+    </plurals>
+    <plurals name="cidr_subnets_shown">
+        <item quantity="one">%2$d में से पहला %1$d सबनेट दिखाया जा रहा है।</item>
+        <item quantity="other">%2$d में से पहले %1$d सबनेट दिखाए जा रहे हैं।</item>
+    </plurals>
+    <string name="cidr_subnet_usable">%1$d इस्तेमाल योग्य</string>
+    <string name="cidr_subnet_needs_usable">ज़रूरत %1$d, इस्तेमाल योग्य %2$d</string>
+    <string name="cidr_share_csv">CSV के रूप में शेयर करें</string>
+    <string name="cidr_range_start">शुरुआती एड्रेस</string>
+    <string name="cidr_range_end">आखिरी एड्रेस</string>
+    <string name="cidr_range_result">CIDR ब्लॉक</string>
+    <string name="cidr_merge_input">CIDR की सूची, हर लाइन में एक</string>
+    <string name="cidr_merge_result">मर्ज किए गए (पहले %1$d, अब %2$d)</string>
+    <string name="cidr_error_empty">एड्रेस और प्रीफ़िक्स डालें, जैसे 192.168.1.0/24।</string>
+    <string name="cidr_error_address">“%1$s” IPv4 या IPv6 एड्रेस नहीं है। 192.168.1.0/24 या 2001:db8::/32 जैसा रूप इस्तेमाल करें।</string>
+    <string name="cidr_error_parts">एक एड्रेस और एक प्रीफ़िक्स डालें, जैसे 192.168.1.0/24।</string>
+    <string name="cidr_error_prefix">“%1$s” न तो प्रीफ़िक्स की लंबाई है, न 255.255.255.0 जैसा लगातार बिट वाला नेटमास्क।</string>
+    <string name="cidr_error_prefix_range">प्रीफ़िक्स की लंबाई 0 से %1$d तक होनी चाहिए।</string>
+    <string name="cidr_error_invalid">यह मान्य CIDR रेंज नहीं है।</string>
+    <string name="cidr_error_line">लाइन %1$d: %2$s</string>
+    <string name="cidr_error_list">सूची नहीं पढ़ी जा सकी।</string>
+    <string name="cidr_error_new_prefix">नए प्रीफ़िक्स की लंबाई संख्या में डालें, जैसे 26।</string>
+    <string name="cidr_error_new_prefix_range">नया प्रीफ़िक्स %1$d से %2$d तक होना चाहिए।</string>
+    <string name="cidr_error_no_counts">होस्ट की संख्याएं कॉमा से अलग करके डालें, जैसे 50, 20, 10।</string>
+    <string name="cidr_error_host_count">“%1$s” होस्ट की संख्या नहीं है। 0 से बड़ी पूर्ण संख्याएं डालें।</string>
+    <plurals name="cidr_error_too_many_counts">
+        <item quantity="one">होस्ट की ज़्यादा से ज़्यादा %1$d संख्या डालें।</item>
+        <item quantity="other">होस्ट की ज़्यादा से ज़्यादा %1$d संख्याएं डालें।</item>
+    </plurals>
+    <plurals name="cidr_error_hosts_do_not_fit">
+        <item quantity="one">/%2$s में %1$d होस्ट की जगह नहीं है। इससे छोटा प्रीफ़िक्स डालें।</item>
+        <item quantity="other">/%2$s में %1$d होस्ट की जगह नहीं है। इससे छोटा प्रीफ़िक्स डालें।</item>
+    </plurals>
+    <plurals name="cidr_error_no_room">
+        <item quantity="one">जगह कम है: %2$s के बचे हुए हिस्से में %1$d होस्ट नहीं आ सकता।</item>
+        <item quantity="other">जगह कम है: %2$s के बचे हुए हिस्से में %1$d होस्ट नहीं आ सकते।</item>
+    </plurals>
+    <string name="cidr_error_split">यह नेटवर्क नहीं बांटा जा सका।</string>
+    <string name="cidr_error_start">शुरुआती एड्रेस IPv4 या IPv6 एड्रेस नहीं है।</string>
+    <string name="cidr_error_end">आखिरी एड्रेस IPv4 या IPv6 एड्रेस नहीं है।</string>
+    <string name="cidr_error_mixed_range">शुरुआती और आखिरी एड्रेस, दोनों IPv4 या दोनों IPv6 होने चाहिए।</string>
+    <string name="cidr_error_reversed_range">शुरुआती एड्रेस आखिरी एड्रेस के बाद आता है। दोनों को आपस में बदलें।</string>
+    <string name="cidr_error_convert">इस रेंज को बदला नहीं जा सका।</string>
+</resources>

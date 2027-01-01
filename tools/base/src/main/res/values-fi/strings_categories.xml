@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_converters">Muuntimet</string>
+    <string name="category_encoders_decoders">Kooderit ja dekooderit</string>
+    <string name="category_formatters">Muotoilu</string>
+    <string name="category_generators">Generaattorit</string>
+    <string name="category_cryptography">Kryptografia</string>
+    <string name="category_text">Teksti</string>
+    <string name="category_network_system">Verkko ja järjestelmä</string>
+    <string name="category_graphics">Grafiikka</string>
+</resources>

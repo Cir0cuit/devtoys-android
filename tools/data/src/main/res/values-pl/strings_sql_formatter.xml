@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sql_formatter_title">Formatowanie SQL</string>
+    <string name="sql_formatter_description">Formatowanie lub minifikacja zapytań SQL</string>
+    <string name="sql_formatter_keywords">formater, formatuj, minifikuj, zapytanie, kwerenda, query, baza danych</string>
+    <string name="sql_formatter_input">Wejściowy SQL</string>
+    <string name="sql_formatter_case_upper">Wielkie litery</string>
+    <string name="sql_formatter_case_lower">Małe litery</string>
+    <string name="sql_formatter_case_keep">Bez zmian</string>
+    <string name="sql_formatter_output_minified">Zminifikowany SQL</string>
+    <string name="sql_formatter_output_formatted">Sformatowany SQL</string>
+    <string name="sql_formatter_error">Nie udało się sformatować danych wejściowych. %1$s</string>
+    <string name="sql_formatter_not_closed">Ciąg znaków, nazwa w cudzysłowie lub komentarz nie ma zamknięcia, więc wszystko od jego początku pozostaje bez zmian.</string>
+</resources>

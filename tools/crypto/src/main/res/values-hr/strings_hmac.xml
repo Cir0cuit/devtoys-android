@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hmac_title">HMAC kalkulator</string>
+    <string name="hmac_description">Potpisivanje i provjera teksta HMAC ključem</string>
+    <string name="hmac_keywords">hash, potpis, potpiši, webhook, provjera, provjeri, sažetak, signature</string>
+    <string name="hmac_message_label">Poruka</string>
+    <string name="hmac_key_label">Tajni ključ</string>
+    <string name="hmac_message_encoding">Poruka</string>
+    <string name="hmac_key_encoding">Ključ</string>
+    <string name="hmac_expected_label">Očekivani potpis (neobavezno)</string>
+    <string name="hmac_expected_paste">Zalijepi potpis</string>
+    <string name="hmac_signature_valid">Potpis je valjan</string>
+    <string name="hmac_signature_invalid">Potpis nije valjan. Provjerite ključ, njegovo kodiranje i algoritam.</string>
+    <string name="hmac_error_empty_key">Ključ je nakon dekodiranja prazan. Unesite barem jedan bajt.</string>
+    <string name="hmac_error_failed">Izračun nije uspio (%1$s). Odaberite drugi algoritam.</string>
+</resources>

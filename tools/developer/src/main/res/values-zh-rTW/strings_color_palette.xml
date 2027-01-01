@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_palette_title">調色盤產生器</string>
+    <string name="color_palette_description">由一種顏色建立協調的配色</string>
+    <string name="color_palette_keywords">顏色, 色彩, 色盤, 配色, 漸層, 暗色階, 亮色階, 色票, 圖片, hex, rgb, tailwind</string>
+    <string name="color_palette_pick_image">從圖片產生調色盤</string>
+    <string name="color_palette_hint">輕觸色塊即可複製。長按可將其設為基準色。</string>
+    <string name="color_palette_use_as_base">將 %1$s 設為基準色</string>
+    <string name="color_palette_from_image">取自圖片</string>
+    <string name="color_palette_complementary">互補色</string>
+    <string name="color_palette_analogous">類似色</string>
+    <string name="color_palette_triadic">三等分色</string>
+    <string name="color_palette_monochromatic">單色</string>
+    <string name="color_palette_tints_and_shades">亮色階與暗色階</string>
+    <string name="color_palette_export_as">匯出為</string>
+    <string name="color_palette_share_scale">分享色階</string>
+    <string name="color_palette_scale">色階</string>
+    <string name="color_palette_export_css">CSS 變數</string>
+    <string name="color_palette_export_tailwind">Tailwind 設定</string>
+    <string name="color_palette_export_json">設計 Token (JSON)</string>
+</resources>

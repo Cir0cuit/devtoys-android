@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ip_label_class">クラス</string>
+    <string name="ip_label_type">アドレスの種類</string>
+    <string name="ip_class_d">D (マルチキャスト)</string>
+    <string name="ip_class_e">E (予約済み)</string>
+    <string name="ip_type_this_network">「この」ネットワーク</string>
+    <string name="ip_type_private">プライベート (RFC 1918)</string>
+    <string name="ip_type_cgnat">共有アドレス空間、CGNAT (RFC 6598)</string>
+    <string name="ip_type_loopback">ループバック</string>
+    <string name="ip_type_link_local">リンクローカル</string>
+    <string name="ip_type_ietf">IETF プロトコル割り当て</string>
+    <string name="ip_type_documentation">文書用</string>
+    <string name="ip_type_test_net_1">文書用 (TEST-NET-1)</string>
+    <string name="ip_type_test_net_2">文書用 (TEST-NET-2)</string>
+    <string name="ip_type_test_net_3">文書用 (TEST-NET-3)</string>
+    <string name="ip_type_6to4_relay">6to4 リレーエニーキャスト、廃止 (RFC 7526)</string>
+    <string name="ip_type_benchmarking">ベンチマーク用 (RFC 2544)</string>
+    <string name="ip_type_multicast">マルチキャスト</string>
+    <string name="ip_type_limited_broadcast">リミテッドブロードキャスト</string>
+    <string name="ip_type_reserved">予約済み</string>
+    <string name="ip_type_unspecified">未指定</string>
+    <string name="ip_type_ipv4_mapped">IPv4 射影</string>
+    <string name="ip_type_nat64_local">ローカル用 NAT64 (RFC 8215)</string>
+    <string name="ip_type_discard">破棄専用 (RFC 6666)</string>
+    <string name="ip_type_ula">ユニークローカル (ULA)</string>
+    <string name="ip_type_global_unicast">グローバルユニキャスト</string>
+    <string name="ip_type_public">パブリック</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="case_title">Μετατροπέας πεζών-κεφαλαίων</string>
+    <string name="case_description">Μετατροπή σε κεφαλαία, πεζά, title, camel, snake ή kebab case</string>
+    <string name="case_keywords">case, upper, lower, uppercase, lowercase, πεζά, slug, slugify, train, dot, μετατροπή κειμένου</string>
+    <string name="case_upper">Κεφαλαία</string>
+    <string name="case_lower">Πεζά</string>
+    <string name="case_title_case">Title case (κεφαλαίο σε κάθε λέξη)</string>
+    <string name="case_sentence">Sentence case (κεφαλαίο στην αρχή πρότασης)</string>
+    <string name="case_slug">Slug</string>
+    <string name="case_ascii_fold">Απλοποίηση σε ASCII</string>
+    <string name="case_swap">Αντιστροφή πεζών-κεφαλαίων</string>
+    <string name="case_alternating">Εναλλάξ πεζά-κεφαλαία</string>
+    <string name="case_detected">Εντοπίστηκε: %1$s</string>
+    <string name="case_share_named">Κοινοποίηση: %1$s</string>
+    <string name="case_device_locale">Τοπικές ρυθμίσεις συσκευής για κανονικό κείμενο</string>
+    <string name="case_hint">Πατήστε μια γραμμή για αντιγραφή, πατήστε παρατεταμένα για κοινοποίηση.</string>
+</resources>

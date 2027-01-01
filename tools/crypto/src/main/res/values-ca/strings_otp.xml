@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="otp_title">Generador d\'OTP</string>
+    <string name="otp_description">Genera i comprova codis TOTP i HOTP</string>
+    <string name="otp_keywords">totp, hotp, 2fa, mfa, otpauth, autenticador, codi d\'un sol ús, doble factor, dos passos</string>
+    <string name="otp_secret">Secret (Base32) o URI otpauth</string>
+    <string name="otp_generate_secret">Genera un secret</string>
+    <string name="otp_issuer">Emissor</string>
+    <string name="otp_account">Compte</string>
+    <string name="otp_type_totp">TOTP (temps)</string>
+    <string name="otp_type_hotp">HOTP (comptador)</string>
+    <plurals name="otp_digits">
+        <item quantity="one">%1$d dígit</item>
+        <item quantity="many">%1$d de dígits</item>
+        <item quantity="other">%1$d dígits</item>
+    </plurals>
+    <string name="otp_counter">Comptador</string>
+    <string name="otp_counter_invalid">Introdueix un nombre enter igual o superior a 0.</string>
+    <string name="otp_period">Període (segons)</string>
+    <string name="otp_period_invalid">Introdueix un període d\'1 a 86400 segons; l\'estàndard és 30.</string>
+    <string name="otp_empty">Introdueix un secret Base32, enganxa una URI otpauth o genera un secret.</string>
+    <string name="otp_next_in">Codi següent d\'aquí a %1$d s</string>
+    <string name="otp_code_current">Codi actual</string>
+    <string name="otp_code_previous">Codi anterior</string>
+    <string name="otp_code_next">Codi següent</string>
+    <string name="otp_code_counter">Codi (comptador %1$d)</string>
+    <string name="otp_code_counter_next">Codi següent (comptador %1$d)</string>
+    <string name="otp_uri">URI otpauth</string>
+    <string name="otp_check">Comprova un codi</string>
+    <string name="otp_check_current">Vàlid per al pas actual.</string>
+    <string name="otp_check_previous">Vàlid per al pas anterior. L\'altre rellotge o comptador va un pas endarrerit.</string>
+    <string name="otp_check_next">Vàlid per al pas següent. L\'altre rellotge o comptador va un pas avançat.</string>
+    <string name="otp_check_invalid">No és vàlid ni amb un pas de diferència. Comprova el secret, l\'algorisme, els dígits i el rellotge del dispositiu.</string>
+    <string name="otp_error_base32">«%1$s» no és un caràcter Base32. Usa només les lletres A-Z i els dígits 2-7.</string>
+    <string name="otp_error_secret_short">El secret és massa curt. Introdueix almenys 2 caràcters Base32.</string>
+    <string name="otp_error_uri_malformed" formatted="false">L\'URI otpauth està mal formada. Escriu els espais de l\'etiqueta com a %20.</string>
+    <string name="otp_error_uri_scheme">L\'URI ha de començar per otpauth://.</string>
+    <string name="otp_error_uri_type">El tipus de l\'URI ha de ser totp o hotp, com a otpauth://totp/...</string>
+    <string name="otp_error_uri_no_secret">L\'URI no té el paràmetre secret.</string>
+    <string name="otp_error_algorithm">Algorisme no admès: %1$s. Usa SHA1, SHA256 o SHA512.</string>
+    <string name="otp_error_digits">El nombre de dígits ha de ser 6, 7 o 8.</string>
+    <string name="otp_error_uri_period">El període ha de ser un nombre positiu de segons.</string>
+</resources>

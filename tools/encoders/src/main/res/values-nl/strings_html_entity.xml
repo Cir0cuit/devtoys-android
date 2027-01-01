@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="html_entity_title">HTML-entiteitenencoder</string>
+    <string name="html_entity_description">HTML-entiteiten coderen, symbolen zoeken en kopiëren</string>
+    <string name="html_entity_keywords">html, entity, entiteit, encode, decode, coderen, escape, unescape, symbool, speciaal teken, pijl, valuta, kopiëren, unicode, emoji</string>
+    <string name="html_entity_mode_symbols">Symbolen</string>
+    <string name="html_entity_search">Zoeken op naam of symbool</string>
+    <string name="html_entity_no_match">Geen entiteiten gevonden voor “%1$s”.</string>
+    <string name="html_entity_copy_symbol">Symbool</string>
+    <string name="html_entity_copy_code">Code</string>
+    <string name="html_entity_category_letter">HTML-entiteiten: %1$s</string>
+    <plurals name="html_entity_count">
+        <item quantity="one">%1$d entiteit</item>
+        <item quantity="other">%1$d entiteiten</item>
+    </plurals>
+    <string name="html_entity_emoji_smileys">Emoji: smileys en emotie</string>
+    <string name="html_entity_emoji_people">Emoji: mensen en lichaam</string>
+    <string name="html_entity_emoji_animals">Emoji: dieren en natuur</string>
+    <string name="html_entity_emoji_food">Emoji: eten en drinken</string>
+    <string name="html_entity_emoji_travel">Emoji: reizen en plaatsen</string>
+    <string name="html_entity_emoji_activities">Emoji: activiteiten</string>
+    <string name="html_entity_emoji_objects">Emoji: objecten</string>
+    <string name="html_entity_emoji_symbols">Emoji: symbolen</string>
+    <string name="html_entity_emoji_flags">Emoji: vlaggen</string>
+</resources>

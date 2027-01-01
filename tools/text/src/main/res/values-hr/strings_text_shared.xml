@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_shared_text">Tekst</string>
+    <string name="text_shared_regex">Regex</string>
+    <string name="text_shared_ignore_case">Zanemari veličinu slova</string>
+    <string name="text_shared_use_result">Upotrijebi rezultat kao ulaz</string>
+    <string name="text_shared_regex_slow">Traženje podudaranja trajalo je dulje od 2 s. Upotrijebite precizniji uzorak ili kraći tekst.</string>
+    <string name="text_shared_regex_too_deep">Uzorak na ovom tekstu treba previše memorije. Pojednostavnite ponavljajuće grupe ili skratite tekst.</string>
+    <string name="text_shared_regex_stuck">Prethodni se uzorci još izvršavaju. Za upotrebu regexa potpuno zatvorite aplikaciju i ponovno je otvorite.</string>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="contrast_title">Kontrastin tarkistus</string>
+    <string name="contrast_description">Tarkista kahden värin WCAG-kontrasti</string>
+    <string name="contrast_keywords">kontrasti, contrast, wcag, esteettömyys, saavutettavuus, a11y, väri, värisokeus</string>
+    <string name="contrast_text_color">Tekstin väri</string>
+    <string name="contrast_background">Tausta</string>
+    <string name="contrast_swap">Vaihda tekstin ja taustan väri keskenään</string>
+    <string name="contrast_fix_aa">Nosta AA:han</string>
+    <string name="contrast_fix_aaa">Nosta AAA:han</string>
+    <string name="contrast_soften">Pehmennä</string>
+    <string name="contrast_fix_impossible">Mikään tämän tekstivärin sävy ei yllä tässä suhteeseen %1$s. Valitse vaaleampi tai tummempi tausta.</string>
+    <string name="contrast_sample_large">Suuri teksti, 24 px tai lihavoitu 19 px</string>
+    <string name="contrast_sample_normal">Tavallinen leipäteksti näyttää tältä.</string>
+    <string name="contrast_check_aa_normal">AA, tavallinen teksti</string>
+    <string name="contrast_check_aa_large">AA, suuri teksti</string>
+    <string name="contrast_check_aaa_normal">AAA, tavallinen teksti</string>
+    <string name="contrast_check_aaa_large">AAA, suuri teksti</string>
+    <string name="contrast_check_ui">Käyttöliittymän osat ja grafiikka</string>
+    <string name="contrast_check_comfort">Miellyttävä lukea</string>
+    <string name="contrast_needs">vaatii %1$s</string>
+    <string name="contrast_comfort_limit">enintään %1$s</string>
+    <string name="contrast_comfort_glare">Hyvin suuri kontrasti häikäisee: napauta ”Pehmennä”</string>
+    <string name="contrast_pass">Läpäisee</string>
+    <string name="contrast_fail">Ei läpäise</string>
+    <string name="contrast_too_high">Liian suuri</string>
+    <string name="contrast_vision_simulation">Värinäön simulointi</string>
+    <string name="contrast_vision_protanopia">Protanopia</string>
+    <string name="contrast_vision_deuteranopia">Deuteranopia</string>
+    <string name="contrast_vision_tritanopia">Tritanopia</string>
+</resources>

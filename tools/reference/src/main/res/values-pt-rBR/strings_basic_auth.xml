@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="basic_auth_title">Cabeçalho Basic Auth</string>
+    <string name="basic_auth_description">Criar e decodificar cabeçalhos HTTP Basic Auth</string>
+    <string name="basic_auth_keywords">basic, auth, autorização, autenticação, authorization, header, http, base64, credenciais, curl</string>
+    <string name="basic_auth_input">Cabeçalho Authorization ou token</string>
+    <string name="basic_auth_username">Nome de usuário</string>
+    <string name="basic_auth_password">Senha</string>
+    <string name="basic_auth_password_show">Mostrar senha</string>
+    <string name="basic_auth_password_hide">Ocultar senha</string>
+    <string name="basic_auth_header">Cabeçalho</string>
+    <string name="basic_auth_value">Valor</string>
+    <string name="basic_auth_error_user_colon">O nome de usuário não pode conter dois-pontos (:). Remova-os; só a senha pode contê-los.</string>
+    <string name="basic_auth_error_not_base64">Não é um Base64 válido. Cole o cabeçalho ou o valor que vem depois de “Basic”.</string>
+    <string name="basic_auth_error_no_colon">O texto decodificado não tem dois-pontos, portanto não está no formato usuário:senha. Verifique se você colou um valor Basic Auth.</string>
+</resources>

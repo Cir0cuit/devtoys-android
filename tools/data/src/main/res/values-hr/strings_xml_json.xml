@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_json_description">Pretvorba između XML-a i JSON-a</string>
+    <string name="xml_json_keywords">xml, json, pretvornik, pretvori, soap, rss, converter</string>
+    <string name="xml_json_to_json">XML u JSON</string>
+    <string name="xml_json_to_xml">JSON u XML</string>
+    <string name="xml_json_root_element">Korijenski element (neobavezno)</string>
+    <string name="xml_json_root_element_hint">Prazno: jedini ključ najviše razine</string>
+    <string name="xml_json_error_convert">Pretvorba JSON-a nije uspjela.</string>
+    <string name="xml_json_error_one_key">JSON mora imati točno jedan ključ najviše razine, po kojem se imenuje korijenski element. Unesite naziv korijenskog elementa koji će obuhvatiti sadržaj.</string>
+    <string name="xml_json_error_root_array">„%1$s” sadrži niz, pa bi nastalo više korijenskih elemenata. Unesite naziv korijenskog elementa koji će ih obuhvatiti.</string>
+    <string name="xml_json_error_attribute_name">„%1$s” nije valjan naziv XML atributa. Preimenujte ključ.</string>
+    <string name="xml_json_error_element_name">„%1$s” nije valjan naziv XML elementa. Preimenujte ključ tako da počinje slovom ili podvlakom i da nema razmaka.</string>
+</resources>

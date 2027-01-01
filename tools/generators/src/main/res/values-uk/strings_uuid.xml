@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="uuid_title">Генератор UUID</string>
+    <string name="uuid_description">Генерування й декодування UUID v1–v7</string>
+    <string name="uuid_keywords">guid, згенерувати, ідентифікатор, v7, v5, v4, декодувати, generate</string>
+    <string name="uuid_version">Версія</string>
+    <string name="uuid_version_v4">v4 випадковий</string>
+    <string name="uuid_version_v7">v7 упорядкований за часом</string>
+    <string name="uuid_version_v1">v1 час + вузол</string>
+    <string name="uuid_version_v5">v5 ім\'я, SHA-1</string>
+    <string name="uuid_version_v3">v3 ім\'я, MD5</string>
+    <string name="uuid_version_nil">Nil</string>
+    <string name="uuid_version_max">Max</string>
+    <string name="uuid_namespace">Простір імен</string>
+    <string name="uuid_namespace_custom">Власний</string>
+    <string name="uuid_namespace_uuid">UUID простору імен</string>
+    <string name="uuid_name">Ім\'я</string>
+    <string name="uuid_namespace_missing">Введіть UUID простору імен.</string>
+    <string name="uuid_error_namespace">Власний простір імен — неправильний UUID. Введіть 32 шістнадцяткові цифри з дефісами або без них.</string>
+    <string name="uuid_format">Формат</string>
+    <string name="uuid_format_plain">Звичайний</string>
+    <string name="uuid_format_braces">У дужках {}</string>
+    <string name="uuid_uppercase">Верхній регістр</string>
+    <string name="uuid_hyphens">Дефіси</string>
+    <string name="uuid_json_array">Масив JSON</string>
+    <plurals name="uuid_count">
+        <item quantity="one">%1$d UUID</item>
+        <item quantity="few">%1$d UUID</item>
+        <item quantity="many">%1$d UUID</item>
+        <item quantity="other">%1$d UUID</item>
+    </plurals>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_diff_title">JSON-diff</string>
+    <string name="json_diff_description">Sammenlign to JSON-dokumenter efter struktur</string>
+    <string name="json_diff_keywords">json, diff, compare, sammenligne, forskel, forskelle, ændringer</string>
+    <string name="json_diff_original">Oprindelig JSON</string>
+    <string name="json_diff_changed">Ændret JSON</string>
+    <string name="json_diff_ignore_order">Ignorér rækkefølgen i arrays</string>
+    <string name="json_diff_no_differences">Ingen forskelle</string>
+    <string name="json_diff_equal">Dokumenterne er ens.</string>
+    <plurals name="json_diff_added">
+        <item quantity="one">%1$d tilføjet</item>
+        <item quantity="other">%1$d tilføjet</item>
+    </plurals>
+    <plurals name="json_diff_removed">
+        <item quantity="one">%1$d fjernet</item>
+        <item quantity="other">%1$d fjernet</item>
+    </plurals>
+    <plurals name="json_diff_modified">
+        <item quantity="one">%1$d ændret</item>
+        <item quantity="other">%1$d ændret</item>
+    </plurals>
+    <string name="json_diff_summary_two">%1$s, %2$s</string>
+    <string name="json_diff_summary_three">%1$s, %2$s, %3$s</string>
+    <string name="json_diff_about_original">Oprindelig JSON: %1$s</string>
+    <string name="json_diff_about_changed">Ændret JSON: %1$s</string>
+    <string name="json_diff_error_original">Oprindelig JSON, linje %1$d, kolonne %2$d: %3$s.</string>
+    <string name="json_diff_error_changed">Ændret JSON, linje %1$d, kolonne %2$d: %3$s.</string>
+</resources>

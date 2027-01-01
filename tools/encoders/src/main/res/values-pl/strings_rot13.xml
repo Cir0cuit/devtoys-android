@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rot13_title">ROT13 / szyfry klasyczne</string>
+    <string name="rot13_description">ROT13, Cezar, Vigenère, XOR i inne</string>
+    <string name="rot13_keywords">szyfr, cezar, caesar, rot47, atbash, vigenere, xor, ctf, szyfrowanie</string>
+    <string name="rot13_cipher">Szyfr</string>
+    <string name="rot13_cipher_caesar">Cezar / ROT-N</string>
+    <string name="rot13_cipher_rot18">ROT18 (litery + cyfry)</string>
+    <string name="rot13_cipher_atbash">Atbash</string>
+    <string name="rot13_cipher_vigenere">Vigenère</string>
+    <string name="rot13_cipher_xor">XOR (powtarzany klucz)</string>
+    <string name="rot13_input_text">Tekst</string>
+    <string name="rot13_input_hex">Hex do odszyfrowania</string>
+    <string name="rot13_shift">Przesunięcie</string>
+    <string name="rot13_show_all_shifts">Pokaż wszystkie przesunięcia</string>
+    <string name="rot13_key">Klucz</string>
+    <string name="rot13_encrypt">Szyfruj</string>
+    <string name="rot13_decrypt">Odszyfruj</string>
+    <string name="rot13_error_key_letters">Wpisz klucz zawierający litery A-Z.</string>
+    <string name="rot13_error_key_empty">Wpisz klucz dla operacji XOR.</string>
+    <string name="rot13_output_encrypted_hex">Zaszyfrowane (hex)</string>
+    <string name="rot13_output_decrypted">Odszyfrowane</string>
+    <string name="rot13_output_result">Wynik</string>
+    <string name="rot13_all_shifts">Wszystkie przesunięcia, najpierw najbardziej podobne do angielskiego</string>
+    <string name="rot13_shifts_shortened">Pierwsze %1$,d znaków. Skopiowanie wiersza kopiuje cały tekst.</string>
+</resources>

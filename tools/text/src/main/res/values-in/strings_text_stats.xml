@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_stats_title">Statistik teks</string>
+    <string name="text_stats_description">Hitung karakter, kata, baris, dan byte</string>
+    <string name="text_stats_keywords">count, statistics, analyzer, jumlah kata, length, panjang, words, characters, huruf, bytes, graphemes, lines</string>
+    <string name="text_stats_chars">Karakter (unit UTF-16)</string>
+    <string name="text_stats_code_points">Code point</string>
+    <string name="text_stats_graphemes">Grafem (karakter yang terlihat)</string>
+    <string name="text_stats_words">Kata</string>
+    <string name="text_stats_sentences">Kalimat</string>
+    <string name="text_stats_lines">Baris</string>
+    <plurals name="text_stats_lines_value">
+        <item quantity="other">%1$d (%2$d tidak kosong)</item>
+    </plurals>
+    <string name="text_stats_longest_line">Baris terpanjang</string>
+    <plurals name="text_stats_longest_line_value">
+        <item quantity="other">%1$d karakter</item>
+    </plurals>
+    <string name="text_stats_line_endings">Akhir baris</string>
+    <string name="text_stats_line_endings_none">Tidak ada</string>
+    <string name="text_stats_line_endings_mixed">Campuran (%1$s)</string>
+    <string name="text_stats_bytes">Byte</string>
+    <string name="text_stats_latin1_not_encodable">Tidak dapat dienkode ke Latin-1</string>
+    <string name="text_stats_reading_time">Waktu baca</string>
+    <string name="text_stats_under_one_minute">kurang dari 1 mnt</string>
+    <plurals name="text_stats_minutes">
+        <item quantity="other">%1$d mnt</item>
+    </plurals>
+    <string name="text_stats_top_words">Kata paling sering</string>
+</resources>

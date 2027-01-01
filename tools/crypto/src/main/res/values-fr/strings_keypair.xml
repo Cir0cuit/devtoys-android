@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keypair_title">Générateur de paires de clés</string>
+    <string name="keypair_description">Générer des clés RSA et EC en PEM, SSH ou JWK</string>
+    <string name="keypair_keywords">rsa, ec, ecdsa, ssh, pem, jwk, clé publique, clé privée, bi-clé, openssh, public key, private key</string>
+    <string name="keypair_type">Type de clé</string>
+    <string name="keypair_ssh_comment">Commentaire SSH (facultatif)</string>
+    <string name="keypair_generate">Générer</string>
+    <string name="keypair_generating">Génération en cours… RSA 4096 peut prendre plusieurs secondes.</string>
+    <string name="keypair_error">Impossible de générer la clé (%1$s). Essayez un autre type de clé.</string>
+    <string name="keypair_ssh_public">Clé publique OpenSSH</string>
+    <string name="keypair_ssh_fingerprint">Empreinte SSH</string>
+    <string name="keypair_public_pem">Clé publique (PEM SPKI)</string>
+    <string name="keypair_private_pem">Clé privée (PEM PKCS#8)</string>
+    <string name="keypair_public_jwk">JWK public</string>
+    <string name="keypair_private_jwk">JWK privé</string>
+    <string name="keypair_save_public">Enregistrer la clé publique</string>
+    <string name="keypair_save_private">Enregistrer la clé privée</string>
+</resources>

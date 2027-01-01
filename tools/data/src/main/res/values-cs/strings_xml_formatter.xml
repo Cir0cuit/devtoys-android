@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_formatter_title">Formátovač XML</string>
+    <string name="xml_formatter_description">Formátování, minifikace a dotazy XPath v XML</string>
+    <string name="xml_formatter_keywords">xml, formátovat, minifikovat, xpath, dotaz, odsazení</string>
+    <string name="xml_formatter_input">Vstup XML</string>
+    <string name="xml_formatter_xpath">Dotaz XPath (volitelné)</string>
+    <string name="xml_formatter_xpath_hint">Pro výchozí jmenný prostor použijte d:</string>
+    <string name="xml_formatter_formatted">Naformátované XML</string>
+    <string name="xml_formatter_minified">Minifikované XML</string>
+    <string name="xml_formatter_xpath_result">Výsledek</string>
+    <string name="xml_formatter_no_matches">Žádné shody</string>
+    <plurals name="xml_formatter_matches">
+        <item quantity="one">%1$d shoda</item>
+        <item quantity="few">%1$d shody</item>
+        <item quantity="many">%1$d shody</item>
+        <item quantity="other">%1$d shod</item>
+    </plurals>
+    <plurals name="xml_formatter_matches_limited">
+        <item quantity="one">%1$d shoda, zobrazeno prvních %2$d</item>
+        <item quantity="few">%1$d shody, zobrazeno prvních %2$d</item>
+        <item quantity="many">%1$d shody, zobrazeno prvních %2$d</item>
+        <item quantity="other">%1$d shod, zobrazeno prvních %2$d</item>
+    </plurals>
+    <string name="xml_formatter_error_dtd">Interní podmnožiny DTD nejsou podporovány</string>
+    <string name="xml_formatter_error_end_tag">očekává se %1$s, ale bylo nalezeno %2$s</string>
+    <string name="xml_formatter_error_query">Dotaz se nepodařilo provést. %1$s</string>
+    <string name="xml_formatter_error_xpath">Neplatný výraz XPath. Zkontrolujte syntaxi, například %1$s.</string>
+    <string name="xml_formatter_error_xpath_reason">Neplatný výraz XPath. %1$s. Zkontrolujte syntaxi, například %2$s.</string>
+</resources>

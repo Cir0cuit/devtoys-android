@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="url_title">URL кодер / декодер</string>
+    <string name="url_description">Процентно кодиране, декодиране и анализ на URL</string>
+    <string name="url_keywords">url, encode, parse, query, utm, percent, адрес, връзка, кодиране, параметри</string>
+    <string name="url_mode_parse">Анализ</string>
+    <string name="url_mode_component">Компонент</string>
+    <string name="url_mode_full">Цял URL</string>
+    <string name="url_mode_form">Формуляр</string>
+    <string name="url_decode_repeatedly">Многократно декодиране</string>
+    <string name="url_warning_lone_percent">След някои знаци „%“ няма две шестнадесетични цифри; те са оставени без промяна.</string>
+    <string name="url_warning_invalid_utf8">Процентните кодове не са валиден UTF-8; невалидните байтове са показани като �.</string>
+    <string name="url_parse_input">URL за анализ</string>
+    <string name="url_part_scheme">Схема</string>
+    <string name="url_part_user_info">Данни за потребителя</string>
+    <string name="url_part_host">Хост</string>
+    <string name="url_part_port">Порт</string>
+    <string name="url_part_path">Път</string>
+    <string name="url_part_fragment">Фрагмент</string>
+    <string name="url_query_parameters">Параметри на заявката</string>
+    <string name="url_without_tracking">Без параметри за проследяване</string>
+</resources>

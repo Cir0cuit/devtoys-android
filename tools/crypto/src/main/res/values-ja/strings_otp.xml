@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="otp_title">OTP 生成</string>
+    <string name="otp_description">TOTP・HOTP コードを生成・確認</string>
+    <string name="otp_keywords">otp, totp, hotp, 2fa, mfa, otpauth, authenticator, ワンタイムパスワード, 二要素認証, 二段階認証, 認証コード</string>
+    <string name="otp_secret">シークレット (Base32) または otpauth URI</string>
+    <string name="otp_generate_secret">シークレットを生成</string>
+    <string name="otp_issuer">発行者</string>
+    <string name="otp_account">アカウント</string>
+    <string name="otp_type_totp">TOTP (時刻)</string>
+    <string name="otp_type_hotp">HOTP (カウンター)</string>
+    <plurals name="otp_digits">
+        <item quantity="other">%1$d 桁</item>
+    </plurals>
+    <string name="otp_counter">カウンター</string>
+    <string name="otp_counter_invalid">0 以上の整数を入力してください。</string>
+    <string name="otp_period">有効時間 (秒)</string>
+    <string name="otp_period_invalid">有効時間は 1〜86400 秒の範囲で入力してください。標準は 30 秒です。</string>
+    <string name="otp_empty">Base32 のシークレットを入力するか、otpauth URI を貼り付けるか、シークレットを生成してください。</string>
+    <string name="otp_next_in">次のコードまで %1$d 秒</string>
+    <string name="otp_code_current">現在のコード</string>
+    <string name="otp_code_previous">前のコード</string>
+    <string name="otp_code_next">次のコード</string>
+    <string name="otp_code_counter">コード (カウンター %1$d)</string>
+    <string name="otp_code_counter_next">次のコード (カウンター %1$d)</string>
+    <string name="otp_uri">otpauth URI</string>
+    <string name="otp_check">確認するコード</string>
+    <string name="otp_check_current">現在のステップで有効です。</string>
+    <string name="otp_check_previous">前のステップで有効です。相手側の時計またはカウンターが 1 ステップ遅れています。</string>
+    <string name="otp_check_next">次のステップで有効です。相手側の時計またはカウンターが 1 ステップ進んでいます。</string>
+    <string name="otp_check_invalid">前後 1 ステップの範囲では無効です。シークレット、アルゴリズム、桁数、デバイスの時計を確認してください。</string>
+    <string name="otp_error_base32">「%1$s」は Base32 の文字ではありません。英字 A-Z と数字 2-7 のみを使用してください。</string>
+    <string name="otp_error_secret_short">シークレットが短すぎます。Base32 の文字を 2 文字以上入力してください。</string>
+    <string name="otp_error_uri_malformed" formatted="false">otpauth URI の形式が正しくありません。ラベル内のスペースは %20 と記述してください。</string>
+    <string name="otp_error_uri_scheme">URI は otpauth:// で始まる必要があります。</string>
+    <string name="otp_error_uri_type">URI のタイプは totp または hotp にしてください (例: otpauth://totp/...)。</string>
+    <string name="otp_error_uri_no_secret">URI に secret パラメータがありません。</string>
+    <string name="otp_error_algorithm">アルゴリズム %1$s はサポートされていません。SHA1、SHA256、SHA512 のいずれかを使用してください。</string>
+    <string name="otp_error_digits">桁数は 6、7、8 のいずれかにしてください。</string>
+    <string name="otp_error_uri_period">有効時間は正の秒数で指定してください。</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_formatter_title">XML-muotoilu</string>
+    <string name="xml_formatter_description">Muotoile ja minifioi XML:ää, kysele XPathilla</string>
+    <string name="xml_formatter_keywords">xml, format, muotoile, minifioi, minify, xpath, kysely, sisennys</string>
+    <string name="xml_formatter_input">XML-syöte</string>
+    <string name="xml_formatter_xpath">XPath-kysely (valinnainen)</string>
+    <string name="xml_formatter_xpath_hint">Käytä oletusnimiavaruudelle etuliitettä d:</string>
+    <string name="xml_formatter_formatted">Muotoiltu XML</string>
+    <string name="xml_formatter_minified">Minifioitu XML</string>
+    <string name="xml_formatter_xpath_result">Tulos</string>
+    <string name="xml_formatter_no_matches">Ei osumia</string>
+    <plurals name="xml_formatter_matches">
+        <item quantity="one">%1$d osuma</item>
+        <item quantity="other">%1$d osumaa</item>
+    </plurals>
+    <plurals name="xml_formatter_matches_limited">
+        <item quantity="one">%1$d osuma, näytetään %2$d ensimmäistä</item>
+        <item quantity="other">%1$d osumaa, näytetään %2$d ensimmäistä</item>
+    </plurals>
+    <string name="xml_formatter_error_dtd">DTD:n sisäisiä osajoukkoja ei tueta</string>
+    <string name="xml_formatter_error_end_tag">odotettiin tagia %1$s, mutta löytyi %2$s</string>
+    <string name="xml_formatter_error_query">Kyselyä ei voitu suorittaa. %1$s</string>
+    <string name="xml_formatter_error_xpath">Virheellinen XPath-lauseke. Tarkista syntaksi, esim. %1$s.</string>
+    <string name="xml_formatter_error_xpath_reason">Virheellinen XPath-lauseke. %1$s. Tarkista syntaksi, esim. %2$s.</string>
+</resources>

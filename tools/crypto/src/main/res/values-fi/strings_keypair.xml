@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keypair_title">Avainparigeneraattori</string>
+    <string name="keypair_description">Luo RSA- ja EC-avaimia PEM-, SSH- tai JWK-muodossa</string>
+    <string name="keypair_keywords">rsa, ec, ecdsa, ssh, pem, jwk, julkinen avain, yksityinen avain, public key, private key, openssh, keygen</string>
+    <string name="keypair_type">Avaintyyppi</string>
+    <string name="keypair_ssh_comment">SSH-kommentti (valinnainen)</string>
+    <string name="keypair_generate">Luo</string>
+    <string name="keypair_generating">Luodaan… RSA 4096 voi kestää useita sekunteja.</string>
+    <string name="keypair_error">Avainta ei voitu luoda (%1$s). Kokeile toista avaintyyppiä.</string>
+    <string name="keypair_ssh_public">Julkinen OpenSSH-avain</string>
+    <string name="keypair_ssh_fingerprint">SSH-sormenjälki</string>
+    <string name="keypair_public_pem">Julkinen avain (SPKI PEM)</string>
+    <string name="keypair_private_pem">Yksityinen avain (PKCS#8 PEM)</string>
+    <string name="keypair_public_jwk">Julkinen JWK</string>
+    <string name="keypair_private_jwk">Yksityinen JWK</string>
+    <string name="keypair_save_public">Tallenna julkinen avain</string>
+    <string name="keypair_save_private">Tallenna yksityinen avain</string>
+</resources>

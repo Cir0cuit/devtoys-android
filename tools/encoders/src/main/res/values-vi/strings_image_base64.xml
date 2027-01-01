@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="image_base64_title">Ảnh ↔ Base64</string>
+    <string name="image_base64_description">Chuyển ảnh sang Base64 và ngược lại</string>
+    <string name="image_base64_keywords">image, encode, decode, picture, hình ảnh, data uri, mã hóa ảnh</string>
+    <string name="image_base64_mode_encode">Sang Base64</string>
+    <string name="image_base64_mode_decode">Sang ảnh</string>
+    <string name="image_base64_pick_image">Chọn ảnh</string>
+    <string name="image_base64_take_photo">Chụp ảnh</string>
+    <string name="image_base64_no_camera">Không có ứng dụng máy ảnh nào</string>
+    <string name="image_base64_add_prefix">Thêm tiền tố data URI</string>
+    <string name="image_base64_selected_image">Ảnh đã chọn</string>
+    <string name="image_base64_save_txt">Lưu thành .txt</string>
+    <string name="image_base64_copy_all">Sao chép tất cả</string>
+    <string name="image_base64_copy_all_unavailable">Sao chép tất cả, không dùng được: quá dài đối với bộ nhớ tạm</string>
+    <string name="image_base64_clipboard_too_long">Quá dài đối với bộ nhớ tạm của Android. Lưu thành tệp văn bản.</string>
+    <string name="image_base64_shortened">Đang hiện %1$d ký tự đầu tiên trong tổng số %2$,d.</string>
+    <string name="image_base64_warning_not_image">Không thể đọc tệp này dưới dạng ảnh, nên đầu ra là Base64 của các byte thô trong tệp.</string>
+    <string name="image_base64_error_too_large">Ảnh này quá lớn để tải. Thử ảnh nhỏ hơn.</string>
+    <string name="image_base64_error_open">Không thể tải ảnh: không mở được tệp. Thử tệp khác.</string>
+    <string name="image_base64_error_load_reason">Không thể tải ảnh: %1$s. Thử tệp khác.</string>
+    <string name="image_base64_error_load">Không thể tải ảnh. Thử tệp khác.</string>
+    <string name="image_base64_load_txt">Mở .txt</string>
+    <string name="image_base64_save_png">Lưu PNG</string>
+    <string name="image_base64_decode_input">Base64 hoặc data URI</string>
+    <string name="image_base64_preview">Bản xem trước · %1$d × %2$d</string>
+    <string name="image_base64_decoded_image">Ảnh đã decode</string>
+    <string name="image_base64_share_chooser">Chia sẻ ảnh</string>
+    <string name="image_base64_error_share">Không thể chia sẻ ảnh</string>
+    <string name="image_base64_error_not_image">Chuỗi Base64 này không phải ảnh mà thiết bị này đọc được. Kiểm tra xem chuỗi có đầy đủ không.</string>
+    <string name="image_base64_error_invalid">Không thể decode chuỗi Base64 này. Kiểm tra xem chuỗi có đầy đủ không.</string>
+    <string name="image_base64_error_too_large_device">Ảnh này quá lớn đối với thiết bị này. Thử ảnh nhỏ hơn.</string>
+    <string name="image_base64_error_clipboard_empty">Bộ nhớ tạm không có văn bản. Sao chép Base64 trước.</string>
+    <string name="image_base64_error_clipboard">Không thể đọc bộ nhớ tạm. Thử mở tệp .txt.</string>
+    <string name="image_base64_error_text_file_reason">Không thể đọc tệp văn bản: %1$s</string>
+    <string name="image_base64_error_text_file">Không thể đọc tệp văn bản.</string>
+</resources>

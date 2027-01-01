@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_types_title">JSON → 型定義</string>
+    <string name="json_types_description">JSON から型付きモデルを生成</string>
+    <string name="json_types_keywords">json, types, kotlin, typescript, swift, go, java, python, csharp, dart, rust, class, model, クラス, モデル, コード生成</string>
+    <string name="json_types_language">言語</string>
+    <string name="json_types_library">ライブラリ</string>
+    <string name="json_types_library_none">なし</string>
+    <string name="json_types_all_nullable">すべて null 許容</string>
+    <string name="json_types_mutable">変更可能</string>
+    <string name="json_types_camel_case">キーを camelCase に</string>
+    <plurals name="json_types_error_depth">
+        <item quantity="other">JSON のネストが深すぎます。%1$d 階層未満にしてください。</item>
+    </plurals>
+    <string name="json_types_error_stack">JSON のネストが深すぎるため変換できません。</string>
+    <string name="json_types_error_invalid">有効な JSON ではありません: %1$s</string>
+    <string name="json_types_error_at">行 %1$d、列 %2$d: %3$s。</string>
+    <string name="json_types_error_check">かっこ、引用符、カンマを確認してください。</string>
+    <string name="json_types_error_root">最上位はオブジェクトまたは配列にしてください。</string>
+    <string name="json_types_problem_end">JSON が途中で終わっています</string>
+    <string name="json_types_problem_key">キーは文字列にしてください</string>
+    <string name="json_types_problem_colon">キーの後に \':\' が必要です</string>
+    <string name="json_types_problem_comma">\',\' または \'}\' が必要です</string>
+    <string name="json_types_problem_rest">JSON が終わった後に余分なテキストがあります</string>
+</resources>

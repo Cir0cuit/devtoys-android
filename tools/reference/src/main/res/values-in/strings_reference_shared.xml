@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reference_search_clear">Bersihkan pencarian</string>
+    <string name="reference_collapse">Ciutkan “%1$s”</string>
+    <string name="reference_expand">Luaskan “%1$s”</string>
+</resources>

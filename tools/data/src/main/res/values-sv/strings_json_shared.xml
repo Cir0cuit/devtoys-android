@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_save_as">Spara som</string>
+    <string name="json_use_result">Använd resultatet som indata</string>
+    <string name="json_indentation">Indrag</string>
+    <string name="json_indent_tab">Tabb</string>
+    <string name="json_sort_keys">Sortera nycklar</string>
+    <string name="json_tree_copy_value">Kopiera värde</string>
+    <string name="json_tree_copy_path">Kopiera sökväg</string>
+    <string name="json_tree_collapse">Fäll ihop</string>
+    <string name="json_tree_expand">Fäll ut</string>
+    <string name="json_tree_show_more">Visa %1$d till</string>
+    <string name="json_tree_hint">Tryck för att fälla ut eller kopiera ett värde. Tryck länge för att kopiera dess sökväg.</string>
+    <string name="json_error_position">Rad %1$d, kolumn %2$d: %3$s.</string>
+    <string name="json_reason_malformed">felaktigt utformad JSON</string>
+    <string name="json_reason_invalid">ogiltig JSON</string>
+    <string name="json_reason_trailing">oväntat innehåll efter JSON-värdet</string>
+    <string name="json_reason_end_of_input">indata tog slut</string>
+    <string name="json_reason_expected_name">nyckel förväntades</string>
+    <string name="json_reason_expected_colon">\':\' förväntades</string>
+    <string name="json_reason_expected_value">värde förväntades</string>
+    <string name="json_reason_unexpected_value">oväntat värde</string>
+    <string name="json_reason_unterminated_array">oavslutad array</string>
+    <string name="json_reason_unterminated_object">oavslutat objekt</string>
+    <string name="json_reason_unterminated_string">oavslutad sträng</string>
+    <string name="json_reason_unterminated_comment">oavslutad kommentar</string>
+    <string name="json_reason_unterminated_escape">oavslutad escape-sekvens</string>
+    <string name="json_reason_invalid_escape">ogiltig escape-sekvens</string>
+    <string name="json_reason_bad_unicode_escape">felaktigt utformad Unicode-escape-sekvens %1$s</string>
+    <string name="json_reason_escaped_apostrophe">tecknet \"\'\" får inte escapas i strikt läge</string>
+    <string name="json_reason_escaped_newline">radbrytningar får inte escapas i strikt läge</string>
+    <string name="json_reason_control_characters">oescapade styrtecken (\\u0000-\\u001F) är inte tillåtna i strikt läge</string>
+    <string name="json_reason_invalid_yaml">ogiltig YAML</string>
+    <string name="json_error_invalid">Ogiltig JSON.</string>
+    <string name="json_error_invalid_yaml">Ogiltig YAML</string>
+    <string name="json_error_yaml_too_large">Dokumentet blir för stort när dess ankare expanderas.</string>
+    <string name="json_notice_duplicate_key">Dubblerad nyckel ”%1$s” på rad %2$d. Bara det sista värdet behålls.</string>
+    <string name="json_notice_foreign_numbers">Värden utan citattecken som inte är JSON-tal, t.ex. 0xFF, .5 eller NaN, har blivit strängar.</string>
+</resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="number_base_title">Talstelselconverter</string>
+    <string name="number_base_description">Getallen omzetten tussen bin, oct, dec en hex</string>
+    <string name="number_base_keywords">binair, octaal, decimaal, hexadecimaal, grondtal, two\'s complement, signed, endian, radix, base</string>
+    <string name="number_base_number">Getal</string>
+    <string name="number_base_input_base">Grondtal van de invoer</string>
+    <string name="number_base_tab_dec">Dec</string>
+    <string name="number_base_tab_hex">Hex</string>
+    <string name="number_base_tab_bin">Bin</string>
+    <string name="number_base_tab_oct">Oct</string>
+    <string name="number_base_width">Bitbreedte</string>
+    <string name="number_base_width_any">Elke</string>
+    <string name="number_base_width_bits">%1$d-bits</string>
+    <string name="number_base_other_base">Ander grondtal</string>
+    <string name="number_base_group_digits">Cijfers groeperen</string>
+    <string name="number_base_prefix">Prefix</string>
+    <string name="number_base_decimal">Decimaal</string>
+    <string name="number_base_unsigned">Zonder teken</string>
+    <string name="number_base_signed">Met teken</string>
+    <string name="number_base_hexadecimal">Hexadecimaal</string>
+    <string name="number_base_binary">Binair</string>
+    <string name="number_base_octal">Octaal</string>
+    <string name="number_base_base_n">Grondtal %1$d</string>
+    <string name="number_base_bytes_big_endian">Bytes, big-endian</string>
+    <string name="number_base_bytes_little_endian">Bytes, little-endian</string>
+    <string name="number_base_error_decimal">Dit is geen geldig decimaal getal. Gebruik de cijfers 0-9.</string>
+    <string name="number_base_error_hexadecimal">Dit is geen geldig hexadecimaal getal. Gebruik de cijfers 0-9 en A-F.</string>
+    <string name="number_base_error_binary">Dit is geen geldig binair getal. Gebruik alleen 0 en 1.</string>
+    <string name="number_base_error_octal">Dit is geen geldig octaal getal. Gebruik de cijfers 0-7.</string>
+    <plurals name="number_base_error_too_wide">
+        <item quantity="one">Dit getal past niet in %1$d bit. Kies een grotere bitbreedte of “Elke”.</item>
+        <item quantity="other">Dit getal past niet in %1$d bits. Kies een grotere bitbreedte of “Elke”.</item>
+    </plurals>
+</resources>

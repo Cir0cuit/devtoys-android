@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="timestamp_title">Конвертор временских ознака</string>
+    <string name="timestamp_description">Претварање временских ознака и рачунање датума</string>
+    <string name="timestamp_keywords">unix, timestamp, epoch, iso, excel, filetime, ldap, webkit, cocoa, gps, време, датум, временска зона, трајање, разлика, калкулатор</string>
+    <string name="timestamp_mode_convert">Претвори</string>
+    <string name="timestamp_mode_calculate">Израчунај</string>
+    <string name="timestamp_input">Временске ознаке или датуми, по један у реду</string>
+    <string name="timestamp_read_as">Читај улаз као</string>
+    <string name="timestamp_auto_detect">Аутоматски</string>
+    <string name="timestamp_now">Сада</string>
+    <string name="timestamp_a_is_now">A = сада</string>
+    <string name="timestamp_date_a">Датум A</string>
+    <string name="timestamp_date_b">Датум B</string>
+    <string name="timestamp_a_plus_duration">A + трајање</string>
+    <string name="timestamp_duration_input">Трајање, нпр. PT90M или -P1DT2H</string>
+    <string name="timestamp_quick_plus_hours">+%1$d h</string>
+    <string name="timestamp_quick_plus_days">+%1$d d</string>
+    <string name="timestamp_quick_minus_days">-%1$d d</string>
+    <string name="timestamp_duration">Трајање</string>
+    <string name="timestamp_result">Резултат</string>
+    <string name="timestamp_epoch_unix_seconds">Unix секунде</string>
+    <string name="timestamp_epoch_unix_milliseconds">Unix милисекунде</string>
+    <string name="timestamp_epoch_unix_microseconds">Unix микросекунде</string>
+    <string name="timestamp_epoch_unix_nanoseconds">Unix наносекунде</string>
+    <string name="timestamp_epoch_dotnet">.NET тикови</string>
+    <string name="timestamp_epoch_gps">GPS (померај од 18 s због преступних секунди)</string>
+    <string name="timestamp_epoch_excel_1900">Excel серијски број, 1900</string>
+    <string name="timestamp_epoch_excel_1904">Excel серијски број, 1904</string>
+    <string name="timestamp_epoch_dos">FAT / DOS паковани запис</string>
+    <string name="timestamp_kind_iso_local">ISO 8601 без помераја, временска зона: %1$s</string>
+    <string name="timestamp_kind_date">Датум, почетак дана, временска зона: %1$s</string>
+    <string name="timestamp_read_as_kind">Прочитано као: %1$s</string>
+    <string name="timestamp_row_local">Локално, %1$s</string>
+    <string name="timestamp_row_day_and_week">Дан и ISO недеља</string>
+    <string name="timestamp_row_relative">Релативно</string>
+    <string name="timestamp_row_duration">Трајање (ISO 8601)</string>
+    <string name="timestamp_row_calendar_difference">Календарска разлика</string>
+    <string name="timestamp_row_total_seconds">Укупно секунди</string>
+    <string name="timestamp_row_total_hours">Укупно сати</string>
+    <string name="timestamp_row_total_days">Укупно дана</string>
+    <string name="timestamp_row_business_days">Радни дани (пон–пет)</string>
+    <string name="timestamp_out_of_range">Ван опсега</string>
+    <plurals name="timestamp_first_values">
+        <item quantity="one">Приказано је првих %1$d од %2$d вредности.</item>
+        <item quantity="few">Приказано је првих %1$d од %2$d вредности.</item>
+        <item quantity="other">Приказано је првих %1$d од %2$d вредности.</item>
+    </plurals>
+    <string name="timestamp_diff_years">%1$d год.</string>
+    <string name="timestamp_diff_months">%1$d мес.</string>
+    <string name="timestamp_diff_days">%1$d d</string>
+    <string name="timestamp_diff_hours">%1$d h</string>
+    <string name="timestamp_diff_minutes">%1$d min</string>
+    <string name="timestamp_diff_seconds">%1$d s</string>
+    <string name="timestamp_relative_now">сада</string>
+    <plurals name="timestamp_in_years">
+        <item quantity="one">за %1$d годину</item>
+        <item quantity="few">за %1$d године</item>
+        <item quantity="other">за %1$d година</item>
+    </plurals>
+    <plurals name="timestamp_years_ago">
+        <item quantity="one">пре %1$d године</item>
+        <item quantity="few">пре %1$d године</item>
+        <item quantity="other">пре %1$d година</item>
+    </plurals>
+    <plurals name="timestamp_in_months">
+        <item quantity="one">за %1$d месец</item>
+        <item quantity="few">за %1$d месеца</item>
+        <item quantity="other">за %1$d месеци</item>
+    </plurals>
+    <plurals name="timestamp_months_ago">
+        <item quantity="one">пре %1$d месеца</item>
+        <item quantity="few">пре %1$d месеца</item>
+        <item quantity="other">пре %1$d месеци</item>
+    </plurals>
+    <plurals name="timestamp_in_weeks">
+        <item quantity="one">за %1$d недељу</item>
+        <item quantity="few">за %1$d недеље</item>
+        <item quantity="other">за %1$d недеља</item>
+    </plurals>
+    <plurals name="timestamp_weeks_ago">
+        <item quantity="one">пре %1$d недеље</item>
+        <item quantity="few">пре %1$d недеље</item>
+        <item quantity="other">пре %1$d недеља</item>
+    </plurals>
+    <plurals name="timestamp_in_days">
+        <item quantity="one">за %1$d дан</item>
+        <item quantity="few">за %1$d дана</item>
+        <item quantity="other">за %1$d дана</item>
+    </plurals>
+    <plurals name="timestamp_days_ago">
+        <item quantity="one">пре %1$d дана</item>
+        <item quantity="few">пре %1$d дана</item>
+        <item quantity="other">пре %1$d дана</item>
+    </plurals>
+    <plurals name="timestamp_in_hours">
+        <item quantity="one">за %1$d сат</item>
+        <item quantity="few">за %1$d сата</item>
+        <item quantity="other">за %1$d сати</item>
+    </plurals>
+    <plurals name="timestamp_hours_ago">
+        <item quantity="one">пре %1$d сата</item>
+        <item quantity="few">пре %1$d сата</item>
+        <item quantity="other">пре %1$d сати</item>
+    </plurals>
+    <plurals name="timestamp_in_minutes">
+        <item quantity="one">за %1$d минут</item>
+        <item quantity="few">за %1$d минута</item>
+        <item quantity="other">за %1$d минута</item>
+    </plurals>
+    <plurals name="timestamp_minutes_ago">
+        <item quantity="one">пре %1$d минута</item>
+        <item quantity="few">пре %1$d минута</item>
+        <item quantity="other">пре %1$d минута</item>
+    </plurals>
+    <plurals name="timestamp_in_seconds">
+        <item quantity="one">за %1$d секунду</item>
+        <item quantity="few">за %1$d секунде</item>
+        <item quantity="other">за %1$d секунди</item>
+    </plurals>
+    <plurals name="timestamp_seconds_ago">
+        <item quantity="one">пре %1$d секунде</item>
+        <item quantity="few">пре %1$d секунде</item>
+        <item quantity="other">пре %1$d секунди</item>
+    </plurals>
+    <string name="timestamp_enter_both_dates">Унесите датум A и датум B.</string>
+    <string name="timestamp_enter_date_a">Унесите датум A.</string>
+    <string name="timestamp_enter_date_b">Унесите датум B.</string>
+    <string name="timestamp_error_unreadable">Није могуће прочитати унос. Унесите Unix временску ознаку као што је 1792186953 или датум као што је 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_epoch">Унос није могуће прочитати као „%1$s“. Унесите број.</string>
+    <string name="timestamp_error_epoch_or_hex">Унос није могуће прочитати као „%1$s“. Унесите број или хекс вредност која почиње са 0x.</string>
+    <string name="timestamp_error_date_a">Није могуће прочитати датум A. Унесите Unix временску ознаку или датум као што је 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_date_b">Није могуће прочитати датум B. Унесите Unix временску ознаку или датум као што је 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_duration">Није могуће прочитати ово трајање. Користите ISO 8601, на пример PT90M, P1DT2H или -P1W.</string>
+    <string name="timestamp_error_result_range">Резултат је ван опсега. Користите краће трајање.</string>
+    <string name="timestamp_zone_title">Временска зона</string>
+    <string name="timestamp_zone_search">Пронађи град или регион</string>
+    <string name="timestamp_zone_no_match">Ниједна временска зона не одговара упиту „%1$s“. Пробајте назив града, на пример Tokyo.</string>
+    <string name="timestamp_zone_selected">Изабрано</string>
+</resources>

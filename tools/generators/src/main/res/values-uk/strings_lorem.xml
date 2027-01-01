@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lorem_title">Генератор Lorem Ipsum</string>
+    <string name="lorem_description">Генерування тексту-заповнювача</string>
+    <string name="lorem_keywords">текст, заповнювач, риба, зразок тексту, placeholder, dummy</string>
+    <string name="lorem_unit">Одиниця</string>
+    <string name="lorem_unit_words">Слова</string>
+    <string name="lorem_unit_sentences">Речення</string>
+    <string name="lorem_unit_paragraphs">Абзаци</string>
+    <string name="lorem_unit_characters">Символи</string>
+    <string name="lorem_format_plain">Текст</string>
+    <string name="lorem_start_classic">Починати з «Lorem ipsum»</string>
+    <string name="lorem_regenerate">Згенерувати знову</string>
+    <string name="lorem_error_count">Введіть ціле число від 1 до %1$d.</string>
+    <string name="lorem_result">Текст · %1$s · %2$s</string>
+    <plurals name="lorem_words">
+        <item quantity="one">%1$,d слово</item>
+        <item quantity="few">%1$,d слова</item>
+        <item quantity="many">%1$,d слів</item>
+        <item quantity="other">%1$,d слова</item>
+    </plurals>
+    <plurals name="lorem_chars">
+        <item quantity="one">%1$,d символ</item>
+        <item quantity="few">%1$,d символи</item>
+        <item quantity="many">%1$,d символів</item>
+        <item quantity="other">%1$,d символу</item>
+    </plurals>
+</resources>

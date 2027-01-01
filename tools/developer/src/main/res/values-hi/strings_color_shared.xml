@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_field">रंग</string>
+    <string name="color_paste">“%1$s” में पेस्ट करें</string>
+    <string name="color_paste_none">क्लिपबोर्ड में कोई रंग नहीं है। hex कोड, rgb(), hsl() या रंग का नाम कॉपी करें।</string>
+    <string name="color_error_invalid">यह रंग नहीं है। #RRGGBB, rgb(), hsl(), hsv(), lab(), oklch() या CSS रंग का नाम इस्तेमाल करें।</string>
+    <string name="color_red">लाल</string>
+    <string name="color_green">हरा</string>
+    <string name="color_blue">नीला</string>
+    <string name="color_alpha">अल्फ़ा</string>
+    <string name="color_channel_value">%1$s की वैल्यू</string>
+    <string name="color_image_remove">इमेज हटाएं</string>
+    <string name="color_image_open_failed">इमेज नहीं खोली जा सकी। JPEG, PNG या WebP इमेज चुनें।</string>
+    <string name="color_swatch_light_vibrant">हल्का चटक</string>
+    <string name="color_swatch_vibrant">चटक</string>
+    <string name="color_swatch_dark_vibrant">गहरा चटक</string>
+    <string name="color_swatch_light_muted">हल्का फीका</string>
+    <string name="color_swatch_muted">फीका</string>
+    <string name="color_swatch_dark_muted">गहरा फीका</string>
+</resources>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idinspect_hint">Разпознава UUID, ULID, KSUID, ObjectId и Snowflake ID.</string>
+    <string name="idinspect_error_empty">Поставете ID, за да го прегледате.</string>
+    <string name="idinspect_error_unknown">Неразпознат ID.</string>
+    <string name="idinspect_error_unrecognized">Неразпознат ID. Поставете UUID (32 шестнадесетични цифри или Base64), ULID (26 знака), KSUID (27 знака), ObjectId (24 шестнадесетични цифри) или Snowflake (15–19 цифри).</string>
+    <string name="idinspect_error_snowflake_too_large">%1$s е твърде голямо число за 64-битов Snowflake ID.</string>
+    <string name="idinspect_type">Тип</string>
+    <string name="idinspect_time_utc">Време (UTC)</string>
+    <string name="idinspect_time_local">Местно време</string>
+    <string name="idinspect_unix_ms">Unix време (ms)</string>
+    <string name="idinspect_version">Версия</string>
+    <string name="idinspect_version_none">няма</string>
+    <string name="idinspect_variant">Вариант</string>
+    <string name="idinspect_variant_ncs">NCS (остарял)</string>
+    <string name="idinspect_variant_microsoft">Microsoft (остарял)</string>
+    <string name="idinspect_variant_reserved">Резервиран</string>
+    <string name="idinspect_clock_sequence">Последователност на часовника</string>
+    <string name="idinspect_node">Възел</string>
+    <string name="idinspect_canonical">Каноничен запис</string>
+    <string name="idinspect_braced_uppercase">Във фигурни скоби, с главни букви</string>
+    <string name="idinspect_as_ulid">Като ULID</string>
+    <string name="idinspect_as_uuid">Като UUID</string>
+    <string name="idinspect_random_process">Случайна стойност / процес</string>
+    <string name="idinspect_counter">Брояч</string>
+    <string name="idinspect_randomness">Случайна част</string>
+    <string name="idinspect_payload">Payload</string>
+    <string name="idinspect_time_discord">Време за Discord (UTC)</string>
+    <string name="idinspect_time_twitter">Време за Twitter / X (UTC)</string>
+    <string name="idinspect_machine">ID на машината</string>
+    <string name="idinspect_machine_value">%1$d (старши 5 бита: %2$d, младши 5 бита: %3$d)</string>
+    <string name="idinspect_sequence">Пореден номер</string>
+</resources>

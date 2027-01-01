@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encoders_input_encode">Text na kódovanie</string>
+    <string name="encoders_input_decode">Text na dekódovanie</string>
+    <string name="encoders_output_encoded">Zakódované</string>
+    <string name="encoders_output_decoded">Dekódované</string>
+    <string name="encoders_decode_result">Dekódovať výsledok</string>
+    <string name="encoders_encode_result">Kódovať výsledok</string>
+    <string name="encoders_error_not_converted">Tento vstup sa nepodarilo previesť.</string>
+    <string name="encoders_binary_summary">Binárne údaje · %1$s · %2$s</string>
+    <string name="encoders_hex_dump">Hex výpis</string>
+    <string name="encoders_hex_dump_beginning">Hex výpis (prvé 4 KB)</string>
+    <string name="encoders_type_unknown">neznámy typ</string>
+    <string name="encoders_type_png">obrázok PNG</string>
+    <string name="encoders_type_jpeg">obrázok JPEG</string>
+    <string name="encoders_type_gif">obrázok GIF</string>
+    <string name="encoders_type_webp">obrázok WebP</string>
+    <string name="encoders_type_pdf">dokument PDF</string>
+    <string name="encoders_type_zip">archív ZIP</string>
+    <string name="encoders_type_gzip">údaje GZip</string>
+    <string name="encoders_type_der">údaje DER (ASN.1)</string>
+    <string name="encoders_type_elf">binárny súbor ELF</string>
+</resources>

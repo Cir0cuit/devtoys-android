@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_stats_title">Statistiche del testo</string>
+    <string name="text_stats_description">Conta caratteri, parole, righe e byte</string>
+    <string name="text_stats_keywords">contare, conteggio, contatore, analisi, lunghezza, parole, caratteri, byte, grafemi, righe</string>
+    <string name="text_stats_chars">Caratteri (unità UTF-16)</string>
+    <string name="text_stats_code_points">Code point</string>
+    <string name="text_stats_graphemes">Grafemi (caratteri visibili)</string>
+    <string name="text_stats_words">Parole</string>
+    <string name="text_stats_sentences">Frasi</string>
+    <string name="text_stats_lines">Righe</string>
+    <plurals name="text_stats_lines_value">
+        <item quantity="one">%1$d (%2$d non vuota)</item>
+        <item quantity="many">%1$d (%2$d non vuote)</item>
+        <item quantity="other">%1$d (%2$d non vuote)</item>
+    </plurals>
+    <string name="text_stats_longest_line">Riga più lunga</string>
+    <plurals name="text_stats_longest_line_value">
+        <item quantity="one">%1$d carattere</item>
+        <item quantity="many">%1$d di caratteri</item>
+        <item quantity="other">%1$d caratteri</item>
+    </plurals>
+    <string name="text_stats_line_endings">Fine riga</string>
+    <string name="text_stats_line_endings_none">Nessuno</string>
+    <string name="text_stats_line_endings_mixed">Misti (%1$s)</string>
+    <string name="text_stats_bytes">Byte</string>
+    <string name="text_stats_latin1_not_encodable">Non codificabile in Latin-1</string>
+    <string name="text_stats_reading_time">Tempo di lettura</string>
+    <string name="text_stats_under_one_minute">meno di 1 min</string>
+    <plurals name="text_stats_minutes">
+        <item quantity="one">%1$d min</item>
+        <item quantity="many">%1$d min</item>
+        <item quantity="other">%1$d min</item>
+    </plurals>
+    <string name="text_stats_top_words">Parole più frequenti</string>
+</resources>

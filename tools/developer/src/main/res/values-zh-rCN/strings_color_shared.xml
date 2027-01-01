@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_field">颜色</string>
+    <string name="color_paste">粘贴到“%1$s”</string>
+    <string name="color_paste_none">剪贴板中没有颜色。请复制十六进制色值、rgb()、hsl() 或颜色名称。</string>
+    <string name="color_error_invalid">不是有效的颜色。请使用 #RRGGBB、rgb()、hsl()、hsv()、lab()、oklch() 或 CSS 颜色名称。</string>
+    <string name="color_red">红</string>
+    <string name="color_green">绿</string>
+    <string name="color_blue">蓝</string>
+    <string name="color_alpha">Alpha</string>
+    <string name="color_channel_value">“%1$s”的值</string>
+    <string name="color_image_remove">移除图片</string>
+    <string name="color_image_open_failed">无法打开图片。请选择 JPEG、PNG 或 WebP 图片。</string>
+    <string name="color_swatch_light_vibrant">鲜艳亮色</string>
+    <string name="color_swatch_vibrant">鲜艳色</string>
+    <string name="color_swatch_dark_vibrant">鲜艳暗色</string>
+    <string name="color_swatch_light_muted">柔和亮色</string>
+    <string name="color_swatch_muted">柔和色</string>
+    <string name="color_swatch_dark_muted">柔和暗色</string>
+</resources>

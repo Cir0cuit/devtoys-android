@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mac_title">MAC アドレス検索</string>
+    <string name="mac_description">MAC アドレスを整形し、ベンダーを検索</string>
+    <string name="mac_keywords">mac, address, format, oui, vendor, eui-64, arp, lookup, メーカー, 製造元, 物理アドレス</string>
+    <string name="mac_input">MAC アドレス、EUI-64 の IPv6、または貼り付けたテキスト</string>
+    <string name="mac_hint">00:1A:2B:3C:4D:5E のような 12 桁の 16 進数、または EUI-64 の IPv6 アドレスを入力するか、arp -a または ip neigh の出力を貼り付けてください。</string>
+    <plurals name="mac_found">
+        <item quantity="other">%1$d 件のアドレスが見つかりました</item>
+    </plurals>
+    <plurals name="mac_found_capped">
+        <item quantity="other">%1$d 件のアドレスが見つかりました。最初の %2$d 件を表示しています。</item>
+    </plurals>
+    <string name="mac_share_title">MAC アドレス</string>
+    <string name="mac_share_csv">CSV として共有</string>
+    <string name="mac_address">MAC アドレス</string>
+    <string name="mac_vendor">ベンダー</string>
+    <string name="mac_type">種類</string>
+    <string name="mac_administration">管理区分</string>
+    <string name="mac_administration_local">ローカル (U/L ビットが 1)</string>
+    <string name="mac_administration_universal">ユニバーサル (ベンダー割り当て)</string>
+    <string name="mac_format_colon">コロン区切り</string>
+    <string name="mac_format_hyphen">ハイフン区切り</string>
+    <string name="mac_format_cisco">Cisco のドット形式</string>
+    <string name="mac_eui64">EUI-64 インターフェース ID</string>
+    <string name="mac_link_local">IPv6 リンクローカル (SLAAC)</string>
+    <string name="mac_type_unicast">ユニキャスト</string>
+    <string name="mac_type_multicast">マルチキャスト</string>
+    <string name="mac_type_broadcast">ブロードキャスト</string>
+    <string name="mac_type_unicast_in_list">ユニキャスト</string>
+    <string name="mac_type_multicast_in_list">マルチキャスト</string>
+    <string name="mac_type_broadcast_in_list">ブロードキャスト</string>
+    <string name="mac_vendor_broadcast">なし: ブロードキャストアドレス</string>
+    <string name="mac_vendor_multicast">なし: マルチキャストアドレス</string>
+    <string name="mac_vendor_local">なし: ローカル管理アドレス</string>
+    <string name="mac_vendor_loading">検索中…</string>
+    <string name="mac_vendor_no_list">ベンダーリストが未インポート</string>
+    <string name="mac_vendor_unknown">インポートしたリストに該当なし</string>
+    <string name="mac_local_note">ローカル管理ビットが 1 です。通常はプライバシー保護用のランダムな MAC (Android、iOS、Windows の Wi-Fi) のため、該当するベンダーはありません。</string>
+    <string name="mac_vendor_list">ベンダーリスト</string>
+    <string name="mac_vendor_list_loading">ベンダーリストを読み込み中…</string>
+    <plurals name="mac_vendor_list_imported">
+        <item quantity="other">ベンダーのプレフィックス %1$,d 件 (インポート: %2$s)。</item>
+    </plurals>
+    <string name="mac_vendor_list_none">ベンダー名の表示には IEEE が公開している OUI リストを使用しますが、DevToys にはこのリストが含まれていません。「ダウンロード」をタップしてブラウザで oui.txt を開き、ブラウザのダウンロード機能で保存してから、ここでインポートしてください。ファイルはこのデバイス内にとどまります。</string>
+    <string name="mac_replace">置き換え</string>
+    <string name="mac_remove">削除</string>
+    <string name="mac_download">ダウンロード</string>
+    <string name="mac_import">インポート</string>
+    <string name="mac_error_not_oui">IEEE の oui.txt ではないようです。IEEE から oui.txt をダウンロードし、そのファイルをインポートしてください。</string>
+    <string name="mac_error_read">ファイルを読み取れませんでした。</string>
+</resources>

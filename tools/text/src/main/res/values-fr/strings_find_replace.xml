@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_replace_title">Rechercher et remplacer</string>
+    <string name="find_replace_description">Remplacer du texte ou des correspondances regex</string>
+    <string name="find_replace_keywords">rechercher, chercher, remplacer, recherche, remplacement, regex, substituer, sed, find, replace</string>
+    <string name="find_replace_find">Rechercher</string>
+    <string name="find_replace_with">Remplacer par</string>
+    <string name="find_replace_with_syntax">Remplacer par (%1$s)</string>
+    <string name="find_replace_whole_word">Mot entier</string>
+    <string name="find_replace_multiline">^$ par ligne</string>
+    <string name="find_replace_dot_all">. inclut le saut de ligne</string>
+    <string name="find_replace_result">Résultat</string>
+    <plurals name="find_replace_count">
+        <item quantity="one">%1$d correspondance remplacée</item>
+        <item quantity="many">%1$d de correspondances remplacées</item>
+        <item quantity="other">%1$d correspondances remplacées</item>
+    </plurals>
+    <string name="find_replace_share_result">Partager le résultat</string>
+    <string name="find_replace_copy_result">Copier le résultat</string>
+    <string name="find_replace_error_pattern">Motif non valide : %1$s. Échappez les caractères spéciaux avec \\ ou désactivez « Regex ».</string>
+    <string name="find_replace_error_pattern_at">Motif non valide : %1$s vers la position %2$d. Échappez les caractères spéciaux avec \\ ou désactivez « Regex ».</string>
+    <string name="find_replace_error_replacement">Remplacement non valide : %1$s. Écrivez un $ littéral sous la forme %2$s et un \\ littéral sous la forme %3$s.</string>
+    <string name="find_replace_error_group">Remplacement non valide : %1$s. Utilisez un numéro de groupe qui existe dans le motif.</string>
+</resources>

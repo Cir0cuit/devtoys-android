@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_save_as">Запазване като</string>
+    <string name="json_use_result">Използване на резултата като вход</string>
+    <string name="json_indentation">Отстъп</string>
+    <string name="json_indent_tab">Табулация</string>
+    <string name="json_sort_keys">Сортиране на ключовете</string>
+    <string name="json_tree_copy_value">Копиране на стойността</string>
+    <string name="json_tree_copy_path">Копиране на пътя</string>
+    <string name="json_tree_collapse">Свиване</string>
+    <string name="json_tree_expand">Разгъване</string>
+    <string name="json_tree_show_more">Показване на още %1$d</string>
+    <string name="json_tree_hint">Докоснете, за да разгънете или копирате стойност. Натиснете и задръжте, за да копирате пътя ѝ.</string>
+    <string name="json_error_position">Ред %1$d, колона %2$d: %3$s.</string>
+    <string name="json_reason_malformed">JSON с неправилен синтаксис</string>
+    <string name="json_reason_invalid">невалиден JSON</string>
+    <string name="json_reason_trailing">неочаквано съдържание след JSON стойността</string>
+    <string name="json_reason_end_of_input">край на входните данни</string>
+    <string name="json_reason_expected_name">очаква се име</string>
+    <string name="json_reason_expected_colon">очаква се \':\'</string>
+    <string name="json_reason_expected_value">очаква се стойност</string>
+    <string name="json_reason_unexpected_value">неочаквана стойност</string>
+    <string name="json_reason_unterminated_array">незатворен масив</string>
+    <string name="json_reason_unterminated_object">незатворен обект</string>
+    <string name="json_reason_unterminated_string">незатворен низ</string>
+    <string name="json_reason_unterminated_comment">незатворен коментар</string>
+    <string name="json_reason_unterminated_escape">незавършена екранираща последователност</string>
+    <string name="json_reason_invalid_escape">невалидна екранираща последователност</string>
+    <string name="json_reason_bad_unicode_escape">неправилна Unicode последователност %1$s</string>
+    <string name="json_reason_escaped_apostrophe">невалиден екраниран знак \"\'\" в строг режим</string>
+    <string name="json_reason_escaped_newline">знак за нов ред не може да се екранира в строг режим</string>
+    <string name="json_reason_control_characters">неекранирани управляващи знаци (\\u0000-\\u001F) не са позволени в строг режим</string>
+    <string name="json_reason_invalid_yaml">невалиден YAML</string>
+    <string name="json_error_invalid">Невалиден JSON.</string>
+    <string name="json_error_invalid_yaml">Невалиден YAML</string>
+    <string name="json_error_yaml_too_large">Документът е твърде голям след разгъване на котвите (anchors).</string>
+    <string name="json_notice_duplicate_key">Повтарящ се ключ „%1$s“ на ред %2$d. Запазва се само последната стойност.</string>
+    <string name="json_notice_foreign_numbers">Стойностите без кавички, които не са JSON числа, например 0xFF, .5 или NaN, са превърнати в низове.</string>
+</resources>

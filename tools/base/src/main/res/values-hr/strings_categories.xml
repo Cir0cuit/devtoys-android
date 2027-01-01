@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_converters">Pretvornici</string>
+    <string name="category_encoders_decoders">Koderi i dekoderi</string>
+    <string name="category_formatters">Formatiranje</string>
+    <string name="category_generators">Generatori</string>
+    <string name="category_cryptography">Kriptografija</string>
+    <string name="category_text">Tekst</string>
+    <string name="category_network_system">Mreža i sustav</string>
+    <string name="category_graphics">Grafika</string>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="contrast_title">Provjera kontrasta</string>
+    <string name="contrast_description">Provjera WCAG kontrasta dviju boja</string>
+    <string name="contrast_keywords">wcag, pristupačnost, a11y, boja, daltonizam, sljepoća za boje, čitljivost, contrast</string>
+    <string name="contrast_text_color">Boja teksta</string>
+    <string name="contrast_background">Pozadina</string>
+    <string name="contrast_swap">Zamijeni mjesta boji teksta i pozadini</string>
+    <string name="contrast_fix_aa">Popravi za AA</string>
+    <string name="contrast_fix_aaa">Popravi za AAA</string>
+    <string name="contrast_soften">Ublaži</string>
+    <string name="contrast_fix_impossible">Nijedna nijansa ove boje teksta ovdje ne postiže %1$s. Odaberite svjetliju ili tamniju pozadinu.</string>
+    <string name="contrast_sample_large">Veliki tekst, 24 px ili podebljano 19 px</string>
+    <string name="contrast_sample_normal">Ovako izgleda običan tekst.</string>
+    <string name="contrast_check_aa_normal">AA, običan tekst</string>
+    <string name="contrast_check_aa_large">AA, veliki tekst</string>
+    <string name="contrast_check_aaa_normal">AAA, običan tekst</string>
+    <string name="contrast_check_aaa_large">AAA, veliki tekst</string>
+    <string name="contrast_check_ui">Komponente sučelja i grafika</string>
+    <string name="contrast_check_comfort">Ugodno čitanje</string>
+    <string name="contrast_needs">potrebno: %1$s</string>
+    <string name="contrast_comfort_limit">%1$s ili manje</string>
+    <string name="contrast_comfort_glare">Vrlo visok kontrast zasljepljuje; dodirnite „Ublaži”</string>
+    <string name="contrast_pass">Prolazi</string>
+    <string name="contrast_fail">Ne prolazi</string>
+    <string name="contrast_too_high">Previsok</string>
+    <string name="contrast_vision_simulation">Simulacija viđenja boja</string>
+    <string name="contrast_vision_protanopia">Protanopija</string>
+    <string name="contrast_vision_deuteranopia">Deuteranopija</string>
+    <string name="contrast_vision_tritanopia">Tritanopija</string>
+</resources>

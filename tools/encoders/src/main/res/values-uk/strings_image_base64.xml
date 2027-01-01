@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="image_base64_title">Зображення ↔ Base64</string>
+    <string name="image_base64_description">Перетворення зображень на Base64 і назад</string>
+    <string name="image_base64_keywords">картинка, фото, кодувати, декодувати, data uri, image, picture</string>
+    <string name="image_base64_mode_encode">У Base64</string>
+    <string name="image_base64_mode_decode">У зображення</string>
+    <string name="image_base64_pick_image">Вибрати зображення</string>
+    <string name="image_base64_take_photo">Зробити фото</string>
+    <string name="image_base64_no_camera">Немає доступного застосунку камери</string>
+    <string name="image_base64_add_prefix">Додати префікс data URI</string>
+    <string name="image_base64_selected_image">Вибране зображення</string>
+    <string name="image_base64_save_txt">Зберегти як .txt</string>
+    <string name="image_base64_copy_all">Копіювати все</string>
+    <string name="image_base64_copy_all_unavailable">Копіювати все, недоступно: задовгий текст для буфера обміну</string>
+    <string name="image_base64_clipboard_too_long">Задовгий текст для буфера обміну Android. Збережіть його як текстовий файл.</string>
+    <string name="image_base64_shortened">Показано перші символи: %1$d із %2$,d.</string>
+    <string name="image_base64_warning_not_image">Не вдалося прочитати цей файл як зображення, тому в результаті закодовано його необроблені байти.</string>
+    <string name="image_base64_error_too_large">Це зображення завелике, щоб його завантажити. Спробуйте менше.</string>
+    <string name="image_base64_error_open">Не вдалося завантажити зображення: файл не відкривається. Спробуйте інший файл.</string>
+    <string name="image_base64_error_load_reason">Не вдалося завантажити зображення: %1$s. Спробуйте інший файл.</string>
+    <string name="image_base64_error_load">Не вдалося завантажити зображення. Спробуйте інший файл.</string>
+    <string name="image_base64_load_txt">Відкрити .txt</string>
+    <string name="image_base64_save_png">Зберегти PNG</string>
+    <string name="image_base64_decode_input">Base64 або data URI</string>
+    <string name="image_base64_preview">Попередній перегляд · %1$d × %2$d</string>
+    <string name="image_base64_decoded_image">Декодоване зображення</string>
+    <string name="image_base64_share_chooser">Поділитися зображенням</string>
+    <string name="image_base64_error_share">Не вдалося поділитися зображенням</string>
+    <string name="image_base64_error_not_image">Цей Base64 не є зображенням, яке може прочитати цей пристрій. Перевірте, чи він повний.</string>
+    <string name="image_base64_error_invalid">Не вдалося декодувати цей Base64. Перевірте, чи він повний.</string>
+    <string name="image_base64_error_too_large_device">Це зображення завелике для цього пристрою. Спробуйте менше.</string>
+    <string name="image_base64_error_clipboard_empty">У буфері обміну немає тексту. Спочатку скопіюйте Base64.</string>
+    <string name="image_base64_error_clipboard">Не вдалося прочитати буфер обміну. Спробуйте натомість відкрити файл .txt.</string>
+    <string name="image_base64_error_text_file_reason">Не вдалося прочитати текстовий файл: %1$s</string>
+    <string name="image_base64_error_text_file">Не вдалося прочитати текстовий файл.</string>
+</resources>

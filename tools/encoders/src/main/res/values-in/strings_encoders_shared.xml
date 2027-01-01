@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encoders_input_encode">Teks untuk dienkode</string>
+    <string name="encoders_input_decode">Teks untuk didekode</string>
+    <string name="encoders_output_encoded">Hasil enkode</string>
+    <string name="encoders_output_decoded">Hasil dekode</string>
+    <string name="encoders_decode_result">Dekode hasil ini</string>
+    <string name="encoders_encode_result">Enkode hasil ini</string>
+    <string name="encoders_error_not_converted">Input ini tidak dapat dikonversi.</string>
+    <string name="encoders_binary_summary">Data biner · %1$s · %2$s</string>
+    <string name="encoders_hex_dump">Hex dump</string>
+    <string name="encoders_hex_dump_beginning">Hex dump (4 KB pertama)</string>
+    <string name="encoders_type_unknown">jenis tidak dikenal</string>
+    <string name="encoders_type_png">gambar PNG</string>
+    <string name="encoders_type_jpeg">gambar JPEG</string>
+    <string name="encoders_type_gif">gambar GIF</string>
+    <string name="encoders_type_webp">gambar WebP</string>
+    <string name="encoders_type_pdf">dokumen PDF</string>
+    <string name="encoders_type_zip">arsip ZIP</string>
+    <string name="encoders_type_gzip">data GZip</string>
+    <string name="encoders_type_der">data DER (ASN.1)</string>
+    <string name="encoders_type_elf">binary ELF</string>
+</resources>

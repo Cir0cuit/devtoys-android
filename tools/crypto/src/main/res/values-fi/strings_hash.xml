@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hash_title">Tiiviste / tarkistussumma</string>
+    <string name="hash_description">Laske tekstin tai tiedostojen MD5, SHA ja CRC</string>
+    <string name="hash_keywords">hash, hajautus, md5, sha, checksum, summa, tiedosto, crc32, sha256sum, tarkista, vertaa</string>
+    <string name="hash_mode_text">Teksti</string>
+    <string name="hash_mode_files">Tiedostot</string>
+    <string name="hash_text_label">Teksti</string>
+    <string name="hash_input_encoding">Syöte</string>
+    <string name="hash_output_format">Tuloste</string>
+    <string name="hash_choose_files">Valitse tiedostot</string>
+    <plurals name="hash_file_count">
+        <item quantity="one">%1$d tiedosto</item>
+        <item quantity="other">%1$d tiedostoa</item>
+    </plurals>
+    <string name="hash_files_read_failed">Tiedostoja ei voitu lukea. Valitse ne uudelleen.</string>
+    <string name="hash_compare_label">Vertaa tarkistussummaan (valinnainen)</string>
+    <string name="hash_compare_paste">Liitä tarkistussumma</string>
+    <string name="hash_compare_match">Täsmää: %1$s</string>
+    <string name="hash_compare_no_match">Ei täsmää. Tarkista, että tarkistussumma on kokonainen ja sen algoritmi on valittu.</string>
+    <string name="hash_verify_open">Vertaa tarkistussummatiedostoon</string>
+    <string name="hash_verify_against">Verrataan tiedostoon %1$s</string>
+    <string name="hash_verify_stop">Lopeta tarkistus</string>
+    <string name="hash_verify_no_lines">Tiedostosta %1$s ei löytynyt tarkistussummarivejä. Käytä sha256sum- tai BSD-muotoa.</string>
+    <string name="hash_status_ok">OK</string>
+    <string name="hash_status_failed">Ei täsmää</string>
+    <string name="hash_status_pending">Tarkistetaan</string>
+    <string name="hash_status_missing">Puuttuu</string>
+    <plurals name="hash_verify_rest_pending">
+        <item quantity="one">%1$,d luettelossa mainittu tiedosto on tarkistettavana</item>
+        <item quantity="other">%1$,d luettelossa mainittua tiedostoa on tarkistettavana</item>
+    </plurals>
+    <plurals name="hash_verify_rest_missing">
+        <item quantity="one">%1$,d luettelossa mainittu tiedosto jäi valitsematta</item>
+        <item quantity="other">%1$,d luettelossa mainittua tiedostoa jäi valitsematta</item>
+    </plurals>
+    <string name="hash_copy_all">Kopioi kaikki</string>
+</resources>

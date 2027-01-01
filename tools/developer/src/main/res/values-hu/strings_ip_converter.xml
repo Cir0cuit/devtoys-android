@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ip_converter_title">IP-cím-konverter</string>
+    <string name="ip_converter_description">IPv4- és IPv6-címek átalakítása, vizsgálata</string>
+    <string name="ip_converter_keywords">ip, ipv4, ipv6, address, decimal, hex, binary, ptr, reverse dns, ula, 6to4, mapped, cím, decimális, bináris, fordított dns</string>
+    <string name="ip_converter_input">IP-cím, egész szám vagy 0x hex</string>
+    <string name="ip_converter_error">Adjon meg egy IPv4-címet (például 192.168.1.1), egy IPv6-címet (például 2001:db8::1) vagy egy számot (például 3232235777 vagy 0xC0A80101).</string>
+    <string name="ip_converter_dotted">Pontozott decimális</string>
+    <string name="ip_converter_decimal">Decimális</string>
+    <string name="ip_converter_hex">Hex</string>
+    <string name="ip_converter_octal">Oktális</string>
+    <string name="ip_converter_binary">Bináris</string>
+    <string name="ip_converter_compressed">Rövidített</string>
+    <string name="ip_converter_expanded">Teljes</string>
+    <string name="ip_converter_mapped">IPv4-leképezett IPv6</string>
+    <string name="ip_converter_6to4">6to4-prefix</string>
+    <string name="ip_converter_embedded">Beágyazott IPv4</string>
+    <string name="ip_converter_ptr">Fordított DNS (PTR)</string>
+    <string name="ip_converter_url">URL-ben írt alak</string>
+    <string name="ip_converter_generate_ula">ULA /48 generálása</string>
+    <string name="ip_converter_ula">Véletlenszerű egyedi helyi prefix (RFC 4193)</string>
+</resources>

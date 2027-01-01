@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_picker_title">Convertor de culori</string>
+    <string name="color_picker_description">Convertește culori între HEX, RGB, HSL și HSV</string>
+    <string name="color_picker_keywords">culoare, color, hex, rgb, hsl, hsv, oklch, lab, cmyk, pipetă, eyedropper, cod de culoare</string>
+    <string name="color_picker_from_image">Din imagine</string>
+    <string name="color_picker_dominant_colors">Culori dominante</string>
+    <string name="color_picker_use_swatch">Folosește culoarea %2$s (%1$s)</string>
+    <string name="color_picker_format_name">Nume</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_shared_text">テキスト</string>
+    <string name="text_shared_regex">正規表現</string>
+    <string name="text_shared_ignore_case">大文字と小文字を区別しない</string>
+    <string name="text_shared_use_result">結果を入力に使用</string>
+    <string name="text_shared_regex_slow">マッチングの時間が 2 秒を超えました。より具体的なパターンか、より短いテキストを使用してください。</string>
+    <string name="text_shared_regex_too_deep">このテキストに対して、パターンが必要とするメモリが多すぎます。グループの繰り返しを単純にするか、テキストを短くしてください。</string>
+    <string name="text_shared_regex_stuck">以前のパターンがまだ実行中です。正規表現を使用するには、アプリを完全に終了してから開き直してください。</string>
+</resources>

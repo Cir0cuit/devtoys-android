@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hex_title">Codificador / decodificador hex</string>
+    <string name="hex_description">Convierte texto en bytes hex y viceversa</string>
+    <string name="hex_keywords">hexadecimal, codificar, decodificar, encode, hexdump, bytes, array de c, volcado</string>
+    <string name="hex_format">Formato</string>
+    <string name="hex_format_plain">Simple</string>
+    <string name="hex_format_spaced">Con espacios</string>
+    <string name="hex_format_colons">Con dos puntos</string>
+    <string name="hex_format_escaped">Escapes \\x</string>
+    <string name="hex_format_list">Lista 0x</string>
+    <string name="hex_format_c_array">Array de C</string>
+    <string name="hex_format_kotlin">Bytes de Kotlin</string>
+    <string name="hex_format_python">Bytes de Python</string>
+    <string name="hex_format_dump">Volcado hex</string>
+    <string name="hex_uppercase">Mayúsculas</string>
+    <string name="hex_error_not_hex">La entrada contiene caracteres que no son dígitos hexadecimales (0-9, a-f).</string>
+    <string name="hex_error_odd_length">El hex necesita un número par de dígitos. Añade un 0 al principio o quita un dígito.</string>
+    <string name="hex_error_byte_value">“%1$s” no es un valor de byte.</string>
+    <string name="hex_error_dump_repeated">Este volcado omite líneas repetidas (*). Vuelve a crearlo con hexdump -Cv.</string>
+    <string name="hex_error_dump_line">Esta línea no forma parte de un volcado hex: %1$s</string>
+</resources>

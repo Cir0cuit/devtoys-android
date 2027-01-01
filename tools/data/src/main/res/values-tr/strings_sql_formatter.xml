@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sql_formatter_title">SQL biçimlendirici</string>
+    <string name="sql_formatter_description">SQL sorgularını biçimlendirin veya küçültün</string>
+    <string name="sql_formatter_keywords">format, formatla, biçimlendir, küçült, minify, sorgu, veritabanı, beautify</string>
+    <string name="sql_formatter_input">SQL girdisi</string>
+    <string name="sql_formatter_case_upper">Büyük harf</string>
+    <string name="sql_formatter_case_lower">Küçük harf</string>
+    <string name="sql_formatter_case_keep">Aynen bırak</string>
+    <string name="sql_formatter_output_minified">Küçültülmüş SQL</string>
+    <string name="sql_formatter_output_formatted">Biçimlendirilmiş SQL</string>
+    <string name="sql_formatter_error">Girdi biçimlendirilemedi. %1$s</string>
+    <string name="sql_formatter_not_closed">Bir string, tırnaklı ad veya yorum kapatılmamış, bu yüzden başladığı yerden sonraki her şey olduğu gibi bırakıldı.</string>
+</resources>

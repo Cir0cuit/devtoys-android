@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_diff_title">Порівняння текстів</string>
+    <string name="text_diff_description">Порівняння двох текстів рядок за рядком</string>
+    <string name="text_diff_keywords">diff, порівняти, різниця, відмінності, патч, patch, unified, compare</string>
+    <string name="text_diff_old_text">Старий текст</string>
+    <string name="text_diff_new_text">Новий текст</string>
+    <string name="text_diff_differences">Відмінності</string>
+    <string name="text_diff_open_old">Відкрити файл як старий текст</string>
+    <string name="text_diff_open_new">Відкрити файл як новий текст</string>
+    <string name="text_diff_swap">Поміняти місцями старий і новий текст</string>
+    <string name="text_diff_copy_differences">Копіювати відмінності</string>
+    <string name="text_diff_share_patch">Поділитися патчем</string>
+    <string name="text_diff_save_patch">Зберегти патч</string>
+    <string name="text_diff_mode_words">Слова</string>
+    <string name="text_diff_mode_chars">Символи</string>
+    <string name="text_diff_mode_patch">Патч</string>
+    <string name="text_diff_trim_lines">Без пробілів по краях</string>
+    <string name="text_diff_ignore_spaces">Без урахування пробілів</string>
+    <string name="text_diff_ignore_blank_lines">Без урахування порожніх рядків</string>
+    <string name="text_diff_summary">%1$s, %2$s</string>
+    <plurals name="text_diff_summary_lines">
+        <item quantity="one">+%1$d −%2$d рядок</item>
+        <item quantity="few">+%1$d −%2$d рядки</item>
+        <item quantity="many">+%1$d −%2$d рядків</item>
+        <item quantity="other">+%1$d −%2$d рядка</item>
+    </plurals>
+    <plurals name="text_diff_summary_changes">
+        <item quantity="one">%1$d зміна</item>
+        <item quantity="few">%1$d зміни</item>
+        <item quantity="many">%1$d змін</item>
+        <item quantity="other">%1$d зміни</item>
+    </plurals>
+    <string name="text_diff_computing">Обчислення…</string>
+    <string name="text_diff_empty">Введіть тексти для порівняння.</string>
+    <string name="text_diff_identical">Тексти однакові.</string>
+    <string name="text_diff_only_line_endings">Усі рядки збігаються. Відрізняються лише кінці рядків.</string>
+    <string name="text_diff_none_with_options">З вибраними параметрами ігнорування відмінностей немає.</string>
+    <string name="text_diff_too_many_differences">Тексти відрізняються в надто багатьох місцях, щоб їх порівняти. Порівняйте коротші частини.</string>
+    <string name="text_diff_too_large">Тексти завеликі для порівняння. Порівняйте коротші частини.</string>
+    <string name="text_diff_binary_file">Схоже, це двійковий файл. Натомість відкрийте текстовий.</string>
+</resources>

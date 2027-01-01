@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Назад</string>
+    <string name="common_about_tool">Про цей інструмент</string>
+    <string name="common_favorite_add">Додати у вибране</string>
+    <string name="common_favorite_remove">Вилучити з вибраного</string>
+    <string name="common_cancel">Скасувати</string>
+    <string name="common_close">Закрити</string>
+    <string name="common_done">Готово</string>
+    <string name="common_ok">OK</string>
+    <string name="common_clear">Очистити</string>
+    <string name="common_copy">Копіювати</string>
+    <string name="common_paste">Вставити</string>
+    <string name="common_save">Зберегти</string>
+    <string name="common_share">Поділитися</string>
+    <string name="common_open_file">Відкрити файл</string>
+    <string name="common_search">Пошук</string>
+    <string name="common_input">Вхідні дані</string>
+    <string name="common_output">Результат</string>
+    <string name="common_encode">Кодувати</string>
+    <string name="common_decode">Декодувати</string>
+    <string name="common_copy_named">Копіювати: %1$s</string>
+    <string name="common_clear_named">Очистити: %1$s</string>
+    <string name="common_paste_named">Вставити в поле: %1$s</string>
+    <string name="common_output_empty">Тут з\'явиться результат.</string>
+    <string name="common_long_text_note">Показано перші символи: %1$,d із %2$,d. Щоб отримати все, скопіюйте або збережіть.</string>
+    <string name="common_long_text_locked">%1$s, %2$s. Текст задовгий, щоб редагувати його тут.</string>
+    <string name="common_long_text_beginning">%1$s, %2$s. Показано початок.</string>
+    <plurals name="common_characters">
+        <item quantity="one">%1$,d символ</item>
+        <item quantity="few">%1$,d символи</item>
+        <item quantity="many">%1$,d символів</item>
+        <item quantity="other">%1$,d символу</item>
+    </plurals>
+    <plurals name="common_lines">
+        <item quantity="one">%1$,d рядок</item>
+        <item quantity="few">%1$,d рядки</item>
+        <item quantity="many">%1$,d рядків</item>
+        <item quantity="other">%1$,d рядка</item>
+    </plurals>
+    <string name="common_copied">Скопійовано</string>
+    <string name="common_saved">Збережено</string>
+    <string name="common_clipboard_too_large">Завеликий обсяг для буфера обміну</string>
+    <string name="common_share_too_large">Завеликий обсяг, щоб поділитися як текстом. Натомість збережіть як файл.</string>
+    <string name="common_no_share_target">Немає застосунку, який може отримати текст</string>
+    <string name="common_no_file_manager">Файловий менеджер не знайдено</string>
+    <string name="common_file_open_failed">Не вдалося відкрити файл</string>
+    <string name="common_file_save_failed">Не вдалося зберегти файл</string>
+    <string name="common_file_too_large">Файл більший за %1$s</string>
+</resources>

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cidr_title">CIDR 计算器</string>
+    <string name="cidr_description">计算子网的地址范围</string>
+    <string name="cidr_keywords">ip, vlsm, netmask, wildcard, 子网, 网段, 网络, 子网掩码, 通配符掩码, 子网划分, 拆分, 范围, 聚合, 合并</string>
+    <string name="cidr_mode_subnet">子网</string>
+    <string name="cidr_mode_split">拆分</string>
+    <string name="cidr_mode_range">范围</string>
+    <string name="cidr_mode_merge">合并</string>
+    <string name="cidr_input">地址和前缀或子网掩码</string>
+    <string name="cidr_network">网络</string>
+    <string name="cidr_netmask">子网掩码</string>
+    <string name="cidr_wildcard">通配符掩码</string>
+    <string name="cidr_netmask_hex">子网掩码（十六进制）</string>
+    <string name="cidr_netmask_binary">子网掩码（二进制）</string>
+    <string name="cidr_broadcast">广播地址</string>
+    <string name="cidr_no_broadcast_link">无（点对点链路）</string>
+    <string name="cidr_no_broadcast_host">无（单个主机）</string>
+    <string name="cidr_first_host">第一个主机</string>
+    <string name="cidr_last_host">最后一个主机</string>
+    <string name="cidr_usable_hosts">可用主机数</string>
+    <string name="cidr_first_address">第一个地址</string>
+    <string name="cidr_last_address">最后一个地址</string>
+    <string name="cidr_total_addresses">地址总数</string>
+    <string name="cidr_subnets_64">/64 子网数</string>
+    <string name="cidr_reverse_zone">反向 DNS 区域</string>
+    <string name="cidr_all_addresses">所有地址</string>
+    <string name="cidr_tests">待测试的地址，每行一个</string>
+    <string name="cidr_membership">所属网络</string>
+    <string name="cidr_member_in">%1$s：属于 %2$s</string>
+    <string name="cidr_member_none">%1$s：不在任何范围内</string>
+    <string name="cidr_member_invalid">%1$s：不是 IP 地址</string>
+    <string name="cidr_split_input">要拆分的网络</string>
+    <string name="cidr_split_by_prefix">按前缀</string>
+    <string name="cidr_split_by_hosts">按主机数</string>
+    <string name="cidr_split_prefix">新前缀长度</string>
+    <string name="cidr_split_hosts">每个子网的主机数，如 50, 20, 10</string>
+    <string name="cidr_subnets_label">子网</string>
+    <plurals name="cidr_subnets">
+        <item quantity="other">%1$d 个子网</item>
+    </plurals>
+    <plurals name="cidr_subnets_shown">
+        <item quantity="other">仅显示前 %1$d 个子网，共 %2$d 个。</item>
+    </plurals>
+    <string name="cidr_subnet_usable">%1$d 个可用</string>
+    <string name="cidr_subnet_needs_usable">需要 %1$d 个，可用 %2$d 个</string>
+    <string name="cidr_share_csv">分享为 CSV</string>
+    <string name="cidr_range_start">起始地址</string>
+    <string name="cidr_range_end">结束地址</string>
+    <string name="cidr_range_result">CIDR 地址块</string>
+    <string name="cidr_merge_input">CIDR 列表，每行一个</string>
+    <string name="cidr_merge_result">合并结果（输入 %1$d 个，输出 %2$d 个）</string>
+    <string name="cidr_error_empty">请输入地址和前缀，如 192.168.1.0/24。</string>
+    <string name="cidr_error_address">“%1$s”不是 IPv4 或 IPv6 地址。请使用 192.168.1.0/24 或 2001:db8::/32 这样的格式。</string>
+    <string name="cidr_error_parts">请输入一个地址和一个前缀，如 192.168.1.0/24。</string>
+    <string name="cidr_error_prefix">“%1$s”不是前缀长度，也不是 255.255.255.0 这样的连续子网掩码。</string>
+    <string name="cidr_error_prefix_range">前缀长度必须在 0 到 %1$d 之间。</string>
+    <string name="cidr_error_invalid">不是有效的 CIDR 范围。</string>
+    <string name="cidr_error_line">第 %1$d 行：%2$s</string>
+    <string name="cidr_error_list">无法读取列表。</string>
+    <string name="cidr_error_new_prefix">请输入数字形式的新前缀长度，如 26。</string>
+    <string name="cidr_error_new_prefix_range">新前缀必须在 %1$d 到 %2$d 之间。</string>
+    <string name="cidr_error_no_counts">请输入主机数，用逗号分隔，如 50, 20, 10。</string>
+    <string name="cidr_error_host_count">“%1$s”不是有效的主机数。请输入大于 0 的整数。</string>
+    <plurals name="cidr_error_too_many_counts">
+        <item quantity="other">最多输入 %1$d 个主机数。</item>
+    </plurals>
+    <plurals name="cidr_error_hosts_do_not_fit">
+        <item quantity="other">/%2$s 容纳不下 %1$d 个主机。请使用更短的前缀。</item>
+    </plurals>
+    <plurals name="cidr_error_no_room">
+        <item quantity="other">空间不足：%2$s 的剩余部分容纳不下 %1$d 个主机。</item>
+    </plurals>
+    <string name="cidr_error_split">无法拆分此网络。</string>
+    <string name="cidr_error_start">起始地址不是 IPv4 或 IPv6 地址。</string>
+    <string name="cidr_error_end">结束地址不是 IPv4 或 IPv6 地址。</string>
+    <string name="cidr_error_mixed_range">起始地址和结束地址必须同为 IPv4 或同为 IPv6。</string>
+    <string name="cidr_error_reversed_range">起始地址在结束地址之后。请交换两者。</string>
+    <string name="cidr_error_convert">无法转换此范围。</string>
+</resources>

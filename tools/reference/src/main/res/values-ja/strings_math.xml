@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="math_title">数式計算</string>
+    <string name="math_description">16 進・2 進・ビット演算を含む数式を計算</string>
+    <string name="math_keywords">math, calculator, expression, programmer, hex, binary, bitwise, evaluate, 電卓, 計算機, プログラマー電卓, ビット演算, 関数</string>
+    <string name="math_expression">数式</string>
+    <string name="math_help">演算子: %1$s (べき乗)、%2$s。関数: %3$s。</string>
+    <string name="math_decimal">10 進数</string>
+    <string name="math_hex">16 進数</string>
+    <string name="math_binary">2 進数</string>
+    <string name="math_octal">8 進数</string>
+    <string name="math_hex_64">16 進数 (64 ビット)</string>
+    <string name="math_binary_64">2 進数 (64 ビット)</string>
+    <string name="math_octal_64">8 進数 (64 ビット)</string>
+    <string name="math_error_too_long">数式が長すぎます。上限は %1$d 文字です。</string>
+    <string name="math_error_too_large">この数式は大きすぎて計算できません。より小さい数を使用してください。</string>
+    <string name="math_error_no_certain_digit">丸めにより、この結果には確実な桁が残っていません。より小さい数または整数を使用してください。</string>
+    <string name="math_error_number_range">数式に大きすぎる数または小さすぎる数があります。限度は %1$s です。</string>
+    <string name="math_error_divisor_near_zero">丸めにより、除数をゼロと区別できません。より大きい値に変更してください。</string>
+    <string name="math_error_division_by_zero">ゼロによる除算です。除数をゼロ以外の値に変更してください。</string>
+    <string name="math_error_ends_early">数式が途中で終わっています。不足している数または閉じ丸かっこを追加してください。</string>
+    <string name="math_error_unexpected">%2$d 文字目に予期しない「%1$s」があります。演算子または丸かっこが不足していないか確認してください。</string>
+    <string name="math_error_unclosed">\"(\" が閉じられていません。不足している \")\" を追加してください。</string>
+    <string name="math_error_unclosed_call">%1$s( の呼び出しが閉じられていません。不足している \")\" を追加してください。</string>
+    <string name="math_error_unknown_name">「%1$s」は不明な名前です。pi、e、または sqrt(2) のような関数を使用してください。</string>
+    <string name="math_error_unknown_function">「%1$s」は不明な関数です。sqrt、ln、log、log2、sin、abs、round、min、max などを使用してください。</string>
+    <string name="math_error_invalid_radix">「%1$s」は有効な %2$d 進数ではありません。</string>
+    <string name="math_error_invalid_number">「%1$s」は有効な数値ではありません。</string>
+    <string name="math_error_undefined">%1$s(%2$s) は定義されていません。引数の範囲を確認してください。</string>
+    <string name="math_error_power">%1$s ^ %2$s は定義されていないか、大きすぎます。</string>
+    <plurals name="math_error_arguments">
+        <item quantity="other">%1$s の引数は %2$d 個ですが、%3$d 個指定されています。</item>
+    </plurals>
+    <string name="math_operation_shift">シフト</string>
+    <string name="math_error_shift_amount">4096 を超えるシフト量はサポートされていません。</string>
+    <string name="math_error_operand_size">「%1$s」で扱える数は約 4000 ビットまでです。より小さいオペランドを使用してください。</string>
+    <string name="math_error_not_whole">「%1$s」には整数が必要ですが、値は %2$s です。round() で囲んでください。</string>
+    <string name="math_error_needs_more_digits">「%1$s」に必要な桁数が、確実な桁数を超えています。より小さい数または整数を使用してください。</string>
+    <plurals name="math_error_uncertain_digits">
+        <item quantity="other">「%1$s」にはすべての桁が必要ですが、%3$s のうち確実なのは %2$d 桁だけです。より小さい数または整数を使用してください。</item>
+    </plurals>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gzip_description">GZip, Zlib, Deflate ile sıkıştırın veya açın</string>
+    <string name="gzip_keywords">zlib, inflate, sıkıştır, sıkıştırmayı aç, compress, decompress, gz, arşiv</string>
+    <string name="gzip_mode_compress">Sıkıştır</string>
+    <string name="gzip_mode_decompress">Sıkıştırmayı aç</string>
+    <string name="gzip_encoding_hex">Hex</string>
+    <string name="gzip_input_compress">Sıkıştırılacak metin</string>
+    <string name="gzip_input_decompress">Sıkıştırması açılacak Base64 veya hex</string>
+    <string name="gzip_close_file">Dosyayı kapat</string>
+    <string name="gzip_summary">%1$s · %2$s → %3$s</string>
+    <string name="gzip_summary_ratio">%1$s · %2$s → %3$s (%%%4$d)</string>
+    <string name="gzip_output_decompressed">Sıkıştırması açılmış</string>
+    <string name="gzip_output_hex">Sıkıştırılmış (hex)</string>
+    <string name="gzip_output_base64">Sıkıştırılmış (Base64)</string>
+    <string name="gzip_too_large_to_show">Burada gösterilemeyecek kadar büyük. Bunun yerine dosya olarak kaydedin.</string>
+    <string name="gzip_error_invalid">Bu geçerli bir %1$s verisi değil veya eksik. Girdinin tamamının kopyalandığını kontrol edin.</string>
+    <string name="gzip_error_output_too_large">Sıkıştırması açılan veri %1$s sınırından büyük.</string>
+    <string name="gzip_error_file_too_large">Bu dosya %1$s sınırından büyük.</string>
+    <string name="gzip_error_file_open">Dosya açılamadı.</string>
+</resources>

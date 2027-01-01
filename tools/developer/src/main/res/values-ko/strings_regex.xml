@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="regex_title">정규식 테스터</string>
+    <string name="regex_description">정규식으로 텍스트 테스트, 바꾸기 및 분할</string>
+    <string name="regex_keywords">regex, tester, replace, split, pattern, 정규 표현식, 정규표현식, 패턴, 바꾸기, 분할, 치환</string>
+    <string name="regex_pattern">패턴</string>
+    <string name="regex_engine_note">Java 정규식 엔진입니다. 후방 탐색과 소유 수량자는 JS 및 PCRE와 다릅니다.</string>
+    <string name="regex_copy_as">코드로 복사</string>
+    <string name="regex_sample_text">샘플 텍스트</string>
+    <string name="regex_replacement">바꿀 내용($1, ${name}, \\$)</string>
+    <string name="regex_flag_ignore_case">대소문자 무시</string>
+    <string name="regex_flag_multiline">여러 줄</string>
+    <string name="regex_flag_dot_all">점에 줄바꿈 포함</string>
+    <string name="regex_flag_comments">주석 허용</string>
+    <string name="regex_flag_literal">리터럴</string>
+    <string name="regex_flag_unix_lines">Unix 줄바꿈</string>
+    <string name="regex_mode_match">일치</string>
+    <string name="regex_mode_replace">바꾸기</string>
+    <string name="regex_mode_split">분할</string>
+    <string name="regex_matches">일치 항목</string>
+    <string name="regex_result">결과</string>
+    <string name="regex_parts">분할 결과</string>
+    <string name="regex_highlighted">강조 표시</string>
+    <string name="regex_no_matches">일치 항목 없음</string>
+    <string name="regex_match_line">일치 %1$d (%2$d-%3$d): %4$s</string>
+    <string name="regex_group_line">그룹 %1$s (%2$d-%3$d): %4$s</string>
+    <string name="regex_group_line_null">그룹 %1$s: null</string>
+    <plurals name="regex_matches_truncated">
+        <item quantity="other">…(일치 항목 %1$d개까지만 표시)</item>
+    </plurals>
+    <plurals name="regex_parts_truncated">
+        <item quantity="other">…(분할 결과 %1$d개까지만 표시)</item>
+    </plurals>
+    <string name="regex_error">오류: %1$s</string>
+    <string name="regex_error_group">오류: %1$s. 패턴의 그룹에는 $1~$n을, 달러 기호 자체에는 \\$를 사용하세요.</string>
+    <string name="regex_slow">아직 일치 항목을 찾는 중입니다. 패턴에서 백트래킹이 과도하게 발생할 수 있습니다. (a+)+ 같은 중첩 반복을 단순하게 바꾸세요.</string>
+    <plurals name="regex_too_many_running">
+        <item quantity="other">이전 패턴 %1$d개가 아직 실행 중이며 중지할 수 없습니다. 최근 앱 목록에서 앱을 닫고 다시 여세요.</item>
+    </plurals>
+</resources>

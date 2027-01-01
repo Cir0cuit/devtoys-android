@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="number_base_title">Convertitore di basi</string>
+    <string name="number_base_description">Converti numeri tra bin, oct, dec e hex</string>
+    <string name="number_base_keywords">base numerica, binario, ottale, decimale, esadecimale, hex, complemento a due, con segno, endian, radix</string>
+    <string name="number_base_number">Numero</string>
+    <string name="number_base_input_base">Base di input</string>
+    <string name="number_base_tab_dec">Dec</string>
+    <string name="number_base_tab_hex">Hex</string>
+    <string name="number_base_tab_bin">Bin</string>
+    <string name="number_base_tab_oct">Oct</string>
+    <string name="number_base_width">Larghezza in bit</string>
+    <string name="number_base_width_any">Qualsiasi</string>
+    <string name="number_base_width_bits">%1$d bit</string>
+    <string name="number_base_other_base">Altra base</string>
+    <string name="number_base_group_digits">Raggruppa cifre</string>
+    <string name="number_base_prefix">Prefisso</string>
+    <string name="number_base_decimal">Decimale</string>
+    <string name="number_base_unsigned">Senza segno</string>
+    <string name="number_base_signed">Con segno</string>
+    <string name="number_base_hexadecimal">Esadecimale</string>
+    <string name="number_base_binary">Binario</string>
+    <string name="number_base_octal">Ottale</string>
+    <string name="number_base_base_n">Base %1$d</string>
+    <string name="number_base_bytes_big_endian">Byte, big-endian</string>
+    <string name="number_base_bytes_little_endian">Byte, little-endian</string>
+    <string name="number_base_error_decimal">Questo non è un numero decimale valido. Usa le cifre 0-9.</string>
+    <string name="number_base_error_hexadecimal">Questo non è un numero esadecimale valido. Usa le cifre 0-9 e A-F.</string>
+    <string name="number_base_error_binary">Questo non è un numero binario valido. Usa solo 0 e 1.</string>
+    <string name="number_base_error_octal">Questo non è un numero ottale valido. Usa le cifre 0-7.</string>
+    <plurals name="number_base_error_too_wide">
+        <item quantity="one">Questo numero non sta in %1$d bit. Scegli una larghezza in bit maggiore o “Qualsiasi”.</item>
+        <item quantity="many">Questo numero non sta in %1$d di bit. Scegli una larghezza in bit maggiore o “Qualsiasi”.</item>
+        <item quantity="other">Questo numero non sta in %1$d bit. Scegli una larghezza in bit maggiore o “Qualsiasi”.</item>
+    </plurals>
+</resources>

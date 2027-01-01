@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="csv_viewer_title">CSV 查看与转换</string>
+    <string name="csv_viewer_description">以表格查看 CSV 或 JSON 并转换格式</string>
+    <string name="csv_viewer_keywords">tsv, html, markdown, json, sql, 表格, 逗号分隔, 查看器, 导出</string>
+    <string name="csv_viewer_input">CSV、TSV 或 JSON 输入</string>
+    <string name="csv_viewer_delimiter">分隔符</string>
+    <string name="csv_viewer_delimiter_auto">自动</string>
+    <string name="csv_viewer_delimiter_comma">逗号</string>
+    <string name="csv_viewer_delimiter_semicolon">分号</string>
+    <string name="csv_viewer_delimiter_tab">制表符</string>
+    <string name="csv_viewer_delimiter_pipe">竖线</string>
+    <string name="csv_viewer_delimiter_auto_comma">自动：逗号</string>
+    <string name="csv_viewer_delimiter_auto_semicolon">自动：分号</string>
+    <string name="csv_viewer_delimiter_auto_tab">自动：制表符</string>
+    <string name="csv_viewer_delimiter_auto_pipe">自动：竖线</string>
+    <string name="csv_viewer_delimiter_auto_other">自动：%1$s</string>
+    <string name="csv_viewer_header">标题行</string>
+    <string name="csv_viewer_export_as">导出为</string>
+    <string name="csv_viewer_infer_types">识别数字、布尔值和 null</string>
+    <string name="csv_viewer_table_name">表名</string>
+    <string name="csv_viewer_empty_as_null">空值转为 NULL</string>
+    <string name="csv_viewer_save_file">保存 %1$s 文件</string>
+    <string name="csv_viewer_export_failed">无法生成 %1$s 导出内容。</string>
+    <plurals name="csv_viewer_data_rows">
+        <item quantity="other">%1$,d 行数据</item>
+    </plurals>
+    <plurals name="csv_viewer_columns">
+        <item quantity="other">%1$,d 列</item>
+    </plurals>
+    <string name="csv_viewer_size">%1$s，%2$s。</string>
+    <string name="csv_viewer_size_json">%1$s，%2$s，按 JSON 读取。</string>
+    <string name="csv_viewer_size_first_rows">%1$s，%2$s，仅显示前 %3$,d 行。</string>
+    <string name="csv_viewer_size_first_rows_json">%1$s，%2$s，仅显示前 %3$,d 行，按 JSON 读取。</string>
+    <string name="csv_viewer_size_first_columns">%1$s，%2$s，仅显示前 %3$d 列。</string>
+    <string name="csv_viewer_size_first_columns_json">%1$s，%2$s，仅显示前 %3$d 列，按 JSON 读取。</string>
+    <string name="csv_viewer_size_first_both">%1$s，%2$s，仅显示前 %3$,d 行和前 %4$d 列。</string>
+    <string name="csv_viewer_size_first_both_json">%1$s，%2$s，仅显示前 %3$,d 行和前 %4$d 列，按 JSON 读取。</string>
+    <string name="csv_viewer_tap_hint">点按单元格可查看完整内容。</string>
+    <string name="csv_viewer_empty">输入 CSV 或由对象组成的 JSON 数组，即可以表格形式查看。</string>
+    <string name="csv_viewer_column">第 %1$d 列</string>
+    <string name="csv_viewer_open_cell">显示单元格完整内容</string>
+    <string name="csv_viewer_cell_empty">（空）</string>
+    <string name="csv_viewer_notice_unclosed_quote">第 %1$d 行的引号没有闭合，因此其后的所有内容都被视为同一个单元格。</string>
+    <string name="csv_viewer_error_json">无法将输入读取为 JSON。%1$s 请使用由对象组成的数组或 CSV 文本。</string>
+    <string name="csv_viewer_error_too_many_cells">此 JSON 需要 %1$s、%2$s的表格，规模过大。各个对象使用的键可能互不相同。</string>
+    <plurals name="csv_viewer_needed_rows">
+        <item quantity="other">%1$,d 行</item>
+    </plurals>
+    <plurals name="csv_viewer_needed_columns">
+        <item quantity="other">%1$,d 列</item>
+    </plurals>
+</resources>

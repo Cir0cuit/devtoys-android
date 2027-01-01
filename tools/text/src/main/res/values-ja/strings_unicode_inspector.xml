@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unicode_inspector_title">Unicode 検査</string>
+    <string name="unicode_inspector_description">コードポイントを検査し、隠れた文字を検出</string>
+    <string name="unicode_inspector_keywords">unicode, ascii, table, code point, invisible, zero width, bidi, homoglyph, normalize, nfc, utf-8, character, ユニコード, 文字コード, ASCII 表, 不可視文字, ゼロ幅, 正規化</string>
+    <string name="unicode_inspector_tab_inspect">検査</string>
+    <string name="unicode_inspector_tab_normalize">正規化</string>
+    <string name="unicode_inspector_tab_ascii">ASCII 表</string>
+    <plurals name="unicode_inspector_code_points">
+        <item quantity="other">コードポイント %1$d 個</item>
+    </plurals>
+    <plurals name="unicode_inspector_suspicious">
+        <item quantity="other">不可視文字または書字方向を変える文字が %1$d 個あります。以下で強調表示しています。</item>
+    </plurals>
+    <string name="unicode_inspector_remove">削除</string>
+    <string name="unicode_inspector_scripts">文字体系: %1$s</string>
+    <string name="unicode_inspector_mixed_scripts">1 つの単語に複数の文字体系が混在しています: %1$s。似て見える文字が別の文字である可能性があります。</string>
+    <string name="unicode_inspector_unassigned">未割り当て</string>
+    <string name="unicode_inspector_unknown_category">不明なカテゴリ</string>
+    <string name="unicode_inspector_no_block">ブロックなし</string>
+    <plurals name="unicode_inspector_form_same">
+        <item quantity="other">%1$s、コードポイント %2$d 個、入力と同じ</item>
+    </plurals>
+    <plurals name="unicode_inspector_form_differs">
+        <item quantity="other">%1$s、コードポイント %2$d 個、入力と異なる</item>
+    </plurals>
+    <string name="unicode_inspector_ascii_dec">DEC</string>
+    <string name="unicode_inspector_ascii_hex">HEX</string>
+    <string name="unicode_inspector_ascii_oct">OCT</string>
+    <string name="unicode_inspector_ascii_binary">BIN</string>
+    <string name="unicode_inspector_ascii_char">文字</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rot13_title">ROT13 / klassiset salaukset</string>
+    <string name="rot13_description">ROT13, Caesar, Vigenère, XOR ja muita</string>
+    <string name="rot13_keywords">rot13, salakirjoitus, cipher, caesar, caesarin salakirjoitus, rot47, atbash, vigenere, xor, ctf</string>
+    <string name="rot13_cipher">Salausmenetelmä</string>
+    <string name="rot13_cipher_caesar">Caesar / ROT-N</string>
+    <string name="rot13_cipher_rot18">ROT18 (kirjaimet + numerot)</string>
+    <string name="rot13_cipher_atbash">Atbash</string>
+    <string name="rot13_cipher_vigenere">Vigenère</string>
+    <string name="rot13_cipher_xor">XOR (toistuva avain)</string>
+    <string name="rot13_input_text">Teksti</string>
+    <string name="rot13_input_hex">Salattu teksti heksana</string>
+    <string name="rot13_shift">Siirtymä</string>
+    <string name="rot13_show_all_shifts">Näytä kaikki siirtymät</string>
+    <string name="rot13_key">Avain</string>
+    <string name="rot13_encrypt">Salaa</string>
+    <string name="rot13_decrypt">Pura salaus</string>
+    <string name="rot13_error_key_letters">Anna avain, jossa on kirjaimia A-Z.</string>
+    <string name="rot13_error_key_empty">Anna avain XOR-operaatiota varten.</string>
+    <string name="rot13_output_encrypted_hex">Salattu (heksa)</string>
+    <string name="rot13_output_decrypted">Salaus purettu</string>
+    <string name="rot13_output_result">Tulos</string>
+    <string name="rot13_all_shifts">Kaikki siirtymät, eniten englantia muistuttavat ensin</string>
+    <string name="rot13_shifts_shortened">Näytetään %1$,d ensimmäistä merkkiä. Rivin kopiointi kopioi koko tekstin.</string>
+</resources>

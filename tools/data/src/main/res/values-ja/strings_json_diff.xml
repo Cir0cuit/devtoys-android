@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_diff_title">JSON 差分</string>
+    <string name="json_diff_description">2 つの JSON 文書を構造で比較</string>
+    <string name="json_diff_keywords">json, diff, compare, 比較, 違い, 相違</string>
+    <string name="json_diff_original">元の JSON</string>
+    <string name="json_diff_changed">変更後の JSON</string>
+    <string name="json_diff_ignore_order">配列の順序を無視</string>
+    <string name="json_diff_no_differences">差分なし</string>
+    <string name="json_diff_equal">2 つの文書は同じ内容です。</string>
+    <plurals name="json_diff_added">
+        <item quantity="other">追加 %1$d 件</item>
+    </plurals>
+    <plurals name="json_diff_removed">
+        <item quantity="other">削除 %1$d 件</item>
+    </plurals>
+    <plurals name="json_diff_modified">
+        <item quantity="other">変更 %1$d 件</item>
+    </plurals>
+    <string name="json_diff_summary_two">%1$s、%2$s</string>
+    <string name="json_diff_summary_three">%1$s、%2$s、%3$s</string>
+    <string name="json_diff_about_original">元の JSON: %1$s</string>
+    <string name="json_diff_about_changed">変更後の JSON: %1$s</string>
+    <string name="json_diff_error_original">元の JSON、行 %1$d、列 %2$d: %3$s。</string>
+    <string name="json_diff_error_changed">変更後の JSON、行 %1$d、列 %2$d: %3$s。</string>
+</resources>

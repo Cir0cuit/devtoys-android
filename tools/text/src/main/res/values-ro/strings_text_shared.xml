@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_shared_text">Text</string>
+    <string name="text_shared_regex">Regex</string>
+    <string name="text_shared_ignore_case">Ignoră majuscule/minuscule</string>
+    <string name="text_shared_use_result">Folosește rezultatul ca intrare</string>
+    <string name="text_shared_regex_slow">Căutarea potrivirilor a durat peste 2 s. Folosește un model mai specific sau un text mai scurt.</string>
+    <string name="text_shared_regex_too_deep">Modelul necesită prea multă memorie pentru acest text. Simplifică grupurile repetate sau scurtează textul.</string>
+    <string name="text_shared_regex_stuck">Modelele anterioare încă rulează. Închide complet aplicația și deschide-o din nou pentru a folosi regex.</string>
+</resources>

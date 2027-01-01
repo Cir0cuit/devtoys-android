@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_tools">Εργαλεία</string>
+    <string name="tab_favorites">Αγαπημένα</string>
+    <string name="tab_settings">Ρυθμίσεις</string>
+    <string name="tools_search">Αναζήτηση σε %1$d εργαλεία</string>
+    <string name="tools_search_clear">Καθαρισμός αναζήτησης</string>
+    <string name="tools_search_empty">Κανένα εργαλείο δεν ταιριάζει με το «%1$s». Δοκιμάστε μια πιο σύντομη λέξη.</string>
+    <string name="tools_recent">Πρόσφατα</string>
+    <string name="tools_favorite">Αγαπημένο</string>
+    <string name="favorites_empty">Δεν υπάρχουν ακόμη αγαπημένα</string>
+    <string name="favorites_empty_note">Ανοίξτε ένα εργαλείο και πατήστε το αστέρι ή πατήστε παρατεταμένα το εργαλείο στη λίστα.</string>
+    <string name="share_no_tool">Κανένα εργαλείο δεν μπορεί να το ανοίξει</string>
+    <string name="share_open_failed">Δεν ήταν δυνατό το άνοιγμα του αρχείου: %1$s</string>
+    <string name="share_open_image">Άνοιγμα εικόνας με</string>
+    <string name="share_open_text">Άνοιγμα κειμένου με</string>
+    <string name="share_open_file">Άνοιγμα του «%1$s» με</string>
+    <string name="settings_language">Γλώσσα</string>
+    <string name="settings_language_system">Προεπιλογή συστήματος</string>
+    <string name="settings_appearance">Εμφάνιση</string>
+    <string name="settings_theme">Θέμα</string>
+    <string name="settings_theme_system">Σύστημα</string>
+    <string name="settings_theme_light">Φωτεινό</string>
+    <string name="settings_theme_dark">Σκούρο</string>
+    <string name="settings_accent">Χρώμα έμφασης</string>
+    <string name="settings_amoled">Μαύρο AMOLED</string>
+    <string name="settings_amoled_note">Απόλυτα μαύρο φόντο στο σκούρο θέμα</string>
+    <string name="settings_amoled_unavailable">Διαθέσιμο στο σκούρο θέμα</string>
+    <string name="settings_display">Οθόνη</string>
+    <string name="settings_hide_status_bar">Απόκρυψη γραμμής κατάστασης</string>
+    <string name="settings_accessibility">Προσβασιμότητα</string>
+    <string name="settings_high_contrast">Υψηλή αντίθεση</string>
+    <string name="settings_high_contrast_note">Εντονότερη αντίθεση σε κείμενο και περιγράμματα</string>
+    <string name="settings_about">Σχετικά</string>
+    <string name="settings_report">Αναφορά σφάλματος ή αίτημα για νέα λειτουργία</string>
+    <string name="settings_source">Πηγαίος κώδικας</string>
+    <string name="settings_libraries">Άδειες χρήσης ανοικτού κώδικα</string>
+    <string name="settings_license">Άδεια χρήσης (Apache 2.0)</string>
+    <string name="settings_privacy">Πολιτική απορρήτου</string>
+    <string name="settings_version">Έκδοση %1$s</string>
+</resources>

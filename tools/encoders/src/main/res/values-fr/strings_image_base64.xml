@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="image_base64_title">Image ↔ Base64</string>
+    <string name="image_base64_description">Convertir des images en Base64 et inversement</string>
+    <string name="image_base64_keywords">image, base64, encoder, décoder, photo, data uri</string>
+    <string name="image_base64_mode_encode">En Base64</string>
+    <string name="image_base64_mode_decode">En image</string>
+    <string name="image_base64_pick_image">Choisir une image</string>
+    <string name="image_base64_take_photo">Prendre une photo</string>
+    <string name="image_base64_no_camera">Aucune application d\'appareil photo n\'est disponible</string>
+    <string name="image_base64_add_prefix">Ajouter le préfixe data URI</string>
+    <string name="image_base64_selected_image">Image sélectionnée</string>
+    <string name="image_base64_save_txt">Enregistrer en .txt</string>
+    <string name="image_base64_copy_all">Tout copier</string>
+    <string name="image_base64_copy_all_unavailable">Tout copier, non disponible : trop long pour le presse-papiers</string>
+    <string name="image_base64_clipboard_too_long">Trop long pour le presse-papiers d\'Android. Enregistrez-le dans un fichier texte.</string>
+    <string name="image_base64_shortened">Affichage des %1$d premiers caractères sur %2$,d.</string>
+    <string name="image_base64_warning_not_image">Impossible de lire ce fichier comme une image : la sortie encode donc ses octets bruts.</string>
+    <string name="image_base64_error_too_large">Cette image est trop volumineuse pour être chargée. Essayez avec une image plus petite.</string>
+    <string name="image_base64_error_open">Impossible de charger l\'image : le fichier n\'a pas pu être ouvert. Essayez un autre fichier.</string>
+    <string name="image_base64_error_load_reason">Impossible de charger l\'image : %1$s. Essayez un autre fichier.</string>
+    <string name="image_base64_error_load">Impossible de charger l\'image. Essayez un autre fichier.</string>
+    <string name="image_base64_load_txt">Charger un .txt</string>
+    <string name="image_base64_save_png">Enregistrer en PNG</string>
+    <string name="image_base64_decode_input">Base64 ou data URI</string>
+    <string name="image_base64_preview">Aperçu · %1$d × %2$d</string>
+    <string name="image_base64_decoded_image">Image décodée</string>
+    <string name="image_base64_share_chooser">Partager l\'image</string>
+    <string name="image_base64_error_share">Impossible de partager l\'image</string>
+    <string name="image_base64_error_not_image">Ce Base64 n\'est pas une image que cet appareil peut lire. Vérifiez qu\'il est complet.</string>
+    <string name="image_base64_error_invalid">Impossible de décoder ce Base64. Vérifiez qu\'il est complet.</string>
+    <string name="image_base64_error_too_large_device">Cette image est trop grande pour cet appareil. Essayez avec une image plus petite.</string>
+    <string name="image_base64_error_clipboard_empty">Le presse-papiers ne contient pas de texte. Copiez d\'abord le Base64.</string>
+    <string name="image_base64_error_clipboard">Impossible de lire le presse-papiers. Essayez plutôt de charger un fichier .txt.</string>
+    <string name="image_base64_error_text_file_reason">Impossible de lire le fichier texte : %1$s</string>
+    <string name="image_base64_error_text_file">Impossible de lire le fichier texte.</string>
+</resources>

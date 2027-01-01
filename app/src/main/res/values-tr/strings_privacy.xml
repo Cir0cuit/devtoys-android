@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_title">DEVTOYS GİZLİLİK POLİTİKASI</string>
+    <string name="privacy_updated">Son güncelleme: Aralık 2026</string>
+    <string name="privacy_intro">DevToys, Bartłomiej Aleksander Smolnik (Cir0cuit) (“ben”, “beni” veya “benim”) tarafından sürdürülen açık kaynaklı bir uygulamadır. Bu sayfa, uygulamayı (“Uygulama”) kullandığınızda kişisel verilerin toplanması, kullanılması ve açıklanmasına ilişkin politikalarım hakkında sizi bilgilendirir.</string>
+    <string name="privacy_zero_data_title">1. KATI “SIFIR VERİ” İLKESİ</string>
+    <string name="privacy_zero_data">Uygulama, gizliliğe ve veri minimizasyonuna yönelik temel bir taahhüt üzerine kurulmuştur. Hiçbir kişisel veriyi, kullanım analizini, telemetri verisini veya kilitlenme raporunu toplamam, işlemem, günlüğe kaydetmem ya da iletmem.</string>
+    <string name="privacy_local_title">2. YALNIZCA YEREL İŞLEME</string>
+    <string name="privacy_local">Uygulama\'nın sunduğu tüm işlemler ve araçlar, verileri kesin olarak ve yalnızca yerel cihazınızda işler. Girdiğiniz veriler, yapılandırmalarınız ve oluşturulan çıktılar cihazınızdan asla ayrılmaz ve asla benim sunucularım ya da herhangi bir üçüncü taraf altyapısı üzerinden yönlendirilmez. Uygulama, Android bulut yedeklemesinin dışında tutulur. Android\'in doğrudan aktarım özelliğiyle yeni bir cihaza geçerseniz ayarlarınız, favorileriniz ve içe aktarılmış üretici listesi o cihaza kopyalanır.</string>
+    <string name="privacy_no_sharing_title">3. VERİ TOPLANMAZ VE PAYLAŞILMAZ</string>
+    <string name="privacy_no_sharing">Uygulama hiçbir veri toplamadığından, üçüncü taraflarla, reklam verenlerle veya analiz sağlayıcılarıyla hiçbir şekilde veri paylaşımı, satışı veya dağıtımı yapılmaz. Davranışlarınızı izlemem ve Uygulama\'yı kullanımınıza dayanarak profil oluşturmam.</string>
+    <string name="privacy_permissions_title">4. CİHAZ İZİNLERİ</string>
+    <string name="privacy_permissions">Uygulama hiçbir cihaz izni istemez ve ağ erişimi yoktur. Fotoğraf çekme, resim seçme ve dosya açma ya da kaydetme işlemleri Android\'in kendi ekranları üzerinden yapılır ve Uygulama yalnızca seçtiğiniz öğeyi alır. Uygulama panoyu yalnızca bir Yapıştır düğmesine dokunduğunuzda okur ve panoya yalnızca bir sonucu kopyaladığınızda yazar. Bir MAC üretici listesini içe aktarırsanız bu liste yalnızca uygulamanın özel depolama alanında saklanır ve cihazınızdan asla ayrılmaz.</string>
+    <string name="privacy_shared_content_title">5. DİĞER UYGULAMALARDAN PAYLAŞILAN İÇERİK</string>
+    <string name="privacy_shared_content">Android paylaşım menüsü üzerinden Uygulama\'ya metin, resim veya dosya gönderebilir ya da bir dosya yöneticisinden dosyaları Uygulama ile açabilirsiniz. Paylaşılan veya açılan içerik yalnızca seçtiğiniz araca (veya o dosya türünü işleyen tek araca) aktarılır, cihazınızda işlenir ve o aracın girdisini tuttuğu süreden daha uzun tutulmaz. Uzun metinler, Uygulama\'nın özel önbelleğinde yaklaşık bir gün kalabilir. İçerik asla başka bir yerde saklanmaz veya iletilmez. Uygulama yalnızca açıkça paylaştığınız veya açtığınız içeriği alır.</string>
+    <string name="privacy_children_title">6. ÇOCUKLARIN GİZLİLİĞİ</string>
+    <string name="privacy_children">Katı sıfır veri politikam herkes için geçerlidir. 13 yaşın altındaki çocuklar dahil olmak üzere hiç kimseden kimliği belirlemeye yarayan herhangi bir kişisel bilgi toplamam.</string>
+    <string name="privacy_changes_title">7. BU GİZLİLİK POLİTİKASINDAKİ DEĞİŞİKLİKLER</string>
+    <string name="privacy_changes">Bu Gizlilik Politikası\'ndaki değişiklikler Uygulama\'da ve herkese açık kaynak kodu deposunda yayımlanır. Değişiklikler yayımlandıkları anda yürürlüğe girer.</string>
+    <string name="privacy_contact_title">8. İLETİŞİM</string>
+    <string name="privacy_contact">Bu Gizlilik Politikası hakkında sorularınız varsa lütfen şu adreste bir kayıt (issue) açın:\n%1$s</string>
+    <string name="privacy_translation_note">Bu metin bir çeviridir. İngilizce sürümden farklı olduğu durumlarda İngilizce sürüm geçerlidir.</string>
+</resources>

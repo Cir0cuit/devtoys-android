@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="contrast_title">Comprovador de contrast</string>
+    <string name="contrast_description">Comprova el contrast WCAG entre dos colors</string>
+    <string name="contrast_keywords">wcag, accessibilitat, a11y, color, daltonisme, llegibilitat</string>
+    <string name="contrast_text_color">Color del text</string>
+    <string name="contrast_background">Fons</string>
+    <string name="contrast_swap">Intercanvia els colors del text i del fons</string>
+    <string name="contrast_fix_aa">Ajusta a AA</string>
+    <string name="contrast_fix_aaa">Ajusta a AAA</string>
+    <string name="contrast_soften">Suavitza</string>
+    <string name="contrast_fix_impossible">Cap to d\'aquest color de text arriba a %1$s amb aquest fons. Tria un fons més clar o més fosc.</string>
+    <string name="contrast_sample_large">Text gran, 24 px o 19 px en negreta</string>
+    <string name="contrast_sample_normal">El text normal es veu així.</string>
+    <string name="contrast_check_aa_normal">AA, text normal</string>
+    <string name="contrast_check_aa_large">AA, text gran</string>
+    <string name="contrast_check_aaa_normal">AAA, text normal</string>
+    <string name="contrast_check_aaa_large">AAA, text gran</string>
+    <string name="contrast_check_ui">Components d\'interfície i gràfics</string>
+    <string name="contrast_check_comfort">Lectura còmoda</string>
+    <string name="contrast_needs">mínim %1$s</string>
+    <string name="contrast_comfort_limit">%1$s o menys</string>
+    <string name="contrast_comfort_glare">Un contrast molt alt enlluerna; toca «Suavitza»</string>
+    <string name="contrast_pass">Compleix</string>
+    <string name="contrast_fail">No compleix</string>
+    <string name="contrast_too_high">Massa alt</string>
+    <string name="contrast_vision_simulation">Simulació de daltonisme</string>
+    <string name="contrast_vision_protanopia">Protanopia</string>
+    <string name="contrast_vision_deuteranopia">Deuteranopia</string>
+    <string name="contrast_vision_tritanopia">Tritanopia</string>
+</resources>

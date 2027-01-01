@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="image_base64_title">Imagine ↔ Base64</string>
+    <string name="image_base64_description">Transformă imagini în Base64 și invers</string>
+    <string name="image_base64_keywords">image, poză, fotografie, codificare, decodificare, encode, decode, data uri, picture</string>
+    <string name="image_base64_mode_encode">În Base64</string>
+    <string name="image_base64_mode_decode">În imagine</string>
+    <string name="image_base64_pick_image">Alege imaginea</string>
+    <string name="image_base64_take_photo">Fă o fotografie</string>
+    <string name="image_base64_no_camera">Nu este disponibilă nicio aplicație pentru cameră</string>
+    <string name="image_base64_add_prefix">Adaugă prefixul data URI</string>
+    <string name="image_base64_selected_image">Imaginea selectată</string>
+    <string name="image_base64_save_txt">Salvează ca .txt</string>
+    <string name="image_base64_copy_all">Copiază tot</string>
+    <string name="image_base64_copy_all_unavailable">„Copiază tot” nu este disponibil: textul este prea lung pentru clipboard</string>
+    <string name="image_base64_clipboard_too_long">Prea lung pentru clipboardul Android. Salvează-l ca fișier text.</string>
+    <string name="image_base64_shortened">Caractere afișate: primele %1$d din %2$,d.</string>
+    <string name="image_base64_warning_not_image">Fișierul nu a putut fi citit ca imagine, așa că rezultatul conține byții lui bruți, codificați.</string>
+    <string name="image_base64_error_too_large">Imaginea este prea mare pentru a fi încărcată. Încearcă una mai mică.</string>
+    <string name="image_base64_error_open">Imaginea nu a putut fi încărcată: fișierul nu a putut fi deschis. Încearcă alt fișier.</string>
+    <string name="image_base64_error_load_reason">Imaginea nu a putut fi încărcată: %1$s. Încearcă alt fișier.</string>
+    <string name="image_base64_error_load">Imaginea nu a putut fi încărcată. Încearcă alt fișier.</string>
+    <string name="image_base64_load_txt">Încarcă .txt</string>
+    <string name="image_base64_save_png">Salvează PNG</string>
+    <string name="image_base64_decode_input">Base64 sau data URI</string>
+    <string name="image_base64_preview">Previzualizare · %1$d × %2$d</string>
+    <string name="image_base64_decoded_image">Imaginea decodificată</string>
+    <string name="image_base64_share_chooser">Distribuie imaginea</string>
+    <string name="image_base64_error_share">Imaginea nu a putut fi distribuită</string>
+    <string name="image_base64_error_not_image">Acest text Base64 nu este o imagine pe care dispozitivul o poate citi. Verifică dacă este complet.</string>
+    <string name="image_base64_error_invalid">Acest text Base64 nu a putut fi decodificat. Verifică dacă este complet.</string>
+    <string name="image_base64_error_too_large_device">Imaginea este prea mare pentru acest dispozitiv. Încearcă una mai mică.</string>
+    <string name="image_base64_error_clipboard_empty">Clipboardul nu conține text. Copiază mai întâi textul Base64.</string>
+    <string name="image_base64_error_clipboard">Clipboardul nu a putut fi citit. Încearcă să încarci un fișier .txt.</string>
+    <string name="image_base64_error_text_file_reason">Fișierul text nu a putut fi citit: %1$s</string>
+    <string name="image_base64_error_text_file">Fișierul text nu a putut fi citit.</string>
+</resources>

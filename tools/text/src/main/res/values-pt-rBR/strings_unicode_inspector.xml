@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unicode_inspector_title">Inspetor Unicode</string>
+    <string name="unicode_inspector_description">Ver code points e localizar caracteres ocultos</string>
+    <string name="unicode_inspector_keywords">unicode, ascii, tabela, code point, ponto de código, invisível, largura zero, bidi, homóglifo, normalizar, nfc, utf-8, caractere</string>
+    <string name="unicode_inspector_tab_inspect">Inspecionar</string>
+    <string name="unicode_inspector_tab_normalize">Normalizar</string>
+    <string name="unicode_inspector_tab_ascii">Tabela ASCII</string>
+    <plurals name="unicode_inspector_code_points">
+        <item quantity="one">%1$d code point</item>
+        <item quantity="many">%1$d de code points</item>
+        <item quantity="other">%1$d code points</item>
+    </plurals>
+    <plurals name="unicode_inspector_suspicious">
+        <item quantity="one">%1$d caractere invisível ou que muda a direção do texto, destacado abaixo.</item>
+        <item quantity="many">%1$d de caracteres invisíveis ou que mudam a direção do texto, destacados abaixo.</item>
+        <item quantity="other">%1$d caracteres invisíveis ou que mudam a direção do texto, destacados abaixo.</item>
+    </plurals>
+    <string name="unicode_inspector_remove">Remover</string>
+    <string name="unicode_inspector_scripts">Sistemas de escrita: %1$s</string>
+    <string name="unicode_inspector_mixed_scripts">Sistemas de escrita misturados em uma palavra: %1$s. Letras parecidas podem ser diferentes.</string>
+    <string name="unicode_inspector_unassigned">Não atribuído</string>
+    <string name="unicode_inspector_unknown_category">Categoria desconhecida</string>
+    <string name="unicode_inspector_no_block">Sem bloco</string>
+    <plurals name="unicode_inspector_form_same">
+        <item quantity="one">%1$s, %2$d code point, igual à entrada</item>
+        <item quantity="many">%1$s, %2$d de code points, igual à entrada</item>
+        <item quantity="other">%1$s, %2$d code points, igual à entrada</item>
+    </plurals>
+    <plurals name="unicode_inspector_form_differs">
+        <item quantity="one">%1$s, %2$d code point, diferente da entrada</item>
+        <item quantity="many">%1$s, %2$d de code points, diferente da entrada</item>
+        <item quantity="other">%1$s, %2$d code points, diferente da entrada</item>
+    </plurals>
+    <string name="unicode_inspector_ascii_dec">Dec</string>
+    <string name="unicode_inspector_ascii_hex">Hex</string>
+    <string name="unicode_inspector_ascii_oct">Oct</string>
+    <string name="unicode_inspector_ascii_binary">Binário</string>
+    <string name="unicode_inspector_ascii_char">Char</string>
+</resources>

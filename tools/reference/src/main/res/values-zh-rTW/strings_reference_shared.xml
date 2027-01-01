@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reference_search_clear">清除搜尋內容</string>
+    <string name="reference_collapse">收合「%1$s」</string>
+    <string name="reference_expand">展開「%1$s」</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="string_escape_title">字符串转义</string>
+    <string name="string_escape_description">为代码、SQL、Shell 或 CSV 转义字符串</string>
+    <string name="string_escape_keywords">json, java, kotlin, sql, shell, csv, regex, unicode, 反转义, 引号, 转义字符, 反斜杠</string>
+    <string name="string_escape_format">格式</string>
+    <string name="string_escape_format_sql">SQL 字符串</string>
+    <string name="string_escape_format_csv">CSV 字段</string>
+    <string name="string_escape_format_regex">正则表达式字面量</string>
+    <string name="string_escape_escape">转义</string>
+    <string name="string_escape_unescape">反转义</string>
+    <string name="string_escape_escaped">转义结果</string>
+    <string name="string_escape_unescaped">反转义结果</string>
+    <string name="string_escape_error_unknown">无法对文本进行反转义。</string>
+    <string name="string_escape_error_code_point">位置 %1$d 处的码位超出 U+10FFFF。最多使用 6 位十六进制数字，且不超过 10FFFF。</string>
+    <plurals name="string_escape_error_hex_digits">
+        <item quantity="other">位置 %1$d 处的转义无效：应为 %2$d 位十六进制数字。字面量反斜杠请写作 %3$s。</item>
+    </plurals>
+    <string name="string_escape_error_lone_backslash">位置 %1$d 处有单独的反斜杠。字面量反斜杠请写作 %2$s。</string>
+    <string name="string_escape_error_unknown_escape">位置 %2$d 处有未知转义 %1$s。字面量反斜杠请写作 %3$s。</string>
+    <string name="string_escape_error_braces">位置 %2$d 处的 %1$s 转义无效。花括号内应为 1 到 6 位十六进制数字。</string>
+    <string name="string_escape_error_single_quote">位置 %1$d 处的单引号未闭合。请补上结尾的 \'。</string>
+    <string name="string_escape_error_double_quote">双引号未闭合。请补上结尾的 \"。</string>
+    <string name="string_escape_error_csv_end">字段以引号开头，但没有以引号结尾。请补上结尾的 \"。</string>
+    <string name="string_escape_error_csv_unpaired">字段内有未成对的引号。在带引号的字段中，每个引号都要双写 (\"\")。</string>
+</resources>

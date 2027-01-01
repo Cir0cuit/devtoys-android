@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="regex_title">Penguji regex</string>
+    <string name="regex_description">Uji, ganti, dan pisahkan teks dengan regex</string>
+    <string name="regex_keywords">tester, regular expression, ekspresi reguler, replace, split, pattern, pola, cocokkan</string>
+    <string name="regex_pattern">Pola</string>
+    <string name="regex_engine_note">Mesin regex Java. Lookbehind dan quantifier posesif berbeda dari JS dan PCRE.</string>
+    <string name="regex_copy_as">Salin sebagai</string>
+    <string name="regex_sample_text">Teks contoh</string>
+    <string name="regex_replacement">Ganti dengan ($1, ${nama}, \\$)</string>
+    <string name="regex_flag_ignore_case">Abaikan besar/kecil huruf</string>
+    <string name="regex_flag_multiline">Multibaris</string>
+    <string name="regex_flag_dot_all">Dot all</string>
+    <string name="regex_flag_comments">Komentar</string>
+    <string name="regex_flag_literal">Literal</string>
+    <string name="regex_flag_unix_lines">Baris Unix</string>
+    <string name="regex_mode_match">Cocokkan</string>
+    <string name="regex_mode_replace">Ganti</string>
+    <string name="regex_mode_split">Pisahkan</string>
+    <string name="regex_matches">Kecocokan</string>
+    <string name="regex_result">Hasil</string>
+    <string name="regex_parts">Bagian</string>
+    <string name="regex_highlighted">Disorot</string>
+    <string name="regex_no_matches">Tidak ada kecocokan</string>
+    <string name="regex_match_line">Kecocokan %1$d (%2$d–%3$d): %4$s</string>
+    <string name="regex_group_line">Grup %1$s (%2$d–%3$d): %4$s</string>
+    <string name="regex_group_line_null">Grup %1$s: null</string>
+    <plurals name="regex_matches_truncated">
+        <item quantity="other">… (dipotong setelah %1$d kecocokan)</item>
+    </plurals>
+    <plurals name="regex_parts_truncated">
+        <item quantity="other">… (dipotong setelah %1$d bagian)</item>
+    </plurals>
+    <string name="regex_error">Error: %1$s</string>
+    <string name="regex_error_group">Error: %1$s. Gunakan $1 sampai $n untuk grup dalam pola, atau \\$ untuk tanda dolar literal.</string>
+    <string name="regex_slow">Masih mencocokkan. Pola ini mungkin banyak melakukan backtracking; sederhanakan pengulangan bersarang seperti (a+)+.</string>
+    <plurals name="regex_too_many_running">
+        <item quantity="other">%1$d pola sebelumnya masih berjalan dan tidak dapat dihentikan. Tutup aplikasi dari daftar aplikasi terbaru, lalu buka lagi.</item>
+    </plurals>
+</resources>

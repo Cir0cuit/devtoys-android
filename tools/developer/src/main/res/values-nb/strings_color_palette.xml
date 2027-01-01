@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_palette_title">Fargepalettgenerator</string>
+    <string name="color_palette_description">Lag matchende fargekombinasjoner ut fra én farge</string>
+    <string name="color_palette_keywords">farge, palett, color, hex, rgb, fargeskjema, tailwind, nyanser, toner, bilde</string>
+    <string name="color_palette_pick_image">Palett fra bilde</string>
+    <string name="color_palette_hint">Trykk på en fargeprøve for å kopiere den. Trykk og hold for å gjøre den til grunnfarge.</string>
+    <string name="color_palette_use_as_base">Bruk %1$s som grunnfarge</string>
+    <string name="color_palette_from_image">Fra bildet</string>
+    <string name="color_palette_complementary">Komplementærfarger</string>
+    <string name="color_palette_analogous">Analoge farger</string>
+    <string name="color_palette_triadic">Triadiske farger</string>
+    <string name="color_palette_monochromatic">Monokromatiske farger</string>
+    <string name="color_palette_tints_and_shades">Lysere og mørkere nyanser</string>
+    <string name="color_palette_export_as">Eksporter som</string>
+    <string name="color_palette_share_scale">Del skalaen</string>
+    <string name="color_palette_scale">Skala</string>
+    <string name="color_palette_export_css">CSS-variabler</string>
+    <string name="color_palette_export_tailwind">Tailwind-konfigurasjon</string>
+    <string name="color_palette_export_json">Designtokener (JSON)</string>
+</resources>

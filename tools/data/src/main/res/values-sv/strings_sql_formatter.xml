@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sql_formatter_title">SQL-formaterare</string>
+    <string name="sql_formatter_description">Formatera eller minifiera SQL-frågor</string>
+    <string name="sql_formatter_keywords">sql, formatera, minifiera, fråga, databas, query</string>
+    <string name="sql_formatter_input">SQL-indata</string>
+    <string name="sql_formatter_case_upper">Versaler</string>
+    <string name="sql_formatter_case_lower">Gemener</string>
+    <string name="sql_formatter_case_keep">Oförändrat</string>
+    <string name="sql_formatter_output_minified">Minifierad SQL</string>
+    <string name="sql_formatter_output_formatted">Formaterad SQL</string>
+    <string name="sql_formatter_error">Det gick inte att formatera indata. %1$s</string>
+    <string name="sql_formatter_not_closed">En sträng, ett namn inom citattecken eller en kommentar är inte avslutad, så allt från dess början behålls oförändrat.</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="case_title">Konverter huruf besar/kecil</string>
+    <string name="case_description">Ubah teks ke upper, lower, title, camel, snake, atau kebab case</string>
+    <string name="case_keywords">case, uppercase, lowercase, kapital, camel, snake, kebab, title, slug, slugify, train, dot</string>
+    <string name="case_upper">Huruf besar</string>
+    <string name="case_lower">Huruf kecil</string>
+    <string name="case_title_case">Kapital setiap kata</string>
+    <string name="case_sentence">Kapital awal kalimat</string>
+    <string name="case_slug">Slug</string>
+    <string name="case_ascii_fold">Ubah ke ASCII</string>
+    <string name="case_swap">Tukar besar/kecil</string>
+    <string name="case_alternating">Besar/kecil bergantian</string>
+    <string name="case_detected">Terdeteksi: %1$s</string>
+    <string name="case_share_named">Bagikan “%1$s”</string>
+    <string name="case_device_locale">Gunakan locale perangkat untuk format teks biasa</string>
+    <string name="case_hint">Ketuk baris untuk menyalinnya, tekan lama untuk membagikannya.</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_field">Χρώμα</string>
+    <string name="color_paste">Επικόλληση στο πεδίο «%1$s»</string>
+    <string name="color_paste_none">Δεν υπάρχει χρώμα στο πρόχειρο. Αντιγράψτε κωδικό hex, rgb(), hsl() ή όνομα χρώματος.</string>
+    <string name="color_error_invalid">Δεν είναι χρώμα. Χρησιμοποιήστε #RRGGBB, rgb(), hsl(), hsv(), lab(), oklch() ή όνομα χρώματος CSS.</string>
+    <string name="color_red">Κόκκινο</string>
+    <string name="color_green">Πράσινο</string>
+    <string name="color_blue">Μπλε</string>
+    <string name="color_alpha">Άλφα</string>
+    <string name="color_channel_value">Τιμή: %1$s</string>
+    <string name="color_image_remove">Κατάργηση εικόνας</string>
+    <string name="color_image_open_failed">Δεν ήταν δυνατό το άνοιγμα της εικόνας. Επιλέξτε εικόνα JPEG, PNG ή WebP.</string>
+    <string name="color_swatch_light_vibrant">Ζωηρό ανοιχτό</string>
+    <string name="color_swatch_vibrant">Ζωηρό</string>
+    <string name="color_swatch_dark_vibrant">Ζωηρό σκούρο</string>
+    <string name="color_swatch_light_muted">Μουντό ανοιχτό</string>
+    <string name="color_swatch_muted">Μουντό</string>
+    <string name="color_swatch_dark_muted">Μουντό σκούρο</string>
+</resources>

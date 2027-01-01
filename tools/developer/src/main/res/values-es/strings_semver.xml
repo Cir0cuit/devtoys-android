@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="semver_title">Comparador de SemVer</string>
+    <string name="semver_description">Compara y ordena versiones, comprueba rangos</string>
+    <string name="semver_keywords">versión, version, comparar, ordenar, rango, npm, cargo, caret, tilde, dependencia</string>
+    <string name="semver_mode_compare">Comparar</string>
+    <string name="semver_mode_sort">Ordenar</string>
+    <string name="semver_mode_range">Rango</string>
+    <string name="semver_version_a">Versión A</string>
+    <string name="semver_version_b">Versión B</string>
+    <string name="semver_error_a">La versión A no es SemVer. Usa MAJOR.MINOR.PATCH, por ejemplo 1.2.3 o 1.2.3-rc.1.</string>
+    <string name="semver_error_b">La versión B no es SemVer. Usa MAJOR.MINOR.PATCH, por ejemplo 1.2.3 o 1.2.3-rc.1.</string>
+    <string name="semver_result">Resultado</string>
+    <string name="semver_decided_by">Criterio decisivo</string>
+    <string name="semver_why_major">Major %1$s</string>
+    <string name="semver_why_minor">Minor %1$s</string>
+    <string name="semver_why_patch">Patch %1$s</string>
+    <string name="semver_why_pre_release">Una versión preliminar va antes que su versión final</string>
+    <string name="semver_why_longer">Si los identificadores comunes son iguales, gana la versión preliminar más larga</string>
+    <string name="semver_why_identifier">Identificador preliminar %1$d: %2$s</string>
+    <string name="semver_why_identifier_mixed">Identificador preliminar %1$d: %2$s (los números van antes que el texto)</string>
+    <string name="semver_why_build">Misma precedencia; los metadatos de build se ignoran</string>
+    <string name="semver_why_identical">Idénticas</string>
+    <string name="semver_list">Versiones, una por línea</string>
+    <string name="semver_ascending">Ascendente</string>
+    <string name="semver_descending">Descendente</string>
+    <string name="semver_sorted">Ordenadas</string>
+    <plurals name="semver_skipped">
+        <item quantity="one">Se omitió %1$d línea que no es SemVer: %2$s</item>
+        <item quantity="many">Se omitieron %1$d de líneas que no son SemVer: %2$s</item>
+        <item quantity="other">Se omitieron %1$d líneas que no son SemVer: %2$s</item>
+    </plurals>
+    <string name="semver_range">Rango, p. ej. ^1.2.3 || &gt;=2.0 &lt;3</string>
+    <string name="semver_requirement">Requisito, p. ej. &gt;=1.2, &lt;1.5</string>
+    <string name="semver_range_means">El rango equivale a</string>
+    <string name="semver_highest">Versión más alta en el rango</string>
+    <string name="semver_none">Ninguna</string>
+    <plurals name="semver_shown">
+        <item quantity="one">Se muestra solo el principio: %1$d de %2$d versión. La más alta en el rango se busca entre todas.</item>
+        <item quantity="many">Se muestran las primeras %1$d de %2$d de versiones. La más alta en el rango se busca entre todas.</item>
+        <item quantity="other">Se muestran las primeras %1$d de %2$d versiones. La más alta en el rango se busca entre todas.</item>
+    </plurals>
+    <string name="semver_satisfies">Cumple</string>
+    <string name="semver_fails">No cumple %1$s</string>
+    <string name="semver_fails_range">No cumple el rango</string>
+    <string name="semver_fails_pre_release">Versión preliminar excluida: el rango no menciona ninguna versión preliminar de %1$s</string>
+    <string name="semver_invalid">No es SemVer. Usa MAJOR.MINOR.PATCH.</string>
+    <string name="semver_error_version">“%1$s” no se puede leer como versión.</string>
+    <string name="semver_error_number">El número %1$s es demasiado grande.</string>
+    <string name="semver_error_range">Este rango no se puede leer.</string>
+    <string name="semver_range_forms">Usa formas como ^1.2.3, ~1.2, 1.x o &gt;=1.0 &lt;2.0.</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_types_title">JSON a tipos</string>
+    <string name="json_types_description">Genera modelos con tipos a partir de JSON</string>
+    <string name="json_types_keywords">tipos, types, kotlin, typescript, swift, go, java, python, csharp, dart, rust, clase, modelo, interfaz</string>
+    <string name="json_types_language">Lenguaje</string>
+    <string name="json_types_library">Biblioteca</string>
+    <string name="json_types_library_none">Ninguna</string>
+    <string name="json_types_all_nullable">Todo nullable</string>
+    <string name="json_types_mutable">Mutable</string>
+    <string name="json_types_camel_case">Claves en camelCase</string>
+    <plurals name="json_types_error_depth">
+        <item quantity="one">El JSON tiene demasiados niveles de anidamiento. No debe superar %1$d nivel.</item>
+        <item quantity="many">El JSON tiene demasiados niveles de anidamiento. No debe superar %1$d de niveles.</item>
+        <item quantity="other">El JSON tiene demasiados niveles de anidamiento. No debe superar %1$d niveles.</item>
+    </plurals>
+    <string name="json_types_error_stack">El JSON tiene demasiados niveles de anidamiento para convertirlo.</string>
+    <string name="json_types_error_invalid">No es un JSON válido: %1$s</string>
+    <string name="json_types_error_at">línea %1$d, columna %2$d: %3$s.</string>
+    <string name="json_types_error_check">comprueba los corchetes, las llaves, las comillas y las comas.</string>
+    <string name="json_types_error_root">el nivel superior debe ser un objeto o un array.</string>
+    <string name="json_types_problem_end">final inesperado del JSON</string>
+    <string name="json_types_problem_key">una clave debe ser una cadena</string>
+    <string name="json_types_problem_colon">se esperaba \':\' después de una clave</string>
+    <string name="json_types_problem_comma">se esperaba \',\' o \'}\'</string>
+    <string name="json_types_problem_rest">texto inesperado después del final del JSON</string>
+</resources>

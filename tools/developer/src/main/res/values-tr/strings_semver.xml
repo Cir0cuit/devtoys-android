@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="semver_title">Semver karşılaştırma</string>
+    <string name="semver_description">Sürüm karşılaştırma, sıralama, aralık denetimi</string>
+    <string name="semver_keywords">sürüm, versiyon, version, sırala, aralık, npm, cargo, caret, tilde, bağımlılık, dependency</string>
+    <string name="semver_mode_compare">Karşılaştır</string>
+    <string name="semver_mode_sort">Sırala</string>
+    <string name="semver_mode_range">Aralık</string>
+    <string name="semver_version_a">Sürüm A</string>
+    <string name="semver_version_b">Sürüm B</string>
+    <string name="semver_error_a">Sürüm A, SemVer değil. MAJOR.MINOR.PATCH biçimini kullanın, örneğin 1.2.3 veya 1.2.3-rc.1.</string>
+    <string name="semver_error_b">Sürüm B, SemVer değil. MAJOR.MINOR.PATCH biçimini kullanın, örneğin 1.2.3 veya 1.2.3-rc.1.</string>
+    <string name="semver_result">Sonuç</string>
+    <string name="semver_decided_by">Sonucu belirleyen</string>
+    <string name="semver_why_major">Major: %1$s</string>
+    <string name="semver_why_minor">Minor: %1$s</string>
+    <string name="semver_why_patch">Patch: %1$s</string>
+    <string name="semver_why_pre_release">Ön sürüm, asıl sürümünden önce sıralanır</string>
+    <string name="semver_why_longer">Ortak tanımlayıcılar eşitse daha uzun olan ön sürüm üstündür</string>
+    <string name="semver_why_identifier">Ön sürüm tanımlayıcısı %1$d: %2$s</string>
+    <string name="semver_why_identifier_mixed">Ön sürüm tanımlayıcısı %1$d: %2$s (sayılar metinden önce sıralanır)</string>
+    <string name="semver_why_build">Öncelik aynı; derleme meta verileri yok sayılır</string>
+    <string name="semver_why_identical">Birebir aynı</string>
+    <string name="semver_list">Sürümler, her satıra bir tane</string>
+    <string name="semver_ascending">Artan</string>
+    <string name="semver_descending">Azalan</string>
+    <string name="semver_sorted">Sıralanmış</string>
+    <plurals name="semver_skipped">
+        <item quantity="one">SemVer olmayan %1$d satır atlandı: %2$s</item>
+        <item quantity="other">SemVer olmayan %1$d satır atlandı: %2$s</item>
+    </plurals>
+    <string name="semver_range">Aralık, örneğin ^1.2.3 || &gt;=2.0 &lt;3</string>
+    <string name="semver_requirement">Gereksinim, örneğin &gt;=1.2, &lt;1.5</string>
+    <string name="semver_range_means">Aralığın anlamı</string>
+    <string name="semver_highest">Uyan en yüksek sürüm</string>
+    <string name="semver_none">Yok</string>
+    <plurals name="semver_shown">
+        <item quantity="one">%2$d sürümün ilk %1$d tanesi gösteriliyor. Uyan en yüksek sürüm, tümü içinden belirlenir.</item>
+        <item quantity="other">%2$d sürümün ilk %1$d tanesi gösteriliyor. Uyan en yüksek sürüm, tümü içinden belirlenir.</item>
+    </plurals>
+    <string name="semver_satisfies">Uyuyor</string>
+    <string name="semver_fails">Uymuyor: %1$s</string>
+    <string name="semver_fails_range">Aralığa uymuyor</string>
+    <string name="semver_fails_pre_release">Ön sürüm hariç: aralıkta %1$s için bir ön sürüm belirtilmemiş</string>
+    <string name="semver_invalid">SemVer değil. MAJOR.MINOR.PATCH biçimini kullanın.</string>
+    <string name="semver_error_version">“%1$s” sürüm olarak okunamadı.</string>
+    <string name="semver_error_number">%1$s sayısı çok büyük.</string>
+    <string name="semver_error_range">Bu aralık okunamadı.</string>
+    <string name="semver_range_forms">^1.2.3, ~1.2, 1.x veya &gt;=1.0 &lt;2.0 gibi biçimler kullanın.</string>
+</resources>

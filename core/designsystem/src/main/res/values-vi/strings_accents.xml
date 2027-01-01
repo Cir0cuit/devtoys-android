@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accent_dynamic">Màu động</string>
+    <string name="accent_blue">Xanh dương</string>
+    <string name="accent_violet">Tím</string>
+    <string name="accent_green">Xanh lá</string>
+    <string name="accent_orange">Cam</string>
+    <string name="accent_red">Đỏ</string>
+    <string name="accent_yellow">Vàng</string>
+    <string name="accent_teal">Xanh mòng két</string>
+    <string name="accent_pink">Hồng</string>
+    <string name="accent_cyan">Xanh lơ</string>
+    <string name="accent_indigo">Chàm</string>
+</resources>

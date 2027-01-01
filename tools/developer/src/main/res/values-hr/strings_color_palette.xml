@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_palette_title">Generator paleta boja</string>
+    <string name="color_palette_description">Izrada usklađenih shema boja iz jedne boje</string>
+    <string name="color_palette_keywords">boja, paleta, hex, rgb, shema, tailwind, nijanse, tonovi, slika, color, palette</string>
+    <string name="color_palette_pick_image">Paleta iz slike</string>
+    <string name="color_palette_hint">Dodirnite uzorak da biste ga kopirali. Dugo ga pritisnite da postane osnovna boja.</string>
+    <string name="color_palette_use_as_base">Postavi %1$s kao osnovnu boju</string>
+    <string name="color_palette_from_image">Iz slike</string>
+    <string name="color_palette_complementary">Komplementarne</string>
+    <string name="color_palette_analogous">Analogne</string>
+    <string name="color_palette_triadic">Trijadne</string>
+    <string name="color_palette_monochromatic">Monokromatske</string>
+    <string name="color_palette_tints_and_shades">Svjetlije i tamnije nijanse</string>
+    <string name="color_palette_export_as">Izvezi kao</string>
+    <string name="color_palette_share_scale">Podijeli ljestvicu</string>
+    <string name="color_palette_scale">Ljestvica</string>
+    <string name="color_palette_export_css">CSS varijable</string>
+    <string name="color_palette_export_tailwind">Tailwind konfiguracija</string>
+    <string name="color_palette_export_json">Dizajnerski tokeni (JSON)</string>
+</resources>

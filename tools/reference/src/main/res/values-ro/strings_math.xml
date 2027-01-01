@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="math_title">Evaluator de expresii</string>
+    <string name="math_description">Evaluează expresii cu hex, binar și operatori pe biți</string>
+    <string name="math_keywords">matematică, math, calculator, expresie, programator, hex, binar, pe biți, bitwise, calcul, formulă</string>
+    <string name="math_expression">Expresie</string>
+    <string name="math_help">Operatori: %1$s (putere), %2$s. Funcții: %3$s.</string>
+    <string name="math_decimal">Zecimal</string>
+    <string name="math_hex">Hex</string>
+    <string name="math_binary">Binar</string>
+    <string name="math_octal">Octal</string>
+    <string name="math_hex_64">Hex (64 de biți)</string>
+    <string name="math_binary_64">Binar (64 de biți)</string>
+    <string name="math_octal_64">Octal (64 de biți)</string>
+    <string name="math_error_too_long">Expresia este prea lungă. Limita de caractere este %1$d.</string>
+    <string name="math_error_too_large">Expresia este prea mare pentru a fi evaluată. Folosește numere mai mici.</string>
+    <string name="math_error_no_certain_digit">După rotunjire, nicio cifră a rezultatului nu mai este sigură. Folosește numere mai mici sau întregi.</string>
+    <string name="math_error_number_range">Un număr din expresie este prea mare sau prea mic. Limita este %1$s.</string>
+    <string name="math_error_divisor_near_zero">După rotunjire, împărțitorul nu mai poate fi deosebit de zero. Folosește o valoare mai mare.</string>
+    <string name="math_error_division_by_zero">Împărțire la zero. Folosește un împărțitor diferit de zero.</string>
+    <string name="math_error_ends_early">Expresia se termină prea devreme. Adaugă numărul sau paranteza de închidere care lipsește.</string>
+    <string name="math_error_unexpected">Caracter neașteptat „%1$s” la poziția %2$d. Verifică dacă lipsește un operator sau o paranteză.</string>
+    <string name="math_error_unclosed">O paranteză „(” nu este închisă. Adaugă paranteza „)” care lipsește.</string>
+    <string name="math_error_unclosed_call">Apelul %1$s( nu este închis. Adaugă paranteza „)” care lipsește.</string>
+    <string name="math_error_unknown_name">Nume necunoscut: „%1$s”. Folosește pi, e sau o funcție precum sqrt(2).</string>
+    <string name="math_error_unknown_function">Funcție necunoscută: „%1$s”. Încearcă sqrt, ln, log, log2, sin, abs, round, min sau max.</string>
+    <string name="math_error_invalid_radix">„%1$s” nu este un număr valid în baza %2$d.</string>
+    <string name="math_error_invalid_number">„%1$s” nu este un număr valid.</string>
+    <string name="math_error_undefined">%1$s(%2$s) nu este definit. Verifică domeniul argumentului.</string>
+    <string name="math_error_power">%1$s ^ %2$s nu este definit sau este prea mare.</string>
+    <plurals name="math_error_arguments">
+        <item quantity="one">%1$s primește %2$d argument, nu %3$d.</item>
+        <item quantity="few">%1$s primește %2$d argumente, nu %3$d.</item>
+        <item quantity="other">%1$s primește %2$d de argumente, nu %3$d.</item>
+    </plurals>
+    <string name="math_operation_shift">deplasare</string>
+    <string name="math_error_shift_amount">Deplasările cu mai mult de 4096 de poziții nu sunt acceptate.</string>
+    <string name="math_error_operand_size">„%1$s” acceptă numere de până la aproximativ 4000 de biți. Folosește operanzi mai mici.</string>
+    <string name="math_error_not_whole">„%1$s” necesită numere întregi, dar a primit %2$s. Încadrează valoarea în round().</string>
+    <string name="math_error_needs_more_digits">„%1$s” necesită mai multe cifre decât sunt sigure aici. Folosește numere mai mici sau întregi.</string>
+    <plurals name="math_error_uncertain_digits">
+        <item quantity="one">„%1$s” necesită toate cifrele, dar numai %2$d cifră din %3$s este sigură. Folosește numere mai mici sau întregi.</item>
+        <item quantity="few">„%1$s” necesită toate cifrele, dar numai %2$d cifre din %3$s sunt sigure. Folosește numere mai mici sau întregi.</item>
+        <item quantity="other">„%1$s” necesită toate cifrele, dar numai %2$d de cifre din %3$s sunt sigure. Folosește numere mai mici sau întregi.</item>
+    </plurals>
+</resources>

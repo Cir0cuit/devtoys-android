@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="otp_title">OTP generator</string>
+    <string name="otp_description">Generiranje i provjera TOTP i HOTP kodova</string>
+    <string name="otp_keywords">totp, hotp, 2fa, mfa, otpauth, authenticator, autentifikator, jednokratni kod, dvofaktorska provjera</string>
+    <string name="otp_secret">Tajna (Base32) ili otpauth URI</string>
+    <string name="otp_generate_secret">Generiraj tajnu</string>
+    <string name="otp_issuer">Izdavatelj</string>
+    <string name="otp_account">Račun</string>
+    <string name="otp_type_totp">TOTP (vrijeme)</string>
+    <string name="otp_type_hotp">HOTP (brojač)</string>
+    <plurals name="otp_digits">
+        <item quantity="one">%1$d znamenka</item>
+        <item quantity="few">%1$d znamenke</item>
+        <item quantity="other">%1$d znamenki</item>
+    </plurals>
+    <string name="otp_counter">Brojač</string>
+    <string name="otp_counter_invalid">Unesite cijeli broj, 0 ili veći.</string>
+    <string name="otp_period">Razdoblje (sekunde)</string>
+    <string name="otp_period_invalid">Unesite razdoblje od 1 do 86400 sekundi; uobičajeno je 30.</string>
+    <string name="otp_empty">Unesite Base32 tajnu, zalijepite otpauth URI ili generirajte tajnu.</string>
+    <string name="otp_next_in">Sljedeći kôd za %1$d s</string>
+    <string name="otp_code_current">Trenutačni kôd</string>
+    <string name="otp_code_previous">Prethodni kôd</string>
+    <string name="otp_code_next">Sljedeći kôd</string>
+    <string name="otp_code_counter">Kôd (brojač %1$d)</string>
+    <string name="otp_code_counter_next">Sljedeći kôd (brojač %1$d)</string>
+    <string name="otp_uri">otpauth URI</string>
+    <string name="otp_check">Provjeri kôd</string>
+    <string name="otp_check_current">Vrijedi za trenutačni korak.</string>
+    <string name="otp_check_previous">Vrijedi za prethodni korak. Drugi sat ili brojač kasni jedan korak.</string>
+    <string name="otp_check_next">Vrijedi za sljedeći korak. Drugi sat ili brojač jedan je korak ispred.</string>
+    <string name="otp_check_invalid">Ne vrijedi ni uz odstupanje od jednog koraka. Provjerite tajnu, algoritam, broj znamenki i sat uređaja.</string>
+    <string name="otp_error_base32">„%1$s” nije Base32 znak. Upotrijebite samo slova A-Z i znamenke 2-7.</string>
+    <string name="otp_error_secret_short">Tajna je prekratka. Unesite barem 2 Base32 znaka.</string>
+    <string name="otp_error_uri_malformed" formatted="false">otpauth URI nije ispravno oblikovan. Razmake u oznaci pišite kao %20.</string>
+    <string name="otp_error_uri_scheme">URI mora počinjati s otpauth://.</string>
+    <string name="otp_error_uri_type">Vrsta u URI-ju mora biti totp ili hotp, kao u otpauth://totp/...</string>
+    <string name="otp_error_uri_no_secret">URI nema parametar secret.</string>
+    <string name="otp_error_algorithm">Nepodržani algoritam %1$s. Upotrijebite SHA1, SHA256 ili SHA512.</string>
+    <string name="otp_error_digits">Broj znamenki mora biti 6, 7 ili 8.</string>
+    <string name="otp_error_uri_period">Razdoblje mora biti pozitivan broj sekundi.</string>
+</resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="otp_title">OTP 產生器</string>
+    <string name="otp_description">產生和檢查 TOTP 與 HOTP 驗證碼</string>
+    <string name="otp_keywords">otp, totp, hotp, 2fa, mfa, otpauth, authenticator, 驗證碼, 一次性密碼, 動態密碼, 雙重驗證, 兩步驟驗證, 驗證器</string>
+    <string name="otp_secret">密鑰 (Base32) 或 otpauth URI</string>
+    <string name="otp_generate_secret">產生密鑰</string>
+    <string name="otp_issuer">簽發者</string>
+    <string name="otp_account">帳號</string>
+    <string name="otp_type_totp">TOTP（時間）</string>
+    <string name="otp_type_hotp">HOTP（計數器）</string>
+    <plurals name="otp_digits">
+        <item quantity="other">%1$d 位數</item>
+    </plurals>
+    <string name="otp_counter">計數器</string>
+    <string name="otp_counter_invalid">請輸入 0 或更大的整數。</string>
+    <string name="otp_period">週期（秒）</string>
+    <string name="otp_period_invalid">請輸入 1 到 86400 秒的週期；標準值為 30。</string>
+    <string name="otp_empty">請輸入 Base32 密鑰、貼上 otpauth URI，或產生密鑰。</string>
+    <string name="otp_next_in">%1$d 秒後更換驗證碼</string>
+    <string name="otp_code_current">目前的驗證碼</string>
+    <string name="otp_code_previous">上一個驗證碼</string>
+    <string name="otp_code_next">下一個驗證碼</string>
+    <string name="otp_code_counter">驗證碼（計數器 %1$d）</string>
+    <string name="otp_code_counter_next">下一個驗證碼（計數器 %1$d）</string>
+    <string name="otp_uri">otpauth URI</string>
+    <string name="otp_check">檢查驗證碼</string>
+    <string name="otp_check_current">有效，符合目前的驗證碼。</string>
+    <string name="otp_check_previous">有效，符合上一個驗證碼。另一方的時鐘或計數器慢了一步。</string>
+    <string name="otp_check_next">有效，符合下一個驗證碼。另一方的時鐘或計數器快了一步。</string>
+    <string name="otp_check_invalid">無效，前後一步之內都不符合。請檢查密鑰、演算法、位數和裝置的時鐘。</string>
+    <string name="otp_error_base32">「%1$s」不是 Base32 字元。只能使用字母 A-Z 和數字 2-7。</string>
+    <string name="otp_error_secret_short">密鑰太短。請輸入至少 2 個 Base32 字元。</string>
+    <string name="otp_error_uri_malformed" formatted="false">otpauth URI 格式錯誤。標籤中的空格請寫成 %20。</string>
+    <string name="otp_error_uri_scheme">URI 必須以 otpauth:// 開頭。</string>
+    <string name="otp_error_uri_type">URI 的類型必須是 totp 或 hotp，例如 otpauth://totp/...</string>
+    <string name="otp_error_uri_no_secret">URI 缺少 secret 參數。</string>
+    <string name="otp_error_algorithm">不支援演算法 %1$s。請使用 SHA1、SHA256 或 SHA512。</string>
+    <string name="otp_error_digits">位數必須是 6、7 或 8。</string>
+    <string name="otp_error_uri_period">週期必須是大於 0 的秒數。</string>
+</resources>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="line_tools_title">Zeilen-Tools</string>
+    <string name="line_tools_description">Zeilen sortieren, filtern, deduplizieren, verbinden, korrigieren</string>
+    <string name="line_tools_keywords">zeile, sortieren, duplikate, dedupe, zählen, grep, filtern, verbinden, aufteilen, crlf, uniq, mischen, shuffle</string>
+    <string name="line_tools_operation">Operation</string>
+    <string name="line_tools_op_sort">Sortieren A–Z</string>
+    <string name="line_tools_op_sort_desc">Sortieren Z–A</string>
+    <string name="line_tools_op_natural">Natürlich sortieren</string>
+    <string name="line_tools_op_sort_ignore_case">Sortieren, Groß-/Kleinschreibung ignorieren</string>
+    <string name="line_tools_op_sort_length">Nach Länge sortieren</string>
+    <string name="line_tools_op_reverse">Reihenfolge umkehren</string>
+    <string name="line_tools_op_shuffle">Mischen</string>
+    <string name="line_tools_op_dedupe">Duplikate entfernen</string>
+    <string name="line_tools_op_dedupe_ignore_case">Duplikate entfernen, Groß-/Kleinschreibung ignorieren</string>
+    <string name="line_tools_op_duplicates">Nur Duplikate behalten</string>
+    <string name="line_tools_op_count_each">Vorkommen zählen</string>
+    <string name="line_tools_op_filter">Zeilen filtern (grep)</string>
+    <string name="line_tools_op_join">Zeilen zu einer Liste verbinden</string>
+    <string name="line_tools_op_split">In Zeilen aufteilen</string>
+    <string name="line_tools_op_remove_blank">Leerzeilen entfernen</string>
+    <string name="line_tools_op_trim">Zeilenränder kürzen</string>
+    <string name="line_tools_op_trim_end">Leerraum am Zeilenende entfernen</string>
+    <string name="line_tools_op_number">Zeilen nummerieren</string>
+    <string name="line_tools_op_unnumber">Zeilennummern entfernen</string>
+    <string name="line_tools_op_tabs_to_spaces">Tabs in Leerzeichen umwandeln</string>
+    <string name="line_tools_op_spaces_to_tabs">Führende Leerzeichen in Tabs umwandeln</string>
+    <string name="line_tools_op_to_lf">Zeilenenden in LF umwandeln</string>
+    <string name="line_tools_op_to_crlf">Zeilenenden in CRLF umwandeln</string>
+    <string name="line_tools_op_remove_bom">BOM entfernen</string>
+    <string name="line_tools_pattern_regex">Regulärer Ausdruck</string>
+    <string name="line_tools_pattern_text">Suchtext</string>
+    <string name="line_tools_invert">Umkehren</string>
+    <string name="line_tools_shuffle_again">Erneut mischen</string>
+    <string name="line_tools_separator">Trennzeichen</string>
+    <string name="line_tools_wrap">Klammern</string>
+    <string name="line_tools_wrap_none">Keine</string>
+    <string name="line_tools_quote">Anführungszeichen</string>
+    <string name="line_tools_quote_none">Keine</string>
+    <string name="line_tools_quote_single">\'a\' (\' darin verdoppelt)</string>
+    <string name="line_tools_quote_double">\"a\" (\\\" darin)</string>
+    <string name="line_tools_delimiter">Trennzeichen</string>
+    <string name="line_tools_delimiter_hint">Leer lassen, um an Leerraum aufzuteilen</string>
+    <string name="line_tools_tab_width">Tabulatorbreite</string>
+    <string name="line_tools_output_title">Ausgabe, %1$s</string>
+    <string name="line_tools_output_title_ending">Ausgabe, %1$s, %2$s</string>
+    <plurals name="line_tools_lines">
+        <item quantity="one">%1$d Zeile</item>
+        <item quantity="other">%1$d Zeilen</item>
+    </plurals>
+    <plurals name="line_tools_lines_of">
+        <item quantity="one">%1$d von %2$d Zeile</item>
+        <item quantity="other">%1$d von %2$d Zeilen</item>
+    </plurals>
+    <string name="line_tools_mixed_endings">Gemischte Zeilenenden</string>
+    <string name="line_tools_ending_and_bom">%1$s, BOM</string>
+    <string name="line_tools_error_regex">Ungültige Regex: %1$s. Sonderzeichen wie ( [ . * mit \\ escapen.</string>
+    <string name="line_tools_error_unclosed_class">] zum Schließen der Zeichenklasse fehlt</string>
+    <string name="line_tools_error_too_large">Das Ergebnis ist zu groß für den Arbeitsspeicher dieses Geräts.</string>
+</resources>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idgen_title">Generador d\'ID i tokens</string>
+    <string name="idgen_description">ULID, NanoID, Snowflake, KSUID, tokens</string>
+    <string name="idgen_keywords">ulid, nanoid, snowflake, ksuid, objectid, token, secret, clau d\'api, api key, identificador, inspeccionar, descodificar</string>
+    <string name="idgen_tab_inspect">Inspecciona</string>
+    <string name="idgen_field_id">ID</string>
+    <string name="idgen_type">Tipus</string>
+    <string name="idgen_kind_token">Token aleatori</string>
+    <string name="idgen_alphabet">Alfabet</string>
+    <string name="idgen_alphabet_url">Apte per a URL</string>
+    <string name="idgen_alphabet_alphanumeric">Alfanumèric</string>
+    <string name="idgen_hex">Hex</string>
+    <string name="idgen_alphabet_numbers">Numèric</string>
+    <string name="idgen_alphabet_custom">Personalitzat</string>
+    <string name="idgen_custom_alphabet">Alfabet personalitzat</string>
+    <string name="idgen_error_alphabet">L\'alfabet personalitzat necessita almenys 2 caràcters diferents. Els espais i els emojis no compten.</string>
+    <string name="idgen_size">Mida</string>
+    <string name="idgen_epoch">Època</string>
+    <string name="idgen_machine_id">ID de màquina (0–1023)</string>
+    <string name="idgen_error_machine">L\'ID de màquina ha de ser un nombre enter del 0 al 1023.</string>
+    <string name="idgen_bytes">Bytes</string>
+    <string name="idgen_encoding">Codificació</string>
+    <string name="idgen_prefix">Prefix, p. ex. sk_live_</string>
+    <plurals name="idgen_entropy">
+        <item quantity="one">%1$d bit d\'entropia.</item>
+        <item quantity="many">%1$d de bits d\'entropia.</item>
+        <item quantity="other">%1$d bits d\'entropia.</item>
+    </plurals>
+    <plurals name="idgen_collision">
+        <item quantity="one">Nombre aproximat d\'ID per a una probabilitat de col·lisió de l\'1 %%: %1$s.</item>
+        <item quantity="many">Nombre aproximat d\'ID per a una probabilitat de col·lisió de l\'1 %%: %1$s.</item>
+        <item quantity="other">Nombre aproximat d\'ID per a una probabilitat de col·lisió de l\'1 %%: %1$s.</item>
+    </plurals>
+    <string name="idgen_million">%1$.1f milions</string>
+    <string name="idgen_billion">%1$.1f mil milions</string>
+    <string name="idgen_trillion">%1$.1f bilions</string>
+</resources>

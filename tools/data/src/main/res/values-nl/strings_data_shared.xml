@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="data_json_input">JSON-invoer</string>
+    <plurals name="data_indent_spaces">
+        <item quantity="one">%1$d spatie</item>
+        <item quantity="other">%1$d spaties</item>
+    </plurals>
+    <string name="data_minify">Verkleinen</string>
+    <string name="data_error_parse">Kan de invoer niet parsen. %1$s</string>
+    <string name="data_error_position">Regel %1$d, kolom %2$d: %3$s</string>
+    <string name="data_error_too_deep">Het document is te diep genest.</string>
+    <string name="data_error_out_of_memory">Het resultaat is te groot voor het geheugen van dit apparaat.</string>
+</resources>

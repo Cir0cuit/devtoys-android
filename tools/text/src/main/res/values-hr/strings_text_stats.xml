@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_stats_title">Statistika teksta</string>
+    <string name="text_stats_description">Brojanje znakova, riječi, redaka i bajtova</string>
+    <string name="text_stats_keywords">broji, brojač, analiza, duljina, riječi, znakovi, bajtovi, grafemi, redci, count</string>
+    <string name="text_stats_chars">Znakovi (UTF-16 jedinice)</string>
+    <string name="text_stats_code_points">Kodne točke</string>
+    <string name="text_stats_graphemes">Grafemi (vidljivi znakovi)</string>
+    <string name="text_stats_words">Riječi</string>
+    <string name="text_stats_sentences">Rečenice</string>
+    <string name="text_stats_lines">Redci</string>
+    <plurals name="text_stats_lines_value">
+        <item quantity="one">%1$d (%2$d neprazan)</item>
+        <item quantity="few">%1$d (%2$d neprazna)</item>
+        <item quantity="other">%1$d (%2$d nepraznih)</item>
+    </plurals>
+    <string name="text_stats_longest_line">Najdulji redak</string>
+    <plurals name="text_stats_longest_line_value">
+        <item quantity="one">%1$d znak</item>
+        <item quantity="few">%1$d znaka</item>
+        <item quantity="other">%1$d znakova</item>
+    </plurals>
+    <string name="text_stats_line_endings">Završeci redaka</string>
+    <string name="text_stats_line_endings_none">Nema</string>
+    <string name="text_stats_line_endings_mixed">Miješano (%1$s)</string>
+    <string name="text_stats_bytes">Bajtovi</string>
+    <string name="text_stats_latin1_not_encodable">Latin-1: nije moguće kodirati</string>
+    <string name="text_stats_reading_time">Vrijeme čitanja</string>
+    <string name="text_stats_under_one_minute">manje od 1 min</string>
+    <plurals name="text_stats_minutes">
+        <item quantity="one">%1$d min</item>
+        <item quantity="few">%1$d min</item>
+        <item quantity="other">%1$d min</item>
+    </plurals>
+    <string name="text_stats_top_words">Najčešće riječi</string>
+</resources>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="regex_title">Regex-tester</string>
+    <string name="regex_description">Tekst testen, vervangen en splitsen met een regex</string>
+    <string name="regex_keywords">reguliere expressie, regular expression, regexp, testen, vervangen, splitsen, patroon, pattern</string>
+    <string name="regex_pattern">Patroon</string>
+    <string name="regex_engine_note">Regex-engine van Java. Lookbehind en possessive quantifiers wijken af van JS en PCRE.</string>
+    <string name="regex_copy_as">Kopiëren als</string>
+    <string name="regex_sample_text">Voorbeeldtekst</string>
+    <string name="regex_replacement">Vervangen door ($1, ${naam}, \\$)</string>
+    <string name="regex_flag_ignore_case">Hoofdletterongevoelig</string>
+    <string name="regex_flag_multiline">Multiline</string>
+    <string name="regex_flag_dot_all">Dot all</string>
+    <string name="regex_flag_comments">Commentaar</string>
+    <string name="regex_flag_literal">Letterlijk</string>
+    <string name="regex_flag_unix_lines">Unix-regeleinden</string>
+    <string name="regex_mode_match">Zoeken</string>
+    <string name="regex_mode_replace">Vervangen</string>
+    <string name="regex_mode_split">Splitsen</string>
+    <string name="regex_matches">Matches</string>
+    <string name="regex_result">Resultaat</string>
+    <string name="regex_parts">Onderdelen</string>
+    <string name="regex_highlighted">Gemarkeerd</string>
+    <string name="regex_no_matches">Geen matches</string>
+    <string name="regex_match_line">Match %1$d (%2$d-%3$d): %4$s</string>
+    <string name="regex_group_line">Groep %1$s (%2$d-%3$d): %4$s</string>
+    <string name="regex_group_line_null">Groep %1$s: null</string>
+    <plurals name="regex_matches_truncated">
+        <item quantity="one">… (afgekapt na %1$d match)</item>
+        <item quantity="other">… (afgekapt na %1$d matches)</item>
+    </plurals>
+    <plurals name="regex_parts_truncated">
+        <item quantity="one">… (afgekapt na %1$d onderdeel)</item>
+        <item quantity="other">… (afgekapt na %1$d onderdelen)</item>
+    </plurals>
+    <string name="regex_error">Fout: %1$s</string>
+    <string name="regex_error_group">Fout: %1$s. Gebruik $1 tot en met $n voor groepen in het patroon, of \\$ voor een letterlijk dollarteken.</string>
+    <string name="regex_slow">Nog aan het zoeken. Mogelijk veroorzaakt het patroon veel backtracking; vereenvoudig geneste herhalingen zoals (a+)+.</string>
+    <plurals name="regex_too_many_running">
+        <item quantity="one">%1$d eerder patroon wordt nog uitgevoerd en kan niet worden gestopt. Sluit de app in de lijst met recente apps en open de app opnieuw.</item>
+        <item quantity="other">%1$d eerdere patronen worden nog uitgevoerd en kunnen niet worden gestopt. Sluit de app in de lijst met recente apps en open de app opnieuw.</item>
+    </plurals>
+</resources>

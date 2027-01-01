@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gzip_description">Συμπίεση και αποσυμπίεση GZip, Zlib, Deflate</string>
+    <string name="gzip_keywords">zlib, inflate, συμπίεση, αποσυμπίεση, compress, decompress, gz</string>
+    <string name="gzip_mode_compress">Συμπίεση</string>
+    <string name="gzip_mode_decompress">Αποσυμπίεση</string>
+    <string name="gzip_encoding_hex">Hex</string>
+    <string name="gzip_input_compress">Κείμενο για συμπίεση</string>
+    <string name="gzip_input_decompress">Base64 ή hex για αποσυμπίεση</string>
+    <string name="gzip_close_file">Κλείσιμο αρχείου</string>
+    <string name="gzip_summary">%1$s · %2$s → %3$s</string>
+    <string name="gzip_summary_ratio">%1$s · %2$s → %3$s (%4$d%%)</string>
+    <string name="gzip_output_decompressed">Αποσυμπιεσμένο</string>
+    <string name="gzip_output_hex">Συμπιεσμένο (hex)</string>
+    <string name="gzip_output_base64">Συμπιεσμένο (Base64)</string>
+    <string name="gzip_too_large_to_show">Πολύ μεγάλο για να εμφανιστεί εδώ. Αποθηκεύστε το ως αρχείο.</string>
+    <string name="gzip_error_invalid">Τα δεδομένα δεν είναι έγκυρα %1$s ή δεν είναι πλήρη. Ελέγξτε ότι αντιγράφηκε ολόκληρη η είσοδος.</string>
+    <string name="gzip_error_output_too_large">Τα αποσυμπιεσμένα δεδομένα είναι μεγαλύτερα από %1$s.</string>
+    <string name="gzip_error_file_too_large">Αυτό το αρχείο είναι μεγαλύτερο από %1$s.</string>
+    <string name="gzip_error_file_open">Δεν ήταν δυνατό το άνοιγμα του αρχείου.</string>
+</resources>

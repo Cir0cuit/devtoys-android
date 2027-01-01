@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="contrast_title">대비 검사기</string>
+    <string name="contrast_description">두 색상의 WCAG 대비 검사</string>
+    <string name="contrast_keywords">contrast, wcag, accessibility, a11y, color, color blindness, 명도 대비, 접근성, 색상, 색각 이상, 색맹</string>
+    <string name="contrast_text_color">텍스트 색상</string>
+    <string name="contrast_background">배경</string>
+    <string name="contrast_swap">텍스트 색상과 배경 색상 바꾸기</string>
+    <string name="contrast_fix_aa">AA에 맞추기</string>
+    <string name="contrast_fix_aaa">AAA에 맞추기</string>
+    <string name="contrast_soften">대비 낮추기</string>
+    <string name="contrast_fix_impossible">이 배경에서는 텍스트 색상의 명암을 바꿔도 %1$s에 도달할 수 없습니다. 더 밝거나 더 어두운 배경을 선택하세요.</string>
+    <string name="contrast_sample_large">큰 텍스트, 24 px 또는 19 px 굵게</string>
+    <string name="contrast_sample_normal">일반 본문 텍스트는 이렇게 보입니다.</string>
+    <string name="contrast_check_aa_normal">AA 일반 텍스트</string>
+    <string name="contrast_check_aa_large">AA 큰 텍스트</string>
+    <string name="contrast_check_aaa_normal">AAA 일반 텍스트</string>
+    <string name="contrast_check_aaa_large">AAA 큰 텍스트</string>
+    <string name="contrast_check_ui">UI 구성 요소 및 그래픽</string>
+    <string name="contrast_check_comfort">편안한 읽기</string>
+    <string name="contrast_needs">%1$s 이상 필요</string>
+    <string name="contrast_comfort_limit">%1$s 이하</string>
+    <string name="contrast_comfort_glare">대비가 매우 높으면 눈이 부십니다. “대비 낮추기”를 탭하세요</string>
+    <string name="contrast_pass">통과</string>
+    <string name="contrast_fail">미달</string>
+    <string name="contrast_too_high">너무 높음</string>
+    <string name="contrast_vision_simulation">색각 시뮬레이션</string>
+    <string name="contrast_vision_protanopia">제1색맹(적색맹)</string>
+    <string name="contrast_vision_deuteranopia">제2색맹(녹색맹)</string>
+    <string name="contrast_vision_tritanopia">제3색맹(청색맹)</string>
+</resources>

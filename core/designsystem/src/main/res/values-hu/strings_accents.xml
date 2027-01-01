@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accent_dynamic">Dinamikus</string>
+    <string name="accent_blue">Kék</string>
+    <string name="accent_violet">Lila</string>
+    <string name="accent_green">Zöld</string>
+    <string name="accent_orange">Narancssárga</string>
+    <string name="accent_red">Piros</string>
+    <string name="accent_yellow">Sárga</string>
+    <string name="accent_teal">Kékeszöld</string>
+    <string name="accent_pink">Rózsaszín</string>
+    <string name="accent_cyan">Cián</string>
+    <string name="accent_indigo">Indigókék</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rot13_title">ROT13 / klasszikus titkosírások</string>
+    <string name="rot13_description">ROT13, Caesar, Vigenère, XOR és mások</string>
+    <string name="rot13_keywords">rot13, cipher, caesar, rot47, atbash, vigenere, xor, ctf, titkosítás, rejtjel, cézár</string>
+    <string name="rot13_cipher">Titkosírás</string>
+    <string name="rot13_cipher_caesar">Caesar / ROT-N</string>
+    <string name="rot13_cipher_rot18">ROT18 (betűk + számjegyek)</string>
+    <string name="rot13_cipher_atbash">Atbash</string>
+    <string name="rot13_cipher_vigenere">Vigenère</string>
+    <string name="rot13_cipher_xor">XOR (ismétlődő kulcs)</string>
+    <string name="rot13_input_text">Szöveg</string>
+    <string name="rot13_input_hex">Visszafejtendő hex</string>
+    <string name="rot13_shift">Eltolás</string>
+    <string name="rot13_show_all_shifts">Összes eltolás megjelenítése</string>
+    <string name="rot13_key">Kulcs</string>
+    <string name="rot13_encrypt">Titkosítás</string>
+    <string name="rot13_decrypt">Visszafejtés</string>
+    <string name="rot13_error_key_letters">Adjon meg olyan kulcsot, amelyben A-Z betűk vannak.</string>
+    <string name="rot13_error_key_empty">Adja meg az XOR művelet kulcsát.</string>
+    <string name="rot13_output_encrypted_hex">Titkosított (hex)</string>
+    <string name="rot13_output_decrypted">Visszafejtett</string>
+    <string name="rot13_output_result">Eredmény</string>
+    <string name="rot13_all_shifts">Összes eltolás, elöl az angolhoz leginkább hasonlók</string>
+    <string name="rot13_shifts_shortened">Az első %1$,d karakter látható. Egy sor másolásakor a teljes szöveg kerül a vágólapra.</string>
+</resources>

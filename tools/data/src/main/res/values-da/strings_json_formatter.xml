@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_formatter_title">JSON-formatering</string>
+    <string name="json_formatter_description">Formatér, validér og escape JSON</string>
+    <string name="json_formatter_keywords">json, format, formatter, minify, validate, escape, stringify, tree, sort, formatere, minificere, validere, træ, sortere</string>
+    <string name="json_formatter_mode_format">Formatér</string>
+    <string name="json_formatter_mode_escape">Escape</string>
+    <string name="json_formatter_mode_unescape">Unescape</string>
+    <string name="json_formatter_text_input">Tekstinput</string>
+    <string name="json_formatter_lenient">Tolerant</string>
+    <string name="json_formatter_tree_view">Trævisning</string>
+    <string name="json_formatter_error_string">Ikke en gyldig JSON-streng. %1$s</string>
+    <string name="json_formatter_error_try_lenient">%1$s Ret fejlen der, eller slå “Tolerant” til for at tillade kommentarer, enkelte anførselstegn, nøgler uden anførselstegn og afsluttende kommaer.</string>
+</resources>

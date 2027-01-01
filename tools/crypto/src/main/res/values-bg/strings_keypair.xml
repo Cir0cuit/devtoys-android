@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keypair_title">Генератор на двойки ключове</string>
+    <string name="keypair_description">Генериране на RSA и EC ключове: PEM, SSH, JWK</string>
+    <string name="keypair_keywords">rsa, ec, ecdsa, ssh, pem, jwk, public key, private key, openssh, публичен ключ, частен ключ, чифт ключове</string>
+    <string name="keypair_type">Тип на ключа</string>
+    <string name="keypair_ssh_comment">SSH коментар (по избор)</string>
+    <string name="keypair_generate">Генериране</string>
+    <string name="keypair_generating">Генериране… RSA 4096 може да отнеме няколко секунди.</string>
+    <string name="keypair_error">Ключът не може да се генерира (%1$s). Опитайте с друг тип ключ.</string>
+    <string name="keypair_ssh_public">Публичен ключ за OpenSSH</string>
+    <string name="keypair_ssh_fingerprint">SSH отпечатък</string>
+    <string name="keypair_public_pem">Публичен ключ (SPKI PEM)</string>
+    <string name="keypair_private_pem">Частен ключ (PKCS#8 PEM)</string>
+    <string name="keypair_public_jwk">Публичен JWK</string>
+    <string name="keypair_private_jwk">Частен JWK</string>
+    <string name="keypair_save_public">Запазване на публичния ключ</string>
+    <string name="keypair_save_private">Запазване на частния ключ</string>
+</resources>

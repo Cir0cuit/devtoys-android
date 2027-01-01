@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_field">Color</string>
+    <string name="color_paste">Enganxa a «%1$s»</string>
+    <string name="color_paste_none">No hi ha cap color al porta-retalls. Copia un codi hex, rgb(), hsl() o el nom d\'un color.</string>
+    <string name="color_error_invalid">No és un color. Usa #RRGGBB, rgb(), hsl(), hsv(), lab(), oklch() o el nom d\'un color CSS.</string>
+    <string name="color_red">Vermell</string>
+    <string name="color_green">Verd</string>
+    <string name="color_blue">Blau</string>
+    <string name="color_alpha">Alfa</string>
+    <string name="color_channel_value">Valor: %1$s</string>
+    <string name="color_image_remove">Elimina la imatge</string>
+    <string name="color_image_open_failed">No s\'ha pogut obrir la imatge. Tria una imatge JPEG, PNG o WebP.</string>
+    <string name="color_swatch_light_vibrant">Viu clar</string>
+    <string name="color_swatch_vibrant">Viu</string>
+    <string name="color_swatch_dark_vibrant">Viu fosc</string>
+    <string name="color_swatch_light_muted">Apagat clar</string>
+    <string name="color_swatch_muted">Apagat</string>
+    <string name="color_swatch_dark_muted">Apagat fosc</string>
+</resources>

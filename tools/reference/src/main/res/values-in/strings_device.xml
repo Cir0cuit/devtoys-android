@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_title">Informasi perangkat</string>
+    <string name="device_description">Lihat OS, layar, ABI, memori, dan locale</string>
+    <string name="device_keywords">device, phone, ponsel, hp, android, api, sdk, screen, dpi, abi, memory, ram, locale, user agent, build</string>
+    <string name="device_copy_markdown">Salin Markdown</string>
+    <string name="device_section_device">Perangkat</string>
+    <string name="device_section_screen">Layar</string>
+    <string name="device_section_memory">Memori</string>
+    <string name="device_section_locale">Locale dan waktu</string>
+    <string name="device_manufacturer">Produsen</string>
+    <string name="device_model">Model</string>
+    <string name="device_brand">Merek</string>
+    <string name="device_codename">Nama kode</string>
+    <string name="device_product">Produk</string>
+    <string name="device_hardware">Hardware</string>
+    <string name="device_soc">SoC</string>
+    <string name="device_abis">ABI yang didukung</string>
+    <string name="device_android_version">Versi Android</string>
+    <string name="device_api_level">Level API</string>
+    <string name="device_security_patch">Patch keamanan</string>
+    <string name="device_build">Nomor build</string>
+    <string name="device_fingerprint">Fingerprint build</string>
+    <string name="device_kernel">Kernel</string>
+    <string name="device_unknown">Tidak diketahui</string>
+    <string name="device_resolution">Resolusi</string>
+    <string name="device_app_window">Jendela aplikasi</string>
+    <string name="device_density">Kepadatan piksel</string>
+    <string name="device_refresh_rate">Kecepatan refresh</string>
+    <string name="device_font_scale">Skala font</string>
+    <string name="device_refresh_rate_value">%1$s Hz (maks. %2$s Hz)</string>
+    <string name="device_ram_total">Total RAM</string>
+    <string name="device_ram_available">RAM tersedia</string>
+    <string name="device_heap_limit">Batas heap aplikasi</string>
+    <string name="device_locale">Locale</string>
+    <string name="device_languages">Bahasa pilihan</string>
+    <string name="device_time_zone">Zona waktu</string>
+    <string name="device_user_agent">User agent</string>
+    <string name="device_loading">Memuat…</string>
+    <string name="device_not_available">Tidak tersedia</string>
+</resources>

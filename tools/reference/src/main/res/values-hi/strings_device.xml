@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_title">डिवाइस की जानकारी</string>
+    <string name="device_description">OS, स्क्रीन, ABI, मेमोरी और लोकेल देखें</string>
+    <string name="device_keywords">device, phone, android, api, sdk, screen, dpi, abi, memory, locale, user agent, build, फ़ोन, स्क्रीन, मेमोरी, लोकेल</string>
+    <string name="device_copy_markdown">Markdown कॉपी करें</string>
+    <string name="device_section_device">डिवाइस</string>
+    <string name="device_section_screen">स्क्रीन</string>
+    <string name="device_section_memory">मेमोरी</string>
+    <string name="device_section_locale">लोकेल और समय</string>
+    <string name="device_manufacturer">निर्माता</string>
+    <string name="device_model">मॉडल</string>
+    <string name="device_brand">ब्रैंड</string>
+    <string name="device_codename">डिवाइस कोडनेम</string>
+    <string name="device_product">प्रॉडक्ट</string>
+    <string name="device_hardware">हार्डवेयर</string>
+    <string name="device_soc">SoC</string>
+    <string name="device_abis">समर्थित ABI</string>
+    <string name="device_android_version">Android वर्शन</string>
+    <string name="device_api_level">API लेवल</string>
+    <string name="device_security_patch">सुरक्षा पैच</string>
+    <string name="device_build">बिल्ड नंबर</string>
+    <string name="device_fingerprint">फ़िंगरप्रिंट</string>
+    <string name="device_kernel">कर्नेल</string>
+    <string name="device_unknown">अज्ञात</string>
+    <string name="device_resolution">रिज़ॉल्यूशन</string>
+    <string name="device_app_window">ऐप विंडो</string>
+    <string name="device_density">डेंसिटी</string>
+    <string name="device_refresh_rate">रीफ़्रेश रेट</string>
+    <string name="device_font_scale">फ़ॉन्ट स्केल</string>
+    <string name="device_refresh_rate_value">%1$s Hz (अधिकतम %2$s Hz)</string>
+    <string name="device_ram_total">कुल RAM</string>
+    <string name="device_ram_available">उपलब्ध RAM</string>
+    <string name="device_heap_limit">ऐप की हीप सीमा</string>
+    <string name="device_locale">लोकेल</string>
+    <string name="device_languages">पसंदीदा भाषाएं</string>
+    <string name="device_time_zone">टाइम ज़ोन</string>
+    <string name="device_user_agent">यूज़र एजेंट</string>
+    <string name="device_loading">लोड हो रहा है…</string>
+    <string name="device_not_available">उपलब्ध नहीं</string>
+</resources>

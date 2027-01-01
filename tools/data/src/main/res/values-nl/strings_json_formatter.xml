@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_formatter_title">JSON-formatter</string>
+    <string name="json_formatter_description">JSON opmaken, valideren en escapen</string>
+    <string name="json_formatter_keywords">json, format, opmaken, minify, verkleinen, valideren, controleren, escape, stringify, boom, tree, sorteren</string>
+    <string name="json_formatter_mode_format">Opmaken</string>
+    <string name="json_formatter_mode_escape">Escapen</string>
+    <string name="json_formatter_mode_unescape">Unescapen</string>
+    <string name="json_formatter_text_input">Tekstinvoer</string>
+    <string name="json_formatter_lenient">Soepel</string>
+    <string name="json_formatter_tree_view">Boomweergave</string>
+    <string name="json_formatter_error_string">Geen geldige JSON-string. %1$s</string>
+    <string name="json_formatter_error_try_lenient">%1$s Herstel de fout daar of zet “Soepel” aan om commentaar, enkele aanhalingstekens, sleutels zonder aanhalingstekens en komma\'s aan het einde toe te staan.</string>
+</resources>

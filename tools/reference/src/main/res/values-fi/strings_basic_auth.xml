@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="basic_auth_title">Basic Auth -otsake</string>
+    <string name="basic_auth_description">Luo ja dekoodaa HTTP Basic Auth -otsakkeita</string>
+    <string name="basic_auth_keywords">basic, auth, authorization, header, http, base64, tunnistetiedot, todennus, käyttäjätunnus, salasana, curl</string>
+    <string name="basic_auth_input">Authorization-otsake tai token</string>
+    <string name="basic_auth_username">Käyttäjätunnus</string>
+    <string name="basic_auth_password">Salasana</string>
+    <string name="basic_auth_password_show">Näytä salasana</string>
+    <string name="basic_auth_password_hide">Piilota salasana</string>
+    <string name="basic_auth_header">Otsake</string>
+    <string name="basic_auth_value">Arvo</string>
+    <string name="basic_auth_error_user_colon">Käyttäjätunnuksessa ei voi olla kaksoispistettä (:). Poista se. Vain salasanassa saa olla kaksoispiste.</string>
+    <string name="basic_auth_error_not_base64">Syöte ei ole kelvollista Base64-dataa. Liitä koko otsake tai sanan ”Basic” jälkeinen arvo.</string>
+    <string name="basic_auth_error_no_colon">Dekoodatussa tekstissä ei ole kaksoispistettä, joten se ei ole muotoa käyttäjä:salasana. Tarkista, että liitit Basic Auth -arvon.</string>
+</resources>

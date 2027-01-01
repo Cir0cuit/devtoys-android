@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_shared_text">Tekst</string>
+    <string name="text_shared_regex">Regex</string>
+    <string name="text_shared_ignore_case">Ignorer A/a</string>
+    <string name="text_shared_use_result">Bruk resultatet som inndata</string>
+    <string name="text_shared_regex_slow">Søket tok over 2 s. Bruk et mer spesifikt mønster eller en kortere tekst.</string>
+    <string name="text_shared_regex_too_deep">Mønsteret krever for mye minne på denne teksten. Forenkle gjentatte grupper eller kort ned teksten.</string>
+    <string name="text_shared_regex_stuck">Tidligere mønstre kjører fortsatt. Lukk appen helt og åpne den igjen for å bruke regex.</string>
+</resources>

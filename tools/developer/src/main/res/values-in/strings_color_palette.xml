@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_palette_title">Generator palet warna</string>
+    <string name="color_palette_description">Buat skema warna serasi dari satu warna</string>
+    <string name="color_palette_keywords">color, palette, hex, rgb, scheme, skema, tailwind, shades, tints, gradasi, image, gambar</string>
+    <string name="color_palette_pick_image">Palet dari gambar</string>
+    <string name="color_palette_hint">Ketuk contoh warna untuk menyalinnya. Tekan lama untuk menjadikannya warna dasar.</string>
+    <string name="color_palette_use_as_base">Jadikan %1$s warna dasar</string>
+    <string name="color_palette_from_image">Dari gambar</string>
+    <string name="color_palette_complementary">Komplementer</string>
+    <string name="color_palette_analogous">Analogus</string>
+    <string name="color_palette_triadic">Triadik</string>
+    <string name="color_palette_monochromatic">Monokromatik</string>
+    <string name="color_palette_tints_and_shades">Versi lebih terang dan lebih gelap</string>
+    <string name="color_palette_export_as">Ekspor sebagai</string>
+    <string name="color_palette_share_scale">Bagikan skala</string>
+    <string name="color_palette_scale">Skala</string>
+    <string name="color_palette_export_css">Variabel CSS</string>
+    <string name="color_palette_export_tailwind">Konfigurasi Tailwind</string>
+    <string name="color_palette_export_json">Design token (JSON)</string>
+</resources>

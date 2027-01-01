@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keypair_title">Generator de perechi de chei</string>
+    <string name="keypair_description">Generează chei RSA și EC ca PEM, SSH sau JWK</string>
+    <string name="keypair_keywords">rsa, ec, ecdsa, ssh, pem, jwk, cheie publică, cheie privată, public key, private key, openssh, criptografie</string>
+    <string name="keypair_type">Tipul cheii</string>
+    <string name="keypair_ssh_comment">Comentariu SSH (opțional)</string>
+    <string name="keypair_generate">Generează</string>
+    <string name="keypair_generating">Se generează… RSA 4096 poate dura câteva secunde.</string>
+    <string name="keypair_error">Cheia nu a putut fi generată (%1$s). Încearcă alt tip de cheie.</string>
+    <string name="keypair_ssh_public">Cheie publică OpenSSH</string>
+    <string name="keypair_ssh_fingerprint">Amprentă SSH</string>
+    <string name="keypair_public_pem">Cheie publică (SPKI PEM)</string>
+    <string name="keypair_private_pem">Cheie privată (PKCS#8 PEM)</string>
+    <string name="keypair_public_jwk">JWK public</string>
+    <string name="keypair_private_jwk">JWK privat</string>
+    <string name="keypair_save_public">Salvează cheia publică</string>
+    <string name="keypair_save_private">Salvează cheia privată</string>
+</resources>

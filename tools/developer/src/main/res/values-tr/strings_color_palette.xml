@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_palette_title">Renk paleti oluşturucu</string>
+    <string name="color_palette_description">Tek bir renkten uyumlu renk şemaları oluşturun</string>
+    <string name="color_palette_keywords">color, palette, hex, rgb, şema, tailwind, ton, tonlar, açık ton, koyu ton, resim</string>
+    <string name="color_palette_pick_image">Resimden palet</string>
+    <string name="color_palette_hint">Kopyalamak için bir renk örneğine dokunun. Temel renk yapmak için uzun basın.</string>
+    <string name="color_palette_use_as_base">%1$s kodunu temel renk yap</string>
+    <string name="color_palette_from_image">Resimden</string>
+    <string name="color_palette_complementary">Tamamlayıcı</string>
+    <string name="color_palette_analogous">Analog</string>
+    <string name="color_palette_triadic">Üçlü</string>
+    <string name="color_palette_monochromatic">Tek renkli</string>
+    <string name="color_palette_tints_and_shades">Açık ve koyu tonlar</string>
+    <string name="color_palette_export_as">Dışa aktarma biçimi</string>
+    <string name="color_palette_share_scale">Skalayı paylaş</string>
+    <string name="color_palette_scale">Skala</string>
+    <string name="color_palette_export_css">CSS değişkenleri</string>
+    <string name="color_palette_export_tailwind">Tailwind yapılandırması</string>
+    <string name="color_palette_export_json">Design token\'lar (JSON)</string>
+</resources>

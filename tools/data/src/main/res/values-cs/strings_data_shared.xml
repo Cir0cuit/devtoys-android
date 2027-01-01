@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="data_json_input">Vstup JSON</string>
+    <plurals name="data_indent_spaces">
+        <item quantity="one">%1$d mezera</item>
+        <item quantity="few">%1$d mezery</item>
+        <item quantity="many">%1$d mezery</item>
+        <item quantity="other">%1$d mezer</item>
+    </plurals>
+    <string name="data_minify">Minifikovat</string>
+    <string name="data_error_parse">Vstup se nepodařilo načíst. %1$s</string>
+    <string name="data_error_position">Řádek %1$d, sloupec %2$d: %3$s</string>
+    <string name="data_error_too_deep">Dokument má příliš mnoho úrovní vnoření.</string>
+    <string name="data_error_out_of_memory">Výsledek je příliš velký pro paměť tohoto zařízení.</string>
+</resources>

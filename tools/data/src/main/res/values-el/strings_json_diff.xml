@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_diff_title">Σύγκριση JSON</string>
+    <string name="json_diff_description">Σύγκριση δύο εγγράφων JSON βάσει δομής</string>
+    <string name="json_diff_keywords">diff, compare, διαφορές, διαφορά, αλλαγές, json diff</string>
+    <string name="json_diff_original">Αρχικό JSON</string>
+    <string name="json_diff_changed">Αλλαγμένο JSON</string>
+    <string name="json_diff_ignore_order">Αγνόηση σειράς στους πίνακες</string>
+    <string name="json_diff_no_differences">Καμία διαφορά</string>
+    <string name="json_diff_equal">Τα έγγραφα είναι ίδια.</string>
+    <plurals name="json_diff_added">
+        <item quantity="one">%1$d προστέθηκε</item>
+        <item quantity="other">%1$d προστέθηκαν</item>
+    </plurals>
+    <plurals name="json_diff_removed">
+        <item quantity="one">%1$d αφαιρέθηκε</item>
+        <item quantity="other">%1$d αφαιρέθηκαν</item>
+    </plurals>
+    <plurals name="json_diff_modified">
+        <item quantity="one">%1$d άλλαξε</item>
+        <item quantity="other">%1$d άλλαξαν</item>
+    </plurals>
+    <string name="json_diff_summary_two">%1$s, %2$s</string>
+    <string name="json_diff_summary_three">%1$s, %2$s, %3$s</string>
+    <string name="json_diff_about_original">Αρχικό JSON: %1$s</string>
+    <string name="json_diff_about_changed">Αλλαγμένο JSON: %1$s</string>
+    <string name="json_diff_error_original">Αρχικό JSON, γραμμή %1$d, στήλη %2$d: %3$s.</string>
+    <string name="json_diff_error_changed">Αλλαγμένο JSON, γραμμή %1$d, στήλη %2$d: %3$s.</string>
+</resources>

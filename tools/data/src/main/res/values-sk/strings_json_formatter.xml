@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_formatter_title">Formátovač JSON</string>
+    <string name="json_formatter_description">Formátovanie, kontrola a escapovanie JSON</string>
+    <string name="json_formatter_keywords">json, format, formátovať, minify, minifikovať, validate, overiť, escape, stringify, strom, zoradiť, odsadenie</string>
+    <string name="json_formatter_mode_format">Formátovať</string>
+    <string name="json_formatter_mode_escape">Escapovať</string>
+    <string name="json_formatter_mode_unescape">Odescapovať</string>
+    <string name="json_formatter_text_input">Vstupný text</string>
+    <string name="json_formatter_lenient">Tolerantný režim</string>
+    <string name="json_formatter_tree_view">Stromové zobrazenie</string>
+    <string name="json_formatter_error_string">Toto nie je platný reťazec JSON. %1$s</string>
+    <string name="json_formatter_error_try_lenient">%1$s Opravte to tam alebo zapnite voľbu „Tolerantný režim“, ktorá povolí komentáre, apostrofy namiesto úvodzoviek, kľúče bez úvodzoviek a čiarky na konci.</string>
+</resources>

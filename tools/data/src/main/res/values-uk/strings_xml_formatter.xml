@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_formatter_title">Форматування XML</string>
+    <string name="xml_formatter_description">Форматування, мініфікація XML і запити XPath</string>
+    <string name="xml_formatter_keywords">форматувати, format, мініфікувати, minify, стиснути, xpath, запит</string>
+    <string name="xml_formatter_input">Вхідний XML</string>
+    <string name="xml_formatter_xpath">Запит XPath (необов\'язково)</string>
+    <string name="xml_formatter_xpath_hint">Простір імен за замовчуванням: префікс d:</string>
+    <string name="xml_formatter_formatted">Відформатований XML</string>
+    <string name="xml_formatter_minified">Мініфікований XML</string>
+    <string name="xml_formatter_xpath_result">Результат</string>
+    <string name="xml_formatter_no_matches">Немає збігів</string>
+    <plurals name="xml_formatter_matches">
+        <item quantity="one">%1$d збіг</item>
+        <item quantity="few">%1$d збіги</item>
+        <item quantity="many">%1$d збігів</item>
+        <item quantity="other">%1$d збігу</item>
+    </plurals>
+    <plurals name="xml_formatter_matches_limited">
+        <item quantity="one">%1$d збіг, показано перші %2$d</item>
+        <item quantity="few">%1$d збіги, показано перші %2$d</item>
+        <item quantity="many">%1$d збігів, показано перші %2$d</item>
+        <item quantity="other">%1$d збігу, показано перші %2$d</item>
+    </plurals>
+    <string name="xml_formatter_error_dtd">DTD із внутрішньою підмножиною не підтримується</string>
+    <string name="xml_formatter_error_end_tag">очікувався тег %1$s, а знайдено %2$s</string>
+    <string name="xml_formatter_error_query">Не вдалося виконати запит. %1$s</string>
+    <string name="xml_formatter_error_xpath">Неправильний вираз XPath. Перевірте синтаксис, приклад: %1$s.</string>
+    <string name="xml_formatter_error_xpath_reason">Неправильний вираз XPath. %1$s. Перевірте синтаксис, приклад: %2$s.</string>
+</resources>

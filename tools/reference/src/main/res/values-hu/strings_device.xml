@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_title">Készülékinformációk</string>
+    <string name="device_description">OS, képernyő, ABI, memória és területi beállítás</string>
+    <string name="device_keywords">device, phone, android, api, sdk, screen, dpi, abi, memory, locale, user agent, build, eszköz, telefon, képernyő, memória, nyelv</string>
+    <string name="device_copy_markdown">Másolás Markdownként</string>
+    <string name="device_section_device">Készülék</string>
+    <string name="device_section_screen">Képernyő</string>
+    <string name="device_section_memory">Memória</string>
+    <string name="device_section_locale">Területi beállítás és idő</string>
+    <string name="device_manufacturer">Gyártó</string>
+    <string name="device_model">Modell</string>
+    <string name="device_brand">Márka</string>
+    <string name="device_codename">Kódnév</string>
+    <string name="device_product">Termék</string>
+    <string name="device_hardware">Hardver</string>
+    <string name="device_soc">SoC</string>
+    <string name="device_abis">Támogatott ABI-k</string>
+    <string name="device_android_version">Android-verzió</string>
+    <string name="device_api_level">API-szint</string>
+    <string name="device_security_patch">Biztonsági javítás</string>
+    <string name="device_build">Build</string>
+    <string name="device_fingerprint">Build ujjlenyomata</string>
+    <string name="device_kernel">Kernel</string>
+    <string name="device_unknown">Ismeretlen</string>
+    <string name="device_resolution">Felbontás</string>
+    <string name="device_app_window">Alkalmazásablak</string>
+    <string name="device_density">Képpontsűrűség</string>
+    <string name="device_refresh_rate">Képfrissítési gyakoriság</string>
+    <string name="device_font_scale">Betűméret szorzója</string>
+    <string name="device_refresh_rate_value">%1$s Hz (max. %2$s Hz)</string>
+    <string name="device_ram_total">Összes RAM</string>
+    <string name="device_ram_available">Elérhető RAM</string>
+    <string name="device_heap_limit">Alkalmazás heapkorlátja</string>
+    <string name="device_locale">Területi beállítás</string>
+    <string name="device_languages">Előnyben részesített nyelvek</string>
+    <string name="device_time_zone">Időzóna</string>
+    <string name="device_user_agent">User agent</string>
+    <string name="device_loading">Betöltés…</string>
+    <string name="device_not_available">Nem érhető el</string>
+</resources>

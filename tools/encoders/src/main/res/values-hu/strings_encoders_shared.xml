@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encoders_input_encode">Kódolandó szöveg</string>
+    <string name="encoders_input_decode">Dekódolandó szöveg</string>
+    <string name="encoders_output_encoded">Kódolt</string>
+    <string name="encoders_output_decoded">Dekódolt</string>
+    <string name="encoders_decode_result">Eredmény dekódolása</string>
+    <string name="encoders_encode_result">Eredmény kódolása</string>
+    <string name="encoders_error_not_converted">Ez a bemenet nem alakítható át.</string>
+    <string name="encoders_binary_summary">Bináris adat · %1$s · %2$s</string>
+    <string name="encoders_hex_dump">Hex dump</string>
+    <string name="encoders_hex_dump_beginning">Hex dump (első 4 KB)</string>
+    <string name="encoders_type_unknown">ismeretlen típus</string>
+    <string name="encoders_type_png">PNG-kép</string>
+    <string name="encoders_type_jpeg">JPEG-kép</string>
+    <string name="encoders_type_gif">GIF-kép</string>
+    <string name="encoders_type_webp">WebP-kép</string>
+    <string name="encoders_type_pdf">PDF-dokumentum</string>
+    <string name="encoders_type_zip">ZIP-archívum</string>
+    <string name="encoders_type_gzip">GZip-adat</string>
+    <string name="encoders_type_der">DER-adat (ASN.1)</string>
+    <string name="encoders_type_elf">bináris ELF-fájl</string>
+</resources>

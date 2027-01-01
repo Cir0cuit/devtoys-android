@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="math_title">Expressiecalculator</string>
+    <string name="math_description">Expressies berekenen, ook hex, binair en bitwise</string>
+    <string name="math_keywords">rekenmachine, rekenen, wiskunde, math, calculator, programmeur, hex, binair, bitwise, formule</string>
+    <string name="math_expression">Expressie</string>
+    <string name="math_help">Operatoren: %1$s (macht), %2$s. Functies: %3$s.</string>
+    <string name="math_decimal">Decimaal</string>
+    <string name="math_hex">Hex</string>
+    <string name="math_binary">Binair</string>
+    <string name="math_octal">Octaal</string>
+    <string name="math_hex_64">Hex (64-bits)</string>
+    <string name="math_binary_64">Binair (64-bits)</string>
+    <string name="math_octal_64">Octaal (64-bits)</string>
+    <string name="math_error_too_long">De expressie is te lang. De limiet is %1$d tekens.</string>
+    <string name="math_error_too_large">Deze expressie is te groot om te berekenen. Gebruik kleinere getallen.</string>
+    <string name="math_error_no_certain_digit">Door afronding is geen enkel cijfer van dit resultaat zeker. Gebruik kleinere of gehele getallen.</string>
+    <string name="math_error_number_range">Een getal in de berekening is te groot of te klein. De limiet is %1$s.</string>
+    <string name="math_error_divisor_near_zero">De deler is na afronding niet van nul te onderscheiden. Kies een grotere waarde.</string>
+    <string name="math_error_division_by_zero">Deling door nul. Kies een andere deler dan nul.</string>
+    <string name="math_error_ends_early">De expressie eindigt te vroeg. Voeg het ontbrekende getal of de ontbrekende ronde haak toe.</string>
+    <string name="math_error_unexpected">Onverwacht teken “%1$s” op positie %2$d. Controleer of er een operator of ronde haak ontbreekt.</string>
+    <string name="math_error_unclosed">Een “(” wordt nergens gesloten. Voeg de ontbrekende “)” toe.</string>
+    <string name="math_error_unclosed_call">De aanroep van %1$s( wordt nergens gesloten. Voeg de ontbrekende “)” toe.</string>
+    <string name="math_error_unknown_name">Onbekende naam “%1$s”. Gebruik pi, e of een functie zoals sqrt(2).</string>
+    <string name="math_error_unknown_function">Onbekende functie “%1$s”. Probeer sqrt, ln, log, log2, sin, abs, round, min of max.</string>
+    <string name="math_error_invalid_radix">“%1$s” is geen geldig getal met grondtal %2$d.</string>
+    <string name="math_error_invalid_number">“%1$s” is geen geldig getal.</string>
+    <string name="math_error_undefined">%1$s(%2$s) is niet gedefinieerd. Controleer het bereik van het argument.</string>
+    <string name="math_error_power">%1$s ^ %2$s is niet gedefinieerd of te groot.</string>
+    <plurals name="math_error_arguments">
+        <item quantity="one">%1$s verwacht %2$d argument, niet %3$d.</item>
+        <item quantity="other">%1$s verwacht %2$d argumenten, niet %3$d.</item>
+    </plurals>
+    <string name="math_operation_shift">shift</string>
+    <string name="math_error_shift_amount">Een shift van meer dan 4096 posities wordt niet ondersteund.</string>
+    <string name="math_error_operand_size">“%1$s” ondersteunt getallen tot ongeveer 4000 bits. Gebruik kleinere operanden.</string>
+    <string name="math_error_not_whole">“%1$s” werkt alleen met gehele getallen, maar kreeg %2$s. Zet het getal in round().</string>
+    <string name="math_error_needs_more_digits">“%1$s” heeft meer cijfers nodig dan er hier zeker zijn. Gebruik kleinere of gehele getallen.</string>
+    <plurals name="math_error_uncertain_digits">
+        <item quantity="one">“%1$s” heeft elk cijfer nodig, maar van %3$s is maar %2$d cijfer zeker. Gebruik kleinere of gehele getallen.</item>
+        <item quantity="other">“%1$s” heeft elk cijfer nodig, maar van %3$s zijn maar %2$d cijfers zeker. Gebruik kleinere of gehele getallen.</item>
+    </plurals>
+</resources>

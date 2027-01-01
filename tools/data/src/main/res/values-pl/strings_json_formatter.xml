@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_formatter_title">Formatowanie JSON</string>
+    <string name="json_formatter_description">Formatowanie, walidacja i escapowanie JSON</string>
+    <string name="json_formatter_keywords">formater, formatuj, minifikuj, minifikacja, walidacja, sprawdź, escape, stringify, drzewo, sortowanie</string>
+    <string name="json_formatter_mode_format">Formatuj</string>
+    <string name="json_formatter_mode_escape">Escapuj</string>
+    <string name="json_formatter_mode_unescape">Odescapuj</string>
+    <string name="json_formatter_text_input">Tekst wejściowy</string>
+    <string name="json_formatter_lenient">Luźna składnia</string>
+    <string name="json_formatter_tree_view">Widok drzewa</string>
+    <string name="json_formatter_error_string">To nie jest prawidłowy ciąg znaków JSON. %1$s</string>
+    <string name="json_formatter_error_try_lenient">%1$s Popraw to miejsce albo włącz opcję „Luźna składnia”, aby dopuścić komentarze, apostrofy, klucze bez cudzysłowów i przecinki na końcu.</string>
+</resources>

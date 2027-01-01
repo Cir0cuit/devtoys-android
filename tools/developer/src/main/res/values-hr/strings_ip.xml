@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ip_label_class">Klasa</string>
+    <string name="ip_label_type">Vrsta adrese</string>
+    <string name="ip_class_d">D (multicast)</string>
+    <string name="ip_class_e">E (rezervirana)</string>
+    <string name="ip_type_this_network">„Ova” mreža</string>
+    <string name="ip_type_private">Privatna (RFC 1918)</string>
+    <string name="ip_type_cgnat">Dijeljeni adresni prostor, CGNAT (RFC 6598)</string>
+    <string name="ip_type_loopback">Loopback</string>
+    <string name="ip_type_link_local">Link-local</string>
+    <string name="ip_type_ietf">Dodjele za IETF protokole</string>
+    <string name="ip_type_documentation">Dokumentacija</string>
+    <string name="ip_type_test_net_1">Dokumentacija (TEST-NET-1)</string>
+    <string name="ip_type_test_net_2">Dokumentacija (TEST-NET-2)</string>
+    <string name="ip_type_test_net_3">Dokumentacija (TEST-NET-3)</string>
+    <string name="ip_type_6to4_relay">Anycast za 6to4 relej, zastarjelo (RFC 7526)</string>
+    <string name="ip_type_benchmarking">Testiranje performansi (RFC 2544)</string>
+    <string name="ip_type_multicast">Multicast</string>
+    <string name="ip_type_limited_broadcast">Ograničeni broadcast</string>
+    <string name="ip_type_reserved">Rezervirana</string>
+    <string name="ip_type_unspecified">Neodređena</string>
+    <string name="ip_type_ipv4_mapped">IPv4-mapirana</string>
+    <string name="ip_type_nat64_local">NAT64 za lokalnu upotrebu (RFC 8215)</string>
+    <string name="ip_type_discard">Samo za odbacivanje (RFC 6666)</string>
+    <string name="ip_type_ula">Jedinstvena lokalna (ULA)</string>
+    <string name="ip_type_global_unicast">Globalni unicast</string>
+    <string name="ip_type_public">Javna</string>
+</resources>

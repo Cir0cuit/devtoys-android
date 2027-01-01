@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idgen_title">ID- en tokengenerator</string>
+    <string name="idgen_description">ULID, NanoID, Snowflake, KSUID, tokens</string>
+    <string name="idgen_keywords">ulid, nanoid, snowflake, ksuid, objectid, token, secret, api-sleutel, api key, id, inspecteren, decoderen</string>
+    <string name="idgen_tab_inspect">Inspecteren</string>
+    <string name="idgen_field_id">ID</string>
+    <string name="idgen_type">Type</string>
+    <string name="idgen_kind_token">Willekeurig token</string>
+    <string name="idgen_alphabet">Alfabet</string>
+    <string name="idgen_alphabet_url">URL-safe</string>
+    <string name="idgen_alphabet_alphanumeric">Alfanumeriek</string>
+    <string name="idgen_hex">Hex</string>
+    <string name="idgen_alphabet_numbers">Cijfers</string>
+    <string name="idgen_alphabet_custom">Aangepast</string>
+    <string name="idgen_custom_alphabet">Aangepast alfabet</string>
+    <string name="idgen_error_alphabet">Het aangepaste alfabet moet minstens 2 verschillende tekens bevatten. Spaties en emoji\'s tellen niet mee.</string>
+    <string name="idgen_size">Lengte</string>
+    <string name="idgen_epoch">Epoch</string>
+    <string name="idgen_machine_id">Machine-ID (0-1023)</string>
+    <string name="idgen_error_machine">De machine-ID moet een geheel getal van 0 tot en met 1023 zijn.</string>
+    <string name="idgen_bytes">Bytes</string>
+    <string name="idgen_encoding">Codering</string>
+    <string name="idgen_prefix">Prefix, bijv. sk_live_</string>
+    <plurals name="idgen_entropy">
+        <item quantity="one">%1$d bit entropie.</item>
+        <item quantity="other">%1$d bits entropie.</item>
+    </plurals>
+    <plurals name="idgen_collision">
+        <item quantity="one">1%% kans op een botsing na ongeveer %1$s ID.</item>
+        <item quantity="other">1%% kans op een botsing na ongeveer %1$s ID\'s.</item>
+    </plurals>
+    <string name="idgen_million">%1$.1f miljoen</string>
+    <string name="idgen_billion">%1$.1f miljard</string>
+    <string name="idgen_trillion">%1$.1f biljoen</string>
+</resources>

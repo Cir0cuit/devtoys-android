@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hmac_title">HMAC-calculator</string>
+    <string name="hmac_description">Tekst ondertekenen of verifiëren met een HMAC-sleutel</string>
+    <string name="hmac_keywords">hash, handtekening, signature, webhook, verifiëren, ondertekenen, geheime sleutel</string>
+    <string name="hmac_message_label">Bericht</string>
+    <string name="hmac_key_label">Geheime sleutel</string>
+    <string name="hmac_message_encoding">Bericht</string>
+    <string name="hmac_key_encoding">Sleutel</string>
+    <string name="hmac_expected_label">Verwachte handtekening (optioneel)</string>
+    <string name="hmac_expected_paste">Handtekening plakken</string>
+    <string name="hmac_signature_valid">Geldige handtekening</string>
+    <string name="hmac_signature_invalid">Ongeldig. Controleer de sleutel, de codering ervan en het algoritme.</string>
+    <string name="hmac_error_empty_key">De sleutel is leeg na het decoderen. Voer minstens één byte in.</string>
+    <string name="hmac_error_failed">Kan %1$s niet berekenen. Kies een ander algoritme.</string>
+</resources>

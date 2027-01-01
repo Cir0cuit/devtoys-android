@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="html_entity_title">HTML एंटिटी एन्कोडर</string>
+    <string name="html_entity_description">HTML एंटिटी एन्कोड करें, सिंबल खोजें और कॉपी करें</string>
+    <string name="html_entity_keywords">html, entity, encode, decode, escape, unescape, symbol, special character, arrow, currency, copy, unicode, emoji, सिंबल, चिह्न, विशेष कैरेक्टर, तीर, मुद्रा, इमोजी</string>
+    <string name="html_entity_mode_symbols">सिंबल</string>
+    <string name="html_entity_search">नाम या सिंबल से खोजें</string>
+    <string name="html_entity_no_match">“%1$s” से मेल खाने वाली कोई एंटिटी नहीं है।</string>
+    <string name="html_entity_copy_symbol">सिंबल</string>
+    <string name="html_entity_copy_code">कोड</string>
+    <string name="html_entity_category_letter">HTML एंटिटी: %1$s</string>
+    <plurals name="html_entity_count">
+        <item quantity="one">%1$d एंटिटी</item>
+        <item quantity="other">%1$d एंटिटी</item>
+    </plurals>
+    <string name="html_entity_emoji_smileys">इमोजी: स्माइली और भावनाएं</string>
+    <string name="html_entity_emoji_people">इमोजी: लोग और शरीर</string>
+    <string name="html_entity_emoji_animals">इमोजी: जानवर और प्रकृति</string>
+    <string name="html_entity_emoji_food">इमोजी: खाना-पीना</string>
+    <string name="html_entity_emoji_travel">इमोजी: यात्रा और जगहें</string>
+    <string name="html_entity_emoji_activities">इमोजी: गतिविधियां</string>
+    <string name="html_entity_emoji_objects">इमोजी: चीज़ें</string>
+    <string name="html_entity_emoji_symbols">इमोजी: सिंबल</string>
+    <string name="html_entity_emoji_flags">इमोजी: झंडे</string>
+</resources>

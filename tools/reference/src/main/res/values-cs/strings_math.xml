@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="math_title">Kalkulačka výrazů</string>
+    <string name="math_description">Výpočty v hex, dvojkově i s bitovými operacemi</string>
+    <string name="math_keywords">matematika, kalkulačka, výraz, programátorská, hex, binární, dvojkový, bitové operace, vypočítat</string>
+    <string name="math_expression">Výraz</string>
+    <string name="math_help">Operátory: %1$s (mocnina), %2$s. Funkce: %3$s.</string>
+    <string name="math_decimal">Desítkově</string>
+    <string name="math_hex">Hex</string>
+    <string name="math_binary">Dvojkově</string>
+    <string name="math_octal">Osmičkově</string>
+    <string name="math_hex_64">Hex (64 bitů)</string>
+    <string name="math_binary_64">Dvojkově (64 bitů)</string>
+    <string name="math_octal_64">Osmičkově (64 bitů)</string>
+    <string name="math_error_too_long">Výraz je příliš dlouhý. Limit počtu znaků: %1$d.</string>
+    <string name="math_error_too_large">Tento výraz je na výpočet příliš velký. Použijte menší čísla.</string>
+    <string name="math_error_no_certain_digit">Po zaokrouhlení nezůstala ve výsledku žádná jistá číslice. Použijte menší nebo celá čísla.</string>
+    <string name="math_error_number_range">Některé číslo je příliš velké nebo příliš malé. Limit je %1$s.</string>
+    <string name="math_error_divisor_near_zero">Dělitele po zaokrouhlení nelze odlišit od nuly. Změňte ho na větší hodnotu.</string>
+    <string name="math_error_division_by_zero">Dělení nulou. Změňte dělitele na nenulovou hodnotu.</string>
+    <string name="math_error_ends_early">Výraz končí předčasně. Doplňte chybějící číslo nebo uzavírací závorku.</string>
+    <string name="math_error_unexpected">Neočekávaný znak „%1$s“ na pozici %2$d. Zkontrolujte, zda nechybí operátor nebo závorka.</string>
+    <string name="math_error_unclosed">Závorka „(“ není uzavřena. Doplňte chybějící „)“.</string>
+    <string name="math_error_unclosed_call">Volání %1$s( není uzavřeno. Doplňte chybějící „)“.</string>
+    <string name="math_error_unknown_name">Neznámý název „%1$s“. Použijte pi, e nebo funkci, například sqrt(2).</string>
+    <string name="math_error_unknown_function">Neznámá funkce „%1$s“. Zkuste sqrt, ln, log, log2, sin, abs, round, min nebo max.</string>
+    <string name="math_error_invalid_radix">„%1$s“ není platné číslo v soustavě o základu %2$d.</string>
+    <string name="math_error_invalid_number">„%1$s“ není platné číslo.</string>
+    <string name="math_error_undefined">%1$s(%2$s) není definováno. Zkontrolujte rozsah argumentu.</string>
+    <string name="math_error_power">%1$s ^ %2$s není definováno nebo je příliš velké.</string>
+    <plurals name="math_error_arguments">
+        <item quantity="one">Funkce %1$s očekává %2$d argument, zadáno: %3$d.</item>
+        <item quantity="few">Funkce %1$s očekává %2$d argumenty, zadáno: %3$d.</item>
+        <item quantity="many">Funkce %1$s očekává %2$d argumentu, zadáno: %3$d.</item>
+        <item quantity="other">Funkce %1$s očekává %2$d argumentů, zadáno: %3$d.</item>
+    </plurals>
+    <string name="math_operation_shift">posun</string>
+    <string name="math_error_shift_amount">Posun o více než 4096 bitů není podporován.</string>
+    <string name="math_error_operand_size">Operace „%1$s“ podporuje čísla do přibližně 4000 bitů. Použijte menší operandy.</string>
+    <string name="math_error_not_whole">Operace „%1$s“ vyžaduje celá čísla, ale dostala %2$s. Zaokrouhlete hodnotu pomocí round().</string>
+    <string name="math_error_needs_more_digits">Operace „%1$s“ vyžaduje více číslic, než je zde jistých. Použijte menší nebo celá čísla.</string>
+    <plurals name="math_error_uncertain_digits">
+        <item quantity="one">Operace „%1$s“ vyžaduje všechny číslice, ale v čísle %3$s je jistá jen %2$d číslice. Použijte menší nebo celá čísla.</item>
+        <item quantity="few">Operace „%1$s“ vyžaduje všechny číslice, ale v čísle %3$s jsou jisté jen %2$d číslice. Použijte menší nebo celá čísla.</item>
+        <item quantity="many">Operace „%1$s“ vyžaduje všechny číslice, ale v čísle %3$s je jisté jen %2$d číslice. Použijte menší nebo celá čísla.</item>
+        <item quantity="other">Operace „%1$s“ vyžaduje všechny číslice, ale v čísle %3$s je jistých jen %2$d číslic. Použijte menší nebo celá čísla.</item>
+    </plurals>
+</resources>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_diff_title">JSON разлике</string>
+    <string name="json_diff_description">Структурно поређење два JSON документа</string>
+    <string name="json_diff_keywords">diff, compare, поређење, упоређивање, упореди, разлика, измене</string>
+    <string name="json_diff_original">Оригинални JSON</string>
+    <string name="json_diff_changed">Измењени JSON</string>
+    <string name="json_diff_ignore_order">Занемари редослед у низовима</string>
+    <string name="json_diff_no_differences">Нема разлика</string>
+    <string name="json_diff_equal">Документи су једнаки.</string>
+    <plurals name="json_diff_added">
+        <item quantity="one">додато: %1$d</item>
+        <item quantity="few">додато: %1$d</item>
+        <item quantity="other">додато: %1$d</item>
+    </plurals>
+    <plurals name="json_diff_removed">
+        <item quantity="one">уклоњено: %1$d</item>
+        <item quantity="few">уклоњено: %1$d</item>
+        <item quantity="other">уклоњено: %1$d</item>
+    </plurals>
+    <plurals name="json_diff_modified">
+        <item quantity="one">измењено: %1$d</item>
+        <item quantity="few">измењено: %1$d</item>
+        <item quantity="other">измењено: %1$d</item>
+    </plurals>
+    <string name="json_diff_summary_two">%1$s, %2$s</string>
+    <string name="json_diff_summary_three">%1$s, %2$s, %3$s</string>
+    <string name="json_diff_about_original">Оригинални JSON: %1$s</string>
+    <string name="json_diff_about_changed">Измењени JSON: %1$s</string>
+    <string name="json_diff_error_original">Оригинални JSON, ред %1$d, колона %2$d: %3$s.</string>
+    <string name="json_diff_error_changed">Измењени JSON, ред %1$d, колона %2$d: %3$s.</string>
+</resources>

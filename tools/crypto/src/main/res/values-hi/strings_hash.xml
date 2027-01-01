@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hash_title">हैश / चेकसम</string>
+    <string name="hash_description">टेक्स्ट या फ़ाइलों का MD5, SHA और CRC हैश निकालें</string>
+    <string name="hash_keywords">hash, md5, sha, checksum, file, crc32, sha256sum, verify, फ़ाइल, वेरिफ़ाई, जांच</string>
+    <string name="hash_mode_text">टेक्स्ट</string>
+    <string name="hash_mode_files">फ़ाइलें</string>
+    <string name="hash_text_label">टेक्स्ट</string>
+    <string name="hash_input_encoding">इनपुट</string>
+    <string name="hash_output_format">आउटपुट</string>
+    <string name="hash_choose_files">फ़ाइलें चुनें</string>
+    <plurals name="hash_file_count">
+        <item quantity="one">%1$d फ़ाइल</item>
+        <item quantity="other">%1$d फ़ाइलें</item>
+    </plurals>
+    <string name="hash_files_read_failed">फ़ाइलें नहीं पढ़ी जा सकीं। उन्हें फिर से चुनें।</string>
+    <string name="hash_compare_label">इस चेकसम से तुलना करें (वैकल्पिक)</string>
+    <string name="hash_compare_paste">चेकसम पेस्ट करें</string>
+    <string name="hash_compare_match">%1$s से मेल खाता है</string>
+    <string name="hash_compare_no_match">मेल नहीं खाता। देखें कि चेकसम पूरा है और उसका एल्गोरिदम चुना गया है या नहीं।</string>
+    <string name="hash_verify_open">चेकसम फ़ाइल से वेरिफ़ाई करें</string>
+    <string name="hash_verify_against">इस फ़ाइल से मिलान: %1$s</string>
+    <string name="hash_verify_stop">वेरिफ़ाई करना बंद करें</string>
+    <string name="hash_verify_no_lines">%1$s में चेकसम वाली कोई लाइन नहीं मिली। sha256sum या BSD फ़ॉर्मैट इस्तेमाल करें।</string>
+    <string name="hash_status_ok">सही</string>
+    <string name="hash_status_failed">बेमेल</string>
+    <string name="hash_status_pending">जांच जारी</string>
+    <string name="hash_status_missing">मौजूद नहीं</string>
+    <plurals name="hash_verify_rest_pending">
+        <item quantity="one">सूची की %1$,d फ़ाइल जांची जा रही है</item>
+        <item quantity="other">सूची की %1$,d फ़ाइलें जांची जा रही हैं</item>
+    </plurals>
+    <plurals name="hash_verify_rest_missing">
+        <item quantity="one">सूची की %1$,d फ़ाइल नहीं चुनी गई</item>
+        <item quantity="other">सूची की %1$,d फ़ाइलें नहीं चुनी गईं</item>
+    </plurals>
+    <string name="hash_copy_all">सभी कॉपी करें</string>
+</resources>

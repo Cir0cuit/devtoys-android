@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encrypt_title">Шифрування тексту</string>
+    <string name="encrypt_description">Шифрування й розшифрування тексту за AES</string>
+    <string name="encrypt_keywords">aes, gcm, cbc, зашифрувати, розшифрувати, дешифрування, шифр, openssl, pbkdf2, пароль, encrypt, decrypt</string>
+    <string name="encrypt_encrypt">Зашифрувати</string>
+    <string name="encrypt_decrypt">Розшифрувати</string>
+    <string name="encrypt_plain_text">Відкритий текст</string>
+    <string name="encrypt_input_encrypted">Зашифрований текст (Base64)</string>
+    <string name="encrypt_output_encrypted">Зашифровано (Base64)</string>
+    <string name="encrypt_password">Пароль</string>
+    <string name="encrypt_raw_key">Ключ AES</string>
+    <string name="encrypt_key">Ключ (hex або Base64)</string>
+    <string name="encrypt_key_note">Ключ AES-128, 192 або 256: 16, 24 або 32 байти</string>
+    <string name="encrypt_iterations">Ітерації PBKDF2</string>
+    <string name="encrypt_iterations_invalid">Введіть кількість ітерацій від 1000 до 10000000.</string>
+    <string name="encrypt_format_gcm">Ключ AES-256 з PBKDF2-HMAC-SHA256. Результат: сіль, IV, шифротекст і тег.</string>
+    <string name="encrypt_format_openssl">Формат OpenSSL: %1$s</string>
+    <string name="encrypt_not_utf8">Результат не є правильним текстом UTF-8.</string>
+    <string name="encrypt_not_utf8_password">Можливо, пароль або кількість ітерацій неправильні.</string>
+    <string name="encrypt_not_utf8_key">Можливо, ключ неправильний.</string>
+    <string name="encrypt_error_no_password">Введіть пароль.</string>
+    <string name="encrypt_error_key">Ключ має містити 16, 24 або 32 байти: 32, 48 або 64 шістнадцяткові цифри чи Base64.</string>
+    <string name="encrypt_error_base64">Вхідні дані — неправильний Base64. Вставте весь зашифрований текст.</string>
+    <string name="encrypt_error_short_iv">Вхідні дані закороткі, щоб містити IV і шифротекст.</string>
+    <string name="encrypt_error_short_salt">Вхідні дані закороткі, щоб містити сіль, IV і тег.</string>
+    <string name="encrypt_error_no_header">У вхідних даних немає заголовка OpenSSL Salted__. Можливо, їх зашифровано за AES-GCM або безпосередньо ключем AES?</string>
+    <string name="encrypt_error_auth_password">Помилка автентифікації: неправильний пароль чи кількість ітерацій або дані змінено.</string>
+    <string name="encrypt_error_auth_key">Помилка автентифікації: неправильний ключ або дані змінено.</string>
+    <string name="encrypt_error_padding_password">Не вдалося розшифрувати: неправильний пароль чи кількість ітерацій або дані пошкоджено.</string>
+    <string name="encrypt_error_padding_key">Не вдалося розшифрувати: неправильний ключ або дані пошкоджено.</string>
+    <string name="encrypt_error_invalid">Неправильні вхідні дані.</string>
+    <string name="encrypt_error_cipher">Помилка шифру (%1$s). Перевірте ключ і вхідні дані.</string>
+    <string name="encrypt_error_unknown">Сталася помилка. Перевірте вхідні дані.</string>
+</resources>

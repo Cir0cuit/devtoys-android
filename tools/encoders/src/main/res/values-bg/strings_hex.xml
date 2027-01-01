@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hex_title">Hex кодер / декодер</string>
+    <string name="hex_description">Конвертиране на текст в hex байтове и обратно</string>
+    <string name="hex_keywords">hex, encode, hexdump, bytes, c array, шестнадесетичен, байтове, кодиране, декодиране</string>
+    <string name="hex_format">Формат</string>
+    <string name="hex_format_plain">Слято</string>
+    <string name="hex_format_spaced">С интервали</string>
+    <string name="hex_format_colons">С двоеточия</string>
+    <string name="hex_format_escaped">С \\x</string>
+    <string name="hex_format_list">Списък с 0x</string>
+    <string name="hex_format_c_array">C масив</string>
+    <string name="hex_format_kotlin">Kotlin байтове</string>
+    <string name="hex_format_python">Python байтове</string>
+    <string name="hex_format_dump">Hex dump</string>
+    <string name="hex_uppercase">Главни букви</string>
+    <string name="hex_error_not_hex">Входните данни съдържат знаци, които не са шестнадесетични цифри (0-9, a-f).</string>
+    <string name="hex_error_odd_length">Броят на шестнадесетичните цифри трябва да е четен. Добавете 0 в началото или премахнете една цифра.</string>
+    <string name="hex_error_byte_value">„%1$s“ не е стойност на байт.</string>
+    <string name="hex_error_dump_repeated">В този hex dump са пропуснати повтарящи се редове (*). Създайте го отново с hexdump -Cv.</string>
+    <string name="hex_error_dump_line">Този ред не е част от hex dump: %1$s</string>
+</resources>

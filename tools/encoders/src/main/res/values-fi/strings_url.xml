@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="url_title">URL-kooderi / -dekooderi</string>
+    <string name="url_description">Prosenttikoodaa, dekoodaa ja jäsennä URL-osoitteita</string>
+    <string name="url_keywords">url, koodaa, dekoodaa, encode, jäsennä, parse, kysely, query, utm, prosentti, verkko-osoite</string>
+    <string name="url_mode_parse">Jäsennä</string>
+    <string name="url_mode_component">Osa</string>
+    <string name="url_mode_full">Koko URL</string>
+    <string name="url_mode_form">Lomake</string>
+    <string name="url_decode_repeatedly">Dekoodaa toistuvasti</string>
+    <string name="url_warning_lone_percent">Joidenkin %-merkkien jälkeen ei ole kahta heksamerkkiä. Ne jätettiin ennalleen.</string>
+    <string name="url_warning_invalid_utf8">Prosenttikoodit eivät ole kelvollista UTF-8:aa. Virheelliset tavut näytetään merkkinä �.</string>
+    <string name="url_parse_input">Jäsennettävä URL</string>
+    <string name="url_part_scheme">Skeema</string>
+    <string name="url_part_user_info">Käyttäjätiedot</string>
+    <string name="url_part_host">Isäntä</string>
+    <string name="url_part_port">Portti</string>
+    <string name="url_part_path">Polku</string>
+    <string name="url_part_fragment">Fragmentti</string>
+    <string name="url_query_parameters">Kyselyparametrit</string>
+    <string name="url_without_tracking">Ilman seurantaparametreja</string>
+</resources>

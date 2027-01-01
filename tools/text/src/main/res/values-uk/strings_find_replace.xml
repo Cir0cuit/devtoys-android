@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_replace_title">Пошук і заміна</string>
+    <string name="find_replace_description">Заміна тексту або збігів regex</string>
+    <string name="find_replace_keywords">знайти, замінити, regex, регулярний вираз, підстановка, sed, find, replace</string>
+    <string name="find_replace_find">Знайти</string>
+    <string name="find_replace_with">Замінити на</string>
+    <string name="find_replace_with_syntax">Замінити на (%1$s)</string>
+    <string name="find_replace_whole_word">Ціле слово</string>
+    <string name="find_replace_multiline">^$ для кожного рядка</string>
+    <string name="find_replace_dot_all">. збігається з новим рядком</string>
+    <string name="find_replace_result">Результат</string>
+    <plurals name="find_replace_count">
+        <item quantity="one">Замінено %1$d збіг</item>
+        <item quantity="few">Замінено %1$d збіги</item>
+        <item quantity="many">Замінено %1$d збігів</item>
+        <item quantity="other">Замінено %1$d збігу</item>
+    </plurals>
+    <string name="find_replace_share_result">Поділитися результатом</string>
+    <string name="find_replace_copy_result">Копіювати результат</string>
+    <string name="find_replace_error_pattern">Неправильний шаблон: %1$s. Екрануйте спеціальні символи за допомогою \\ або вимкніть Regex.</string>
+    <string name="find_replace_error_pattern_at">Неправильний шаблон: %1$s біля позиції %2$d. Екрануйте спеціальні символи за допомогою \\ або вимкніть Regex.</string>
+    <string name="find_replace_error_replacement">Неправильний текст заміни: %1$s. Щоб вставити сам символ $, пишіть %2$s, а щоб вставити \\ — %3$s.</string>
+    <string name="find_replace_error_group">Неправильний текст заміни: %1$s. Використовуйте номер групи, яка є в шаблоні.</string>
+</resources>

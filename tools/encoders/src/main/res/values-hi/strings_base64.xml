@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="base64_title">Base64 एन्कोडर / डिकोडर</string>
+    <string name="base64_description">Base64 टेक्स्ट एन्कोड और डिकोड करें</string>
+    <string name="base64_keywords">base64, encode, decode, url-safe, mime, एन्कोड, डिकोड</string>
+    <string name="base64_alphabet_standard">स्टैंडर्ड</string>
+    <string name="base64_alphabet_url_safe">URL-सेफ़</string>
+    <string name="base64_option_padding">= पैडिंग</string>
+    <string name="base64_option_wrap">76 पर लाइन तोड़ें</string>
+    <string name="base64_error_length">इस Base64 में एक कैरेक्टर ज़्यादा या कम है। देखें कि इसे पूरा कॉपी किया गया है या नहीं।</string>
+    <string name="base64_error_invalid">यह मान्य Base64 नहीं है। सिर्फ़ A-Z, a-z, 0-9, + / (या - _) और = पैडिंग इस्तेमाल करें।</string>
+</resources>

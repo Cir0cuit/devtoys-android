@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_json_description">Konversi antara XML dan JSON</string>
+    <string name="xml_json_keywords">xml, json, converter, konverter, ubah, soap, rss</string>
+    <string name="xml_json_to_json">XML ke JSON</string>
+    <string name="xml_json_to_xml">JSON ke XML</string>
+    <string name="xml_json_root_element">Elemen root (opsional)</string>
+    <string name="xml_json_root_element_hint">Kosong: pakai satu-satunya key teratas</string>
+    <string name="xml_json_error_convert">Tidak dapat mengonversi JSON.</string>
+    <string name="xml_json_error_one_key">JSON harus memiliki tepat satu key tingkat teratas sebagai nama elemen root. Masukkan nama elemen root untuk membungkusnya.</string>
+    <string name="xml_json_error_root_array">“%1$s” berisi array, sehingga akan ada beberapa elemen root. Masukkan nama elemen root untuk membungkusnya.</string>
+    <string name="xml_json_error_attribute_name">“%1$s” bukan nama atribut XML yang valid. Ganti nama key tersebut.</string>
+    <string name="xml_json_error_element_name">“%1$s” bukan nama elemen XML yang valid. Ganti nama key agar diawali huruf atau garis bawah dan tidak mengandung spasi.</string>
+</resources>

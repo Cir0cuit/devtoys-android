@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hash_title">Hash / Checksum</string>
+    <string name="hash_description">Tính hash MD5, SHA và CRC cho văn bản hoặc tệp</string>
+    <string name="hash_keywords">md5, sha, crc32, sha256sum, tệp, file, verify, xác minh, kiểm tra tệp, băm, hàm băm, tổng kiểm tra</string>
+    <string name="hash_mode_text">Văn bản</string>
+    <string name="hash_mode_files">Tệp</string>
+    <string name="hash_text_label">Văn bản</string>
+    <string name="hash_input_encoding">Đầu vào</string>
+    <string name="hash_output_format">Đầu ra</string>
+    <string name="hash_choose_files">Chọn tệp</string>
+    <plurals name="hash_file_count">
+        <item quantity="other">%1$d tệp</item>
+    </plurals>
+    <string name="hash_files_read_failed">Không thể đọc các tệp. Chọn lại tệp.</string>
+    <string name="hash_compare_label">So sánh với checksum (tùy chọn)</string>
+    <string name="hash_compare_paste">Dán checksum</string>
+    <string name="hash_compare_match">Khớp với %1$s</string>
+    <string name="hash_compare_no_match">Không khớp. Kiểm tra xem checksum đã đầy đủ và thuật toán của checksum đã được chọn chưa.</string>
+    <string name="hash_verify_open">Xác minh bằng tệp checksum</string>
+    <string name="hash_verify_against">Đối chiếu với %1$s</string>
+    <string name="hash_verify_stop">Dừng xác minh</string>
+    <string name="hash_verify_no_lines">Không tìm thấy dòng checksum nào trong %1$s. Dùng định dạng sha256sum hoặc BSD.</string>
+    <string name="hash_status_ok">OK</string>
+    <string name="hash_status_failed">Không khớp</string>
+    <string name="hash_status_pending">Đang kiểm tra</string>
+    <string name="hash_status_missing">Thiếu</string>
+    <plurals name="hash_verify_rest_pending">
+        <item quantity="other">Đang kiểm tra %1$,d tệp trong danh sách</item>
+    </plurals>
+    <plurals name="hash_verify_rest_missing">
+        <item quantity="other">%1$,d tệp trong danh sách chưa được chọn</item>
+    </plurals>
+    <string name="hash_copy_all">Sao chép tất cả</string>
+</resources>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="csv_viewer_title">CSV-visare och -konverterare</string>
+    <string name="csv_viewer_description">Visa CSV eller JSON som tabell och konvertera</string>
+    <string name="csv_viewer_keywords">csv, tsv, tabell, visa, kalkylblad, konvertera, html, markdown, json, sql</string>
+    <string name="csv_viewer_input">CSV-, TSV- eller JSON-indata</string>
+    <string name="csv_viewer_delimiter">Avgränsare</string>
+    <string name="csv_viewer_delimiter_auto">Auto</string>
+    <string name="csv_viewer_delimiter_comma">Komma</string>
+    <string name="csv_viewer_delimiter_semicolon">Semikolon</string>
+    <string name="csv_viewer_delimiter_tab">Tabb</string>
+    <string name="csv_viewer_delimiter_pipe">Lodstreck</string>
+    <string name="csv_viewer_delimiter_auto_comma">Auto: komma</string>
+    <string name="csv_viewer_delimiter_auto_semicolon">Auto: semikolon</string>
+    <string name="csv_viewer_delimiter_auto_tab">Auto: tabb</string>
+    <string name="csv_viewer_delimiter_auto_pipe">Auto: lodstreck</string>
+    <string name="csv_viewer_delimiter_auto_other">Auto: %1$s</string>
+    <string name="csv_viewer_header">Rubrikrad</string>
+    <string name="csv_viewer_export_as">Exportera som</string>
+    <string name="csv_viewer_infer_types">Identifiera tal, booleska värden och null</string>
+    <string name="csv_viewer_table_name">Tabellnamn</string>
+    <string name="csv_viewer_empty_as_null">Tomt blir NULL</string>
+    <string name="csv_viewer_save_file">Spara %1$s-fil</string>
+    <string name="csv_viewer_export_failed">Det gick inte att skapa %1$s-exporten.</string>
+    <plurals name="csv_viewer_data_rows">
+        <item quantity="one">%1$,d datarad</item>
+        <item quantity="other">%1$,d datarader</item>
+    </plurals>
+    <plurals name="csv_viewer_columns">
+        <item quantity="one">%1$,d kolumn</item>
+        <item quantity="other">%1$,d kolumner</item>
+    </plurals>
+    <string name="csv_viewer_size">%1$s, %2$s.</string>
+    <string name="csv_viewer_size_json">%1$s, %2$s, inläst som JSON.</string>
+    <string name="csv_viewer_size_first_rows">%1$s, %2$s, visar de första %3$,d raderna.</string>
+    <string name="csv_viewer_size_first_rows_json">%1$s, %2$s, visar de första %3$,d raderna, inläst som JSON.</string>
+    <string name="csv_viewer_size_first_columns">%1$s, %2$s, visar de första %3$d kolumnerna.</string>
+    <string name="csv_viewer_size_first_columns_json">%1$s, %2$s, visar de första %3$d kolumnerna, inläst som JSON.</string>
+    <string name="csv_viewer_size_first_both">%1$s, %2$s, visar de första %3$,d raderna och %4$d kolumnerna.</string>
+    <string name="csv_viewer_size_first_both_json">%1$s, %2$s, visar de första %3$,d raderna och %4$d kolumnerna, inläst som JSON.</string>
+    <string name="csv_viewer_tap_hint">Tryck på en cell för att se hela innehållet.</string>
+    <string name="csv_viewer_empty">Ange CSV eller en JSON-array med objekt för att visa den som tabell.</string>
+    <string name="csv_viewer_column">Kolumn %1$d</string>
+    <string name="csv_viewer_open_cell">Visa hela cellen</string>
+    <string name="csv_viewer_cell_empty">(tom)</string>
+    <string name="csv_viewer_notice_unclosed_quote">Citattecknet som öppnas på rad %1$d stängs aldrig, så allt efter det blir en enda cell.</string>
+    <string name="csv_viewer_error_json">Det gick inte att läsa indata som JSON. %1$s Använd en array med objekt eller CSV-text.</string>
+    <string name="csv_viewer_error_too_many_cells">JSON-dokumentet kräver en tabell med %1$s och %2$s, vilket är för stort. Objekten kanske har olika nycklar.</string>
+    <plurals name="csv_viewer_needed_rows">
+        <item quantity="one">%1$,d rad</item>
+        <item quantity="other">%1$,d rader</item>
+    </plurals>
+    <plurals name="csv_viewer_needed_columns">
+        <item quantity="one">%1$,d kolumn</item>
+        <item quantity="other">%1$,d kolumner</item>
+    </plurals>
+</resources>

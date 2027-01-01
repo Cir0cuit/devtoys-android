@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lorem_title">Generátor Lorem Ipsum</string>
+    <string name="lorem_description">Generování zástupného textu</string>
+    <string name="lorem_keywords">lorem, ipsum, text, zástupný text, výplňový text, placeholder</string>
+    <string name="lorem_unit">Jednotka</string>
+    <string name="lorem_unit_words">Slova</string>
+    <string name="lorem_unit_sentences">Věty</string>
+    <string name="lorem_unit_paragraphs">Odstavce</string>
+    <string name="lorem_unit_characters">Znaky</string>
+    <string name="lorem_format_plain">Prostý</string>
+    <string name="lorem_start_classic">Začít slovy „Lorem ipsum“</string>
+    <string name="lorem_regenerate">Generovat znovu</string>
+    <string name="lorem_error_count">Zadejte celé číslo od 1 do %1$d.</string>
+    <string name="lorem_result">Text · %1$s · %2$s</string>
+    <plurals name="lorem_words">
+        <item quantity="one">%1$,d slovo</item>
+        <item quantity="few">%1$,d slova</item>
+        <item quantity="many">%1$,d slova</item>
+        <item quantity="other">%1$,d slov</item>
+    </plurals>
+    <plurals name="lorem_chars">
+        <item quantity="one">%1$,d znak</item>
+        <item quantity="few">%1$,d znaky</item>
+        <item quantity="many">%1$,d znaku</item>
+        <item quantity="other">%1$,d znaků</item>
+    </plurals>
+</resources>

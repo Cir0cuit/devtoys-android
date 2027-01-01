@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="uuid_title">UUID-generator</string>
+    <string name="uuid_description">Generera och avkoda UUID v1–v7</string>
+    <string name="uuid_keywords">uuid, guid, generera, v7, v5, avkoda, unikt id</string>
+    <string name="uuid_version">Version</string>
+    <string name="uuid_version_v4">v4 slumpmässig</string>
+    <string name="uuid_version_v7">v7 tidsordnad</string>
+    <string name="uuid_version_v1">v1 tid + nod</string>
+    <string name="uuid_version_v5">v5 namn, SHA-1</string>
+    <string name="uuid_version_v3">v3 namn, MD5</string>
+    <string name="uuid_version_nil">Nil</string>
+    <string name="uuid_version_max">Max</string>
+    <string name="uuid_namespace">Namespace</string>
+    <string name="uuid_namespace_custom">Anpassat</string>
+    <string name="uuid_namespace_uuid">UUID för namespace</string>
+    <string name="uuid_name">Namn</string>
+    <string name="uuid_namespace_missing">Ange en UUID för namespace.</string>
+    <string name="uuid_error_namespace">Anpassat namespace är inte en giltig UUID. Ange 32 hex-siffror, med eller utan bindestreck.</string>
+    <string name="uuid_format">Format</string>
+    <string name="uuid_format_plain">Enkel</string>
+    <string name="uuid_format_braces">Klamrar</string>
+    <string name="uuid_uppercase">Versaler</string>
+    <string name="uuid_hyphens">Bindestreck</string>
+    <string name="uuid_json_array">JSON-array</string>
+    <plurals name="uuid_count">
+        <item quantity="one">%1$d UUID</item>
+        <item quantity="other">%1$d UUID:er</item>
+    </plurals>
+</resources>

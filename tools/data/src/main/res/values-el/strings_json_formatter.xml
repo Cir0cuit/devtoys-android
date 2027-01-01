@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_formatter_title">Μορφοποίηση JSON</string>
+    <string name="json_formatter_description">Μορφοποίηση, επικύρωση και escape JSON</string>
+    <string name="json_formatter_keywords">format, formatter, minify, επικύρωση, έλεγχος, validate, escape, stringify, δέντρο, tree, ταξινόμηση, pretty print</string>
+    <string name="json_formatter_mode_format">Μορφοποίηση</string>
+    <string name="json_formatter_mode_escape">Escape</string>
+    <string name="json_formatter_mode_unescape">Unescape</string>
+    <string name="json_formatter_text_input">Είσοδος κειμένου</string>
+    <string name="json_formatter_lenient">Ελαστικός έλεγχος</string>
+    <string name="json_formatter_tree_view">Προβολή δέντρου</string>
+    <string name="json_formatter_error_string">Δεν είναι έγκυρη συμβολοσειρά JSON. %1$s</string>
+    <string name="json_formatter_error_try_lenient">%1$s Διορθώστε το σε εκείνο το σημείο ή ενεργοποιήστε την επιλογή «Ελαστικός έλεγχος», ώστε να επιτρέπονται σχόλια, μονά εισαγωγικά, κλειδιά χωρίς εισαγωγικά και κόμμα μετά το τελευταίο στοιχείο.</string>
+</resources>

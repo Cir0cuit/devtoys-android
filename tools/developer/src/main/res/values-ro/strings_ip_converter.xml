@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ip_converter_title">Convertor de adrese IP</string>
+    <string name="ip_converter_description">Convertește și inspectează adrese IPv4 și IPv6</string>
+    <string name="ip_converter_keywords">ip, ipv4, ipv6, adresă, zecimal, hex, binar, ptr, reverse dns, dns invers, ula, 6to4, mapped</string>
+    <string name="ip_converter_input">Adresă IP, număr întreg sau hex cu 0x</string>
+    <string name="ip_converter_error">Introdu o adresă IPv4, de exemplu 192.168.1.1, o adresă IPv6, de exemplu 2001:db8::1, sau un număr, de exemplu 3232235777 ori 0xC0A80101.</string>
+    <string name="ip_converter_dotted">Zecimal cu puncte</string>
+    <string name="ip_converter_decimal">Zecimal</string>
+    <string name="ip_converter_hex">Hex</string>
+    <string name="ip_converter_octal">Octal</string>
+    <string name="ip_converter_binary">Binar</string>
+    <string name="ip_converter_compressed">Comprimată</string>
+    <string name="ip_converter_expanded">Extinsă</string>
+    <string name="ip_converter_mapped">IPv6 cu IPv4 mapată</string>
+    <string name="ip_converter_6to4">Prefix 6to4</string>
+    <string name="ip_converter_embedded">IPv4 încorporată</string>
+    <string name="ip_converter_ptr">DNS invers (PTR)</string>
+    <string name="ip_converter_url">Formă pentru URL</string>
+    <string name="ip_converter_generate_ula">Generează ULA /48</string>
+    <string name="ip_converter_ula">Prefix unic local aleatoriu (RFC 4193)</string>
+</resources>

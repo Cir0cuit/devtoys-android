@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encrypt_title">टेक्स्ट एन्क्रिप्शन</string>
+    <string name="encrypt_description">AES से टेक्स्ट एन्क्रिप्ट और डिक्रिप्ट करें</string>
+    <string name="encrypt_keywords">aes, gcm, cbc, encrypt, decrypt, cipher, openssl, pbkdf2, password, एन्क्रिप्ट, डिक्रिप्ट, साइफ़र, पासवर्ड, कूटलेखन</string>
+    <string name="encrypt_encrypt">एन्क्रिप्ट करें</string>
+    <string name="encrypt_decrypt">डिक्रिप्ट करें</string>
+    <string name="encrypt_plain_text">सादा टेक्स्ट</string>
+    <string name="encrypt_input_encrypted">एन्क्रिप्ट किया गया टेक्स्ट (Base64)</string>
+    <string name="encrypt_output_encrypted">एन्क्रिप्ट किया गया (Base64)</string>
+    <string name="encrypt_password">पासवर्ड</string>
+    <string name="encrypt_raw_key">रॉ कुंजी</string>
+    <string name="encrypt_key">कुंजी (hex या Base64)</string>
+    <string name="encrypt_key_note">AES-128, 192 या 256 कुंजी: 16, 24 या 32 बाइट</string>
+    <string name="encrypt_iterations">PBKDF2 इटरेशन</string>
+    <string name="encrypt_iterations_invalid">इटरेशन की संख्या 1000 से 10000000 तक डालें।</string>
+    <string name="encrypt_format_gcm">PBKDF2-HMAC-SHA256 से बनी AES-256 कुंजी। आउटपुट: सॉल्ट, IV, साइफ़रटेक्स्ट और टैग।</string>
+    <string name="encrypt_format_openssl">OpenSSL फ़ॉर्मैट: %1$s</string>
+    <string name="encrypt_not_utf8">नतीजा मान्य UTF-8 टेक्स्ट नहीं है।</string>
+    <string name="encrypt_not_utf8_password">हो सकता है कि पासवर्ड या इटरेशन की संख्या गलत हो।</string>
+    <string name="encrypt_not_utf8_key">हो सकता है कि कुंजी गलत हो।</string>
+    <string name="encrypt_error_no_password">पासवर्ड डालें।</string>
+    <string name="encrypt_error_key">कुंजी 16, 24 या 32 बाइट की होनी चाहिए: 32, 48 या 64 hex अंक, या Base64।</string>
+    <string name="encrypt_error_base64">इनपुट मान्य Base64 नहीं है। एन्क्रिप्ट किया गया पूरा टेक्स्ट पेस्ट करें।</string>
+    <string name="encrypt_error_short_iv">इनपुट इतना छोटा है कि उसमें IV और साइफ़रटेक्स्ट नहीं हो सकते।</string>
+    <string name="encrypt_error_short_salt">इनपुट इतना छोटा है कि उसमें सॉल्ट, IV और टैग नहीं हो सकते।</string>
+    <string name="encrypt_error_no_header">इनपुट में OpenSSL का Salted__ हेडर नहीं है। क्या इसे AES-GCM या रॉ कुंजी से एन्क्रिप्ट किया गया था?</string>
+    <string name="encrypt_error_auth_password">ऑथेंटिकेशन नहीं हो सका: पासवर्ड या इटरेशन की संख्या गलत है, या डेटा बदला गया है।</string>
+    <string name="encrypt_error_auth_key">ऑथेंटिकेशन नहीं हो सका: कुंजी गलत है, या डेटा बदला गया है।</string>
+    <string name="encrypt_error_padding_password">डिक्रिप्ट नहीं किया जा सका: पासवर्ड या इटरेशन की संख्या गलत है, या डेटा खराब है।</string>
+    <string name="encrypt_error_padding_key">डिक्रिप्ट नहीं किया जा सका: कुंजी गलत है, या डेटा खराब है।</string>
+    <string name="encrypt_error_invalid">अमान्य इनपुट।</string>
+    <string name="encrypt_error_cipher">साइफ़र में गड़बड़ी हुई (%1$s)। कुंजी और इनपुट जांचें।</string>
+    <string name="encrypt_error_unknown">कोई गड़बड़ी हुई। इनपुट जांचें।</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_field">색상</string>
+    <string name="color_paste">“%1$s”에 붙여넣기</string>
+    <string name="color_paste_none">클립보드에 색상이 없습니다. hex 코드, rgb(), hsl() 또는 색상 이름을 복사하세요.</string>
+    <string name="color_error_invalid">색상이 아닙니다. #RRGGBB, rgb(), hsl(), hsv(), lab(), oklch() 또는 CSS 색상 이름을 사용하세요.</string>
+    <string name="color_red">빨강</string>
+    <string name="color_green">초록</string>
+    <string name="color_blue">파랑</string>
+    <string name="color_alpha">알파</string>
+    <string name="color_channel_value">%1$s 값</string>
+    <string name="color_image_remove">이미지 제거</string>
+    <string name="color_image_open_failed">이미지를 열 수 없습니다. JPEG, PNG 또는 WebP 이미지를 선택하세요.</string>
+    <string name="color_swatch_light_vibrant">밝고 선명한 색</string>
+    <string name="color_swatch_vibrant">선명한 색</string>
+    <string name="color_swatch_dark_vibrant">어둡고 선명한 색</string>
+    <string name="color_swatch_light_muted">밝고 차분한 색</string>
+    <string name="color_swatch_muted">차분한 색</string>
+    <string name="color_swatch_dark_muted">어둡고 차분한 색</string>
+</resources>

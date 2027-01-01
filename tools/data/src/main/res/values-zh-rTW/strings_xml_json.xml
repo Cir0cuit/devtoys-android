@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_json_description">XML 與 JSON 互相轉換</string>
+    <string name="xml_json_keywords">xml, json, 轉換, 轉換器, 轉檔, soap, rss</string>
+    <string name="xml_json_to_json">XML 轉 JSON</string>
+    <string name="xml_json_to_xml">JSON 轉 XML</string>
+    <string name="xml_json_root_element">根元素（選填）</string>
+    <string name="xml_json_root_element_hint">留空則使用唯一的最上層鍵</string>
+    <string name="xml_json_error_convert">無法轉換這份 JSON。</string>
+    <string name="xml_json_error_one_key">JSON 必須只有一個最上層鍵，才能作為根元素的名稱。請輸入根元素名稱，將內容包在其中。</string>
+    <string name="xml_json_error_root_array">「%1$s」的值是陣列，會產生多個根元素。請輸入根元素名稱，將內容包在其中。</string>
+    <string name="xml_json_error_attribute_name">「%1$s」不是有效的 XML 屬性名稱。請重新命名這個鍵。</string>
+    <string name="xml_json_error_element_name">「%1$s」不是有效的 XML 元素名稱。請重新命名這個鍵，以字母或底線開頭，且不含空格。</string>
+</resources>

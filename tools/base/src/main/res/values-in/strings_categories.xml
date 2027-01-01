@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_converters">Konverter</string>
+    <string name="category_encoders_decoders">Enkoder &amp; dekoder</string>
+    <string name="category_formatters">Pemformat</string>
+    <string name="category_generators">Generator</string>
+    <string name="category_cryptography">Kriptografi</string>
+    <string name="category_text">Teks</string>
+    <string name="category_network_system">Jaringan &amp; sistem</string>
+    <string name="category_graphics">Grafis</string>
+</resources>

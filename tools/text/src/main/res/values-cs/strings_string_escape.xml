@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="string_escape_title">Escapování řetězců</string>
+    <string name="string_escape_description">Escapování řetězců pro kód, SQL, shell nebo CSV</string>
+    <string name="string_escape_keywords">escape, unescape, escapovat, odescapovat, řetězec, json, java, kotlin, sql, shell, csv, regex, unicode, uvozovky</string>
+    <string name="string_escape_format">Formát</string>
+    <string name="string_escape_format_sql">Řetězec SQL</string>
+    <string name="string_escape_format_csv">Pole CSV</string>
+    <string name="string_escape_format_regex">Regex (doslovný text)</string>
+    <string name="string_escape_escape">Escapovat</string>
+    <string name="string_escape_unescape">Odescapovat</string>
+    <string name="string_escape_escaped">Escapováno</string>
+    <string name="string_escape_unescaped">Odescapováno</string>
+    <string name="string_escape_error_unknown">Text se nepodařilo odescapovat.</string>
+    <string name="string_escape_error_code_point">Kódový bod na pozici %1$d je větší než U+10FFFF. Použijte nejvýše 6 šestnáctkových číslic do 10FFFF.</string>
+    <plurals name="string_escape_error_hex_digits">
+        <item quantity="one">Neplatná escape sekvence na pozici %1$d: očekává se %2$d šestnáctková číslice. Zpětné lomítko jako znak se zapisuje %3$s.</item>
+        <item quantity="few">Neplatná escape sekvence na pozici %1$d: očekávají se %2$d šestnáctkové číslice. Zpětné lomítko jako znak se zapisuje %3$s.</item>
+        <item quantity="many">Neplatná escape sekvence na pozici %1$d: očekává se %2$d šestnáctkové číslice. Zpětné lomítko jako znak se zapisuje %3$s.</item>
+        <item quantity="other">Neplatná escape sekvence na pozici %1$d: očekává se %2$d šestnáctkových číslic. Zpětné lomítko jako znak se zapisuje %3$s.</item>
+    </plurals>
+    <string name="string_escape_error_lone_backslash">Osamocené zpětné lomítko na pozici %1$d. Zpětné lomítko jako znak se zapisuje %2$s.</string>
+    <string name="string_escape_error_unknown_escape">Neznámá escape sekvence %1$s na pozici %2$d. Zpětné lomítko jako znak se zapisuje %3$s.</string>
+    <string name="string_escape_error_braces">Neplatná escape sekvence %1$s na pozici %2$d. Mezi složené závorky zadejte 1 až 6 šestnáctkových číslic.</string>
+    <string name="string_escape_error_single_quote">Neuzavřený apostrof na pozici %1$d. Doplňte koncový \'.</string>
+    <string name="string_escape_error_double_quote">Neuzavřená uvozovka. Doplňte koncovou \".</string>
+    <string name="string_escape_error_csv_end">Pole začíná uvozovkou, ale nekončí jí. Doplňte koncovou \".</string>
+    <string name="string_escape_error_csv_unpaired">Nespárovaná uvozovka uvnitř pole. V poli uzavřeném do uvozovek každou vnitřní uvozovku zdvojte (\"\").</string>
+</resources>

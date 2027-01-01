@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sql_formatter_title">Форматування SQL</string>
+    <string name="sql_formatter_description">Форматування або мініфікація запитів SQL</string>
+    <string name="sql_formatter_keywords">форматувати, format, мініфікувати, minify, запит, query, база даних</string>
+    <string name="sql_formatter_input">Вхідний SQL</string>
+    <string name="sql_formatter_case_upper">Верхній</string>
+    <string name="sql_formatter_case_lower">Нижній</string>
+    <string name="sql_formatter_case_keep">Без змін</string>
+    <string name="sql_formatter_output_minified">Мініфікований SQL</string>
+    <string name="sql_formatter_output_formatted">Відформатований SQL</string>
+    <string name="sql_formatter_error">Не вдалося відформатувати вхідні дані. %1$s</string>
+    <string name="sql_formatter_not_closed">Не закрито текстовий рядок, назву в лапках або коментар, тому все після їхнього початку залишено без змін.</string>
+</resources>

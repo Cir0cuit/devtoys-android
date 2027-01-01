@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idgen_title">ID- ja tokengeneraattori</string>
+    <string name="idgen_description">ULID, NanoID, Snowflake, KSUID ja tokenit</string>
+    <string name="idgen_keywords">ulid, nanoid, snowflake, ksuid, objectid, token, tunniste, salaisuus, secret, api-avain, api key, id, tarkastele, dekoodaa</string>
+    <string name="idgen_tab_inspect">Tarkastele</string>
+    <string name="idgen_field_id">ID</string>
+    <string name="idgen_type">Tyyppi</string>
+    <string name="idgen_kind_token">Satunnainen token</string>
+    <string name="idgen_alphabet">Merkistö</string>
+    <string name="idgen_alphabet_url">URL-turvallinen</string>
+    <string name="idgen_alphabet_alphanumeric">Kirjaimet ja numerot</string>
+    <string name="idgen_hex">Heksa</string>
+    <string name="idgen_alphabet_numbers">Numerot</string>
+    <string name="idgen_alphabet_custom">Oma</string>
+    <string name="idgen_custom_alphabet">Oma merkistö</string>
+    <string name="idgen_error_alphabet">Omassa merkistössä on oltava vähintään 2 eri merkkiä. Välilyöntejä ja emojeja ei lasketa.</string>
+    <string name="idgen_size">Pituus</string>
+    <string name="idgen_epoch">Epoch</string>
+    <string name="idgen_machine_id">Koneen ID (0–1023)</string>
+    <string name="idgen_error_machine">Koneen ID:n on oltava kokonaisluku väliltä 0–1023.</string>
+    <string name="idgen_bytes">Tavut</string>
+    <string name="idgen_encoding">Koodaus</string>
+    <string name="idgen_prefix">Etuliite, esim. sk_live_</string>
+    <plurals name="idgen_entropy">
+        <item quantity="one">Entropia: %1$d bitti.</item>
+        <item quantity="other">Entropia: %1$d bittiä.</item>
+    </plurals>
+    <plurals name="idgen_collision">
+        <item quantity="one">Törmäyksen todennäköisyys on 1 %% noin %1$s ID:n jälkeen.</item>
+        <item quantity="other">Törmäyksen todennäköisyys on 1 %% noin %1$s ID:n jälkeen.</item>
+    </plurals>
+    <string name="idgen_million">%1$.1f milj.</string>
+    <string name="idgen_billion">%1$.1f mrd.</string>
+    <string name="idgen_trillion">%1$.1f bilj.</string>
+</resources>

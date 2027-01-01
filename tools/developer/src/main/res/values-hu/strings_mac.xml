@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mac_title">MAC-cím-kereső</string>
+    <string name="mac_description">MAC-cím formázása és gyártójának keresése</string>
+    <string name="mac_keywords">mac, address, format, oui, vendor, eui-64, arp, cím, gyártó, formázás, hálózati kártya</string>
+    <string name="mac_input">MAC-cím, EUI-64 IPv6 vagy beillesztett szöveg</string>
+    <string name="mac_hint">Adjon meg 12 hexadecimális számjegyet (például 00:1A:2B:3C:4D:5E) vagy egy EUI-64 IPv6-címet, vagy illessze be az arp -a vagy az ip neigh kimenetét.</string>
+    <plurals name="mac_found">
+        <item quantity="one">%1$d cím található</item>
+        <item quantity="other">%1$d cím található</item>
+    </plurals>
+    <plurals name="mac_found_capped">
+        <item quantity="one">%1$d cím található, az első %2$d látható.</item>
+        <item quantity="other">%1$d cím található, az első %2$d látható.</item>
+    </plurals>
+    <string name="mac_share_title">MAC-címek</string>
+    <string name="mac_share_csv">Megosztás CSV-ként</string>
+    <string name="mac_address">MAC-cím</string>
+    <string name="mac_vendor">Gyártó</string>
+    <string name="mac_type">Típus</string>
+    <string name="mac_administration">Kiosztás</string>
+    <string name="mac_administration_local">Helyi (az U/L bit be van állítva)</string>
+    <string name="mac_administration_universal">Univerzális (a gyártó osztotta ki)</string>
+    <string name="mac_format_colon">Kettősponttal elválasztva</string>
+    <string name="mac_format_hyphen">Kötőjellel elválasztva</string>
+    <string name="mac_format_cisco">Cisco pontos formátum</string>
+    <string name="mac_eui64">EUI-64 interfészazonosító</string>
+    <string name="mac_link_local">IPv6 link-local (SLAAC)</string>
+    <string name="mac_type_unicast">Unicast</string>
+    <string name="mac_type_multicast">Multicast</string>
+    <string name="mac_type_broadcast">Broadcast</string>
+    <string name="mac_type_unicast_in_list">unicast</string>
+    <string name="mac_type_multicast_in_list">multicast</string>
+    <string name="mac_type_broadcast_in_list">broadcast</string>
+    <string name="mac_vendor_broadcast">Nincs: broadcast cím</string>
+    <string name="mac_vendor_multicast">Nincs: multicast cím</string>
+    <string name="mac_vendor_local">Nincs: helyileg kiosztott cím</string>
+    <string name="mac_vendor_loading">Keresés…</string>
+    <string name="mac_vendor_no_list">Nincs importált gyártólista</string>
+    <string name="mac_vendor_unknown">Nem szerepel az importált listában</string>
+    <string name="mac_local_note">A helyi kiosztást jelző bit be van állítva. Ez általában véletlenszerű, adatvédelmi célú MAC-cím (Android, iOS és Windows Wi-Fi), ezért nem tartozik hozzá gyártó.</string>
+    <string name="mac_vendor_list">Gyártólista</string>
+    <string name="mac_vendor_list_loading">Gyártólista betöltése…</string>
+    <plurals name="mac_vendor_list_imported">
+        <item quantity="one">%1$,d gyártói prefix, importálva: %2$s.</item>
+        <item quantity="other">%1$,d gyártói prefix, importálva: %2$s.</item>
+    </plurals>
+    <string name="mac_vendor_list_none">A gyártók neve az IEEE nyilvános OUI-listájából származik, amelyet a DevToys nem tartalmaz. Koppintson a Letöltés gombra az oui.txt böngészőben való megnyitásához, mentse a böngésző letöltési funkciójával, majd importálja itt. A fájl ezen a készüléken marad.</string>
+    <string name="mac_replace">Csere</string>
+    <string name="mac_remove">Eltávolítás</string>
+    <string name="mac_download">Letöltés</string>
+    <string name="mac_import">Importálás</string>
+    <string name="mac_error_not_oui">Ez nem az IEEE oui.txt fájljának tűnik. Töltse le az oui.txt fájlt az IEEE-től, és azt importálja.</string>
+    <string name="mac_error_read">A fájl nem olvasható.</string>
+</resources>

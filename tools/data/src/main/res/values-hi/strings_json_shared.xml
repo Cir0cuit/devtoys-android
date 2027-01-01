@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_save_as">इस रूप में सेव करें</string>
+    <string name="json_use_result">नतीजे को इनपुट बनाएं</string>
+    <string name="json_indentation">इंडेंटेशन</string>
+    <string name="json_indent_tab">टैब</string>
+    <string name="json_sort_keys">कुंजियां सॉर्ट करें</string>
+    <string name="json_tree_copy_value">वैल्यू कॉपी करें</string>
+    <string name="json_tree_copy_path">पाथ कॉपी करें</string>
+    <string name="json_tree_collapse">छोटा करें</string>
+    <string name="json_tree_expand">बड़ा करें</string>
+    <string name="json_tree_show_more">%1$d और दिखाएं</string>
+    <string name="json_tree_hint">बड़ा करने या वैल्यू कॉपी करने के लिए टैप करें। पाथ कॉपी करने के लिए दबाकर रखें।</string>
+    <string name="json_error_position">लाइन %1$d, कॉलम %2$d: %3$s।</string>
+    <string name="json_reason_malformed">गलत बनावट वाला JSON</string>
+    <string name="json_reason_invalid">अमान्य JSON</string>
+    <string name="json_reason_trailing">JSON वैल्यू के बाद अनपेक्षित कॉन्टेंट है</string>
+    <string name="json_reason_end_of_input">इनपुट यहीं खत्म हो गया</string>
+    <string name="json_reason_expected_name">यहां नाम होना चाहिए</string>
+    <string name="json_reason_expected_colon">यहां \':\' होना चाहिए</string>
+    <string name="json_reason_expected_value">यहां वैल्यू होनी चाहिए</string>
+    <string name="json_reason_unexpected_value">अनपेक्षित वैल्यू</string>
+    <string name="json_reason_unterminated_array">ऐरे बंद नहीं किया गया है</string>
+    <string name="json_reason_unterminated_object">ऑब्जेक्ट बंद नहीं किया गया है</string>
+    <string name="json_reason_unterminated_string">स्ट्रिंग बंद नहीं की गई है</string>
+    <string name="json_reason_unterminated_comment">कमेंट बंद नहीं किया गया है</string>
+    <string name="json_reason_unterminated_escape">एस्केप सीक्वेंस अधूरा है</string>
+    <string name="json_reason_invalid_escape">अमान्य एस्केप सीक्वेंस</string>
+    <string name="json_reason_bad_unicode_escape">गलत बनावट वाला Unicode एस्केप %1$s</string>
+    <string name="json_reason_escaped_apostrophe">स्ट्रिक्ट मोड में एस्केप किया गया कैरेक्टर \"\'\" अमान्य है</string>
+    <string name="json_reason_escaped_newline">स्ट्रिक्ट मोड में नई लाइन के कैरेक्टर को एस्केप नहीं किया जा सकता</string>
+    <string name="json_reason_control_characters">स्ट्रिक्ट मोड में बिना एस्केप वाले कंट्रोल कैरेक्टर (\\u0000-\\u001F) की अनुमति नहीं है</string>
+    <string name="json_reason_invalid_yaml">अमान्य YAML</string>
+    <string name="json_error_invalid">अमान्य JSON।</string>
+    <string name="json_error_invalid_yaml">अमान्य YAML</string>
+    <string name="json_error_yaml_too_large">एंकर एक्सपैंड करने पर दस्तावेज़ बहुत बड़ा हो जाता है।</string>
+    <string name="json_notice_duplicate_key">लाइन %2$d पर डुप्लीकेट कुंजी “%1$s” है। सिर्फ़ आखिरी वैल्यू रखी गई है।</string>
+    <string name="json_notice_foreign_numbers">बिना कोट वाली जो वैल्यू JSON संख्याएं नहीं हैं, जैसे 0xFF, .5 या NaN, वे स्ट्रिंग बन गई हैं।</string>
+</resources>

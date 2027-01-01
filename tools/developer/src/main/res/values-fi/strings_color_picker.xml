@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_picker_title">Värimuunnin</string>
+    <string name="color_picker_description">Muunna värejä HEX-, RGB-, HSL- ja HSV-muotoihin</string>
+    <string name="color_picker_keywords">väri, color, hex, rgb, hsl, hsv, oklch, lab, cmyk, pipetti, värivalitsin, värikoodi</string>
+    <string name="color_picker_from_image">Kuvasta</string>
+    <string name="color_picker_dominant_colors">Hallitsevat värit</string>
+    <string name="color_picker_use_swatch">Käytä väriä ”%1$s” %2$s</string>
+    <string name="color_picker_format_name">Nimi</string>
+</resources>

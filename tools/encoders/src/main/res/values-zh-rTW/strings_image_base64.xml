@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="image_base64_title">圖片 ↔ Base64</string>
+    <string name="image_base64_description">圖片與 Base64 互相轉換</string>
+    <string name="image_base64_keywords">圖片, 影像, 照片, 圖檔, base64, 編碼, 解碼, data uri</string>
+    <string name="image_base64_mode_encode">轉為 Base64</string>
+    <string name="image_base64_mode_decode">轉為圖片</string>
+    <string name="image_base64_pick_image">選擇圖片</string>
+    <string name="image_base64_take_photo">拍照</string>
+    <string name="image_base64_no_camera">沒有可用的相機應用程式</string>
+    <string name="image_base64_add_prefix">加上 data URI 前綴</string>
+    <string name="image_base64_selected_image">已選擇的圖片</string>
+    <string name="image_base64_save_txt">儲存為 .txt</string>
+    <string name="image_base64_copy_all">全部複製</string>
+    <string name="image_base64_copy_all_unavailable">全部複製，無法使用：內容太長，無法放入剪貼簿</string>
+    <string name="image_base64_clipboard_too_long">內容太長，無法放入 Android 的剪貼簿。請儲存成文字檔。</string>
+    <string name="image_base64_shortened">僅顯示前 %1$d 個字元，共 %2$,d 個。</string>
+    <string name="image_base64_warning_not_image">無法將這個檔案讀取為圖片，因此輸出是其原始位元組的編碼。</string>
+    <string name="image_base64_error_too_large">這張圖片太大，無法載入。請改用較小的圖片。</string>
+    <string name="image_base64_error_open">無法載入圖片：檔案無法開啟。請改用其他檔案。</string>
+    <string name="image_base64_error_load_reason">無法載入圖片：%1$s。請改用其他檔案。</string>
+    <string name="image_base64_error_load">無法載入圖片。請改用其他檔案。</string>
+    <string name="image_base64_load_txt">載入 .txt</string>
+    <string name="image_base64_save_png">儲存 PNG</string>
+    <string name="image_base64_decode_input">Base64 或 data URI</string>
+    <string name="image_base64_preview">預覽 · %1$d × %2$d</string>
+    <string name="image_base64_decoded_image">解碼後的圖片</string>
+    <string name="image_base64_share_chooser">分享圖片</string>
+    <string name="image_base64_error_share">無法分享圖片</string>
+    <string name="image_base64_error_not_image">這段 Base64 不是此裝置能讀取的圖片。請檢查內容是否完整。</string>
+    <string name="image_base64_error_invalid">無法解碼這段 Base64。請檢查內容是否完整。</string>
+    <string name="image_base64_error_too_large_device">這張圖片對此裝置來說太大。請改用較小的圖片。</string>
+    <string name="image_base64_error_clipboard_empty">剪貼簿中沒有文字。請先複製 Base64。</string>
+    <string name="image_base64_error_clipboard">無法讀取剪貼簿。請改為載入 .txt 檔案。</string>
+    <string name="image_base64_error_text_file_reason">無法讀取文字檔：%1$s</string>
+    <string name="image_base64_error_text_file">無法讀取文字檔。</string>
+</resources>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">वापस जाएं</string>
+    <string name="common_about_tool">इस टूल के बारे में</string>
+    <string name="common_favorite_add">पसंदीदा में जोड़ें</string>
+    <string name="common_favorite_remove">पसंदीदा से हटाएं</string>
+    <string name="common_cancel">रद्द करें</string>
+    <string name="common_close">बंद करें</string>
+    <string name="common_done">हो गया</string>
+    <string name="common_ok">ठीक है</string>
+    <string name="common_clear">साफ़ करें</string>
+    <string name="common_copy">कॉपी करें</string>
+    <string name="common_paste">पेस्ट करें</string>
+    <string name="common_save">सेव करें</string>
+    <string name="common_share">शेयर करें</string>
+    <string name="common_open_file">फ़ाइल खोलें</string>
+    <string name="common_search">खोजें</string>
+    <string name="common_input">इनपुट</string>
+    <string name="common_output">आउटपुट</string>
+    <string name="common_encode">एन्कोड करें</string>
+    <string name="common_decode">डिकोड करें</string>
+    <string name="common_copy_named">“%1$s” कॉपी करें</string>
+    <string name="common_clear_named">“%1$s” साफ़ करें</string>
+    <string name="common_paste_named">“%1$s” में पेस्ट करें</string>
+    <string name="common_output_empty">नतीजा यहां दिखेगा।</string>
+    <string name="common_long_text_note">%2$,d में से पहले %1$,d कैरेक्टर दिखाए जा रहे हैं। पूरा टेक्स्ट पाने के लिए कॉपी या सेव करें।</string>
+    <string name="common_long_text_locked">%1$s, %2$s। यहां बदलाव करने के लिए टेक्स्ट बहुत लंबा है।</string>
+    <string name="common_long_text_beginning">%1$s, %2$s। शुरुआती हिस्सा दिखाया जा रहा है।</string>
+    <plurals name="common_characters">
+        <item quantity="one">%1$,d कैरेक्टर</item>
+        <item quantity="other">%1$,d कैरेक्टर</item>
+    </plurals>
+    <plurals name="common_lines">
+        <item quantity="one">%1$,d लाइन</item>
+        <item quantity="other">%1$,d लाइनें</item>
+    </plurals>
+    <string name="common_copied">कॉपी किया गया</string>
+    <string name="common_saved">सेव किया गया</string>
+    <string name="common_clipboard_too_large">क्लिपबोर्ड के लिए बहुत बड़ा है</string>
+    <string name="common_share_too_large">टेक्स्ट के तौर पर शेयर करने के लिए बहुत बड़ा है। इसके बजाय फ़ाइल के रूप में सेव करें।</string>
+    <string name="common_no_share_target">कोई ऐप शेयर किया गया टेक्स्ट नहीं ले सकता</string>
+    <string name="common_no_file_manager">कोई फ़ाइल मैनेजर नहीं मिला</string>
+    <string name="common_file_open_failed">फ़ाइल नहीं खोली जा सकी</string>
+    <string name="common_file_save_failed">फ़ाइल सेव नहीं की जा सकी</string>
+    <string name="common_file_too_large">फ़ाइल %1$s से बड़ी है</string>
+</resources>

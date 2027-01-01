@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="otp_title">OTP जनरेटर</string>
+    <string name="otp_description">TOTP और HOTP कोड जनरेट करें और जांचें</string>
+    <string name="otp_keywords">otp, totp, hotp, 2fa, mfa, otpauth, authenticator, ओटीपी, वन टाइम पासवर्ड, ऑथेंटिकेटर</string>
+    <string name="otp_secret">सीक्रेट (Base32) या otpauth URI</string>
+    <string name="otp_generate_secret">सीक्रेट जनरेट करें</string>
+    <string name="otp_issuer">जारीकर्ता</string>
+    <string name="otp_account">खाता</string>
+    <string name="otp_type_totp">TOTP (समय)</string>
+    <string name="otp_type_hotp">HOTP (काउंटर)</string>
+    <plurals name="otp_digits">
+        <item quantity="one">%1$d अंक</item>
+        <item quantity="other">%1$d अंक</item>
+    </plurals>
+    <string name="otp_counter">काउंटर</string>
+    <string name="otp_counter_invalid">0 या उससे बड़ी पूर्ण संख्या डालें।</string>
+    <string name="otp_period">अवधि (सेकंड)</string>
+    <string name="otp_period_invalid">1 से 86400 सेकंड तक की अवधि डालें; आम तौर पर 30 होती है।</string>
+    <string name="otp_empty">Base32 सीक्रेट डालें, otpauth URI पेस्ट करें या सीक्रेट जनरेट करें।</string>
+    <string name="otp_next_in">अगला कोड %1$d s में</string>
+    <string name="otp_code_current">मौजूदा कोड</string>
+    <string name="otp_code_previous">पिछला कोड</string>
+    <string name="otp_code_next">अगला कोड</string>
+    <string name="otp_code_counter">कोड (काउंटर %1$d)</string>
+    <string name="otp_code_counter_next">अगला कोड (काउंटर %1$d)</string>
+    <string name="otp_uri">otpauth URI</string>
+    <string name="otp_check">कोड जांचें</string>
+    <string name="otp_check_current">मौजूदा स्टेप के लिए मान्य है।</string>
+    <string name="otp_check_previous">पिछले स्टेप के लिए मान्य है। दूसरी घड़ी या काउंटर एक स्टेप पीछे है।</string>
+    <string name="otp_check_next">अगले स्टेप के लिए मान्य है। दूसरी घड़ी या काउंटर एक स्टेप आगे है।</string>
+    <string name="otp_check_invalid">एक स्टेप आगे या पीछे तक भी मान्य नहीं है। सीक्रेट, एल्गोरिदम, अंकों की संख्या और डिवाइस की घड़ी जांचें।</string>
+    <string name="otp_error_base32">“%1$s” Base32 कैरेक्टर नहीं है। सिर्फ़ A-Z अक्षर और 2-7 अंक इस्तेमाल करें।</string>
+    <string name="otp_error_secret_short">सीक्रेट बहुत छोटा है। कम से कम 2 Base32 कैरेक्टर डालें।</string>
+    <string name="otp_error_uri_malformed" formatted="false">otpauth URI की बनावट गलत है। लेबल में स्पेस को %20 लिखें।</string>
+    <string name="otp_error_uri_scheme">URI की शुरुआत otpauth:// से होनी चाहिए।</string>
+    <string name="otp_error_uri_type">URI का टाइप totp या hotp होना चाहिए, जैसे otpauth://totp/...</string>
+    <string name="otp_error_uri_no_secret">URI में secret पैरामीटर नहीं है।</string>
+    <string name="otp_error_algorithm">एल्गोरिदम %1$s समर्थित नहीं है। SHA1, SHA256 या SHA512 इस्तेमाल करें।</string>
+    <string name="otp_error_digits">अंकों की संख्या 6, 7 या 8 होनी चाहिए।</string>
+    <string name="otp_error_uri_period">अवधि सेकंड में डालें, संख्या 0 से बड़ी होनी चाहिए।</string>
+</resources>

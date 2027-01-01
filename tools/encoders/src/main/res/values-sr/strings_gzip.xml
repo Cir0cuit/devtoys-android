@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gzip_description">Компресија и декомпресија: GZip, Zlib, Deflate</string>
+    <string name="gzip_keywords">gzip, zlib, deflate, inflate, gz, компримуј, декомпримуј, компресија, декомпресија, паковање, распакивање</string>
+    <string name="gzip_mode_compress">Компримуј</string>
+    <string name="gzip_mode_decompress">Декомпримуј</string>
+    <string name="gzip_encoding_hex">Хекс</string>
+    <string name="gzip_input_compress">Текст за компримовање</string>
+    <string name="gzip_input_decompress">Base64 или хекс за декомпримовање</string>
+    <string name="gzip_close_file">Затвори фајл</string>
+    <string name="gzip_summary">%1$s · %2$s → %3$s</string>
+    <string name="gzip_summary_ratio">%1$s · %2$s → %3$s (%4$d%%)</string>
+    <string name="gzip_output_decompressed">Декомпримовано</string>
+    <string name="gzip_output_hex">Компримовано (хекс)</string>
+    <string name="gzip_output_base64">Компримовано (Base64)</string>
+    <string name="gzip_too_large_to_show">Превелико за приказ овде. Сачувајте као фајл.</string>
+    <string name="gzip_error_invalid">Ово нису исправни %1$s подаци или нису потпуни. Проверите да ли је цео улаз копиран.</string>
+    <string name="gzip_error_output_too_large">Декомпримовани подаци су већи од %1$s.</string>
+    <string name="gzip_error_file_too_large">Овај фајл је већи од %1$s.</string>
+    <string name="gzip_error_file_open">Није могуће отворити фајл.</string>
+</resources>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="string_escape_title">Escape nizova znakova</string>
+    <string name="string_escape_description">Escape za kôd, SQL, ljusku ili CSV</string>
+    <string name="string_escape_keywords">unescape, string, json, java, kotlin, sql, shell, csv, regex, unicode, navodnici, posebni znakovi</string>
+    <string name="string_escape_format">Format</string>
+    <string name="string_escape_format_sql">SQL niz znakova</string>
+    <string name="string_escape_format_csv">CSV polje</string>
+    <string name="string_escape_format_regex">Doslovni tekst za regex</string>
+    <string name="string_escape_escape">Escape</string>
+    <string name="string_escape_unescape">Unescape</string>
+    <string name="string_escape_escaped">S escapeom</string>
+    <string name="string_escape_unescaped">Bez escapea</string>
+    <string name="string_escape_error_unknown">Unescape teksta nije uspio.</string>
+    <string name="string_escape_error_code_point">Kodna točka na položaju %1$d veća je od U+10FFFF. Upotrijebite najviše 6 hex znamenki, do 10FFFF.</string>
+    <plurals name="string_escape_error_hex_digits">
+        <item quantity="one">Escape na položaju %1$d nije valjan: očekuje se %2$d hex znamenka. Doslovnu obrnutu kosu crtu napišite kao %3$s.</item>
+        <item quantity="few">Escape na položaju %1$d nije valjan: očekuju se %2$d hex znamenke. Doslovnu obrnutu kosu crtu napišite kao %3$s.</item>
+        <item quantity="other">Escape na položaju %1$d nije valjan: očekuje se %2$d hex znamenki. Doslovnu obrnutu kosu crtu napišite kao %3$s.</item>
+    </plurals>
+    <string name="string_escape_error_lone_backslash">Usamljena obrnuta kosa crta na položaju %1$d. Doslovnu obrnutu kosu crtu napišite kao %2$s.</string>
+    <string name="string_escape_error_unknown_escape">Nepoznat escape %1$s na položaju %2$d. Doslovnu obrnutu kosu crtu napišite kao %3$s.</string>
+    <string name="string_escape_error_braces">Escape %1$s na položaju %2$d nije valjan. Unutar vitičastih zagrada upotrijebite od 1 do 6 hex znamenki.</string>
+    <string name="string_escape_error_single_quote">Jednostruki navodnik na položaju %1$d nije zatvoren. Dodajte završni \'.</string>
+    <string name="string_escape_error_double_quote">Dvostruki navodnik nije zatvoren. Dodajte završni \".</string>
+    <string name="string_escape_error_csv_end">Polje počinje navodnikom, ali ne završava njime. Dodajte završni \".</string>
+    <string name="string_escape_error_csv_unpaired">Neuparen navodnik unutar polja. U polju s navodnicima udvostručite svaki unutarnji navodnik (\"\").</string>
+</resources>

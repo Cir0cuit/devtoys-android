@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="data_json_input">Intrare JSON</string>
+    <plurals name="data_indent_spaces">
+        <item quantity="one">%1$d spațiu</item>
+        <item quantity="few">%1$d spații</item>
+        <item quantity="other">%1$d de spații</item>
+    </plurals>
+    <string name="data_minify">Minifică</string>
+    <string name="data_error_parse">Intrarea nu a putut fi analizată. %1$s</string>
+    <string name="data_error_position">Linia %1$d, coloana %2$d: %3$s</string>
+    <string name="data_error_too_deep">Documentul are prea multe niveluri imbricate.</string>
+    <string name="data_error_out_of_memory">Rezultatul este prea mare pentru memoria acestui dispozitiv.</string>
+</resources>

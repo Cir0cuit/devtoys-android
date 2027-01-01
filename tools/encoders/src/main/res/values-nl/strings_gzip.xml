@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gzip_description">GZip, Zlib en Deflate comprimeren en uitpakken</string>
+    <string name="gzip_keywords">gzip, zlib, deflate, inflate, comprimeren, decomprimeren, uitpakken, compress, gz</string>
+    <string name="gzip_mode_compress">Comprimeren</string>
+    <string name="gzip_mode_decompress">Uitpakken</string>
+    <string name="gzip_encoding_hex">Hex</string>
+    <string name="gzip_input_compress">Te comprimeren tekst</string>
+    <string name="gzip_input_decompress">Uit te pakken Base64 of hex</string>
+    <string name="gzip_close_file">Bestand sluiten</string>
+    <string name="gzip_summary">%1$s · %2$s → %3$s</string>
+    <string name="gzip_summary_ratio">%1$s · %2$s → %3$s (%4$d%%)</string>
+    <string name="gzip_output_decompressed">Uitgepakt</string>
+    <string name="gzip_output_hex">Gecomprimeerd (hex)</string>
+    <string name="gzip_output_base64">Gecomprimeerd (Base64)</string>
+    <string name="gzip_too_large_to_show">Te groot om hier te tonen. Sla het op als bestand.</string>
+    <string name="gzip_error_invalid">Dit zijn geen geldige %1$s-gegevens of ze zijn onvolledig. Controleer of de hele invoer is gekopieerd.</string>
+    <string name="gzip_error_output_too_large">De uitgepakte gegevens zijn groter dan %1$s.</string>
+    <string name="gzip_error_file_too_large">Dit bestand is groter dan %1$s.</string>
+    <string name="gzip_error_file_open">Kan het bestand niet openen.</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="string_escape_title">String escape-elése</string>
+    <string name="string_escape_description">Stringek escape-elése: kód, SQL, shell vagy CSV</string>
+    <string name="string_escape_keywords">escape, unescape, string, json, java, kotlin, sql, shell, csv, regex, unicode, quote, karakterlánc, idézőjel</string>
+    <string name="string_escape_format">Formátum</string>
+    <string name="string_escape_format_sql">SQL-string</string>
+    <string name="string_escape_format_csv">CSV-mező</string>
+    <string name="string_escape_format_regex">Regexliterál</string>
+    <string name="string_escape_escape">Escape</string>
+    <string name="string_escape_unescape">Unescape</string>
+    <string name="string_escape_escaped">Escape-elt</string>
+    <string name="string_escape_unescaped">Unescape-elt</string>
+    <string name="string_escape_error_unknown">A szöveg unescape-elése nem sikerült.</string>
+    <string name="string_escape_error_code_point">U+10FFFF fölötti kódpont (%1$d. pozíció). Legfeljebb 6 hexadecimális számjegyet adjon meg, 10FFFF-ig.</string>
+    <plurals name="string_escape_error_hex_digits">
+        <item quantity="one">Érvénytelen escape (%1$d. pozíció): %2$d hexadecimális számjegynek kell következnie. A fordított perjel így írható be: %3$s.</item>
+        <item quantity="other">Érvénytelen escape (%1$d. pozíció): %2$d hexadecimális számjegynek kell következnie. A fordított perjel így írható be: %3$s.</item>
+    </plurals>
+    <string name="string_escape_error_lone_backslash">Magában álló fordított perjel (%1$d. pozíció). A fordított perjel így írható be: %2$s.</string>
+    <string name="string_escape_error_unknown_escape">Ismeretlen escape: %1$s (%2$d. pozíció). A fordított perjel így írható be: %3$s.</string>
+    <string name="string_escape_error_braces">Érvénytelen %1$s escape (%2$d. pozíció). A kapcsos zárójelek közé 1–6 hexadecimális számjegyet írjon.</string>
+    <string name="string_escape_error_single_quote">Lezáratlan aposztróf (%1$d. pozíció). Írja be a záró \' jelet.</string>
+    <string name="string_escape_error_double_quote">Lezáratlan idézőjel. Írja be a záró \" jelet.</string>
+    <string name="string_escape_error_csv_end">A mező idézőjellel kezdődik, de nem azzal végződik. Írja be a záró \" jelet.</string>
+    <string name="string_escape_error_csv_unpaired">Páratlan idézőjel a mezőben. Idézőjeles mezőn belül minden idézőjelet kettőzzön meg (\"\").</string>
+</resources>

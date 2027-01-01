@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mac_title">Претрага MAC адреса</string>
+    <string name="mac_description">Форматирање MAC адресе и проналажење произвођача</string>
+    <string name="mac_keywords">oui, eui-64, arp, адреса, формат, произвођач, мрежна картица, хардверска адреса</string>
+    <string name="mac_input">MAC адреса, EUI-64 IPv6 или налепљени текст</string>
+    <string name="mac_hint">Унесите 12 хекс цифара као што је 00:1A:2B:3C:4D:5E, EUI-64 IPv6 адресу или налепите излаз команде arp -a или ip neigh.</string>
+    <plurals name="mac_found">
+        <item quantity="one">Пронађена је %1$d адреса</item>
+        <item quantity="few">Пронађене су %1$d адресе</item>
+        <item quantity="other">Пронађено је %1$d адреса</item>
+    </plurals>
+    <plurals name="mac_found_capped">
+        <item quantity="one">Пронађена је %1$d адреса, приказано је првих %2$d.</item>
+        <item quantity="few">Пронађене су %1$d адресе, приказано је првих %2$d.</item>
+        <item quantity="other">Пронађено је %1$d адреса, приказано је првих %2$d.</item>
+    </plurals>
+    <string name="mac_share_title">MAC адресе</string>
+    <string name="mac_share_csv">Дели као CSV</string>
+    <string name="mac_address">MAC адреса</string>
+    <string name="mac_vendor">Произвођач</string>
+    <string name="mac_type">Тип</string>
+    <string name="mac_administration">Додела</string>
+    <string name="mac_administration_local">Локална (постављен U/L бит)</string>
+    <string name="mac_administration_universal">Универзална (доделио произвођач)</string>
+    <string name="mac_format_colon">Раздвојено двотачкама</string>
+    <string name="mac_format_hyphen">Раздвојено цртицама</string>
+    <string name="mac_format_cisco">Cisco формат са тачкама</string>
+    <string name="mac_eui64">EUI-64 ID интерфејса</string>
+    <string name="mac_link_local">IPv6 link-local (SLAAC)</string>
+    <string name="mac_type_unicast">Уникаст</string>
+    <string name="mac_type_multicast">Мултикаст</string>
+    <string name="mac_type_broadcast">Броудкаст</string>
+    <string name="mac_type_unicast_in_list">уникаст</string>
+    <string name="mac_type_multicast_in_list">мултикаст</string>
+    <string name="mac_type_broadcast_in_list">броудкаст</string>
+    <string name="mac_vendor_broadcast">Нема: броудкаст адреса</string>
+    <string name="mac_vendor_multicast">Нема: мултикаст адреса</string>
+    <string name="mac_vendor_local">Нема: локално додељена</string>
+    <string name="mac_vendor_loading">Тражење…</string>
+    <string name="mac_vendor_no_list">Списак произвођача није увезен</string>
+    <string name="mac_vendor_unknown">Нема у увезеном списку</string>
+    <string name="mac_local_note">Постављен је бит локалне доделе. То је обично насумична MAC адреса ради приватности (Wi-Fi на Android-у, iOS-у и Windows-у), па нема произвођача.</string>
+    <string name="mac_vendor_list">Списак произвођача</string>
+    <string name="mac_vendor_list_loading">Учитавање списка произвођача…</string>
+    <plurals name="mac_vendor_list_imported">
+        <item quantity="one">%1$,d префикс произвођача, увезено %2$s.</item>
+        <item quantity="few">%1$,d префикса произвођача, увезено %2$s.</item>
+        <item quantity="other">%1$,d префикса произвођача, увезено %2$s.</item>
+    </plurals>
+    <string name="mac_vendor_list_none">Називи произвођача потичу из јавног IEEE OUI списка, који DevToys не садржи. Додирните „Преузми“ да бисте отворили oui.txt у прегледачу, сачувајте га опцијом за преузимање у прегледачу, па га увезите овде. Фајл остаје на овом уређају.</string>
+    <string name="mac_replace">Замени</string>
+    <string name="mac_remove">Уклони</string>
+    <string name="mac_download">Преузми</string>
+    <string name="mac_import">Увези</string>
+    <string name="mac_error_not_oui">Ово не изгледа као IEEE oui.txt. Преузмите oui.txt са сајта IEEE-а и увезите тај фајл.</string>
+    <string name="mac_error_read">Није могуће прочитати фајл.</string>
+</resources>

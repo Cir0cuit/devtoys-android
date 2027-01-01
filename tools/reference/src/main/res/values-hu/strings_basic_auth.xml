@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="basic_auth_title">Basic Auth-fejléc</string>
+    <string name="basic_auth_description">HTTP Basic Auth-fejlécek készítése, dekódolása</string>
+    <string name="basic_auth_keywords">basic, auth, authorization, header, http, base64, credentials, curl, fejléc, hitelesítés, felhasználónév, jelszó</string>
+    <string name="basic_auth_input">Authorization fejléc vagy token</string>
+    <string name="basic_auth_username">Felhasználónév</string>
+    <string name="basic_auth_password">Jelszó</string>
+    <string name="basic_auth_password_show">Jelszó megjelenítése</string>
+    <string name="basic_auth_password_hide">Jelszó elrejtése</string>
+    <string name="basic_auth_header">Fejléc</string>
+    <string name="basic_auth_value">Érték</string>
+    <string name="basic_auth_error_user_colon">A felhasználónévben nem lehet kettőspont (:). Távolítsa el; kettőspont csak a jelszóban lehet.</string>
+    <string name="basic_auth_error_not_base64">Nem érvényes Base64. Illessze be a teljes fejlécet vagy a „Basic” utáni értéket.</string>
+    <string name="basic_auth_error_no_colon">A dekódolt szövegben nincs kettőspont, tehát nem felhasználónév:jelszó formátumú. Ellenőrizze, hogy Basic Auth-értéket illesztett-e be.</string>
+</resources>

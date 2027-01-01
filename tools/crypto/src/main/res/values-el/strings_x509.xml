@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="x509_title">Αποκωδικοποιητής πιστοποιητικών X.509</string>
+    <string name="x509_description">Εξέταση πιστοποιητικών PEM, DER και PKCS#7</string>
+    <string name="x509_keywords">x509, πιστοποιητικό, certificate, pem, der, crt, cer, p7b, ssl, tls, pin, εκδότης, λήξη</string>
+    <string name="x509_input">Πιστοποιητικό PEM ή Base64</string>
+    <string name="x509_empty">Επικολλήστε ένα πιστοποιητικό ή ανοίξτε ένα αρχείο .pem, .crt, .cer ή .p7b για να δείτε τα πεδία του.</string>
+    <string name="x509_error_input">Δεν ήταν δυνατή η ανάγνωση του πιστοποιητικού. Επικολλήστε ένα πλήρες μπλοκ PEM ή το περιεχόμενό του σε Base64.</string>
+    <string name="x509_error_file">Δεν ήταν δυνατή η ανάγνωση πιστοποιητικού από αυτό το αρχείο. Επιλέξτε ένα αρχείο .pem, .crt, .cer ή .p7b.</string>
+    <plurals name="x509_unreadable">
+        <item quantity="one">%1$d μπλοκ πιστοποιητικού δεν ήταν δυνατό να διαβαστεί και δεν εμφανίζεται.</item>
+        <item quantity="other">%1$d μπλοκ πιστοποιητικών δεν ήταν δυνατό να διαβαστούν και δεν εμφανίζονται.</item>
+    </plurals>
+    <string name="x509_certificate">Πιστοποιητικό</string>
+    <string name="x509_certificate_of">Πιστοποιητικό %1$d από %2$d</string>
+    <string name="x509_copy_fields">Αντιγραφή όλων των πεδίων</string>
+    <string name="x509_share_fields">Κοινοποίηση πεδίων</string>
+    <string name="x509_more_actions">Περισσότερες ενέργειες</string>
+    <string name="x509_copy_base64">Αντιγραφή περιεχομένου Base64</string>
+    <string name="x509_save_pem">Αποθήκευση ως PEM</string>
+    <string name="x509_save_der">Αποθήκευση ως DER (.crt)</string>
+    <string name="x509_show_more">Εμφάνιση περισσότερων (απομένουν: %1$d)</string>
+    <string name="x509_field_subject">Υποκείμενο</string>
+    <string name="x509_field_san">Εναλλακτικά ονόματα υποκειμένου</string>
+    <string name="x509_field_issuer">Εκδότης</string>
+    <string name="x509_field_status">Κατάσταση</string>
+    <string name="x509_field_valid_from">Ισχύει από</string>
+    <string name="x509_field_valid_to">Ισχύει έως</string>
+    <string name="x509_field_public_key">Δημόσιο κλειδί</string>
+    <string name="x509_field_key_usage">Χρήση κλειδιού</string>
+    <string name="x509_field_extended_key_usage">Εκτεταμένη χρήση κλειδιού</string>
+    <string name="x509_field_basic_constraints">Βασικοί περιορισμοί</string>
+    <string name="x509_field_serial">Σειριακός αριθμός</string>
+    <string name="x509_field_signature_algorithm">Αλγόριθμος υπογραφής</string>
+    <string name="x509_field_version">Έκδοση</string>
+    <string name="x509_field_sha256">Δακτυλικό αποτύπωμα SHA-256</string>
+    <string name="x509_field_sha1">Δακτυλικό αποτύπωμα SHA-1</string>
+    <string name="x509_field_pin">Pin δημόσιου κλειδιού (SHA-256)</string>
+    <string name="x509_field_subject_key_id">Αναγνωριστικό κλειδιού υποκειμένου</string>
+    <string name="x509_field_authority_key_id">Αναγνωριστικό κλειδιού αρχής έκδοσης</string>
+    <string name="x509_copied_field">%1$s: %2$s</string>
+    <string name="x509_status_expired">Έληξε</string>
+    <string name="x509_status_not_yet">Δεν ισχύει ακόμη</string>
+    <plurals name="x509_status_valid">
+        <item quantity="one">Έγκυρο, λήγει σε %1$d ημέρα</item>
+        <item quantity="other">Έγκυρο, λήγει σε %1$d ημέρες</item>
+    </plurals>
+    <plurals name="x509_key_bits">
+        <item quantity="one">%1$s %2$d bit</item>
+        <item quantity="other">%1$s %2$d bit</item>
+    </plurals>
+    <string name="x509_san_binary">(δυαδικά δεδομένα)</string>
+    <string name="x509_not_ca">Δεν είναι CA</string>
+    <string name="x509_ca_unlimited">CA, χωρίς όριο μήκους διαδρομής</string>
+    <string name="x509_ca_path_length">CA, μήκος διαδρομής %1$d</string>
+</resources>

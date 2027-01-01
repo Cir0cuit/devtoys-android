@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_picker_title">Μετατροπέας χρωμάτων</string>
+    <string name="color_picker_description">Μετατροπή χρωμάτων μεταξύ HEX, RGB, HSL και HSV</string>
+    <string name="color_picker_keywords">χρώμα, color, hex, rgb, hsl, hsv, oklch, lab, cmyk, σταγονόμετρο, eyedropper</string>
+    <string name="color_picker_from_image">Από εικόνα</string>
+    <string name="color_picker_dominant_colors">Κυρίαρχα χρώματα</string>
+    <string name="color_picker_use_swatch">Χρήση: %1$s %2$s</string>
+    <string name="color_picker_format_name">Όνομα</string>
+</resources>

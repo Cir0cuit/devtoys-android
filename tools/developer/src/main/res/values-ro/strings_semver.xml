@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="semver_title">Comparare semver</string>
+    <string name="semver_description">Compară, sortează și verifică versiuni în intervale</string>
+    <string name="semver_keywords">versiune, version, compare, sortare, interval, range, npm, cargo, caret, tilde, dependență, dependency</string>
+    <string name="semver_mode_compare">Compară</string>
+    <string name="semver_mode_sort">Sortează</string>
+    <string name="semver_mode_range">Interval</string>
+    <string name="semver_version_a">Versiunea A</string>
+    <string name="semver_version_b">Versiunea B</string>
+    <string name="semver_error_a">Versiunea A nu este SemVer. Folosește MAJOR.MINOR.PATCH, de exemplu 1.2.3 sau 1.2.3-rc.1.</string>
+    <string name="semver_error_b">Versiunea B nu este SemVer. Folosește MAJOR.MINOR.PATCH, de exemplu 1.2.3 sau 1.2.3-rc.1.</string>
+    <string name="semver_result">Rezultat</string>
+    <string name="semver_decided_by">Criteriu decisiv</string>
+    <string name="semver_why_major">Major %1$s</string>
+    <string name="semver_why_minor">Minor %1$s</string>
+    <string name="semver_why_patch">Patch %1$s</string>
+    <string name="semver_why_pre_release">O versiune preliminară vine înaintea versiunii finale</string>
+    <string name="semver_why_longer">Când identificatorii comuni sunt egali, câștigă versiunea preliminară mai lungă</string>
+    <string name="semver_why_identifier">Identificatorul preliminar %1$d: %2$s</string>
+    <string name="semver_why_identifier_mixed">Identificatorul preliminar %1$d: %2$s (numerele vin înaintea textului)</string>
+    <string name="semver_why_build">Aceeași prioritate; metadatele de build sunt ignorate</string>
+    <string name="semver_why_identical">Identice</string>
+    <string name="semver_list">Versiuni, câte una pe linie</string>
+    <string name="semver_ascending">Crescător</string>
+    <string name="semver_descending">Descrescător</string>
+    <string name="semver_sorted">Sortate</string>
+    <plurals name="semver_skipped">
+        <item quantity="one">%1$d linie omisă, nu este SemVer: %2$s</item>
+        <item quantity="few">%1$d linii omise, nu sunt SemVer: %2$s</item>
+        <item quantity="other">%1$d de linii omise, nu sunt SemVer: %2$s</item>
+    </plurals>
+    <string name="semver_range">Interval, de exemplu ^1.2.3 || &gt;=2.0 &lt;3</string>
+    <string name="semver_requirement">Cerință, de exemplu &gt;=1.2, &lt;1.5</string>
+    <string name="semver_range_means">Intervalul înseamnă</string>
+    <string name="semver_highest">Cea mai mare din interval</string>
+    <string name="semver_none">Niciuna</string>
+    <plurals name="semver_shown">
+        <item quantity="one">Se afișează %1$d din %2$d versiune. Cea mai mare din interval este aleasă dintre toate.</item>
+        <item quantity="few">Se afișează primele %1$d din %2$d versiuni. Cea mai mare din interval este aleasă dintre toate.</item>
+        <item quantity="other">Se afișează primele %1$d din %2$d de versiuni. Cea mai mare din interval este aleasă dintre toate.</item>
+    </plurals>
+    <string name="semver_satisfies">Respectă intervalul</string>
+    <string name="semver_fails">Nu respectă %1$s</string>
+    <string name="semver_fails_range">Nu respectă intervalul</string>
+    <string name="semver_fails_pre_release">Versiune preliminară exclusă: intervalul nu menționează nicio versiune preliminară pentru %1$s</string>
+    <string name="semver_invalid">Nu este SemVer. Folosește MAJOR.MINOR.PATCH.</string>
+    <string name="semver_error_version">„%1$s” nu poate fi citit ca versiune.</string>
+    <string name="semver_error_number">Numărul %1$s este prea mare.</string>
+    <string name="semver_error_range">Intervalul nu poate fi citit.</string>
+    <string name="semver_range_forms">Folosește forme precum ^1.2.3, ~1.2, 1.x sau &gt;=1.0 &lt;2.0.</string>
+</resources>

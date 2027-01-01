@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reference_search_clear">Očisti pretraživanje</string>
+    <string name="reference_collapse">Sažmi: %1$s</string>
+    <string name="reference_expand">Proširi: %1$s</string>
+</resources>

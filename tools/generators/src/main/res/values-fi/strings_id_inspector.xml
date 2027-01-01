@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idinspect_hint">Tunnistaa UUID-, ULID-, KSUID-, ObjectId- ja Snowflake-tunnisteet.</string>
+    <string name="idinspect_error_empty">Liitä ID, jota haluat tarkastella.</string>
+    <string name="idinspect_error_unknown">ID:tä ei tunnistettu.</string>
+    <string name="idinspect_error_unrecognized">ID:tä ei tunnistettu. Liitä UUID (32 heksamerkkiä tai Base64), ULID (26 merkkiä), KSUID (27 merkkiä), ObjectId (24 heksamerkkiä) tai Snowflake (15–19 numeroa).</string>
+    <string name="idinspect_error_snowflake_too_large">%1$s on liian suuri 64-bittiseksi Snowflake-ID:ksi.</string>
+    <string name="idinspect_type">Tyyppi</string>
+    <string name="idinspect_time_utc">Aika (UTC)</string>
+    <string name="idinspect_time_local">Paikallinen aika</string>
+    <string name="idinspect_unix_ms">Unix-aika (ms)</string>
+    <string name="idinspect_version">Versio</string>
+    <string name="idinspect_version_none">ei ole</string>
+    <string name="idinspect_variant">Variantti</string>
+    <string name="idinspect_variant_ncs">NCS (vanha)</string>
+    <string name="idinspect_variant_microsoft">Microsoft (vanha)</string>
+    <string name="idinspect_variant_reserved">Varattu</string>
+    <string name="idinspect_clock_sequence">Kellosekvenssi</string>
+    <string name="idinspect_node">Solmu</string>
+    <string name="idinspect_canonical">Kanoninen muoto</string>
+    <string name="idinspect_braced_uppercase">Aaltosulkeissa, isot kirjaimet</string>
+    <string name="idinspect_as_ulid">ULID-muodossa</string>
+    <string name="idinspect_as_uuid">UUID-muodossa</string>
+    <string name="idinspect_random_process">Satunnaisarvo / prosessi</string>
+    <string name="idinspect_counter">Laskuri</string>
+    <string name="idinspect_randomness">Satunnaisosa</string>
+    <string name="idinspect_payload">Hyötykuorma</string>
+    <string name="idinspect_time_discord">Discord-aika (UTC)</string>
+    <string name="idinspect_time_twitter">Twitter / X -aika (UTC)</string>
+    <string name="idinspect_machine">Koneen ID</string>
+    <string name="idinspect_machine_value">%1$d (ylimmät 5 bittiä: %2$d, alimmat 5 bittiä: %3$d)</string>
+    <string name="idinspect_sequence">Järjestysnumero</string>
+</resources>

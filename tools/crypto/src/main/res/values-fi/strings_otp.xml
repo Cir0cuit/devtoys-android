@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="otp_title">OTP-generaattori</string>
+    <string name="otp_description">Luo ja tarkista TOTP- ja HOTP-koodeja</string>
+    <string name="otp_keywords">otp, totp, hotp, 2fa, mfa, otpauth, authenticator, kertakäyttökoodi, kaksivaiheinen tunnistautuminen, todennus</string>
+    <string name="otp_secret">Salaisuus (Base32) tai otpauth-URI</string>
+    <string name="otp_generate_secret">Luo salaisuus</string>
+    <string name="otp_issuer">Myöntäjä</string>
+    <string name="otp_account">Tili</string>
+    <string name="otp_type_totp">TOTP (aika)</string>
+    <string name="otp_type_hotp">HOTP (laskuri)</string>
+    <plurals name="otp_digits">
+        <item quantity="one">%1$d numero</item>
+        <item quantity="other">%1$d numeroa</item>
+    </plurals>
+    <string name="otp_counter">Laskuri</string>
+    <string name="otp_counter_invalid">Anna kokonaisluku, joka on 0 tai suurempi.</string>
+    <string name="otp_period">Jakso (sekuntia)</string>
+    <string name="otp_period_invalid">Anna jakson pituus väliltä 1–86400 sekuntia. Tavallisesti se on 30.</string>
+    <string name="otp_empty">Anna Base32-salaisuus, liitä otpauth-URI tai luo salaisuus.</string>
+    <string name="otp_next_in">Seuraava koodi %1$d s:n kuluttua</string>
+    <string name="otp_code_current">Nykyinen koodi</string>
+    <string name="otp_code_previous">Edellinen koodi</string>
+    <string name="otp_code_next">Seuraava koodi</string>
+    <string name="otp_code_counter">Koodi (laskuri %1$d)</string>
+    <string name="otp_code_counter_next">Seuraava koodi (laskuri %1$d)</string>
+    <string name="otp_uri">otpauth-URI</string>
+    <string name="otp_check">Tarkista koodi</string>
+    <string name="otp_check_current">Kelpaa nykyisellä askeleella.</string>
+    <string name="otp_check_previous">Kelpaa edellisellä askeleella. Toinen kello tai laskuri on yhden askeleen jäljessä.</string>
+    <string name="otp_check_next">Kelpaa seuraavalla askeleella. Toinen kello tai laskuri on yhden askeleen edellä.</string>
+    <string name="otp_check_invalid">Ei kelpaa edes yhden askeleen poikkeamalla. Tarkista salaisuus, algoritmi, numeroiden määrä ja laitteen kello.</string>
+    <string name="otp_error_base32">”%1$s” ei ole Base32-merkki. Käytä vain kirjaimia A-Z ja numeroita 2-7.</string>
+    <string name="otp_error_secret_short">Salaisuus on liian lyhyt. Anna vähintään 2 Base32-merkkiä.</string>
+    <string name="otp_error_uri_malformed" formatted="false">otpauth-URI on virheellisesti muotoiltu. Kirjoita nimen välilyönnit muodossa %20.</string>
+    <string name="otp_error_uri_scheme">URI:n alussa on oltava otpauth://.</string>
+    <string name="otp_error_uri_type">URI:n tyypin on oltava totp tai hotp, esim. otpauth://totp/…</string>
+    <string name="otp_error_uri_no_secret">URI:ssa ei ole secret-parametria.</string>
+    <string name="otp_error_algorithm">Ei tuettu algoritmi: %1$s. Käytä algoritmia SHA1, SHA256 tai SHA512.</string>
+    <string name="otp_error_digits">Numeroita on oltava 6, 7 tai 8.</string>
+    <string name="otp_error_uri_period">Jakson on oltava positiivinen määrä sekunteja.</string>
+</resources>

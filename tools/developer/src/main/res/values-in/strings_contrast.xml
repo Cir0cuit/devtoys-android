@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="contrast_title">Pemeriksa kontras</string>
+    <string name="contrast_description">Periksa kontras WCAG antara dua warna</string>
+    <string name="contrast_keywords">contrast, wcag, accessibility, aksesibilitas, a11y, color, warna, color blindness, buta warna</string>
+    <string name="contrast_text_color">Warna teks</string>
+    <string name="contrast_background">Latar belakang</string>
+    <string name="contrast_swap">Tukar warna teks dan latar belakang</string>
+    <string name="contrast_fix_aa">Penuhi AA</string>
+    <string name="contrast_fix_aaa">Penuhi AAA</string>
+    <string name="contrast_soften">Lembutkan</string>
+    <string name="contrast_fix_impossible">Tidak ada variasi warna teks ini yang mencapai %1$s di sini. Pilih latar belakang yang lebih terang atau lebih gelap.</string>
+    <string name="contrast_sample_large">Teks besar, 24 px atau 19 px tebal</string>
+    <string name="contrast_sample_normal">Teks isi normal terlihat seperti ini.</string>
+    <string name="contrast_check_aa_normal">AA teks normal</string>
+    <string name="contrast_check_aa_large">AA teks besar</string>
+    <string name="contrast_check_aaa_normal">AAA teks normal</string>
+    <string name="contrast_check_aaa_large">AAA teks besar</string>
+    <string name="contrast_check_ui">Komponen UI dan grafis</string>
+    <string name="contrast_check_comfort">Nyaman dibaca</string>
+    <string name="contrast_needs">butuh %1$s</string>
+    <string name="contrast_comfort_limit">%1$s atau kurang</string>
+    <string name="contrast_comfort_glare">Kontras yang sangat tinggi menyilaukan; ketuk “Lembutkan”</string>
+    <string name="contrast_pass">Lulus</string>
+    <string name="contrast_fail">Gagal</string>
+    <string name="contrast_too_high">Terlalu tinggi</string>
+    <string name="contrast_vision_simulation">Simulasi penglihatan warna</string>
+    <string name="contrast_vision_protanopia">Protanopia</string>
+    <string name="contrast_vision_deuteranopia">Deuteranopia</string>
+    <string name="contrast_vision_tritanopia">Tritanopia</string>
+</resources>

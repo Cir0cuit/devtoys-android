@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accent_dynamic">Dynaaminen</string>
+    <string name="accent_blue">Sininen</string>
+    <string name="accent_violet">Violetti</string>
+    <string name="accent_green">Vihreä</string>
+    <string name="accent_orange">Oranssi</string>
+    <string name="accent_red">Punainen</string>
+    <string name="accent_yellow">Keltainen</string>
+    <string name="accent_teal">Sinivihreä</string>
+    <string name="accent_pink">Vaaleanpunainen</string>
+    <string name="accent_cyan">Syaani</string>
+    <string name="accent_indigo">Indigo</string>
+</resources>

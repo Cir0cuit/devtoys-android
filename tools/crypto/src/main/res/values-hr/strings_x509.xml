@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="x509_title">Dekoder certifikata X.509</string>
+    <string name="x509_description">Pregled PEM, DER i PKCS#7 certifikata</string>
+    <string name="x509_keywords">x509, certifikat, pem, der, crt, cer, p7b, ssl, tls, pin, certificate</string>
+    <string name="x509_input">PEM ili Base64 certifikat</string>
+    <string name="x509_empty">Zalijepite certifikat ili otvorite datoteku .pem, .crt, .cer ili .p7b da biste vidjeli njegova polja.</string>
+    <string name="x509_error_input">Čitanje certifikata nije uspjelo. Zalijepite cijeli PEM blok ili njegov Base64 sadržaj.</string>
+    <string name="x509_error_file">Čitanje certifikata iz ove datoteke nije uspjelo. Odaberite datoteku .pem, .crt, .cer ili .p7b.</string>
+    <plurals name="x509_unreadable">
+        <item quantity="one">%1$d blok certifikata nije moguće pročitati i nije prikazan.</item>
+        <item quantity="few">%1$d bloka certifikata nije moguće pročitati i nisu prikazana.</item>
+        <item quantity="other">%1$d blokova certifikata nije moguće pročitati i nije prikazano.</item>
+    </plurals>
+    <string name="x509_certificate">Certifikat</string>
+    <string name="x509_certificate_of">Certifikat %1$d od %2$d</string>
+    <string name="x509_copy_fields">Kopiraj sva polja</string>
+    <string name="x509_share_fields">Podijeli polja</string>
+    <string name="x509_more_actions">Više radnji</string>
+    <string name="x509_copy_base64">Kopiraj Base64 sadržaj</string>
+    <string name="x509_save_pem">Spremi kao PEM</string>
+    <string name="x509_save_der">Spremi kao DER (.crt)</string>
+    <string name="x509_show_more">Prikaži još (preostalo: %1$d)</string>
+    <string name="x509_field_subject">Subjekt</string>
+    <string name="x509_field_san">Alternativni nazivi subjekta</string>
+    <string name="x509_field_issuer">Izdavatelj</string>
+    <string name="x509_field_status">Status</string>
+    <string name="x509_field_valid_from">Vrijedi od</string>
+    <string name="x509_field_valid_to">Vrijedi do</string>
+    <string name="x509_field_public_key">Javni ključ</string>
+    <string name="x509_field_key_usage">Upotreba ključa</string>
+    <string name="x509_field_extended_key_usage">Proširena upotreba ključa</string>
+    <string name="x509_field_basic_constraints">Osnovna ograničenja</string>
+    <string name="x509_field_serial">Serijski broj</string>
+    <string name="x509_field_signature_algorithm">Algoritam potpisa</string>
+    <string name="x509_field_version">Verzija</string>
+    <string name="x509_field_sha256">SHA-256 otisak</string>
+    <string name="x509_field_sha1">SHA-1 otisak</string>
+    <string name="x509_field_pin">Pin javnog ključa (SHA-256)</string>
+    <string name="x509_field_subject_key_id">Identifikator ključa subjekta</string>
+    <string name="x509_field_authority_key_id">Identifikator ključa izdavatelja</string>
+    <string name="x509_copied_field">%1$s: %2$s</string>
+    <string name="x509_status_expired">Istekao</string>
+    <string name="x509_status_not_yet">Još ne vrijedi</string>
+    <plurals name="x509_status_valid">
+        <item quantity="one">Vrijedi, istječe za %1$d dan</item>
+        <item quantity="few">Vrijedi, istječe za %1$d dana</item>
+        <item quantity="other">Vrijedi, istječe za %1$d dana</item>
+    </plurals>
+    <plurals name="x509_key_bits">
+        <item quantity="one">%1$s %2$d bit</item>
+        <item quantity="few">%1$s %2$d bita</item>
+        <item quantity="other">%1$s %2$d bitova</item>
+    </plurals>
+    <string name="x509_san_binary">(binarno)</string>
+    <string name="x509_not_ca">Nije CA</string>
+    <string name="x509_ca_unlimited">CA, bez ograničenja duljine putanje</string>
+    <string name="x509_ca_path_length">CA, duljina putanje %1$d</string>
+</resources>

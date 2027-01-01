@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="string_escape_title">Escapa strängar</string>
+    <string name="string_escape_description">Escapa strängar för kod, SQL, skal eller CSV</string>
+    <string name="string_escape_keywords">escape, unescape, avescapa, sträng, json, java, kotlin, sql, shell, skal, csv, regex, unicode, citattecken</string>
+    <string name="string_escape_format">Format</string>
+    <string name="string_escape_format_sql">SQL-sträng</string>
+    <string name="string_escape_format_csv">CSV-fält</string>
+    <string name="string_escape_format_regex">Regex-literal</string>
+    <string name="string_escape_escape">Escapa</string>
+    <string name="string_escape_unescape">Avescapa</string>
+    <string name="string_escape_escaped">Escapad</string>
+    <string name="string_escape_unescaped">Avescapad</string>
+    <string name="string_escape_error_unknown">Det gick inte att avescapa texten.</string>
+    <string name="string_escape_error_code_point">Kodpunkten på position %1$d är större än U+10FFFF. Använd högst 6 hex-siffror, upp till 10FFFF.</string>
+    <plurals name="string_escape_error_hex_digits">
+        <item quantity="one">Ogiltig escape-sekvens på position %1$d: %2$d hex-siffra förväntades. Skriv ett vanligt omvänt snedstreck som %3$s.</item>
+        <item quantity="other">Ogiltig escape-sekvens på position %1$d: %2$d hex-siffror förväntades. Skriv ett vanligt omvänt snedstreck som %3$s.</item>
+    </plurals>
+    <string name="string_escape_error_lone_backslash">Ensamt omvänt snedstreck på position %1$d. Skriv ett vanligt omvänt snedstreck som %2$s.</string>
+    <string name="string_escape_error_unknown_escape">Okänd escape-sekvens %1$s på position %2$d. Skriv ett vanligt omvänt snedstreck som %3$s.</string>
+    <string name="string_escape_error_braces">Ogiltig escape-sekvens %1$s på position %2$d. Använd 1 till 6 hex-siffror mellan klammerparenteserna.</string>
+    <string name="string_escape_error_single_quote">Oavslutat enkelt citattecken på position %1$d. Lägg till det avslutande \'.</string>
+    <string name="string_escape_error_double_quote">Oavslutat dubbelt citattecken. Lägg till det avslutande \".</string>
+    <string name="string_escape_error_csv_end">Fältet börjar med ett citattecken men slutar inte med ett. Lägg till det avslutande \".</string>
+    <string name="string_escape_error_csv_unpaired">Oparat citattecken i fältet. Dubblera varje citattecken i ett fält inom citattecken (\"\").</string>
+</resources>

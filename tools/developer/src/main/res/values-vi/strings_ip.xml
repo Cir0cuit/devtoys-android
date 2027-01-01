@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ip_label_class">Lớp</string>
+    <string name="ip_label_type">Loại địa chỉ</string>
+    <string name="ip_class_d">D (multicast)</string>
+    <string name="ip_class_e">E (dành riêng)</string>
+    <string name="ip_type_this_network">Mạng “này”</string>
+    <string name="ip_type_private">Riêng tư (RFC 1918)</string>
+    <string name="ip_type_cgnat">Không gian địa chỉ dùng chung, CGNAT (RFC 6598)</string>
+    <string name="ip_type_loopback">Loopback</string>
+    <string name="ip_type_link_local">Link-local</string>
+    <string name="ip_type_ietf">Cấp phát cho giao thức của IETF</string>
+    <string name="ip_type_documentation">Dùng trong tài liệu</string>
+    <string name="ip_type_test_net_1">Dùng trong tài liệu (TEST-NET-1)</string>
+    <string name="ip_type_test_net_2">Dùng trong tài liệu (TEST-NET-2)</string>
+    <string name="ip_type_test_net_3">Dùng trong tài liệu (TEST-NET-3)</string>
+    <string name="ip_type_6to4_relay">Anycast của relay 6to4, đã lỗi thời (RFC 7526)</string>
+    <string name="ip_type_benchmarking">Đo hiệu năng (RFC 2544)</string>
+    <string name="ip_type_multicast">Multicast</string>
+    <string name="ip_type_limited_broadcast">Broadcast giới hạn</string>
+    <string name="ip_type_reserved">Dành riêng</string>
+    <string name="ip_type_unspecified">Không chỉ định</string>
+    <string name="ip_type_ipv4_mapped">Ánh xạ từ IPv4</string>
+    <string name="ip_type_nat64_local">NAT64 dùng cục bộ (RFC 8215)</string>
+    <string name="ip_type_discard">Chỉ để hủy gói tin (RFC 6666)</string>
+    <string name="ip_type_ula">Unique local (ULA)</string>
+    <string name="ip_type_global_unicast">Unicast toàn cầu</string>
+    <string name="ip_type_public">Công cộng</string>
+</resources>

@@ -2,4 +2,8 @@
 <lint>
     <!-- False positive when value is assigned through withContext or after an early return in the producer. -->
     <issue id="ProduceStateDoesNotAssignValue" severity="ignore" />
+    <!-- A text without a translation is shown in English, so new texts do not have to wait for every language. -->
+    <issue id="MissingTranslation" severity="ignore" />
+    <!-- Lint does not know the form "many" of Catalan, French, Italian, Portuguese and Spanish, which newer Android versions use for millions. -->
+    <issue id="UnusedQuantity" severity="ignore" />
 </lint>

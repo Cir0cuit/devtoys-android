@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="string_escape_title">Екраниране на низове</string>
+    <string name="string_escape_description">Екраниране за код, SQL, shell или CSV</string>
+    <string name="string_escape_keywords">escape, unescape, string, json, java, kotlin, sql, shell, csv, regex, unicode, quote, ескейпване, деекраниране, низ, кавички</string>
+    <string name="string_escape_format">Формат</string>
+    <string name="string_escape_format_sql">SQL низ</string>
+    <string name="string_escape_format_csv">CSV поле</string>
+    <string name="string_escape_format_regex">Regex литерал</string>
+    <string name="string_escape_escape">Екраниране</string>
+    <string name="string_escape_unescape">Деекраниране</string>
+    <string name="string_escape_escaped">Екранирано</string>
+    <string name="string_escape_unescaped">Деекранирано</string>
+    <string name="string_escape_error_unknown">Текстът не може да се деекранира.</string>
+    <string name="string_escape_error_code_point">Кодовата точка на позиция %1$d е над U+10FFFF. Използвайте най-много 6 шестнадесетични цифри, до 10FFFF.</string>
+    <plurals name="string_escape_error_hex_digits">
+        <item quantity="one">Невалидна екранираща последователност на позиция %1$d: очаква се %2$d шестнадесетична цифра. За самата обратна наклонена черта въведете %3$s.</item>
+        <item quantity="other">Невалидна екранираща последователност на позиция %1$d: очакват се %2$d шестнадесетични цифри. За самата обратна наклонена черта въведете %3$s.</item>
+    </plurals>
+    <string name="string_escape_error_lone_backslash">Самостоятелна обратна наклонена черта на позиция %1$d. За самата обратна наклонена черта въведете %2$s.</string>
+    <string name="string_escape_error_unknown_escape">Неизвестна екранираща последователност %1$s на позиция %2$d. За самата обратна наклонена черта въведете %3$s.</string>
+    <string name="string_escape_error_braces">Невалидна последователност %1$s на позиция %2$d. Използвайте от 1 до 6 шестнадесетични цифри между фигурните скоби.</string>
+    <string name="string_escape_error_single_quote">Незатворена единична кавичка на позиция %1$d. Добавете затварящата \'.</string>
+    <string name="string_escape_error_double_quote">Незатворена двойна кавичка. Добавете затварящата \".</string>
+    <string name="string_escape_error_csv_end">Полето започва с кавичка, но не завършва с такава. Добавете затварящата \".</string>
+    <string name="string_escape_error_csv_unpaired">Кавичка без двойка в полето. Удвоете всяка кавичка в поле, оградено с кавички (\"\").</string>
+</resources>

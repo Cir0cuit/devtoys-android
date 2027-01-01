@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_shared_text">Texto</string>
+    <string name="text_shared_regex">Regex</string>
+    <string name="text_shared_ignore_case">Ignorar mayúsculas</string>
+    <string name="text_shared_use_result">Usar resultado como entrada</string>
+    <string name="text_shared_regex_slow">La búsqueda tardó más de 2 s. Usa un patrón más específico o un texto más corto.</string>
+    <string name="text_shared_regex_too_deep">El patrón necesita demasiada memoria con este texto. Simplifica los grupos repetidos o acorta el texto.</string>
+    <string name="text_shared_regex_stuck">Todavía se están ejecutando patrones anteriores. Cierra la app por completo y vuelve a abrirla para usar regex.</string>
+</resources>

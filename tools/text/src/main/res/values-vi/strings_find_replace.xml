@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_replace_title">Tìm &amp; thay thế</string>
+    <string name="find_replace_description">Thay thế văn bản hoặc kết quả khớp regex</string>
+    <string name="find_replace_keywords">find, replace, search, regex, substitute, sed, tìm kiếm, thay chữ</string>
+    <string name="find_replace_find">Tìm</string>
+    <string name="find_replace_with">Thay bằng</string>
+    <string name="find_replace_with_syntax">Thay bằng (%1$s)</string>
+    <string name="find_replace_whole_word">Cả từ</string>
+    <string name="find_replace_multiline">^$ theo từng dòng</string>
+    <string name="find_replace_dot_all">. khớp cả ngắt dòng</string>
+    <string name="find_replace_result">Kết quả</string>
+    <plurals name="find_replace_count">
+        <item quantity="other">Đã thay thế %1$d kết quả khớp</item>
+    </plurals>
+    <string name="find_replace_share_result">Chia sẻ kết quả</string>
+    <string name="find_replace_copy_result">Sao chép kết quả</string>
+    <string name="find_replace_error_pattern">Mẫu không hợp lệ: %1$s. Escape ký tự đặc biệt bằng \\ hoặc tắt “Regex”.</string>
+    <string name="find_replace_error_pattern_at">Mẫu không hợp lệ: %1$s gần vị trí %2$d. Escape ký tự đặc biệt bằng \\ hoặc tắt “Regex”.</string>
+    <string name="find_replace_error_replacement">Nội dung thay thế không hợp lệ: %1$s. Để có ký tự $, viết %2$s; để có ký tự \\, viết %3$s.</string>
+    <string name="find_replace_error_group">Nội dung thay thế không hợp lệ: %1$s. Dùng số nhóm có trong mẫu.</string>
+</resources>

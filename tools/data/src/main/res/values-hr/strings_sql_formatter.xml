@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sql_formatter_title">Formatiranje SQL-a</string>
+    <string name="sql_formatter_description">Formatiranje ili minifikacija SQL upita</string>
+    <string name="sql_formatter_keywords">sql, format, formatiraj, minify, minificiraj, upit, baza podataka, query</string>
+    <string name="sql_formatter_input">Ulazni SQL</string>
+    <string name="sql_formatter_case_upper">Velika slova</string>
+    <string name="sql_formatter_case_lower">Mala slova</string>
+    <string name="sql_formatter_case_keep">Bez izmjene</string>
+    <string name="sql_formatter_output_minified">Minificirani SQL</string>
+    <string name="sql_formatter_output_formatted">Formatirani SQL</string>
+    <string name="sql_formatter_error">Formatiranje unosa nije uspjelo. %1$s</string>
+    <string name="sql_formatter_not_closed">Niz znakova, naziv u navodnicima ili komentar nije zatvoren, pa sve od njegova početka ostaje nepromijenjeno.</string>
+</resources>

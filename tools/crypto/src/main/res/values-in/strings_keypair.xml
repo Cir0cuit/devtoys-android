@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keypair_title">Generator pasangan kunci</string>
+    <string name="keypair_description">Buat kunci RSA dan EC sebagai PEM, SSH, atau JWK</string>
+    <string name="keypair_keywords">rsa, ec, ecdsa, ssh, pem, jwk, key pair, public key, private key, kunci publik, kunci privat, openssh</string>
+    <string name="keypair_type">Jenis kunci</string>
+    <string name="keypair_ssh_comment">Komentar SSH (opsional)</string>
+    <string name="keypair_generate">Buat</string>
+    <string name="keypair_generating">Membuat kunci… RSA 4096 bisa memakan waktu beberapa detik.</string>
+    <string name="keypair_error">Tidak dapat membuat kunci (%1$s). Coba jenis kunci lain.</string>
+    <string name="keypair_ssh_public">Kunci publik OpenSSH</string>
+    <string name="keypair_ssh_fingerprint">Sidik jari SSH</string>
+    <string name="keypair_public_pem">Kunci publik (SPKI PEM)</string>
+    <string name="keypair_private_pem">Kunci privat (PKCS#8 PEM)</string>
+    <string name="keypair_public_jwk">JWK publik</string>
+    <string name="keypair_private_jwk">JWK privat</string>
+    <string name="keypair_save_public">Simpan kunci publik</string>
+    <string name="keypair_save_private">Simpan kunci privat</string>
+</resources>

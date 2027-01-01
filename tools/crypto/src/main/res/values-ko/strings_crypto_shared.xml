@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crypto_encoding_text">텍스트</string>
+    <string name="crypto_show_named">“%1$s” 표시</string>
+    <string name="crypto_hide_named">“%1$s” 숨기기</string>
+    <string name="crypto_matches">일치</string>
+    <string name="crypto_error_input_hex">입력이 올바른 hex 형식이 아닙니다. 0-9와 a-f를 두 자리씩 입력하세요.</string>
+    <string name="crypto_error_key_hex">키가 올바른 hex 형식이 아닙니다. 0-9와 a-f를 두 자리씩 입력하세요.</string>
+    <string name="crypto_error_message_hex">메시지가 올바른 hex 형식이 아닙니다. 0-9와 a-f를 두 자리씩 입력하세요.</string>
+    <string name="crypto_error_input_base64">입력이 올바른 Base64 형식이 아닙니다. 빠지거나 더 들어간 문자가 있는지 확인하세요.</string>
+    <string name="crypto_error_key_base64">키가 올바른 Base64 형식이 아닙니다. 빠지거나 더 들어간 문자가 있는지 확인하세요.</string>
+    <string name="crypto_error_message_base64">메시지가 올바른 Base64 형식이 아닙니다. 빠지거나 더 들어간 문자가 있는지 확인하세요.</string>
+</resources>

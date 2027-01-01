@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idinspect_hint">Розпізнає ідентифікатори UUID, ULID, KSUID, ObjectId і Snowflake.</string>
+    <string name="idinspect_error_empty">Вставте ID, щоб переглянути його вміст.</string>
+    <string name="idinspect_error_unknown">ID не розпізнано.</string>
+    <string name="idinspect_error_unrecognized">ID не розпізнано. Вставте UUID (32 шістнадцяткові цифри або Base64), ULID (26 символів), KSUID (27 символів), ObjectId (24 шістнадцяткові цифри) або Snowflake (15–19 цифр).</string>
+    <string name="idinspect_error_snowflake_too_large">%1$s — завелике число для 64-бітного Snowflake ID.</string>
+    <string name="idinspect_type">Тип</string>
+    <string name="idinspect_time_utc">Час (UTC)</string>
+    <string name="idinspect_time_local">Місцевий час</string>
+    <string name="idinspect_unix_ms">Час Unix (мс)</string>
+    <string name="idinspect_version">Версія</string>
+    <string name="idinspect_version_none">немає</string>
+    <string name="idinspect_variant">Варіант</string>
+    <string name="idinspect_variant_ncs">NCS (застарілий)</string>
+    <string name="idinspect_variant_microsoft">Microsoft (застарілий)</string>
+    <string name="idinspect_variant_reserved">Зарезервований</string>
+    <string name="idinspect_clock_sequence">Послідовність годинника</string>
+    <string name="idinspect_node">Вузол</string>
+    <string name="idinspect_canonical">Канонічний запис</string>
+    <string name="idinspect_braced_uppercase">У фігурних дужках, верхній регістр</string>
+    <string name="idinspect_as_ulid">Як ULID</string>
+    <string name="idinspect_as_uuid">Як UUID</string>
+    <string name="idinspect_random_process">Випадкове значення / процес</string>
+    <string name="idinspect_counter">Лічильник</string>
+    <string name="idinspect_randomness">Випадкова частина</string>
+    <string name="idinspect_payload">Корисне навантаження</string>
+    <string name="idinspect_time_discord">Час Discord (UTC)</string>
+    <string name="idinspect_time_twitter">Час Twitter / X (UTC)</string>
+    <string name="idinspect_machine">ID машини</string>
+    <string name="idinspect_machine_value">%1$d (старші 5 бітів: %2$d, молодші 5 бітів: %3$d)</string>
+    <string name="idinspect_sequence">Порядковий номер</string>
+</resources>

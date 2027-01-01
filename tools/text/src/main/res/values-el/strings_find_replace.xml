@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_replace_title">Εύρεση και αντικατάσταση</string>
+    <string name="find_replace_description">Αντικατάσταση κειμένου ή αντιστοιχιών regex</string>
+    <string name="find_replace_keywords">find, replace, αναζήτηση, search, κανονική έκφραση, substitute, sed</string>
+    <string name="find_replace_find">Εύρεση</string>
+    <string name="find_replace_with">Αντικατάσταση με</string>
+    <string name="find_replace_with_syntax">Αντικατάσταση με (%1$s)</string>
+    <string name="find_replace_whole_word">Ολόκληρη λέξη</string>
+    <string name="find_replace_multiline">^$ ανά γραμμή</string>
+    <string name="find_replace_dot_all">. και σε αλλαγή γραμμής</string>
+    <string name="find_replace_result">Αποτέλεσμα</string>
+    <plurals name="find_replace_count">
+        <item quantity="one">Αντικαταστάθηκε %1$d αντιστοιχία</item>
+        <item quantity="other">Αντικαταστάθηκαν %1$d αντιστοιχίες</item>
+    </plurals>
+    <string name="find_replace_share_result">Κοινοποίηση αποτελέσματος</string>
+    <string name="find_replace_copy_result">Αντιγραφή αποτελέσματος</string>
+    <string name="find_replace_error_pattern">Μη έγκυρο μοτίβο: %1$s. Προσθέστε \\ πριν από τους ειδικούς χαρακτήρες ή απενεργοποιήστε το «Regex».</string>
+    <string name="find_replace_error_pattern_at">Μη έγκυρο μοτίβο: %1$s κοντά στη θέση %2$d. Προσθέστε \\ πριν από τους ειδικούς χαρακτήρες ή απενεργοποιήστε το «Regex».</string>
+    <string name="find_replace_error_replacement">Μη έγκυρη αντικατάσταση: %1$s. Για τον ίδιο τον χαρακτήρα $ γράψτε %2$s και για τον \\ γράψτε %3$s.</string>
+    <string name="find_replace_error_group">Μη έγκυρη αντικατάσταση: %1$s. Χρησιμοποιήστε αριθμό ομάδας που υπάρχει στο μοτίβο.</string>
+</resources>

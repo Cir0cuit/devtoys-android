@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hex_title">Hex-indkoder/-afkoder</string>
+    <string name="hex_description">Konvertér tekst til hex-bytes og tilbage</string>
+    <string name="hex_keywords">hex, encode, decode, hexdump, bytes, c array, hexadecimal, indkode, afkode</string>
+    <string name="hex_format">Format</string>
+    <string name="hex_format_plain">Almindelig</string>
+    <string name="hex_format_spaced">Med mellemrum</string>
+    <string name="hex_format_colons">Med kolon</string>
+    <string name="hex_format_escaped">\\x-escapes</string>
+    <string name="hex_format_list">0x-liste</string>
+    <string name="hex_format_c_array">C-array</string>
+    <string name="hex_format_kotlin">Kotlin-bytes</string>
+    <string name="hex_format_python">Python-bytes</string>
+    <string name="hex_format_dump">Hex-dump</string>
+    <string name="hex_uppercase">Store bogstaver</string>
+    <string name="hex_error_not_hex">Inputtet indeholder tegn, der ikke er hex-cifre (0-9, a-f).</string>
+    <string name="hex_error_odd_length">Hex kræver et lige antal cifre. Tilføj et 0 forrest, eller fjern et ciffer.</string>
+    <string name="hex_error_byte_value">“%1$s” er ikke en byteværdi.</string>
+    <string name="hex_error_dump_repeated">Dette dump udelader gentagne linjer (*). Lav det igen med hexdump -Cv.</string>
+    <string name="hex_error_dump_line">Denne linje er ikke en del af et hex-dump: %1$s</string>
+</resources>

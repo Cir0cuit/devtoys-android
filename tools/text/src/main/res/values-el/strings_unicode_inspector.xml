@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unicode_inspector_title">Εξέταση Unicode</string>
+    <string name="unicode_inspector_description">Εξέταση κωδικών σημείων και εύρεση κρυφών χαρακτήρων</string>
+    <string name="unicode_inspector_keywords">ascii, πίνακας ascii, code point, κωδικό σημείο, αόρατος, zero width, bidi, homoglyph, κανονικοποίηση, normalize, nfc, utf-8, χαρακτήρας</string>
+    <string name="unicode_inspector_tab_inspect">Εξέταση</string>
+    <string name="unicode_inspector_tab_normalize">Κανονικοποίηση</string>
+    <string name="unicode_inspector_tab_ascii">Πίνακας ASCII</string>
+    <plurals name="unicode_inspector_code_points">
+        <item quantity="one">%1$d κωδικό σημείο</item>
+        <item quantity="other">%1$d κωδικά σημεία</item>
+    </plurals>
+    <plurals name="unicode_inspector_suspicious">
+        <item quantity="one">%1$d χαρακτήρας αόρατος ή αλλαγής κατεύθυνσης, επισημαίνεται παρακάτω.</item>
+        <item quantity="other">%1$d χαρακτήρες αόρατοι ή αλλαγής κατεύθυνσης, επισημαίνονται παρακάτω.</item>
+    </plurals>
+    <string name="unicode_inspector_remove">Κατάργηση</string>
+    <string name="unicode_inspector_scripts">Συστήματα γραφής: %1$s</string>
+    <string name="unicode_inspector_mixed_scripts">Διαφορετικά συστήματα γραφής σε μία λέξη: %1$s. Γράμματα που μοιάζουν ίδια μπορεί να διαφέρουν.</string>
+    <string name="unicode_inspector_unassigned">Μη εκχωρημένο</string>
+    <string name="unicode_inspector_unknown_category">Άγνωστη κατηγορία</string>
+    <string name="unicode_inspector_no_block">Χωρίς μπλοκ</string>
+    <plurals name="unicode_inspector_form_same">
+        <item quantity="one">%1$s, %2$d κωδικό σημείο, ίδιο με την είσοδο</item>
+        <item quantity="other">%1$s, %2$d κωδικά σημεία, ίδια με την είσοδο</item>
+    </plurals>
+    <plurals name="unicode_inspector_form_differs">
+        <item quantity="one">%1$s, %2$d κωδικό σημείο, διαφέρει από την είσοδο</item>
+        <item quantity="other">%1$s, %2$d κωδικά σημεία, διαφέρουν από την είσοδο</item>
+    </plurals>
+    <string name="unicode_inspector_ascii_dec">Dec</string>
+    <string name="unicode_inspector_ascii_hex">Hex</string>
+    <string name="unicode_inspector_ascii_oct">Oct</string>
+    <string name="unicode_inspector_ascii_binary">Δυαδικό</string>
+    <string name="unicode_inspector_ascii_char">Χαρ.</string>
+</resources>

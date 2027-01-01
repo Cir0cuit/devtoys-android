@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_title">Відомості про пристрій</string>
+    <string name="device_description">ОС, екран, ABI, пам\'ять і мовні параметри</string>
+    <string name="device_keywords">телефон, android, api, sdk, екран, dpi, abi, пам\'ять, локаль, user agent, збірка, інформація, device</string>
+    <string name="device_copy_markdown">Копіювати як Markdown</string>
+    <string name="device_section_device">Пристрій</string>
+    <string name="device_section_screen">Екран</string>
+    <string name="device_section_memory">Пам\'ять</string>
+    <string name="device_section_locale">Мовні параметри й час</string>
+    <string name="device_manufacturer">Виробник</string>
+    <string name="device_model">Модель</string>
+    <string name="device_brand">Бренд</string>
+    <string name="device_codename">Кодова назва</string>
+    <string name="device_product">Продукт</string>
+    <string name="device_hardware">Апаратна платформа</string>
+    <string name="device_soc">Процесор (SoC)</string>
+    <string name="device_abis">Підтримувані ABI</string>
+    <string name="device_android_version">Версія Android</string>
+    <string name="device_api_level">Рівень API</string>
+    <string name="device_security_patch">Оновлення системи безпеки</string>
+    <string name="device_build">Номер збірки</string>
+    <string name="device_fingerprint">Ідентифікатор збірки</string>
+    <string name="device_kernel">Ядро</string>
+    <string name="device_unknown">Невідомо</string>
+    <string name="device_resolution">Роздільна здатність</string>
+    <string name="device_app_window">Вікно застосунку</string>
+    <string name="device_density">Щільність пікселів</string>
+    <string name="device_refresh_rate">Частота оновлення</string>
+    <string name="device_font_scale">Масштаб шрифту</string>
+    <string name="device_refresh_rate_value">%1$s Hz (макс. %2$s Hz)</string>
+    <string name="device_ram_total">Усього RAM</string>
+    <string name="device_ram_available">Доступно RAM</string>
+    <string name="device_heap_limit">Ліміт купи (heap) застосунку</string>
+    <string name="device_locale">Локаль</string>
+    <string name="device_languages">Бажані мови</string>
+    <string name="device_time_zone">Часовий пояс</string>
+    <string name="device_user_agent">User agent</string>
+    <string name="device_loading">Завантаження…</string>
+    <string name="device_not_available">Недоступно</string>
+</resources>

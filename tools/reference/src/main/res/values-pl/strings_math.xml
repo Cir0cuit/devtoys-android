@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="math_title">Kalkulator wyrażeń</string>
+    <string name="math_description">Obliczenia z hex, bin i operatorami bitowymi</string>
+    <string name="math_keywords">matematyka, działania, programisty, hex, szesnastkowo, binarnie, bitowe, oblicz, math</string>
+    <string name="math_expression">Wyrażenie</string>
+    <string name="math_help">Operatory: %1$s (potęga), %2$s. Funkcje: %3$s.</string>
+    <string name="math_decimal">Dziesiętnie</string>
+    <string name="math_hex">Szesnastkowo</string>
+    <string name="math_binary">Binarnie</string>
+    <string name="math_octal">Ósemkowo</string>
+    <string name="math_hex_64">Szesnastkowo (64 bity)</string>
+    <string name="math_binary_64">Binarnie (64 bity)</string>
+    <string name="math_octal_64">Ósemkowo (64 bity)</string>
+    <string name="math_error_too_long">Wyrażenie jest za długie. Limit znaków: %1$d.</string>
+    <string name="math_error_too_large">To wyrażenie jest zbyt duże, aby je obliczyć. Użyj mniejszych liczb.</string>
+    <string name="math_error_no_certain_digit">Po zaokrągleniu żadna cyfra tego wyniku nie jest pewna. Użyj mniejszych liczb lub liczb całkowitych.</string>
+    <string name="math_error_number_range">Jedna z liczb jest za duża lub za mała. Limit to %1$s.</string>
+    <string name="math_error_divisor_near_zero">Zaokrąglonego dzielnika nie da się odróżnić od zera. Zmień go na większą wartość.</string>
+    <string name="math_error_division_by_zero">Dzielenie przez zero. Zmień dzielnik na wartość różną od zera.</string>
+    <string name="math_error_ends_early">Wyrażenie kończy się zbyt wcześnie. Dodaj brakującą liczbę lub nawias zamykający.</string>
+    <string name="math_error_unexpected">Nieoczekiwany znak „%1$s” na pozycji %2$d. Sprawdź, czy nie brakuje operatora lub nawiasu.</string>
+    <string name="math_error_unclosed">Nawias „(” nie został zamknięty. Dodaj brakujący „)”.</string>
+    <string name="math_error_unclosed_call">Wywołanie %1$s( nie zostało zamknięte. Dodaj brakujący „)”.</string>
+    <string name="math_error_unknown_name">Nieznana nazwa „%1$s”. Użyj pi, e lub funkcji, np. sqrt(2).</string>
+    <string name="math_error_unknown_function">Nieznana funkcja „%1$s”. Spróbuj sqrt, ln, log, log2, sin, abs, round, min lub max.</string>
+    <string name="math_error_invalid_radix">„%1$s” nie jest prawidłową liczbą w systemie o podstawie %2$d.</string>
+    <string name="math_error_invalid_number">„%1$s” nie jest prawidłową liczbą.</string>
+    <string name="math_error_undefined">Wartość %1$s(%2$s) jest nieokreślona. Sprawdź zakres argumentu.</string>
+    <string name="math_error_power">Wartość %1$s ^ %2$s jest nieokreślona lub zbyt duża.</string>
+    <plurals name="math_error_arguments">
+        <item quantity="one">Funkcja %1$s przyjmuje %2$d argument, a podano %3$d.</item>
+        <item quantity="few">Funkcja %1$s przyjmuje %2$d argumenty, a podano %3$d.</item>
+        <item quantity="many">Funkcja %1$s przyjmuje %2$d argumentów, a podano %3$d.</item>
+        <item quantity="other">Funkcja %1$s przyjmuje %2$d argumentu, a podano %3$d.</item>
+    </plurals>
+    <string name="math_operation_shift">przesunięcie</string>
+    <string name="math_error_shift_amount">Przesunięcia o więcej niż 4096 bitów nie są obsługiwane.</string>
+    <string name="math_error_operand_size">Operacja „%1$s” obsługuje liczby do około 4000 bitów. Użyj mniejszych argumentów.</string>
+    <string name="math_error_not_whole">Operacja „%1$s” wymaga liczb całkowitych, a otrzymała %2$s. Użyj round().</string>
+    <string name="math_error_needs_more_digits">Operacja „%1$s” wymaga więcej cyfr, niż jest tu pewnych. Użyj mniejszych liczb lub liczb całkowitych.</string>
+    <plurals name="math_error_uncertain_digits">
+        <item quantity="one">Operacja „%1$s” wymaga wszystkich cyfr, ale w liczbie %3$s pewna jest tylko %2$d cyfra. Użyj mniejszych liczb lub liczb całkowitych.</item>
+        <item quantity="few">Operacja „%1$s” wymaga wszystkich cyfr, ale w liczbie %3$s pewne są tylko %2$d cyfry. Użyj mniejszych liczb lub liczb całkowitych.</item>
+        <item quantity="many">Operacja „%1$s” wymaga wszystkich cyfr, ale w liczbie %3$s pewnych jest tylko %2$d cyfr. Użyj mniejszych liczb lub liczb całkowitych.</item>
+        <item quantity="other">Operacja „%1$s” wymaga wszystkich cyfr, ale w liczbie %3$s pewne jest tylko %2$d cyfry. Użyj mniejszych liczb lub liczb całkowitych.</item>
+    </plurals>
+</resources>

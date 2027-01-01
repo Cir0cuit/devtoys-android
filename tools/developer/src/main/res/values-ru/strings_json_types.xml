@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_types_title">Типы из JSON</string>
+    <string name="json_types_description">Генерация типизированных моделей из JSON</string>
+    <string name="json_types_keywords">types, kotlin, typescript, swift, go, java, python, csharp, dart, rust, класс, class, модель, генератор кода</string>
+    <string name="json_types_language">Язык</string>
+    <string name="json_types_library">Библиотека</string>
+    <string name="json_types_library_none">Нет</string>
+    <string name="json_types_all_nullable">Все nullable</string>
+    <string name="json_types_mutable">Изменяемые</string>
+    <string name="json_types_camel_case">Ключи в camelCase</string>
+    <plurals name="json_types_error_depth">
+        <item quantity="one">Слишком глубокая вложенность JSON. Уровней должно быть меньше %1$d.</item>
+        <item quantity="few">Слишком глубокая вложенность JSON. Уровней должно быть меньше %1$d.</item>
+        <item quantity="many">Слишком глубокая вложенность JSON. Уровней должно быть меньше %1$d.</item>
+        <item quantity="other">Слишком глубокая вложенность JSON. Уровней должно быть меньше %1$d.</item>
+    </plurals>
+    <string name="json_types_error_stack">Вложенность JSON слишком глубокая для преобразования.</string>
+    <string name="json_types_error_invalid">Некорректный JSON: %1$s</string>
+    <string name="json_types_error_at">строка %1$d, столбец %2$d: %3$s.</string>
+    <string name="json_types_error_check">проверьте скобки, кавычки и запятые.</string>
+    <string name="json_types_error_root">на верхнем уровне должен быть объект или массив.</string>
+    <string name="json_types_problem_end">Неожиданный конец JSON</string>
+    <string name="json_types_problem_key">Ключ должен быть строкой</string>
+    <string name="json_types_problem_colon">После ключа ожидается \':\'</string>
+    <string name="json_types_problem_comma">Ожидается \',\' или \'}\'</string>
+    <string name="json_types_problem_rest">Лишний текст после конца JSON</string>
+</resources>

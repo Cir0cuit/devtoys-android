@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="image_base64_title">Immagine ↔ Base64</string>
+    <string name="image_base64_description">Converti immagini in Base64 e viceversa</string>
+    <string name="image_base64_keywords">immagine, base64, codificare, decodificare, encode, decode, foto, figura, data uri</string>
+    <string name="image_base64_mode_encode">In Base64</string>
+    <string name="image_base64_mode_decode">In immagine</string>
+    <string name="image_base64_pick_image">Scegli immagine</string>
+    <string name="image_base64_take_photo">Scatta foto</string>
+    <string name="image_base64_no_camera">Nessuna app fotocamera disponibile</string>
+    <string name="image_base64_add_prefix">Aggiungi prefisso data URI</string>
+    <string name="image_base64_selected_image">Immagine selezionata</string>
+    <string name="image_base64_save_txt">Salva come .txt</string>
+    <string name="image_base64_copy_all">Copia tutto</string>
+    <string name="image_base64_copy_all_unavailable">Copia tutto, non disponibile: troppo lungo per gli appunti</string>
+    <string name="image_base64_clipboard_too_long">Troppo lungo per gli appunti di Android. Salvalo come file di testo.</string>
+    <string name="image_base64_shortened">Mostrati i primi %1$d caratteri su %2$,d.</string>
+    <string name="image_base64_warning_not_image">Impossibile leggere questo file come immagine, quindi l\'output ne codifica i byte grezzi.</string>
+    <string name="image_base64_error_too_large">Questa immagine è troppo grande per essere caricata. Provane una più piccola.</string>
+    <string name="image_base64_error_open">Impossibile caricare l\'immagine: il file non si apre. Prova un altro file.</string>
+    <string name="image_base64_error_load_reason">Impossibile caricare l\'immagine: %1$s. Prova un altro file.</string>
+    <string name="image_base64_error_load">Impossibile caricare l\'immagine. Prova un altro file.</string>
+    <string name="image_base64_load_txt">Carica .txt</string>
+    <string name="image_base64_save_png">Salva PNG</string>
+    <string name="image_base64_decode_input">Base64 o data URI</string>
+    <string name="image_base64_preview">Anteprima · %1$d × %2$d</string>
+    <string name="image_base64_decoded_image">Immagine decodificata</string>
+    <string name="image_base64_share_chooser">Condividi immagine</string>
+    <string name="image_base64_error_share">Impossibile condividere l\'immagine</string>
+    <string name="image_base64_error_not_image">Questo Base64 non è un\'immagine leggibile da questo dispositivo. Controlla che sia completo.</string>
+    <string name="image_base64_error_invalid">Impossibile decodificare questo Base64. Controlla che sia completo.</string>
+    <string name="image_base64_error_too_large_device">Questa immagine è troppo grande per questo dispositivo. Provane una più piccola.</string>
+    <string name="image_base64_error_clipboard_empty">Gli appunti non contengono testo. Copia prima il Base64.</string>
+    <string name="image_base64_error_clipboard">Impossibile leggere gli appunti. Prova invece a caricare un file .txt.</string>
+    <string name="image_base64_error_text_file_reason">Impossibile leggere il file di testo: %1$s</string>
+    <string name="image_base64_error_text_file">Impossibile leggere il file di testo.</string>
+</resources>

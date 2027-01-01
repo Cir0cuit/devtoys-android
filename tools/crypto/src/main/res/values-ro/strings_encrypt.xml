@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encrypt_title">Criptare text</string>
+    <string name="encrypt_description">Criptează și decriptează text cu AES</string>
+    <string name="encrypt_keywords">aes, gcm, cbc, criptează, decriptare, decriptează, encrypt, decrypt, cifru, cipher, openssl, pbkdf2, parolă, secret</string>
+    <string name="encrypt_encrypt">Criptează</string>
+    <string name="encrypt_decrypt">Decriptează</string>
+    <string name="encrypt_plain_text">Text clar</string>
+    <string name="encrypt_input_encrypted">Text criptat (Base64)</string>
+    <string name="encrypt_output_encrypted">Criptat (Base64)</string>
+    <string name="encrypt_password">Parolă</string>
+    <string name="encrypt_raw_key">Cheie brută</string>
+    <string name="encrypt_key">Cheie (hex sau Base64)</string>
+    <string name="encrypt_key_note">Cheie AES-128, 192 sau 256: 16, 24 sau 32 de byți</string>
+    <string name="encrypt_iterations">Iterații PBKDF2</string>
+    <string name="encrypt_iterations_invalid">Introdu un număr de iterații de la 1000 la 10000000.</string>
+    <string name="encrypt_format_gcm">Cheie AES-256 din PBKDF2-HMAC-SHA256. Ieșire: salt, IV, text criptat și tag.</string>
+    <string name="encrypt_format_openssl">Format OpenSSL: %1$s</string>
+    <string name="encrypt_not_utf8">Rezultatul nu este text UTF-8 valid.</string>
+    <string name="encrypt_not_utf8_password">Poate că parola sau numărul de iterații este greșit.</string>
+    <string name="encrypt_not_utf8_key">Poate că cheia este greșită.</string>
+    <string name="encrypt_error_no_password">Introdu o parolă.</string>
+    <string name="encrypt_error_key">Cheia trebuie să aibă 16, 24 sau 32 de byți: 32, 48 sau 64 de cifre hex ori Base64.</string>
+    <string name="encrypt_error_base64">Intrarea nu conține Base64 valid. Inserează tot textul criptat.</string>
+    <string name="encrypt_error_short_iv">Intrarea este prea scurtă pentru a conține un IV și text criptat.</string>
+    <string name="encrypt_error_short_salt">Intrarea este prea scurtă pentru a conține salt, IV și tag.</string>
+    <string name="encrypt_error_no_header">Din intrare lipsește headerul OpenSSL Salted__. A fost criptată cu AES-GCM sau cu o cheie brută?</string>
+    <string name="encrypt_error_auth_password">Autentificarea a eșuat: parola sau numărul de iterații este greșit ori datele au fost modificate.</string>
+    <string name="encrypt_error_auth_key">Autentificarea a eșuat: cheia este greșită sau datele au fost modificate.</string>
+    <string name="encrypt_error_padding_password">Decriptarea a eșuat: parola sau numărul de iterații este greșit ori datele sunt corupte.</string>
+    <string name="encrypt_error_padding_key">Decriptarea a eșuat: cheia este greșită sau datele sunt corupte.</string>
+    <string name="encrypt_error_invalid">Intrare nevalidă.</string>
+    <string name="encrypt_error_cipher">Operația de cifrare a eșuat (%1$s). Verifică cheia și intrarea.</string>
+    <string name="encrypt_error_unknown">A apărut o eroare. Verifică intrarea.</string>
+</resources>

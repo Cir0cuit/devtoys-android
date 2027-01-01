@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rot13_title">ROT13 / Mật mã cổ điển</string>
+    <string name="rot13_description">ROT13, Caesar, Vigenère, XOR và nhiều loại khác</string>
+    <string name="rot13_keywords">cipher, caesar, rot47, atbash, vigenere, xor, ctf, mã hóa, giải mã, dịch chuyển</string>
+    <string name="rot13_cipher">Mật mã</string>
+    <string name="rot13_cipher_caesar">Caesar / ROT-N</string>
+    <string name="rot13_cipher_rot18">ROT18 (chữ cái + chữ số)</string>
+    <string name="rot13_cipher_atbash">Atbash</string>
+    <string name="rot13_cipher_vigenere">Vigenère</string>
+    <string name="rot13_cipher_xor">XOR (khóa lặp lại)</string>
+    <string name="rot13_input_text">Văn bản</string>
+    <string name="rot13_input_hex">Hex cần giải mã</string>
+    <string name="rot13_shift">Độ dịch</string>
+    <string name="rot13_show_all_shifts">Hiện mọi độ dịch</string>
+    <string name="rot13_key">Khóa</string>
+    <string name="rot13_encrypt">Mã hóa</string>
+    <string name="rot13_decrypt">Giải mã</string>
+    <string name="rot13_error_key_letters">Nhập khóa có chứa chữ cái A-Z.</string>
+    <string name="rot13_error_key_empty">Nhập khóa để XOR.</string>
+    <string name="rot13_output_encrypted_hex">Đã mã hóa (hex)</string>
+    <string name="rot13_output_decrypted">Đã giải mã</string>
+    <string name="rot13_output_result">Kết quả</string>
+    <string name="rot13_all_shifts">Mọi độ dịch, giống tiếng Anh nhất ở trên cùng</string>
+    <string name="rot13_shifts_shortened">%1$,d ký tự đầu tiên. Sao chép một dòng sẽ sao chép toàn bộ văn bản.</string>
+</resources>

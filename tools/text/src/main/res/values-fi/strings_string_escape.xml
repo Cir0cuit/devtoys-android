@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="string_escape_title">Merkkijonon escapointi</string>
+    <string name="string_escape_description">Escapoi merkkijonoja: koodi, SQL, shell tai CSV</string>
+    <string name="string_escape_keywords">escape, unescape, string, json, java, kotlin, sql, shell, csv, regex, unicode, lainausmerkki, kenoviiva</string>
+    <string name="string_escape_format">Muoto</string>
+    <string name="string_escape_format_sql">SQL-merkkijono</string>
+    <string name="string_escape_format_csv">CSV-kenttä</string>
+    <string name="string_escape_format_regex">Regex-literaali</string>
+    <string name="string_escape_escape">Escapoi</string>
+    <string name="string_escape_unescape">Unescapoi</string>
+    <string name="string_escape_escaped">Escapoitu</string>
+    <string name="string_escape_unescaped">Unescapoitu</string>
+    <string name="string_escape_error_unknown">Tekstiä ei voitu unescapoida.</string>
+    <string name="string_escape_error_code_point">Kohdan %1$d koodipiste on suurempi kuin U+10FFFF. Käytä enintään 6 heksamerkkiä ja enintään arvoa 10FFFF.</string>
+    <plurals name="string_escape_error_hex_digits">
+        <item quantity="one">Virheellinen escape-sekvenssi kohdassa %1$d: tarvitaan %2$d heksamerkki. Kirjoita tavallinen kenoviiva muodossa %3$s.</item>
+        <item quantity="other">Virheellinen escape-sekvenssi kohdassa %1$d: tarvitaan %2$d heksamerkkiä. Kirjoita tavallinen kenoviiva muodossa %3$s.</item>
+    </plurals>
+    <string name="string_escape_error_lone_backslash">Yksinäinen kenoviiva kohdassa %1$d. Kirjoita tavallinen kenoviiva muodossa %2$s.</string>
+    <string name="string_escape_error_unknown_escape">Tuntematon escape-sekvenssi %1$s kohdassa %2$d. Kirjoita tavallinen kenoviiva muodossa %3$s.</string>
+    <string name="string_escape_error_braces">Virheellinen escape-sekvenssi %1$s kohdassa %2$d. Käytä aaltosulkeiden välissä 1–6 heksamerkkiä.</string>
+    <string name="string_escape_error_single_quote">Kohdassa %1$d alkavaa yksinkertaista lainausmerkkiä ei ole suljettu. Lisää loppuun \'.</string>
+    <string name="string_escape_error_double_quote">Kaksinkertaista lainausmerkkiä ei ole suljettu. Lisää loppuun \".</string>
+    <string name="string_escape_error_csv_end">Kenttä alkaa lainausmerkillä mutta ei pääty siihen. Lisää loppuun \".</string>
+    <string name="string_escape_error_csv_unpaired">Kentän sisällä on lainausmerkki ilman paria. Kahdenna jokainen lainausmerkki lainausmerkeissä olevan kentän sisällä (\"\").</string>
+</resources>

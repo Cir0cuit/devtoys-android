@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hmac_title">Calculator HMAC</string>
+    <string name="hmac_description">Semnează sau verifică text cu o cheie HMAC</string>
+    <string name="hmac_keywords">hash, semnătură, signature, semnare, webhook, verificare, verify, cheie secretă</string>
+    <string name="hmac_message_label">Mesaj</string>
+    <string name="hmac_key_label">Cheie secretă</string>
+    <string name="hmac_message_encoding">Mesaj</string>
+    <string name="hmac_key_encoding">Cheie</string>
+    <string name="hmac_expected_label">Semnătură așteptată (opțional)</string>
+    <string name="hmac_expected_paste">Inserează semnătura</string>
+    <string name="hmac_signature_valid">Semnătură validă</string>
+    <string name="hmac_signature_invalid">Nevalidă. Verifică cheia, codificarea ei și algoritmul.</string>
+    <string name="hmac_error_empty_key">Cheia este goală după decodificare. Introdu cel puțin un byte.</string>
+    <string name="hmac_error_failed">%1$s nu a putut fi calculat. Alege alt algoritm.</string>
+</resources>

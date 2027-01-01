@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gzip_description">Komprimera och dekomprimera GZip, Zlib, Deflate</string>
+    <string name="gzip_keywords">gzip, zlib, deflate, inflate, komprimera, dekomprimera, packa upp, gz</string>
+    <string name="gzip_mode_compress">Komprimera</string>
+    <string name="gzip_mode_decompress">Dekomprimera</string>
+    <string name="gzip_encoding_hex">Hex</string>
+    <string name="gzip_input_compress">Text att komprimera</string>
+    <string name="gzip_input_decompress">Base64 eller hex att dekomprimera</string>
+    <string name="gzip_close_file">Stäng fil</string>
+    <string name="gzip_summary">%1$s · %2$s → %3$s</string>
+    <string name="gzip_summary_ratio">%1$s · %2$s → %3$s (%4$d %%)</string>
+    <string name="gzip_output_decompressed">Dekomprimerad</string>
+    <string name="gzip_output_hex">Komprimerad (hex)</string>
+    <string name="gzip_output_base64">Komprimerad (Base64)</string>
+    <string name="gzip_too_large_to_show">För stort för att visas här. Spara det som en fil i stället.</string>
+    <string name="gzip_error_invalid">Detta är inte giltiga %1$s-data, eller så är de ofullständiga. Kontrollera att allt kopierades.</string>
+    <string name="gzip_error_output_too_large">Dekomprimerade data är större än %1$s.</string>
+    <string name="gzip_error_file_too_large">Filen är större än %1$s.</string>
+    <string name="gzip_error_file_open">Det gick inte att öppna filen.</string>
+</resources>

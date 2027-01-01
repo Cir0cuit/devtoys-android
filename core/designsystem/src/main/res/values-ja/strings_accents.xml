@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accent_dynamic">ダイナミック</string>
+    <string name="accent_blue">ブルー</string>
+    <string name="accent_violet">バイオレット</string>
+    <string name="accent_green">グリーン</string>
+    <string name="accent_orange">オレンジ</string>
+    <string name="accent_red">レッド</string>
+    <string name="accent_yellow">イエロー</string>
+    <string name="accent_teal">ティール</string>
+    <string name="accent_pink">ピンク</string>
+    <string name="accent_cyan">シアン</string>
+    <string name="accent_indigo">インディゴ</string>
+</resources>

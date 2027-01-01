@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="number_base_title">Pretvornik brojevnih sustava</string>
+    <string name="number_base_description">Pretvorba brojeva: bin, oct, dec i hex</string>
+    <string name="number_base_keywords">baza, pretvori, binarno, oktalno, decimalno, hex, heksadecimalno, dvojni komplement, s predznakom, endian, radix</string>
+    <string name="number_base_number">Broj</string>
+    <string name="number_base_input_base">Ulazna baza</string>
+    <string name="number_base_tab_dec">Dec</string>
+    <string name="number_base_tab_hex">Hex</string>
+    <string name="number_base_tab_bin">Bin</string>
+    <string name="number_base_tab_oct">Oct</string>
+    <string name="number_base_width">Širina u bitovima</string>
+    <string name="number_base_width_any">Bilo koja</string>
+    <string name="number_base_width_bits">%1$d-bitna</string>
+    <string name="number_base_other_base">Druga baza</string>
+    <string name="number_base_group_digits">Grupiraj znamenke</string>
+    <string name="number_base_prefix">Prefiks</string>
+    <string name="number_base_decimal">Decimalno</string>
+    <string name="number_base_unsigned">Bez predznaka</string>
+    <string name="number_base_signed">S predznakom</string>
+    <string name="number_base_hexadecimal">Heksadecimalno</string>
+    <string name="number_base_binary">Binarno</string>
+    <string name="number_base_octal">Oktalno</string>
+    <string name="number_base_base_n">Baza %1$d</string>
+    <string name="number_base_bytes_big_endian">Bajtovi, big-endian</string>
+    <string name="number_base_bytes_little_endian">Bajtovi, little-endian</string>
+    <string name="number_base_error_decimal">Ovo nije valjan decimalni broj. Upotrijebite znamenke 0-9.</string>
+    <string name="number_base_error_hexadecimal">Ovo nije valjan heksadecimalni broj. Upotrijebite znamenke 0-9 i A-F.</string>
+    <string name="number_base_error_binary">Ovo nije valjan binarni broj. Upotrijebite samo 0 i 1.</string>
+    <string name="number_base_error_octal">Ovo nije valjan oktalni broj. Upotrijebite znamenke 0-7.</string>
+    <plurals name="number_base_error_too_wide">
+        <item quantity="one">Ovaj broj ne stane u %1$d bit. Odaberite veću širinu ili „Bilo koja”.</item>
+        <item quantity="few">Ovaj broj ne stane u %1$d bita. Odaberite veću širinu ili „Bilo koja”.</item>
+        <item quantity="other">Ovaj broj ne stane u %1$d bitova. Odaberite veću širinu ili „Bilo koja”.</item>
+    </plurals>
+</resources>

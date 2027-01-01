@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="base64_title">Kodér / dekodér Base64</string>
+    <string name="base64_description">Kódovanie a dekódovanie textu Base64</string>
+    <string name="base64_keywords">base64, encode, decode, kódovať, dekódovať, url-safe, mime</string>
+    <string name="base64_alphabet_standard">Štandardná</string>
+    <string name="base64_alphabet_url_safe">Bezpečná pre URL</string>
+    <string name="base64_option_padding">Výplň =</string>
+    <string name="base64_option_wrap">Zalomiť po 76</string>
+    <string name="base64_error_length">Tento Base64 je o jeden znak dlhší alebo kratší, než má byť. Skontrolujte, či je skopírovaný celý.</string>
+    <string name="base64_error_invalid">Toto nie je platný Base64. Použite iba A-Z, a-z, 0-9, + / (alebo - _) a výplň =.</string>
+</resources>

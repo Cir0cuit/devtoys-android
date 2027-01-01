@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encrypt_title">テキスト暗号化</string>
+    <string name="encrypt_description">AES でテキストを暗号化・復号</string>
+    <string name="encrypt_keywords">aes, gcm, cbc, encrypt, decrypt, cipher, openssl, pbkdf2, password, 復号, 暗号文, 平文, パスワード</string>
+    <string name="encrypt_encrypt">暗号化</string>
+    <string name="encrypt_decrypt">復号</string>
+    <string name="encrypt_plain_text">平文</string>
+    <string name="encrypt_input_encrypted">暗号文 (Base64)</string>
+    <string name="encrypt_output_encrypted">暗号文 (Base64)</string>
+    <string name="encrypt_password">パスワード</string>
+    <string name="encrypt_raw_key">生の鍵</string>
+    <string name="encrypt_key">鍵 (16 進数または Base64)</string>
+    <string name="encrypt_key_note">AES-128、192、256 の鍵: 16、24、32 バイト</string>
+    <string name="encrypt_iterations">PBKDF2 の反復回数</string>
+    <string name="encrypt_iterations_invalid">反復回数は 1000〜10000000 の範囲で入力してください。</string>
+    <string name="encrypt_format_gcm">PBKDF2-HMAC-SHA256 で導出した AES-256 鍵を使用します。出力: ソルト、IV、暗号文、タグ。</string>
+    <string name="encrypt_format_openssl">OpenSSL 形式: %1$s</string>
+    <string name="encrypt_not_utf8">結果が有効な UTF-8 テキストではありません。</string>
+    <string name="encrypt_not_utf8_password">パスワードまたは反復回数が間違っている可能性があります。</string>
+    <string name="encrypt_not_utf8_key">鍵が間違っている可能性があります。</string>
+    <string name="encrypt_error_no_password">パスワードを入力してください。</string>
+    <string name="encrypt_error_key">鍵は 16、24、32 バイトのいずれかにしてください。16 進数なら 32、48、64 桁で、または Base64 で入力します。</string>
+    <string name="encrypt_error_base64">入力が有効な Base64 ではありません。暗号文全体を貼り付けてください。</string>
+    <string name="encrypt_error_short_iv">IV と暗号文を含むデータとしては、入力が短すぎます。</string>
+    <string name="encrypt_error_short_salt">ソルト、IV、タグを含むデータとしては、入力が短すぎます。</string>
+    <string name="encrypt_error_no_header">入力に OpenSSL の Salted__ ヘッダーがありません。AES-GCM または生の鍵で暗号化されたものではありませんか？</string>
+    <string name="encrypt_error_auth_password">認証に失敗しました。パスワードまたは反復回数が間違っているか、データが改変されています。</string>
+    <string name="encrypt_error_auth_key">認証に失敗しました。鍵が間違っているか、データが改変されています。</string>
+    <string name="encrypt_error_padding_password">復号に失敗しました。パスワードまたは反復回数が間違っているか、データが破損しています。</string>
+    <string name="encrypt_error_padding_key">復号に失敗しました。鍵が間違っているか、データが破損しています。</string>
+    <string name="encrypt_error_invalid">入力が無効です。</string>
+    <string name="encrypt_error_cipher">暗号処理に失敗しました (%1$s)。鍵と入力を確認してください。</string>
+    <string name="encrypt_error_unknown">問題が発生しました。入力を確認してください。</string>
+</resources>

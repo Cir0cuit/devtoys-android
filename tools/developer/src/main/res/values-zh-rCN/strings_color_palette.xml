@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_palette_title">调色板生成器</string>
+    <string name="color_palette_description">由一种颜色生成协调的配色方案</string>
+    <string name="color_palette_keywords">hex, rgb, tailwind, 颜色, 配色, 色阶, 明暗, 主题色, 图片取色</string>
+    <string name="color_palette_pick_image">从图片生成调色板</string>
+    <string name="color_palette_hint">点按色块可复制颜色，长按可将其设为基准色。</string>
+    <string name="color_palette_use_as_base">将 %1$s 设为基准色</string>
+    <string name="color_palette_from_image">图片取色</string>
+    <string name="color_palette_complementary">互补色</string>
+    <string name="color_palette_analogous">类似色</string>
+    <string name="color_palette_triadic">三角配色</string>
+    <string name="color_palette_monochromatic">单色</string>
+    <string name="color_palette_tints_and_shades">亮色阶和暗色阶</string>
+    <string name="color_palette_export_as">导出为</string>
+    <string name="color_palette_share_scale">分享色阶</string>
+    <string name="color_palette_scale">色阶</string>
+    <string name="color_palette_export_css">CSS 变量</string>
+    <string name="color_palette_export_tailwind">Tailwind 配置</string>
+    <string name="color_palette_export_json">设计令牌 (JSON)</string>
+</resources>

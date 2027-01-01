@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="case_title">Смяна на регистъра</string>
+    <string name="case_description">Главни, малки букви, заглавен стил, camel, snake или kebab</string>
+    <string name="case_keywords">case, upper, lower, camel, snake, kebab, title, slug, slugify, train, dot, главни букви, малки букви</string>
+    <string name="case_upper">Главни букви</string>
+    <string name="case_lower">Малки букви</string>
+    <string name="case_title_case">Заглавен стил</string>
+    <string name="case_sentence">Като в изречение</string>
+    <string name="case_slug">Slug</string>
+    <string name="case_ascii_fold">Само ASCII букви</string>
+    <string name="case_swap">Размяна на регистъра</string>
+    <string name="case_alternating">Редуващ се регистър</string>
+    <string name="case_detected">Разпознато: %1$s</string>
+    <string name="case_share_named">Споделяне на „%1$s“</string>
+    <string name="case_device_locale">Регионални настройки на устройството за обикновен текст</string>
+    <string name="case_hint">Докоснете ред, за да го копирате, или натиснете и задръжте, за да го споделите.</string>
+</resources>

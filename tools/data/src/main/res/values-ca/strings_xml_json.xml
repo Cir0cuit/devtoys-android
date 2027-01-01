@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_json_description">Converteix entre XML i JSON</string>
+    <string name="xml_json_keywords">xml, json, convertidor, convertir, soap, rss</string>
+    <string name="xml_json_to_json">XML a JSON</string>
+    <string name="xml_json_to_xml">JSON a XML</string>
+    <string name="xml_json_root_element">Element arrel (opcional)</string>
+    <string name="xml_json_root_element_hint">Si és buit, s\'usa l\'única clau de primer nivell</string>
+    <string name="xml_json_error_convert">No s\'ha pogut convertir el JSON.</string>
+    <string name="xml_json_error_one_key">El JSON ha de tenir exactament una clau de primer nivell que doni nom a l\'element arrel. Introdueix un nom d\'element arrel per embolcallar-lo.</string>
+    <string name="xml_json_error_root_array">«%1$s» conté una matriu, que donaria diversos elements arrel. Introdueix un nom d\'element arrel per embolcallar-la.</string>
+    <string name="xml_json_error_attribute_name">«%1$s» no és un nom d\'atribut XML vàlid. Canvia el nom de la clau.</string>
+    <string name="xml_json_error_element_name">«%1$s» no és un nom d\'element XML vàlid. Canvia el nom de la clau perquè comenci amb una lletra o un guió baix i no tingui espais.</string>
+</resources>

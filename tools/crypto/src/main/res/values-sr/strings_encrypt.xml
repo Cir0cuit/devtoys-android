@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encrypt_title">Шифровање текста</string>
+    <string name="encrypt_description">Шифровање и дешифровање текста помоћу AES-а</string>
+    <string name="encrypt_keywords">aes, gcm, cbc, шифруј, дешифруј, дешифровање, енкрипција, декрипција, шифра, лозинка, openssl, pbkdf2</string>
+    <string name="encrypt_encrypt">Шифруј</string>
+    <string name="encrypt_decrypt">Дешифруј</string>
+    <string name="encrypt_plain_text">Отворени текст</string>
+    <string name="encrypt_input_encrypted">Шифровани текст (Base64)</string>
+    <string name="encrypt_output_encrypted">Шифровано (Base64)</string>
+    <string name="encrypt_password">Лозинка</string>
+    <string name="encrypt_raw_key">Сирови кључ</string>
+    <string name="encrypt_key">Кључ (хекс или Base64)</string>
+    <string name="encrypt_key_note">Кључ за AES-128, 192 или 256: 16, 24 или 32 бајта</string>
+    <string name="encrypt_iterations">PBKDF2 итерације</string>
+    <string name="encrypt_iterations_invalid">Унесите број итерација од 1000 до 10000000.</string>
+    <string name="encrypt_format_gcm">AES-256 кључ из PBKDF2-HMAC-SHA256. Излаз: со, IV, шифрат и ознака (tag).</string>
+    <string name="encrypt_format_openssl">OpenSSL формат: %1$s</string>
+    <string name="encrypt_not_utf8">Резултат није исправан UTF-8 текст.</string>
+    <string name="encrypt_not_utf8_password">Можда је погрешна лозинка или број итерација.</string>
+    <string name="encrypt_not_utf8_key">Можда је кључ погрешан.</string>
+    <string name="encrypt_error_no_password">Унесите лозинку.</string>
+    <string name="encrypt_error_key">Кључ мора имати 16, 24 или 32 бајта: 32, 48 или 64 хекс цифре, или Base64.</string>
+    <string name="encrypt_error_base64">Улаз није исправан Base64. Налепите цео шифровани текст.</string>
+    <string name="encrypt_error_short_iv">Улаз је прекратак да би садржао IV и шифрат.</string>
+    <string name="encrypt_error_short_salt">Улаз је прекратак да би садржао со, IV и ознаку (tag).</string>
+    <string name="encrypt_error_no_header">Улаз нема OpenSSL заглавље Salted__. Да ли је шифрован помоћу AES-GCM-а или сировог кључа?</string>
+    <string name="encrypt_error_auth_password">Аутентификација није успела: погрешна је лозинка или број итерација, или су подаци измењени.</string>
+    <string name="encrypt_error_auth_key">Аутентификација није успела: погрешан је кључ или су подаци измењени.</string>
+    <string name="encrypt_error_padding_password">Дешифровање није успело: погрешна је лозинка или број итерација, или су подаци оштећени.</string>
+    <string name="encrypt_error_padding_key">Дешифровање није успело: погрешан је кључ или су подаци оштећени.</string>
+    <string name="encrypt_error_invalid">Неисправан улаз.</string>
+    <string name="encrypt_error_cipher">Грешка при раду шифре (%1$s). Проверите кључ и улаз.</string>
+    <string name="encrypt_error_unknown">Дошло је до грешке. Проверите улаз.</string>
+</resources>

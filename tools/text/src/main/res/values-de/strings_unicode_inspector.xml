@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unicode_inspector_title">Unicode-Inspektor</string>
+    <string name="unicode_inspector_description">Codepoints untersuchen, versteckte Zeichen finden</string>
+    <string name="unicode_inspector_keywords">unicode, ascii, tabelle, codepoint, code point, unsichtbar, zero width, bidi, homoglyph, normalisieren, nfc, utf-8, zeichen</string>
+    <string name="unicode_inspector_tab_inspect">Untersuchen</string>
+    <string name="unicode_inspector_tab_normalize">Normalisieren</string>
+    <string name="unicode_inspector_tab_ascii">ASCII-Tabelle</string>
+    <plurals name="unicode_inspector_code_points">
+        <item quantity="one">%1$d Codepoint</item>
+        <item quantity="other">%1$d Codepoints</item>
+    </plurals>
+    <plurals name="unicode_inspector_suspicious">
+        <item quantity="one">%1$d unsichtbares oder die Schreibrichtung änderndes Zeichen, unten hervorgehoben.</item>
+        <item quantity="other">%1$d unsichtbare oder die Schreibrichtung ändernde Zeichen, unten hervorgehoben.</item>
+    </plurals>
+    <string name="unicode_inspector_remove">Entfernen</string>
+    <string name="unicode_inspector_scripts">Schriftsysteme: %1$s</string>
+    <string name="unicode_inspector_mixed_scripts">Verschiedene Schriftsysteme in einem Wort: %1$s. Ähnlich aussehende Buchstaben können verschieden sein.</string>
+    <string name="unicode_inspector_unassigned">Nicht zugewiesen</string>
+    <string name="unicode_inspector_unknown_category">Unbekannte Kategorie</string>
+    <string name="unicode_inspector_no_block">Kein Block</string>
+    <plurals name="unicode_inspector_form_same">
+        <item quantity="one">%1$s, %2$d Codepoint, identisch mit der Eingabe</item>
+        <item quantity="other">%1$s, %2$d Codepoints, identisch mit der Eingabe</item>
+    </plurals>
+    <plurals name="unicode_inspector_form_differs">
+        <item quantity="one">%1$s, %2$d Codepoint, anders als die Eingabe</item>
+        <item quantity="other">%1$s, %2$d Codepoints, anders als die Eingabe</item>
+    </plurals>
+    <string name="unicode_inspector_ascii_dec">Dez</string>
+    <string name="unicode_inspector_ascii_hex">Hex</string>
+    <string name="unicode_inspector_ascii_oct">Okt</string>
+    <string name="unicode_inspector_ascii_binary">Binär</string>
+    <string name="unicode_inspector_ascii_char">Zeichen</string>
+</resources>

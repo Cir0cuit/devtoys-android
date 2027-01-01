@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_formatter_title">Форматиране на JSON</string>
+    <string name="json_formatter_description">Форматиране, валидиране и екраниране на JSON</string>
+    <string name="json_formatter_keywords">json, format, minify, validate, escape, stringify, tree, sort, форматер, валидиране, минифициране, екраниране, дърво, сортиране</string>
+    <string name="json_formatter_mode_format">Форматиране</string>
+    <string name="json_formatter_mode_escape">Екраниране</string>
+    <string name="json_formatter_mode_unescape">Деекраниране</string>
+    <string name="json_formatter_text_input">Входен текст</string>
+    <string name="json_formatter_lenient">Нестрог режим</string>
+    <string name="json_formatter_tree_view">Дървовиден изглед</string>
+    <string name="json_formatter_error_string">Това не е валиден JSON низ. %1$s</string>
+    <string name="json_formatter_error_try_lenient">%1$s Поправете грешката там или включете „Нестрог режим“, за да се приемат коментари, единични кавички, ключове без кавички и запетаи в края.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_shared_text">Text</string>
+    <string name="text_shared_regex">Regex</string>
+    <string name="text_shared_ignore_case">Ignorovat velikost písmen</string>
+    <string name="text_shared_use_result">Použít výsledek jako vstup</string>
+    <string name="text_shared_regex_slow">Hledání shod trvalo déle než 2 s. Použijte konkrétnější vzor nebo kratší text.</string>
+    <string name="text_shared_regex_too_deep">Vzor potřebuje pro tento text příliš mnoho paměti. Zjednodušte opakované skupiny nebo zkraťte text.</string>
+    <string name="text_shared_regex_stuck">Dřívější vzory se stále zpracovávají. Chcete-li používat regex, úplně zavřete aplikaci a znovu ji otevřete.</string>
+</resources>

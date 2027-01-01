@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="x509_title">Decodificador de certificados X.509</string>
+    <string name="x509_description">Inspecciona certificados PEM, DER y PKCS#7</string>
+    <string name="x509_keywords">x509, certificado, certificate, pem, der, crt, cer, p7b, ssl, tls, pin, huella digital</string>
+    <string name="x509_input">Certificado PEM o Base64</string>
+    <string name="x509_empty">Pega un certificado o abre un archivo .pem, .crt, .cer o .p7b para ver sus campos.</string>
+    <string name="x509_error_input">No se pudo leer el certificado. Pega un bloque PEM completo o su contenido Base64.</string>
+    <string name="x509_error_file">No se pudo leer ningún certificado de este archivo. Elige un archivo .pem, .crt, .cer o .p7b.</string>
+    <plurals name="x509_unreadable">
+        <item quantity="one">%1$d bloque de certificado no se pudo leer y no se muestra.</item>
+        <item quantity="many">%1$d de bloques de certificado no se pudieron leer y no se muestran.</item>
+        <item quantity="other">%1$d bloques de certificado no se pudieron leer y no se muestran.</item>
+    </plurals>
+    <string name="x509_certificate">Certificado</string>
+    <string name="x509_certificate_of">Certificado %1$d de %2$d</string>
+    <string name="x509_copy_fields">Copiar todos los campos</string>
+    <string name="x509_share_fields">Compartir campos</string>
+    <string name="x509_more_actions">Más acciones</string>
+    <string name="x509_copy_base64">Copiar contenido Base64</string>
+    <string name="x509_save_pem">Guardar como PEM</string>
+    <string name="x509_save_der">Guardar como DER (.crt)</string>
+    <string name="x509_show_more">Mostrar más (quedan: %1$d)</string>
+    <string name="x509_field_subject">Sujeto</string>
+    <string name="x509_field_san">Nombres alternativos del sujeto</string>
+    <string name="x509_field_issuer">Emisor</string>
+    <string name="x509_field_status">Estado</string>
+    <string name="x509_field_valid_from">Válido desde</string>
+    <string name="x509_field_valid_to">Válido hasta</string>
+    <string name="x509_field_public_key">Clave pública</string>
+    <string name="x509_field_key_usage">Uso de la clave</string>
+    <string name="x509_field_extended_key_usage">Uso extendido de la clave</string>
+    <string name="x509_field_basic_constraints">Restricciones básicas</string>
+    <string name="x509_field_serial">Número de serie</string>
+    <string name="x509_field_signature_algorithm">Algoritmo de firma</string>
+    <string name="x509_field_version">Versión</string>
+    <string name="x509_field_sha256">Huella digital SHA-256</string>
+    <string name="x509_field_sha1">Huella digital SHA-1</string>
+    <string name="x509_field_pin">Pin de la clave pública (SHA-256)</string>
+    <string name="x509_field_subject_key_id">Identificador de clave del sujeto</string>
+    <string name="x509_field_authority_key_id">Identificador de clave de la autoridad</string>
+    <string name="x509_copied_field">%1$s: %2$s</string>
+    <string name="x509_status_expired">Caducado</string>
+    <string name="x509_status_not_yet">Aún no es válido</string>
+    <plurals name="x509_status_valid">
+        <item quantity="one">Válido, caduca en %1$d día</item>
+        <item quantity="many">Válido, caduca en %1$d de días</item>
+        <item quantity="other">Válido, caduca en %1$d días</item>
+    </plurals>
+    <plurals name="x509_key_bits">
+        <item quantity="one">%1$s de %2$d bit</item>
+        <item quantity="many">%1$s de %2$d de bits</item>
+        <item quantity="other">%1$s de %2$d bits</item>
+    </plurals>
+    <string name="x509_san_binary">(binario)</string>
+    <string name="x509_not_ca">No es una CA</string>
+    <string name="x509_ca_unlimited">CA, sin límite de longitud de ruta</string>
+    <string name="x509_ca_path_length">CA, longitud de ruta %1$d</string>
+</resources>

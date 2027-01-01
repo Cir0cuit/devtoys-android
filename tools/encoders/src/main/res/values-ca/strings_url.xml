@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="url_title">Codificador / descodificador d\'URL</string>
+    <string name="url_description">Codifica, descodifica i analitza URL</string>
+    <string name="url_keywords">url, codificar, descodificar, analitzar, consulta, paràmetres, query, utm, percent, enllaç</string>
+    <string name="url_mode_parse">Analitza</string>
+    <string name="url_mode_component">Component</string>
+    <string name="url_mode_full">URL complet</string>
+    <string name="url_mode_form">Formulari</string>
+    <string name="url_decode_repeatedly">Descodifica repetidament</string>
+    <string name="url_warning_lone_percent">Alguns signes «%» no van seguits de dos dígits hex; s\'han deixat tal com eren.</string>
+    <string name="url_warning_invalid_utf8">Les seqüències d\'escapament no són UTF-8 vàlid; els bytes no vàlids es mostren com a �.</string>
+    <string name="url_parse_input">URL per analitzar</string>
+    <string name="url_part_scheme">Esquema</string>
+    <string name="url_part_user_info">Informació d\'usuari</string>
+    <string name="url_part_host">Host</string>
+    <string name="url_part_port">Port</string>
+    <string name="url_part_path">Camí</string>
+    <string name="url_part_fragment">Fragment</string>
+    <string name="url_query_parameters">Paràmetres de consulta</string>
+    <string name="url_without_tracking">Sense paràmetres de seguiment</string>
+</resources>

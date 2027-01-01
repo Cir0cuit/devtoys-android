@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_stats_title">टेक्स्ट के आंकड़े</string>
+    <string name="text_stats_description">कैरेक्टर, शब्द, लाइनें और बाइट गिनें</string>
+    <string name="text_stats_keywords">count, statistics, analyzer, length, words, characters, bytes, graphemes, lines, शब्द गिनती, लंबाई, कैरेक्टर, वर्ण, अक्षर</string>
+    <string name="text_stats_chars">कैरेक्टर (UTF-16 यूनिट)</string>
+    <string name="text_stats_code_points">कोड पॉइंट</string>
+    <string name="text_stats_graphemes">ग्राफ़ीम (दिखने वाले कैरेक्टर)</string>
+    <string name="text_stats_words">शब्द</string>
+    <string name="text_stats_sentences">वाक्य</string>
+    <string name="text_stats_lines">लाइनें</string>
+    <plurals name="text_stats_lines_value">
+        <item quantity="one">%1$d (%2$d खाली नहीं)</item>
+        <item quantity="other">%1$d (%2$d खाली नहीं)</item>
+    </plurals>
+    <string name="text_stats_longest_line">सबसे लंबी लाइन</string>
+    <plurals name="text_stats_longest_line_value">
+        <item quantity="one">%1$d कैरेक्टर</item>
+        <item quantity="other">%1$d कैरेक्टर</item>
+    </plurals>
+    <string name="text_stats_line_endings">लाइन एंडिंग</string>
+    <string name="text_stats_line_endings_none">कोई नहीं</string>
+    <string name="text_stats_line_endings_mixed">मिली-जुली (%1$s)</string>
+    <string name="text_stats_bytes">बाइट</string>
+    <string name="text_stats_latin1_not_encodable">Latin-1 में एन्कोड नहीं हो सकता</string>
+    <string name="text_stats_reading_time">पढ़ने का समय</string>
+    <string name="text_stats_under_one_minute">1 मिनट से कम</string>
+    <plurals name="text_stats_minutes">
+        <item quantity="one">%1$d मिनट</item>
+        <item quantity="other">%1$d मिनट</item>
+    </plurals>
+    <string name="text_stats_top_words">सबसे ज़्यादा आने वाले शब्द</string>
+</resources>

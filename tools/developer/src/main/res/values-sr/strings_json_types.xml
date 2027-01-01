@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_types_title">JSON у типове</string>
+    <string name="json_types_description">Генерисање типизираних модела из JSON-а</string>
+    <string name="json_types_keywords">kotlin, typescript, swift, go, java, python, csharp, dart, rust, тип, класа, модел, генератор кода</string>
+    <string name="json_types_language">Језик</string>
+    <string name="json_types_library">Библиотека</string>
+    <string name="json_types_library_none">Нема</string>
+    <string name="json_types_all_nullable">Сва поља nullable</string>
+    <string name="json_types_mutable">Променљива поља</string>
+    <string name="json_types_camel_case">camelCase кључеви</string>
+    <plurals name="json_types_error_depth">
+        <item quantity="one">JSON је предубоко угнежђен. Користите мање од %1$d нивоа.</item>
+        <item quantity="few">JSON је предубоко угнежђен. Користите мање од %1$d нивоа.</item>
+        <item quantity="other">JSON је предубоко угнежђен. Користите мање од %1$d нивоа.</item>
+    </plurals>
+    <string name="json_types_error_stack">JSON је предубоко угнежђен за претварање.</string>
+    <string name="json_types_error_invalid">JSON није исправан: %1$s</string>
+    <string name="json_types_error_at">ред %1$d, колона %2$d: %3$s.</string>
+    <string name="json_types_error_check">проверите заграде, наводнике и зарезе.</string>
+    <string name="json_types_error_root">на највишем нивоу мора да буде објекат или низ.</string>
+    <string name="json_types_problem_end">неочекивани крај JSON-а</string>
+    <string name="json_types_problem_key">кључ мора да буде стринг</string>
+    <string name="json_types_problem_colon">очекује се \':\' после кључа</string>
+    <string name="json_types_problem_comma">очекује се \',\' или \'}\'</string>
+    <string name="json_types_problem_rest">неочекивани текст после краја JSON-а</string>
+</resources>

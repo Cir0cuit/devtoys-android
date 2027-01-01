@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="case_title">केस कन्वर्टर</string>
+    <string name="case_description">टेक्स्ट को upper, lower, title, camel, snake या kebab case में बदलें</string>
+    <string name="case_keywords">case, upper, lower, camel, snake, kebab, title, slug, slugify, train, dot, अपरकेस, लोअरकेस, बड़े अक्षर, छोटे अक्षर</string>
+    <string name="case_upper">अपरकेस</string>
+    <string name="case_lower">लोअरकेस</string>
+    <string name="case_title_case">टाइटल केस</string>
+    <string name="case_sentence">सेंटेंस केस</string>
+    <string name="case_slug">स्लग</string>
+    <string name="case_ascii_fold">सादे ASCII अक्षर</string>
+    <string name="case_swap">केस उलटें</string>
+    <string name="case_alternating">अल्टरनेटिंग केस</string>
+    <string name="case_detected">पहचाना गया: %1$s</string>
+    <string name="case_share_named">“%1$s” शेयर करें</string>
+    <string name="case_device_locale">सामान्य टेक्स्ट वाले केस में डिवाइस का लोकेल इस्तेमाल करें</string>
+    <string name="case_hint">कॉपी करने के लिए पंक्ति पर टैप करें, शेयर करने के लिए दबाकर रखें।</string>
+</resources>

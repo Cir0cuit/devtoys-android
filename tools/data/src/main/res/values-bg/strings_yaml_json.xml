@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="yaml_json_description">Конвертиране между YAML и JSON</string>
+    <string name="yaml_json_keywords">yaml, yml, json, converter, конвертор, преобразуване</string>
+    <string name="yaml_json_to_json">YAML към JSON</string>
+    <string name="yaml_json_to_yaml">JSON към YAML</string>
+    <string name="yaml_json_yaml_input">Входен YAML</string>
+    <string name="yaml_json_split">Масив като отделни документи</string>
+    <string name="yaml_json_notice_custom_tags">Персонализираните тагове се запазват като ключове: %1$s става %2$s.</string>
+    <string name="yaml_json_error_not_integer">„%1$s“ не е цяло число.</string>
+    <string name="yaml_json_error_not_number">„%1$s“ не е число, което този инструмент може да прочете.</string>
+    <string name="yaml_json_error_no_content">YAML няма съдържание, а само коментари или директиви.</string>
+</resources>

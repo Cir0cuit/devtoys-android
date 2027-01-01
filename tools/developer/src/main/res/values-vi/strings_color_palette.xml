@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_palette_title">Tạo bảng màu</string>
+    <string name="color_palette_description">Tạo các phối màu hài hòa từ một màu</string>
+    <string name="color_palette_keywords">color, palette, hex, rgb, scheme, tailwind, shades, tints, image, phối màu, sắc độ, màu từ ảnh</string>
+    <string name="color_palette_pick_image">Tạo bảng màu từ ảnh</string>
+    <string name="color_palette_hint">Nhấn vào ô màu để sao chép. Nhấn giữ để đặt làm màu gốc.</string>
+    <string name="color_palette_use_as_base">Đặt %1$s làm màu gốc</string>
+    <string name="color_palette_from_image">Từ ảnh</string>
+    <string name="color_palette_complementary">Bổ túc</string>
+    <string name="color_palette_analogous">Tương đồng</string>
+    <string name="color_palette_triadic">Bộ ba</string>
+    <string name="color_palette_monochromatic">Đơn sắc</string>
+    <string name="color_palette_tints_and_shades">Sắc nhạt và sắc đậm</string>
+    <string name="color_palette_export_as">Xuất thành</string>
+    <string name="color_palette_share_scale">Chia sẻ thang màu</string>
+    <string name="color_palette_scale">Thang màu</string>
+    <string name="color_palette_export_css">Biến CSS</string>
+    <string name="color_palette_export_tailwind">Cấu hình Tailwind</string>
+    <string name="color_palette_export_json">Design token (JSON)</string>
+</resources>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lorem_title">Generator Lorem Ipsum</string>
+    <string name="lorem_description">Generowanie przykładowego tekstu</string>
+    <string name="lorem_keywords">tekst zastępczy, wypełniacz, placeholder, przykładowy tekst, dummy, makieta</string>
+    <string name="lorem_unit">Jednostka</string>
+    <string name="lorem_unit_words">Słowa</string>
+    <string name="lorem_unit_sentences">Zdania</string>
+    <string name="lorem_unit_paragraphs">Akapity</string>
+    <string name="lorem_unit_characters">Znaki</string>
+    <string name="lorem_format_plain">Tekst</string>
+    <string name="lorem_start_classic">Zacznij od „Lorem ipsum”</string>
+    <string name="lorem_regenerate">Generuj ponownie</string>
+    <string name="lorem_error_count">Wpisz liczbę całkowitą od 1 do %1$d.</string>
+    <string name="lorem_result">Tekst · %1$s · %2$s</string>
+    <plurals name="lorem_words">
+        <item quantity="one">%1$,d słowo</item>
+        <item quantity="few">%1$,d słowa</item>
+        <item quantity="many">%1$,d słów</item>
+        <item quantity="other">%1$,d słowa</item>
+    </plurals>
+    <plurals name="lorem_chars">
+        <item quantity="one">%1$,d znak</item>
+        <item quantity="few">%1$,d znaki</item>
+        <item quantity="many">%1$,d znaków</item>
+        <item quantity="other">%1$,d znaku</item>
+    </plurals>
+</resources>

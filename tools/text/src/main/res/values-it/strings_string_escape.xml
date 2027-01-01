@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="string_escape_title">Escape di stringhe</string>
+    <string name="string_escape_description">Esegui l\'escape di stringhe per codice, SQL, shell o CSV</string>
+    <string name="string_escape_keywords">escape, unescape, stringa, json, java, kotlin, sql, shell, csv, regex, unicode, virgolette, apici</string>
+    <string name="string_escape_format">Formato</string>
+    <string name="string_escape_format_sql">Stringa SQL</string>
+    <string name="string_escape_format_csv">Campo CSV</string>
+    <string name="string_escape_format_regex">Regex letterale</string>
+    <string name="string_escape_escape">Escape</string>
+    <string name="string_escape_unescape">Unescape</string>
+    <string name="string_escape_escaped">Con escape</string>
+    <string name="string_escape_unescaped">Senza escape</string>
+    <string name="string_escape_error_unknown">Impossibile eseguire l\'unescape del testo.</string>
+    <string name="string_escape_error_code_point">Il code point alla posizione %1$d supera U+10FFFF. Usa al massimo 6 cifre esadecimali, fino a 10FFFF.</string>
+    <plurals name="string_escape_error_hex_digits">
+        <item quantity="one">Escape non valido alla posizione %1$d: attesa %2$d cifra esadecimale. Scrivi un backslash letterale come %3$s.</item>
+        <item quantity="many">Escape non valido alla posizione %1$d: attese %2$d di cifre esadecimali. Scrivi un backslash letterale come %3$s.</item>
+        <item quantity="other">Escape non valido alla posizione %1$d: attese %2$d cifre esadecimali. Scrivi un backslash letterale come %3$s.</item>
+    </plurals>
+    <string name="string_escape_error_lone_backslash">Backslash isolato alla posizione %1$d. Scrivi un backslash letterale come %2$s.</string>
+    <string name="string_escape_error_unknown_escape">Escape %1$s sconosciuto alla posizione %2$d. Scrivi un backslash letterale come %3$s.</string>
+    <string name="string_escape_error_braces">Escape %1$s non valido alla posizione %2$d. Usa da 1 a 6 cifre esadecimali tra le parentesi graffe.</string>
+    <string name="string_escape_error_single_quote">Apice non chiuso alla posizione %1$d. Aggiungi \' in chiusura.</string>
+    <string name="string_escape_error_double_quote">Virgolette non chiuse. Aggiungi \" in chiusura.</string>
+    <string name="string_escape_error_csv_end">Il campo inizia con le virgolette ma non termina con esse. Aggiungi \" in chiusura.</string>
+    <string name="string_escape_error_csv_unpaired">Virgolette spaiate all\'interno del campo. In un campo tra virgolette raddoppia tutte le virgolette interne (\"\").</string>
+</resources>

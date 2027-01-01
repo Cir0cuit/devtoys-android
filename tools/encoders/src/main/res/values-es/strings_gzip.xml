@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gzip_description">Comprime y descomprime GZip, Zlib y Deflate</string>
+    <string name="gzip_keywords">zlib, inflate, comprimir, descomprimir, compresión, compress, decompress, gz</string>
+    <string name="gzip_mode_compress">Comprimir</string>
+    <string name="gzip_mode_decompress">Descomprimir</string>
+    <string name="gzip_encoding_hex">Hex</string>
+    <string name="gzip_input_compress">Texto para comprimir</string>
+    <string name="gzip_input_decompress">Base64 o hex para descomprimir</string>
+    <string name="gzip_close_file">Cerrar archivo</string>
+    <string name="gzip_summary">%1$s · %2$s → %3$s</string>
+    <string name="gzip_summary_ratio">%1$s · %2$s → %3$s (%4$d %%)</string>
+    <string name="gzip_output_decompressed">Descomprimido</string>
+    <string name="gzip_output_hex">Comprimido (hex)</string>
+    <string name="gzip_output_base64">Comprimido (Base64)</string>
+    <string name="gzip_too_large_to_show">Demasiado grande para mostrarlo aquí. Guárdalo como archivo.</string>
+    <string name="gzip_error_invalid">No son datos %1$s válidos o están incompletos. Comprueba que se copió toda la entrada.</string>
+    <string name="gzip_error_output_too_large">Los datos descomprimidos ocupan más de %1$s.</string>
+    <string name="gzip_error_file_too_large">Este archivo ocupa más de %1$s.</string>
+    <string name="gzip_error_file_open">No se pudo abrir el archivo.</string>
+</resources>

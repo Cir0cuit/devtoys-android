@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="yaml_json_description">Chuyển đổi giữa YAML và JSON</string>
+    <string name="yaml_json_keywords">yaml, json, converter, yml, chuyển đổi</string>
+    <string name="yaml_json_to_json">YAML sang JSON</string>
+    <string name="yaml_json_to_yaml">JSON sang YAML</string>
+    <string name="yaml_json_yaml_input">Đầu vào YAML</string>
+    <string name="yaml_json_split">Tách mảng thành các tài liệu</string>
+    <string name="yaml_json_notice_custom_tags">Tag tùy chỉnh được giữ lại dưới dạng key: %1$s thành %2$s.</string>
+    <string name="yaml_json_error_not_integer">“%1$s” không phải số nguyên.</string>
+    <string name="yaml_json_error_not_number">“%1$s” không phải số mà công cụ này đọc được.</string>
+    <string name="yaml_json_error_no_content">YAML không có nội dung, chỉ có chú thích hoặc directive.</string>
+</resources>

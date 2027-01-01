@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_json_description">Претварање између XML-а и JSON-а</string>
+    <string name="xml_json_keywords">xml, json, soap, rss, конвертор, конверзија, претварање, претвори</string>
+    <string name="xml_json_to_json">XML у JSON</string>
+    <string name="xml_json_to_xml">JSON у XML</string>
+    <string name="xml_json_root_element">Коренски елемент (опционо)</string>
+    <string name="xml_json_root_element_hint">Ако је празно, користи се једини кључ највишег нивоа</string>
+    <string name="xml_json_error_convert">Није могуће претворити JSON.</string>
+    <string name="xml_json_error_one_key">JSON мора да има тачно један кључ највишег нивоа, по ком се именује коренски елемент. Унесите назив коренског елемента који ће обухватити JSON.</string>
+    <string name="xml_json_error_root_array">„%1$s“ садржи низ, што би дало више коренских елемената. Унесите назив коренског елемента који ће га обухватити.</string>
+    <string name="xml_json_error_attribute_name">„%1$s“ није исправан назив XML атрибута. Преименујте кључ.</string>
+    <string name="xml_json_error_element_name">„%1$s“ није исправан назив XML елемента. Преименујте кључ тако да почиње словом или доњом цртом и да нема размаке.</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hex_title">Хекс кодер / декодер</string>
+    <string name="hex_description">Претварање текста у хекс бајтове и назад</string>
+    <string name="hex_keywords">hex, hexdump, хексадецимално, кодирај, декодирај, бајтови, c низ</string>
+    <string name="hex_format">Формат</string>
+    <string name="hex_format_plain">Без размака</string>
+    <string name="hex_format_spaced">Са размацима</string>
+    <string name="hex_format_colons">Са двотачкама</string>
+    <string name="hex_format_escaped">\\x секвенце</string>
+    <string name="hex_format_list">0x листа</string>
+    <string name="hex_format_c_array">C низ</string>
+    <string name="hex_format_kotlin">Kotlin бајтови</string>
+    <string name="hex_format_python">Python бајтови</string>
+    <string name="hex_format_dump">Хекс дамп</string>
+    <string name="hex_uppercase">Велика слова</string>
+    <string name="hex_error_not_hex">Улаз садржи знакове који нису хекс цифре (0-9, a-f).</string>
+    <string name="hex_error_odd_length">Хекс мора да има паран број цифара. Додајте 0 на почетак или уклоните једну цифру.</string>
+    <string name="hex_error_byte_value">„%1$s“ није вредност бајта.</string>
+    <string name="hex_error_dump_repeated">Овај дамп изоставља поновљене редове (*). Направите га поново помоћу hexdump -Cv.</string>
+    <string name="hex_error_dump_line">Овај ред није део хекс дампа: %1$s</string>
+</resources>

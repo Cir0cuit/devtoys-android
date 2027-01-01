@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="math_title">Matematikai kiértékelő</string>
+    <string name="math_description">Számolás hex, bináris és bitenkénti műveletekkel</string>
+    <string name="math_keywords">math, calculator, expression, programmer, hex, binary, bitwise, evaluate, matek, számológép, kifejezés, bináris, bitművelet</string>
+    <string name="math_expression">Kifejezés</string>
+    <string name="math_help">Műveletek: %1$s (hatvány), %2$s. Függvények: %3$s.</string>
+    <string name="math_decimal">Decimális</string>
+    <string name="math_hex">Hex</string>
+    <string name="math_binary">Bináris</string>
+    <string name="math_octal">Oktális</string>
+    <string name="math_hex_64">Hex (64 bites)</string>
+    <string name="math_binary_64">Bináris (64 bites)</string>
+    <string name="math_octal_64">Oktális (64 bites)</string>
+    <string name="math_error_too_long">A kifejezés túl hosszú. A korlát %1$d karakter.</string>
+    <string name="math_error_too_large">Ez a kifejezés túl nagy a kiértékeléshez. Használjon kisebb számokat.</string>
+    <string name="math_error_no_certain_digit">A kerekítés miatt az eredmény egyetlen számjegye sem biztos. Használjon kisebb vagy egész számokat.</string>
+    <string name="math_error_number_range">A kifejezés egyik száma túl nagy vagy túl kicsi. A korlát: %1$s.</string>
+    <string name="math_error_divisor_near_zero">Az osztó kerekítés után nem különböztethető meg a nullától. Adjon meg nagyobb értéket.</string>
+    <string name="math_error_division_by_zero">Osztás nullával. Az osztó ne legyen nulla.</string>
+    <string name="math_error_ends_early">A kifejezés túl korán ér véget. Adja meg a hiányzó számot vagy záró zárójelet.</string>
+    <string name="math_error_unexpected">Váratlan karakter: „%1$s”, pozíció: %2$d. Ellenőrizze, nem hiányzik-e műveleti jel vagy zárójel.</string>
+    <string name="math_error_unclosed">Egy „(” nincs lezárva. Adja hozzá a hiányzó „)” jelet.</string>
+    <string name="math_error_unclosed_call">Nincs lezárva ez a függvényhívás: %1$s(. Adja hozzá a hiányzó „)” jelet.</string>
+    <string name="math_error_unknown_name">Ismeretlen név: „%1$s”. Használja a pi vagy az e állandót, vagy egy függvényt, például: sqrt(2).</string>
+    <string name="math_error_unknown_function">Ismeretlen függvény: „%1$s”. Használható például: sqrt, ln, log, log2, sin, abs, round, min vagy max.</string>
+    <string name="math_error_invalid_radix">„%1$s” nem érvényes szám ebben a számrendszerben: %2$d.</string>
+    <string name="math_error_invalid_number">„%1$s” nem érvényes szám.</string>
+    <string name="math_error_undefined">%1$s(%2$s) nem értelmezett. Ellenőrizze az argumentum tartományát.</string>
+    <string name="math_error_power">%1$s ^ %2$s nem értelmezett vagy túl nagy.</string>
+    <plurals name="math_error_arguments">
+        <item quantity="one">%1$s: %2$d argumentum szükséges, nem %3$d.</item>
+        <item quantity="other">%1$s: %2$d argumentum szükséges, nem %3$d.</item>
+    </plurals>
+    <string name="math_operation_shift">biteltolás</string>
+    <string name="math_error_shift_amount">4096-nál nagyobb biteltolás nem támogatott.</string>
+    <string name="math_error_operand_size">„%1$s” legfeljebb körülbelül 4000 bites számokkal működik. Használjon kisebb operandusokat.</string>
+    <string name="math_error_not_whole">„%1$s” csak egész számokkal működik, de ezt kapta: %2$s. Tegye a számot a round() függvénybe.</string>
+    <string name="math_error_needs_more_digits">„%1$s” több számjegyet igényel, mint amennyi itt biztos. Használjon kisebb vagy egész számokat.</string>
+    <plurals name="math_error_uncertain_digits">
+        <item quantity="one">„%1$s” csak akkor használható, ha minden számjegy biztos, de ebben a számban csak %2$d számjegy az: %3$s. Használjon kisebb vagy egész számokat.</item>
+        <item quantity="other">„%1$s” csak akkor használható, ha minden számjegy biztos, de ebben a számban csak %2$d számjegy az: %3$s. Használjon kisebb vagy egész számokat.</item>
+    </plurals>
+</resources>

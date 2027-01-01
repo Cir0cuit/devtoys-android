@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_save_as">另存為</string>
+    <string name="json_use_result">將結果作為輸入</string>
+    <string name="json_indentation">縮排</string>
+    <string name="json_indent_tab">Tab</string>
+    <string name="json_sort_keys">依鍵排序</string>
+    <string name="json_tree_copy_value">複製值</string>
+    <string name="json_tree_copy_path">複製路徑</string>
+    <string name="json_tree_collapse">收合</string>
+    <string name="json_tree_expand">展開</string>
+    <string name="json_tree_show_more">再顯示 %1$d 項</string>
+    <string name="json_tree_hint">輕觸可展開或複製值，長按可複製其路徑。</string>
+    <string name="json_error_position">第 %1$d 行第 %2$d 欄：%3$s。</string>
+    <string name="json_reason_malformed">JSON 格式錯誤</string>
+    <string name="json_reason_invalid">JSON 無效</string>
+    <string name="json_reason_trailing">JSON 值之後有非預期的內容</string>
+    <string name="json_reason_end_of_input">輸入內容提前結束</string>
+    <string name="json_reason_expected_name">應為鍵名</string>
+    <string name="json_reason_expected_colon">應為 \':\'</string>
+    <string name="json_reason_expected_value">應為值</string>
+    <string name="json_reason_unexpected_value">非預期的值</string>
+    <string name="json_reason_unterminated_array">陣列沒有結尾</string>
+    <string name="json_reason_unterminated_object">物件沒有結尾</string>
+    <string name="json_reason_unterminated_string">字串沒有結尾</string>
+    <string name="json_reason_unterminated_comment">註解沒有結尾</string>
+    <string name="json_reason_unterminated_escape">跳脫序列不完整</string>
+    <string name="json_reason_invalid_escape">跳脫序列無效</string>
+    <string name="json_reason_bad_unicode_escape">Unicode 跳脫序列 %1$s 格式錯誤</string>
+    <string name="json_reason_escaped_apostrophe">嚴格模式下不能跳脫字元 \"\'\"</string>
+    <string name="json_reason_escaped_newline">嚴格模式下不能跳脫換行字元</string>
+    <string name="json_reason_control_characters">嚴格模式下不允許未跳脫的控制字元 (\\u0000-\\u001F)</string>
+    <string name="json_reason_invalid_yaml">YAML 無效</string>
+    <string name="json_error_invalid">JSON 無效。</string>
+    <string name="json_error_invalid_yaml">YAML 無效</string>
+    <string name="json_error_yaml_too_large">展開錨點後，文件太大。</string>
+    <string name="json_notice_duplicate_key">第 %2$d 行的鍵「%1$s」重複。僅保留最後一個值。</string>
+    <string name="json_notice_foreign_numbers">未加引號且不是 JSON 數字的值（例如 0xFF、.5 或 NaN）已轉為字串。</string>
+</resources>

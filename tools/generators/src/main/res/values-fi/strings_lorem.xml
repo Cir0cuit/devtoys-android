@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lorem_title">Lorem ipsum -generaattori</string>
+    <string name="lorem_description">Luo täytetekstiä</string>
+    <string name="lorem_keywords">lorem, ipsum, teksti, täyteteksti, paikkamerkki, placeholder, dummy</string>
+    <string name="lorem_unit">Yksikkö</string>
+    <string name="lorem_unit_words">Sanat</string>
+    <string name="lorem_unit_sentences">Virkkeet</string>
+    <string name="lorem_unit_paragraphs">Kappaleet</string>
+    <string name="lorem_unit_characters">Merkit</string>
+    <string name="lorem_format_plain">Pelkkä</string>
+    <string name="lorem_start_classic">Aloita sanoilla ”Lorem ipsum”</string>
+    <string name="lorem_regenerate">Luo uudelleen</string>
+    <string name="lorem_error_count">Anna kokonaisluku väliltä 1–%1$d.</string>
+    <string name="lorem_result">Teksti · %1$s · %2$s</string>
+    <plurals name="lorem_words">
+        <item quantity="one">%1$,d sana</item>
+        <item quantity="other">%1$,d sanaa</item>
+    </plurals>
+    <plurals name="lorem_chars">
+        <item quantity="one">%1$,d merkki</item>
+        <item quantity="other">%1$,d merkkiä</item>
+    </plurals>
+</resources>

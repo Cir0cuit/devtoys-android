@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_diff_title">Porovnání JSON</string>
+    <string name="json_diff_description">Strukturální porovnání dvou dokumentů JSON</string>
+    <string name="json_diff_keywords">json, diff, porovnat, srovnat, rozdíl, rozdíly</string>
+    <string name="json_diff_original">Původní JSON</string>
+    <string name="json_diff_changed">Změněný JSON</string>
+    <string name="json_diff_ignore_order">Ignorovat pořadí v polích</string>
+    <string name="json_diff_no_differences">Žádné rozdíly</string>
+    <string name="json_diff_equal">Dokumenty jsou shodné.</string>
+    <plurals name="json_diff_added">
+        <item quantity="one">%1$d přidaná</item>
+        <item quantity="few">%1$d přidané</item>
+        <item quantity="many">%1$d přidané</item>
+        <item quantity="other">%1$d přidaných</item>
+    </plurals>
+    <plurals name="json_diff_removed">
+        <item quantity="one">%1$d odstraněná</item>
+        <item quantity="few">%1$d odstraněné</item>
+        <item quantity="many">%1$d odstraněné</item>
+        <item quantity="other">%1$d odstraněných</item>
+    </plurals>
+    <plurals name="json_diff_modified">
+        <item quantity="one">%1$d změněná</item>
+        <item quantity="few">%1$d změněné</item>
+        <item quantity="many">%1$d změněné</item>
+        <item quantity="other">%1$d změněných</item>
+    </plurals>
+    <string name="json_diff_summary_two">%1$s, %2$s</string>
+    <string name="json_diff_summary_three">%1$s, %2$s, %3$s</string>
+    <string name="json_diff_about_original">Původní JSON: %1$s</string>
+    <string name="json_diff_about_changed">Změněný JSON: %1$s</string>
+    <string name="json_diff_error_original">Původní JSON, řádek %1$d, sloupec %2$d: %3$s.</string>
+    <string name="json_diff_error_changed">Změněný JSON, řádek %1$d, sloupec %2$d: %3$s.</string>
+</resources>

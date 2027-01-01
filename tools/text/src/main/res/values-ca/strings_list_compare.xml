@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="list_compare_title">Comparador de llistes</string>
+    <string name="list_compare_description">Troba línies comunes o només d\'una llista</string>
+    <string name="list_compare_keywords">llista, comparar, conjunt, intersecció, unió, diferència, falten, línies</string>
+    <string name="list_compare_list_a">Llista A</string>
+    <string name="list_compare_list_b">Llista B</string>
+    <string name="list_compare_result">Resultat</string>
+    <string name="list_compare_list_a_header">Llista A, un element per línia</string>
+    <string name="list_compare_list_b_header">Llista B, un element per línia</string>
+    <string name="list_compare_trim">Retalla els espais</string>
+    <string name="list_compare_skip_empty">Omet les buides</string>
+    <string name="list_compare_show">Mostra</string>
+    <string name="list_compare_set_both">En totes dues</string>
+    <string name="list_compare_set_only_a">Només a la A</string>
+    <string name="list_compare_set_only_b">Només a la B</string>
+    <string name="list_compare_set_union">En alguna de les dues (unió)</string>
+    <string name="list_compare_set_either_not_both">Només en una de les dues</string>
+    <string name="list_compare_set_with_count">%1$s (%2$d)</string>
+    <plurals name="list_compare_items">
+        <item quantity="one">%1$d element</item>
+        <item quantity="many">%1$d d\'elements</item>
+        <item quantity="other">%1$d elements</item>
+    </plurals>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_palette_title">Генератор цветовых палитр</string>
+    <string name="color_palette_description">Подбор гармоничных схем по одному цвету</string>
+    <string name="color_palette_keywords">color, palette, цвет, палитра, hex, rgb, схема, tailwind, оттенки, тона, изображение</string>
+    <string name="color_palette_pick_image">Палитра из изображения</string>
+    <string name="color_palette_hint">Нажмите на образец, чтобы скопировать цвет. Удерживайте, чтобы сделать его базовым.</string>
+    <string name="color_palette_use_as_base">Сделать %1$s базовым цветом</string>
+    <string name="color_palette_from_image">Из изображения</string>
+    <string name="color_palette_complementary">Комплементарная</string>
+    <string name="color_palette_analogous">Аналоговая</string>
+    <string name="color_palette_triadic">Триадная</string>
+    <string name="color_palette_monochromatic">Монохромная</string>
+    <string name="color_palette_tints_and_shades">Светлые и тёмные оттенки</string>
+    <string name="color_palette_export_as">Экспортировать как</string>
+    <string name="color_palette_share_scale">Поделиться шкалой</string>
+    <string name="color_palette_scale">Шкала</string>
+    <string name="color_palette_export_css">Переменные CSS</string>
+    <string name="color_palette_export_tailwind">Конфигурация Tailwind</string>
+    <string name="color_palette_export_json">Дизайн-токены (JSON)</string>
+</resources>

@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="timestamp_title">Prevodník časových pečiatok</string>
+    <string name="timestamp_description">Prevod časových pečiatok a výpočet dátumov</string>
+    <string name="timestamp_keywords">timestamp, čas, časová značka, dátum, unix, epoch, iso, pásmo, excel, filetime, ldap, webkit, cocoa, gps, trvanie, rozdiel, kalkulačka</string>
+    <string name="timestamp_mode_convert">Previesť</string>
+    <string name="timestamp_mode_calculate">Vypočítať</string>
+    <string name="timestamp_input">Časové pečiatky alebo dátumy, po jednom na riadok</string>
+    <string name="timestamp_read_as">Čítať vstup ako</string>
+    <string name="timestamp_auto_detect">Zistiť automaticky</string>
+    <string name="timestamp_now">Teraz</string>
+    <string name="timestamp_a_is_now">A = teraz</string>
+    <string name="timestamp_date_a">Dátum A</string>
+    <string name="timestamp_date_b">Dátum B</string>
+    <string name="timestamp_a_plus_duration">A + trvanie</string>
+    <string name="timestamp_duration_input">Trvanie, napr. PT90M alebo -P1DT2H</string>
+    <string name="timestamp_quick_plus_hours">+%1$d h</string>
+    <string name="timestamp_quick_plus_days">+%1$d d</string>
+    <string name="timestamp_quick_minus_days">-%1$d d</string>
+    <string name="timestamp_duration">Trvanie</string>
+    <string name="timestamp_result">Výsledok</string>
+    <string name="timestamp_epoch_unix_seconds">Unix, sekundy</string>
+    <string name="timestamp_epoch_unix_milliseconds">Unix, milisekundy</string>
+    <string name="timestamp_epoch_unix_microseconds">Unix, mikrosekundy</string>
+    <string name="timestamp_epoch_unix_nanoseconds">Unix, nanosekundy</string>
+    <string name="timestamp_epoch_dotnet">Ticky .NET</string>
+    <string name="timestamp_epoch_gps">GPS (18 s, priestupné sekundy)</string>
+    <string name="timestamp_epoch_excel_1900">Poradové číslo Excelu, 1900</string>
+    <string name="timestamp_epoch_excel_1904">Poradové číslo Excelu, 1904</string>
+    <string name="timestamp_epoch_dos">Zbalený formát FAT / DOS</string>
+    <string name="timestamp_kind_iso_local">ISO 8601 bez posunu, časové pásmo %1$s</string>
+    <string name="timestamp_kind_date">Dátum, začiatok dňa, časové pásmo %1$s</string>
+    <string name="timestamp_read_as_kind">Prečítané ako: %1$s</string>
+    <string name="timestamp_row_local">Miestny čas, %1$s</string>
+    <string name="timestamp_row_day_and_week">Deň a týždeň ISO</string>
+    <string name="timestamp_row_relative">Relatívne</string>
+    <string name="timestamp_row_duration">Trvanie (ISO 8601)</string>
+    <string name="timestamp_row_calendar_difference">Kalendárny rozdiel</string>
+    <string name="timestamp_row_total_seconds">Celkom sekúnd</string>
+    <string name="timestamp_row_total_hours">Celkom hodín</string>
+    <string name="timestamp_row_total_days">Celkom dní</string>
+    <string name="timestamp_row_business_days">Pracovné dni (po–pi)</string>
+    <string name="timestamp_out_of_range">Mimo rozsahu</string>
+    <plurals name="timestamp_first_values">
+        <item quantity="one">Zobrazené: prvých %1$d z %2$d hodnoty.</item>
+        <item quantity="few">Zobrazené: prvých %1$d z %2$d hodnôt.</item>
+        <item quantity="many">Zobrazené: prvých %1$d z %2$d hodnoty.</item>
+        <item quantity="other">Zobrazené: prvých %1$d z %2$d hodnôt.</item>
+    </plurals>
+    <string name="timestamp_diff_years">%1$d r.</string>
+    <string name="timestamp_diff_months">%1$d mes.</string>
+    <string name="timestamp_diff_days">%1$d d</string>
+    <string name="timestamp_diff_hours">%1$d h</string>
+    <string name="timestamp_diff_minutes">%1$d min</string>
+    <string name="timestamp_diff_seconds">%1$d s</string>
+    <string name="timestamp_relative_now">teraz</string>
+    <plurals name="timestamp_in_years">
+        <item quantity="one">o %1$d rok</item>
+        <item quantity="few">o %1$d roky</item>
+        <item quantity="many">o %1$d roka</item>
+        <item quantity="other">o %1$d rokov</item>
+    </plurals>
+    <plurals name="timestamp_years_ago">
+        <item quantity="one">pred %1$d rokom</item>
+        <item quantity="few">pred %1$d rokmi</item>
+        <item quantity="many">pred %1$d roka</item>
+        <item quantity="other">pred %1$d rokmi</item>
+    </plurals>
+    <plurals name="timestamp_in_months">
+        <item quantity="one">o %1$d mesiac</item>
+        <item quantity="few">o %1$d mesiace</item>
+        <item quantity="many">o %1$d mesiaca</item>
+        <item quantity="other">o %1$d mesiacov</item>
+    </plurals>
+    <plurals name="timestamp_months_ago">
+        <item quantity="one">pred %1$d mesiacom</item>
+        <item quantity="few">pred %1$d mesiacmi</item>
+        <item quantity="many">pred %1$d mesiaca</item>
+        <item quantity="other">pred %1$d mesiacmi</item>
+    </plurals>
+    <plurals name="timestamp_in_weeks">
+        <item quantity="one">o %1$d týždeň</item>
+        <item quantity="few">o %1$d týždne</item>
+        <item quantity="many">o %1$d týždňa</item>
+        <item quantity="other">o %1$d týždňov</item>
+    </plurals>
+    <plurals name="timestamp_weeks_ago">
+        <item quantity="one">pred %1$d týždňom</item>
+        <item quantity="few">pred %1$d týždňami</item>
+        <item quantity="many">pred %1$d týždňa</item>
+        <item quantity="other">pred %1$d týždňami</item>
+    </plurals>
+    <plurals name="timestamp_in_days">
+        <item quantity="one">o %1$d deň</item>
+        <item quantity="few">o %1$d dni</item>
+        <item quantity="many">o %1$d dňa</item>
+        <item quantity="other">o %1$d dní</item>
+    </plurals>
+    <plurals name="timestamp_days_ago">
+        <item quantity="one">pred %1$d dňom</item>
+        <item quantity="few">pred %1$d dňami</item>
+        <item quantity="many">pred %1$d dňa</item>
+        <item quantity="other">pred %1$d dňami</item>
+    </plurals>
+    <plurals name="timestamp_in_hours">
+        <item quantity="one">o %1$d hodinu</item>
+        <item quantity="few">o %1$d hodiny</item>
+        <item quantity="many">o %1$d hodiny</item>
+        <item quantity="other">o %1$d hodín</item>
+    </plurals>
+    <plurals name="timestamp_hours_ago">
+        <item quantity="one">pred %1$d hodinou</item>
+        <item quantity="few">pred %1$d hodinami</item>
+        <item quantity="many">pred %1$d hodiny</item>
+        <item quantity="other">pred %1$d hodinami</item>
+    </plurals>
+    <plurals name="timestamp_in_minutes">
+        <item quantity="one">o %1$d minútu</item>
+        <item quantity="few">o %1$d minúty</item>
+        <item quantity="many">o %1$d minúty</item>
+        <item quantity="other">o %1$d minút</item>
+    </plurals>
+    <plurals name="timestamp_minutes_ago">
+        <item quantity="one">pred %1$d minútou</item>
+        <item quantity="few">pred %1$d minútami</item>
+        <item quantity="many">pred %1$d minúty</item>
+        <item quantity="other">pred %1$d minútami</item>
+    </plurals>
+    <plurals name="timestamp_in_seconds">
+        <item quantity="one">o %1$d sekundu</item>
+        <item quantity="few">o %1$d sekundy</item>
+        <item quantity="many">o %1$d sekundy</item>
+        <item quantity="other">o %1$d sekúnd</item>
+    </plurals>
+    <plurals name="timestamp_seconds_ago">
+        <item quantity="one">pred %1$d sekundou</item>
+        <item quantity="few">pred %1$d sekundami</item>
+        <item quantity="many">pred %1$d sekundy</item>
+        <item quantity="other">pred %1$d sekundami</item>
+    </plurals>
+    <string name="timestamp_enter_both_dates">Zadajte dátum A a dátum B.</string>
+    <string name="timestamp_enter_date_a">Zadajte dátum A.</string>
+    <string name="timestamp_enter_date_b">Zadajte dátum B.</string>
+    <string name="timestamp_error_unreadable">Tento údaj sa nedá prečítať. Zadajte unixovú časovú pečiatku, napr. 1792186953, alebo dátum, napr. 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_epoch">Nedá sa prečítať ako „%1$s“. Zadajte číslo.</string>
+    <string name="timestamp_error_epoch_or_hex">Nedá sa prečítať ako „%1$s“. Zadajte číslo alebo šestnástkovú hodnotu s 0x.</string>
+    <string name="timestamp_error_date_a">Dátum A sa nedá prečítať. Zadajte unixovú časovú pečiatku alebo dátum, napr. 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_date_b">Dátum B sa nedá prečítať. Zadajte unixovú časovú pečiatku alebo dátum, napr. 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_duration">Toto trvanie sa nedá prečítať. Použite ISO 8601, napr. PT90M, P1DT2H alebo -P1W.</string>
+    <string name="timestamp_error_result_range">Výsledok je mimo rozsahu. Použite kratšie trvanie.</string>
+    <string name="timestamp_zone_title">Časové pásmo</string>
+    <string name="timestamp_zone_search">Hľadať mesto alebo región</string>
+    <string name="timestamp_zone_no_match">Textu „%1$s“ nezodpovedá žiadne časové pásmo. Skúste názov mesta, napr. Tokyo.</string>
+    <string name="timestamp_zone_selected">Vybrané</string>
+</resources>

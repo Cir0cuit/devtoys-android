@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hex_title">Hex kodlayıcı / çözücü</string>
+    <string name="hex_description">Metni hex baytlara ve geriye dönüştürün</string>
+    <string name="hex_keywords">onaltılık, kodla, kodu çöz, encode, decode, hexdump, bayt, c dizisi, c array</string>
+    <string name="hex_format">Biçim</string>
+    <string name="hex_format_plain">Düz</string>
+    <string name="hex_format_spaced">Boşluklu</string>
+    <string name="hex_format_colons">İki noktalı</string>
+    <string name="hex_format_escaped">\\x dizileri</string>
+    <string name="hex_format_list">0x listesi</string>
+    <string name="hex_format_c_array">C dizisi</string>
+    <string name="hex_format_kotlin">Kotlin baytları</string>
+    <string name="hex_format_python">Python baytları</string>
+    <string name="hex_format_dump">Hex dump</string>
+    <string name="hex_uppercase">Büyük harf</string>
+    <string name="hex_error_not_hex">Girdide hex rakamı (0-9, a-f) olmayan karakterler var.</string>
+    <string name="hex_error_odd_length">Hex için rakam sayısı çift olmalıdır. Başa 0 ekleyin veya bir rakam silin.</string>
+    <string name="hex_error_byte_value">“%1$s” bir bayt değeri değil.</string>
+    <string name="hex_error_dump_repeated">Bu dump\'ta yinelenen satırlar (*) atlanmış. hexdump -Cv ile yeniden oluşturun.</string>
+    <string name="hex_error_dump_line">Bu satır bir hex dump\'a ait değil: %1$s</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="url_title">URL-indkoder/-afkoder</string>
+    <string name="url_description">Procentkod, afkod og parse URL\'er</string>
+    <string name="url_keywords">url, encode, decode, parse, query, utm, percent, indkode, afkode, procentkodning, link, webadresse</string>
+    <string name="url_mode_parse">Parse</string>
+    <string name="url_mode_component">Komponent</string>
+    <string name="url_mode_full">Hel URL</string>
+    <string name="url_mode_form">Formular</string>
+    <string name="url_decode_repeatedly">Afkod gentagne gange</string>
+    <string name="url_warning_lone_percent">Nogle “%”-tegn efterfølges ikke af to hex-cifre; de er bevaret uændret.</string>
+    <string name="url_warning_invalid_utf8">Procentkoderne er ikke gyldig UTF-8; ugyldige bytes vises som �.</string>
+    <string name="url_parse_input">URL, der skal parses</string>
+    <string name="url_part_scheme">Skema</string>
+    <string name="url_part_user_info">Brugeroplysninger</string>
+    <string name="url_part_host">Host</string>
+    <string name="url_part_port">Port</string>
+    <string name="url_part_path">Sti</string>
+    <string name="url_part_fragment">Fragment</string>
+    <string name="url_query_parameters">Query-parametre</string>
+    <string name="url_without_tracking">Uden sporingsparametre</string>
+</resources>

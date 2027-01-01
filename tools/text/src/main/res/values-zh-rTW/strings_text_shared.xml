@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_shared_text">文字</string>
+    <string name="text_shared_regex">Regex</string>
+    <string name="text_shared_ignore_case">忽略大小寫</string>
+    <string name="text_shared_use_result">將結果作為輸入</string>
+    <string name="text_shared_regex_slow">比對時間超過 2 秒。請使用更明確的模式或較短的文字。</string>
+    <string name="text_shared_regex_too_deep">此模式處理這段文字需要太多記憶體。請簡化重複的群組或縮短文字。</string>
+    <string name="text_shared_regex_stuck">先前的模式仍在執行。請完全關閉應用程式再重新開啟，才能使用正規表示式。</string>
+</resources>

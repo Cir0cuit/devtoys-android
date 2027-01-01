@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_types_title">JSON u tipove</string>
+    <string name="json_types_description">Generiranje tipiziranih modela iz JSON-a</string>
+    <string name="json_types_keywords">json, tipovi, kotlin, typescript, swift, go, java, python, csharp, dart, rust, klasa, model, types</string>
+    <string name="json_types_language">Jezik</string>
+    <string name="json_types_library">Biblioteka</string>
+    <string name="json_types_library_none">Nema</string>
+    <string name="json_types_all_nullable">Sva polja mogu biti null</string>
+    <string name="json_types_mutable">Promjenjiva polja</string>
+    <string name="json_types_camel_case">camelCase ključevi</string>
+    <plurals name="json_types_error_depth">
+        <item quantity="one">JSON je preduboko ugniježđen. Dubina mora biti manja od %1$d razine.</item>
+        <item quantity="few">JSON je preduboko ugniježđen. Dubina mora biti manja od %1$d razine.</item>
+        <item quantity="other">JSON je preduboko ugniježđen. Dubina mora biti manja od %1$d razina.</item>
+    </plurals>
+    <string name="json_types_error_stack">JSON je preduboko ugniježđen za pretvorbu.</string>
+    <string name="json_types_error_invalid">JSON nije valjan: %1$s</string>
+    <string name="json_types_error_at">redak %1$d, stupac %2$d: %3$s.</string>
+    <string name="json_types_error_check">provjerite zagrade, navodnike i zareze.</string>
+    <string name="json_types_error_root">najviša razina mora biti objekt ili niz.</string>
+    <string name="json_types_problem_end">Neočekivan kraj JSON-a</string>
+    <string name="json_types_problem_key">Ključ mora biti niz znakova</string>
+    <string name="json_types_problem_colon">Nakon ključa očekuje se \':\'</string>
+    <string name="json_types_problem_comma">Očekuje se \',\' ili \'}\'</string>
+    <string name="json_types_problem_rest">Neočekivan tekst nakon kraja JSON-a</string>
+</resources>

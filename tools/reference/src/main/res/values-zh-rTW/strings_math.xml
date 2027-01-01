@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="math_title">數學運算式計算</string>
+    <string name="math_description">計算運算式，支援十六進位、二進位和位元運算</string>
+    <string name="math_keywords">數學, 計算機, 算式, 程式設計師, 十六進位, 二進位, 位元運算, 求值, hex, bitwise</string>
+    <string name="math_expression">運算式</string>
+    <string name="math_help">運算子：%1$s（次方）、%2$s。函式：%3$s。</string>
+    <string name="math_decimal">十進位</string>
+    <string name="math_hex">十六進位</string>
+    <string name="math_binary">二進位</string>
+    <string name="math_octal">八進位</string>
+    <string name="math_hex_64">十六進位（64 位元）</string>
+    <string name="math_binary_64">二進位（64 位元）</string>
+    <string name="math_octal_64">八進位（64 位元）</string>
+    <string name="math_error_too_long">運算式過長。上限為 %1$d 個字元。</string>
+    <string name="math_error_too_large">此運算式的數值過大，無法計算。請使用較小的數字。</string>
+    <string name="math_error_no_certain_digit">捨入後，此結果沒有任何一位數是確定的。請使用較小的數字或整數。</string>
+    <string name="math_error_number_range">運算式中有數字過大或過小。限制為 %1$s。</string>
+    <string name="math_error_divisor_near_zero">捨入後無法區分除數與零。請改用較大的除數。</string>
+    <string name="math_error_division_by_zero">除數為零。請將除數改為非零的值。</string>
+    <string name="math_error_ends_early">運算式不完整。請補上缺少的數字或右括號。</string>
+    <string name="math_error_unexpected">位置 %2$d 有非預期的「%1$s」。請檢查是否缺少運算子或小括號。</string>
+    <string name="math_error_unclosed">有「(」沒有對應的右括號。請補上缺少的「)」。</string>
+    <string name="math_error_unclosed_call">函式呼叫 %1$s( 沒有右括號。請補上缺少的「)」。</string>
+    <string name="math_error_unknown_name">不明的名稱「%1$s」。請使用 pi、e 或函式，例如 sqrt(2)。</string>
+    <string name="math_error_unknown_function">不明的函式「%1$s」。請改用 sqrt、ln、log、log2、sin、abs、round、min 或 max。</string>
+    <string name="math_error_invalid_radix">「%1$s」不是有效的 %2$d 進位數字。</string>
+    <string name="math_error_invalid_number">「%1$s」不是有效的數字。</string>
+    <string name="math_error_undefined">%1$s(%2$s) 沒有定義。請檢查引數的範圍。</string>
+    <string name="math_error_power">%1$s ^ %2$s 沒有定義或結果過大。</string>
+    <plurals name="math_error_arguments">
+        <item quantity="other">%1$s 需要 %2$d 個引數，而不是 %3$d 個。</item>
+    </plurals>
+    <string name="math_operation_shift">位移</string>
+    <string name="math_error_shift_amount">不支援超過 4096 的位移量。</string>
+    <string name="math_error_operand_size">「%1$s」最多支援約 4000 位元的數字。請使用較小的運算元。</string>
+    <string name="math_error_not_whole">「%1$s」需要整數，但得到 %2$s。請將它放入 round() 中。</string>
+    <string name="math_error_needs_more_digits">「%1$s」需要的位數超過此處能確定的位數。請使用較小的數字或整數。</string>
+    <plurals name="math_error_uncertain_digits">
+        <item quantity="other">「%1$s」需要每一位數都確定，但 %3$s 只有 %2$d 位數是確定的。請使用較小的數字或整數。</item>
+    </plurals>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="basen_description">テキストを Base32、Base58、Base85、Base36 でエンコード</string>
+    <string name="basen_keywords">base32, base58, base85, ascii85, z85, base36, totp, bitcoin, encode, decode, エンコード, デコード, ビットコイン</string>
+    <string name="basen_encoding">エンコード形式</string>
+    <string name="basen_error_base32_character">\'%1$s\' は Base32 の文字ではありません。A-Z と 2-7 を使用してください。</string>
+    <string name="basen_error_base32hex_character">\'%1$s\' は Base32 の文字ではありません。0-9 と A-V を使用してください。</string>
+    <string name="basen_error_base32_length">この Base32 は長さが正しくありません。全体がコピーされているか確認してください。</string>
+    <string name="basen_error_too_long">%1$s は鍵やハッシュなどの短いデータ向けです。16 KB 以下にしてください。</string>
+    <string name="basen_error_alphabet">\'%1$s\' は %2$s で使用できる文字ではありません。</string>
+    <string name="basen_error_z85_bytes">Z85 の入力は 4 バイトの倍数にする必要がありますが、この入力は %1$d バイトです。任意の長さには Ascii85 を使用してください。</string>
+    <string name="basen_error_z85_length">Z85 テキストの文字数は 5 の倍数にする必要があります。全体がコピーされているか確認してください。</string>
+    <string name="basen_error_ascii85_length">この Ascii85 は 1 文字多いか、1 文字足りません。全体がコピーされているか確認してください。</string>
+    <string name="basen_error_base85_character">\'%1$s\' は有効な %2$s の文字ではありません。</string>
+    <string name="basen_error_base85_range">この %1$s のグループは範囲外の値です。入力を確認してください。</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="number_base_title">Convertor de baze de numerație</string>
+    <string name="number_base_description">Convertește numere între bin, oct, dec și hex</string>
+    <string name="number_base_keywords">bază, binar, zecimal, octal, hex, hexazecimal, complement față de doi, cu semn, endian, radix, sistem de numerație</string>
+    <string name="number_base_number">Număr</string>
+    <string name="number_base_input_base">Baza intrării</string>
+    <string name="number_base_tab_dec">Dec</string>
+    <string name="number_base_tab_hex">Hex</string>
+    <string name="number_base_tab_bin">Bin</string>
+    <string name="number_base_tab_oct">Oct</string>
+    <string name="number_base_width">Lățime în biți</string>
+    <string name="number_base_width_any">Oricare</string>
+    <string name="number_base_width_bits">Biți: %1$d</string>
+    <string name="number_base_other_base">Altă bază</string>
+    <string name="number_base_group_digits">Grupează cifrele</string>
+    <string name="number_base_prefix">Prefix</string>
+    <string name="number_base_decimal">Zecimal</string>
+    <string name="number_base_unsigned">Fără semn</string>
+    <string name="number_base_signed">Cu semn</string>
+    <string name="number_base_hexadecimal">Hexazecimal</string>
+    <string name="number_base_binary">Binar</string>
+    <string name="number_base_octal">Octal</string>
+    <string name="number_base_base_n">Baza %1$d</string>
+    <string name="number_base_bytes_big_endian">Byți, big-endian</string>
+    <string name="number_base_bytes_little_endian">Byți, little-endian</string>
+    <string name="number_base_error_decimal">Acesta nu este un număr zecimal valid. Folosește cifrele 0-9.</string>
+    <string name="number_base_error_hexadecimal">Acesta nu este un număr hexazecimal valid. Folosește cifrele 0-9 și A-F.</string>
+    <string name="number_base_error_binary">Acesta nu este un număr binar valid. Folosește doar 0 și 1.</string>
+    <string name="number_base_error_octal">Acesta nu este un număr octal valid. Folosește cifrele 0-7.</string>
+    <plurals name="number_base_error_too_wide">
+        <item quantity="one">Numărul nu încape pe %1$d bit. Alege o lățime mai mare sau „Oricare”.</item>
+        <item quantity="few">Numărul nu încape pe %1$d biți. Alege o lățime mai mare sau „Oricare”.</item>
+        <item quantity="other">Numărul nu încape pe %1$d de biți. Alege o lățime mai mare sau „Oricare”.</item>
+    </plurals>
+</resources>

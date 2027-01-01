@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encrypt_title">Tekstversleuteling</string>
+    <string name="encrypt_description">Tekst versleutelen en ontsleutelen met AES</string>
+    <string name="encrypt_keywords">aes, gcm, cbc, encrypt, decrypt, encryptie, versleutelen, ontsleutelen, cipher, openssl, pbkdf2, wachtwoord</string>
+    <string name="encrypt_encrypt">Versleutelen</string>
+    <string name="encrypt_decrypt">Ontsleutelen</string>
+    <string name="encrypt_plain_text">Leesbare tekst</string>
+    <string name="encrypt_input_encrypted">Versleutelde tekst (Base64)</string>
+    <string name="encrypt_output_encrypted">Versleuteld (Base64)</string>
+    <string name="encrypt_password">Wachtwoord</string>
+    <string name="encrypt_raw_key">Ruwe sleutel</string>
+    <string name="encrypt_key">Sleutel (hex of Base64)</string>
+    <string name="encrypt_key_note">Sleutel voor AES-128, -192 of -256: 16, 24 of 32 bytes</string>
+    <string name="encrypt_iterations">PBKDF2-iteraties</string>
+    <string name="encrypt_iterations_invalid">Voer 1000 tot en met 10000000 iteraties in.</string>
+    <string name="encrypt_format_gcm">AES-256-sleutel uit PBKDF2-HMAC-SHA256. Uitvoer: salt, IV, versleutelde tekst en tag.</string>
+    <string name="encrypt_format_openssl">OpenSSL-formaat: %1$s</string>
+    <string name="encrypt_not_utf8">Het resultaat is geen geldige UTF-8-tekst.</string>
+    <string name="encrypt_not_utf8_password">Mogelijk klopt het wachtwoord of het aantal iteraties niet.</string>
+    <string name="encrypt_not_utf8_key">Mogelijk klopt de sleutel niet.</string>
+    <string name="encrypt_error_no_password">Voer een wachtwoord in.</string>
+    <string name="encrypt_error_key">De sleutel moet 16, 24 of 32 bytes lang zijn: 32, 48 of 64 hex-cijfers, of Base64.</string>
+    <string name="encrypt_error_base64">De invoer is geen geldige Base64. Plak de volledige versleutelde tekst.</string>
+    <string name="encrypt_error_short_iv">De invoer is te kort om een IV en versleutelde tekst te bevatten.</string>
+    <string name="encrypt_error_short_salt">De invoer is te kort om een salt, IV en tag te bevatten.</string>
+    <string name="encrypt_error_no_header">De invoer heeft geen OpenSSL-header Salted__. Is de tekst versleuteld met AES-GCM of een ruwe sleutel?</string>
+    <string name="encrypt_error_auth_password">Authenticatie mislukt: verkeerd wachtwoord of aantal iteraties, of de gegevens zijn gewijzigd.</string>
+    <string name="encrypt_error_auth_key">Authenticatie mislukt: verkeerde sleutel, of de gegevens zijn gewijzigd.</string>
+    <string name="encrypt_error_padding_password">Ontsleutelen mislukt: verkeerd wachtwoord of aantal iteraties, of de gegevens zijn beschadigd.</string>
+    <string name="encrypt_error_padding_key">Ontsleutelen mislukt: verkeerde sleutel, of de gegevens zijn beschadigd.</string>
+    <string name="encrypt_error_invalid">Ongeldige invoer.</string>
+    <string name="encrypt_error_cipher">Het versleutelingsalgoritme gaf een fout (%1$s). Controleer de sleutel en de invoer.</string>
+    <string name="encrypt_error_unknown">Er is iets misgegaan. Controleer de invoer.</string>
+</resources>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="line_tools_title">Soreszközök</string>
+    <string name="line_tools_description">Sorok rendezése, szűrése, deduplikálása, összefűzése, javítása</string>
+    <string name="line_tools_keywords">line, sort, dedupe, count, grep, filter, join, split, crlf, uniq, shuffle, sorok, rendezés, szűrés, ismétlődés, összefűzés, keverés</string>
+    <string name="line_tools_operation">Művelet</string>
+    <string name="line_tools_op_sort">Rendezés A–Z</string>
+    <string name="line_tools_op_sort_desc">Rendezés Z–A</string>
+    <string name="line_tools_op_natural">Természetes rendezés</string>
+    <string name="line_tools_op_sort_ignore_case">Rendezés (kis-/nagybetű mindegy)</string>
+    <string name="line_tools_op_sort_length">Rendezés hossz szerint</string>
+    <string name="line_tools_op_reverse">Sorrend megfordítása</string>
+    <string name="line_tools_op_shuffle">Keverés</string>
+    <string name="line_tools_op_dedupe">Ismétlődések eltávolítása</string>
+    <string name="line_tools_op_dedupe_ignore_case">Ismétlődések eltávolítása (kis-/nagybetű mindegy)</string>
+    <string name="line_tools_op_duplicates">Csak az ismétlődők megtartása</string>
+    <string name="line_tools_op_count_each">Előfordulások számlálása</string>
+    <string name="line_tools_op_filter">Sorok szűrése (grep)</string>
+    <string name="line_tools_op_join">Sorok összefűzése listává</string>
+    <string name="line_tools_op_split">Felosztás sorokra</string>
+    <string name="line_tools_op_remove_blank">Üres sorok eltávolítása</string>
+    <string name="line_tools_op_trim">Sorok szélének levágása</string>
+    <string name="line_tools_op_trim_end">Sorvégi whitespace eltávolítása</string>
+    <string name="line_tools_op_number">Sorok számozása</string>
+    <string name="line_tools_op_unnumber">Sorszámok eltávolítása</string>
+    <string name="line_tools_op_tabs_to_spaces">Tabulátorokból szóközök</string>
+    <string name="line_tools_op_spaces_to_tabs">Sor eleji szóközökből tabulátorok</string>
+    <string name="line_tools_op_to_lf">Sorvégek átalakítása: LF</string>
+    <string name="line_tools_op_to_crlf">Sorvégek átalakítása: CRLF</string>
+    <string name="line_tools_op_remove_bom">BOM eltávolítása</string>
+    <string name="line_tools_pattern_regex">Reguláris kifejezés</string>
+    <string name="line_tools_pattern_text">Keresett szöveg</string>
+    <string name="line_tools_invert">Nem egyező sorok</string>
+    <string name="line_tools_shuffle_again">Újrakeverés</string>
+    <string name="line_tools_separator">Elválasztó</string>
+    <string name="line_tools_wrap">Zárójel</string>
+    <string name="line_tools_wrap_none">Nincs</string>
+    <string name="line_tools_quote">Idézőjel</string>
+    <string name="line_tools_quote_none">Nincs</string>
+    <string name="line_tools_quote_single">\'a\' (belül a \' kettőzve)</string>
+    <string name="line_tools_quote_double">\"a\" (belül \\\")</string>
+    <string name="line_tools_delimiter">Elválasztó</string>
+    <string name="line_tools_delimiter_hint">Üresen: felosztás whitespace mentén</string>
+    <string name="line_tools_tab_width">Tabulátor szélessége</string>
+    <string name="line_tools_output_title">Kimenet, %1$s</string>
+    <string name="line_tools_output_title_ending">Kimenet, %1$s, %2$s</string>
+    <plurals name="line_tools_lines">
+        <item quantity="one">%1$d sor</item>
+        <item quantity="other">%1$d sor</item>
+    </plurals>
+    <plurals name="line_tools_lines_of">
+        <item quantity="one">%2$d sorból %1$d</item>
+        <item quantity="other">%2$d sorból %1$d</item>
+    </plurals>
+    <string name="line_tools_mixed_endings">Vegyes sorvégek</string>
+    <string name="line_tools_ending_and_bom">%1$s, BOM</string>
+    <string name="line_tools_error_regex">Érvénytelen regex: %1$s. Tegyen \\ jelet a speciális karakterek, például ( [ . * elé.</string>
+    <string name="line_tools_error_unclosed_class">hiányzik a karakterosztályt lezáró ]</string>
+    <string name="line_tools_error_too_large">Az eredmény túl nagy a készülék memóriájához.</string>
+</resources>

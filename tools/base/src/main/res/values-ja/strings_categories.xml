@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_converters">変換</string>
+    <string name="category_encoders_decoders">エンコード / デコード</string>
+    <string name="category_formatters">整形</string>
+    <string name="category_generators">生成</string>
+    <string name="category_cryptography">暗号</string>
+    <string name="category_text">テキスト</string>
+    <string name="category_network_system">ネットワークとシステム</string>
+    <string name="category_graphics">グラフィック</string>
+</resources>

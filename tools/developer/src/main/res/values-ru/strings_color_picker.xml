@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_picker_title">Конвертер цветов</string>
+    <string name="color_picker_description">Преобразование цвета: HEX, RGB, HSL и HSV</string>
+    <string name="color_picker_keywords">color, цвет, hex, rgb, hsl, hsv, oklch, lab, cmyk, пипетка, eyedropper</string>
+    <string name="color_picker_from_image">Из изображения</string>
+    <string name="color_picker_dominant_colors">Преобладающие цвета</string>
+    <string name="color_picker_use_swatch">Использовать «%1$s» %2$s</string>
+    <string name="color_picker_format_name">Название</string>
+</resources>

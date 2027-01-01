@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="number_base_title">संख्या आधार कन्वर्टर</string>
+    <string name="number_base_description">संख्याओं को bin, oct, dec और hex के बीच बदलें</string>
+    <string name="number_base_keywords">base, converter, binary, hex, two\'s complement, signed, endian, radix, बाइनरी, ऑक्टल, दशमलव, हेक्स, नंबर सिस्टम</string>
+    <string name="number_base_number">संख्या</string>
+    <string name="number_base_input_base">इनपुट का आधार</string>
+    <string name="number_base_tab_dec">Dec</string>
+    <string name="number_base_tab_hex">Hex</string>
+    <string name="number_base_tab_bin">Bin</string>
+    <string name="number_base_tab_oct">Oct</string>
+    <string name="number_base_width">बिट चौड़ाई</string>
+    <string name="number_base_width_any">कोई भी</string>
+    <string name="number_base_width_bits">%1$d-बिट</string>
+    <string name="number_base_other_base">दूसरा आधार</string>
+    <string name="number_base_group_digits">अंकों के ग्रुप बनाएं</string>
+    <string name="number_base_prefix">प्रीफ़िक्स</string>
+    <string name="number_base_decimal">दशमलव</string>
+    <string name="number_base_unsigned">अनसाइन्ड</string>
+    <string name="number_base_signed">साइन्ड</string>
+    <string name="number_base_hexadecimal">हेक्साडेसिमल</string>
+    <string name="number_base_binary">बाइनरी</string>
+    <string name="number_base_octal">ऑक्टल</string>
+    <string name="number_base_base_n">आधार %1$d</string>
+    <string name="number_base_bytes_big_endian">बाइट, big-endian</string>
+    <string name="number_base_bytes_little_endian">बाइट, little-endian</string>
+    <string name="number_base_error_decimal">यह मान्य दशमलव संख्या नहीं है। अंक 0-9 इस्तेमाल करें।</string>
+    <string name="number_base_error_hexadecimal">यह मान्य हेक्साडेसिमल संख्या नहीं है। अंक 0-9 और A-F इस्तेमाल करें।</string>
+    <string name="number_base_error_binary">यह मान्य बाइनरी संख्या नहीं है। सिर्फ़ 0 और 1 इस्तेमाल करें।</string>
+    <string name="number_base_error_octal">यह मान्य ऑक्टल संख्या नहीं है। अंक 0-7 इस्तेमाल करें।</string>
+    <plurals name="number_base_error_too_wide">
+        <item quantity="one">यह संख्या %1$d बिट में नहीं आती। ज़्यादा बिट चौड़ाई या “कोई भी” चुनें।</item>
+        <item quantity="other">यह संख्या %1$d बिट में नहीं आती। ज़्यादा बिट चौड़ाई या “कोई भी” चुनें।</item>
+    </plurals>
+</resources>

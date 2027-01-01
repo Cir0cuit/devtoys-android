@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="semver_title">Сравнение SemVer</string>
+    <string name="semver_description">Сравнение, сортировка, проверка диапазонов</string>
+    <string name="semver_keywords">version, версия, compare, сравнить, сортировать, range, диапазон, npm, cargo, caret, tilde, зависимость</string>
+    <string name="semver_mode_compare">Сравнить</string>
+    <string name="semver_mode_sort">Сортировать</string>
+    <string name="semver_mode_range">Диапазон</string>
+    <string name="semver_version_a">Версия A</string>
+    <string name="semver_version_b">Версия B</string>
+    <string name="semver_error_a">Версия A не в формате SemVer. Используйте MAJOR.MINOR.PATCH, например 1.2.3 или 1.2.3-rc.1.</string>
+    <string name="semver_error_b">Версия B не в формате SemVer. Используйте MAJOR.MINOR.PATCH, например 1.2.3 или 1.2.3-rc.1.</string>
+    <string name="semver_result">Результат</string>
+    <string name="semver_decided_by">Чем определяется</string>
+    <string name="semver_why_major">Мажорная версия: %1$s</string>
+    <string name="semver_why_minor">Минорная версия: %1$s</string>
+    <string name="semver_why_patch">Патч-версия: %1$s</string>
+    <string name="semver_why_pre_release">Предварительная версия идёт раньше своего релиза</string>
+    <string name="semver_why_longer">При равных общих идентификаторах старше более длинная предварительная версия</string>
+    <string name="semver_why_identifier">Идентификатор предварительной версии %1$d: %2$s</string>
+    <string name="semver_why_identifier_mixed">Идентификатор предварительной версии %1$d: %2$s (числа идут раньше текста)</string>
+    <string name="semver_why_build">Одинаковый приоритет; метаданные сборки не учитываются</string>
+    <string name="semver_why_identical">Версии идентичны</string>
+    <string name="semver_list">Версии, по одной в строке</string>
+    <string name="semver_ascending">По возрастанию</string>
+    <string name="semver_descending">По убыванию</string>
+    <string name="semver_sorted">Отсортировано</string>
+    <plurals name="semver_skipped">
+        <item quantity="one">Пропущена %1$d строка не в формате SemVer: %2$s</item>
+        <item quantity="few">Пропущены %1$d строки не в формате SemVer: %2$s</item>
+        <item quantity="many">Пропущено %1$d строк не в формате SemVer: %2$s</item>
+        <item quantity="other">Пропущено %1$d строки не в формате SemVer: %2$s</item>
+    </plurals>
+    <string name="semver_range">Диапазон, например ^1.2.3 || &gt;=2.0 &lt;3</string>
+    <string name="semver_requirement">Требование, например &gt;=1.2, &lt;1.5</string>
+    <string name="semver_range_means">Диапазон означает</string>
+    <string name="semver_highest">Старшая подходящая</string>
+    <string name="semver_none">Нет</string>
+    <plurals name="semver_shown">
+        <item quantity="one">Показаны первые версии: %1$d из %2$d. Старшая подходящая выбрана из всех.</item>
+        <item quantity="few">Показаны первые версии: %1$d из %2$d. Старшая подходящая выбрана из всех.</item>
+        <item quantity="many">Показаны первые версии: %1$d из %2$d. Старшая подходящая выбрана из всех.</item>
+        <item quantity="other">Показаны первые версии: %1$d из %2$d. Старшая подходящая выбрана из всех.</item>
+    </plurals>
+    <string name="semver_satisfies">Подходит</string>
+    <string name="semver_fails">Не соответствует %1$s</string>
+    <string name="semver_fails_range">Не входит в диапазон</string>
+    <string name="semver_fails_pre_release">Предварительная версия исключена: в диапазоне не указано ни одной предварительной версии для %1$s</string>
+    <string name="semver_invalid">Это не SemVer. Используйте MAJOR.MINOR.PATCH.</string>
+    <string name="semver_error_version">Не удалось прочитать «%1$s» как версию.</string>
+    <string name="semver_error_number">Число %1$s слишком большое.</string>
+    <string name="semver_error_range">Не удалось прочитать этот диапазон.</string>
+    <string name="semver_range_forms">Используйте запись вида ^1.2.3, ~1.2, 1.x или &gt;=1.0 &lt;2.0.</string>
+</resources>

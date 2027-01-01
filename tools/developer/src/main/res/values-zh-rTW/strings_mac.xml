@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mac_title">MAC 位址查詢</string>
+    <string name="mac_description">格式化 MAC 位址並尋找廠商</string>
+    <string name="mac_keywords">mac, 位址, 格式, 廠商, 製造商, 網路卡, 實體位址, oui, eui-64, arp</string>
+    <string name="mac_input">MAC 位址、EUI-64 IPv6 或貼上的文字</string>
+    <string name="mac_hint">請輸入 12 位十六進位數字（例如 00:1A:2B:3C:4D:5E）或 EUI-64 IPv6 位址，或貼上 arp -a 或 ip neigh 的輸出。</string>
+    <plurals name="mac_found">
+        <item quantity="other">找到 %1$d 個位址</item>
+    </plurals>
+    <plurals name="mac_found_capped">
+        <item quantity="other">找到 %1$d 個位址，僅顯示前 %2$d 個。</item>
+    </plurals>
+    <string name="mac_share_title">MAC 位址</string>
+    <string name="mac_share_csv">以 CSV 分享</string>
+    <string name="mac_address">MAC 位址</string>
+    <string name="mac_vendor">廠商</string>
+    <string name="mac_type">類型</string>
+    <string name="mac_administration">管理方式</string>
+    <string name="mac_administration_local">本機（U/L 位元為 1）</string>
+    <string name="mac_administration_universal">全域（由廠商指派）</string>
+    <string name="mac_format_colon">以冒號分隔</string>
+    <string name="mac_format_hyphen">以連字號分隔</string>
+    <string name="mac_format_cisco">Cisco 點分格式</string>
+    <string name="mac_eui64">EUI-64 介面 ID</string>
+    <string name="mac_link_local">IPv6 連結本機 (SLAAC)</string>
+    <string name="mac_type_unicast">單播</string>
+    <string name="mac_type_multicast">群播</string>
+    <string name="mac_type_broadcast">廣播</string>
+    <string name="mac_type_unicast_in_list">單播</string>
+    <string name="mac_type_multicast_in_list">群播</string>
+    <string name="mac_type_broadcast_in_list">廣播</string>
+    <string name="mac_vendor_broadcast">無：廣播位址</string>
+    <string name="mac_vendor_multicast">無：群播位址</string>
+    <string name="mac_vendor_local">無：本機管理的位址</string>
+    <string name="mac_vendor_loading">正在查詢…</string>
+    <string name="mac_vendor_no_list">尚未匯入廠商清單</string>
+    <string name="mac_vendor_unknown">不在匯入的清單中</string>
+    <string name="mac_local_note">本機管理位元已設為 1。這通常是為了保護隱私而隨機產生的 MAC（Android、iOS 和 Windows 的 Wi-Fi），因此沒有對應的廠商。</string>
+    <string name="mac_vendor_list">廠商清單</string>
+    <string name="mac_vendor_list_loading">正在載入廠商清單…</string>
+    <plurals name="mac_vendor_list_imported">
+        <item quantity="other">%1$,d 個廠商前綴，於 %2$s 匯入。</item>
+    </plurals>
+    <string name="mac_vendor_list_none">廠商名稱來自 IEEE 公開的 OUI 清單，DevToys 並未內建這份清單。輕觸「下載」在瀏覽器中開啟 oui.txt，以瀏覽器的下載選項儲存，然後在這裡匯入。檔案只會留在此裝置上。</string>
+    <string name="mac_replace">取代</string>
+    <string name="mac_remove">移除</string>
+    <string name="mac_download">下載</string>
+    <string name="mac_import">匯入</string>
+    <string name="mac_error_not_oui">這看起來不像 IEEE 的 oui.txt。請從 IEEE 下載 oui.txt 並匯入該檔案。</string>
+    <string name="mac_error_read">無法讀取檔案。</string>
+</resources>

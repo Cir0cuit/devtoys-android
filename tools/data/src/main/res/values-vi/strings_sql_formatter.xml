@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sql_formatter_title">Định dạng SQL</string>
+    <string name="sql_formatter_description">Định dạng hoặc rút gọn truy vấn SQL</string>
+    <string name="sql_formatter_keywords">format, formatter, minify, query, truy vấn, câu lệnh, rút gọn, làm đẹp</string>
+    <string name="sql_formatter_input">Đầu vào SQL</string>
+    <string name="sql_formatter_case_upper">Chữ hoa</string>
+    <string name="sql_formatter_case_lower">Chữ thường</string>
+    <string name="sql_formatter_case_keep">Giữ nguyên</string>
+    <string name="sql_formatter_output_minified">SQL đã rút gọn</string>
+    <string name="sql_formatter_output_formatted">SQL đã định dạng</string>
+    <string name="sql_formatter_error">Không thể định dạng đầu vào. %1$s</string>
+    <string name="sql_formatter_not_closed">Có một chuỗi, tên trong dấu nháy hoặc chú thích chưa được đóng, nên mọi thứ từ chỗ đó trở đi được giữ nguyên.</string>
+</resources>

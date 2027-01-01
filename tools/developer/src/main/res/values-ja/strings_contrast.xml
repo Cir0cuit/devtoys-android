@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="contrast_title">コントラスト確認</string>
+    <string name="contrast_description">2 色の WCAG コントラストを確認</string>
+    <string name="contrast_keywords">contrast, wcag, accessibility, a11y, color, color blindness, アクセシビリティ, コントラスト比, チェッカー, 色覚</string>
+    <string name="contrast_text_color">文字色</string>
+    <string name="contrast_background">背景</string>
+    <string name="contrast_swap">文字色と背景色を入れ替え</string>
+    <string name="contrast_fix_aa">AA に調整</string>
+    <string name="contrast_fix_aaa">AAA に調整</string>
+    <string name="contrast_soften">弱める</string>
+    <string name="contrast_fix_impossible">この文字色は、明るさを変えてもここでは %1$s に達しません。より明るい、またはより暗い背景を選択してください。</string>
+    <string name="contrast_sample_large">大きな文字 (24 px、または太字 19 px)</string>
+    <string name="contrast_sample_normal">通常の本文はこのように表示されます。</string>
+    <string name="contrast_check_aa_normal">AA 通常の文字</string>
+    <string name="contrast_check_aa_large">AA 大きな文字</string>
+    <string name="contrast_check_aaa_normal">AAA 通常の文字</string>
+    <string name="contrast_check_aaa_large">AAA 大きな文字</string>
+    <string name="contrast_check_ui">UI コンポーネントとグラフィック</string>
+    <string name="contrast_check_comfort">読みやすさ</string>
+    <string name="contrast_needs">%1$s 以上が必要</string>
+    <string name="contrast_comfort_limit">%1$s 以下</string>
+    <string name="contrast_comfort_glare">コントラストが高すぎるとまぶしく見えます。「弱める」をタップしてください。</string>
+    <string name="contrast_pass">合格</string>
+    <string name="contrast_fail">不合格</string>
+    <string name="contrast_too_high">高すぎ</string>
+    <string name="contrast_vision_simulation">色覚シミュレーション</string>
+    <string name="contrast_vision_protanopia">1 型 2 色覚</string>
+    <string name="contrast_vision_deuteranopia">2 型 2 色覚</string>
+    <string name="contrast_vision_tritanopia">3 型 2 色覚</string>
+</resources>

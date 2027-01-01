@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="generators_generate">生成</string>
+    <string name="generators_how_many">数量</string>
+    <string name="generators_batch">%2$s × %1$d</string>
+    <string name="generators_no_lookalikes">排除易混淆字符</string>
+</resources>

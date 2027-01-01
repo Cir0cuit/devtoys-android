@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_types_title">JSON vers types</string>
+    <string name="json_types_description">Générer des modèles typés à partir de JSON</string>
+    <string name="json_types_keywords">json, types, kotlin, typescript, swift, go, java, python, csharp, dart, rust, classe, modèle, interface</string>
+    <string name="json_types_language">Langage</string>
+    <string name="json_types_library">Bibliothèque</string>
+    <string name="json_types_library_none">Aucune</string>
+    <string name="json_types_all_nullable">Tout nullable</string>
+    <string name="json_types_mutable">Mutable</string>
+    <string name="json_types_camel_case">Clés en camelCase</string>
+    <plurals name="json_types_error_depth">
+        <item quantity="one">L\'imbrication du JSON est trop profonde. Restez en dessous de %1$d niveau.</item>
+        <item quantity="many">L\'imbrication du JSON est trop profonde. Restez en dessous de %1$d de niveaux.</item>
+        <item quantity="other">L\'imbrication du JSON est trop profonde. Restez en dessous de %1$d niveaux.</item>
+    </plurals>
+    <string name="json_types_error_stack">L\'imbrication du JSON est trop profonde pour la conversion.</string>
+    <string name="json_types_error_invalid">JSON non valide : %1$s</string>
+    <string name="json_types_error_at">ligne %1$d, colonne %2$d : %3$s.</string>
+    <string name="json_types_error_check">vérifiez les crochets, les accolades, les guillemets et les virgules.</string>
+    <string name="json_types_error_root">le niveau supérieur doit être un objet ou un tableau.</string>
+    <string name="json_types_problem_end">fin inattendue du JSON</string>
+    <string name="json_types_problem_key">une clé doit être une chaîne</string>
+    <string name="json_types_problem_colon">« : » attendu après une clé</string>
+    <string name="json_types_problem_comma">« , » ou « } » attendu</string>
+    <string name="json_types_problem_rest">texte inattendu après la fin du JSON</string>
+</resources>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="x509_title">Декодер сертификатов X.509</string>
+    <string name="x509_description">Просмотр сертификатов PEM, DER и PKCS#7</string>
+    <string name="x509_keywords">x509, certificate, сертификат, pem, der, crt, cer, p7b, ssl, tls, pin, отпечаток, цепочка</string>
+    <string name="x509_input">Сертификат в PEM или Base64</string>
+    <string name="x509_empty">Вставьте сертификат или откройте файл .pem, .crt, .cer или .p7b, чтобы увидеть его поля.</string>
+    <string name="x509_error_input">Не удалось прочитать сертификат. Вставьте блок PEM целиком или его тело в Base64.</string>
+    <string name="x509_error_file">Не удалось прочитать сертификат из этого файла. Выберите файл .pem, .crt, .cer или .p7b.</string>
+    <plurals name="x509_unreadable">
+        <item quantity="one">Не удалось прочитать и показать %1$d блок сертификата.</item>
+        <item quantity="few">Не удалось прочитать и показать %1$d блока сертификатов.</item>
+        <item quantity="many">Не удалось прочитать и показать %1$d блоков сертификатов.</item>
+        <item quantity="other">Не удалось прочитать и показать %1$d блока сертификатов.</item>
+    </plurals>
+    <string name="x509_certificate">Сертификат</string>
+    <string name="x509_certificate_of">Сертификат %1$d из %2$d</string>
+    <string name="x509_copy_fields">Копировать все поля</string>
+    <string name="x509_share_fields">Поделиться полями</string>
+    <string name="x509_more_actions">Другие действия</string>
+    <string name="x509_copy_base64">Копировать тело Base64</string>
+    <string name="x509_save_pem">Сохранить как PEM</string>
+    <string name="x509_save_der">Сохранить как DER (.crt)</string>
+    <string name="x509_show_more">Показать ещё (осталось: %1$d)</string>
+    <string name="x509_field_subject">Субъект</string>
+    <string name="x509_field_san">Альтернативные имена субъекта</string>
+    <string name="x509_field_issuer">Издатель</string>
+    <string name="x509_field_status">Статус</string>
+    <string name="x509_field_valid_from">Действителен с</string>
+    <string name="x509_field_valid_to">Действителен до</string>
+    <string name="x509_field_public_key">Открытый ключ</string>
+    <string name="x509_field_key_usage">Использование ключа</string>
+    <string name="x509_field_extended_key_usage">Расширенное использование ключа</string>
+    <string name="x509_field_basic_constraints">Основные ограничения</string>
+    <string name="x509_field_serial">Серийный номер</string>
+    <string name="x509_field_signature_algorithm">Алгоритм подписи</string>
+    <string name="x509_field_version">Версия</string>
+    <string name="x509_field_sha256">Отпечаток SHA-256</string>
+    <string name="x509_field_sha1">Отпечаток SHA-1</string>
+    <string name="x509_field_pin">Пин открытого ключа (SHA-256)</string>
+    <string name="x509_field_subject_key_id">Идентификатор ключа субъекта</string>
+    <string name="x509_field_authority_key_id">Идентификатор ключа ЦС</string>
+    <string name="x509_copied_field">%1$s: %2$s</string>
+    <string name="x509_status_expired">Истёк</string>
+    <string name="x509_status_not_yet">Ещё не действует</string>
+    <plurals name="x509_status_valid">
+        <item quantity="one">Действителен, истекает через %1$d день</item>
+        <item quantity="few">Действителен, истекает через %1$d дня</item>
+        <item quantity="many">Действителен, истекает через %1$d дней</item>
+        <item quantity="other">Действителен, истекает через %1$d дня</item>
+    </plurals>
+    <plurals name="x509_key_bits">
+        <item quantity="one">%1$s, %2$d бит</item>
+        <item quantity="few">%1$s, %2$d бита</item>
+        <item quantity="many">%1$s, %2$d бит</item>
+        <item quantity="other">%1$s, %2$d бита</item>
+    </plurals>
+    <string name="x509_san_binary">(двоичные данные)</string>
+    <string name="x509_not_ca">Не ЦС</string>
+    <string name="x509_ca_unlimited">ЦС, длина пути не ограничена</string>
+    <string name="x509_ca_path_length">ЦС, длина пути: %1$d</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keypair_title">金鑰對產生器</string>
+    <string name="keypair_description">產生 PEM、SSH 或 JWK 格式的 RSA 和 EC 金鑰</string>
+    <string name="keypair_keywords">rsa, ec, ecdsa, ssh, pem, jwk, 公開金鑰, 私密金鑰, 公鑰, 私鑰, 金鑰組, openssh</string>
+    <string name="keypair_type">金鑰類型</string>
+    <string name="keypair_ssh_comment">SSH 註解（選填）</string>
+    <string name="keypair_generate">產生</string>
+    <string name="keypair_generating">正在產生… RSA 4096 可能需要幾秒鐘。</string>
+    <string name="keypair_error">無法產生金鑰 (%1$s)。請改用其他金鑰類型。</string>
+    <string name="keypair_ssh_public">OpenSSH 公開金鑰</string>
+    <string name="keypair_ssh_fingerprint">SSH 指紋</string>
+    <string name="keypair_public_pem">公開金鑰 (SPKI PEM)</string>
+    <string name="keypair_private_pem">私密金鑰 (PKCS#8 PEM)</string>
+    <string name="keypair_public_jwk">公開金鑰 (JWK)</string>
+    <string name="keypair_private_jwk">私密金鑰 (JWK)</string>
+    <string name="keypair_save_public">儲存公開金鑰</string>
+    <string name="keypair_save_private">儲存私密金鑰</string>
+</resources>

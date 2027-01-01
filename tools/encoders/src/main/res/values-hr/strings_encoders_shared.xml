@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encoders_input_encode">Tekst za kodiranje</string>
+    <string name="encoders_input_decode">Tekst za dekodiranje</string>
+    <string name="encoders_output_encoded">Kodirano</string>
+    <string name="encoders_output_decoded">Dekodirano</string>
+    <string name="encoders_decode_result">Dekodiraj ovo</string>
+    <string name="encoders_encode_result">Kodiraj ovo</string>
+    <string name="encoders_error_not_converted">Pretvorba ovog unosa nije uspjela.</string>
+    <string name="encoders_binary_summary">Binarni podaci · %1$s · %2$s</string>
+    <string name="encoders_hex_dump">Hex dump</string>
+    <string name="encoders_hex_dump_beginning">Hex dump (prva 4 KB)</string>
+    <string name="encoders_type_unknown">nepoznata vrsta</string>
+    <string name="encoders_type_png">PNG slika</string>
+    <string name="encoders_type_jpeg">JPEG slika</string>
+    <string name="encoders_type_gif">GIF slika</string>
+    <string name="encoders_type_webp">WebP slika</string>
+    <string name="encoders_type_pdf">PDF dokument</string>
+    <string name="encoders_type_zip">ZIP arhiva</string>
+    <string name="encoders_type_gzip">GZip podaci</string>
+    <string name="encoders_type_der">DER (ASN.1) podaci</string>
+    <string name="encoders_type_elf">ELF binarna datoteka</string>
+</resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encrypt_title">Tekstkryptering</string>
+    <string name="encrypt_description">Kryptér og dekryptér tekst med AES</string>
+    <string name="encrypt_keywords">aes, gcm, cbc, encrypt, decrypt, cipher, openssl, pbkdf2, kryptere, dekryptere, chiffer, adgangskode, password</string>
+    <string name="encrypt_encrypt">Kryptér</string>
+    <string name="encrypt_decrypt">Dekryptér</string>
+    <string name="encrypt_plain_text">Klartekst</string>
+    <string name="encrypt_input_encrypted">Krypteret tekst (Base64)</string>
+    <string name="encrypt_output_encrypted">Krypteret (Base64)</string>
+    <string name="encrypt_password">Adgangskode</string>
+    <string name="encrypt_raw_key">Rå nøgle</string>
+    <string name="encrypt_key">Nøgle (hex eller Base64)</string>
+    <string name="encrypt_key_note">AES-128-, AES-192- eller AES-256-nøgle: 16, 24 eller 32 byte</string>
+    <string name="encrypt_iterations">PBKDF2-iterationer</string>
+    <string name="encrypt_iterations_invalid">Indtast 1000 til 10000000 iterationer.</string>
+    <string name="encrypt_format_gcm">AES-256-nøgle fra PBKDF2-HMAC-SHA256. Output: salt, IV, krypteret tekst og tag.</string>
+    <string name="encrypt_format_openssl">OpenSSL-format: %1$s</string>
+    <string name="encrypt_not_utf8">Resultatet er ikke gyldig UTF-8-tekst.</string>
+    <string name="encrypt_not_utf8_password">Adgangskoden eller antallet af iterationer kan være forkert.</string>
+    <string name="encrypt_not_utf8_key">Nøglen kan være forkert.</string>
+    <string name="encrypt_error_no_password">Indtast en adgangskode.</string>
+    <string name="encrypt_error_key">Nøglen skal være på 16, 24 eller 32 byte: 32, 48 eller 64 hex-cifre eller Base64.</string>
+    <string name="encrypt_error_base64">Inputtet er ikke gyldig Base64. Indsæt hele den krypterede tekst.</string>
+    <string name="encrypt_error_short_iv">Inputtet er for kort til at indeholde en IV og krypteret tekst.</string>
+    <string name="encrypt_error_short_salt">Inputtet er for kort til at indeholde et salt, en IV og et tag.</string>
+    <string name="encrypt_error_no_header">Inputtet har ingen OpenSSL-header (Salted__). Blev det krypteret med AES-GCM eller en rå nøgle?</string>
+    <string name="encrypt_error_auth_password">Godkendelsen mislykkedes: Adgangskoden eller antallet af iterationer er forkert, eller dataene er blevet ændret.</string>
+    <string name="encrypt_error_auth_key">Godkendelsen mislykkedes: Nøglen er forkert, eller dataene er blevet ændret.</string>
+    <string name="encrypt_error_padding_password">Dekrypteringen mislykkedes: Adgangskoden eller antallet af iterationer er forkert, eller dataene er beskadiget.</string>
+    <string name="encrypt_error_padding_key">Dekrypteringen mislykkedes: Nøglen er forkert, eller dataene er beskadiget.</string>
+    <string name="encrypt_error_invalid">Ugyldigt input.</string>
+    <string name="encrypt_error_cipher">Fejl i chifret (%1$s). Kontrollér nøglen og inputtet.</string>
+    <string name="encrypt_error_unknown">Noget gik galt. Kontrollér inputtet.</string>
+</resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encrypt_title">Шифроване на текст</string>
+    <string name="encrypt_description">Шифроване и дешифроване на текст с AES</string>
+    <string name="encrypt_keywords">aes, gcm, cbc, encrypt, decrypt, cipher, openssl, pbkdf2, криптиране, декриптиране, дешифроване, шифър, парола</string>
+    <string name="encrypt_encrypt">Шифроване</string>
+    <string name="encrypt_decrypt">Дешифроване</string>
+    <string name="encrypt_plain_text">Открит текст</string>
+    <string name="encrypt_input_encrypted">Шифрован текст (Base64)</string>
+    <string name="encrypt_output_encrypted">Шифровано (Base64)</string>
+    <string name="encrypt_password">Парола</string>
+    <string name="encrypt_raw_key">AES ключ</string>
+    <string name="encrypt_key">Ключ (hex или Base64)</string>
+    <string name="encrypt_key_note">Ключ за AES-128, 192 или 256: 16, 24 или 32 байта</string>
+    <string name="encrypt_iterations">PBKDF2 итерации</string>
+    <string name="encrypt_iterations_invalid">Въведете от 1000 до 10000000 итерации.</string>
+    <string name="encrypt_format_gcm">AES-256 ключ, получен чрез PBKDF2-HMAC-SHA256. Резултат: сол, IV, шифротекст и таг.</string>
+    <string name="encrypt_format_openssl">Формат на OpenSSL: %1$s</string>
+    <string name="encrypt_not_utf8">Резултатът не е валиден UTF-8 текст.</string>
+    <string name="encrypt_not_utf8_password">Възможно е паролата или броят на итерациите да са грешни.</string>
+    <string name="encrypt_not_utf8_key">Възможно е ключът да е грешен.</string>
+    <string name="encrypt_error_no_password">Въведете парола.</string>
+    <string name="encrypt_error_key">Ключът трябва да е 16, 24 или 32 байта: 32, 48 или 64 шестнадесетични цифри или Base64.</string>
+    <string name="encrypt_error_base64">Входните данни не са валиден Base64. Поставете целия шифрован текст.</string>
+    <string name="encrypt_error_short_iv">Входните данни са твърде къси, за да съдържат IV и шифротекст.</string>
+    <string name="encrypt_error_short_salt">Входните данни са твърде къси, за да съдържат сол, IV и таг.</string>
+    <string name="encrypt_error_no_header">Във входните данни няма OpenSSL хедър Salted__. Може би са шифровани с AES-GCM или директно с AES ключ?</string>
+    <string name="encrypt_error_auth_password">Неуспешно удостоверяване: грешна парола, грешен брой итерации или променени данни.</string>
+    <string name="encrypt_error_auth_key">Неуспешно удостоверяване: грешен ключ или променени данни.</string>
+    <string name="encrypt_error_padding_password">Неуспешно дешифроване: грешна парола, грешен брой итерации или повредени данни.</string>
+    <string name="encrypt_error_padding_key">Неуспешно дешифроване: грешен ключ или повредени данни.</string>
+    <string name="encrypt_error_invalid">Невалидни входни данни.</string>
+    <string name="encrypt_error_cipher">Грешка в шифъра (%1$s). Проверете ключа и входните данни.</string>
+    <string name="encrypt_error_unknown">Възникна грешка. Проверете входните данни.</string>
+</resources>

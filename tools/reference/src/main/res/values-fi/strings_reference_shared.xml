@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reference_search_clear">Tyhjennä haku</string>
+    <string name="reference_collapse">Supista ”%1$s”</string>
+    <string name="reference_expand">Laajenna ”%1$s”</string>
+</resources>

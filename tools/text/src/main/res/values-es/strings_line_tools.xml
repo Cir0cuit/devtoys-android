@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="line_tools_title">Herramientas de líneas</string>
+    <string name="line_tools_description">Ordena, filtra, deduplica, une o corrige líneas</string>
+    <string name="line_tools_keywords">línea, ordenar, duplicados, contar, grep, filtrar, unir, dividir, crlf, uniq, mezclar, sort</string>
+    <string name="line_tools_operation">Operación</string>
+    <string name="line_tools_op_sort">Ordenar A–Z</string>
+    <string name="line_tools_op_sort_desc">Ordenar Z–A</string>
+    <string name="line_tools_op_natural">Orden natural</string>
+    <string name="line_tools_op_sort_ignore_case">Ordenar ignorando mayúsculas</string>
+    <string name="line_tools_op_sort_length">Ordenar por longitud</string>
+    <string name="line_tools_op_reverse">Invertir el orden</string>
+    <string name="line_tools_op_shuffle">Mezclar</string>
+    <string name="line_tools_op_dedupe">Quitar duplicados</string>
+    <string name="line_tools_op_dedupe_ignore_case">Quitar duplicados ignorando mayúsculas</string>
+    <string name="line_tools_op_duplicates">Conservar solo duplicados</string>
+    <string name="line_tools_op_count_each">Contar repeticiones</string>
+    <string name="line_tools_op_filter">Filtrar líneas (grep)</string>
+    <string name="line_tools_op_join">Unir líneas en una lista</string>
+    <string name="line_tools_op_split">Dividir en líneas</string>
+    <string name="line_tools_op_remove_blank">Quitar líneas vacías</string>
+    <string name="line_tools_op_trim">Recortar líneas</string>
+    <string name="line_tools_op_trim_end">Quitar espacios en blanco finales</string>
+    <string name="line_tools_op_number">Numerar líneas</string>
+    <string name="line_tools_op_unnumber">Quitar números de línea</string>
+    <string name="line_tools_op_tabs_to_spaces">Tabulaciones a espacios</string>
+    <string name="line_tools_op_spaces_to_tabs">Espacios iniciales a tabulaciones</string>
+    <string name="line_tools_op_to_lf">Fin de línea a LF</string>
+    <string name="line_tools_op_to_crlf">Fin de línea a CRLF</string>
+    <string name="line_tools_op_remove_bom">Quitar BOM</string>
+    <string name="line_tools_pattern_regex">Expresión regular</string>
+    <string name="line_tools_pattern_text">Texto para buscar</string>
+    <string name="line_tools_invert">Invertir</string>
+    <string name="line_tools_shuffle_again">Mezclar de nuevo</string>
+    <string name="line_tools_separator">Separador</string>
+    <string name="line_tools_wrap">Encerrar en</string>
+    <string name="line_tools_wrap_none">Nada</string>
+    <string name="line_tools_quote">Comillas</string>
+    <string name="line_tools_quote_none">Ninguna</string>
+    <string name="line_tools_quote_single">\'a\' (duplica \' dentro)</string>
+    <string name="line_tools_quote_double">\"a\" (\\\" dentro)</string>
+    <string name="line_tools_delimiter">Delimitador</string>
+    <string name="line_tools_delimiter_hint">Déjalo vacío para dividir por espacios en blanco</string>
+    <string name="line_tools_tab_width">Ancho de tabulación</string>
+    <string name="line_tools_output_title">Salida, %1$s</string>
+    <string name="line_tools_output_title_ending">Salida, %1$s, %2$s</string>
+    <plurals name="line_tools_lines">
+        <item quantity="one">%1$d línea</item>
+        <item quantity="many">%1$d de líneas</item>
+        <item quantity="other">%1$d líneas</item>
+    </plurals>
+    <plurals name="line_tools_lines_of">
+        <item quantity="one">%1$d de %2$d línea</item>
+        <item quantity="many">%1$d de %2$d de líneas</item>
+        <item quantity="other">%1$d de %2$d líneas</item>
+    </plurals>
+    <string name="line_tools_mixed_endings">Fines de línea mixtos</string>
+    <string name="line_tools_ending_and_bom">%1$s, BOM</string>
+    <string name="line_tools_error_regex">Regex no válida: %1$s. Escapa con \\ los caracteres especiales como ( [ . * del patrón.</string>
+    <string name="line_tools_error_unclosed_class">falta ] para cerrar la clase de caracteres</string>
+    <string name="line_tools_error_too_large">El resultado es demasiado grande para la memoria de este dispositivo.</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gzip_description">GZip、Zlib、Deflate の圧縮・展開</string>
+    <string name="gzip_keywords">gzip, zlib, deflate, inflate, compress, decompress, gz, 圧縮, 展開, 解凍</string>
+    <string name="gzip_mode_compress">圧縮</string>
+    <string name="gzip_mode_decompress">展開</string>
+    <string name="gzip_encoding_hex">HEX</string>
+    <string name="gzip_input_compress">圧縮するテキスト</string>
+    <string name="gzip_input_decompress">展開する Base64 または 16 進データ</string>
+    <string name="gzip_close_file">ファイルを閉じる</string>
+    <string name="gzip_summary">%1$s · %2$s → %3$s</string>
+    <string name="gzip_summary_ratio">%1$s · %2$s → %3$s (%4$d%%)</string>
+    <string name="gzip_output_decompressed">展開結果</string>
+    <string name="gzip_output_hex">圧縮結果 (16 進)</string>
+    <string name="gzip_output_base64">圧縮結果 (Base64)</string>
+    <string name="gzip_too_large_to_show">大きすぎるため、ここには表示できません。代わりにファイルとして保存してください。</string>
+    <string name="gzip_error_invalid">有効な %1$s データではないか、データが不完全です。入力全体がコピーされているか確認してください。</string>
+    <string name="gzip_error_output_too_large">展開後のデータが %1$s を超えています。</string>
+    <string name="gzip_error_file_too_large">このファイルは %1$s を超えています。</string>
+    <string name="gzip_error_file_open">ファイルを開けませんでした。</string>
+</resources>

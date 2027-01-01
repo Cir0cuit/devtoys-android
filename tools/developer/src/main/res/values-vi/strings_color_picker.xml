@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_picker_title">Chuyển đổi màu</string>
+    <string name="color_picker_description">Chuyển đổi màu giữa HEX, RGB, HSL và HSV</string>
+    <string name="color_picker_keywords">color, hex, rgb, hsl, hsv, oklch, lab, cmyk, eyedropper, mã màu, chọn màu, lấy màu</string>
+    <string name="color_picker_from_image">Từ ảnh</string>
+    <string name="color_picker_dominant_colors">Màu chủ đạo</string>
+    <string name="color_picker_use_swatch">Dùng màu “%1$s” %2$s</string>
+    <string name="color_picker_format_name">Tên</string>
+</resources>

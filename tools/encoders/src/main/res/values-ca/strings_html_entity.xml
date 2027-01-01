@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="html_entity_title">Codificador d\'entitats HTML</string>
+    <string name="html_entity_description">Codifica entitats HTML, troba i copia símbols</string>
+    <string name="html_entity_keywords">html, entitat, codificar, descodificar, escapar, desescapar, símbol, caràcter especial, fletxa, moneda, copiar, unicode, emoji</string>
+    <string name="html_entity_mode_symbols">Símbols</string>
+    <string name="html_entity_search">Cerca per nom o símbol</string>
+    <string name="html_entity_no_match">Cap entitat coincideix amb «%1$s».</string>
+    <string name="html_entity_copy_symbol">Símbol</string>
+    <string name="html_entity_copy_code">Codi</string>
+    <string name="html_entity_category_letter">Entitats HTML: %1$s</string>
+    <plurals name="html_entity_count">
+        <item quantity="one">%1$d entitat</item>
+        <item quantity="many">%1$d d\'entitats</item>
+        <item quantity="other">%1$d entitats</item>
+    </plurals>
+    <string name="html_entity_emoji_smileys">Emoji: cares i emocions</string>
+    <string name="html_entity_emoji_people">Emoji: persones i cos</string>
+    <string name="html_entity_emoji_animals">Emoji: animals i natura</string>
+    <string name="html_entity_emoji_food">Emoji: menjar i beguda</string>
+    <string name="html_entity_emoji_travel">Emoji: viatges i llocs</string>
+    <string name="html_entity_emoji_activities">Emoji: activitats</string>
+    <string name="html_entity_emoji_objects">Emoji: objectes</string>
+    <string name="html_entity_emoji_symbols">Emoji: símbols</string>
+    <string name="html_entity_emoji_flags">Emoji: banderes</string>
+</resources>

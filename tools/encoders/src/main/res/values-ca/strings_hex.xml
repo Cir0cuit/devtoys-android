@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hex_title">Codificador / descodificador hex</string>
+    <string name="hex_description">Converteix text en bytes hex i a l\'inrevés</string>
+    <string name="hex_keywords">hexadecimal, codificar, descodificar, hexdump, bolcat, bytes, matriu c</string>
+    <string name="hex_format">Format</string>
+    <string name="hex_format_plain">Sense separadors</string>
+    <string name="hex_format_spaced">Amb espais</string>
+    <string name="hex_format_colons">Amb dos punts</string>
+    <string name="hex_format_escaped">Seqüències \\x</string>
+    <string name="hex_format_list">Llista 0x</string>
+    <string name="hex_format_c_array">Matriu C</string>
+    <string name="hex_format_kotlin">Bytes de Kotlin</string>
+    <string name="hex_format_python">Bytes de Python</string>
+    <string name="hex_format_dump">Bolcat hex</string>
+    <string name="hex_uppercase">Majúscules</string>
+    <string name="hex_error_not_hex">L\'entrada conté caràcters que no són dígits hex (0-9, a-f).</string>
+    <string name="hex_error_odd_length">L\'hex necessita un nombre parell de dígits. Afegeix un 0 al davant o elimina un dígit.</string>
+    <string name="hex_error_byte_value">«%1$s» no és un valor de byte.</string>
+    <string name="hex_error_dump_repeated">Aquest bolcat omet les línies repetides (*). Torna\'l a fer amb hexdump -Cv.</string>
+    <string name="hex_error_dump_line">Aquesta línia no forma part d\'un bolcat hex: %1$s</string>
+</resources>

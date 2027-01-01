@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unicode_inspector_title">Unicode-vizsgáló</string>
+    <string name="unicode_inspector_description">Kódpontok vizsgálata, rejtett karakterek keresése</string>
+    <string name="unicode_inspector_keywords">unicode, ascii, table, code point, invisible, zero width, bidi, homoglyph, normalize, nfc, utf-8, character, kódpont, láthatatlan, rejtett karakter, normalizálás</string>
+    <string name="unicode_inspector_tab_inspect">Vizsgálat</string>
+    <string name="unicode_inspector_tab_normalize">Normalizálás</string>
+    <string name="unicode_inspector_tab_ascii">ASCII-táblázat</string>
+    <plurals name="unicode_inspector_code_points">
+        <item quantity="one">%1$d kódpont</item>
+        <item quantity="other">%1$d kódpont</item>
+    </plurals>
+    <plurals name="unicode_inspector_suspicious">
+        <item quantity="one">%1$d láthatatlan vagy írásirányt váltó karakter, alább kiemelve.</item>
+        <item quantity="other">%1$d láthatatlan vagy írásirányt váltó karakter, alább kiemelve.</item>
+    </plurals>
+    <string name="unicode_inspector_remove">Eltávolítás</string>
+    <string name="unicode_inspector_scripts">Írásrendszerek: %1$s</string>
+    <string name="unicode_inspector_mixed_scripts">Több írásrendszer egy szóban: %1$s. A hasonló kinézetű betűk eltérőek lehetnek.</string>
+    <string name="unicode_inspector_unassigned">Nincs kiosztva</string>
+    <string name="unicode_inspector_unknown_category">Ismeretlen kategória</string>
+    <string name="unicode_inspector_no_block">Nincs blokk</string>
+    <plurals name="unicode_inspector_form_same">
+        <item quantity="one">%1$s, %2$d kódpont, azonos a bemenettel</item>
+        <item quantity="other">%1$s, %2$d kódpont, azonos a bemenettel</item>
+    </plurals>
+    <plurals name="unicode_inspector_form_differs">
+        <item quantity="one">%1$s, %2$d kódpont, eltér a bemenettől</item>
+        <item quantity="other">%1$s, %2$d kódpont, eltér a bemenettől</item>
+    </plurals>
+    <string name="unicode_inspector_ascii_dec">Dec</string>
+    <string name="unicode_inspector_ascii_hex">Hex</string>
+    <string name="unicode_inspector_ascii_oct">Oct</string>
+    <string name="unicode_inspector_ascii_binary">Bináris</string>
+    <string name="unicode_inspector_ascii_char">Jel</string>
+</resources>

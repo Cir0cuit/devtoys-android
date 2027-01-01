@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sql_formatter_title">SQL 格式化</string>
+    <string name="sql_formatter_description">格式化或壓縮 SQL 查詢</string>
+    <string name="sql_formatter_keywords">sql, 美化, 排版, 壓縮, 查詢, 資料庫, format, minify</string>
+    <string name="sql_formatter_input">SQL 輸入</string>
+    <string name="sql_formatter_case_upper">大寫</string>
+    <string name="sql_formatter_case_lower">小寫</string>
+    <string name="sql_formatter_case_keep">維持原樣</string>
+    <string name="sql_formatter_output_minified">壓縮後的 SQL</string>
+    <string name="sql_formatter_output_formatted">格式化後的 SQL</string>
+    <string name="sql_formatter_error">無法格式化輸入內容。%1$s</string>
+    <string name="sql_formatter_not_closed">有字串、加引號的名稱或註解沒有結尾，因此從其開頭起的所有內容都維持原樣。</string>
+</resources>

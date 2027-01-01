@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_title">DEVTOYSIN TIETOSUOJAKÄYTÄNTÖ</string>
+    <string name="privacy_updated">Päivitetty viimeksi: joulukuu 2026</string>
+    <string name="privacy_intro">DevToys on avoimen lähdekoodin sovellus, jota ylläpitää Bartłomiej Aleksander Smolnik (Cir0cuit) (”minä”). Tällä sivulla kerrotaan käytännöistäni, jotka koskevat henkilötietojen keräämistä, käyttöä ja luovuttamista, kun käytät sovellusta (”Sovellus”).</string>
+    <string name="privacy_zero_data_title">1. EHDOTON ”NOLLADATA”-LINJA</string>
+    <string name="privacy_zero_data">Sovellus perustuu vahvaan sitoutumiseen yksityisyyden suojaan ja tietojen minimointiin. En kerää, käsittele, kirjaa lokiin enkä siirrä mitään henkilötietoja, käyttöanalytiikkaa, telemetriatietoja tai kaatumisraportteja.</string>
+    <string name="privacy_local_title">2. VAIN PAIKALLINEN KÄSITTELY</string>
+    <string name="privacy_local">Kaikki Sovelluksen toiminnot ja apuvälineet käsittelevät tietoja ainoastaan ja yksinomaan omalla laitteellasi. Syöttämäsi tiedot, asetukset ja luodut tulosteet eivät koskaan poistu laitteeltasi, eikä niitä koskaan ohjata minun palvelimieni tai minkään kolmannen osapuolen infrastruktuurin kautta. Sovellus on jätetty Androidin pilvivarmuuskopioinnin ulkopuolelle. Jos siirryt uuteen laitteeseen Androidin suoralla siirrolla, asetuksesi, suosikkisi ja tuotu valmistajalista kopioidaan siihen.</string>
+    <string name="privacy_no_sharing_title">3. EI TIETOJEN KERÄÄMISTÄ EIKÄ JAKAMISTA</string>
+    <string name="privacy_no_sharing">Koska Sovellus ei kerää mitään tietoja, tietoja ei myöskään jaeta, myydä eikä luovuteta millekään kolmansille osapuolille, mainostajille tai analytiikkapalvelujen tarjoajille. En seuraa toimintaasi enkä muodosta profiileja sen perusteella, miten käytät Sovellusta.</string>
+    <string name="privacy_permissions_title">4. LAITTEEN KÄYTTÖOIKEUDET</string>
+    <string name="privacy_permissions">Sovellus ei pyydä mitään laitteen käyttöoikeuksia, eikä sillä ole pääsyä verkkoon. Valokuvan ottaminen, kuvan valitseminen sekä tiedoston avaaminen tai tallentaminen tapahtuvat Androidin omissa näkymissä, ja Sovellus saa vain valitsemasi kohteen. Sovellus lukee leikepöydän vain, kun napautat Liitä-painiketta, ja kirjoittaa sille vain, kun kopioit tuloksen. Jos tuot MAC-osoitteiden valmistajalistan, se tallennetaan vain sovelluksen yksityiseen tallennustilaan eikä se koskaan poistu laitteeltasi.</string>
+    <string name="privacy_shared_content_title">5. MUISTA SOVELLUKSISTA JAETTU SISÄLTÖ</string>
+    <string name="privacy_shared_content">Voit lähettää Sovellukseen tekstiä, kuvia tai tiedostoja Androidin jakovalikosta tai avata sillä tiedostoja tiedostonhallinnasta. Jaettu tai avattu sisältö välitetään vain valitsemallesi työkalulle (tai ainoalle työkalulle, joka käsittelee kyseistä tiedostotyyppiä), sitä käsitellään laitteellasi, eikä sitä säilytetä pidempään kuin kyseinen työkalu säilyttää syötteensä. Pitkät tekstit voivat jäädä Sovelluksen yksityiseen välimuistiin noin vuorokaudeksi. Sisältöä ei koskaan tallenneta muualle eikä siirretä eteenpäin. Sovellus saa vain sen, minkä nimenomaisesti jaat tai avaat.</string>
+    <string name="privacy_children_title">6. LASTEN YKSITYISYYS</string>
+    <string name="privacy_children">Ehdoton nolladatakäytäntöni koskee kaikkia. En kerää henkilön tunnistamisen mahdollistavia tietoja keneltäkään, en myöskään alle 13-vuotiailta lapsilta.</string>
+    <string name="privacy_changes_title">7. MUUTOKSET TÄHÄN TIETOSUOJAKÄYTÄNTÖÖN</string>
+    <string name="privacy_changes">Muutokset tähän tietosuojakäytäntöön julkaistaan Sovelluksessa ja julkisessa lähdekoodirepositoriossa. Muutokset tulevat voimaan, kun ne julkaistaan.</string>
+    <string name="privacy_contact_title">8. YHTEYDENOTTO</string>
+    <string name="privacy_contact">Jos sinulla on kysyttävää tästä tietosuojakäytännöstä, avaa issue osoitteessa:\n%1$s</string>
+    <string name="privacy_translation_note">Tämä on käännös. Jos se poikkeaa englanninkielisestä versiosta, sovelletaan englanninkielistä versiota.</string>
+</resources>

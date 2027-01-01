@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="case_title">Kis- és nagybetű-átalakító</string>
+    <string name="case_description">Nagybetűs, kisbetűs, címszerű, camel, snake vagy kebab case szöveg</string>
+    <string name="case_keywords">case, upper, lower, camel, snake, kebab, title, slug, slugify, train, dot, nagybetű, kisbetű, betűméret</string>
+    <string name="case_upper">Nagybetűs</string>
+    <string name="case_lower">Kisbetűs</string>
+    <string name="case_title_case">Címszerű</string>
+    <string name="case_sentence">Mondatszerű</string>
+    <string name="case_slug">Slug</string>
+    <string name="case_ascii_fold">Ékezetek nélkül (ASCII)</string>
+    <string name="case_swap">Kis- és nagybetűk felcserélése</string>
+    <string name="case_alternating">Váltakozó kis- és nagybetűk</string>
+    <string name="case_detected">Felismerve: %1$s</string>
+    <string name="case_share_named">Megosztás: %1$s</string>
+    <string name="case_device_locale">Folyó szöveg a készülék területi beállítása szerint</string>
+    <string name="case_hint">Másoláshoz koppintson egy sorra, megosztáshoz tartsa nyomva.</string>
+</resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_title">デバイス情報</string>
+    <string name="device_description">OS、画面、ABI、メモリ、ロケールを表示</string>
+    <string name="device_keywords">device, phone, android, api, sdk, screen, dpi, abi, memory, locale, user agent, build, 端末情報, スマホ, 機種, 解像度, ユーザーエージェント</string>
+    <string name="device_copy_markdown">Markdown をコピー</string>
+    <string name="device_section_device">デバイス</string>
+    <string name="device_section_screen">画面</string>
+    <string name="device_section_memory">メモリ</string>
+    <string name="device_section_locale">ロケールと時刻</string>
+    <string name="device_manufacturer">メーカー</string>
+    <string name="device_model">モデル</string>
+    <string name="device_brand">ブランド</string>
+    <string name="device_codename">デバイスコード名</string>
+    <string name="device_product">プロダクト</string>
+    <string name="device_hardware">ハードウェア</string>
+    <string name="device_soc">SoC</string>
+    <string name="device_abis">対応 ABI</string>
+    <string name="device_android_version">Android バージョン</string>
+    <string name="device_api_level">API レベル</string>
+    <string name="device_security_patch">セキュリティパッチ</string>
+    <string name="device_build">ビルド番号</string>
+    <string name="device_fingerprint">フィンガープリント</string>
+    <string name="device_kernel">カーネル</string>
+    <string name="device_unknown">不明</string>
+    <string name="device_resolution">解像度</string>
+    <string name="device_app_window">アプリのウィンドウ</string>
+    <string name="device_density">画面密度</string>
+    <string name="device_refresh_rate">リフレッシュレート</string>
+    <string name="device_font_scale">フォント倍率</string>
+    <string name="device_refresh_rate_value">%1$s Hz (最大 %2$s Hz)</string>
+    <string name="device_ram_total">RAM 合計</string>
+    <string name="device_ram_available">空き RAM</string>
+    <string name="device_heap_limit">アプリのヒープ上限</string>
+    <string name="device_locale">ロケール</string>
+    <string name="device_languages">優先言語</string>
+    <string name="device_time_zone">タイムゾーン</string>
+    <string name="device_user_agent">ユーザーエージェント</string>
+    <string name="device_loading">読み込み中…</string>
+    <string name="device_not_available">利用不可</string>
+</resources>

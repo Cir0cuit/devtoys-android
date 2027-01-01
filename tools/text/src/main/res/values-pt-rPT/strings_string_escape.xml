@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="string_escape_title">Escape de strings</string>
+    <string name="string_escape_description">Escapar strings para código, SQL, shell ou CSV</string>
+    <string name="string_escape_keywords">escapar, desescapar, cadeia de caracteres, json, java, kotlin, sql, shell, csv, regex, unicode, aspas</string>
+    <string name="string_escape_format">Formato</string>
+    <string name="string_escape_format_sql">String SQL</string>
+    <string name="string_escape_format_csv">Campo CSV</string>
+    <string name="string_escape_format_regex">Regex literal</string>
+    <string name="string_escape_escape">Escapar</string>
+    <string name="string_escape_unescape">Desescapar</string>
+    <string name="string_escape_escaped">Escapado</string>
+    <string name="string_escape_unescaped">Desescapado</string>
+    <string name="string_escape_error_unknown">Não foi possível desescapar o texto.</string>
+    <string name="string_escape_error_code_point">O ponto de código na posição %1$d é superior a U+10FFFF. Use no máximo 6 dígitos hexadecimais, até 10FFFF.</string>
+    <plurals name="string_escape_error_hex_digits">
+        <item quantity="one">Escape inválido na posição %1$d: esperava-se %2$d dígito hexadecimal. Escreva uma barra invertida literal como %3$s.</item>
+        <item quantity="many">Escape inválido na posição %1$d: esperavam-se %2$d de dígitos hexadecimais. Escreva uma barra invertida literal como %3$s.</item>
+        <item quantity="other">Escape inválido na posição %1$d: esperavam-se %2$d dígitos hexadecimais. Escreva uma barra invertida literal como %3$s.</item>
+    </plurals>
+    <string name="string_escape_error_lone_backslash">Barra invertida isolada na posição %1$d. Escreva uma barra invertida literal como %2$s.</string>
+    <string name="string_escape_error_unknown_escape">Escape desconhecido %1$s na posição %2$d. Escreva uma barra invertida literal como %3$s.</string>
+    <string name="string_escape_error_braces">Escape %1$s inválido na posição %2$d. Use de 1 a 6 dígitos hexadecimais entre as chavetas.</string>
+    <string name="string_escape_error_single_quote">Plica por fechar na posição %1$d. Adicione a \' de fecho.</string>
+    <string name="string_escape_error_double_quote">Aspas por fechar. Adicione a \" de fecho.</string>
+    <string name="string_escape_error_csv_end">O campo começa com aspas, mas não termina com elas. Adicione a \" de fecho.</string>
+    <string name="string_escape_error_csv_unpaired">Há uma aspa sem par dentro do campo. Duplique todas as aspas dentro de um campo entre aspas (\"\").</string>
+</resources>

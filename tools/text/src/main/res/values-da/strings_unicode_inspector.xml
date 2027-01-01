@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unicode_inspector_title">Unicode-inspektør</string>
+    <string name="unicode_inspector_description">Undersøg kodepunkter, og find skjulte tegn</string>
+    <string name="unicode_inspector_keywords">unicode, ascii, table, code point, invisible, zero width, bidi, homoglyph, normalize, nfc, utf-8, character, kodepunkt, usynlige tegn, tabel</string>
+    <string name="unicode_inspector_tab_inspect">Undersøg</string>
+    <string name="unicode_inspector_tab_normalize">Normalisér</string>
+    <string name="unicode_inspector_tab_ascii">ASCII-tabel</string>
+    <plurals name="unicode_inspector_code_points">
+        <item quantity="one">%1$d kodepunkt</item>
+        <item quantity="other">%1$d kodepunkter</item>
+    </plurals>
+    <plurals name="unicode_inspector_suspicious">
+        <item quantity="one">%1$d usynligt eller retningsændrende tegn, fremhævet nedenfor.</item>
+        <item quantity="other">%1$d usynlige eller retningsændrende tegn, fremhævet nedenfor.</item>
+    </plurals>
+    <string name="unicode_inspector_remove">Fjern</string>
+    <string name="unicode_inspector_scripts">Skriftsystemer: %1$s</string>
+    <string name="unicode_inspector_mixed_scripts">Blandede skriftsystemer i ét ord: %1$s. Bogstaver, der ligner hinanden, kan være forskellige.</string>
+    <string name="unicode_inspector_unassigned">Ikke tildelt</string>
+    <string name="unicode_inspector_unknown_category">Ukendt kategori</string>
+    <string name="unicode_inspector_no_block">Ingen blok</string>
+    <plurals name="unicode_inspector_form_same">
+        <item quantity="one">%1$s, %2$d kodepunkt, samme som inputtet</item>
+        <item quantity="other">%1$s, %2$d kodepunkter, samme som inputtet</item>
+    </plurals>
+    <plurals name="unicode_inspector_form_differs">
+        <item quantity="one">%1$s, %2$d kodepunkt, afviger fra inputtet</item>
+        <item quantity="other">%1$s, %2$d kodepunkter, afviger fra inputtet</item>
+    </plurals>
+    <string name="unicode_inspector_ascii_dec">Dec</string>
+    <string name="unicode_inspector_ascii_hex">Hex</string>
+    <string name="unicode_inspector_ascii_oct">Oct</string>
+    <string name="unicode_inspector_ascii_binary">Binær</string>
+    <string name="unicode_inspector_ascii_char">Tegn</string>
+</resources>

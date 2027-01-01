@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="data_json_input">JSON-Eingabe</string>
+    <plurals name="data_indent_spaces">
+        <item quantity="one">%1$d Leerzeichen</item>
+        <item quantity="other">%1$d Leerzeichen</item>
+    </plurals>
+    <string name="data_minify">Minimieren</string>
+    <string name="data_error_parse">Die Eingabe konnte nicht geparst werden. %1$s</string>
+    <string name="data_error_position">Zeile %1$d, Spalte %2$d: %3$s</string>
+    <string name="data_error_too_deep">Das Dokument ist zu tief verschachtelt.</string>
+    <string name="data_error_out_of_memory">Das Ergebnis ist zu groß für den Arbeitsspeicher dieses Geräts.</string>
+</resources>

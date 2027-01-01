@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ip_converter_title">IP-adressekonvertering</string>
+    <string name="ip_converter_description">Konverter og inspiser IPv4- og IPv6-adresser</string>
+    <string name="ip_converter_keywords">ip, ipv4, ipv6, adresse, desimal, hex, binær, ptr, omvendt dns, reverse dns, ula, 6to4, mapped</string>
+    <string name="ip_converter_input">IP-adresse, heltall eller hex med 0x</string>
+    <string name="ip_converter_error">Skriv inn en IPv4-adresse som 192.168.1.1, en IPv6-adresse som 2001:db8::1 eller et tall som 3232235777 eller 0xC0A80101.</string>
+    <string name="ip_converter_dotted">Desimal med punktum</string>
+    <string name="ip_converter_decimal">Desimal</string>
+    <string name="ip_converter_hex">Hex</string>
+    <string name="ip_converter_octal">Oktal</string>
+    <string name="ip_converter_binary">Binær</string>
+    <string name="ip_converter_compressed">Forkortet</string>
+    <string name="ip_converter_expanded">Fullstendig</string>
+    <string name="ip_converter_mapped">IPv4-mappet IPv6</string>
+    <string name="ip_converter_6to4">6to4-prefiks</string>
+    <string name="ip_converter_embedded">Innebygd IPv4</string>
+    <string name="ip_converter_ptr">Omvendt DNS (PTR)</string>
+    <string name="ip_converter_url">Skrivemåte i URL</string>
+    <string name="ip_converter_generate_ula">Generer ULA /48</string>
+    <string name="ip_converter_ula">Tilfeldig unikt lokalt prefiks (RFC 4193)</string>
+</resources>

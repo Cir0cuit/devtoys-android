@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idgen_title">Generátor ID a tokenov</string>
+    <string name="idgen_description">ULID, NanoID, Snowflake, KSUID, tokeny</string>
+    <string name="idgen_keywords">ulid, nanoid, snowflake, ksuid, objectid, token, secret, tajný kľúč, api kľúč, api key, id, identifikátor, preskúmať, dekódovať</string>
+    <string name="idgen_tab_inspect">Preskúmať</string>
+    <string name="idgen_field_id">ID</string>
+    <string name="idgen_type">Typ</string>
+    <string name="idgen_kind_token">Náhodný token</string>
+    <string name="idgen_alphabet">Abeceda</string>
+    <string name="idgen_alphabet_url">Bezpečná pre URL</string>
+    <string name="idgen_alphabet_alphanumeric">Alfanumerická</string>
+    <string name="idgen_hex">Hex</string>
+    <string name="idgen_alphabet_numbers">Číslice</string>
+    <string name="idgen_alphabet_custom">Vlastná</string>
+    <string name="idgen_custom_alphabet">Vlastná abeceda</string>
+    <string name="idgen_error_alphabet">Vlastná abeceda musí mať aspoň 2 rôzne znaky. Medzery a emoji sa nepočítajú.</string>
+    <string name="idgen_size">Dĺžka</string>
+    <string name="idgen_epoch">Začiatok epochy</string>
+    <string name="idgen_machine_id">ID stroja (0–1023)</string>
+    <string name="idgen_error_machine">ID stroja musí byť celé číslo od 0 do 1023.</string>
+    <string name="idgen_bytes">Bajty</string>
+    <string name="idgen_encoding">Kódovanie</string>
+    <string name="idgen_prefix">Prefix, napr. sk_live_</string>
+    <plurals name="idgen_entropy">
+        <item quantity="one">%1$d bit entropie.</item>
+        <item quantity="few">%1$d bity entropie.</item>
+        <item quantity="many">%1$d bitu entropie.</item>
+        <item quantity="other">%1$d bitov entropie.</item>
+    </plurals>
+    <plurals name="idgen_collision">
+        <item quantity="one">Pravdepodobnosť kolízie dosiahne 1 %% približne po %1$s ID.</item>
+        <item quantity="few">Pravdepodobnosť kolízie dosiahne 1 %% približne po %1$s ID.</item>
+        <item quantity="many">Pravdepodobnosť kolízie dosiahne 1 %% približne po %1$s ID.</item>
+        <item quantity="other">Pravdepodobnosť kolízie dosiahne 1 %% približne po %1$s ID.</item>
+    </plurals>
+    <string name="idgen_million">%1$.1f mil.</string>
+    <string name="idgen_billion">%1$.1f mld.</string>
+    <string name="idgen_trillion">%1$.1f bil.</string>
+</resources>

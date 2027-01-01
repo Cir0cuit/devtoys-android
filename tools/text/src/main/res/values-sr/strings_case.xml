@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="case_title">Конвертор величине слова</string>
+    <string name="case_description">Претварање текста у велика, мала или насловна слова, camel, snake или kebab запис</string>
+    <string name="case_keywords">case, upper, lower, camel, snake, kebab, title, slug, slugify, train, dot, велика слова, мала слова, наслов</string>
+    <string name="case_upper">Велика слова</string>
+    <string name="case_lower">Мала слова</string>
+    <string name="case_title_case">Насловна слова</string>
+    <string name="case_sentence">Као у реченици</string>
+    <string name="case_slug">Slug</string>
+    <string name="case_ascii_fold">Свођење на ASCII</string>
+    <string name="case_swap">Обрнута величина слова</string>
+    <string name="case_alternating">Наизменична величина слова</string>
+    <string name="case_detected">Препознато: %1$s</string>
+    <string name="case_share_named">Дели: %1$s</string>
+    <string name="case_device_locale">Користи регионална подешавања уређаја за обичан текст</string>
+    <string name="case_hint">Додирните ред да бисте га копирали, додирните и задржите да бисте га поделили.</string>
+</resources>

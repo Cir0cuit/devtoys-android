@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="line_tools_title">行の操作</string>
+    <string name="line_tools_description">行の並べ替え、絞り込み、重複削除、結合、修正</string>
+    <string name="line_tools_keywords">line, sort, dedupe, count, grep, filter, join, split, crlf, uniq, shuffle, ソート, フィルタ, 分割, 改行コード, シャッフル</string>
+    <string name="line_tools_operation">操作</string>
+    <string name="line_tools_op_sort">並べ替え (A–Z)</string>
+    <string name="line_tools_op_sort_desc">並べ替え (Z–A)</string>
+    <string name="line_tools_op_natural">自然順で並べ替え</string>
+    <string name="line_tools_op_sort_ignore_case">並べ替え (大文字と小文字を区別しない)</string>
+    <string name="line_tools_op_sort_length">文字数で並べ替え</string>
+    <string name="line_tools_op_reverse">逆順にする</string>
+    <string name="line_tools_op_shuffle">シャッフル</string>
+    <string name="line_tools_op_dedupe">重複を削除</string>
+    <string name="line_tools_op_dedupe_ignore_case">重複を削除 (大文字と小文字を区別しない)</string>
+    <string name="line_tools_op_duplicates">重複している行だけを残す</string>
+    <string name="line_tools_op_count_each">出現回数をカウント</string>
+    <string name="line_tools_op_filter">行を絞り込み (grep)</string>
+    <string name="line_tools_op_join">行を結合してリストを作成</string>
+    <string name="line_tools_op_split">行に分割</string>
+    <string name="line_tools_op_remove_blank">空行を削除</string>
+    <string name="line_tools_op_trim">各行の前後の空白を削除</string>
+    <string name="line_tools_op_trim_end">行末の空白を削除</string>
+    <string name="line_tools_op_number">行番号を追加</string>
+    <string name="line_tools_op_unnumber">行番号を削除</string>
+    <string name="line_tools_op_tabs_to_spaces">タブをスペースに変換</string>
+    <string name="line_tools_op_spaces_to_tabs">行頭のスペースをタブに変換</string>
+    <string name="line_tools_op_to_lf">改行コードを LF に変換</string>
+    <string name="line_tools_op_to_crlf">改行コードを CRLF に変換</string>
+    <string name="line_tools_op_remove_bom">BOM を削除</string>
+    <string name="line_tools_pattern_regex">正規表現</string>
+    <string name="line_tools_pattern_text">検索するテキスト</string>
+    <string name="line_tools_invert">条件を反転</string>
+    <string name="line_tools_shuffle_again">もう一度シャッフル</string>
+    <string name="line_tools_separator">区切り文字</string>
+    <string name="line_tools_wrap">外側のかっこ</string>
+    <string name="line_tools_wrap_none">なし</string>
+    <string name="line_tools_quote">引用符</string>
+    <string name="line_tools_quote_none">なし</string>
+    <string name="line_tools_quote_single">\'a\' (中の \' は \'\' にする)</string>
+    <string name="line_tools_quote_double">\"a\" (中の \" は \\\" にする)</string>
+    <string name="line_tools_delimiter">区切り文字</string>
+    <string name="line_tools_delimiter_hint">空欄の場合は空白文字で分割</string>
+    <string name="line_tools_tab_width">タブ幅</string>
+    <string name="line_tools_output_title">出力、%1$s</string>
+    <string name="line_tools_output_title_ending">出力、%1$s、%2$s</string>
+    <plurals name="line_tools_lines">
+        <item quantity="other">%1$d 行</item>
+    </plurals>
+    <plurals name="line_tools_lines_of">
+        <item quantity="other">%2$d 行中 %1$d 行</item>
+    </plurals>
+    <string name="line_tools_mixed_endings">改行コード混在</string>
+    <string name="line_tools_ending_and_bom">%1$s、BOM</string>
+    <string name="line_tools_error_regex">無効な正規表現です: %1$s。( [ . * などの特殊文字は \\ でエスケープしてください。</string>
+    <string name="line_tools_error_unclosed_class">文字クラスを閉じる ] がありません</string>
+    <string name="line_tools_error_too_large">結果が大きすぎて、このデバイスのメモリに収まりません。</string>
+</resources>

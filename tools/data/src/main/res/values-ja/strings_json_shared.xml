@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_save_as">名前を付けて保存</string>
+    <string name="json_use_result">結果を入力に使用</string>
+    <string name="json_indentation">インデント</string>
+    <string name="json_indent_tab">タブ</string>
+    <string name="json_sort_keys">キーを並べ替え</string>
+    <string name="json_tree_copy_value">値をコピー</string>
+    <string name="json_tree_copy_path">パスをコピー</string>
+    <string name="json_tree_collapse">折りたたむ</string>
+    <string name="json_tree_expand">展開</string>
+    <string name="json_tree_show_more">さらに %1$d 件を表示</string>
+    <string name="json_tree_hint">タップすると展開または値のコピー、長押しするとパスのコピーができます。</string>
+    <string name="json_error_position">行 %1$d、列 %2$d: %3$s。</string>
+    <string name="json_reason_malformed">JSON の形式が正しくありません</string>
+    <string name="json_reason_invalid">有効な JSON ではありません</string>
+    <string name="json_reason_trailing">JSON の値の後に予期しない内容があります</string>
+    <string name="json_reason_end_of_input">入力が途中で終わっています</string>
+    <string name="json_reason_expected_name">キー名が必要です</string>
+    <string name="json_reason_expected_colon">\':\' が必要です</string>
+    <string name="json_reason_expected_value">値が必要です</string>
+    <string name="json_reason_unexpected_value">予期しない値です</string>
+    <string name="json_reason_unterminated_array">配列が閉じられていません</string>
+    <string name="json_reason_unterminated_object">オブジェクトが閉じられていません</string>
+    <string name="json_reason_unterminated_string">文字列が閉じられていません</string>
+    <string name="json_reason_unterminated_comment">コメントが閉じられていません</string>
+    <string name="json_reason_unterminated_escape">エスケープシーケンスが途中で終わっています</string>
+    <string name="json_reason_invalid_escape">無効なエスケープシーケンスです</string>
+    <string name="json_reason_bad_unicode_escape">Unicode エスケープ %1$s の形式が正しくありません</string>
+    <string name="json_reason_escaped_apostrophe">厳密モードでは \"\'\" をエスケープできません</string>
+    <string name="json_reason_escaped_newline">厳密モードでは改行文字をエスケープできません</string>
+    <string name="json_reason_control_characters">厳密モードでは、エスケープされていない制御文字 (\\u0000-\\u001F) は使用できません</string>
+    <string name="json_reason_invalid_yaml">有効な YAML ではありません</string>
+    <string name="json_error_invalid">有効な JSON ではありません。</string>
+    <string name="json_error_invalid_yaml">有効な YAML ではありません</string>
+    <string name="json_error_yaml_too_large">アンカーを展開すると文書が大きくなりすぎます。</string>
+    <string name="json_notice_duplicate_key">キー「%1$s」が %2$d 行目で重複しています。最後の値だけが保持されます。</string>
+    <string name="json_notice_foreign_numbers">0xFF、.5、NaN など、JSON の数値ではない引用符なしの値は文字列に変換されました。</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="base64_title">Base64-kódoló / -dekódoló</string>
+    <string name="base64_description">Base64-szöveg kódolása és dekódolása</string>
+    <string name="base64_keywords">base64, encode, decode, url-safe, mime, kódolás, dekódolás</string>
+    <string name="base64_alphabet_standard">Szabványos</string>
+    <string name="base64_alphabet_url_safe">URL-biztos</string>
+    <string name="base64_option_padding">= kitöltés</string>
+    <string name="base64_option_wrap">Tördelés 76-nál</string>
+    <string name="base64_error_length">Ez a Base64 egy karakterrel hosszabb vagy rövidebb a kelleténél. Ellenőrizze, hogy teljes egészében lett-e átmásolva.</string>
+    <string name="base64_error_invalid">Ez nem érvényes Base64. Csak ezek használhatók: A-Z, a-z, 0-9, + / (vagy - _) és = kitöltés.</string>
+</resources>

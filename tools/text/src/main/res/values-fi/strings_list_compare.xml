@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="list_compare_title">Listavertailu</string>
+    <string name="list_compare_description">Etsi molempien tai vain toisen listan rivit</string>
+    <string name="list_compare_keywords">lista, luettelo, vertaa, joukko, leikkaus, yhdiste, erotus, puuttuvat, rivit</string>
+    <string name="list_compare_list_a">Lista A</string>
+    <string name="list_compare_list_b">Lista B</string>
+    <string name="list_compare_result">Tulos</string>
+    <string name="list_compare_list_a_header">Lista A, yksi kohta riviä kohti</string>
+    <string name="list_compare_list_b_header">Lista B, yksi kohta riviä kohti</string>
+    <string name="list_compare_trim">Poista reunatyhjät</string>
+    <string name="list_compare_skip_empty">Ohita tyhjät</string>
+    <string name="list_compare_show">Näytä</string>
+    <string name="list_compare_set_both">Molemmissa</string>
+    <string name="list_compare_set_only_a">Vain listassa A</string>
+    <string name="list_compare_set_only_b">Vain listassa B</string>
+    <string name="list_compare_set_union">Kummassa tahansa (yhdiste)</string>
+    <string name="list_compare_set_either_not_both">Vain toisessa</string>
+    <string name="list_compare_set_with_count">%1$s (%2$d)</string>
+    <plurals name="list_compare_items">
+        <item quantity="one">%1$d kohta</item>
+        <item quantity="other">%1$d kohtaa</item>
+    </plurals>
+</resources>

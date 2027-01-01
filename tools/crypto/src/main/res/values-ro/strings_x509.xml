@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="x509_title">Decodificator de certificate X.509</string>
+    <string name="x509_description">Inspectează certificate PEM, DER și PKCS#7</string>
+    <string name="x509_keywords">x509, certificat, certificate, pem, der, crt, cer, p7b, ssl, tls, pin, emitent, expirare</string>
+    <string name="x509_input">Certificat PEM sau Base64</string>
+    <string name="x509_empty">Inserează un certificat sau deschide un fișier .pem, .crt, .cer ori .p7b pentru a-i vedea câmpurile.</string>
+    <string name="x509_error_input">Certificatul nu a putut fi citit. Inserează un bloc PEM complet sau conținutul lui Base64.</string>
+    <string name="x509_error_file">Nu a putut fi citit niciun certificat din acest fișier. Alege un fișier .pem, .crt, .cer sau .p7b.</string>
+    <plurals name="x509_unreadable">
+        <item quantity="one">%1$d bloc de certificat nu a putut fi citit și nu este afișat.</item>
+        <item quantity="few">%1$d blocuri de certificat nu au putut fi citite și nu sunt afișate.</item>
+        <item quantity="other">%1$d de blocuri de certificat nu au putut fi citite și nu sunt afișate.</item>
+    </plurals>
+    <string name="x509_certificate">Certificat</string>
+    <string name="x509_certificate_of">Certificatul %1$d din %2$d</string>
+    <string name="x509_copy_fields">Copiază toate câmpurile</string>
+    <string name="x509_share_fields">Distribuie câmpurile</string>
+    <string name="x509_more_actions">Mai multe acțiuni</string>
+    <string name="x509_copy_base64">Copiază conținutul Base64</string>
+    <string name="x509_save_pem">Salvează ca PEM</string>
+    <string name="x509_save_der">Salvează ca DER (.crt)</string>
+    <string name="x509_show_more">Afișează mai multe (rămase: %1$d)</string>
+    <string name="x509_field_subject">Subiect</string>
+    <string name="x509_field_san">Nume alternative ale subiectului</string>
+    <string name="x509_field_issuer">Emitent</string>
+    <string name="x509_field_status">Stare</string>
+    <string name="x509_field_valid_from">Valabil de la</string>
+    <string name="x509_field_valid_to">Valabil până la</string>
+    <string name="x509_field_public_key">Cheie publică</string>
+    <string name="x509_field_key_usage">Utilizarea cheii</string>
+    <string name="x509_field_extended_key_usage">Utilizarea extinsă a cheii</string>
+    <string name="x509_field_basic_constraints">Constrângeri de bază</string>
+    <string name="x509_field_serial">Număr de serie</string>
+    <string name="x509_field_signature_algorithm">Algoritm de semnătură</string>
+    <string name="x509_field_version">Versiune</string>
+    <string name="x509_field_sha256">Amprentă SHA-256</string>
+    <string name="x509_field_sha1">Amprentă SHA-1</string>
+    <string name="x509_field_pin">Pinul cheii publice (SHA-256)</string>
+    <string name="x509_field_subject_key_id">Identificatorul cheii subiectului</string>
+    <string name="x509_field_authority_key_id">Identificatorul cheii autorității</string>
+    <string name="x509_copied_field">%1$s: %2$s</string>
+    <string name="x509_status_expired">Expirat</string>
+    <string name="x509_status_not_yet">Încă nu este valabil</string>
+    <plurals name="x509_status_valid">
+        <item quantity="one">Valabil, expiră în %1$d zi</item>
+        <item quantity="few">Valabil, expiră în %1$d zile</item>
+        <item quantity="other">Valabil, expiră în %1$d de zile</item>
+    </plurals>
+    <plurals name="x509_key_bits">
+        <item quantity="one">%1$s, %2$d bit</item>
+        <item quantity="few">%1$s, %2$d biți</item>
+        <item quantity="other">%1$s, %2$d de biți</item>
+    </plurals>
+    <string name="x509_san_binary">(binar)</string>
+    <string name="x509_not_ca">Nu este CA</string>
+    <string name="x509_ca_unlimited">CA, fără limită pentru lungimea căii</string>
+    <string name="x509_ca_path_length">CA, lungimea căii: %1$d</string>
+</resources>

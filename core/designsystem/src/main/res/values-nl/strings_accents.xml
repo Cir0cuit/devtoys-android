@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accent_dynamic">Dynamisch</string>
+    <string name="accent_blue">Blauw</string>
+    <string name="accent_violet">Violet</string>
+    <string name="accent_green">Groen</string>
+    <string name="accent_orange">Oranje</string>
+    <string name="accent_red">Rood</string>
+    <string name="accent_yellow">Geel</string>
+    <string name="accent_teal">Blauwgroen</string>
+    <string name="accent_pink">Roze</string>
+    <string name="accent_cyan">Cyaan</string>
+    <string name="accent_indigo">Indigo</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_shared_text">文本</string>
+    <string name="text_shared_regex">正则</string>
+    <string name="text_shared_ignore_case">忽略大小写</string>
+    <string name="text_shared_use_result">将结果用作输入</string>
+    <string name="text_shared_regex_slow">匹配耗时超过 2 秒。请使用更精确的正则表达式或更短的文本。</string>
+    <string name="text_shared_regex_too_deep">此正则表达式处理该文本所需的内存过多。请简化重复的分组或缩短文本。</string>
+    <string name="text_shared_regex_stuck">之前的正则表达式仍在运行。请完全关闭应用后重新打开，再使用正则表达式。</string>
+</resources>

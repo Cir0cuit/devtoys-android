@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="base64_title">Base64 编码 / 解码</string>
+    <string name="base64_description">编码和解码 Base64 文本</string>
+    <string name="base64_keywords">url-safe, mime, base64url, 加密, 解密, 编解码</string>
+    <string name="base64_alphabet_standard">标准</string>
+    <string name="base64_alphabet_url_safe">URL 安全</string>
+    <string name="base64_option_padding">= 填充</string>
+    <string name="base64_option_wrap">每 76 个字符换行</string>
+    <string name="base64_error_length">此 Base64 多了或少了一个字符。请检查是否复制完整。</string>
+    <string name="base64_error_invalid">不是有效的 Base64。只能使用 A-Z、a-z、0-9、+ /（或 - _）以及用于填充的 =。</string>
+</resources>

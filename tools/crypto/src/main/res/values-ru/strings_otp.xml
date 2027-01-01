@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="otp_title">Генератор OTP</string>
+    <string name="otp_description">Генерация и проверка кодов TOTP и HOTP</string>
+    <string name="otp_keywords">totp, hotp, 2fa, mfa, otpauth, authenticator, аутентификатор, одноразовый пароль, двухфакторная аутентификация, код</string>
+    <string name="otp_secret">Секрет (Base32) или otpauth URI</string>
+    <string name="otp_generate_secret">Сгенерировать секрет</string>
+    <string name="otp_issuer">Сервис</string>
+    <string name="otp_account">Аккаунт</string>
+    <string name="otp_type_totp">TOTP (время)</string>
+    <string name="otp_type_hotp">HOTP (счётчик)</string>
+    <plurals name="otp_digits">
+        <item quantity="one">%1$d цифра</item>
+        <item quantity="few">%1$d цифры</item>
+        <item quantity="many">%1$d цифр</item>
+        <item quantity="other">%1$d цифры</item>
+    </plurals>
+    <string name="otp_counter">Счётчик</string>
+    <string name="otp_counter_invalid">Введите целое число, 0 или больше.</string>
+    <string name="otp_period">Период (секунды)</string>
+    <string name="otp_period_invalid">Введите период от 1 до 86400 секунд; стандартное значение — 30.</string>
+    <string name="otp_empty">Введите секрет Base32, вставьте otpauth URI или сгенерируйте секрет.</string>
+    <string name="otp_next_in">Следующий код через %1$d с</string>
+    <string name="otp_code_current">Текущий код</string>
+    <string name="otp_code_previous">Предыдущий код</string>
+    <string name="otp_code_next">Следующий код</string>
+    <string name="otp_code_counter">Код (счётчик %1$d)</string>
+    <string name="otp_code_counter_next">Следующий код (счётчик %1$d)</string>
+    <string name="otp_uri">otpauth URI</string>
+    <string name="otp_check">Проверить код</string>
+    <string name="otp_check_current">Действителен для текущего шага.</string>
+    <string name="otp_check_previous">Действителен для предыдущего шага. Часы или счётчик на другой стороне отстают на один шаг.</string>
+    <string name="otp_check_next">Действителен для следующего шага. Часы или счётчик на другой стороне ушли вперёд на один шаг.</string>
+    <string name="otp_check_invalid">Недействителен в пределах одного шага. Проверьте секрет, алгоритм, число цифр и часы устройства.</string>
+    <string name="otp_error_base32">«%1$s» не является символом Base32. Используйте только буквы A-Z и цифры 2-7.</string>
+    <string name="otp_error_secret_short">Секрет слишком короткий. Введите не менее 2 символов Base32.</string>
+    <string name="otp_error_uri_malformed" formatted="false">Неверный формат otpauth URI. Пробелы в метке записывайте как %20.</string>
+    <string name="otp_error_uri_scheme">URI должен начинаться с otpauth://.</string>
+    <string name="otp_error_uri_type">Тип в URI должен быть totp или hotp, например otpauth://totp/...</string>
+    <string name="otp_error_uri_no_secret">В URI нет параметра secret.</string>
+    <string name="otp_error_algorithm">Алгоритм %1$s не поддерживается. Используйте SHA1, SHA256 или SHA512.</string>
+    <string name="otp_error_digits">Число цифр должно быть 6, 7 или 8.</string>
+    <string name="otp_error_uri_period">Период должен быть положительным числом секунд.</string>
+</resources>

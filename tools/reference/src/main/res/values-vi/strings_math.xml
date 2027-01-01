@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="math_title">Tính biểu thức</string>
+    <string name="math_description">Tính biểu thức với hex, nhị phân và phép toán bit</string>
+    <string name="math_keywords">math, calculator, expression, programmer, hex, binary, bitwise, evaluate, máy tính, toán, lập trình viên</string>
+    <string name="math_expression">Biểu thức</string>
+    <string name="math_help">Toán tử: %1$s (lũy thừa), %2$s. Hàm: %3$s.</string>
+    <string name="math_decimal">Thập phân</string>
+    <string name="math_hex">Hex</string>
+    <string name="math_binary">Nhị phân</string>
+    <string name="math_octal">Bát phân</string>
+    <string name="math_hex_64">Hex (64 bit)</string>
+    <string name="math_binary_64">Nhị phân (64 bit)</string>
+    <string name="math_octal_64">Bát phân (64 bit)</string>
+    <string name="math_error_too_long">Biểu thức quá dài. Giới hạn là %1$d ký tự.</string>
+    <string name="math_error_too_large">Biểu thức này quá lớn để tính. Dùng các số nhỏ hơn.</string>
+    <string name="math_error_no_certain_digit">Sau khi làm tròn, kết quả này không còn chữ số nào chắc chắn đúng. Dùng số nhỏ hơn hoặc số nguyên.</string>
+    <string name="math_error_number_range">Có một số quá lớn hoặc quá nhỏ. Giới hạn là %1$s.</string>
+    <string name="math_error_divisor_near_zero">Sau khi làm tròn, không thể phân biệt số chia với 0. Đổi số chia thành giá trị lớn hơn.</string>
+    <string name="math_error_division_by_zero">Chia cho 0. Đổi số chia thành giá trị khác 0.</string>
+    <string name="math_error_ends_early">Biểu thức kết thúc quá sớm. Thêm số hoặc dấu ngoặc tròn đóng còn thiếu.</string>
+    <string name="math_error_unexpected">“%1$s” ở vị trí %2$d không đúng chỗ. Kiểm tra xem có thiếu toán tử hoặc dấu ngoặc tròn không.</string>
+    <string name="math_error_unclosed">Có dấu “(” chưa được đóng. Thêm dấu “)” còn thiếu.</string>
+    <string name="math_error_unclosed_call">Lời gọi hàm %1$s( chưa được đóng. Thêm dấu “)” còn thiếu.</string>
+    <string name="math_error_unknown_name">Tên không xác định: “%1$s”. Dùng pi, e hoặc một hàm như sqrt(2).</string>
+    <string name="math_error_unknown_function">Hàm không xác định: “%1$s”. Thử sqrt, ln, log, log2, sin, abs, round, min hoặc max.</string>
+    <string name="math_error_invalid_radix">“%1$s” không phải số hợp lệ trong hệ cơ số %2$d.</string>
+    <string name="math_error_invalid_number">“%1$s” không phải số hợp lệ.</string>
+    <string name="math_error_undefined">%1$s(%2$s) không xác định. Kiểm tra khoảng giá trị của đối số.</string>
+    <string name="math_error_power">%1$s ^ %2$s không xác định hoặc quá lớn.</string>
+    <plurals name="math_error_arguments">
+        <item quantity="other">%1$s nhận %2$d đối số, không phải %3$d.</item>
+    </plurals>
+    <string name="math_operation_shift">dịch bit</string>
+    <string name="math_error_shift_amount">Không hỗ trợ dịch quá 4096 bit.</string>
+    <string name="math_error_operand_size">“%1$s” hỗ trợ các số đến khoảng 4000 bit. Dùng toán hạng nhỏ hơn.</string>
+    <string name="math_error_not_whole">“%1$s” cần số nguyên nhưng nhận được %2$s. Đặt số này trong round().</string>
+    <string name="math_error_needs_more_digits">“%1$s” cần nhiều chữ số hơn số chữ số chắc chắn đúng ở đây. Dùng số nhỏ hơn hoặc số nguyên.</string>
+    <plurals name="math_error_uncertain_digits">
+        <item quantity="other">“%1$s” cần mọi chữ số, nhưng chỉ có %2$d chữ số của %3$s là chắc chắn đúng. Dùng số nhỏ hơn hoặc số nguyên.</item>
+    </plurals>
+</resources>

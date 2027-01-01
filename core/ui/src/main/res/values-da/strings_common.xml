@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Tilbage</string>
+    <string name="common_about_tool">Om dette værktøj</string>
+    <string name="common_favorite_add">Føj til favoritter</string>
+    <string name="common_favorite_remove">Fjern fra favoritter</string>
+    <string name="common_cancel">Annullér</string>
+    <string name="common_close">Luk</string>
+    <string name="common_done">Færdig</string>
+    <string name="common_ok">OK</string>
+    <string name="common_clear">Ryd</string>
+    <string name="common_copy">Kopiér</string>
+    <string name="common_paste">Indsæt</string>
+    <string name="common_save">Gem</string>
+    <string name="common_share">Del</string>
+    <string name="common_open_file">Åbn fil</string>
+    <string name="common_search">Søg</string>
+    <string name="common_input">Input</string>
+    <string name="common_output">Output</string>
+    <string name="common_encode">Indkod</string>
+    <string name="common_decode">Afkod</string>
+    <string name="common_copy_named">Kopiér “%1$s”</string>
+    <string name="common_clear_named">Ryd “%1$s”</string>
+    <string name="common_paste_named">Indsæt i “%1$s”</string>
+    <string name="common_output_empty">Resultatet vises her.</string>
+    <string name="common_long_text_note">Viser de første %1$,d af %2$,d tegn. Kopiér eller gem for at få det hele.</string>
+    <string name="common_long_text_locked">%1$s, %2$s. Teksten er for lang til at redigere her.</string>
+    <string name="common_long_text_beginning">%1$s, %2$s. Viser begyndelsen.</string>
+    <plurals name="common_characters">
+        <item quantity="one">%1$,d tegn</item>
+        <item quantity="other">%1$,d tegn</item>
+    </plurals>
+    <plurals name="common_lines">
+        <item quantity="one">%1$,d linje</item>
+        <item quantity="other">%1$,d linjer</item>
+    </plurals>
+    <string name="common_copied">Kopieret</string>
+    <string name="common_saved">Gemt</string>
+    <string name="common_clipboard_too_large">For stort til udklipsholderen</string>
+    <string name="common_share_too_large">For stort til at dele som tekst. Gem det som en fil i stedet.</string>
+    <string name="common_no_share_target">Ingen app kan modtage delt tekst</string>
+    <string name="common_no_file_manager">Ingen filhåndteringsapp fundet</string>
+    <string name="common_file_open_failed">Filen kunne ikke åbnes</string>
+    <string name="common_file_save_failed">Filen kunne ikke gemmes</string>
+    <string name="common_file_too_large">Filen er større end %1$s</string>
+</resources>

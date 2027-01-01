@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="regex_title">Проверка регулярных выражений</string>
+    <string name="regex_description">Проверка, замена и разделение текста по regex</string>
+    <string name="regex_keywords">regex, regexp, регулярка, регэксп, тестер, replace, замена, split, шаблон, pattern</string>
+    <string name="regex_pattern">Шаблон</string>
+    <string name="regex_engine_note">Движок regex Java. Просмотр назад (lookbehind) и ревнивые квантификаторы отличаются от JS и PCRE.</string>
+    <string name="regex_copy_as">Копировать как</string>
+    <string name="regex_sample_text">Текст для проверки</string>
+    <string name="regex_replacement">Заменить на ($1, ${name}, \\$)</string>
+    <string name="regex_flag_ignore_case">Без учёта регистра</string>
+    <string name="regex_flag_multiline">Многострочный</string>
+    <string name="regex_flag_dot_all">Точка = любой символ</string>
+    <string name="regex_flag_comments">Комментарии</string>
+    <string name="regex_flag_literal">Буквально</string>
+    <string name="regex_flag_unix_lines">Строки Unix</string>
+    <string name="regex_mode_match">Поиск</string>
+    <string name="regex_mode_replace">Заменить</string>
+    <string name="regex_mode_split">Разделить</string>
+    <string name="regex_matches">Совпадения</string>
+    <string name="regex_result">Результат</string>
+    <string name="regex_parts">Части</string>
+    <string name="regex_highlighted">С подсветкой</string>
+    <string name="regex_no_matches">Совпадений нет</string>
+    <string name="regex_match_line">Совпадение %1$d (%2$d–%3$d): %4$s</string>
+    <string name="regex_group_line">Группа %1$s (%2$d–%3$d): %4$s</string>
+    <string name="regex_group_line_null">Группа %1$s: null</string>
+    <plurals name="regex_matches_truncated">
+        <item quantity="one">… (обрезано после %1$d совпадения)</item>
+        <item quantity="few">… (обрезано после %1$d совпадений)</item>
+        <item quantity="many">… (обрезано после %1$d совпадений)</item>
+        <item quantity="other">… (обрезано после %1$d совпадения)</item>
+    </plurals>
+    <plurals name="regex_parts_truncated">
+        <item quantity="one">… (обрезано после %1$d части)</item>
+        <item quantity="few">… (обрезано после %1$d частей)</item>
+        <item quantity="many">… (обрезано после %1$d частей)</item>
+        <item quantity="other">… (обрезано после %1$d части)</item>
+    </plurals>
+    <string name="regex_error">Ошибка: %1$s</string>
+    <string name="regex_error_group">Ошибка: %1$s. Используйте $1–$n для групп шаблона или \\$ для самого знака доллара.</string>
+    <string name="regex_slow">Поиск ещё идёт. Возможно, шаблон вызывает слишком много возвратов (backtracking); упростите вложенные повторы вида (a+)+.</string>
+    <plurals name="regex_too_many_running">
+        <item quantity="one">%1$d предыдущий шаблон ещё выполняется, и остановить его нельзя. Закройте приложение в списке недавних и откройте его снова.</item>
+        <item quantity="few">%1$d предыдущих шаблона ещё выполняются, и остановить их нельзя. Закройте приложение в списке недавних и откройте его снова.</item>
+        <item quantity="many">%1$d предыдущих шаблонов ещё выполняются, и остановить их нельзя. Закройте приложение в списке недавних и откройте его снова.</item>
+        <item quantity="other">%1$d предыдущего шаблона ещё выполняются, и остановить их нельзя. Закройте приложение в списке недавних и откройте его снова.</item>
+    </plurals>
+</resources>

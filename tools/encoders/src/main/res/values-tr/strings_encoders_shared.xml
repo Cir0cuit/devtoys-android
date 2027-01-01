@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encoders_input_encode">Kodlanacak metin</string>
+    <string name="encoders_input_decode">Kodu çözülecek metin</string>
+    <string name="encoders_output_encoded">Kodlanmış</string>
+    <string name="encoders_output_decoded">Kodu çözülmüş</string>
+    <string name="encoders_decode_result">Bunun kodunu çöz</string>
+    <string name="encoders_encode_result">Bunu kodla</string>
+    <string name="encoders_error_not_converted">Bu girdi dönüştürülemedi.</string>
+    <string name="encoders_binary_summary">İkili veri · %1$s · %2$s</string>
+    <string name="encoders_hex_dump">Hex dump</string>
+    <string name="encoders_hex_dump_beginning">Hex dump (ilk 4 KB)</string>
+    <string name="encoders_type_unknown">bilinmeyen tür</string>
+    <string name="encoders_type_png">PNG resmi</string>
+    <string name="encoders_type_jpeg">JPEG resmi</string>
+    <string name="encoders_type_gif">GIF resmi</string>
+    <string name="encoders_type_webp">WebP resmi</string>
+    <string name="encoders_type_pdf">PDF belgesi</string>
+    <string name="encoders_type_zip">ZIP arşivi</string>
+    <string name="encoders_type_gzip">GZip verisi</string>
+    <string name="encoders_type_der">DER (ASN.1) verisi</string>
+    <string name="encoders_type_elf">ELF ikili dosyası</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_formatter_title">JSON-muotoilu</string>
+    <string name="json_formatter_description">Muotoile, tarkista ja escapoi JSONia</string>
+    <string name="json_formatter_keywords">json, format, muotoile, minifioi, minify, validoi, escape, stringify, puu, lajittele, sisennys</string>
+    <string name="json_formatter_mode_format">Muotoile</string>
+    <string name="json_formatter_mode_escape">Escapoi</string>
+    <string name="json_formatter_mode_unescape">Unescapoi</string>
+    <string name="json_formatter_text_input">Tekstisyöte</string>
+    <string name="json_formatter_lenient">Salliva</string>
+    <string name="json_formatter_tree_view">Puunäkymä</string>
+    <string name="json_formatter_error_string">JSON-merkkijono ei ole kelvollinen. %1$s</string>
+    <string name="json_formatter_error_try_lenient">%1$s Korjaa virhe siinä kohdassa tai ota käyttöön ”Salliva”, joka hyväksyy kommentit, yksinkertaiset lainausmerkit, avaimet ilman lainausmerkkejä ja ylimääräiset pilkut lopussa.</string>
+</resources>

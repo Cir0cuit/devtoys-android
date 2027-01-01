@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="otp_title">Generator OTP</string>
+    <string name="otp_description">Buat dan periksa kode TOTP dan HOTP</string>
+    <string name="otp_keywords">totp, hotp, 2fa, mfa, otpauth, authenticator, autentikator, verifikasi dua langkah, kode sekali pakai</string>
+    <string name="otp_secret">Secret (Base32) atau URI otpauth</string>
+    <string name="otp_generate_secret">Buat secret</string>
+    <string name="otp_issuer">Penerbit</string>
+    <string name="otp_account">Akun</string>
+    <string name="otp_type_totp">TOTP (waktu)</string>
+    <string name="otp_type_hotp">HOTP (counter)</string>
+    <plurals name="otp_digits">
+        <item quantity="other">%1$d digit</item>
+    </plurals>
+    <string name="otp_counter">Counter</string>
+    <string name="otp_counter_invalid">Masukkan bilangan bulat, 0 atau lebih.</string>
+    <string name="otp_period">Periode (detik)</string>
+    <string name="otp_period_invalid">Masukkan periode dari 1 sampai 86400 detik; nilai standarnya 30.</string>
+    <string name="otp_empty">Masukkan secret Base32, tempel URI otpauth, atau buat secret.</string>
+    <string name="otp_next_in">Kode berikutnya dalam %1$d dtk</string>
+    <string name="otp_code_current">Kode saat ini</string>
+    <string name="otp_code_previous">Kode sebelumnya</string>
+    <string name="otp_code_next">Kode berikutnya</string>
+    <string name="otp_code_counter">Kode (counter %1$d)</string>
+    <string name="otp_code_counter_next">Kode berikutnya (counter %1$d)</string>
+    <string name="otp_uri">URI otpauth</string>
+    <string name="otp_check">Periksa kode</string>
+    <string name="otp_check_current">Valid untuk langkah saat ini.</string>
+    <string name="otp_check_previous">Valid untuk langkah sebelumnya. Jam atau counter di sisi lain tertinggal satu langkah.</string>
+    <string name="otp_check_next">Valid untuk langkah berikutnya. Jam atau counter di sisi lain lebih maju satu langkah.</string>
+    <string name="otp_check_invalid">Tidak valid dalam selisih satu langkah. Periksa secret, algoritma, jumlah digit, dan jam perangkat.</string>
+    <string name="otp_error_base32">“%1$s” bukan karakter Base32. Gunakan hanya huruf A-Z dan digit 2-7.</string>
+    <string name="otp_error_secret_short">Secret terlalu pendek. Masukkan minimal 2 karakter Base32.</string>
+    <string name="otp_error_uri_malformed" formatted="false">Format URI otpauth salah. Tulis spasi dalam label sebagai %20.</string>
+    <string name="otp_error_uri_scheme">URI harus diawali dengan otpauth://.</string>
+    <string name="otp_error_uri_type">Jenis URI harus totp atau hotp, seperti dalam otpauth://totp/...</string>
+    <string name="otp_error_uri_no_secret">URI tidak memiliki parameter secret.</string>
+    <string name="otp_error_algorithm">Algoritma %1$s tidak didukung. Gunakan SHA1, SHA256, atau SHA512.</string>
+    <string name="otp_error_digits">Jumlah digit harus 6, 7, atau 8.</string>
+    <string name="otp_error_uri_period">Periode harus berupa jumlah detik yang positif.</string>
+</resources>

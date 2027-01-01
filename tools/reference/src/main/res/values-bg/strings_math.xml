@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="math_title">Калкулатор на изрази</string>
+    <string name="math_description">Изчисления с hex, двоични и побитови операции</string>
+    <string name="math_keywords">math, calculator, expression, programmer, hex, binary, bitwise, evaluate, математика, израз, сметки, побитови, програмистки</string>
+    <string name="math_expression">Израз</string>
+    <string name="math_help">Оператори: %1$s (степенуване), %2$s. Функции: %3$s.</string>
+    <string name="math_decimal">Десетично</string>
+    <string name="math_hex">Hex</string>
+    <string name="math_binary">Двоично</string>
+    <string name="math_octal">Осмично</string>
+    <string name="math_hex_64">Hex (64-битово)</string>
+    <string name="math_binary_64">Двоично (64-битово)</string>
+    <string name="math_octal_64">Осмично (64-битово)</string>
+    <string name="math_error_too_long">Изразът е твърде дълъг. Ограничението е %1$d знака.</string>
+    <string name="math_error_too_large">Изразът е твърде голям, за да се изчисли. Използвайте по-малки числа.</string>
+    <string name="math_error_no_certain_digit">След закръгляването в резултата не остава нито една сигурна цифра. Използвайте по-малки или цели числа.</string>
+    <string name="math_error_number_range">Едно от числата е твърде голямо или твърде малко. Границата е %1$s.</string>
+    <string name="math_error_divisor_near_zero">След закръгляването делителят не може да се различи от нула. Въведете по-голяма стойност.</string>
+    <string name="math_error_division_by_zero">Деление на нула. Променете делителя на стойност, различна от нула.</string>
+    <string name="math_error_ends_early">Изразът свършва твърде рано. Добавете липсващото число или затваряща скоба.</string>
+    <string name="math_error_unexpected">Неочакван знак „%1$s“ на позиция %2$d. Проверете дали не липсва оператор или скоба.</string>
+    <string name="math_error_unclosed">Има незатворена скоба „(“. Добавете липсващата „)“.</string>
+    <string name="math_error_unclosed_call">Скобата след %1$s( не е затворена. Добавете липсващата „)“.</string>
+    <string name="math_error_unknown_name">Непознато име „%1$s“. Използвайте pi, e или функция, например sqrt(2).</string>
+    <string name="math_error_unknown_function">Непозната функция „%1$s“. Опитайте с sqrt, ln, log, log2, sin, abs, round, min или max.</string>
+    <string name="math_error_invalid_radix">„%1$s“ не е валидно число при основа %2$d.</string>
+    <string name="math_error_invalid_number">„%1$s“ не е валидно число.</string>
+    <string name="math_error_undefined">%1$s(%2$s) не е дефинирано. Проверете допустимите стойности на аргумента.</string>
+    <string name="math_error_power">%1$s ^ %2$s не е дефинирано или е твърде голямо.</string>
+    <plurals name="math_error_arguments">
+        <item quantity="one">%1$s приема %2$d аргумент, а не %3$d.</item>
+        <item quantity="other">%1$s приема %2$d аргумента, а не %3$d.</item>
+    </plurals>
+    <string name="math_operation_shift">изместване</string>
+    <string name="math_error_shift_amount">Не се поддържа изместване с повече от 4096.</string>
+    <string name="math_error_operand_size">„%1$s“ поддържа числа до около 4000 бита. Използвайте по-малки операнди.</string>
+    <string name="math_error_not_whole">„%1$s“ изисква цели числа, а получи %2$s. Оградете стойността с round().</string>
+    <string name="math_error_needs_more_digits">„%1$s“ изисква повече цифри, отколкото тук са сигурни. Използвайте по-малки или цели числа.</string>
+    <plurals name="math_error_uncertain_digits">
+        <item quantity="one">„%1$s“ изисква всички цифри, но само %2$d цифра от %3$s е сигурна. Използвайте по-малки или цели числа.</item>
+        <item quantity="other">„%1$s“ изисква всички цифри, но само %2$d цифри от %3$s са сигурни. Използвайте по-малки или цели числа.</item>
+    </plurals>
+</resources>

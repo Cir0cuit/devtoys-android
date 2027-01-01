@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_save_as">Mentés másként</string>
+    <string name="json_use_result">Eredmény legyen a bemenet</string>
+    <string name="json_indentation">Behúzás</string>
+    <string name="json_indent_tab">Tab</string>
+    <string name="json_sort_keys">Kulcsok rendezése</string>
+    <string name="json_tree_copy_value">Érték másolása</string>
+    <string name="json_tree_copy_path">Útvonal másolása</string>
+    <string name="json_tree_collapse">Összecsukás</string>
+    <string name="json_tree_expand">Kibontás</string>
+    <string name="json_tree_show_more">További %1$d megjelenítése</string>
+    <string name="json_tree_hint">Koppintson a kibontáshoz vagy az érték másolásához. Az útvonal másolásához tartsa nyomva.</string>
+    <string name="json_error_position">%1$d. sor, %2$d. oszlop: %3$s.</string>
+    <string name="json_reason_malformed">hibás formátumú JSON</string>
+    <string name="json_reason_invalid">érvénytelen JSON</string>
+    <string name="json_reason_trailing">váratlan tartalom a JSON-érték után</string>
+    <string name="json_reason_end_of_input">a bemenet véget ért</string>
+    <string name="json_reason_expected_name">itt kulcsnak kell állnia</string>
+    <string name="json_reason_expected_colon">itt „:” karakternek kell állnia</string>
+    <string name="json_reason_expected_value">itt értéknek kell állnia</string>
+    <string name="json_reason_unexpected_value">váratlan érték</string>
+    <string name="json_reason_unterminated_array">lezáratlan tömb</string>
+    <string name="json_reason_unterminated_object">lezáratlan objektum</string>
+    <string name="json_reason_unterminated_string">lezáratlan string</string>
+    <string name="json_reason_unterminated_comment">lezáratlan megjegyzés</string>
+    <string name="json_reason_unterminated_escape">befejezetlen escape-szekvencia</string>
+    <string name="json_reason_invalid_escape">érvénytelen escape-szekvencia</string>
+    <string name="json_reason_bad_unicode_escape">hibás formátumú Unicode-escape: %1$s</string>
+    <string name="json_reason_escaped_apostrophe">a \"\'\" karakter escape-elése szigorú módban érvénytelen</string>
+    <string name="json_reason_escaped_newline">szigorú módban a sortörés nem escape-elhető</string>
+    <string name="json_reason_control_characters">szigorú módban a vezérlőkarakterek (\\u0000-\\u001F) csak escape-elve megengedettek</string>
+    <string name="json_reason_invalid_yaml">érvénytelen YAML</string>
+    <string name="json_error_invalid">Érvénytelen JSON.</string>
+    <string name="json_error_invalid_yaml">Érvénytelen YAML</string>
+    <string name="json_error_yaml_too_large">A dokumentum a horgonyok (anchor) feloldása után túl nagy.</string>
+    <string name="json_notice_duplicate_key">Ismétlődő kulcs: „%1$s”, %2$d. sor. Csak az utolsó érték marad meg.</string>
+    <string name="json_notice_foreign_numbers">Azok az idézőjel nélküli értékek, amelyek nem JSON-számok (például 0xFF, .5 vagy NaN), stringgé alakultak.</string>
+</resources>

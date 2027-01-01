@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unicode_inspector_title">Unicode инспектор</string>
+    <string name="unicode_inspector_description">Анализа кодних тачака и тражење скривених знакова</string>
+    <string name="unicode_inspector_keywords">ascii, bidi, nfc, utf-8, табела, кодна тачка, невидљиви знак, нулта ширина, хомоглиф, нормализација, карактер</string>
+    <string name="unicode_inspector_tab_inspect">Анализирај</string>
+    <string name="unicode_inspector_tab_normalize">Нормализуј</string>
+    <string name="unicode_inspector_tab_ascii">ASCII табела</string>
+    <plurals name="unicode_inspector_code_points">
+        <item quantity="one">%1$d кодна тачка</item>
+        <item quantity="few">%1$d кодне тачке</item>
+        <item quantity="other">%1$d кодних тачака</item>
+    </plurals>
+    <plurals name="unicode_inspector_suspicious">
+        <item quantity="one">%1$d знак је невидљив или мења смер текста; истакнут је испод.</item>
+        <item quantity="few">%1$d знака су невидљива или мењају смер текста; истакнута су испод.</item>
+        <item quantity="other">%1$d знакова је невидљиво или мења смер текста; истакнути су испод.</item>
+    </plurals>
+    <string name="unicode_inspector_remove">Уклони</string>
+    <string name="unicode_inspector_scripts">Писма: %1$s</string>
+    <string name="unicode_inspector_mixed_scripts">Помешана писма у једној речи: %1$s. Слова која изгледају исто могу бити различита.</string>
+    <string name="unicode_inspector_unassigned">Недодељено</string>
+    <string name="unicode_inspector_unknown_category">Непозната категорија</string>
+    <string name="unicode_inspector_no_block">Без блока</string>
+    <plurals name="unicode_inspector_form_same">
+        <item quantity="one">%1$s, %2$d кодна тачка, исто као улаз</item>
+        <item quantity="few">%1$s, %2$d кодне тачке, исто као улаз</item>
+        <item quantity="other">%1$s, %2$d кодних тачака, исто као улаз</item>
+    </plurals>
+    <plurals name="unicode_inspector_form_differs">
+        <item quantity="one">%1$s, %2$d кодна тачка, разликује се од улаза</item>
+        <item quantity="few">%1$s, %2$d кодне тачке, разликује се од улаза</item>
+        <item quantity="other">%1$s, %2$d кодних тачака, разликује се од улаза</item>
+    </plurals>
+    <string name="unicode_inspector_ascii_dec">Дец</string>
+    <string name="unicode_inspector_ascii_hex">Хекс</string>
+    <string name="unicode_inspector_ascii_oct">Окт</string>
+    <string name="unicode_inspector_ascii_binary">Бинарно</string>
+    <string name="unicode_inspector_ascii_char">Знак</string>
+</resources>

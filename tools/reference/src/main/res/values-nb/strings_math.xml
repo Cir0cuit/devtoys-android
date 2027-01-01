@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="math_title">Uttrykkskalkulator</string>
+    <string name="math_description">Regn ut uttrykk med hex, binærtall og bitoperasjoner</string>
+    <string name="math_keywords">matematikk, matte, math, kalkulator, uttrykk, programmerer, hex, binær, bitvis, regne ut, beregne</string>
+    <string name="math_expression">Uttrykk</string>
+    <string name="math_help">Operatorer: %1$s (potens), %2$s. Funksjoner: %3$s.</string>
+    <string name="math_decimal">Desimal</string>
+    <string name="math_hex">Hex</string>
+    <string name="math_binary">Binær</string>
+    <string name="math_octal">Oktal</string>
+    <string name="math_hex_64">Hex (64 bit)</string>
+    <string name="math_binary_64">Binær (64 bit)</string>
+    <string name="math_octal_64">Oktal (64 bit)</string>
+    <string name="math_error_too_long">Uttrykket er for langt. Grensen er %1$d tegn.</string>
+    <string name="math_error_too_large">Uttrykket er for stort til å regnes ut. Bruk mindre tall.</string>
+    <string name="math_error_no_certain_digit">Etter avrunding er ingen sifre i resultatet sikre. Bruk mindre tall eller heltall.</string>
+    <string name="math_error_number_range">Et tall her er for stort eller for lite. Grensen er %1$s.</string>
+    <string name="math_error_divisor_near_zero">Divisoren kan ikke skilles fra null etter avrunding. Endre den til en større verdi.</string>
+    <string name="math_error_division_by_zero">Divisjon med null. Endre divisoren til en annen verdi enn null.</string>
+    <string name="math_error_ends_early">Uttrykket slutter for tidlig. Legg til tallet eller sluttparentesen som mangler.</string>
+    <string name="math_error_unexpected">Uventet «%1$s» i posisjon %2$d. Se etter en operator eller parentes som mangler.</string>
+    <string name="math_error_unclosed">En «(» er ikke lukket. Legg til den «)» som mangler.</string>
+    <string name="math_error_unclosed_call">Kallet til %1$s( er ikke lukket. Legg til den «)» som mangler.</string>
+    <string name="math_error_unknown_name">Ukjent navn: «%1$s». Bruk pi, e eller en funksjon som sqrt(2).</string>
+    <string name="math_error_unknown_function">Ukjent funksjon: «%1$s». Prøv sqrt, ln, log, log2, sin, abs, round, min eller max.</string>
+    <string name="math_error_invalid_radix">«%1$s» er ikke et gyldig tall i base %2$d.</string>
+    <string name="math_error_invalid_number">«%1$s» er ikke et gyldig tall.</string>
+    <string name="math_error_undefined">%1$s(%2$s) er ikke definert. Sjekk om argumentet er i det gyldige området.</string>
+    <string name="math_error_power">%1$s ^ %2$s er ikke definert eller for stort.</string>
+    <plurals name="math_error_arguments">
+        <item quantity="one">%1$s tar %2$d argument, ikke %3$d.</item>
+        <item quantity="other">%1$s tar %2$d argumenter, ikke %3$d.</item>
+    </plurals>
+    <string name="math_operation_shift">bitskift</string>
+    <string name="math_error_shift_amount">Bitskift på mer enn 4096 støttes ikke.</string>
+    <string name="math_error_operand_size">«%1$s» støtter tall på opptil ca. 4000 bit. Bruk mindre operander.</string>
+    <string name="math_error_not_whole">«%1$s» krever heltall, men fikk %2$s. Sett verdien inn i round().</string>
+    <string name="math_error_needs_more_digits">«%1$s» krever flere sifre enn det som er sikkert her. Bruk mindre tall eller heltall.</string>
+    <plurals name="math_error_uncertain_digits">
+        <item quantity="one">«%1$s» krever alle sifrene, men bare %2$d siffer i %3$s er sikkert. Bruk mindre tall eller heltall.</item>
+        <item quantity="other">«%1$s» krever alle sifrene, men bare %2$d sifre i %3$s er sikre. Bruk mindre tall eller heltall.</item>
+    </plurals>
+</resources>

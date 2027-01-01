@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chmod_title">Chmod 계산기</string>
+    <string name="chmod_description">파일 권한을 chmod 값으로 변환</string>
+    <string name="chmod_keywords">chmod, permissions, linux, octal, umask, setuid, sticky, 파일 권한, 리눅스, 8진수, 소유자</string>
+    <string name="chmod_tab_permissions">권한</string>
+    <string name="chmod_input">8진수, 기호 표기 또는 식</string>
+    <string name="chmod_error_input">755나 4755 같은 8진수, rwxr-xr-x나 -rw-r--r-- 같은 기호 표기 또는 u+x,go-w 같은 식을 입력하세요.</string>
+    <string name="chmod_applied_to">적용 대상: %1$s (%2$s)</string>
+    <string name="chmod_read">읽기</string>
+    <string name="chmod_write">쓰기</string>
+    <string name="chmod_execute">실행</string>
+    <string name="chmod_owner">소유자</string>
+    <string name="chmod_group">그룹</string>
+    <string name="chmod_public">기타</string>
+    <string name="chmod_checkbox">%1$s, %2$s</string>
+    <string name="chmod_checkbox_read">읽기</string>
+    <string name="chmod_checkbox_write">쓰기</string>
+    <string name="chmod_checkbox_execute">실행</string>
+    <string name="chmod_sticky">sticky</string>
+    <string name="chmod_result_octal">8진수</string>
+    <string name="chmod_result_symbolic">기호 표기</string>
+    <string name="chmod_result_file_type">파일 유형</string>
+    <string name="chmod_result_command">명령어</string>
+    <string name="chmod_type_regular">일반 파일</string>
+    <string name="chmod_type_directory">디렉터리</string>
+    <string name="chmod_type_symlink">심볼릭 링크</string>
+    <string name="chmod_type_character_device">문자 장치</string>
+    <string name="chmod_type_block_device">블록 장치</string>
+    <string name="chmod_type_pipe">명명된 파이프</string>
+    <string name="chmod_type_socket">소켓</string>
+    <string name="chmod_umask_error">umask를 022나 077 같은 8진수 숫자로 입력하세요.</string>
+    <string name="chmod_umask_new_files">새 파일</string>
+    <string name="chmod_umask_new_directories">새 디렉터리</string>
+    <string name="chmod_umask_desired">원하는 권한(예: 644 또는 rwxr-x---)</string>
+    <string name="chmod_umask_desired_error">원하는 권한을 644 같은 8진수나 rw-r--r-- 같은 기호 표기로 입력하세요.</string>
+    <string name="chmod_umask_for_files">파일용 umask</string>
+    <string name="chmod_umask_for_directories">디렉터리용 umask</string>
+    <string name="chmod_umask_no_execute">없음: 새 파일에는 실행 비트가 설정되지 않습니다</string>
+</resources>

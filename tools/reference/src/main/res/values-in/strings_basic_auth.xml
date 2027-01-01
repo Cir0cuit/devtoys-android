@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="basic_auth_title">Header Basic Auth</string>
+    <string name="basic_auth_description">Buat dan dekode header HTTP Basic auth</string>
+    <string name="basic_auth_keywords">authorization, otorisasi, autentikasi, http, base64, credentials, kredensial, curl</string>
+    <string name="basic_auth_input">Header Authorization atau token</string>
+    <string name="basic_auth_username">Nama pengguna</string>
+    <string name="basic_auth_password">Kata sandi</string>
+    <string name="basic_auth_password_show">Tampilkan kata sandi</string>
+    <string name="basic_auth_password_hide">Sembunyikan kata sandi</string>
+    <string name="basic_auth_header">Header</string>
+    <string name="basic_auth_value">Nilai</string>
+    <string name="basic_auth_error_user_colon">Nama pengguna tidak boleh berisi titik dua (:). Hapus titik dua itu; hanya kata sandi yang boleh memuatnya.</string>
+    <string name="basic_auth_error_not_base64">Ini bukan Base64 yang valid. Tempel header lengkap atau nilai yang ada setelah “Basic”.</string>
+    <string name="basic_auth_error_no_colon">Teks hasil dekode tidak berisi titik dua, jadi formatnya bukan user:password. Pastikan yang Anda tempel adalah nilai Basic auth.</string>
+</resources>

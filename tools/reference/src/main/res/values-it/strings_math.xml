@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="math_title">Valutatore di espressioni</string>
+    <string name="math_description">Calcola con hex, binario e operatori bitwise</string>
+    <string name="math_keywords">matematica, calcolatrice, calcolo, espressione, programmatore, hex, esadecimale, binario, bitwise, bit a bit, valutare</string>
+    <string name="math_expression">Espressione</string>
+    <string name="math_help">Operatori: %1$s (potenza), %2$s. Funzioni: %3$s.</string>
+    <string name="math_decimal">Decimale</string>
+    <string name="math_hex">Hex</string>
+    <string name="math_binary">Binario</string>
+    <string name="math_octal">Ottale</string>
+    <string name="math_hex_64">Hex (64 bit)</string>
+    <string name="math_binary_64">Binario (64 bit)</string>
+    <string name="math_octal_64">Ottale (64 bit)</string>
+    <string name="math_error_too_long">L\'espressione è troppo lunga. Il limite è di %1$d caratteri.</string>
+    <string name="math_error_too_large">Questa espressione è troppo grande per essere calcolata. Usa numeri più piccoli.</string>
+    <string name="math_error_no_certain_digit">Con l\'arrotondamento nessuna cifra di questo risultato è certa. Usa numeri più piccoli o interi.</string>
+    <string name="math_error_number_range">Un numero dell\'espressione è troppo grande o troppo piccolo. Il limite è %1$s.</string>
+    <string name="math_error_divisor_near_zero">Dopo l\'arrotondamento il divisore non si distingue da zero. Sostituiscilo con un valore più grande.</string>
+    <string name="math_error_division_by_zero">Divisione per zero. Sostituisci il divisore con un valore diverso da zero.</string>
+    <string name="math_error_ends_early">L\'espressione finisce troppo presto. Aggiungi il numero o la parentesi di chiusura mancante.</string>
+    <string name="math_error_unexpected">“%1$s” inatteso alla posizione %2$d. Controlla se manca un operatore o una parentesi.</string>
+    <string name="math_error_unclosed">Una “(” non viene mai chiusa. Aggiungi la “)” mancante.</string>
+    <string name="math_error_unclosed_call">La chiamata a %1$s( non viene mai chiusa. Aggiungi la “)” mancante.</string>
+    <string name="math_error_unknown_name">Nome sconosciuto: “%1$s”. Usa pi, e o una funzione come sqrt(2).</string>
+    <string name="math_error_unknown_function">Funzione sconosciuta: “%1$s”. Prova sqrt, ln, log, log2, sin, abs, round, min o max.</string>
+    <string name="math_error_invalid_radix">“%1$s” non è un numero valido in base %2$d.</string>
+    <string name="math_error_invalid_number">“%1$s” non è un numero valido.</string>
+    <string name="math_error_undefined">%1$s(%2$s) non è definito. Controlla l\'intervallo ammesso per l\'argomento.</string>
+    <string name="math_error_power">%1$s ^ %2$s non è definito o è troppo grande.</string>
+    <plurals name="math_error_arguments">
+        <item quantity="one">%1$s richiede %2$d argomento, non %3$d.</item>
+        <item quantity="many">%1$s richiede %2$d di argomenti, non %3$d.</item>
+        <item quantity="other">%1$s richiede %2$d argomenti, non %3$d.</item>
+    </plurals>
+    <string name="math_operation_shift">shift</string>
+    <string name="math_error_shift_amount">Gli shift di oltre 4096 posizioni non sono supportati.</string>
+    <string name="math_error_operand_size">“%1$s” supporta numeri fino a circa 4000 bit. Usa operandi più piccoli.</string>
+    <string name="math_error_not_whole">“%1$s” richiede numeri interi, ma ha ricevuto %2$s. Racchiudi il valore in round().</string>
+    <string name="math_error_needs_more_digits">“%1$s” richiede più cifre di quelle certe in questo caso. Usa numeri più piccoli o interi.</string>
+    <plurals name="math_error_uncertain_digits">
+        <item quantity="one">“%1$s” richiede tutte le cifre, ma solo %2$d cifra di %3$s è certa. Usa numeri più piccoli o interi.</item>
+        <item quantity="many">“%1$s” richiede tutte le cifre, ma solo %2$d di cifre di %3$s sono certe. Usa numeri più piccoli o interi.</item>
+        <item quantity="other">“%1$s” richiede tutte le cifre, ma solo %2$d cifre di %3$s sono certe. Usa numeri più piccoli o interi.</item>
+    </plurals>
+</resources>

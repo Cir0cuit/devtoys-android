@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="yaml_json_description">YAML と JSON を相互に変換</string>
+    <string name="yaml_json_keywords">yaml, yml, json, converter, 変換, コンバーター</string>
+    <string name="yaml_json_to_json">YAML → JSON</string>
+    <string name="yaml_json_to_yaml">JSON → YAML</string>
+    <string name="yaml_json_yaml_input">YAML 入力</string>
+    <string name="yaml_json_split">配列を複数の文書に分割</string>
+    <string name="yaml_json_notice_custom_tags">カスタムタグはキーとして保持されます: %1$s は %2$s になります。</string>
+    <string name="yaml_json_error_not_integer">「%1$s」は整数ではありません。</string>
+    <string name="yaml_json_error_not_number">「%1$s」はこのツールで読み取れる数値ではありません。</string>
+    <string name="yaml_json_error_no_content">YAML に内容がなく、コメントまたはディレクティブしかありません。</string>
+</resources>

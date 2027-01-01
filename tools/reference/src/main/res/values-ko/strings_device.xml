@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_title">기기 정보</string>
+    <string name="device_description">OS, 화면, ABI, 메모리, 로캘 표시</string>
+    <string name="device_keywords">device, phone, android, api, sdk, screen, dpi, abi, memory, locale, user agent, build, 휴대전화, 안드로이드, 화면, 해상도, 메모리, 빌드, 언어</string>
+    <string name="device_copy_markdown">Markdown 복사</string>
+    <string name="device_section_device">기기</string>
+    <string name="device_section_screen">화면</string>
+    <string name="device_section_memory">메모리</string>
+    <string name="device_section_locale">로캘 및 시간</string>
+    <string name="device_manufacturer">제조사</string>
+    <string name="device_model">모델</string>
+    <string name="device_brand">브랜드</string>
+    <string name="device_codename">기기 코드명</string>
+    <string name="device_product">제품 코드명</string>
+    <string name="device_hardware">하드웨어</string>
+    <string name="device_soc">SoC</string>
+    <string name="device_abis">지원되는 ABI</string>
+    <string name="device_android_version">Android 버전</string>
+    <string name="device_api_level">API 수준</string>
+    <string name="device_security_patch">보안 패치</string>
+    <string name="device_build">빌드 번호</string>
+    <string name="device_fingerprint">빌드 지문</string>
+    <string name="device_kernel">커널</string>
+    <string name="device_unknown">알 수 없음</string>
+    <string name="device_resolution">해상도</string>
+    <string name="device_app_window">앱 창</string>
+    <string name="device_density">화면 밀도</string>
+    <string name="device_refresh_rate">화면 재생률</string>
+    <string name="device_font_scale">글꼴 배율</string>
+    <string name="device_refresh_rate_value">%1$s Hz(최대 %2$s Hz)</string>
+    <string name="device_ram_total">전체 RAM</string>
+    <string name="device_ram_available">사용 가능한 RAM</string>
+    <string name="device_heap_limit">앱 힙 한도</string>
+    <string name="device_locale">로캘</string>
+    <string name="device_languages">선호 언어</string>
+    <string name="device_time_zone">시간대</string>
+    <string name="device_user_agent">사용자 에이전트</string>
+    <string name="device_loading">불러오는 중…</string>
+    <string name="device_not_available">사용할 수 없음</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="base64_title">Кодер / декодер Base64</string>
+    <string name="base64_description">Кодирование текста в Base64 и обратно</string>
+    <string name="base64_keywords">encode, decode, кодировать, декодировать, раскодировать, url-safe, mime</string>
+    <string name="base64_alphabet_standard">Стандартный</string>
+    <string name="base64_alphabet_url_safe">URL-safe</string>
+    <string name="base64_option_padding">Дополнение =</string>
+    <string name="base64_option_wrap">Перенос по 76</string>
+    <string name="base64_error_length">В этом Base64 на один символ больше или меньше, чем нужно. Проверьте, полностью ли он скопирован.</string>
+    <string name="base64_error_invalid">Ввод не является корректным Base64. Используйте только A-Z, a-z, 0-9, + / (или - _) и дополнение =.</string>
+</resources>

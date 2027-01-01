@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encoders_input_encode">Text att koda</string>
+    <string name="encoders_input_decode">Text att avkoda</string>
+    <string name="encoders_output_encoded">Kodad</string>
+    <string name="encoders_output_decoded">Avkodad</string>
+    <string name="encoders_decode_result">Avkoda detta</string>
+    <string name="encoders_encode_result">Koda detta</string>
+    <string name="encoders_error_not_converted">Det gick inte att konvertera indata.</string>
+    <string name="encoders_binary_summary">Binära data · %1$s · %2$s</string>
+    <string name="encoders_hex_dump">Hexdump</string>
+    <string name="encoders_hex_dump_beginning">Hexdump (första 4 KB)</string>
+    <string name="encoders_type_unknown">okänd typ</string>
+    <string name="encoders_type_png">PNG-bild</string>
+    <string name="encoders_type_jpeg">JPEG-bild</string>
+    <string name="encoders_type_gif">GIF-bild</string>
+    <string name="encoders_type_webp">WebP-bild</string>
+    <string name="encoders_type_pdf">PDF-dokument</string>
+    <string name="encoders_type_zip">ZIP-arkiv</string>
+    <string name="encoders_type_gzip">GZip-data</string>
+    <string name="encoders_type_der">DER-data (ASN.1)</string>
+    <string name="encoders_type_elf">ELF-binärfil</string>
+</resources>

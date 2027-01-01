@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encoders_input_encode">Текст для кодування</string>
+    <string name="encoders_input_decode">Текст для декодування</string>
+    <string name="encoders_output_encoded">Закодовано</string>
+    <string name="encoders_output_decoded">Декодовано</string>
+    <string name="encoders_decode_result">Декодувати це</string>
+    <string name="encoders_encode_result">Кодувати це</string>
+    <string name="encoders_error_not_converted">Не вдалося перетворити ці вхідні дані.</string>
+    <string name="encoders_binary_summary">Двійкові дані · %1$s · %2$s</string>
+    <string name="encoders_hex_dump">Hex-дамп</string>
+    <string name="encoders_hex_dump_beginning">Hex-дамп (перші 4 KB)</string>
+    <string name="encoders_type_unknown">невідомий тип</string>
+    <string name="encoders_type_png">зображення PNG</string>
+    <string name="encoders_type_jpeg">зображення JPEG</string>
+    <string name="encoders_type_gif">зображення GIF</string>
+    <string name="encoders_type_webp">зображення WebP</string>
+    <string name="encoders_type_pdf">документ PDF</string>
+    <string name="encoders_type_zip">архів ZIP</string>
+    <string name="encoders_type_gzip">дані GZip</string>
+    <string name="encoders_type_der">дані DER (ASN.1)</string>
+    <string name="encoders_type_elf">двійковий файл ELF</string>
+</resources>

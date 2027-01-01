@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="base64_title">Base64-kodare och -avkodare</string>
+    <string name="base64_description">Koda och avkoda Base64-text</string>
+    <string name="base64_keywords">base64, koda, avkoda, url-safe, url-säker, mime, encode, decode</string>
+    <string name="base64_alphabet_standard">Standard</string>
+    <string name="base64_alphabet_url_safe">URL-säker</string>
+    <string name="base64_option_padding">Utfyllnad (=)</string>
+    <string name="base64_option_wrap">Radbryt vid 76</string>
+    <string name="base64_error_length">Base64-texten är ett tecken för lång eller för kort. Kontrollera att hela texten kopierades.</string>
+    <string name="base64_error_invalid">Detta är inte giltig Base64. Använd bara A-Z, a-z, 0-9, + / (eller - _) och = som utfyllnad.</string>
+</resources>

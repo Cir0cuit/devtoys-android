@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="contrast_title">对比度检查</string>
+    <string name="contrast_description">检查两种颜色的 WCAG 对比度</string>
+    <string name="contrast_keywords">wcag, a11y, 无障碍, 颜色, 色盲, 色觉障碍, 可读性</string>
+    <string name="contrast_text_color">文字颜色</string>
+    <string name="contrast_background">背景</string>
+    <string name="contrast_swap">交换文字颜色和背景颜色</string>
+    <string name="contrast_fix_aa">调至 AA</string>
+    <string name="contrast_fix_aaa">调至 AAA</string>
+    <string name="contrast_soften">柔化</string>
+    <string name="contrast_fix_impossible">在此背景下，此文字颜色无论调亮还是调暗都无法达到 %1$s。请选择更浅或更深的背景。</string>
+    <string name="contrast_sample_large">大号文字，24 px 或 19 px 粗体</string>
+    <string name="contrast_sample_normal">普通正文看起来是这样的。</string>
+    <string name="contrast_check_aa_normal">AA 普通文字</string>
+    <string name="contrast_check_aa_large">AA 大号文字</string>
+    <string name="contrast_check_aaa_normal">AAA 普通文字</string>
+    <string name="contrast_check_aaa_large">AAA 大号文字</string>
+    <string name="contrast_check_ui">界面组件和图形</string>
+    <string name="contrast_check_comfort">阅读舒适度</string>
+    <string name="contrast_needs">至少 %1$s</string>
+    <string name="contrast_comfort_limit">不超过 %1$s</string>
+    <string name="contrast_comfort_glare">对比度过高会刺眼，请点按“柔化”</string>
+    <string name="contrast_pass">通过</string>
+    <string name="contrast_fail">未通过</string>
+    <string name="contrast_too_high">过高</string>
+    <string name="contrast_vision_simulation">色觉模拟</string>
+    <string name="contrast_vision_protanopia">红色盲</string>
+    <string name="contrast_vision_deuteranopia">绿色盲</string>
+    <string name="contrast_vision_tritanopia">蓝色盲</string>
+</resources>

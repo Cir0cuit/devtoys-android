@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="timestamp_title">Convertisseur de timestamps</string>
+    <string name="timestamp_description">Convertir des timestamps et calculer des dates</string>
+    <string name="timestamp_keywords">timestamp, horodatage, temps, heure, date, unix, epoch, iso, fuseau horaire, excel, filetime, ldap, webkit, cocoa, gps, durée, différence, calcul</string>
+    <string name="timestamp_mode_convert">Convertir</string>
+    <string name="timestamp_mode_calculate">Calculer</string>
+    <string name="timestamp_input">Timestamps ou dates, un par ligne</string>
+    <string name="timestamp_read_as">Lire l\'entrée comme</string>
+    <string name="timestamp_auto_detect">Détection auto</string>
+    <string name="timestamp_now">Maintenant</string>
+    <string name="timestamp_a_is_now">A = maintenant</string>
+    <string name="timestamp_date_a">Date A</string>
+    <string name="timestamp_date_b">Date B</string>
+    <string name="timestamp_a_plus_duration">A + durée</string>
+    <string name="timestamp_duration_input">Durée, p. ex. PT90M ou -P1DT2H</string>
+    <string name="timestamp_quick_plus_hours">+%1$d h</string>
+    <string name="timestamp_quick_plus_days">+%1$d j</string>
+    <string name="timestamp_quick_minus_days">-%1$d j</string>
+    <string name="timestamp_duration">Durée</string>
+    <string name="timestamp_result">Résultat</string>
+    <string name="timestamp_epoch_unix_seconds">Secondes Unix</string>
+    <string name="timestamp_epoch_unix_milliseconds">Millisecondes Unix</string>
+    <string name="timestamp_epoch_unix_microseconds">Microsecondes Unix</string>
+    <string name="timestamp_epoch_unix_nanoseconds">Nanosecondes Unix</string>
+    <string name="timestamp_epoch_dotnet">Ticks .NET</string>
+    <string name="timestamp_epoch_gps">GPS (secondes intercalaires : 18 s)</string>
+    <string name="timestamp_epoch_excel_1900">Numéro de série Excel, 1900</string>
+    <string name="timestamp_epoch_excel_1904">Numéro de série Excel, 1904</string>
+    <string name="timestamp_epoch_dos">FAT / DOS compacté</string>
+    <string name="timestamp_kind_iso_local">ISO 8601 sans décalage, lu à l\'heure locale (%1$s)</string>
+    <string name="timestamp_kind_date">Date, début de journée (%1$s)</string>
+    <string name="timestamp_read_as_kind">Lu comme : %1$s</string>
+    <string name="timestamp_row_local">Heure locale, %1$s</string>
+    <string name="timestamp_row_day_and_week">Jour et semaine ISO</string>
+    <string name="timestamp_row_relative">Relatif</string>
+    <string name="timestamp_row_duration">Durée (ISO 8601)</string>
+    <string name="timestamp_row_calendar_difference">Différence calendaire</string>
+    <string name="timestamp_row_total_seconds">Total en secondes</string>
+    <string name="timestamp_row_total_hours">Total en heures</string>
+    <string name="timestamp_row_total_days">Total en jours</string>
+    <string name="timestamp_row_business_days">Jours ouvrés (lun-ven)</string>
+    <string name="timestamp_out_of_range">Hors limites</string>
+    <plurals name="timestamp_first_values">
+        <item quantity="one">Affichage de %1$d valeur sur %2$d.</item>
+        <item quantity="many">Affichage des %1$d premières valeurs sur %2$d.</item>
+        <item quantity="other">Affichage des %1$d premières valeurs sur %2$d.</item>
+    </plurals>
+    <string name="timestamp_diff_years">%1$d a</string>
+    <string name="timestamp_diff_months">%1$d mois</string>
+    <string name="timestamp_diff_days">%1$d j</string>
+    <string name="timestamp_diff_hours">%1$d h</string>
+    <string name="timestamp_diff_minutes">%1$d min</string>
+    <string name="timestamp_diff_seconds">%1$d s</string>
+    <string name="timestamp_relative_now">maintenant</string>
+    <plurals name="timestamp_in_years">
+        <item quantity="one">dans %1$d an</item>
+        <item quantity="many">dans %1$d d\'années</item>
+        <item quantity="other">dans %1$d ans</item>
+    </plurals>
+    <plurals name="timestamp_years_ago">
+        <item quantity="one">il y a %1$d an</item>
+        <item quantity="many">il y a %1$d d\'années</item>
+        <item quantity="other">il y a %1$d ans</item>
+    </plurals>
+    <plurals name="timestamp_in_months">
+        <item quantity="one">dans %1$d mois</item>
+        <item quantity="many">dans %1$d de mois</item>
+        <item quantity="other">dans %1$d mois</item>
+    </plurals>
+    <plurals name="timestamp_months_ago">
+        <item quantity="one">il y a %1$d mois</item>
+        <item quantity="many">il y a %1$d de mois</item>
+        <item quantity="other">il y a %1$d mois</item>
+    </plurals>
+    <plurals name="timestamp_in_weeks">
+        <item quantity="one">dans %1$d semaine</item>
+        <item quantity="many">dans %1$d de semaines</item>
+        <item quantity="other">dans %1$d semaines</item>
+    </plurals>
+    <plurals name="timestamp_weeks_ago">
+        <item quantity="one">il y a %1$d semaine</item>
+        <item quantity="many">il y a %1$d de semaines</item>
+        <item quantity="other">il y a %1$d semaines</item>
+    </plurals>
+    <plurals name="timestamp_in_days">
+        <item quantity="one">dans %1$d jour</item>
+        <item quantity="many">dans %1$d de jours</item>
+        <item quantity="other">dans %1$d jours</item>
+    </plurals>
+    <plurals name="timestamp_days_ago">
+        <item quantity="one">il y a %1$d jour</item>
+        <item quantity="many">il y a %1$d de jours</item>
+        <item quantity="other">il y a %1$d jours</item>
+    </plurals>
+    <plurals name="timestamp_in_hours">
+        <item quantity="one">dans %1$d heure</item>
+        <item quantity="many">dans %1$d d\'heures</item>
+        <item quantity="other">dans %1$d heures</item>
+    </plurals>
+    <plurals name="timestamp_hours_ago">
+        <item quantity="one">il y a %1$d heure</item>
+        <item quantity="many">il y a %1$d d\'heures</item>
+        <item quantity="other">il y a %1$d heures</item>
+    </plurals>
+    <plurals name="timestamp_in_minutes">
+        <item quantity="one">dans %1$d minute</item>
+        <item quantity="many">dans %1$d de minutes</item>
+        <item quantity="other">dans %1$d minutes</item>
+    </plurals>
+    <plurals name="timestamp_minutes_ago">
+        <item quantity="one">il y a %1$d minute</item>
+        <item quantity="many">il y a %1$d de minutes</item>
+        <item quantity="other">il y a %1$d minutes</item>
+    </plurals>
+    <plurals name="timestamp_in_seconds">
+        <item quantity="one">dans %1$d seconde</item>
+        <item quantity="many">dans %1$d de secondes</item>
+        <item quantity="other">dans %1$d secondes</item>
+    </plurals>
+    <plurals name="timestamp_seconds_ago">
+        <item quantity="one">il y a %1$d seconde</item>
+        <item quantity="many">il y a %1$d de secondes</item>
+        <item quantity="other">il y a %1$d secondes</item>
+    </plurals>
+    <string name="timestamp_enter_both_dates">Saisissez la date A et la date B.</string>
+    <string name="timestamp_enter_date_a">Saisissez la date A.</string>
+    <string name="timestamp_enter_date_b">Saisissez la date B.</string>
+    <string name="timestamp_error_unreadable">Lecture impossible. Saisissez un timestamp Unix comme 1792186953 ou une date comme 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_epoch">Lecture impossible au format « %1$s ». Saisissez un nombre.</string>
+    <string name="timestamp_error_epoch_or_hex">Lecture impossible au format « %1$s ». Saisissez un nombre ou une valeur hexadécimale en 0x.</string>
+    <string name="timestamp_error_date_a">Impossible de lire la date A. Saisissez un timestamp Unix ou une date comme 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_date_b">Impossible de lire la date B. Saisissez un timestamp Unix ou une date comme 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_duration">Impossible de lire cette durée. Utilisez le format ISO 8601, par exemple PT90M, P1DT2H ou -P1W.</string>
+    <string name="timestamp_error_result_range">Le résultat est hors limites. Utilisez une durée plus courte.</string>
+    <string name="timestamp_zone_title">Fuseau horaire</string>
+    <string name="timestamp_zone_search">Rechercher une ville ou une région</string>
+    <string name="timestamp_zone_no_match">Aucun fuseau horaire ne correspond à « %1$s ». Essayez un nom de ville comme Tokyo.</string>
+    <string name="timestamp_zone_selected">Sélectionné</string>
+</resources>

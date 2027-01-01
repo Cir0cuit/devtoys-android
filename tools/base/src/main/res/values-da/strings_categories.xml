@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_converters">Konvertering</string>
+    <string name="category_encoders_decoders">Indkodning og afkodning</string>
+    <string name="category_formatters">Formatering</string>
+    <string name="category_generators">Generatorer</string>
+    <string name="category_cryptography">Kryptografi</string>
+    <string name="category_text">Tekst</string>
+    <string name="category_network_system">Netværk og system</string>
+    <string name="category_graphics">Grafik</string>
+</resources>

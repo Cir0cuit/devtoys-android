@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hex_title">Hex एन्कोडर / डिकोडर</string>
+    <string name="hex_description">टेक्स्ट को hex बाइट में और वापस बदलें</string>
+    <string name="hex_keywords">hex, encode, hexdump, bytes, c array, हेक्स, बाइट, हेक्साडेसिमल</string>
+    <string name="hex_format">फ़ॉर्मैट</string>
+    <string name="hex_format_plain">सादा</string>
+    <string name="hex_format_spaced">स्पेस के साथ</string>
+    <string name="hex_format_colons">कोलन के साथ</string>
+    <string name="hex_format_escaped">\\x एस्केप</string>
+    <string name="hex_format_list">0x सूची</string>
+    <string name="hex_format_c_array">C ऐरे</string>
+    <string name="hex_format_kotlin">Kotlin बाइट</string>
+    <string name="hex_format_python">Python बाइट</string>
+    <string name="hex_format_dump">Hex डंप</string>
+    <string name="hex_uppercase">अपरकेस</string>
+    <string name="hex_error_not_hex">इनपुट में ऐसे कैरेक्टर हैं जो hex अंक (0-9, a-f) नहीं हैं।</string>
+    <string name="hex_error_odd_length">Hex में अंकों की संख्या सम होनी चाहिए। शुरुआत में 0 जोड़ें या एक अंक हटाएं।</string>
+    <string name="hex_error_byte_value">“%1$s” बाइट वैल्यू नहीं है।</string>
+    <string name="hex_error_dump_repeated">इस डंप में दोहराई गई लाइनें (*) छोड़ दी गई हैं। इसे hexdump -Cv से फिर से बनाएं।</string>
+    <string name="hex_error_dump_line">यह लाइन hex डंप का हिस्सा नहीं है: %1$s</string>
+</resources>

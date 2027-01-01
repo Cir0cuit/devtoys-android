@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rot13_title">ROT13 / cifrari classici</string>
+    <string name="rot13_description">ROT13, Cesare, Vigenère, XOR e altri</string>
+    <string name="rot13_keywords">rot13, cifrario, cifrare, cesare, caesar, rot47, atbash, vigenere, xor, ctf</string>
+    <string name="rot13_cipher">Cifrario</string>
+    <string name="rot13_cipher_caesar">Cesare / ROT-N</string>
+    <string name="rot13_cipher_rot18">ROT18 (lettere + cifre)</string>
+    <string name="rot13_cipher_atbash">Atbash</string>
+    <string name="rot13_cipher_vigenere">Vigenère</string>
+    <string name="rot13_cipher_xor">XOR (chiave ripetuta)</string>
+    <string name="rot13_input_text">Testo</string>
+    <string name="rot13_input_hex">Hex da decifrare</string>
+    <string name="rot13_shift">Spostamento</string>
+    <string name="rot13_show_all_shifts">Mostra tutti gli spostamenti</string>
+    <string name="rot13_key">Chiave</string>
+    <string name="rot13_encrypt">Cifra</string>
+    <string name="rot13_decrypt">Decifra</string>
+    <string name="rot13_error_key_letters">Inserisci una chiave che contenga lettere A-Z.</string>
+    <string name="rot13_error_key_empty">Inserisci una chiave per lo XOR.</string>
+    <string name="rot13_output_encrypted_hex">Cifrato (hex)</string>
+    <string name="rot13_output_decrypted">Decifrato</string>
+    <string name="rot13_output_result">Risultato</string>
+    <string name="rot13_all_shifts">Tutti gli spostamenti, prima i più simili all\'inglese</string>
+    <string name="rot13_shifts_shortened">Primi %1$,d caratteri. Se copi una riga, viene copiato tutto il testo.</string>
+</resources>

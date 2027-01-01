@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cidr_title">Calculadora CIDR</string>
+    <string name="cidr_description">Calcula l\'interval d\'adreces d\'una subxarxa</string>
+    <string name="cidr_keywords">ip, subxarxa, xarxa, màscara, subnet, netmask, vlsm, dividir, interval, rang, agregar, fusionar, wildcard</string>
+    <string name="cidr_mode_subnet">Subxarxa</string>
+    <string name="cidr_mode_split">Divideix</string>
+    <string name="cidr_mode_range">Interval</string>
+    <string name="cidr_mode_merge">Fusiona</string>
+    <string name="cidr_input">Adreça i prefix o màscara de xarxa</string>
+    <string name="cidr_network">Xarxa</string>
+    <string name="cidr_netmask">Màscara de xarxa</string>
+    <string name="cidr_wildcard">Màscara wildcard</string>
+    <string name="cidr_netmask_hex">Màscara de xarxa en hex</string>
+    <string name="cidr_netmask_binary">Màscara de xarxa en binari</string>
+    <string name="cidr_broadcast">Broadcast</string>
+    <string name="cidr_no_broadcast_link">Cap (enllaç punt a punt)</string>
+    <string name="cidr_no_broadcast_host">Cap (un sol host)</string>
+    <string name="cidr_first_host">Primer host</string>
+    <string name="cidr_last_host">Últim host</string>
+    <string name="cidr_usable_hosts">Hosts utilitzables</string>
+    <string name="cidr_first_address">Primera adreça</string>
+    <string name="cidr_last_address">Última adreça</string>
+    <string name="cidr_total_addresses">Total d\'adreces</string>
+    <string name="cidr_subnets_64">Subxarxes /64</string>
+    <string name="cidr_reverse_zone">Zona de DNS invers</string>
+    <string name="cidr_all_addresses">Totes les adreces</string>
+    <string name="cidr_tests">Adreces per comprovar, una per línia</string>
+    <string name="cidr_membership">Pertinença</string>
+    <string name="cidr_member_in">%1$s: és a %2$s</string>
+    <string name="cidr_member_none">%1$s: no és a cap interval</string>
+    <string name="cidr_member_invalid">%1$s: no és una adreça IP</string>
+    <string name="cidr_split_input">Xarxa que vols dividir</string>
+    <string name="cidr_split_by_prefix">Per prefix</string>
+    <string name="cidr_split_by_hosts">Per nombre de hosts</string>
+    <string name="cidr_split_prefix">Longitud del prefix nou</string>
+    <string name="cidr_split_hosts">Hosts per subxarxa, com ara 50, 20, 10</string>
+    <string name="cidr_subnets_label">Subxarxes</string>
+    <plurals name="cidr_subnets">
+        <item quantity="one">%1$d subxarxa</item>
+        <item quantity="many">%1$d de subxarxes</item>
+        <item quantity="other">%1$d subxarxes</item>
+    </plurals>
+    <plurals name="cidr_subnets_shown">
+        <item quantity="one">Es mostra la primera subxarxa (%1$d de %2$d).</item>
+        <item quantity="many">Es mostren les primeres %1$d subxarxes d\'un total de %2$d.</item>
+        <item quantity="other">Es mostren les primeres %1$d subxarxes d\'un total de %2$d.</item>
+    </plurals>
+    <string name="cidr_subnet_usable">utilitzables: %1$d</string>
+    <string name="cidr_subnet_needs_usable">necessaris: %1$d, utilitzables: %2$d</string>
+    <string name="cidr_share_csv">Comparteix com a CSV</string>
+    <string name="cidr_range_start">Adreça inicial</string>
+    <string name="cidr_range_end">Adreça final</string>
+    <string name="cidr_range_result">Blocs CIDR</string>
+    <string name="cidr_merge_input">Llista de CIDR, un per línia</string>
+    <string name="cidr_merge_result">Resultat de la fusió (entrada: %1$d, sortida: %2$d)</string>
+    <string name="cidr_error_empty">Introdueix una adreça i un prefix, com ara 192.168.1.0/24.</string>
+    <string name="cidr_error_address">«%1$s» no és una adreça IPv4 ni IPv6. Usa un format com 192.168.1.0/24 o 2001:db8::/32.</string>
+    <string name="cidr_error_parts">Introdueix una sola adreça i un sol prefix, com ara 192.168.1.0/24.</string>
+    <string name="cidr_error_prefix">«%1$s» no és una longitud de prefix ni una màscara de xarxa contigua com 255.255.255.0.</string>
+    <string name="cidr_error_prefix_range">La longitud del prefix ha de ser entre 0 i %1$d.</string>
+    <string name="cidr_error_invalid">L\'interval CIDR no és vàlid.</string>
+    <string name="cidr_error_line">Línia %1$d: %2$s</string>
+    <string name="cidr_error_list">No s\'ha pogut llegir la llista.</string>
+    <string name="cidr_error_new_prefix">Introdueix la longitud del prefix nou com a número, per exemple 26.</string>
+    <string name="cidr_error_new_prefix_range">El prefix nou ha de ser entre %1$d i %2$d.</string>
+    <string name="cidr_error_no_counts">Introdueix els nombres de hosts separats per comes, com ara 50, 20, 10.</string>
+    <string name="cidr_error_host_count">«%1$s» no és un nombre de hosts. Introdueix nombres enters més grans que 0.</string>
+    <plurals name="cidr_error_too_many_counts">
+        <item quantity="one">Introdueix com a màxim %1$d nombre de hosts.</item>
+        <item quantity="many">Introdueix com a màxim %1$d de nombres de hosts.</item>
+        <item quantity="other">Introdueix com a màxim %1$d nombres de hosts.</item>
+    </plurals>
+    <plurals name="cidr_error_hosts_do_not_fit">
+        <item quantity="one">%1$d host no cap en una xarxa /%2$s. Usa un prefix més curt.</item>
+        <item quantity="many">%1$d de hosts no caben en una xarxa /%2$s. Usa un prefix més curt.</item>
+        <item quantity="other">%1$d hosts no caben en una xarxa /%2$s. Usa un prefix més curt.</item>
+    </plurals>
+    <plurals name="cidr_error_no_room">
+        <item quantity="one">No hi ha prou espai: %1$d host no cap en el que queda lliure a %2$s.</item>
+        <item quantity="many">No hi ha prou espai: %1$d de hosts no caben en el que queda lliure a %2$s.</item>
+        <item quantity="other">No hi ha prou espai: %1$d hosts no caben en el que queda lliure a %2$s.</item>
+    </plurals>
+    <string name="cidr_error_split">No s\'ha pogut dividir aquesta xarxa.</string>
+    <string name="cidr_error_start">L\'adreça inicial no és una adreça IPv4 ni IPv6.</string>
+    <string name="cidr_error_end">L\'adreça final no és una adreça IPv4 ni IPv6.</string>
+    <string name="cidr_error_mixed_range">L\'adreça inicial i la final han de ser totes dues IPv4 o totes dues IPv6.</string>
+    <string name="cidr_error_reversed_range">L\'adreça inicial és posterior a la final. Intercanvia-les.</string>
+    <string name="cidr_error_convert">No s\'ha pogut convertir aquest interval.</string>
+</resources>

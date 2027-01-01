@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unicode_inspector_title">Phân tích Unicode</string>
+    <string name="unicode_inspector_description">Phân tích code point và tìm ký tự ẩn</string>
+    <string name="unicode_inspector_keywords">ascii, table, code point, invisible, zero width, bidi, homoglyph, normalize, nfc, utf-8, character, bảng mã, ký tự vô hình, chuẩn hóa</string>
+    <string name="unicode_inspector_tab_inspect">Phân tích</string>
+    <string name="unicode_inspector_tab_normalize">Chuẩn hóa</string>
+    <string name="unicode_inspector_tab_ascii">Bảng ASCII</string>
+    <plurals name="unicode_inspector_code_points">
+        <item quantity="other">%1$d code point</item>
+    </plurals>
+    <plurals name="unicode_inspector_suspicious">
+        <item quantity="other">%1$d ký tự vô hình hoặc đổi hướng chữ, được tô sáng bên dưới.</item>
+    </plurals>
+    <string name="unicode_inspector_remove">Xóa</string>
+    <string name="unicode_inspector_scripts">Hệ chữ viết: %1$s</string>
+    <string name="unicode_inspector_mixed_scripts">Nhiều hệ chữ viết trong một từ: %1$s. Các chữ trông giống nhau có thể khác nhau.</string>
+    <string name="unicode_inspector_unassigned">Chưa được gán</string>
+    <string name="unicode_inspector_unknown_category">Loại không xác định</string>
+    <string name="unicode_inspector_no_block">Không thuộc khối nào</string>
+    <plurals name="unicode_inspector_form_same">
+        <item quantity="other">%1$s, %2$d code point, giống đầu vào</item>
+    </plurals>
+    <plurals name="unicode_inspector_form_differs">
+        <item quantity="other">%1$s, %2$d code point, khác đầu vào</item>
+    </plurals>
+    <string name="unicode_inspector_ascii_dec">Dec</string>
+    <string name="unicode_inspector_ascii_hex">Hex</string>
+    <string name="unicode_inspector_ascii_oct">Oct</string>
+    <string name="unicode_inspector_ascii_binary">Nhị phân</string>
+    <string name="unicode_inspector_ascii_char">Ký tự</string>
+</resources>

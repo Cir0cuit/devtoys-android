@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_stats_title">Metin istatistikleri</string>
+    <string name="text_stats_description">Karakter, kelime, satır ve bayt sayın</string>
+    <string name="text_stats_keywords">say, sayaç, kelime sayısı, karakter sayısı, istatistik, analiz, uzunluk, grafem, count</string>
+    <string name="text_stats_chars">Karakterler (UTF-16 birimi)</string>
+    <string name="text_stats_code_points">Kod noktaları</string>
+    <string name="text_stats_graphemes">Grafemler (görünen karakterler)</string>
+    <string name="text_stats_words">Kelimeler</string>
+    <string name="text_stats_sentences">Cümleler</string>
+    <string name="text_stats_lines">Satırlar</string>
+    <plurals name="text_stats_lines_value">
+        <item quantity="one">%1$d (%2$d dolu)</item>
+        <item quantity="other">%1$d (%2$d dolu)</item>
+    </plurals>
+    <string name="text_stats_longest_line">En uzun satır</string>
+    <plurals name="text_stats_longest_line_value">
+        <item quantity="one">%1$d karakter</item>
+        <item quantity="other">%1$d karakter</item>
+    </plurals>
+    <string name="text_stats_line_endings">Satır sonları</string>
+    <string name="text_stats_line_endings_none">Yok</string>
+    <string name="text_stats_line_endings_mixed">Karışık (%1$s)</string>
+    <string name="text_stats_bytes">Baytlar</string>
+    <string name="text_stats_latin1_not_encodable">Latin-1 ile kodlanamaz</string>
+    <string name="text_stats_reading_time">Okuma süresi</string>
+    <string name="text_stats_under_one_minute">1 dakikadan az</string>
+    <plurals name="text_stats_minutes">
+        <item quantity="one">%1$d dk</item>
+        <item quantity="other">%1$d dk</item>
+    </plurals>
+    <string name="text_stats_top_words">En sık geçen kelimeler</string>
+</resources>

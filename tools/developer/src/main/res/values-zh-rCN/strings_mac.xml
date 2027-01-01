@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mac_title">MAC 地址查询</string>
+    <string name="mac_description">格式化 MAC 地址并查找厂商</string>
+    <string name="mac_keywords">oui, eui-64, arp, 厂商, 制造商, 物理地址, 网卡, 格式化</string>
+    <string name="mac_input">MAC 地址、EUI-64 IPv6 或粘贴的文本</string>
+    <string name="mac_hint">请输入 12 位十六进制数字（如 00:1A:2B:3C:4D:5E）或 EUI-64 IPv6 地址，也可粘贴 arp -a 或 ip neigh 的输出。</string>
+    <plurals name="mac_found">
+        <item quantity="other">找到 %1$d 个地址</item>
+    </plurals>
+    <plurals name="mac_found_capped">
+        <item quantity="other">找到 %1$d 个地址，仅显示前 %2$d 个。</item>
+    </plurals>
+    <string name="mac_share_title">MAC 地址</string>
+    <string name="mac_share_csv">分享为 CSV</string>
+    <string name="mac_address">MAC 地址</string>
+    <string name="mac_vendor">厂商</string>
+    <string name="mac_type">类型</string>
+    <string name="mac_administration">管理方式</string>
+    <string name="mac_administration_local">本地管理（U/L 位为 1）</string>
+    <string name="mac_administration_universal">全局管理（由厂商分配）</string>
+    <string name="mac_format_colon">冒号分隔</string>
+    <string name="mac_format_hyphen">连字符分隔</string>
+    <string name="mac_format_cisco">Cisco 点分格式</string>
+    <string name="mac_eui64">EUI-64 接口 ID</string>
+    <string name="mac_link_local">IPv6 链路本地 (SLAAC)</string>
+    <string name="mac_type_unicast">单播</string>
+    <string name="mac_type_multicast">多播</string>
+    <string name="mac_type_broadcast">广播</string>
+    <string name="mac_type_unicast_in_list">单播</string>
+    <string name="mac_type_multicast_in_list">多播</string>
+    <string name="mac_type_broadcast_in_list">广播</string>
+    <string name="mac_vendor_broadcast">无：广播地址</string>
+    <string name="mac_vendor_multicast">无：多播地址</string>
+    <string name="mac_vendor_local">无：本地管理的地址</string>
+    <string name="mac_vendor_loading">正在查找…</string>
+    <string name="mac_vendor_no_list">未导入厂商列表</string>
+    <string name="mac_vendor_unknown">不在已导入的列表中</string>
+    <string name="mac_local_note">本地管理位为 1。这通常是为保护隐私而随机生成的 MAC 地址（Android、iOS 和 Windows 的 Wi-Fi），因此没有对应的厂商。</string>
+    <string name="mac_vendor_list">厂商列表</string>
+    <string name="mac_vendor_list_loading">正在加载厂商列表…</string>
+    <plurals name="mac_vendor_list_imported">
+        <item quantity="other">%1$,d 个厂商前缀，导入于 %2$s。</item>
+    </plurals>
+    <string name="mac_vendor_list_none">厂商名称来自 IEEE 公开的 OUI 列表，DevToys 未内置该列表。点按“下载”在浏览器中打开 oui.txt，用浏览器的下载选项保存，然后在此处导入。文件只保留在此设备上。</string>
+    <string name="mac_replace">替换</string>
+    <string name="mac_remove">移除</string>
+    <string name="mac_download">下载</string>
+    <string name="mac_import">导入</string>
+    <string name="mac_error_not_oui">这似乎不是 IEEE 的 oui.txt。请从 IEEE 下载 oui.txt 并导入该文件。</string>
+    <string name="mac_error_read">无法读取文件。</string>
+</resources>

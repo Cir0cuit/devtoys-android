@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_tools">Інструменти</string>
+    <string name="tab_favorites">Вибране</string>
+    <string name="tab_settings">Налаштування</string>
+    <string name="tools_search">Пошук інструмента (усього %1$d)</string>
+    <string name="tools_search_clear">Очистити пошук</string>
+    <string name="tools_search_empty">За запитом «%1$s» інструментів не знайдено. Спробуйте коротше слово.</string>
+    <string name="tools_recent">Нещодавні</string>
+    <string name="tools_favorite">У вибраному</string>
+    <string name="favorites_empty">У вибраному ще нічого немає</string>
+    <string name="favorites_empty_note">Відкрийте інструмент і торкніться зірочки або утримуйте його у списку.</string>
+    <string name="share_no_tool">Жоден інструмент не може це відкрити</string>
+    <string name="share_open_failed">Не вдалося відкрити файл: %1$s</string>
+    <string name="share_open_image">Відкрити зображення в інструменті</string>
+    <string name="share_open_text">Відкрити текст в інструменті</string>
+    <string name="share_open_file">Відкрити «%1$s» в інструменті</string>
+    <string name="settings_language">Мова</string>
+    <string name="settings_language_system">Мова системи</string>
+    <string name="settings_appearance">Вигляд</string>
+    <string name="settings_theme">Тема</string>
+    <string name="settings_theme_system">Системна</string>
+    <string name="settings_theme_light">Світла</string>
+    <string name="settings_theme_dark">Темна</string>
+    <string name="settings_accent">Акцентний колір</string>
+    <string name="settings_amoled">Чорний для AMOLED</string>
+    <string name="settings_amoled_note">Повністю чорне тло в темній темі</string>
+    <string name="settings_amoled_unavailable">Доступно в темній темі</string>
+    <string name="settings_display">Екран</string>
+    <string name="settings_hide_status_bar">Приховати рядок стану</string>
+    <string name="settings_accessibility">Доступність</string>
+    <string name="settings_high_contrast">Високий контраст</string>
+    <string name="settings_high_contrast_note">Контрастніші текст і контури</string>
+    <string name="settings_about">Про застосунок</string>
+    <string name="settings_report">Повідомити про помилку або запропонувати функцію</string>
+    <string name="settings_source">Вихідний код</string>
+    <string name="settings_libraries">Ліцензії відкритого коду</string>
+    <string name="settings_license">Ліцензія (Apache 2.0)</string>
+    <string name="settings_privacy">Політика конфіденційності</string>
+    <string name="settings_version">Версія %1$s</string>
+</resources>

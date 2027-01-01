@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_field">Cor</string>
+    <string name="color_paste">Colar em «%1$s»</string>
+    <string name="color_paste_none">A área de transferência não contém nenhuma cor. Copie um código hexadecimal, rgb(), hsl() ou um nome de cor.</string>
+    <string name="color_error_invalid">Não é uma cor. Use #RRGGBB, rgb(), hsl(), hsv(), lab(), oklch() ou um nome de cor CSS.</string>
+    <string name="color_red">Vermelho</string>
+    <string name="color_green">Verde</string>
+    <string name="color_blue">Azul</string>
+    <string name="color_alpha">Alfa</string>
+    <string name="color_channel_value">Valor de «%1$s»</string>
+    <string name="color_image_remove">Remover imagem</string>
+    <string name="color_image_open_failed">Não foi possível abrir a imagem. Escolha uma imagem JPEG, PNG ou WebP.</string>
+    <string name="color_swatch_light_vibrant">Vibrante claro</string>
+    <string name="color_swatch_vibrant">Vibrante</string>
+    <string name="color_swatch_dark_vibrant">Vibrante escuro</string>
+    <string name="color_swatch_light_muted">Suave claro</string>
+    <string name="color_swatch_muted">Suave</string>
+    <string name="color_swatch_dark_muted">Suave escuro</string>
+</resources>

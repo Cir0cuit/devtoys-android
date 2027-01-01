@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="regex_title">Тестер regex</string>
+    <string name="regex_description">Перевірка, заміна й поділ тексту за regex</string>
+    <string name="regex_keywords">регулярний вираз, регулярка, регекс, regexp, тест, заміна, замінити, розділити, шаблон</string>
+    <string name="regex_pattern">Шаблон</string>
+    <string name="regex_engine_note">Рушій regex із Java. Lookbehind і посесивні квантифікатори працюють інакше, ніж у JS та PCRE.</string>
+    <string name="regex_copy_as">Копіювати як</string>
+    <string name="regex_sample_text">Текст для перевірки</string>
+    <string name="regex_replacement">Замінити на ($1, ${name}, \\$)</string>
+    <string name="regex_flag_ignore_case">Без урахування регістру</string>
+    <string name="regex_flag_multiline">Багаторядковий</string>
+    <string name="regex_flag_dot_all">Крапка = усе</string>
+    <string name="regex_flag_comments">Коментарі</string>
+    <string name="regex_flag_literal">Буквально</string>
+    <string name="regex_flag_unix_lines">Рядки Unix</string>
+    <string name="regex_mode_match">Знайти</string>
+    <string name="regex_mode_replace">Замінити</string>
+    <string name="regex_mode_split">Розділити</string>
+    <string name="regex_matches">Збіги</string>
+    <string name="regex_result">Результат</string>
+    <string name="regex_parts">Частини</string>
+    <string name="regex_highlighted">З підсвічуванням</string>
+    <string name="regex_no_matches">Немає збігів</string>
+    <string name="regex_match_line">Збіг %1$d (%2$d–%3$d): %4$s</string>
+    <string name="regex_group_line">Група %1$s (%2$d–%3$d): %4$s</string>
+    <string name="regex_group_line_null">Група %1$s: null</string>
+    <plurals name="regex_matches_truncated">
+        <item quantity="one">… (обрізано після %1$d збігу)</item>
+        <item quantity="few">… (обрізано після %1$d збігів)</item>
+        <item quantity="many">… (обрізано після %1$d збігів)</item>
+        <item quantity="other">… (обрізано після %1$d збігу)</item>
+    </plurals>
+    <plurals name="regex_parts_truncated">
+        <item quantity="one">… (обрізано після %1$d частини)</item>
+        <item quantity="few">… (обрізано після %1$d частин)</item>
+        <item quantity="many">… (обрізано після %1$d частин)</item>
+        <item quantity="other">… (обрізано після %1$d частини)</item>
+    </plurals>
+    <string name="regex_error">Помилка: %1$s</string>
+    <string name="regex_error_group">Помилка: %1$s. Для груп шаблону використовуйте $1–$n, а для звичайного знака долара — \\$.</string>
+    <string name="regex_slow">Пошук збігів ще триває. Можливо, шаблон спричиняє забагато повернень (backtracking); спростіть вкладені повторення, як-от (a+)+.</string>
+    <plurals name="regex_too_many_running">
+        <item quantity="one">%1$d попередній шаблон ще виконується, і зупинити його неможливо. Закрийте застосунок у списку нещодавніх і відкрийте його знову.</item>
+        <item quantity="few">%1$d попередні шаблони ще виконуються, і зупинити їх неможливо. Закрийте застосунок у списку нещодавніх і відкрийте його знову.</item>
+        <item quantity="many">%1$d попередніх шаблонів ще виконуються, і зупинити їх неможливо. Закрийте застосунок у списку нещодавніх і відкрийте його знову.</item>
+        <item quantity="other">%1$d попереднього шаблону ще виконуються, і зупинити їх неможливо. Закрийте застосунок у списку нещодавніх і відкрийте його знову.</item>
+    </plurals>
+</resources>

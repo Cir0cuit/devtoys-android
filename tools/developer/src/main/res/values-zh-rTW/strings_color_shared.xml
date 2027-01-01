@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_field">顏色</string>
+    <string name="color_paste">貼上「%1$s」</string>
+    <string name="color_paste_none">剪貼簿中沒有顏色。請複製十六進位色碼、rgb()、hsl() 或顏色名稱。</string>
+    <string name="color_error_invalid">不是顏色。請使用 #RRGGBB、rgb()、hsl()、hsv()、lab()、oklch() 或 CSS 顏色名稱。</string>
+    <string name="color_red">紅</string>
+    <string name="color_green">綠</string>
+    <string name="color_blue">藍</string>
+    <string name="color_alpha">Alpha</string>
+    <string name="color_channel_value">「%1$s」的值</string>
+    <string name="color_image_remove">移除圖片</string>
+    <string name="color_image_open_failed">無法開啟圖片。請選擇 JPEG、PNG 或 WebP 圖片。</string>
+    <string name="color_swatch_light_vibrant">淺色鮮豔</string>
+    <string name="color_swatch_vibrant">鮮豔</string>
+    <string name="color_swatch_dark_vibrant">深色鮮豔</string>
+    <string name="color_swatch_light_muted">淺色柔和</string>
+    <string name="color_swatch_muted">柔和</string>
+    <string name="color_swatch_dark_muted">深色柔和</string>
+</resources>

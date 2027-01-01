@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="x509_title">X.509 証明書デコード</string>
+    <string name="x509_description">PEM、DER、PKCS#7 証明書の内容を検査</string>
+    <string name="x509_keywords">x509, certificate, pem, der, crt, cer, p7b, ssl, tls, pin, サーバー証明書, 有効期限, フィンガープリント, 発行者</string>
+    <string name="x509_input">PEM または Base64 の証明書</string>
+    <string name="x509_empty">証明書を貼り付けるか、.pem、.crt、.cer、.p7b ファイルを開くと、内容が項目ごとに表示されます。</string>
+    <string name="x509_error_input">証明書を読み取れませんでした。PEM ブロック全体、またはその Base64 本体を貼り付けてください。</string>
+    <string name="x509_error_file">このファイルから証明書を読み取れませんでした。.pem、.crt、.cer、.p7b ファイルを選択してください。</string>
+    <plurals name="x509_unreadable">
+        <item quantity="other">%1$d 件の証明書ブロックを読み取れなかったため、表示していません。</item>
+    </plurals>
+    <string name="x509_certificate">証明書</string>
+    <string name="x509_certificate_of">証明書 %1$d / %2$d</string>
+    <string name="x509_copy_fields">すべての項目をコピー</string>
+    <string name="x509_share_fields">項目を共有</string>
+    <string name="x509_more_actions">その他の操作</string>
+    <string name="x509_copy_base64">Base64 本体をコピー</string>
+    <string name="x509_save_pem">PEM として保存</string>
+    <string name="x509_save_der">DER として保存 (.crt)</string>
+    <string name="x509_show_more">さらに表示 (残り %1$d 件)</string>
+    <string name="x509_field_subject">サブジェクト</string>
+    <string name="x509_field_san">サブジェクト代替名</string>
+    <string name="x509_field_issuer">発行者</string>
+    <string name="x509_field_status">状態</string>
+    <string name="x509_field_valid_from">有効期間の開始</string>
+    <string name="x509_field_valid_to">有効期間の終了</string>
+    <string name="x509_field_public_key">公開鍵</string>
+    <string name="x509_field_key_usage">鍵用途</string>
+    <string name="x509_field_extended_key_usage">拡張鍵用途</string>
+    <string name="x509_field_basic_constraints">基本制約</string>
+    <string name="x509_field_serial">シリアル番号</string>
+    <string name="x509_field_signature_algorithm">署名アルゴリズム</string>
+    <string name="x509_field_version">バージョン</string>
+    <string name="x509_field_sha256">SHA-256 フィンガープリント</string>
+    <string name="x509_field_sha1">SHA-1 フィンガープリント</string>
+    <string name="x509_field_pin">公開鍵ピン (SHA-256)</string>
+    <string name="x509_field_subject_key_id">サブジェクト鍵識別子</string>
+    <string name="x509_field_authority_key_id">認証局鍵識別子</string>
+    <string name="x509_copied_field">%1$s: %2$s</string>
+    <string name="x509_status_expired">期限切れ</string>
+    <string name="x509_status_not_yet">まだ有効ではありません</string>
+    <plurals name="x509_status_valid">
+        <item quantity="other">有効 (期限まで %1$d 日)</item>
+    </plurals>
+    <plurals name="x509_key_bits">
+        <item quantity="other">%1$s %2$d ビット</item>
+    </plurals>
+    <string name="x509_san_binary">(バイナリ)</string>
+    <string name="x509_not_ca">CA ではありません</string>
+    <string name="x509_ca_unlimited">CA (パス長の制限なし)</string>
+    <string name="x509_ca_path_length">CA (パス長 %1$d)</string>
+</resources>

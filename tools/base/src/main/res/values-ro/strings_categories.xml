@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_converters">Convertoare</string>
+    <string name="category_encoders_decoders">Codificare și decodificare</string>
+    <string name="category_formatters">Formatare</string>
+    <string name="category_generators">Generatoare</string>
+    <string name="category_cryptography">Criptografie</string>
+    <string name="category_text">Text</string>
+    <string name="category_network_system">Rețea și sistem</string>
+    <string name="category_graphics">Grafică</string>
+</resources>

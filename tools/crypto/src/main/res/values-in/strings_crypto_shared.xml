@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crypto_encoding_text">Teks</string>
+    <string name="crypto_show_named">Tampilkan “%1$s”</string>
+    <string name="crypto_hide_named">Sembunyikan “%1$s”</string>
+    <string name="crypto_matches">Cocok</string>
+    <string name="crypto_error_input_hex">Input bukan hex yang valid. Gunakan pasangan karakter 0-9 dan a-f.</string>
+    <string name="crypto_error_key_hex">Kunci bukan hex yang valid. Gunakan pasangan karakter 0-9 dan a-f.</string>
+    <string name="crypto_error_message_hex">Pesan bukan hex yang valid. Gunakan pasangan karakter 0-9 dan a-f.</string>
+    <string name="crypto_error_input_base64">Input bukan Base64 yang valid. Periksa apakah ada karakter yang kurang atau berlebih.</string>
+    <string name="crypto_error_key_base64">Kunci bukan Base64 yang valid. Periksa apakah ada karakter yang kurang atau berlebih.</string>
+    <string name="crypto_error_message_base64">Pesan bukan Base64 yang valid. Periksa apakah ada karakter yang kurang atau berlebih.</string>
+</resources>

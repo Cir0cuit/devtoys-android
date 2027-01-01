@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_replace_title">ढूंढें और बदलें</string>
+    <string name="find_replace_description">टेक्स्ट या regex मैच को बदलें</string>
+    <string name="find_replace_keywords">find, replace, search, regex, substitute, sed, खोजें, रिप्लेस, रेगेक्स</string>
+    <string name="find_replace_find">ढूंढें</string>
+    <string name="find_replace_with">इससे बदलें</string>
+    <string name="find_replace_with_syntax">इससे बदलें (%1$s)</string>
+    <string name="find_replace_whole_word">पूरा शब्द</string>
+    <string name="find_replace_multiline">हर लाइन पर ^$</string>
+    <string name="find_replace_dot_all">. में नई लाइन भी</string>
+    <string name="find_replace_result">नतीजा</string>
+    <plurals name="find_replace_count">
+        <item quantity="one">%1$d मैच बदला गया</item>
+        <item quantity="other">%1$d मैच बदले गए</item>
+    </plurals>
+    <string name="find_replace_share_result">नतीजा शेयर करें</string>
+    <string name="find_replace_copy_result">नतीजा कॉपी करें</string>
+    <string name="find_replace_error_pattern">अमान्य पैटर्न: %1$s। विशेष कैरेक्टर को \\ से एस्केप करें या “Regex” बंद करें।</string>
+    <string name="find_replace_error_pattern_at">अमान्य पैटर्न: %1$s, पोज़िशन %2$d के पास। विशेष कैरेक्टर को \\ से एस्केप करें या “Regex” बंद करें।</string>
+    <string name="find_replace_error_replacement">नया टेक्स्ट अमान्य है: %1$s। $ को कैरेक्टर के रूप में लिखने के लिए %2$s और \\ के लिए %3$s लिखें।</string>
+    <string name="find_replace_error_group">नया टेक्स्ट अमान्य है: %1$s। ऐसा ग्रुप नंबर इस्तेमाल करें जो पैटर्न में मौजूद हो।</string>
+</resources>

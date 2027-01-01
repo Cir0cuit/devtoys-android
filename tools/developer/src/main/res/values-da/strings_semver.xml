@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="semver_title">Semver-sammenligning</string>
+    <string name="semver_description">Sammenlign og sortér versioner, kontrollér intervaller</string>
+    <string name="semver_keywords">semver, version, compare, sort, range, npm, cargo, caret, tilde, dependency, sammenligne, sortere, interval, afhængighed</string>
+    <string name="semver_mode_compare">Sammenlign</string>
+    <string name="semver_mode_sort">Sortér</string>
+    <string name="semver_mode_range">Interval</string>
+    <string name="semver_version_a">Version A</string>
+    <string name="semver_version_b">Version B</string>
+    <string name="semver_error_a">Version A er ikke SemVer. Brug MAJOR.MINOR.PATCH, f.eks. 1.2.3 eller 1.2.3-rc.1.</string>
+    <string name="semver_error_b">Version B er ikke SemVer. Brug MAJOR.MINOR.PATCH, f.eks. 1.2.3 eller 1.2.3-rc.1.</string>
+    <string name="semver_result">Resultat</string>
+    <string name="semver_decided_by">Afgjort af</string>
+    <string name="semver_why_major">Major %1$s</string>
+    <string name="semver_why_minor">Minor %1$s</string>
+    <string name="semver_why_patch">Patch %1$s</string>
+    <string name="semver_why_pre_release">En præudgivelse kommer før sin udgivelse</string>
+    <string name="semver_why_longer">Den længste præudgivelse vinder, når de fælles identifikatorer er ens</string>
+    <string name="semver_why_identifier">Præudgivelsens identifikator %1$d: %2$s</string>
+    <string name="semver_why_identifier_mixed">Præudgivelsens identifikator %1$d: %2$s (tal kommer før tekst)</string>
+    <string name="semver_why_build">Samme rangorden; build-metadata ignoreres</string>
+    <string name="semver_why_identical">Identiske</string>
+    <string name="semver_list">Versioner, én pr. linje</string>
+    <string name="semver_ascending">Stigende</string>
+    <string name="semver_descending">Faldende</string>
+    <string name="semver_sorted">Sorteret</string>
+    <plurals name="semver_skipped">
+        <item quantity="one">Sprang %1$d linje over, der ikke er SemVer: %2$s</item>
+        <item quantity="other">Sprang %1$d linjer over, der ikke er SemVer: %2$s</item>
+    </plurals>
+    <string name="semver_range">Interval, f.eks. ^1.2.3 || &gt;=2.0 &lt;3</string>
+    <string name="semver_requirement">Krav, f.eks. &gt;=1.2, &lt;1.5</string>
+    <string name="semver_range_means">Intervallet betyder</string>
+    <string name="semver_highest">Højeste match</string>
+    <string name="semver_none">Intet</string>
+    <plurals name="semver_shown">
+        <item quantity="one">Viser de første %1$d af %2$d version. Det højeste match er fundet blandt dem alle.</item>
+        <item quantity="other">Viser de første %1$d af %2$d versioner. Det højeste match er fundet blandt dem alle.</item>
+    </plurals>
+    <string name="semver_satisfies">Opfylder intervallet</string>
+    <string name="semver_fails">Opfylder ikke %1$s</string>
+    <string name="semver_fails_range">Opfylder ikke intervallet</string>
+    <string name="semver_fails_pre_release">Præudgivelse udelukket: Intervallet nævner ingen præudgivelse af %1$s</string>
+    <string name="semver_invalid">Ikke SemVer. Brug MAJOR.MINOR.PATCH.</string>
+    <string name="semver_error_version">“%1$s” kan ikke læses som en version.</string>
+    <string name="semver_error_number">Tallet %1$s er for stort.</string>
+    <string name="semver_error_range">Intervallet kan ikke læses.</string>
+    <string name="semver_range_forms">Brug former som ^1.2.3, ~1.2, 1.x eller &gt;=1.0 &lt;2.0.</string>
+</resources>

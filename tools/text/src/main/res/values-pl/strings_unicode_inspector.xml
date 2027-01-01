@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unicode_inspector_title">Inspektor Unicode</string>
+    <string name="unicode_inspector_description">Punkty kodowe i wykrywanie ukrytych znaków</string>
+    <string name="unicode_inspector_keywords">ascii, tablica, code point, niewidoczne, zerowa szerokość, zero width, bidi, homoglif, normalizacja, nfc, utf-8, znak</string>
+    <string name="unicode_inspector_tab_inspect">Sprawdź</string>
+    <string name="unicode_inspector_tab_normalize">Normalizuj</string>
+    <string name="unicode_inspector_tab_ascii">Tablica ASCII</string>
+    <plurals name="unicode_inspector_code_points">
+        <item quantity="one">%1$d punkt kodowy</item>
+        <item quantity="few">%1$d punkty kodowe</item>
+        <item quantity="many">%1$d punktów kodowych</item>
+        <item quantity="other">%1$d punktu kodowego</item>
+    </plurals>
+    <plurals name="unicode_inspector_suspicious">
+        <item quantity="one">%1$d znak niewidoczny lub zmieniający kierunek tekstu, wyróżniony poniżej.</item>
+        <item quantity="few">%1$d znaki niewidoczne lub zmieniające kierunek tekstu, wyróżnione poniżej.</item>
+        <item quantity="many">%1$d znaków niewidocznych lub zmieniających kierunek tekstu, wyróżnionych poniżej.</item>
+        <item quantity="other">%1$d znaku niewidocznego lub zmieniającego kierunek tekstu, wyróżnionego poniżej.</item>
+    </plurals>
+    <string name="unicode_inspector_remove">Usuń</string>
+    <string name="unicode_inspector_scripts">Systemy pisma: %1$s</string>
+    <string name="unicode_inspector_mixed_scripts">Różne systemy pisma w jednym słowie: %1$s. Podobnie wyglądające litery mogą być różnymi znakami.</string>
+    <string name="unicode_inspector_unassigned">Nieprzypisany</string>
+    <string name="unicode_inspector_unknown_category">Nieznana kategoria</string>
+    <string name="unicode_inspector_no_block">Brak bloku</string>
+    <plurals name="unicode_inspector_form_same">
+        <item quantity="one">%1$s, %2$d punkt kodowy, tak samo jak na wejściu</item>
+        <item quantity="few">%1$s, %2$d punkty kodowe, tak samo jak na wejściu</item>
+        <item quantity="many">%1$s, %2$d punktów kodowych, tak samo jak na wejściu</item>
+        <item quantity="other">%1$s, %2$d punktu kodowego, tak samo jak na wejściu</item>
+    </plurals>
+    <plurals name="unicode_inspector_form_differs">
+        <item quantity="one">%1$s, %2$d punkt kodowy, inaczej niż na wejściu</item>
+        <item quantity="few">%1$s, %2$d punkty kodowe, inaczej niż na wejściu</item>
+        <item quantity="many">%1$s, %2$d punktów kodowych, inaczej niż na wejściu</item>
+        <item quantity="other">%1$s, %2$d punktu kodowego, inaczej niż na wejściu</item>
+    </plurals>
+    <string name="unicode_inspector_ascii_dec">Dec</string>
+    <string name="unicode_inspector_ascii_hex">Hex</string>
+    <string name="unicode_inspector_ascii_oct">Oct</string>
+    <string name="unicode_inspector_ascii_binary">Binarnie</string>
+    <string name="unicode_inspector_ascii_char">Znak</string>
+</resources>

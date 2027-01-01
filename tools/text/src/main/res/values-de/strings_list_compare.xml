@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="list_compare_title">Listenvergleich</string>
+    <string name="list_compare_description">Gemeinsame und unterschiedliche Zeilen finden</string>
+    <string name="list_compare_keywords">liste, vergleichen, compare, menge, schnittmenge, vereinigung, differenz, fehlend, zeilen, gemeinsam</string>
+    <string name="list_compare_list_a">Liste A</string>
+    <string name="list_compare_list_b">Liste B</string>
+    <string name="list_compare_result">Ergebnis</string>
+    <string name="list_compare_list_a_header">Liste A, ein Eintrag pro Zeile</string>
+    <string name="list_compare_list_b_header">Liste B, ein Eintrag pro Zeile</string>
+    <string name="list_compare_trim">Ränder kürzen</string>
+    <string name="list_compare_skip_empty">Leere auslassen</string>
+    <string name="list_compare_show">Anzeigen</string>
+    <string name="list_compare_set_both">In beiden</string>
+    <string name="list_compare_set_only_a">Nur in A</string>
+    <string name="list_compare_set_only_b">Nur in B</string>
+    <string name="list_compare_set_union">In A oder B (Vereinigung)</string>
+    <string name="list_compare_set_either_not_both">In genau einer</string>
+    <string name="list_compare_set_with_count">%1$s (%2$d)</string>
+    <plurals name="list_compare_items">
+        <item quantity="one">%1$d Eintrag</item>
+        <item quantity="other">%1$d Einträge</item>
+    </plurals>
+</resources>

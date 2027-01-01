@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="csv_viewer_title">Xem &amp; chuyển đổi CSV</string>
+    <string name="csv_viewer_description">Xem CSV hoặc JSON dạng bảng và chuyển đổi</string>
+    <string name="csv_viewer_keywords">tsv, table, viewer, html, markdown, json, sql, bảng, bảng tính, trình xem, excel</string>
+    <string name="csv_viewer_input">Đầu vào CSV, TSV hoặc JSON</string>
+    <string name="csv_viewer_delimiter">Ký tự phân cách</string>
+    <string name="csv_viewer_delimiter_auto">Tự động</string>
+    <string name="csv_viewer_delimiter_comma">Dấu phẩy</string>
+    <string name="csv_viewer_delimiter_semicolon">Dấu chấm phẩy</string>
+    <string name="csv_viewer_delimiter_tab">Tab</string>
+    <string name="csv_viewer_delimiter_pipe">Dấu |</string>
+    <string name="csv_viewer_delimiter_auto_comma">Tự động: dấu phẩy</string>
+    <string name="csv_viewer_delimiter_auto_semicolon">Tự động: dấu chấm phẩy</string>
+    <string name="csv_viewer_delimiter_auto_tab">Tự động: tab</string>
+    <string name="csv_viewer_delimiter_auto_pipe">Tự động: dấu |</string>
+    <string name="csv_viewer_delimiter_auto_other">Tự động: %1$s</string>
+    <string name="csv_viewer_header">Dòng tiêu đề</string>
+    <string name="csv_viewer_export_as">Xuất thành</string>
+    <string name="csv_viewer_infer_types">Nhận dạng số, boolean và null</string>
+    <string name="csv_viewer_table_name">Tên bảng</string>
+    <string name="csv_viewer_empty_as_null">Ô trống là NULL</string>
+    <string name="csv_viewer_save_file">Lưu tệp %1$s</string>
+    <string name="csv_viewer_export_failed">Không thể tạo bản xuất %1$s.</string>
+    <plurals name="csv_viewer_data_rows">
+        <item quantity="other">%1$,d hàng dữ liệu</item>
+    </plurals>
+    <plurals name="csv_viewer_columns">
+        <item quantity="other">%1$,d cột</item>
+    </plurals>
+    <string name="csv_viewer_size">%1$s, %2$s.</string>
+    <string name="csv_viewer_size_json">%1$s, %2$s, đọc dưới dạng JSON.</string>
+    <string name="csv_viewer_size_first_rows">%1$s, %2$s, đang hiện %3$,d hàng đầu tiên.</string>
+    <string name="csv_viewer_size_first_rows_json">%1$s, %2$s, đang hiện %3$,d hàng đầu tiên, đọc dưới dạng JSON.</string>
+    <string name="csv_viewer_size_first_columns">%1$s, %2$s, đang hiện %3$d cột đầu tiên.</string>
+    <string name="csv_viewer_size_first_columns_json">%1$s, %2$s, đang hiện %3$d cột đầu tiên, đọc dưới dạng JSON.</string>
+    <string name="csv_viewer_size_first_both">%1$s, %2$s, đang hiện %3$,d hàng và %4$d cột đầu tiên.</string>
+    <string name="csv_viewer_size_first_both_json">%1$s, %2$s, đang hiện %3$,d hàng và %4$d cột đầu tiên, đọc dưới dạng JSON.</string>
+    <string name="csv_viewer_tap_hint">Nhấn vào một ô để xem toàn bộ nội dung.</string>
+    <string name="csv_viewer_empty">Nhập CSV hoặc một mảng đối tượng JSON để xem dưới dạng bảng.</string>
+    <string name="csv_viewer_column">Cột %1$d</string>
+    <string name="csv_viewer_open_cell">Hiện toàn bộ ô</string>
+    <string name="csv_viewer_cell_empty">(trống)</string>
+    <string name="csv_viewer_notice_unclosed_quote">Dấu nháy mở ở dòng %1$d không được đóng, nên mọi thứ sau đó thuộc về một ô.</string>
+    <string name="csv_viewer_error_json">Không thể đọc đầu vào dưới dạng JSON. %1$s Dùng một mảng đối tượng hoặc văn bản CSV.</string>
+    <string name="csv_viewer_error_too_many_cells">JSON này cần một bảng gồm %1$s và %2$s, quá lớn. Có thể mỗi đối tượng trong đó dùng các key khác nhau.</string>
+    <plurals name="csv_viewer_needed_rows">
+        <item quantity="other">%1$,d hàng</item>
+    </plurals>
+    <plurals name="csv_viewer_needed_columns">
+        <item quantity="other">%1$,d cột</item>
+    </plurals>
+</resources>

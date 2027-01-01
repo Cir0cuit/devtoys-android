@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="data_json_input">JSON-input</string>
+    <plurals name="data_indent_spaces">
+        <item quantity="one">%1$d mellemrum</item>
+        <item quantity="other">%1$d mellemrum</item>
+    </plurals>
+    <string name="data_minify">Minificér</string>
+    <string name="data_error_parse">Inputtet kunne ikke parses. %1$s</string>
+    <string name="data_error_position">Linje %1$d, kolonne %2$d: %3$s</string>
+    <string name="data_error_too_deep">Dokumentet har for mange indlejrede niveauer.</string>
+    <string name="data_error_out_of_memory">Resultatet er for stort til enhedens hukommelse.</string>
+</resources>

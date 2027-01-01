@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_replace_title">Zoeken en vervangen</string>
+    <string name="find_replace_description">Tekst of regex-matches vervangen</string>
+    <string name="find_replace_keywords">find, replace, search, regex, reguliere expressie, substitute, sed, zoekterm, patroon, wijzigen</string>
+    <string name="find_replace_find">Zoeken</string>
+    <string name="find_replace_with">Vervangen door</string>
+    <string name="find_replace_with_syntax">Vervangen door (%1$s)</string>
+    <string name="find_replace_whole_word">Heel woord</string>
+    <string name="find_replace_multiline">^$ per regel</string>
+    <string name="find_replace_dot_all">. ook voor regeleinde</string>
+    <string name="find_replace_result">Resultaat</string>
+    <plurals name="find_replace_count">
+        <item quantity="one">%1$d match vervangen</item>
+        <item quantity="other">%1$d matches vervangen</item>
+    </plurals>
+    <string name="find_replace_share_result">Resultaat delen</string>
+    <string name="find_replace_copy_result">Resultaat kopiëren</string>
+    <string name="find_replace_error_pattern">Ongeldig patroon: %1$s. Escape speciale tekens met \\ of zet “Regex” uit.</string>
+    <string name="find_replace_error_pattern_at">Ongeldig patroon: %1$s rond positie %2$d. Escape speciale tekens met \\ of zet “Regex” uit.</string>
+    <string name="find_replace_error_replacement">Ongeldige vervanging: %1$s. Schrijf een letterlijke $ als %2$s en een letterlijke \\ als %3$s.</string>
+    <string name="find_replace_error_group">Ongeldige vervanging: %1$s. Gebruik een groepsnummer dat in het patroon voorkomt.</string>
+</resources>

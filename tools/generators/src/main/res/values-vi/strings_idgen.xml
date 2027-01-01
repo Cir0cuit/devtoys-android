@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idgen_title">Tạo ID &amp; token</string>
+    <string name="idgen_description">ULID, NanoID, Snowflake, KSUID, token</string>
+    <string name="idgen_keywords">ulid, nanoid, snowflake, ksuid, objectid, secret, api key, inspect, decode, mã định danh, ngẫu nhiên, phân tích</string>
+    <string name="idgen_tab_inspect">Phân tích</string>
+    <string name="idgen_field_id">ID</string>
+    <string name="idgen_type">Loại</string>
+    <string name="idgen_kind_token">Token ngẫu nhiên</string>
+    <string name="idgen_alphabet">Bảng ký tự</string>
+    <string name="idgen_alphabet_url">URL-safe</string>
+    <string name="idgen_alphabet_alphanumeric">Chữ và số</string>
+    <string name="idgen_hex">Hex</string>
+    <string name="idgen_alphabet_numbers">Chữ số</string>
+    <string name="idgen_alphabet_custom">Tùy chỉnh</string>
+    <string name="idgen_custom_alphabet">Bảng ký tự tùy chỉnh</string>
+    <string name="idgen_error_alphabet">Bảng ký tự tùy chỉnh cần ít nhất 2 ký tự khác nhau. Không tính dấu cách và emoji.</string>
+    <string name="idgen_size">Độ dài</string>
+    <string name="idgen_epoch">Epoch</string>
+    <string name="idgen_machine_id">ID máy (0–1023)</string>
+    <string name="idgen_error_machine">ID máy phải là số nguyên từ 0 đến 1023.</string>
+    <string name="idgen_bytes">Số byte</string>
+    <string name="idgen_encoding">Encoding</string>
+    <string name="idgen_prefix">Tiền tố, VD: sk_live_</string>
+    <plurals name="idgen_entropy">
+        <item quantity="other">%1$d bit entropy.</item>
+    </plurals>
+    <plurals name="idgen_collision">
+        <item quantity="other">Xác suất trùng 1%% sau khoảng %1$s ID.</item>
+    </plurals>
+    <string name="idgen_million">%1$.1f triệu</string>
+    <string name="idgen_billion">%1$.1f tỷ</string>
+    <string name="idgen_trillion">%1$.1f nghìn tỷ</string>
+</resources>

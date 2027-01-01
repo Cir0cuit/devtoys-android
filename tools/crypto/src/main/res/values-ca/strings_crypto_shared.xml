@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crypto_encoding_text">Text</string>
+    <string name="crypto_show_named">Mostra «%1$s»</string>
+    <string name="crypto_hide_named">Amaga «%1$s»</string>
+    <string name="crypto_matches">Coincideix</string>
+    <string name="crypto_error_input_hex">L\'entrada no és hexadecimal vàlid. Usa parells de 0-9 i a-f.</string>
+    <string name="crypto_error_key_hex">La clau no és hexadecimal vàlid. Usa parells de 0-9 i a-f.</string>
+    <string name="crypto_error_message_hex">El missatge no és hexadecimal vàlid. Usa parells de 0-9 i a-f.</string>
+    <string name="crypto_error_input_base64">L\'entrada no és Base64 vàlid. Comprova que no hi faltin ni hi sobrin caràcters.</string>
+    <string name="crypto_error_key_base64">La clau no és Base64 vàlid. Comprova que no hi faltin ni hi sobrin caràcters.</string>
+    <string name="crypto_error_message_base64">El missatge no és Base64 vàlid. Comprova que no hi faltin ni hi sobrin caràcters.</string>
+</resources>

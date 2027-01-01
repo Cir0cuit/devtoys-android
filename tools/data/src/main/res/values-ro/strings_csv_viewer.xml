@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="csv_viewer_title">Vizualizator și convertor CSV</string>
+    <string name="csv_viewer_description">Afișează CSV sau JSON ca tabel și convertește-l</string>
+    <string name="csv_viewer_keywords">tsv, tabel, table, vizualizare, viewer, html, markdown, json, sql, conversie, excel</string>
+    <string name="csv_viewer_input">Intrare CSV, TSV sau JSON</string>
+    <string name="csv_viewer_delimiter">Separator</string>
+    <string name="csv_viewer_delimiter_auto">Automat</string>
+    <string name="csv_viewer_delimiter_comma">Virgulă</string>
+    <string name="csv_viewer_delimiter_semicolon">Punct și virgulă</string>
+    <string name="csv_viewer_delimiter_tab">Tab</string>
+    <string name="csv_viewer_delimiter_pipe">Bară verticală</string>
+    <string name="csv_viewer_delimiter_auto_comma">Automat: virgulă</string>
+    <string name="csv_viewer_delimiter_auto_semicolon">Automat: punct și virgulă</string>
+    <string name="csv_viewer_delimiter_auto_tab">Automat: tab</string>
+    <string name="csv_viewer_delimiter_auto_pipe">Automat: bară verticală</string>
+    <string name="csv_viewer_delimiter_auto_other">Automat: %1$s</string>
+    <string name="csv_viewer_header">Antet</string>
+    <string name="csv_viewer_export_as">Exportă ca</string>
+    <string name="csv_viewer_infer_types">Detectează numere, valori booleane și null</string>
+    <string name="csv_viewer_table_name">Numele tabelului</string>
+    <string name="csv_viewer_empty_as_null">Celulă goală = NULL</string>
+    <string name="csv_viewer_save_file">Salvează fișierul %1$s</string>
+    <string name="csv_viewer_export_failed">Exportul în format %1$s nu a putut fi creat.</string>
+    <plurals name="csv_viewer_data_rows">
+        <item quantity="one">%1$,d rând de date</item>
+        <item quantity="few">%1$,d rânduri de date</item>
+        <item quantity="other">%1$,d de rânduri de date</item>
+    </plurals>
+    <plurals name="csv_viewer_columns">
+        <item quantity="one">%1$,d coloană</item>
+        <item quantity="few">%1$,d coloane</item>
+        <item quantity="other">%1$,d de coloane</item>
+    </plurals>
+    <string name="csv_viewer_size">%1$s, %2$s.</string>
+    <string name="csv_viewer_size_json">%1$s, %2$s, citite ca JSON.</string>
+    <string name="csv_viewer_size_first_rows">%1$s, %2$s. Se afișează primele %3$,d de rânduri.</string>
+    <string name="csv_viewer_size_first_rows_json">%1$s, %2$s, citite ca JSON. Se afișează primele %3$,d de rânduri.</string>
+    <string name="csv_viewer_size_first_columns">%1$s, %2$s. Se afișează primele %3$d de coloane.</string>
+    <string name="csv_viewer_size_first_columns_json">%1$s, %2$s, citite ca JSON. Se afișează primele %3$d de coloane.</string>
+    <string name="csv_viewer_size_first_both">%1$s, %2$s. Se afișează primele %3$,d de rânduri și %4$d de coloane.</string>
+    <string name="csv_viewer_size_first_both_json">%1$s, %2$s, citite ca JSON. Se afișează primele %3$,d de rânduri și %4$d de coloane.</string>
+    <string name="csv_viewer_tap_hint">Atinge o celulă ca să o vezi în întregime.</string>
+    <string name="csv_viewer_empty">Introdu CSV sau un array JSON de obiecte pentru a vedea datele ca tabel.</string>
+    <string name="csv_viewer_column">Coloana %1$d</string>
+    <string name="csv_viewer_open_cell">Afișează toată celula</string>
+    <string name="csv_viewer_cell_empty">(gol)</string>
+    <string name="csv_viewer_notice_unclosed_quote">Ghilimelele deschise pe linia %1$d nu sunt închise nicăieri, așa că tot ce urmează este o singură celulă.</string>
+    <string name="csv_viewer_error_json">Intrarea nu a putut fi citită ca JSON. %1$s Folosește un array de obiecte sau text CSV.</string>
+    <string name="csv_viewer_error_too_many_cells">Acest JSON necesită un tabel prea mare, cu %1$s și %2$s. Este posibil ca fiecare obiect să folosească alte chei.</string>
+    <plurals name="csv_viewer_needed_rows">
+        <item quantity="one">%1$,d rând</item>
+        <item quantity="few">%1$,d rânduri</item>
+        <item quantity="other">%1$,d de rânduri</item>
+    </plurals>
+    <plurals name="csv_viewer_needed_columns">
+        <item quantity="one">%1$,d coloană</item>
+        <item quantity="few">%1$,d coloane</item>
+        <item quantity="other">%1$,d de coloane</item>
+    </plurals>
+</resources>

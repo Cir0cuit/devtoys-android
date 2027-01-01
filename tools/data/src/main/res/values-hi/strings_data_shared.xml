@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="data_json_input">JSON इनपुट</string>
+    <plurals name="data_indent_spaces">
+        <item quantity="one">%1$d स्पेस</item>
+        <item quantity="other">%1$d स्पेस</item>
+    </plurals>
+    <string name="data_minify">मिनिफ़ाई</string>
+    <string name="data_error_parse">इनपुट को पार्स नहीं किया जा सका। %1$s</string>
+    <string name="data_error_position">लाइन %1$d, कॉलम %2$d: %3$s</string>
+    <string name="data_error_too_deep">दस्तावेज़ में नेस्टिंग बहुत गहरी है।</string>
+    <string name="data_error_out_of_memory">नतीजा इस डिवाइस की मेमोरी के लिए बहुत बड़ा है।</string>
+</resources>

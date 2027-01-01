@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="number_base_title">Конвертор бројевних система</string>
+    <string name="number_base_description">Претварање бројева: бин, окт, дец и хекс</string>
+    <string name="number_base_keywords">hex, radix, endian, основа, бинарно, октално, децимално, хексадецимално, потпуни комплемент, са знаком, претварање</string>
+    <string name="number_base_number">Број</string>
+    <string name="number_base_input_base">Основа улаза</string>
+    <string name="number_base_tab_dec">Дец</string>
+    <string name="number_base_tab_hex">Хекс</string>
+    <string name="number_base_tab_bin">Бин</string>
+    <string name="number_base_tab_oct">Окт</string>
+    <string name="number_base_width">Ширина у битовима</string>
+    <string name="number_base_width_any">Било која</string>
+    <string name="number_base_width_bits">%1$d-битна</string>
+    <string name="number_base_other_base">Друга основа</string>
+    <string name="number_base_group_digits">Групиши цифре</string>
+    <string name="number_base_prefix">Префикс</string>
+    <string name="number_base_decimal">Децимално</string>
+    <string name="number_base_unsigned">Без знака</string>
+    <string name="number_base_signed">Са знаком</string>
+    <string name="number_base_hexadecimal">Хексадецимално</string>
+    <string name="number_base_binary">Бинарно</string>
+    <string name="number_base_octal">Октално</string>
+    <string name="number_base_base_n">Основа %1$d</string>
+    <string name="number_base_bytes_big_endian">Бајтови, big-endian</string>
+    <string name="number_base_bytes_little_endian">Бајтови, little-endian</string>
+    <string name="number_base_error_decimal">Ово није исправан децимални број. Користите цифре 0-9.</string>
+    <string name="number_base_error_hexadecimal">Ово није исправан хексадецимални број. Користите цифре 0-9 и A-F.</string>
+    <string name="number_base_error_binary">Ово није исправан бинарни број. Користите само 0 и 1.</string>
+    <string name="number_base_error_octal">Ово није исправан октални број. Користите цифре 0-7.</string>
+    <plurals name="number_base_error_too_wide">
+        <item quantity="one">Овај број не може да стане у %1$d бит. Изаберите већу ширину или „Било која“.</item>
+        <item quantity="few">Овај број не може да стане у %1$d бита. Изаберите већу ширину или „Било која“.</item>
+        <item quantity="other">Овај број не може да стане у %1$d битова. Изаберите већу ширину или „Било која“.</item>
+    </plurals>
+</resources>

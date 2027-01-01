@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_stats_title">Estatísticas de texto</string>
+    <string name="text_stats_description">Contar caracteres, palavras, linhas e bytes</string>
+    <string name="text_stats_keywords">contar, contador, analisar, comprimento, palavras, caracteres, bytes, grafemas, linhas</string>
+    <string name="text_stats_chars">Caracteres (unidades UTF-16)</string>
+    <string name="text_stats_code_points">Code points</string>
+    <string name="text_stats_graphemes">Grafemas (caracteres visíveis)</string>
+    <string name="text_stats_words">Palavras</string>
+    <string name="text_stats_sentences">Frases</string>
+    <string name="text_stats_lines">Linhas</string>
+    <plurals name="text_stats_lines_value">
+        <item quantity="one">%1$d (%2$d com texto)</item>
+        <item quantity="many">%1$d (%2$d com texto)</item>
+        <item quantity="other">%1$d (%2$d com texto)</item>
+    </plurals>
+    <string name="text_stats_longest_line">Linha mais longa</string>
+    <plurals name="text_stats_longest_line_value">
+        <item quantity="one">%1$d caractere</item>
+        <item quantity="many">%1$d de caracteres</item>
+        <item quantity="other">%1$d caracteres</item>
+    </plurals>
+    <string name="text_stats_line_endings">Fins de linha</string>
+    <string name="text_stats_line_endings_none">Nenhum</string>
+    <string name="text_stats_line_endings_mixed">Mistos (%1$s)</string>
+    <string name="text_stats_bytes">Bytes</string>
+    <string name="text_stats_latin1_not_encodable">Não codificável em Latin-1</string>
+    <string name="text_stats_reading_time">Tempo de leitura</string>
+    <string name="text_stats_under_one_minute">menos de 1 min</string>
+    <plurals name="text_stats_minutes">
+        <item quantity="one">%1$d min</item>
+        <item quantity="many">%1$d min</item>
+        <item quantity="other">%1$d min</item>
+    </plurals>
+    <string name="text_stats_top_words">Palavras mais frequentes</string>
+</resources>

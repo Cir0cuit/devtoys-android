@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hmac_title">HMAC 計算機</string>
+    <string name="hmac_description">使用 HMAC 金鑰簽署或驗證文字</string>
+    <string name="hmac_keywords">hmac, hash, 雜湊, 簽章, 簽署, 驗證, 金鑰, 訊息驗證碼, webhook</string>
+    <string name="hmac_message_label">訊息</string>
+    <string name="hmac_key_label">金鑰</string>
+    <string name="hmac_message_encoding">訊息</string>
+    <string name="hmac_key_encoding">金鑰</string>
+    <string name="hmac_expected_label">預期的簽章（選填）</string>
+    <string name="hmac_expected_paste">貼上簽章</string>
+    <string name="hmac_signature_valid">簽章有效</string>
+    <string name="hmac_signature_invalid">簽章無效。請檢查金鑰、金鑰的編碼和演算法。</string>
+    <string name="hmac_error_empty_key">金鑰解碼後是空的。請輸入至少一個位元組。</string>
+    <string name="hmac_error_failed">無法計算 %1$s。請選擇其他演算法。</string>
+</resources>

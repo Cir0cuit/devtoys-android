@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Înapoi</string>
+    <string name="common_about_tool">Despre acest instrument</string>
+    <string name="common_favorite_add">Adaugă la favorite</string>
+    <string name="common_favorite_remove">Elimină din favorite</string>
+    <string name="common_cancel">Anulează</string>
+    <string name="common_close">Închide</string>
+    <string name="common_done">Gata</string>
+    <string name="common_ok">OK</string>
+    <string name="common_clear">Șterge</string>
+    <string name="common_copy">Copiază</string>
+    <string name="common_paste">Inserează</string>
+    <string name="common_save">Salvează</string>
+    <string name="common_share">Distribuie</string>
+    <string name="common_open_file">Deschide fișierul</string>
+    <string name="common_search">Caută</string>
+    <string name="common_input">Intrare</string>
+    <string name="common_output">Ieșire</string>
+    <string name="common_encode">Codifică</string>
+    <string name="common_decode">Decodifică</string>
+    <string name="common_copy_named">Copiază „%1$s”</string>
+    <string name="common_clear_named">Șterge „%1$s”</string>
+    <string name="common_paste_named">Inserează în „%1$s”</string>
+    <string name="common_output_empty">Rezultatul apare aici.</string>
+    <string name="common_long_text_note">Caractere afișate: primele %1$,d din %2$,d. Copiază sau salvează pentru a obține tot textul.</string>
+    <string name="common_long_text_locked">%1$s, %2$s. Textul este prea lung pentru a fi editat aici.</string>
+    <string name="common_long_text_beginning">%1$s, %2$s. Se afișează începutul.</string>
+    <plurals name="common_characters">
+        <item quantity="one">%1$,d caracter</item>
+        <item quantity="few">%1$,d caractere</item>
+        <item quantity="other">%1$,d de caractere</item>
+    </plurals>
+    <plurals name="common_lines">
+        <item quantity="one">%1$,d linie</item>
+        <item quantity="few">%1$,d linii</item>
+        <item quantity="other">%1$,d de linii</item>
+    </plurals>
+    <string name="common_copied">Copiat</string>
+    <string name="common_saved">Salvat</string>
+    <string name="common_clipboard_too_large">Prea mare pentru clipboard</string>
+    <string name="common_share_too_large">Prea mare pentru a fi distribuit ca text. Salvează-l ca fișier.</string>
+    <string name="common_no_share_target">Nicio aplicație nu poate primi textul distribuit</string>
+    <string name="common_no_file_manager">Nu s-a găsit niciun manager de fișiere</string>
+    <string name="common_file_open_failed">Fișierul nu a putut fi deschis</string>
+    <string name="common_file_save_failed">Fișierul nu a putut fi salvat</string>
+    <string name="common_file_too_large">Fișierul depășește %1$s</string>
+</resources>

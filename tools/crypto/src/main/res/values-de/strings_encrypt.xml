@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encrypt_title">Textverschlüsselung</string>
+    <string name="encrypt_description">Text mit AES ver- und entschlüsseln</string>
+    <string name="encrypt_keywords">aes, gcm, cbc, verschlüsseln, entschlüsseln, chiffre, kryptografie, encrypt, decrypt, cipher, openssl, pbkdf2, passwort, geheim</string>
+    <string name="encrypt_encrypt">Verschlüsseln</string>
+    <string name="encrypt_decrypt">Entschlüsseln</string>
+    <string name="encrypt_plain_text">Klartext</string>
+    <string name="encrypt_input_encrypted">Geheimtext (Base64)</string>
+    <string name="encrypt_output_encrypted">Geheimtext (Base64)</string>
+    <string name="encrypt_password">Passwort</string>
+    <string name="encrypt_raw_key">Rohschlüssel</string>
+    <string name="encrypt_key">Schlüssel (Hex oder Base64)</string>
+    <string name="encrypt_key_note">Schlüssel für AES-128, -192 oder -256: 16, 24 oder 32 Byte</string>
+    <string name="encrypt_iterations">PBKDF2-Iterationen</string>
+    <string name="encrypt_iterations_invalid">1000 bis 10000000 Iterationen eingeben.</string>
+    <string name="encrypt_format_gcm">AES-256-Schlüssel aus PBKDF2-HMAC-SHA256. Ausgabe: Salt, IV, Geheimtext und Tag.</string>
+    <string name="encrypt_format_openssl">OpenSSL-Format: %1$s</string>
+    <string name="encrypt_not_utf8">Das Ergebnis ist kein gültiger UTF-8-Text.</string>
+    <string name="encrypt_not_utf8_password">Möglicherweise ist das Passwort oder die Anzahl der Iterationen falsch.</string>
+    <string name="encrypt_not_utf8_key">Möglicherweise ist der Schlüssel falsch.</string>
+    <string name="encrypt_error_no_password">Passwort eingeben.</string>
+    <string name="encrypt_error_key">Der Schlüssel muss 16, 24 oder 32 Byte lang sein: 32, 48 oder 64 Hex-Ziffern oder Base64.</string>
+    <string name="encrypt_error_base64">Die Eingabe ist kein gültiges Base64. Den vollständigen Geheimtext einfügen.</string>
+    <string name="encrypt_error_short_iv">Die Eingabe ist zu kurz, um IV und Geheimtext zu enthalten.</string>
+    <string name="encrypt_error_short_salt">Die Eingabe ist zu kurz, um Salt, IV und Tag zu enthalten.</string>
+    <string name="encrypt_error_no_header">Der Eingabe fehlt der OpenSSL-Header Salted__. Wurde sie mit AES-GCM oder einem Rohschlüssel verschlüsselt?</string>
+    <string name="encrypt_error_auth_password">Authentifizierung fehlgeschlagen: Das Passwort oder die Anzahl der Iterationen ist falsch, oder die Daten wurden verändert.</string>
+    <string name="encrypt_error_auth_key">Authentifizierung fehlgeschlagen: Der Schlüssel ist falsch, oder die Daten wurden verändert.</string>
+    <string name="encrypt_error_padding_password">Entschlüsselung fehlgeschlagen: Das Passwort oder die Anzahl der Iterationen ist falsch, oder die Daten sind beschädigt.</string>
+    <string name="encrypt_error_padding_key">Entschlüsselung fehlgeschlagen: Der Schlüssel ist falsch, oder die Daten sind beschädigt.</string>
+    <string name="encrypt_error_invalid">Ungültige Eingabe.</string>
+    <string name="encrypt_error_cipher">Fehler beim Ver- oder Entschlüsseln (%1$s). Schlüssel und Eingabe prüfen.</string>
+    <string name="encrypt_error_unknown">Etwas ist schiefgelaufen. Eingabe prüfen.</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="basen_description">Кодування тексту: Base32, Base58, Base85, Base36</string>
+    <string name="basen_keywords">base32, base58, base85, ascii85, z85, base36, totp, bitcoin, біткоїн, кодувати, декодувати, encode, decode</string>
+    <string name="basen_encoding">Кодування</string>
+    <string name="basen_error_base32_character">«%1$s» — не символ Base32. Використовуйте A-Z і 2-7.</string>
+    <string name="basen_error_base32hex_character">«%1$s» — не символ Base32. Використовуйте 0-9 і A-V.</string>
+    <string name="basen_error_base32_length">Цей Base32 має неправильну довжину. Перевірте, чи його скопійовано повністю.</string>
+    <string name="basen_error_too_long">%1$s призначено для коротких даних, як-от ключі й хеші. Введіть не більше 16 KB.</string>
+    <string name="basen_error_alphabet">Символу «%1$s» немає в алфавіті %2$s.</string>
+    <string name="basen_error_z85_bytes">Для Z85 кількість байтів має бути кратною 4. Тут їх %1$d; для довільної довжини використовуйте Ascii85.</string>
+    <string name="basen_error_z85_length">Кількість символів у тексті Z85 має бути кратною 5. Перевірте, чи його скопійовано повністю.</string>
+    <string name="basen_error_ascii85_length">У цьому Ascii85 на один символ більше або менше, ніж треба. Перевірте, чи його скопійовано повністю.</string>
+    <string name="basen_error_base85_character">«%1$s» — не символ %2$s.</string>
+    <string name="basen_error_base85_range">Ця група %1$s виходить за межі допустимого діапазону. Перевірте вхідні дані.</string>
+</resources>

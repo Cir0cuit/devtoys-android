@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cidr_title">CIDR калкулатор</string>
+    <string name="cidr_description">Израчунавање опсега адреса подмреже</string>
+    <string name="cidr_keywords">ip, subnet, vlsm, wildcard, подмрежа, мрежа, маска мреже, опсег, подела, спајање, агрегација, хостови</string>
+    <string name="cidr_mode_subnet">Подмрежа</string>
+    <string name="cidr_mode_split">Подели</string>
+    <string name="cidr_mode_range">Опсег</string>
+    <string name="cidr_mode_merge">Споји</string>
+    <string name="cidr_input">Адреса и префикс или маска мреже</string>
+    <string name="cidr_network">Мрежа</string>
+    <string name="cidr_netmask">Маска мреже</string>
+    <string name="cidr_wildcard">Wildcard маска</string>
+    <string name="cidr_netmask_hex">Маска мреже, хекс</string>
+    <string name="cidr_netmask_binary">Маска мреже, бинарно</string>
+    <string name="cidr_broadcast">Броудкаст</string>
+    <string name="cidr_no_broadcast_link">Нема (point-to-point веза)</string>
+    <string name="cidr_no_broadcast_host">Нема (један хост)</string>
+    <string name="cidr_first_host">Први хост</string>
+    <string name="cidr_last_host">Последњи хост</string>
+    <string name="cidr_usable_hosts">Употребљивих хостова</string>
+    <string name="cidr_first_address">Прва адреса</string>
+    <string name="cidr_last_address">Последња адреса</string>
+    <string name="cidr_total_addresses">Укупно адреса</string>
+    <string name="cidr_subnets_64">/64 подмрежа</string>
+    <string name="cidr_reverse_zone">Обрнута DNS зона</string>
+    <string name="cidr_all_addresses">Све адресе</string>
+    <string name="cidr_tests">Адресе за проверу, једна по реду</string>
+    <string name="cidr_membership">Припадност</string>
+    <string name="cidr_member_in">%1$s: припада мрежи %2$s</string>
+    <string name="cidr_member_none">%1$s: није ни у једном опсегу</string>
+    <string name="cidr_member_invalid">%1$s: није IP адреса</string>
+    <string name="cidr_split_input">Мрежа за поделу</string>
+    <string name="cidr_split_by_prefix">По префиксу</string>
+    <string name="cidr_split_by_hosts">По броју хостова</string>
+    <string name="cidr_split_prefix">Нова дужина префикса</string>
+    <string name="cidr_split_hosts">Хостова по подмрежи, нпр. 50, 20, 10</string>
+    <string name="cidr_subnets_label">Подмреже</string>
+    <plurals name="cidr_subnets">
+        <item quantity="one">%1$d подмрежа</item>
+        <item quantity="few">%1$d подмреже</item>
+        <item quantity="other">%1$d подмрежа</item>
+    </plurals>
+    <plurals name="cidr_subnets_shown">
+        <item quantity="one">Приказано је првих %1$d од %2$d подмреже.</item>
+        <item quantity="few">Приказано је првих %1$d од %2$d подмреже.</item>
+        <item quantity="other">Приказано је првих %1$d од %2$d подмрежа.</item>
+    </plurals>
+    <string name="cidr_subnet_usable">употребљивих: %1$d</string>
+    <string name="cidr_subnet_needs_usable">потребно: %1$d, употребљивих: %2$d</string>
+    <string name="cidr_share_csv">Дели као CSV</string>
+    <string name="cidr_range_start">Почетна адреса</string>
+    <string name="cidr_range_end">Крајња адреса</string>
+    <string name="cidr_range_result">CIDR блокови</string>
+    <string name="cidr_merge_input">CIDR листа, један унос по реду</string>
+    <string name="cidr_merge_result">Спојено (улаз: %1$d, излаз: %2$d)</string>
+    <string name="cidr_error_empty">Унесите адресу и префикс, на пример 192.168.1.0/24.</string>
+    <string name="cidr_error_address">„%1$s“ није IPv4 ни IPv6 адреса. Користите облик као што је 192.168.1.0/24 или 2001:db8::/32.</string>
+    <string name="cidr_error_parts">Унесите једну адресу и један префикс, на пример 192.168.1.0/24.</string>
+    <string name="cidr_error_prefix">„%1$s“ није дужина префикса ни непрекидна маска мреже као што је 255.255.255.0.</string>
+    <string name="cidr_error_prefix_range">Дужина префикса мора да буде од 0 до %1$d.</string>
+    <string name="cidr_error_invalid">CIDR опсег није исправан.</string>
+    <string name="cidr_error_line">Ред %1$d: %2$s</string>
+    <string name="cidr_error_list">Није могуће прочитати листу.</string>
+    <string name="cidr_error_new_prefix">Унесите нову дужину префикса као број, на пример 26.</string>
+    <string name="cidr_error_new_prefix_range">Нови префикс мора да буде од %1$d до %2$d.</string>
+    <string name="cidr_error_no_counts">Унесите бројеве хостова раздвојене зарезима, на пример 50, 20, 10.</string>
+    <string name="cidr_error_host_count">„%1$s“ није број хостова. Унесите целе бројеве веће од 0.</string>
+    <plurals name="cidr_error_too_many_counts">
+        <item quantity="one">Унесите највише %1$d број хостова.</item>
+        <item quantity="few">Унесите највише %1$d броја хостова.</item>
+        <item quantity="other">Унесите највише %1$d бројева хостова.</item>
+    </plurals>
+    <plurals name="cidr_error_hosts_do_not_fit">
+        <item quantity="one">%1$d хост не стаје у /%2$s. Користите краћи префикс.</item>
+        <item quantity="few">%1$d хоста не стају у /%2$s. Користите краћи префикс.</item>
+        <item quantity="other">%1$d хостова не стаје у /%2$s. Користите краћи префикс.</item>
+    </plurals>
+    <plurals name="cidr_error_no_room">
+        <item quantity="one">Нема довољно места: %1$d хост не стаје у преостали део мреже %2$s.</item>
+        <item quantity="few">Нема довољно места: %1$d хоста не стају у преостали део мреже %2$s.</item>
+        <item quantity="other">Нема довољно места: %1$d хостова не стаје у преостали део мреже %2$s.</item>
+    </plurals>
+    <string name="cidr_error_split">Није могуће поделити ову мрежу.</string>
+    <string name="cidr_error_start">Почетак није IPv4 ни IPv6 адреса.</string>
+    <string name="cidr_error_end">Крај није IPv4 ни IPv6 адреса.</string>
+    <string name="cidr_error_mixed_range">Почетак и крај морају да буду исте врсте: оба IPv4 или оба IPv6.</string>
+    <string name="cidr_error_reversed_range">Почетна адреса је иза крајње. Замените им места.</string>
+    <string name="cidr_error_convert">Није могуће претворити овај опсег.</string>
+</resources>

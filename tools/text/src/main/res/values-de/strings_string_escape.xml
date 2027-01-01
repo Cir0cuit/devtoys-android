@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="string_escape_title">String-Escaping</string>
+    <string name="string_escape_description">Strings für Code, SQL, Shell oder CSV escapen</string>
+    <string name="string_escape_keywords">escape, unescape, maskieren, zeichenkette, json, java, kotlin, sql, shell, csv, regex, unicode, anführungszeichen</string>
+    <string name="string_escape_format">Format</string>
+    <string name="string_escape_format_sql">SQL-String</string>
+    <string name="string_escape_format_csv">CSV-Feld</string>
+    <string name="string_escape_format_regex">Regex-Literal</string>
+    <string name="string_escape_escape">Escapen</string>
+    <string name="string_escape_unescape">Unescapen</string>
+    <string name="string_escape_escaped">Escapt</string>
+    <string name="string_escape_unescaped">Unescapt</string>
+    <string name="string_escape_error_unknown">Text konnte nicht unescapt werden.</string>
+    <string name="string_escape_error_code_point">Der Codepoint an Position %1$d liegt über U+10FFFF. Höchstens 6 Hex-Ziffern bis 10FFFF verwenden.</string>
+    <plurals name="string_escape_error_hex_digits">
+        <item quantity="one">Ungültige Escape-Sequenz an Position %1$d: %2$d Hex-Ziffer erwartet. Für einen Backslash selbst %3$s schreiben.</item>
+        <item quantity="other">Ungültige Escape-Sequenz an Position %1$d: %2$d Hex-Ziffern erwartet. Für einen Backslash selbst %3$s schreiben.</item>
+    </plurals>
+    <string name="string_escape_error_lone_backslash">Einzelner Backslash an Position %1$d. Für einen Backslash selbst %2$s schreiben.</string>
+    <string name="string_escape_error_unknown_escape">Unbekannte Escape-Sequenz %1$s an Position %2$d. Für einen Backslash selbst %3$s schreiben.</string>
+    <string name="string_escape_error_braces">Ungültige Escape-Sequenz %1$s an Position %2$d. 1 bis 6 Hex-Ziffern zwischen den geschweiften Klammern verwenden.</string>
+    <string name="string_escape_error_single_quote">Nicht geschlossenes einfaches Anführungszeichen an Position %1$d. Das schließende \' ergänzen.</string>
+    <string name="string_escape_error_double_quote">Nicht geschlossenes doppeltes Anführungszeichen. Das schließende \" ergänzen.</string>
+    <string name="string_escape_error_csv_end">Das Feld beginnt mit einem Anführungszeichen, endet aber nicht mit einem. Das schließende \" ergänzen.</string>
+    <string name="string_escape_error_csv_unpaired">Einzelnes Anführungszeichen im Feld. In einem Feld in Anführungszeichen jedes Anführungszeichen verdoppeln (\"\").</string>
+</resources>

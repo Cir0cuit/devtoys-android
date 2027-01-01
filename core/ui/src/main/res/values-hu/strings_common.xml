@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Vissza</string>
+    <string name="common_about_tool">Az eszköz ismertetése</string>
+    <string name="common_favorite_add">Hozzáadás a kedvencekhez</string>
+    <string name="common_favorite_remove">Eltávolítás a kedvencek közül</string>
+    <string name="common_cancel">Mégse</string>
+    <string name="common_close">Bezárás</string>
+    <string name="common_done">Kész</string>
+    <string name="common_ok">OK</string>
+    <string name="common_clear">Törlés</string>
+    <string name="common_copy">Másolás</string>
+    <string name="common_paste">Beillesztés</string>
+    <string name="common_save">Mentés</string>
+    <string name="common_share">Megosztás</string>
+    <string name="common_open_file">Fájl megnyitása</string>
+    <string name="common_search">Keresés</string>
+    <string name="common_input">Bemenet</string>
+    <string name="common_output">Kimenet</string>
+    <string name="common_encode">Kódolás</string>
+    <string name="common_decode">Dekódolás</string>
+    <string name="common_copy_named">Másolás: %1$s</string>
+    <string name="common_clear_named">Törlés: %1$s</string>
+    <string name="common_paste_named">Beillesztés ide: %1$s</string>
+    <string name="common_output_empty">Az eredmény itt jelenik meg.</string>
+    <string name="common_long_text_note">Az első %1$,d karakter látható, összesen %2$,d van. A teljes szöveghez használja a másolást vagy a mentést.</string>
+    <string name="common_long_text_locked">%1$s, %2$s. Túl hosszú ahhoz, hogy itt szerkeszthető legyen.</string>
+    <string name="common_long_text_beginning">%1$s, %2$s. Csak az eleje látható.</string>
+    <plurals name="common_characters">
+        <item quantity="one">%1$,d karakter</item>
+        <item quantity="other">%1$,d karakter</item>
+    </plurals>
+    <plurals name="common_lines">
+        <item quantity="one">%1$,d sor</item>
+        <item quantity="other">%1$,d sor</item>
+    </plurals>
+    <string name="common_copied">Másolva</string>
+    <string name="common_saved">Mentve</string>
+    <string name="common_clipboard_too_large">Túl nagy a vágólaphoz</string>
+    <string name="common_share_too_large">Túl nagy ahhoz, hogy szövegként megosztható legyen. Mentse inkább fájlba.</string>
+    <string name="common_no_share_target">Nincs alkalmazás, amely megosztott szöveget tud fogadni</string>
+    <string name="common_no_file_manager">Nem található fájlkezelő</string>
+    <string name="common_file_open_failed">A fájl nem nyitható meg</string>
+    <string name="common_file_save_failed">A fájl nem menthető</string>
+    <string name="common_file_too_large">A fájl túl nagy, a korlát: %1$s</string>
+</resources>

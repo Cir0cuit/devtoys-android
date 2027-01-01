@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_json_description">Convertește între XML și JSON</string>
+    <string name="xml_json_keywords">xml, json, convertor, converter, conversie, transformare, soap, rss</string>
+    <string name="xml_json_to_json">XML în JSON</string>
+    <string name="xml_json_to_xml">JSON în XML</string>
+    <string name="xml_json_root_element">Element rădăcină (opțional)</string>
+    <string name="xml_json_root_element_hint">Gol: se folosește unica cheie de nivel superior</string>
+    <string name="xml_json_error_convert">JSON-ul nu a putut fi convertit.</string>
+    <string name="xml_json_error_one_key">JSON-ul trebuie să aibă exact o cheie de nivel superior, care dă numele elementului rădăcină. Introdu un nume de element rădăcină care să includă tot conținutul.</string>
+    <string name="xml_json_error_root_array">„%1$s” conține un array, din care ar rezulta mai multe elemente rădăcină. Introdu un nume de element rădăcină care să le includă.</string>
+    <string name="xml_json_error_attribute_name">„%1$s” nu este un nume valid de atribut XML. Redenumește cheia.</string>
+    <string name="xml_json_error_element_name">„%1$s” nu este un nume valid de element XML. Redenumește cheia astfel încât să înceapă cu o literă sau cu underscore și să nu conțină spații.</string>
+</resources>

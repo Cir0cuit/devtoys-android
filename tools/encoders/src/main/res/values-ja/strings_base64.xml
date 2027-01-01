@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="base64_title">Base64 エンコード / デコード</string>
+    <string name="base64_description">テキストを Base64 でエンコード・デコード</string>
+    <string name="base64_keywords">base64, encode, decode, url-safe, mime, エンコーダー, デコーダー, 変換</string>
+    <string name="base64_alphabet_standard">標準</string>
+    <string name="base64_alphabet_url_safe">URL セーフ</string>
+    <string name="base64_option_padding">= パディング</string>
+    <string name="base64_option_wrap">76 文字で折り返し</string>
+    <string name="base64_error_length">この Base64 は 1 文字多いか、1 文字足りません。全体がコピーされているか確認してください。</string>
+    <string name="base64_error_invalid">有効な Base64 ではありません。使用できるのは A-Z、a-z、0-9、+ / (または - _) と、パディングの = だけです。</string>
+</resources>

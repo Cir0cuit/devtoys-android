@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_palette_title">Generator de palete de culori</string>
+    <string name="color_palette_description">Creează scheme de culori asortate dintr-o culoare</string>
+    <string name="color_palette_keywords">culoare, paletă, color, palette, hex, rgb, schemă, tailwind, nuanțe, tonuri, shades, tints, imagine</string>
+    <string name="color_palette_pick_image">Paletă din imagine</string>
+    <string name="color_palette_hint">Atinge o mostră pentru a o copia. Apasă lung pentru a o face culoare de bază.</string>
+    <string name="color_palette_use_as_base">Folosește %1$s drept culoare de bază</string>
+    <string name="color_palette_from_image">Din imagine</string>
+    <string name="color_palette_complementary">Complementare</string>
+    <string name="color_palette_analogous">Analoage</string>
+    <string name="color_palette_triadic">Triadice</string>
+    <string name="color_palette_monochromatic">Monocromatice</string>
+    <string name="color_palette_tints_and_shades">Nuanțe deschise și închise</string>
+    <string name="color_palette_export_as">Exportă ca</string>
+    <string name="color_palette_share_scale">Distribuie scala</string>
+    <string name="color_palette_scale">Scală</string>
+    <string name="color_palette_export_css">Variabile CSS</string>
+    <string name="color_palette_export_tailwind">Configurație Tailwind</string>
+    <string name="color_palette_export_json">Design tokens (JSON)</string>
+</resources>

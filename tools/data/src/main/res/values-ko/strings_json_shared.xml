@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_save_as">다른 이름으로 저장</string>
+    <string name="json_use_result">결과를 입력으로 사용</string>
+    <string name="json_indentation">들여쓰기</string>
+    <string name="json_indent_tab">탭</string>
+    <string name="json_sort_keys">키 정렬</string>
+    <string name="json_tree_copy_value">값 복사</string>
+    <string name="json_tree_copy_path">경로 복사</string>
+    <string name="json_tree_collapse">접기</string>
+    <string name="json_tree_expand">펼치기</string>
+    <string name="json_tree_show_more">%1$d개 더 보기</string>
+    <string name="json_tree_hint">탭하면 값을 펼치거나 복사하고, 길게 누르면 경로를 복사합니다.</string>
+    <string name="json_error_position">줄 %1$d, 열 %2$d: %3$s.</string>
+    <string name="json_reason_malformed">형식이 잘못된 JSON</string>
+    <string name="json_reason_invalid">잘못된 JSON</string>
+    <string name="json_reason_trailing">JSON 값 뒤에 예기치 않은 내용이 있음</string>
+    <string name="json_reason_end_of_input">입력이 끝남</string>
+    <string name="json_reason_expected_name">이름 필요</string>
+    <string name="json_reason_expected_colon">\':\' 필요</string>
+    <string name="json_reason_expected_value">값 필요</string>
+    <string name="json_reason_unexpected_value">예기치 않은 값</string>
+    <string name="json_reason_unterminated_array">닫히지 않은 배열</string>
+    <string name="json_reason_unterminated_object">닫히지 않은 객체</string>
+    <string name="json_reason_unterminated_string">닫히지 않은 문자열</string>
+    <string name="json_reason_unterminated_comment">닫히지 않은 주석</string>
+    <string name="json_reason_unterminated_escape">완성되지 않은 이스케이프 시퀀스</string>
+    <string name="json_reason_invalid_escape">잘못된 이스케이프 시퀀스</string>
+    <string name="json_reason_bad_unicode_escape">형식이 잘못된 유니코드 이스케이프 %1$s</string>
+    <string name="json_reason_escaped_apostrophe">엄격한 모드에서는 \"\'\" 문자를 이스케이프할 수 없음</string>
+    <string name="json_reason_escaped_newline">엄격한 모드에서는 줄바꿈 문자를 이스케이프할 수 없음</string>
+    <string name="json_reason_control_characters">엄격한 모드에서는 이스케이프되지 않은 제어 문자(\\u0000-\\u001F)를 사용할 수 없음</string>
+    <string name="json_reason_invalid_yaml">잘못된 YAML</string>
+    <string name="json_error_invalid">잘못된 JSON입니다.</string>
+    <string name="json_error_invalid_yaml">잘못된 YAML</string>
+    <string name="json_error_yaml_too_large">앵커를 펼치면 문서가 너무 커집니다.</string>
+    <string name="json_notice_duplicate_key">%2$d번째 줄의 “%1$s” 키가 중복되었습니다. 마지막 값만 유지됩니다.</string>
+    <string name="json_notice_foreign_numbers">0xFF, .5, NaN처럼 따옴표가 없고 JSON 숫자가 아닌 값은 문자열로 바뀌었습니다.</string>
+</resources>

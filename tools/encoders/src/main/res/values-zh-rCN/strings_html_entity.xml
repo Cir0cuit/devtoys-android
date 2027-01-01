@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="html_entity_title">HTML 实体编码</string>
+    <string name="html_entity_description">编码 HTML 实体，查找并复制符号</string>
+    <string name="html_entity_keywords">unicode, emoji, 解码, 转义, 反转义, 符号, 特殊字符, 箭头, 货币, 复制, 表情</string>
+    <string name="html_entity_mode_symbols">符号</string>
+    <string name="html_entity_search">按名称或符号搜索</string>
+    <string name="html_entity_no_match">没有与“%1$s”匹配的实体。</string>
+    <string name="html_entity_copy_symbol">符号</string>
+    <string name="html_entity_copy_code">代码</string>
+    <string name="html_entity_category_letter">HTML 实体：%1$s</string>
+    <plurals name="html_entity_count">
+        <item quantity="other">%1$d 个实体</item>
+    </plurals>
+    <string name="html_entity_emoji_smileys">Emoji：笑脸与情感</string>
+    <string name="html_entity_emoji_people">Emoji：人物与身体</string>
+    <string name="html_entity_emoji_animals">Emoji：动物与自然</string>
+    <string name="html_entity_emoji_food">Emoji：食物与饮料</string>
+    <string name="html_entity_emoji_travel">Emoji：旅行与地点</string>
+    <string name="html_entity_emoji_activities">Emoji：活动</string>
+    <string name="html_entity_emoji_objects">Emoji：物品</string>
+    <string name="html_entity_emoji_symbols">Emoji：符号</string>
+    <string name="html_entity_emoji_flags">Emoji：旗帜</string>
+</resources>

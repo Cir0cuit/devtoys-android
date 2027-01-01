@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_palette_title">Generador de paletes de colors</string>
+    <string name="color_palette_description">Crea combinacions de colors a partir d\'un color</string>
+    <string name="color_palette_keywords">color, paleta, hex, rgb, esquema, tailwind, ombres, tints, tons, imatge</string>
+    <string name="color_palette_pick_image">Paleta d\'una imatge</string>
+    <string name="color_palette_hint">Toca una mostra per copiar-la. Mantén-la premuda per usar-la com a color base.</string>
+    <string name="color_palette_use_as_base">Usa %1$s com a color base</string>
+    <string name="color_palette_from_image">De la imatge</string>
+    <string name="color_palette_complementary">Complementaris</string>
+    <string name="color_palette_analogous">Anàlegs</string>
+    <string name="color_palette_triadic">Triàdics</string>
+    <string name="color_palette_monochromatic">Monocromàtics</string>
+    <string name="color_palette_tints_and_shades">Tints i ombres</string>
+    <string name="color_palette_export_as">Exporta com a</string>
+    <string name="color_palette_share_scale">Comparteix l\'escala</string>
+    <string name="color_palette_scale">Escala</string>
+    <string name="color_palette_export_css">Variables CSS</string>
+    <string name="color_palette_export_tailwind">Configuració de Tailwind</string>
+    <string name="color_palette_export_json">Tokens de disseny (JSON)</string>
+</resources>

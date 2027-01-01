@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crypto_encoding_text">Tekst</string>
+    <string name="crypto_show_named">Pokaż: %1$s</string>
+    <string name="crypto_hide_named">Ukryj: %1$s</string>
+    <string name="crypto_matches">Zgodne</string>
+    <string name="crypto_error_input_hex">Dane wejściowe nie są prawidłowym zapisem hex. Użyj par znaków 0-9 i a-f.</string>
+    <string name="crypto_error_key_hex">Klucz nie jest prawidłowym zapisem hex. Użyj par znaków 0-9 i a-f.</string>
+    <string name="crypto_error_message_hex">Wiadomość nie jest prawidłowym zapisem hex. Użyj par znaków 0-9 i a-f.</string>
+    <string name="crypto_error_input_base64">Dane wejściowe nie są prawidłowym Base64. Sprawdź, czy nie brakuje znaków lub nie ma zbędnych.</string>
+    <string name="crypto_error_key_base64">Klucz nie jest prawidłowym Base64. Sprawdź, czy nie brakuje znaków lub nie ma zbędnych.</string>
+    <string name="crypto_error_message_base64">Wiadomość nie jest prawidłowym Base64. Sprawdź, czy nie brakuje znaków lub nie ma zbędnych.</string>
+</resources>

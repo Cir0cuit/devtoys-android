@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="uuid_title">UUID-generaattori</string>
+    <string name="uuid_description">Luo ja dekoodaa UUID-tunnisteita v1–v7</string>
+    <string name="uuid_keywords">uuid, guid, luo, generate, tunniste, v7, v5, dekoodaa, decode</string>
+    <string name="uuid_version">Versio</string>
+    <string name="uuid_version_v4">v4 satunnainen</string>
+    <string name="uuid_version_v7">v7 aikajärjestys</string>
+    <string name="uuid_version_v1">v1 aika + solmu</string>
+    <string name="uuid_version_v5">v5 nimi, SHA-1</string>
+    <string name="uuid_version_v3">v3 nimi, MD5</string>
+    <string name="uuid_version_nil">Nil</string>
+    <string name="uuid_version_max">Max</string>
+    <string name="uuid_namespace">Nimiavaruus</string>
+    <string name="uuid_namespace_custom">Oma</string>
+    <string name="uuid_namespace_uuid">Nimiavaruuden UUID</string>
+    <string name="uuid_name">Nimi</string>
+    <string name="uuid_namespace_missing">Anna nimiavaruuden UUID.</string>
+    <string name="uuid_error_namespace">Oma nimiavaruus ei ole kelvollinen UUID. Anna 32 heksamerkkiä yhdysmerkkien kanssa tai ilman.</string>
+    <string name="uuid_format">Muoto</string>
+    <string name="uuid_format_plain">Pelkkä</string>
+    <string name="uuid_format_braces">Aaltosulkeet</string>
+    <string name="uuid_uppercase">Isot kirjaimet</string>
+    <string name="uuid_hyphens">Yhdysmerkit</string>
+    <string name="uuid_json_array">JSON-taulukko</string>
+    <plurals name="uuid_count">
+        <item quantity="one">%1$d UUID</item>
+        <item quantity="other">%1$d UUID:tä</item>
+    </plurals>
+</resources>

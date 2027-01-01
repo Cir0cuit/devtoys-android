@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hex_title">十六进制编码 / 解码</string>
+    <string name="hex_description">文本与十六进制字节互相转换</string>
+    <string name="hex_keywords">hex, hexdump, 16 进制, 字节, c 数组, 转储</string>
+    <string name="hex_format">格式</string>
+    <string name="hex_format_plain">无分隔</string>
+    <string name="hex_format_spaced">空格分隔</string>
+    <string name="hex_format_colons">冒号分隔</string>
+    <string name="hex_format_escaped">\\x 转义</string>
+    <string name="hex_format_list">0x 列表</string>
+    <string name="hex_format_c_array">C 数组</string>
+    <string name="hex_format_kotlin">Kotlin 字节数组</string>
+    <string name="hex_format_python">Python bytes 字面量</string>
+    <string name="hex_format_dump">十六进制转储</string>
+    <string name="hex_uppercase">大写</string>
+    <string name="hex_error_not_hex">输入包含非十六进制数字的字符（应为 0-9、a-f）。</string>
+    <string name="hex_error_odd_length">十六进制数字的个数必须为偶数。请在开头补 0 或删去一位。</string>
+    <string name="hex_error_byte_value">“%1$s”不是字节值。</string>
+    <string name="hex_error_dump_repeated">此转储省略了重复的行 (*)。请用 hexdump -Cv 重新生成。</string>
+    <string name="hex_error_dump_line">此行不属于十六进制转储：%1$s</string>
+</resources>

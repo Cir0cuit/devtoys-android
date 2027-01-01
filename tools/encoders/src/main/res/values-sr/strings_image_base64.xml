@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="image_base64_title">Слика ↔ Base64</string>
+    <string name="image_base64_description">Претварање слика у Base64 и назад</string>
+    <string name="image_base64_keywords">image, data uri, png, jpeg, кодирај, декодирај, фотографија, претварање</string>
+    <string name="image_base64_mode_encode">У Base64</string>
+    <string name="image_base64_mode_decode">У слику</string>
+    <string name="image_base64_pick_image">Изабери слику</string>
+    <string name="image_base64_take_photo">Фотографиши</string>
+    <string name="image_base64_no_camera">Ниједна апликација за камеру није доступна</string>
+    <string name="image_base64_add_prefix">Додај data URI префикс</string>
+    <string name="image_base64_selected_image">Изабрана слика</string>
+    <string name="image_base64_save_txt">Сачувај као .txt</string>
+    <string name="image_base64_copy_all">Копирај све</string>
+    <string name="image_base64_copy_all_unavailable">Копирај све, није доступно: предугачко за привремену меморију</string>
+    <string name="image_base64_clipboard_too_long">Предугачко за привремену меморију Android-а. Сачувајте као текстуални фајл.</string>
+    <string name="image_base64_shortened">Приказан је само почетак (знакова: %1$d од %2$,d).</string>
+    <string name="image_base64_warning_not_image">Овај фајл није могуће прочитати као слику, па излаз садржи његове кодиране сирове бајтове.</string>
+    <string name="image_base64_error_too_large">Ова слика је превелика за учитавање. Пробајте са мањом.</string>
+    <string name="image_base64_error_open">Није могуће учитати слику: фајл није могао да се отвори. Пробајте са другим фајлом.</string>
+    <string name="image_base64_error_load_reason">Није могуће учитати слику: %1$s. Пробајте са другим фајлом.</string>
+    <string name="image_base64_error_load">Није могуће учитати слику. Пробајте са другим фајлом.</string>
+    <string name="image_base64_load_txt">Учитај .txt</string>
+    <string name="image_base64_save_png">Сачувај PNG</string>
+    <string name="image_base64_decode_input">Base64 или data URI</string>
+    <string name="image_base64_preview">Преглед · %1$d × %2$d</string>
+    <string name="image_base64_decoded_image">Декодирана слика</string>
+    <string name="image_base64_share_chooser">Дели слику</string>
+    <string name="image_base64_error_share">Није могуће поделити слику</string>
+    <string name="image_base64_error_not_image">Овај Base64 није слика коју овај уређај може да прочита. Проверите да ли је потпун.</string>
+    <string name="image_base64_error_invalid">Није могуће декодирати овај Base64. Проверите да ли је потпун.</string>
+    <string name="image_base64_error_too_large_device">Ова слика је превелика за овај уређај. Пробајте са мањом.</string>
+    <string name="image_base64_error_clipboard_empty">У привременој меморији нема текста. Прво копирајте Base64.</string>
+    <string name="image_base64_error_clipboard">Није могуће прочитати привремену меморију. Пробајте да учитате .txt фајл.</string>
+    <string name="image_base64_error_text_file_reason">Није могуће прочитати текстуални фајл: %1$s</string>
+    <string name="image_base64_error_text_file">Није могуће прочитати текстуални фајл.</string>
+</resources>

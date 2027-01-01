@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="csv_viewer_title">CSV-viewer en -converter</string>
+    <string name="csv_viewer_description">CSV of JSON als tabel bekijken en omzetten</string>
+    <string name="csv_viewer_keywords">tsv, tabel, table, viewer, bekijken, omzetten, html, markdown, json, sql</string>
+    <string name="csv_viewer_input">CSV-, TSV- of JSON-invoer</string>
+    <string name="csv_viewer_delimiter">Scheidingsteken</string>
+    <string name="csv_viewer_delimiter_auto">Auto</string>
+    <string name="csv_viewer_delimiter_comma">Komma</string>
+    <string name="csv_viewer_delimiter_semicolon">Puntkomma</string>
+    <string name="csv_viewer_delimiter_tab">Tab</string>
+    <string name="csv_viewer_delimiter_pipe">Pipe</string>
+    <string name="csv_viewer_delimiter_auto_comma">Auto: komma</string>
+    <string name="csv_viewer_delimiter_auto_semicolon">Auto: puntkomma</string>
+    <string name="csv_viewer_delimiter_auto_tab">Auto: tab</string>
+    <string name="csv_viewer_delimiter_auto_pipe">Auto: pipe</string>
+    <string name="csv_viewer_delimiter_auto_other">Auto: %1$s</string>
+    <string name="csv_viewer_header">Koprij</string>
+    <string name="csv_viewer_export_as">Exporteren als</string>
+    <string name="csv_viewer_infer_types">Getallen, booleans en null herkennen</string>
+    <string name="csv_viewer_table_name">Tabelnaam</string>
+    <string name="csv_viewer_empty_as_null">Leeg is NULL</string>
+    <string name="csv_viewer_save_file">%1$s-bestand opslaan</string>
+    <string name="csv_viewer_export_failed">Kan de %1$s-export niet maken.</string>
+    <plurals name="csv_viewer_data_rows">
+        <item quantity="one">%1$,d gegevensrij</item>
+        <item quantity="other">%1$,d gegevensrijen</item>
+    </plurals>
+    <plurals name="csv_viewer_columns">
+        <item quantity="one">%1$,d kolom</item>
+        <item quantity="other">%1$,d kolommen</item>
+    </plurals>
+    <string name="csv_viewer_size">%1$s, %2$s.</string>
+    <string name="csv_viewer_size_json">%1$s, %2$s, gelezen als JSON.</string>
+    <string name="csv_viewer_size_first_rows">%1$s, %2$s, eerste %3$,d rijen getoond.</string>
+    <string name="csv_viewer_size_first_rows_json">%1$s, %2$s, eerste %3$,d rijen getoond, gelezen als JSON.</string>
+    <string name="csv_viewer_size_first_columns">%1$s, %2$s, eerste %3$d kolommen getoond.</string>
+    <string name="csv_viewer_size_first_columns_json">%1$s, %2$s, eerste %3$d kolommen getoond, gelezen als JSON.</string>
+    <string name="csv_viewer_size_first_both">%1$s, %2$s, eerste %3$,d rijen en %4$d kolommen getoond.</string>
+    <string name="csv_viewer_size_first_both_json">%1$s, %2$s, eerste %3$,d rijen en %4$d kolommen getoond, gelezen als JSON.</string>
+    <string name="csv_viewer_tap_hint">Tik op een cel om de hele inhoud te zien.</string>
+    <string name="csv_viewer_empty">Voer CSV of een JSON-array met objecten in om die als tabel te bekijken.</string>
+    <string name="csv_viewer_column">Kolom %1$d</string>
+    <string name="csv_viewer_open_cell">De hele cel tonen</string>
+    <string name="csv_viewer_cell_empty">(leeg)</string>
+    <string name="csv_viewer_notice_unclosed_quote">Het aanhalingsteken dat op regel %1$d wordt geopend, wordt nergens gesloten. Alles erna is daardoor één cel.</string>
+    <string name="csv_viewer_error_json">Kan de invoer niet als JSON lezen. %1$s Gebruik een array met objecten of CSV-tekst.</string>
+    <string name="csv_viewer_error_too_many_cells">Voor deze JSON is een tabel van %1$s en %2$s nodig. Dat is te groot. Mogelijk gebruikt elk object andere sleutels.</string>
+    <plurals name="csv_viewer_needed_rows">
+        <item quantity="one">%1$,d rij</item>
+        <item quantity="other">%1$,d rijen</item>
+    </plurals>
+    <plurals name="csv_viewer_needed_columns">
+        <item quantity="one">%1$,d kolom</item>
+        <item quantity="other">%1$,d kolommen</item>
+    </plurals>
+</resources>

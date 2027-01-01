@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="string_escape_title">Екранування рядків</string>
+    <string name="string_escape_description">Екранування рядків для коду, SQL, shell чи CSV</string>
+    <string name="string_escape_keywords">escape, unescape, екранувати, розекранувати, string, json, java, kotlin, sql, shell, csv, regex, unicode, лапки</string>
+    <string name="string_escape_format">Формат</string>
+    <string name="string_escape_format_sql">Рядок SQL</string>
+    <string name="string_escape_format_csv">Поле CSV</string>
+    <string name="string_escape_format_regex">Літерал regex</string>
+    <string name="string_escape_escape">Екранувати</string>
+    <string name="string_escape_unescape">Розекранувати</string>
+    <string name="string_escape_escaped">Екрановано</string>
+    <string name="string_escape_unescaped">Розекрановано</string>
+    <string name="string_escape_error_unknown">Не вдалося розекранувати текст.</string>
+    <string name="string_escape_error_code_point">Кодова точка в позиції %1$d більша за U+10FFFF. Використовуйте не більше 6 шістнадцяткових цифр, до 10FFFF.</string>
+    <plurals name="string_escape_error_hex_digits">
+        <item quantity="one">Неправильна escape-послідовність у позиції %1$d: очікувалася %2$d шістнадцяткова цифра. Саму зворотну скісну риску пишіть як %3$s.</item>
+        <item quantity="few">Неправильна escape-послідовність у позиції %1$d: очікувалися %2$d шістнадцяткові цифри. Саму зворотну скісну риску пишіть як %3$s.</item>
+        <item quantity="many">Неправильна escape-послідовність у позиції %1$d: очікувалося %2$d шістнадцяткових цифр. Саму зворотну скісну риску пишіть як %3$s.</item>
+        <item quantity="other">Неправильна escape-послідовність у позиції %1$d: очікувалося %2$d шістнадцяткової цифри. Саму зворотну скісну риску пишіть як %3$s.</item>
+    </plurals>
+    <string name="string_escape_error_lone_backslash">Одиночна зворотна скісна риска в позиції %1$d. Саму зворотну скісну риску пишіть як %2$s.</string>
+    <string name="string_escape_error_unknown_escape">Невідома escape-послідовність %1$s у позиції %2$d. Саму зворотну скісну риску пишіть як %3$s.</string>
+    <string name="string_escape_error_braces">Неправильна escape-послідовність %1$s у позиції %2$d. Використовуйте від 1 до 6 шістнадцяткових цифр у фігурних дужках.</string>
+    <string name="string_escape_error_single_quote">Незакрита одинарна лапка в позиції %1$d. Додайте закривну \'.</string>
+    <string name="string_escape_error_double_quote">Незакриті подвійні лапки. Додайте закривні \".</string>
+    <string name="string_escape_error_csv_end">Поле починається з лапок, але не закінчується ними. Додайте закривні \".</string>
+    <string name="string_escape_error_csv_unpaired">Лапка без пари всередині поля. Подвоюйте кожну лапку в полі, взятому в лапки (\"\").</string>
+</resources>

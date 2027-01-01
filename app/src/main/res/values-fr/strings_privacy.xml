@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_title">POLITIQUE DE CONFIDENTIALITÉ DE DEVTOYS</string>
+    <string name="privacy_updated">Dernière mise à jour : décembre 2026</string>
+    <string name="privacy_intro">DevToys est une application open source maintenue par Bartłomiej Aleksander Smolnik (Cir0cuit) (« je », « moi » ou « mon »). Cette page vous informe de mes règles concernant la collecte, l\'utilisation et la divulgation de données personnelles lorsque vous utilisez l\'application (l\'« Application »).</string>
+    <string name="privacy_zero_data_title">1. ENGAGEMENT STRICT « ZÉRO DONNÉE »</string>
+    <string name="privacy_zero_data">L\'Application repose sur un engagement fondamental en faveur de la confidentialité et de la minimisation des données. Je ne collecte, ne traite, n\'enregistre et ne transmets aucune donnée personnelle, aucune statistique d\'utilisation, aucune donnée de télémétrie ni aucun rapport de plantage.</string>
+    <string name="privacy_local_title">2. TRAITEMENT EXCLUSIVEMENT LOCAL</string>
+    <string name="privacy_local">Toutes les opérations et tous les utilitaires fournis par l\'Application traitent les données strictement et exclusivement sur votre appareil. Vos données saisies, vos configurations et les résultats générés ne quittent jamais votre appareil et ne transitent jamais par mes serveurs ni par une infrastructure tierce. L\'Application est exclue de la sauvegarde cloud d\'Android. Si vous passez à un nouvel appareil avec le transfert direct d\'Android, vos paramètres, vos favoris et une éventuelle liste de fabricants importée y sont copiés.</string>
+    <string name="privacy_no_sharing_title">3. AUCUNE COLLECTE NI AUCUN PARTAGE DE DONNÉES</string>
+    <string name="privacy_no_sharing">L\'Application ne collectant aucune donnée, il n\'y a absolument aucun partage, aucune vente ni aucune distribution de données à des tiers, à des annonceurs ou à des fournisseurs de services d\'analyse. Je ne surveille pas votre comportement et n\'établis pas de profils à partir de votre utilisation de l\'Application.</string>
+    <string name="privacy_permissions_title">4. AUTORISATIONS DE L\'APPAREIL</string>
+    <string name="privacy_permissions">L\'Application ne demande aucune autorisation sur l\'appareil et n\'a pas accès au réseau. La prise d\'une photo, le choix d\'une image ainsi que l\'ouverture ou l\'enregistrement d\'un fichier passent par les écrans d\'Android, et l\'Application ne reçoit que l\'élément que vous choisissez. L\'Application ne lit le presse-papiers que lorsque vous appuyez sur un bouton Coller, et n\'y écrit que lorsque vous copiez un résultat. Si vous importez une liste de fabricants MAC, elle est stockée uniquement dans l\'espace privé de l\'application et ne quitte jamais votre appareil.</string>
+    <string name="privacy_shared_content_title">5. CONTENU PARTAGÉ DEPUIS D\'AUTRES APPLICATIONS</string>
+    <string name="privacy_shared_content">Vous pouvez envoyer du texte, des images ou des fichiers à l\'Application avec le menu de partage d\'Android, ou ouvrir des fichiers avec elle depuis un gestionnaire de fichiers. Le contenu partagé ou ouvert est uniquement transmis à l\'outil que vous choisissez (ou au seul outil qui gère ce type de fichier) et traité sur votre appareil ; il n\'est pas conservé plus longtemps que l\'outil ne conserve ses données d\'entrée. Les textes longs peuvent rester dans le cache privé de l\'Application pendant environ une journée. Ce contenu n\'est jamais stocké ailleurs ni transmis. L\'Application ne reçoit que ce que vous partagez ou ouvrez explicitement.</string>
+    <string name="privacy_children_title">6. CONFIDENTIALITÉ DES ENFANTS</string>
+    <string name="privacy_children">Ma politique stricte « zéro donnée » s\'applique à tous. Je ne collecte aucune information permettant d\'identifier une personne, auprès de qui que ce soit, y compris auprès d\'enfants de moins de 13 ans.</string>
+    <string name="privacy_changes_title">7. MODIFICATIONS DE CETTE POLITIQUE DE CONFIDENTIALITÉ</string>
+    <string name="privacy_changes">Les modifications de cette politique de confidentialité sont publiées dans l\'Application et dans le dépôt public du code source. Elles prennent effet dès leur publication.</string>
+    <string name="privacy_contact_title">8. CONTACT</string>
+    <string name="privacy_contact">Pour toute question concernant cette politique de confidentialité, veuillez ouvrir une issue à l\'adresse :\n%1$s</string>
+    <string name="privacy_translation_note">Ce texte est une traduction. En cas de différence avec la version anglaise, celle-ci fait foi.</string>
+</resources>

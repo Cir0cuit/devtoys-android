@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="otp_title">OTP-generator</string>
+    <string name="otp_description">TOTP- en HOTP-codes genereren en controleren</string>
+    <string name="otp_keywords">totp, hotp, 2fa, mfa, otpauth, authenticator, tweestapsverificatie, eenmalige code</string>
+    <string name="otp_secret">Secret (Base32) of otpauth-URI</string>
+    <string name="otp_generate_secret">Secret genereren</string>
+    <string name="otp_issuer">Uitgever</string>
+    <string name="otp_account">Account</string>
+    <string name="otp_type_totp">TOTP (tijd)</string>
+    <string name="otp_type_hotp">HOTP (teller)</string>
+    <plurals name="otp_digits">
+        <item quantity="one">%1$d cijfer</item>
+        <item quantity="other">%1$d cijfers</item>
+    </plurals>
+    <string name="otp_counter">Teller</string>
+    <string name="otp_counter_invalid">Voer een geheel getal van 0 of hoger in.</string>
+    <string name="otp_period">Periode (seconden)</string>
+    <string name="otp_period_invalid">Voer een periode van 1 tot en met 86400 seconden in; 30 is standaard.</string>
+    <string name="otp_empty">Voer een Base32-secret in, plak een otpauth-URI of genereer een secret.</string>
+    <string name="otp_next_in">Volgende code over %1$d s</string>
+    <string name="otp_code_current">Huidige code</string>
+    <string name="otp_code_previous">Vorige code</string>
+    <string name="otp_code_next">Volgende code</string>
+    <string name="otp_code_counter">Code (teller %1$d)</string>
+    <string name="otp_code_counter_next">Volgende code (teller %1$d)</string>
+    <string name="otp_uri">otpauth-URI</string>
+    <string name="otp_check">Code controleren</string>
+    <string name="otp_check_current">Geldig voor de huidige stap.</string>
+    <string name="otp_check_previous">Geldig voor de vorige stap. De andere klok of teller loopt één stap achter.</string>
+    <string name="otp_check_next">Geldig voor de volgende stap. De andere klok of teller loopt één stap voor.</string>
+    <string name="otp_check_invalid">Niet geldig binnen één stap. Controleer het secret, het algoritme, het aantal cijfers en de klok van het apparaat.</string>
+    <string name="otp_error_base32">“%1$s” is geen Base32-teken. Gebruik alleen de letters A-Z en de cijfers 2-7.</string>
+    <string name="otp_error_secret_short">Het secret is te kort. Voer minstens 2 Base32-tekens in.</string>
+    <string name="otp_error_uri_malformed" formatted="false">De otpauth-URI is onjuist opgebouwd. Schrijf spaties in het label als %20.</string>
+    <string name="otp_error_uri_scheme">De URI moet beginnen met otpauth://.</string>
+    <string name="otp_error_uri_type">Het type van de URI moet totp of hotp zijn, zoals in otpauth://totp/...</string>
+    <string name="otp_error_uri_no_secret">De URI heeft geen parameter secret.</string>
+    <string name="otp_error_algorithm">Algoritme %1$s wordt niet ondersteund. Gebruik SHA1, SHA256 of SHA512.</string>
+    <string name="otp_error_digits">Het aantal cijfers moet 6, 7 of 8 zijn.</string>
+    <string name="otp_error_uri_period">De periode moet een positief aantal seconden zijn.</string>
+</resources>

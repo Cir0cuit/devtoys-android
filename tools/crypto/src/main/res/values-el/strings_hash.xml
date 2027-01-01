@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hash_title">Hash / Άθροισμα ελέγχου</string>
+    <string name="hash_description">Hash κειμένου ή αρχείων με MD5, SHA και CRC</string>
+    <string name="hash_keywords">md5, sha, checksum, αρχείο, crc32, sha256sum, επαλήθευση, κατακερματισμός, ακεραιότητα, verify</string>
+    <string name="hash_mode_text">Κείμενο</string>
+    <string name="hash_mode_files">Αρχεία</string>
+    <string name="hash_text_label">Κείμενο</string>
+    <string name="hash_input_encoding">Είσοδος</string>
+    <string name="hash_output_format">Έξοδος</string>
+    <string name="hash_choose_files">Επιλογή αρχείων</string>
+    <plurals name="hash_file_count">
+        <item quantity="one">%1$d αρχείο</item>
+        <item quantity="other">%1$d αρχεία</item>
+    </plurals>
+    <string name="hash_files_read_failed">Δεν ήταν δυνατή η ανάγνωση των αρχείων. Επιλέξτε τα ξανά.</string>
+    <string name="hash_compare_label">Σύγκριση με άθροισμα ελέγχου (προαιρετικό)</string>
+    <string name="hash_compare_paste">Επικόλληση αθροίσματος ελέγχου</string>
+    <string name="hash_compare_match">Ταιριάζει με %1$s</string>
+    <string name="hash_compare_no_match">Δεν ταιριάζει. Ελέγξτε ότι το άθροισμα ελέγχου είναι πλήρες και ότι έχει επιλεγεί ο αλγόριθμός του.</string>
+    <string name="hash_verify_open">Επαλήθευση με αρχείο αθροισμάτων ελέγχου</string>
+    <string name="hash_verify_against">Έλεγχος με βάση το «%1$s»</string>
+    <string name="hash_verify_stop">Διακοπή επαλήθευσης</string>
+    <string name="hash_verify_no_lines">Δεν βρέθηκαν γραμμές με αθροίσματα ελέγχου στο «%1$s». Χρησιμοποιήστε τη μορφή sha256sum ή BSD.</string>
+    <string name="hash_status_ok">OK</string>
+    <string name="hash_status_failed">Αποτυχία</string>
+    <string name="hash_status_pending">Σε έλεγχο</string>
+    <string name="hash_status_missing">Λείπει</string>
+    <plurals name="hash_verify_rest_pending">
+        <item quantity="one">Ελέγχεται %1$,d αρχείο της λίστας</item>
+        <item quantity="other">Ελέγχονται %1$,d αρχεία της λίστας</item>
+    </plurals>
+    <plurals name="hash_verify_rest_missing">
+        <item quantity="one">Δεν επιλέχθηκε %1$,d αρχείο της λίστας</item>
+        <item quantity="other">Δεν επιλέχθηκαν %1$,d αρχεία της λίστας</item>
+    </plurals>
+    <string name="hash_copy_all">Αντιγραφή όλων</string>
+</resources>

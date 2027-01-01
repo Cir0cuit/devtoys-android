@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sql_formatter_title">SQL-formatter</string>
+    <string name="sql_formatter_description">SQL-query\'s opmaken of verkleinen</string>
+    <string name="sql_formatter_keywords">sql, format, opmaken, minify, verkleinen, query, database</string>
+    <string name="sql_formatter_input">SQL-invoer</string>
+    <string name="sql_formatter_case_upper">Hoofdletters</string>
+    <string name="sql_formatter_case_lower">Kleine letters</string>
+    <string name="sql_formatter_case_keep">Behouden</string>
+    <string name="sql_formatter_output_minified">Verkleinde SQL</string>
+    <string name="sql_formatter_output_formatted">Opgemaakte SQL</string>
+    <string name="sql_formatter_error">Kan de invoer niet opmaken. %1$s</string>
+    <string name="sql_formatter_not_closed">Een string, naam tussen aanhalingstekens of commentaar is niet afgesloten. Alles vanaf het begin ervan blijft daarom ongewijzigd.</string>
+</resources>

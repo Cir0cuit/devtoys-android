@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="case_title">大小寫與命名轉換</string>
+    <string name="case_description">將文字轉換為大寫、小寫、標題、camel、snake 或 kebab 格式</string>
+    <string name="case_keywords">大寫, 小寫, 駝峰式, 蛇形命名, 命名規則, 標題, camel, snake, kebab, slug, slugify, train, dot</string>
+    <string name="case_upper">大寫</string>
+    <string name="case_lower">小寫</string>
+    <string name="case_title_case">標題大小寫</string>
+    <string name="case_sentence">句首大寫</string>
+    <string name="case_slug">Slug</string>
+    <string name="case_ascii_fold">去除重音 (ASCII)</string>
+    <string name="case_swap">大小寫互換</string>
+    <string name="case_alternating">大小寫交錯</string>
+    <string name="case_detected">偵測到：%1$s</string>
+    <string name="case_share_named">分享「%1$s」</string>
+    <string name="case_device_locale">一般文字的大小寫依裝置地區設定轉換</string>
+    <string name="case_hint">輕觸一列即可複製，長按即可分享。</string>
+</resources>

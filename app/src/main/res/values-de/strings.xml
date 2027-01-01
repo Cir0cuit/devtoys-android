@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_tools">Tools</string>
+    <string name="tab_favorites">Favoriten</string>
+    <string name="tab_settings">Einstellungen</string>
+    <string name="tools_search">%1$d Tools durchsuchen</string>
+    <string name="tools_search_clear">Suche leeren</string>
+    <string name="tools_search_empty">Kein Tool passt zu „%1$s“. Ein kürzeres Wort versuchen.</string>
+    <string name="tools_recent">Zuletzt verwendet</string>
+    <string name="tools_favorite">Favorit</string>
+    <string name="favorites_empty">Noch keine Favoriten</string>
+    <string name="favorites_empty_note">Ein Tool öffnen und auf den Stern tippen oder das Tool in der Liste lange drücken.</string>
+    <string name="share_no_tool">Kein Tool kann diesen Inhalt öffnen</string>
+    <string name="share_open_failed">Datei konnte nicht geöffnet werden: %1$s</string>
+    <string name="share_open_image">Bild öffnen mit</string>
+    <string name="share_open_text">Text öffnen mit</string>
+    <string name="share_open_file">%1$s öffnen mit</string>
+    <string name="settings_language">Sprache</string>
+    <string name="settings_language_system">Systemstandard</string>
+    <string name="settings_appearance">Darstellung</string>
+    <string name="settings_theme">Design</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Hell</string>
+    <string name="settings_theme_dark">Dunkel</string>
+    <string name="settings_accent">Akzentfarbe</string>
+    <string name="settings_amoled">AMOLED-Schwarz</string>
+    <string name="settings_amoled_note">Rein schwarzer Hintergrund im dunklen Design</string>
+    <string name="settings_amoled_unavailable">Im dunklen Design verfügbar</string>
+    <string name="settings_display">Display</string>
+    <string name="settings_hide_status_bar">Statusleiste ausblenden</string>
+    <string name="settings_accessibility">Bedienungshilfen</string>
+    <string name="settings_high_contrast">Hoher Kontrast</string>
+    <string name="settings_high_contrast_note">Stärkerer Kontrast bei Text und Umrissen</string>
+    <string name="settings_about">Über die App</string>
+    <string name="settings_report">Fehler melden oder Funktion vorschlagen</string>
+    <string name="settings_source">Quellcode</string>
+    <string name="settings_libraries">Open-Source-Lizenzen</string>
+    <string name="settings_license">Lizenz (Apache 2.0)</string>
+    <string name="settings_privacy">Datenschutzerklärung</string>
+    <string name="settings_version">Version %1$s</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_converters">Conversores</string>
+    <string name="category_encoders_decoders">Codificadores y decodificadores</string>
+    <string name="category_formatters">Formateadores</string>
+    <string name="category_generators">Generadores</string>
+    <string name="category_cryptography">Criptografía</string>
+    <string name="category_text">Texto</string>
+    <string name="category_network_system">Red y sistema</string>
+    <string name="category_graphics">Gráficos</string>
+</resources>

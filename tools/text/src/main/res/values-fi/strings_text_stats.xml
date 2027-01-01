@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_stats_title">Tekstitilastot</string>
+    <string name="text_stats_description">Laske merkit, sanat, rivit ja tavut</string>
+    <string name="text_stats_keywords">laske, tilasto, analysointi, pituus, sanat, sanamäärä, merkit, merkkimäärä, tavut, grafeemit, rivit</string>
+    <string name="text_stats_chars">Merkit (UTF-16-yksiköt)</string>
+    <string name="text_stats_code_points">Koodipisteet</string>
+    <string name="text_stats_graphemes">Grafeemit (näkyvät merkit)</string>
+    <string name="text_stats_words">Sanat</string>
+    <string name="text_stats_sentences">Virkkeet</string>
+    <string name="text_stats_lines">Rivit</string>
+    <plurals name="text_stats_lines_value">
+        <item quantity="one">%1$d (%2$d ei-tyhjä)</item>
+        <item quantity="other">%1$d (%2$d ei-tyhjää)</item>
+    </plurals>
+    <string name="text_stats_longest_line">Pisin rivi</string>
+    <plurals name="text_stats_longest_line_value">
+        <item quantity="one">%1$d merkki</item>
+        <item quantity="other">%1$d merkkiä</item>
+    </plurals>
+    <string name="text_stats_line_endings">Rivinloput</string>
+    <string name="text_stats_line_endings_none">Ei mitään</string>
+    <string name="text_stats_line_endings_mixed">Sekalaiset (%1$s)</string>
+    <string name="text_stats_bytes">Tavut</string>
+    <string name="text_stats_latin1_not_encodable">Ei koodattavissa Latin-1:ksi</string>
+    <string name="text_stats_reading_time">Lukuaika</string>
+    <string name="text_stats_under_one_minute">alle 1 min</string>
+    <plurals name="text_stats_minutes">
+        <item quantity="one">%1$d min</item>
+        <item quantity="other">%1$d min</item>
+    </plurals>
+    <string name="text_stats_top_words">Yleisimmät sanat</string>
+</resources>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chmod_title">chmod 計算機</string>
+    <string name="chmod_description">將檔案權限轉換為 chmod 值</string>
+    <string name="chmod_keywords">chmod, 權限, 檔案權限, linux, 八進位, 擁有者, 群組, umask, setuid, sticky</string>
+    <string name="chmod_tab_permissions">權限</string>
+    <string name="chmod_input">八進位、符號或運算式</string>
+    <string name="chmod_error_input">請輸入八進位（例如 755 或 4755）、符號（例如 rwxr-xr-x 或 -rw-r--r--），或運算式（例如 u+x,go-w）。</string>
+    <string name="chmod_applied_to">套用於 %1$s (%2$s)</string>
+    <string name="chmod_read">讀取</string>
+    <string name="chmod_write">寫入</string>
+    <string name="chmod_execute">執行</string>
+    <string name="chmod_owner">擁有者</string>
+    <string name="chmod_group">群組</string>
+    <string name="chmod_public">其他人</string>
+    <string name="chmod_checkbox">%1$s，%2$s</string>
+    <string name="chmod_checkbox_read">讀取</string>
+    <string name="chmod_checkbox_write">寫入</string>
+    <string name="chmod_checkbox_execute">執行</string>
+    <string name="chmod_sticky">sticky</string>
+    <string name="chmod_result_octal">八進位</string>
+    <string name="chmod_result_symbolic">符號</string>
+    <string name="chmod_result_file_type">檔案類型</string>
+    <string name="chmod_result_command">指令</string>
+    <string name="chmod_type_regular">一般檔案</string>
+    <string name="chmod_type_directory">目錄</string>
+    <string name="chmod_type_symlink">符號連結</string>
+    <string name="chmod_type_character_device">字元裝置</string>
+    <string name="chmod_type_block_device">區塊裝置</string>
+    <string name="chmod_type_pipe">具名管道</string>
+    <string name="chmod_type_socket">Socket</string>
+    <string name="chmod_umask_error">請以八進位數字輸入 umask，例如 022 或 077。</string>
+    <string name="chmod_umask_new_files">新檔案</string>
+    <string name="chmod_umask_new_directories">新目錄</string>
+    <string name="chmod_umask_desired">想要的權限，例如 644 或 rwxr-x---</string>
+    <string name="chmod_umask_desired_error">請輸入想要的權限：八進位（例如 644）或符號（例如 rw-r--r--）。</string>
+    <string name="chmod_umask_for_files">檔案的 umask</string>
+    <string name="chmod_umask_for_directories">目錄的 umask</string>
+    <string name="chmod_umask_no_execute">無：新檔案一律不會取得執行位元</string>
+</resources>

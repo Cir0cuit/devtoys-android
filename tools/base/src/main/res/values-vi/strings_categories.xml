@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_converters">Chuyển đổi</string>
+    <string name="category_encoders_decoders">Encode &amp; decode</string>
+    <string name="category_formatters">Định dạng</string>
+    <string name="category_generators">Tạo dữ liệu</string>
+    <string name="category_cryptography">Mật mã</string>
+    <string name="category_text">Văn bản</string>
+    <string name="category_network_system">Mạng &amp; hệ thống</string>
+    <string name="category_graphics">Đồ họa</string>
+</resources>

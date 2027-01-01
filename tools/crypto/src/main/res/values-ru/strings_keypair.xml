@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keypair_title">Генератор пар ключей</string>
+    <string name="keypair_description">Генерация ключей RSA и EC в PEM, SSH и JWK</string>
+    <string name="keypair_keywords">rsa, ec, ecdsa, ssh, pem, jwk, открытый ключ, публичный ключ, закрытый ключ, приватный ключ, ключевая пара, openssh, public key, private key</string>
+    <string name="keypair_type">Тип ключа</string>
+    <string name="keypair_ssh_comment">Комментарий SSH (необязательно)</string>
+    <string name="keypair_generate">Генерировать</string>
+    <string name="keypair_generating">Генерация… Для RSA 4096 она может занять несколько секунд.</string>
+    <string name="keypair_error">Не удалось сгенерировать ключ (%1$s). Попробуйте другой тип ключа.</string>
+    <string name="keypair_ssh_public">Открытый ключ OpenSSH</string>
+    <string name="keypair_ssh_fingerprint">Отпечаток SSH</string>
+    <string name="keypair_public_pem">Открытый ключ (SPKI PEM)</string>
+    <string name="keypair_private_pem">Закрытый ключ (PKCS#8 PEM)</string>
+    <string name="keypair_public_jwk">Открытый JWK</string>
+    <string name="keypair_private_jwk">Закрытый JWK</string>
+    <string name="keypair_save_public">Сохранить открытый ключ</string>
+    <string name="keypair_save_private">Сохранить закрытый ключ</string>
+</resources>

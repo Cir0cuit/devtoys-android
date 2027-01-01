@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_picker_title">Farvekonverter</string>
+    <string name="color_picker_description">Konvertér farver mellem HEX, RGB, HSL og HSV</string>
+    <string name="color_picker_keywords">color, hex, rgb, hsl, hsv, oklch, lab, cmyk, eyedropper, farve, farver, farvevælger, pipette</string>
+    <string name="color_picker_from_image">Fra billede</string>
+    <string name="color_picker_dominant_colors">Dominerende farver</string>
+    <string name="color_picker_use_swatch">Brug “%1$s” %2$s</string>
+    <string name="color_picker_format_name">Navn</string>
+</resources>

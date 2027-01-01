@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_types_title">Tipuri de date din JSON</string>
+    <string name="json_types_description">Generează modele cu tipuri din JSON</string>
+    <string name="json_types_keywords">json, types, kotlin, typescript, swift, go, java, python, csharp, dart, rust, clasă, class, model</string>
+    <string name="json_types_language">Limbaj</string>
+    <string name="json_types_library">Bibliotecă</string>
+    <string name="json_types_library_none">Niciuna</string>
+    <string name="json_types_all_nullable">Toate pot fi null</string>
+    <string name="json_types_mutable">Modificabile</string>
+    <string name="json_types_camel_case">Chei camelCase</string>
+    <plurals name="json_types_error_depth">
+        <item quantity="one">JSON-ul este imbricat prea adânc. Păstrează mai puțin de %1$d nivel.</item>
+        <item quantity="few">JSON-ul este imbricat prea adânc. Păstrează mai puțin de %1$d niveluri.</item>
+        <item quantity="other">JSON-ul este imbricat prea adânc. Păstrează mai puțin de %1$d de niveluri.</item>
+    </plurals>
+    <string name="json_types_error_stack">JSON-ul este imbricat prea adânc pentru a fi convertit.</string>
+    <string name="json_types_error_invalid">JSON nevalid: %1$s</string>
+    <string name="json_types_error_at">linia %1$d, coloana %2$d: %3$s.</string>
+    <string name="json_types_error_check">verifică parantezele, ghilimelele și virgulele.</string>
+    <string name="json_types_error_root">nivelul superior trebuie să fie un obiect sau un array.</string>
+    <string name="json_types_problem_end">JSON-ul se termină neașteptat</string>
+    <string name="json_types_problem_key">O cheie trebuie să fie un șir</string>
+    <string name="json_types_problem_colon">Lipsește \':\' după o cheie</string>
+    <string name="json_types_problem_comma">Lipsește \',\' sau \'}\'</string>
+    <string name="json_types_problem_rest">Text neașteptat după sfârșitul JSON-ului</string>
+</resources>

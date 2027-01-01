@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reference_search_clear">Rensa sökningen</string>
+    <string name="reference_collapse">Fäll ihop ”%1$s”</string>
+    <string name="reference_expand">Fäll ut ”%1$s”</string>
+</resources>

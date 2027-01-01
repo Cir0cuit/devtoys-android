@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">返回</string>
+    <string name="common_about_tool">關於此工具</string>
+    <string name="common_favorite_add">加入最愛</string>
+    <string name="common_favorite_remove">從最愛中移除</string>
+    <string name="common_cancel">取消</string>
+    <string name="common_close">關閉</string>
+    <string name="common_done">完成</string>
+    <string name="common_ok">確定</string>
+    <string name="common_clear">清除</string>
+    <string name="common_copy">複製</string>
+    <string name="common_paste">貼上</string>
+    <string name="common_save">儲存</string>
+    <string name="common_share">分享</string>
+    <string name="common_open_file">開啟檔案</string>
+    <string name="common_search">搜尋</string>
+    <string name="common_input">輸入</string>
+    <string name="common_output">輸出</string>
+    <string name="common_encode">編碼</string>
+    <string name="common_decode">解碼</string>
+    <string name="common_copy_named">複製「%1$s」</string>
+    <string name="common_clear_named">清除「%1$s」</string>
+    <string name="common_paste_named">貼到「%1$s」</string>
+    <string name="common_output_empty">結果會顯示在這裡。</string>
+    <string name="common_long_text_note">僅顯示前 %1$,d 個字元，共 %2$,d 個。複製或儲存即可取得完整內容。</string>
+    <string name="common_long_text_locked">%1$s，%2$s。內容太長，無法在此編輯。</string>
+    <string name="common_long_text_beginning">%1$s，%2$s。僅顯示開頭部分。</string>
+    <plurals name="common_characters">
+        <item quantity="other">%1$,d 個字元</item>
+    </plurals>
+    <plurals name="common_lines">
+        <item quantity="other">%1$,d 行</item>
+    </plurals>
+    <string name="common_copied">已複製</string>
+    <string name="common_saved">已儲存</string>
+    <string name="common_clipboard_too_large">內容太大，無法放入剪貼簿</string>
+    <string name="common_share_too_large">內容太大，無法以文字分享。請改為儲存成檔案。</string>
+    <string name="common_no_share_target">沒有應用程式可以接收分享的文字</string>
+    <string name="common_no_file_manager">找不到檔案管理員</string>
+    <string name="common_file_open_failed">無法開啟檔案</string>
+    <string name="common_file_save_failed">無法儲存檔案</string>
+    <string name="common_file_too_large">檔案大於 %1$s</string>
+</resources>

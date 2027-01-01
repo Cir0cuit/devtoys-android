@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="base64_title">Encoder/decoder Base64</string>
+    <string name="base64_description">Codifica e decodifica testo in Base64</string>
+    <string name="base64_keywords">base64, encode, decode, encoder, decoder, codificare, decodificare, url-safe, mime</string>
+    <string name="base64_alphabet_standard">Standard</string>
+    <string name="base64_alphabet_url_safe">URL-safe</string>
+    <string name="base64_option_padding">Padding =</string>
+    <string name="base64_option_wrap">A capo a 76</string>
+    <string name="base64_error_length">Questo Base64 ha un carattere di troppo o in meno. Controlla che sia stato copiato per intero.</string>
+    <string name="base64_error_invalid">Questo non è un Base64 valido. Usa solo A-Z, a-z, 0-9, + / (o - _) e il padding =.</string>
+</resources>

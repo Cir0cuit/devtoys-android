@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reference_search_clear">Tøm søket</string>
+    <string name="reference_collapse">Fold sammen «%1$s»</string>
+    <string name="reference_expand">Fold ut «%1$s»</string>
+</resources>

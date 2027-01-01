@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chmod_title">Kalkulator chmod</string>
+    <string name="chmod_description">Zamiana uprawnień plików na wartości chmod</string>
+    <string name="chmod_keywords">uprawnienia, prawa dostępu, linux, ósemkowo, octal, umask, setuid, setgid, sticky, właściciel</string>
+    <string name="chmod_tab_permissions">Uprawnienia</string>
+    <string name="chmod_input">Zapis ósemkowy, symboliczny lub wyrażenie</string>
+    <string name="chmod_error_input">Wpisz wartość ósemkową, np. 755 lub 4755, symboliczną, np. rwxr-xr-x lub -rw-r--r--, albo wyrażenie, np. u+x,go-w.</string>
+    <string name="chmod_applied_to">Zastosowano do %1$s (%2$s)</string>
+    <string name="chmod_read">Odczyt</string>
+    <string name="chmod_write">Zapis</string>
+    <string name="chmod_execute">Wykonanie</string>
+    <string name="chmod_owner">Właściciel</string>
+    <string name="chmod_group">Grupa</string>
+    <string name="chmod_public">Inni</string>
+    <string name="chmod_checkbox">%1$s, %2$s</string>
+    <string name="chmod_checkbox_read">odczyt</string>
+    <string name="chmod_checkbox_write">zapis</string>
+    <string name="chmod_checkbox_execute">wykonanie</string>
+    <string name="chmod_sticky">sticky</string>
+    <string name="chmod_result_octal">Ósemkowo</string>
+    <string name="chmod_result_symbolic">Symbolicznie</string>
+    <string name="chmod_result_file_type">Typ pliku</string>
+    <string name="chmod_result_command">Polecenie</string>
+    <string name="chmod_type_regular">Zwykły plik</string>
+    <string name="chmod_type_directory">Katalog</string>
+    <string name="chmod_type_symlink">Dowiązanie symboliczne</string>
+    <string name="chmod_type_character_device">Urządzenie znakowe</string>
+    <string name="chmod_type_block_device">Urządzenie blokowe</string>
+    <string name="chmod_type_pipe">Potok nazwany</string>
+    <string name="chmod_type_socket">Gniazdo</string>
+    <string name="chmod_umask_error">Wpisz umask cyframi ósemkowymi, np. 022 lub 077.</string>
+    <string name="chmod_umask_new_files">Nowe pliki</string>
+    <string name="chmod_umask_new_directories">Nowe katalogi</string>
+    <string name="chmod_umask_desired">Docelowe uprawnienia, np. 644 lub rwxr-x---</string>
+    <string name="chmod_umask_desired_error">Wpisz docelowe uprawnienia ósemkowo, np. 644, lub symbolicznie, np. rw-r--r--.</string>
+    <string name="chmod_umask_for_files">umask dla plików</string>
+    <string name="chmod_umask_for_directories">umask dla katalogów</string>
+    <string name="chmod_umask_no_execute">Brak: nowe pliki nigdy nie dostają bitów wykonania</string>
+</resources>

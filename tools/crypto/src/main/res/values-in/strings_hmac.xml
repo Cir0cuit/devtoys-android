@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hmac_title">Kalkulator HMAC</string>
+    <string name="hmac_description">Tanda tangani atau verifikasi teks dengan kunci HMAC</string>
+    <string name="hmac_keywords">hash, signature, tanda tangan, webhook, verify, verifikasi, kunci rahasia</string>
+    <string name="hmac_message_label">Pesan</string>
+    <string name="hmac_key_label">Kunci rahasia</string>
+    <string name="hmac_message_encoding">Pesan</string>
+    <string name="hmac_key_encoding">Kunci</string>
+    <string name="hmac_expected_label">Tanda tangan yang diharapkan (opsional)</string>
+    <string name="hmac_expected_paste">Tempel tanda tangan</string>
+    <string name="hmac_signature_valid">Tanda tangan valid</string>
+    <string name="hmac_signature_invalid">Tidak valid. Periksa kunci, encoding-nya, dan algoritma.</string>
+    <string name="hmac_error_empty_key">Kunci kosong setelah didekode. Masukkan minimal satu byte.</string>
+    <string name="hmac_error_failed">Tidak dapat menghitung %1$s. Pilih algoritma lain.</string>
+</resources>

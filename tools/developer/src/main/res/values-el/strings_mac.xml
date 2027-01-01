@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mac_title">Αναζήτηση διεύθυνσης MAC</string>
+    <string name="mac_description">Μορφοποίηση διεύθυνσης MAC και εύρεση του κατασκευαστή</string>
+    <string name="mac_keywords">address, μορφή, oui, κατασκευαστής, vendor, eui-64, arp, κάρτα δικτύου</string>
+    <string name="mac_input">Διεύθυνση MAC, IPv6 με EUI-64 ή επικολλημένο κείμενο</string>
+    <string name="mac_hint">Εισαγάγετε 12 ψηφία hex, π.χ. 00:1A:2B:3C:4D:5E, ή διεύθυνση IPv6 με EUI-64, ή επικολλήστε την έξοδο του arp -a ή του ip neigh.</string>
+    <plurals name="mac_found">
+        <item quantity="one">Βρέθηκε %1$d διεύθυνση</item>
+        <item quantity="other">Βρέθηκαν %1$d διευθύνσεις</item>
+    </plurals>
+    <plurals name="mac_found_capped">
+        <item quantity="one">Βρέθηκε %1$d διεύθυνση, εμφανίζονται οι πρώτες %2$d.</item>
+        <item quantity="other">Βρέθηκαν %1$d διευθύνσεις, εμφανίζονται οι πρώτες %2$d.</item>
+    </plurals>
+    <string name="mac_share_title">Διευθύνσεις MAC</string>
+    <string name="mac_share_csv">Κοινοποίηση ως CSV</string>
+    <string name="mac_address">Διεύθυνση MAC</string>
+    <string name="mac_vendor">Κατασκευαστής</string>
+    <string name="mac_type">Τύπος</string>
+    <string name="mac_administration">Διαχείριση</string>
+    <string name="mac_administration_local">Τοπική (bit U/L = 1)</string>
+    <string name="mac_administration_universal">Καθολική (εκχώρηση από τον κατασκευαστή)</string>
+    <string name="mac_format_colon">Με άνω και κάτω τελείες</string>
+    <string name="mac_format_hyphen">Με παύλες</string>
+    <string name="mac_format_cisco">Μορφή Cisco με τελείες</string>
+    <string name="mac_eui64">Αναγνωριστικό διεπαφής EUI-64</string>
+    <string name="mac_link_local">IPv6 link-local (SLAAC)</string>
+    <string name="mac_type_unicast">Unicast</string>
+    <string name="mac_type_multicast">Multicast</string>
+    <string name="mac_type_broadcast">Broadcast</string>
+    <string name="mac_type_unicast_in_list">unicast</string>
+    <string name="mac_type_multicast_in_list">multicast</string>
+    <string name="mac_type_broadcast_in_list">broadcast</string>
+    <string name="mac_vendor_broadcast">Κανένας: διεύθυνση broadcast</string>
+    <string name="mac_vendor_multicast">Κανένας: διεύθυνση multicast</string>
+    <string name="mac_vendor_local">Κανένας: τοπική διαχείριση</string>
+    <string name="mac_vendor_loading">Αναζήτηση…</string>
+    <string name="mac_vendor_no_list">Δεν έχει εισαχθεί λίστα κατασκευαστών</string>
+    <string name="mac_vendor_unknown">Δεν υπάρχει στη λίστα που έχει εισαχθεί</string>
+    <string name="mac_local_note">Το bit τοπικής διαχείρισης είναι ενεργό. Συνήθως πρόκειται για τυχαία διεύθυνση MAC για προστασία του απορρήτου (Wi-Fi σε Android, iOS και Windows), επομένως δεν αντιστοιχεί σε κατασκευαστή.</string>
+    <string name="mac_vendor_list">Λίστα κατασκευαστών</string>
+    <string name="mac_vendor_list_loading">Φόρτωση της λίστας κατασκευαστών…</string>
+    <plurals name="mac_vendor_list_imported">
+        <item quantity="one">%1$,d πρόθεμα κατασκευαστή, εισαγωγή: %2$s.</item>
+        <item quantity="other">%1$,d προθέματα κατασκευαστών, εισαγωγή: %2$s.</item>
+    </plurals>
+    <string name="mac_vendor_list_none">Τα ονόματα κατασκευαστών προέρχονται από τη δημόσια λίστα OUI της IEEE, η οποία δεν περιλαμβάνεται στο DevToys. Πατήστε «Λήψη» για να ανοίξετε το oui.txt στο πρόγραμμα περιήγησης, αποθηκεύστε το με την επιλογή λήψης του προγράμματος περιήγησης και μετά εισαγάγετέ το εδώ. Το αρχείο παραμένει σε αυτή τη συσκευή.</string>
+    <string name="mac_replace">Αντικατάσταση</string>
+    <string name="mac_remove">Κατάργηση</string>
+    <string name="mac_download">Λήψη</string>
+    <string name="mac_import">Εισαγωγή</string>
+    <string name="mac_error_not_oui">Αυτό δεν μοιάζει με το oui.txt της IEEE. Κατεβάστε το oui.txt από την IEEE και εισαγάγετε εκείνο το αρχείο.</string>
+    <string name="mac_error_read">Δεν ήταν δυνατή η ανάγνωση του αρχείου.</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="url_title">URL кодер / декодер</string>
+    <string name="url_description">Процентно кодирање, декодирање и парсирање URL-ова</string>
+    <string name="url_keywords">encode, query, utm, кодирај, парсирање, упит, параметри, процентно кодирање, линк, веб-адреса</string>
+    <string name="url_mode_parse">Парсирај</string>
+    <string name="url_mode_component">Компонента</string>
+    <string name="url_mode_full">Цео URL</string>
+    <string name="url_mode_form">Формулар</string>
+    <string name="url_decode_repeatedly">Декодирај више пута</string>
+    <string name="url_warning_lone_percent">Иза неких знакова „%“ не стоје две хекс цифре; остављени су како јесу.</string>
+    <string name="url_warning_invalid_utf8">Ескејп секвенце нису исправан UTF-8; неисправни бајтови су приказани као �.</string>
+    <string name="url_parse_input">URL за парсирање</string>
+    <string name="url_part_scheme">Шема</string>
+    <string name="url_part_user_info">Подаци о кориснику</string>
+    <string name="url_part_host">Хост</string>
+    <string name="url_part_port">Порт</string>
+    <string name="url_part_path">Путања</string>
+    <string name="url_part_fragment">Фрагмент</string>
+    <string name="url_query_parameters">Параметри упита</string>
+    <string name="url_without_tracking">Без параметара за праћење</string>
+</resources>

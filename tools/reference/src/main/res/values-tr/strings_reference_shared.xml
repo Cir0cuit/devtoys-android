@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reference_search_clear">Aramayı temizle</string>
+    <string name="reference_collapse">Daralt: %1$s</string>
+    <string name="reference_expand">Genişlet: %1$s</string>
+</resources>

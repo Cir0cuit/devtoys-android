@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_types_title">JSON naar types</string>
+    <string name="json_types_description">Getypeerde modellen genereren uit JSON</string>
+    <string name="json_types_keywords">json, types, kotlin, typescript, swift, go, java, python, csharp, dart, rust, class, klasse, model</string>
+    <string name="json_types_language">Taal</string>
+    <string name="json_types_library">Bibliotheek</string>
+    <string name="json_types_library_none">Geen</string>
+    <string name="json_types_all_nullable">Alles nullable</string>
+    <string name="json_types_mutable">Mutable</string>
+    <string name="json_types_camel_case">camelCase-sleutels</string>
+    <plurals name="json_types_error_depth">
+        <item quantity="one">De JSON is te diep genest. Blijf onder %1$d niveau.</item>
+        <item quantity="other">De JSON is te diep genest. Blijf onder %1$d niveaus.</item>
+    </plurals>
+    <string name="json_types_error_stack">De JSON is te diep genest voor omzetting.</string>
+    <string name="json_types_error_invalid">Geen geldige JSON: %1$s</string>
+    <string name="json_types_error_at">regel %1$d, kolom %2$d: %3$s.</string>
+    <string name="json_types_error_check">controleer haken, aanhalingstekens en komma\'s.</string>
+    <string name="json_types_error_root">het bovenste niveau moet een object of een array zijn.</string>
+    <string name="json_types_problem_end">Onverwacht einde van de JSON</string>
+    <string name="json_types_problem_key">Een sleutel moet een string zijn</string>
+    <string name="json_types_problem_colon">\':\' verwacht na een sleutel</string>
+    <string name="json_types_problem_comma">\',\' of \'}\' verwacht</string>
+    <string name="json_types_problem_rest">Onverwachte tekst na het einde van de JSON</string>
+</resources>

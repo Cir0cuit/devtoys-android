@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="image_base64_title">Obrázok ↔ Base64</string>
+    <string name="image_base64_description">Prevod obrázkov na Base64 a späť</string>
+    <string name="image_base64_keywords">image, obrázok, fotka, base64, encode, decode, kódovať, dekódovať, data uri</string>
+    <string name="image_base64_mode_encode">Na Base64</string>
+    <string name="image_base64_mode_decode">Na obrázok</string>
+    <string name="image_base64_pick_image">Vybrať obrázok</string>
+    <string name="image_base64_take_photo">Odfotiť</string>
+    <string name="image_base64_no_camera">Nie je dostupná žiadna aplikácia fotoaparátu</string>
+    <string name="image_base64_add_prefix">Pridať prefix data URI</string>
+    <string name="image_base64_selected_image">Vybraný obrázok</string>
+    <string name="image_base64_save_txt">Uložiť ako .txt</string>
+    <string name="image_base64_copy_all">Kopírovať všetko</string>
+    <string name="image_base64_copy_all_unavailable">Kopírovať všetko, nedostupné: príliš dlhé pre schránku</string>
+    <string name="image_base64_clipboard_too_long">Príliš dlhé pre schránku Androidu. Uložte to ako textový súbor.</string>
+    <string name="image_base64_shortened">Zobrazené znaky: prvých %1$d z %2$,d.</string>
+    <string name="image_base64_warning_not_image">Tento súbor sa nepodarilo prečítať ako obrázok, preto sú vo výstupe zakódované jeho pôvodné bajty.</string>
+    <string name="image_base64_error_too_large">Tento obrázok je príliš veľký na načítanie. Skúste menší.</string>
+    <string name="image_base64_error_open">Obrázok sa nepodarilo načítať: súbor sa nedá otvoriť. Skúste iný súbor.</string>
+    <string name="image_base64_error_load_reason">Obrázok sa nepodarilo načítať: %1$s. Skúste iný súbor.</string>
+    <string name="image_base64_error_load">Obrázok sa nepodarilo načítať. Skúste iný súbor.</string>
+    <string name="image_base64_load_txt">Načítať .txt</string>
+    <string name="image_base64_save_png">Uložiť PNG</string>
+    <string name="image_base64_decode_input">Base64 alebo data URI</string>
+    <string name="image_base64_preview">Náhľad · %1$d × %2$d</string>
+    <string name="image_base64_decoded_image">Dekódovaný obrázok</string>
+    <string name="image_base64_share_chooser">Zdieľať obrázok</string>
+    <string name="image_base64_error_share">Obrázok sa nepodarilo zdieľať</string>
+    <string name="image_base64_error_not_image">Tento Base64 nie je obrázok, ktorý toto zariadenie dokáže prečítať. Skontrolujte, či je úplný.</string>
+    <string name="image_base64_error_invalid">Tento Base64 sa nepodarilo dekódovať. Skontrolujte, či je úplný.</string>
+    <string name="image_base64_error_too_large_device">Tento obrázok je pre toto zariadenie príliš veľký. Skúste menší.</string>
+    <string name="image_base64_error_clipboard_empty">V schránke nie je žiadny text. Najprv skopírujte Base64.</string>
+    <string name="image_base64_error_clipboard">Schránku sa nepodarilo prečítať. Skúste namiesto toho načítať súbor .txt.</string>
+    <string name="image_base64_error_text_file_reason">Textový súbor sa nepodarilo prečítať: %1$s</string>
+    <string name="image_base64_error_text_file">Textový súbor sa nepodarilo prečítať.</string>
+</resources>

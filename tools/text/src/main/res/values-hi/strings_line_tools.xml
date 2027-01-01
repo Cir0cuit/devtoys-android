@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="line_tools_title">लाइन टूल</string>
+    <string name="line_tools_description">लाइनें सॉर्ट, फ़िल्टर या ठीक करें, जोड़ें, डुप्लीकेट हटाएं</string>
+    <string name="line_tools_keywords">line, sort, dedupe, count, grep, filter, join, split, crlf, uniq, shuffle, सॉर्ट, फ़िल्टर, डुप्लीकेट, जोड़ें, गिनें</string>
+    <string name="line_tools_operation">ऑपरेशन</string>
+    <string name="line_tools_op_sort">A–Z सॉर्ट करें</string>
+    <string name="line_tools_op_sort_desc">Z–A सॉर्ट करें</string>
+    <string name="line_tools_op_natural">नैचुरल सॉर्ट</string>
+    <string name="line_tools_op_sort_ignore_case">केस अनदेखा करके सॉर्ट करें</string>
+    <string name="line_tools_op_sort_length">लंबाई के हिसाब से सॉर्ट करें</string>
+    <string name="line_tools_op_reverse">क्रम उलटें</string>
+    <string name="line_tools_op_shuffle">शफ़ल करें</string>
+    <string name="line_tools_op_dedupe">डुप्लीकेट हटाएं</string>
+    <string name="line_tools_op_dedupe_ignore_case">केस अनदेखा करके डुप्लीकेट हटाएं</string>
+    <string name="line_tools_op_duplicates">सिर्फ़ डुप्लीकेट रखें</string>
+    <string name="line_tools_op_count_each">गिनें कि हर लाइन कितनी बार है</string>
+    <string name="line_tools_op_filter">लाइनें फ़िल्टर करें (grep)</string>
+    <string name="line_tools_op_join">लाइनें जोड़कर सूची बनाएं</string>
+    <string name="line_tools_op_split">लाइनों में बांटें</string>
+    <string name="line_tools_op_remove_blank">खाली लाइनें हटाएं</string>
+    <string name="line_tools_op_trim">लाइनें ट्रिम करें</string>
+    <string name="line_tools_op_trim_end">लाइन के आखिर का व्हाइटस्पेस हटाएं</string>
+    <string name="line_tools_op_number">लाइन नंबर डालें</string>
+    <string name="line_tools_op_unnumber">लाइन नंबर हटाएं</string>
+    <string name="line_tools_op_tabs_to_spaces">टैब को स्पेस में बदलें</string>
+    <string name="line_tools_op_spaces_to_tabs">शुरुआती स्पेस को टैब में बदलें</string>
+    <string name="line_tools_op_to_lf">लाइन एंडिंग को LF में बदलें</string>
+    <string name="line_tools_op_to_crlf">लाइन एंडिंग को CRLF में बदलें</string>
+    <string name="line_tools_op_remove_bom">BOM हटाएं</string>
+    <string name="line_tools_pattern_regex">रेगुलर एक्सप्रेशन</string>
+    <string name="line_tools_pattern_text">ढूंढने के लिए टेक्स्ट</string>
+    <string name="line_tools_invert">इन्वर्ट करें</string>
+    <string name="line_tools_shuffle_again">फिर से शफ़ल करें</string>
+    <string name="line_tools_separator">सेपरेटर</string>
+    <string name="line_tools_wrap">ब्रैकेट</string>
+    <string name="line_tools_wrap_none">कोई नहीं</string>
+    <string name="line_tools_quote">कोट</string>
+    <string name="line_tools_quote_none">कोई नहीं</string>
+    <string name="line_tools_quote_single">\'a\' (अंदर का \' दो बार)</string>
+    <string name="line_tools_quote_double">\"a\" (अंदर \\\")</string>
+    <string name="line_tools_delimiter">डेलिमिटर</string>
+    <string name="line_tools_delimiter_hint">व्हाइटस्पेस पर बांटने के लिए खाली छोड़ें</string>
+    <string name="line_tools_tab_width">टैब की चौड़ाई</string>
+    <string name="line_tools_output_title">आउटपुट, %1$s</string>
+    <string name="line_tools_output_title_ending">आउटपुट, %1$s, %2$s</string>
+    <plurals name="line_tools_lines">
+        <item quantity="one">%1$d लाइन</item>
+        <item quantity="other">%1$d लाइनें</item>
+    </plurals>
+    <plurals name="line_tools_lines_of">
+        <item quantity="one">%2$d लाइन में से %1$d</item>
+        <item quantity="other">%2$d लाइनों में से %1$d</item>
+    </plurals>
+    <string name="line_tools_mixed_endings">मिली-जुली लाइन एंडिंग</string>
+    <string name="line_tools_ending_and_bom">%1$s, BOM</string>
+    <string name="line_tools_error_regex">अमान्य regex: %1$s। ( [ . * जैसे विशेष कैरेक्टर को \\ से एस्केप करें।</string>
+    <string name="line_tools_error_unclosed_class">कैरेक्टर क्लास को बंद करने वाला ] मौजूद नहीं है</string>
+    <string name="line_tools_error_too_large">नतीजा इस डिवाइस की मेमोरी के लिए बहुत बड़ा है।</string>
+</resources>

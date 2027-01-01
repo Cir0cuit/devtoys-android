@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ip_converter_title">Chuyển đổi địa chỉ IP</string>
+    <string name="ip_converter_description">Chuyển đổi và phân tích địa chỉ IPv4, IPv6</string>
+    <string name="ip_converter_keywords">ipv4, ipv6, address, decimal, hex, binary, ptr, reverse dns, ula, 6to4, mapped, thập phân, nhị phân, mạng</string>
+    <string name="ip_converter_input">Địa chỉ IP, số nguyên hoặc hex 0x</string>
+    <string name="ip_converter_error">Nhập địa chỉ IPv4 như 192.168.1.1, địa chỉ IPv6 như 2001:db8::1 hoặc số như 3232235777 hay 0xC0A80101.</string>
+    <string name="ip_converter_dotted">Thập phân có dấu chấm</string>
+    <string name="ip_converter_decimal">Thập phân</string>
+    <string name="ip_converter_hex">Hex</string>
+    <string name="ip_converter_octal">Bát phân</string>
+    <string name="ip_converter_binary">Nhị phân</string>
+    <string name="ip_converter_compressed">Dạng rút gọn</string>
+    <string name="ip_converter_expanded">Dạng đầy đủ</string>
+    <string name="ip_converter_mapped">IPv6 ánh xạ từ IPv4</string>
+    <string name="ip_converter_6to4">Tiền tố 6to4</string>
+    <string name="ip_converter_embedded">IPv4 nhúng bên trong</string>
+    <string name="ip_converter_ptr">DNS ngược (PTR)</string>
+    <string name="ip_converter_url">Dạng trong URL</string>
+    <string name="ip_converter_generate_ula">Tạo ULA /48</string>
+    <string name="ip_converter_ula">Tiền tố unique local ngẫu nhiên (RFC 4193)</string>
+</resources>

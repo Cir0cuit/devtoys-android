@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="number_base_title">Конвертер систем счисления</string>
+    <string name="number_base_description">Перевод чисел между bin, oct, dec и hex</string>
+    <string name="number_base_keywords">base, converter, двоичная, восьмеричная, десятичная, шестнадцатеричная, binary, hex, дополнительный код, со знаком, endian, порядок байтов, radix, основание</string>
+    <string name="number_base_number">Число</string>
+    <string name="number_base_input_base">Исходная система счисления</string>
+    <string name="number_base_tab_dec">Dec</string>
+    <string name="number_base_tab_hex">Hex</string>
+    <string name="number_base_tab_bin">Bin</string>
+    <string name="number_base_tab_oct">Oct</string>
+    <string name="number_base_width">Разрядность, бит</string>
+    <string name="number_base_width_any">Любая</string>
+    <string name="number_base_width_bits">%1$d</string>
+    <string name="number_base_other_base">Другое основание</string>
+    <string name="number_base_group_digits">Группировать цифры</string>
+    <string name="number_base_prefix">Префикс</string>
+    <string name="number_base_decimal">Десятичное</string>
+    <string name="number_base_unsigned">Без знака</string>
+    <string name="number_base_signed">Со знаком</string>
+    <string name="number_base_hexadecimal">Шестнадцатеричное</string>
+    <string name="number_base_binary">Двоичное</string>
+    <string name="number_base_octal">Восьмеричное</string>
+    <string name="number_base_base_n">Основание %1$d</string>
+    <string name="number_base_bytes_big_endian">Байты, big-endian</string>
+    <string name="number_base_bytes_little_endian">Байты, little-endian</string>
+    <string name="number_base_error_decimal">Некорректное десятичное число. Используйте цифры 0-9.</string>
+    <string name="number_base_error_hexadecimal">Некорректное шестнадцатеричное число. Используйте цифры 0-9 и A-F.</string>
+    <string name="number_base_error_binary">Некорректное двоичное число. Используйте только 0 и 1.</string>
+    <string name="number_base_error_octal">Некорректное восьмеричное число. Используйте цифры 0-7.</string>
+    <plurals name="number_base_error_too_wide">
+        <item quantity="one">Это число не помещается в %1$d бит. Выберите большую разрядность или «Любая».</item>
+        <item quantity="few">Это число не помещается в %1$d бита. Выберите большую разрядность или «Любая».</item>
+        <item quantity="many">Это число не помещается в %1$d бит. Выберите большую разрядность или «Любая».</item>
+        <item quantity="other">Это число не помещается в %1$d бита. Выберите большую разрядность или «Любая».</item>
+    </plurals>
+</resources>

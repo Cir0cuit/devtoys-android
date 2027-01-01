@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lorem_title">Lorem Ipsum 產生器</string>
+    <string name="lorem_description">產生預留文字</string>
+    <string name="lorem_keywords">lorem, ipsum, 文字, 假文, 亂數假文, 佔位文字, 範例文字</string>
+    <string name="lorem_unit">單位</string>
+    <string name="lorem_unit_words">單字</string>
+    <string name="lorem_unit_sentences">句子</string>
+    <string name="lorem_unit_paragraphs">段落</string>
+    <string name="lorem_unit_characters">字元</string>
+    <string name="lorem_format_plain">純文字</string>
+    <string name="lorem_start_classic">以「Lorem ipsum」開頭</string>
+    <string name="lorem_regenerate">重新產生</string>
+    <string name="lorem_error_count">請輸入 1 到 %1$d 的整數。</string>
+    <string name="lorem_result">文字 · %1$s · %2$s</string>
+    <plurals name="lorem_words">
+        <item quantity="other">%1$,d 個單字</item>
+    </plurals>
+    <plurals name="lorem_chars">
+        <item quantity="other">%1$,d 個字元</item>
+    </plurals>
+</resources>

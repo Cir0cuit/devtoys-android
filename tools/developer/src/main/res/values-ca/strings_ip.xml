@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ip_label_class">Classe</string>
+    <string name="ip_label_type">Tipus d\'adreça</string>
+    <string name="ip_class_d">D (multicast)</string>
+    <string name="ip_class_e">E (reservada)</string>
+    <string name="ip_type_this_network">«Aquesta» xarxa</string>
+    <string name="ip_type_private">Privada (RFC 1918)</string>
+    <string name="ip_type_cgnat">Espai d\'adreces compartit, CGNAT (RFC 6598)</string>
+    <string name="ip_type_loopback">Loopback</string>
+    <string name="ip_type_link_local">D\'enllaç local (link-local)</string>
+    <string name="ip_type_ietf">Assignacions de protocols de l\'IETF</string>
+    <string name="ip_type_documentation">Documentació</string>
+    <string name="ip_type_test_net_1">Documentació (TEST-NET-1)</string>
+    <string name="ip_type_test_net_2">Documentació (TEST-NET-2)</string>
+    <string name="ip_type_test_net_3">Documentació (TEST-NET-3)</string>
+    <string name="ip_type_6to4_relay">Anycast de relé 6to4, obsolet (RFC 7526)</string>
+    <string name="ip_type_benchmarking">Proves de rendiment (RFC 2544)</string>
+    <string name="ip_type_multicast">Multicast</string>
+    <string name="ip_type_limited_broadcast">Broadcast limitat</string>
+    <string name="ip_type_reserved">Reservada</string>
+    <string name="ip_type_unspecified">No especificada</string>
+    <string name="ip_type_ipv4_mapped">IPv4 mapada a IPv6</string>
+    <string name="ip_type_nat64_local">NAT64 d\'ús local (RFC 8215)</string>
+    <string name="ip_type_discard">Només per descartar (RFC 6666)</string>
+    <string name="ip_type_ula">Local única (ULA)</string>
+    <string name="ip_type_global_unicast">Unicast global</string>
+    <string name="ip_type_public">Pública</string>
+</resources>

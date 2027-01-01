@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="timestamp_title">Konverter timestamp</string>
+    <string name="timestamp_description">Konversi timestamp dan hitung tanggal</string>
+    <string name="timestamp_keywords">time, waktu, date, tanggal, unix, epoch, iso, zona waktu, excel, filetime, ldap, webkit, cocoa, gps, durasi, selisih</string>
+    <string name="timestamp_mode_convert">Konversi</string>
+    <string name="timestamp_mode_calculate">Hitung</string>
+    <string name="timestamp_input">Timestamp atau tanggal, satu per baris</string>
+    <string name="timestamp_read_as">Baca input sebagai</string>
+    <string name="timestamp_auto_detect">Deteksi otomatis</string>
+    <string name="timestamp_now">Sekarang</string>
+    <string name="timestamp_a_is_now">A = sekarang</string>
+    <string name="timestamp_date_a">Tanggal A</string>
+    <string name="timestamp_date_b">Tanggal B</string>
+    <string name="timestamp_a_plus_duration">A + durasi</string>
+    <string name="timestamp_duration_input">Durasi, seperti PT90M atau -P1DT2H</string>
+    <string name="timestamp_quick_plus_hours">+%1$d jam</string>
+    <string name="timestamp_quick_plus_days">+%1$d hr</string>
+    <string name="timestamp_quick_minus_days">-%1$d hr</string>
+    <string name="timestamp_duration">Durasi</string>
+    <string name="timestamp_result">Hasil</string>
+    <string name="timestamp_epoch_unix_seconds">Unix (detik)</string>
+    <string name="timestamp_epoch_unix_milliseconds">Unix (milidetik)</string>
+    <string name="timestamp_epoch_unix_microseconds">Unix (mikrodetik)</string>
+    <string name="timestamp_epoch_unix_nanoseconds">Unix (nanodetik)</string>
+    <string name="timestamp_epoch_dotnet">Tick .NET</string>
+    <string name="timestamp_epoch_gps">GPS (selisih leap second 18 dtk)</string>
+    <string name="timestamp_epoch_excel_1900">Nomor seri Excel, 1900</string>
+    <string name="timestamp_epoch_excel_1904">Nomor seri Excel, 1904</string>
+    <string name="timestamp_epoch_dos">FAT / DOS (packed)</string>
+    <string name="timestamp_kind_iso_local">ISO 8601 tanpa offset, dibaca sebagai waktu %1$s</string>
+    <string name="timestamp_kind_date">Tanggal, awal hari di %1$s</string>
+    <string name="timestamp_read_as_kind">Dibaca sebagai %1$s</string>
+    <string name="timestamp_row_local">Lokal, %1$s</string>
+    <string name="timestamp_row_day_and_week">Hari dan minggu ISO</string>
+    <string name="timestamp_row_relative">Relatif</string>
+    <string name="timestamp_row_duration">Durasi (ISO 8601)</string>
+    <string name="timestamp_row_calendar_difference">Selisih kalender</string>
+    <string name="timestamp_row_total_seconds">Total detik</string>
+    <string name="timestamp_row_total_hours">Total jam</string>
+    <string name="timestamp_row_total_days">Total hari</string>
+    <string name="timestamp_row_business_days">Hari kerja (Sen–Jum)</string>
+    <string name="timestamp_out_of_range">Di luar rentang</string>
+    <plurals name="timestamp_first_values">
+        <item quantity="other">Menampilkan %1$d nilai pertama dari %2$d.</item>
+    </plurals>
+    <string name="timestamp_diff_years">%1$d thn</string>
+    <string name="timestamp_diff_months">%1$d bln</string>
+    <string name="timestamp_diff_days">%1$d hr</string>
+    <string name="timestamp_diff_hours">%1$d jam</string>
+    <string name="timestamp_diff_minutes">%1$d mnt</string>
+    <string name="timestamp_diff_seconds">%1$d dtk</string>
+    <string name="timestamp_relative_now">sekarang</string>
+    <plurals name="timestamp_in_years">
+        <item quantity="other">%1$d tahun lagi</item>
+    </plurals>
+    <plurals name="timestamp_years_ago">
+        <item quantity="other">%1$d tahun lalu</item>
+    </plurals>
+    <plurals name="timestamp_in_months">
+        <item quantity="other">%1$d bulan lagi</item>
+    </plurals>
+    <plurals name="timestamp_months_ago">
+        <item quantity="other">%1$d bulan lalu</item>
+    </plurals>
+    <plurals name="timestamp_in_weeks">
+        <item quantity="other">%1$d minggu lagi</item>
+    </plurals>
+    <plurals name="timestamp_weeks_ago">
+        <item quantity="other">%1$d minggu lalu</item>
+    </plurals>
+    <plurals name="timestamp_in_days">
+        <item quantity="other">%1$d hari lagi</item>
+    </plurals>
+    <plurals name="timestamp_days_ago">
+        <item quantity="other">%1$d hari lalu</item>
+    </plurals>
+    <plurals name="timestamp_in_hours">
+        <item quantity="other">%1$d jam lagi</item>
+    </plurals>
+    <plurals name="timestamp_hours_ago">
+        <item quantity="other">%1$d jam lalu</item>
+    </plurals>
+    <plurals name="timestamp_in_minutes">
+        <item quantity="other">%1$d menit lagi</item>
+    </plurals>
+    <plurals name="timestamp_minutes_ago">
+        <item quantity="other">%1$d menit lalu</item>
+    </plurals>
+    <plurals name="timestamp_in_seconds">
+        <item quantity="other">%1$d detik lagi</item>
+    </plurals>
+    <plurals name="timestamp_seconds_ago">
+        <item quantity="other">%1$d detik lalu</item>
+    </plurals>
+    <string name="timestamp_enter_both_dates">Masukkan tanggal A dan tanggal B.</string>
+    <string name="timestamp_enter_date_a">Masukkan tanggal A.</string>
+    <string name="timestamp_enter_date_b">Masukkan tanggal B.</string>
+    <string name="timestamp_error_unreadable">Tidak dapat membaca ini. Masukkan timestamp Unix seperti 1792186953, atau tanggal seperti 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_epoch">Tidak dapat membaca ini sebagai %1$s. Masukkan bilangan.</string>
+    <string name="timestamp_error_epoch_or_hex">Tidak dapat membaca ini sebagai %1$s. Masukkan bilangan atau nilai hex 0x.</string>
+    <string name="timestamp_error_date_a">Tidak dapat membaca tanggal A. Masukkan timestamp Unix atau tanggal seperti 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_date_b">Tidak dapat membaca tanggal B. Masukkan timestamp Unix atau tanggal seperti 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_duration">Tidak dapat membaca durasi ini. Gunakan ISO 8601, seperti PT90M, P1DT2H, atau -P1W.</string>
+    <string name="timestamp_error_result_range">Hasil di luar rentang. Gunakan durasi yang lebih pendek.</string>
+    <string name="timestamp_zone_title">Zona waktu</string>
+    <string name="timestamp_zone_search">Cari kota atau wilayah</string>
+    <string name="timestamp_zone_no_match">Tidak ada zona waktu yang cocok dengan “%1$s”. Coba nama kota seperti Tokyo.</string>
+    <string name="timestamp_zone_selected">Dipilih</string>
+</resources>

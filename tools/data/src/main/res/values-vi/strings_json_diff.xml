@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_diff_title">So sánh JSON</string>
+    <string name="json_diff_description">So sánh hai tài liệu JSON theo cấu trúc</string>
+    <string name="json_diff_keywords">diff, compare, khác biệt, đối chiếu, khác nhau</string>
+    <string name="json_diff_original">JSON gốc</string>
+    <string name="json_diff_changed">JSON đã đổi</string>
+    <string name="json_diff_ignore_order">Bỏ qua thứ tự trong mảng</string>
+    <string name="json_diff_no_differences">Không có khác biệt</string>
+    <string name="json_diff_equal">Hai tài liệu giống nhau.</string>
+    <plurals name="json_diff_added">
+        <item quantity="other">%1$d đã thêm</item>
+    </plurals>
+    <plurals name="json_diff_removed">
+        <item quantity="other">%1$d đã xóa</item>
+    </plurals>
+    <plurals name="json_diff_modified">
+        <item quantity="other">%1$d đã đổi</item>
+    </plurals>
+    <string name="json_diff_summary_two">%1$s, %2$s</string>
+    <string name="json_diff_summary_three">%1$s, %2$s, %3$s</string>
+    <string name="json_diff_about_original">JSON gốc: %1$s</string>
+    <string name="json_diff_about_changed">JSON đã đổi: %1$s</string>
+    <string name="json_diff_error_original">JSON gốc, dòng %1$d, cột %2$d: %3$s.</string>
+    <string name="json_diff_error_changed">JSON đã đổi, dòng %1$d, cột %2$d: %3$s.</string>
+</resources>

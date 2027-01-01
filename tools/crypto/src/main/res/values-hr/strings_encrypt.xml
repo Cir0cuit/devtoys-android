@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encrypt_title">Šifriranje teksta</string>
+    <string name="encrypt_description">Šifriranje i dešifriranje teksta (AES)</string>
+    <string name="encrypt_keywords">aes, gcm, cbc, šifriraj, dešifriraj, enkripcija, dekripcija, kriptiranje, šifra, openssl, pbkdf2, zaporka, lozinka, encrypt, decrypt</string>
+    <string name="encrypt_encrypt">Šifriraj</string>
+    <string name="encrypt_decrypt">Dešifriraj</string>
+    <string name="encrypt_plain_text">Otvoreni tekst</string>
+    <string name="encrypt_input_encrypted">Šifrirani tekst (Base64)</string>
+    <string name="encrypt_output_encrypted">Šifrirano (Base64)</string>
+    <string name="encrypt_password">Zaporka</string>
+    <string name="encrypt_raw_key">Sirovi ključ</string>
+    <string name="encrypt_key">Ključ (hex ili Base64)</string>
+    <string name="encrypt_key_note">Ključ za AES-128, 192 ili 256: 16, 24 ili 32 bajta</string>
+    <string name="encrypt_iterations">PBKDF2 iteracije</string>
+    <string name="encrypt_iterations_invalid">Unesite od 1000 do 10000000 iteracija.</string>
+    <string name="encrypt_format_gcm">AES-256 ključ iz PBKDF2-HMAC-SHA256. Izlaz: sol, IV, šifrat i tag.</string>
+    <string name="encrypt_format_openssl">OpenSSL format: %1$s</string>
+    <string name="encrypt_not_utf8">Rezultat nije valjan UTF-8 tekst.</string>
+    <string name="encrypt_not_utf8_password">Zaporka ili broj iteracija možda nisu točni.</string>
+    <string name="encrypt_not_utf8_key">Ključ možda nije točan.</string>
+    <string name="encrypt_error_no_password">Unesite zaporku.</string>
+    <string name="encrypt_error_key">Ključ mora imati 16, 24 ili 32 bajta: 32, 48 ili 64 hex znamenke ili Base64.</string>
+    <string name="encrypt_error_base64">Unos nije valjan Base64. Zalijepite cijeli šifrirani tekst.</string>
+    <string name="encrypt_error_short_iv">Unos je prekratak da bi sadržavao IV i šifrat.</string>
+    <string name="encrypt_error_short_salt">Unos je prekratak da bi sadržavao sol, IV i tag.</string>
+    <string name="encrypt_error_no_header">Unos nema OpenSSL zaglavlje Salted__. Je li šifriran AES-GCM-om ili sirovim ključem?</string>
+    <string name="encrypt_error_auth_password">Autentifikacija nije uspjela: pogrešna zaporka ili broj iteracija ili su podaci izmijenjeni.</string>
+    <string name="encrypt_error_auth_key">Autentifikacija nije uspjela: pogrešan ključ ili su podaci izmijenjeni.</string>
+    <string name="encrypt_error_padding_password">Dešifriranje nije uspjelo: pogrešna zaporka ili broj iteracija ili su podaci oštećeni.</string>
+    <string name="encrypt_error_padding_key">Dešifriranje nije uspjelo: pogrešan ključ ili su podaci oštećeni.</string>
+    <string name="encrypt_error_invalid">Unos nije valjan.</string>
+    <string name="encrypt_error_cipher">Kriptografska operacija nije uspjela (%1$s). Provjerite ključ i unos.</string>
+    <string name="encrypt_error_unknown">Nešto nije u redu. Provjerite unos.</string>
+</resources>

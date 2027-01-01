@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Natrag</string>
+    <string name="common_about_tool">O ovom alatu</string>
+    <string name="common_favorite_add">Dodaj u favorite</string>
+    <string name="common_favorite_remove">Ukloni iz favorita</string>
+    <string name="common_cancel">Odustani</string>
+    <string name="common_close">Zatvori</string>
+    <string name="common_done">Gotovo</string>
+    <string name="common_ok">U redu</string>
+    <string name="common_clear">Očisti</string>
+    <string name="common_copy">Kopiraj</string>
+    <string name="common_paste">Zalijepi</string>
+    <string name="common_save">Spremi</string>
+    <string name="common_share">Podijeli</string>
+    <string name="common_open_file">Otvori datoteku</string>
+    <string name="common_search">Pretraži</string>
+    <string name="common_input">Ulaz</string>
+    <string name="common_output">Izlaz</string>
+    <string name="common_encode">Kodiraj</string>
+    <string name="common_decode">Dekodiraj</string>
+    <string name="common_copy_named">Kopiraj: %1$s</string>
+    <string name="common_clear_named">Očisti: %1$s</string>
+    <string name="common_paste_named">Zalijepi u: %1$s</string>
+    <string name="common_output_empty">Ovdje se prikazuje rezultat.</string>
+    <string name="common_long_text_note">Prikazan je samo početak, broj znakova: %1$,d od %2$,d. Kopirajte ili spremite da biste dobili sve.</string>
+    <string name="common_long_text_locked">%1$s, %2$s. Predugo za uređivanje ovdje.</string>
+    <string name="common_long_text_beginning">%1$s, %2$s. Prikazan je početak.</string>
+    <plurals name="common_characters">
+        <item quantity="one">%1$,d znak</item>
+        <item quantity="few">%1$,d znaka</item>
+        <item quantity="other">%1$,d znakova</item>
+    </plurals>
+    <plurals name="common_lines">
+        <item quantity="one">%1$,d redak</item>
+        <item quantity="few">%1$,d retka</item>
+        <item quantity="other">%1$,d redaka</item>
+    </plurals>
+    <string name="common_copied">Kopirano</string>
+    <string name="common_saved">Spremljeno</string>
+    <string name="common_clipboard_too_large">Preveliko za međuspremnik</string>
+    <string name="common_share_too_large">Preveliko za dijeljenje kao tekst. Umjesto toga spremite kao datoteku.</string>
+    <string name="common_no_share_target">Nijedna aplikacija ne može primiti podijeljeni tekst</string>
+    <string name="common_no_file_manager">Nije pronađen upravitelj datotekama</string>
+    <string name="common_file_open_failed">Otvaranje datoteke nije uspjelo</string>
+    <string name="common_file_save_failed">Spremanje datoteke nije uspjelo</string>
+    <string name="common_file_too_large">Datoteka je veća od %1$s</string>
+</resources>

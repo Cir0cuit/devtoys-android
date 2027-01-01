@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hmac_title">HMAC 計算</string>
+    <string name="hmac_description">HMAC 鍵によるテキストの署名・検証</string>
+    <string name="hmac_keywords">hmac, hash, signature, webhook, verify, 署名, 検証, ハッシュ, 共有鍵, メッセージ認証</string>
+    <string name="hmac_message_label">メッセージ</string>
+    <string name="hmac_key_label">共有鍵</string>
+    <string name="hmac_message_encoding">メッセージ</string>
+    <string name="hmac_key_encoding">鍵</string>
+    <string name="hmac_expected_label">照合する署名 (省略可)</string>
+    <string name="hmac_expected_paste">署名を貼り付け</string>
+    <string name="hmac_signature_valid">有効な署名</string>
+    <string name="hmac_signature_invalid">無効な署名です。鍵とそのエンコード形式、アルゴリズムを確認してください。</string>
+    <string name="hmac_error_empty_key">デコードした鍵が空です。1 バイト以上入力してください。</string>
+    <string name="hmac_error_failed">%1$s を計算できませんでした。別のアルゴリズムを選択してください。</string>
+</resources>

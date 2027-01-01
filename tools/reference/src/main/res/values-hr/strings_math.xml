@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="math_title">Kalkulator izraza</string>
+    <string name="math_description">Računanje uz hex, binarne i bitovne operatore</string>
+    <string name="math_keywords">matematika, računanje, izraz, programerski kalkulator, hex, binarno, bitovno, izračunaj, math</string>
+    <string name="math_expression">Izraz</string>
+    <string name="math_help">Operatori: %1$s (potencija), %2$s. Funkcije: %3$s.</string>
+    <string name="math_decimal">Decimalno</string>
+    <string name="math_hex">Hex</string>
+    <string name="math_binary">Binarno</string>
+    <string name="math_octal">Oktalno</string>
+    <string name="math_hex_64">Hex (64-bitno)</string>
+    <string name="math_binary_64">Binarno (64-bitno)</string>
+    <string name="math_octal_64">Oktalno (64-bitno)</string>
+    <string name="math_error_too_long">Izraz je predugačak. Ograničenje broja znakova: %1$d.</string>
+    <string name="math_error_too_large">Ovaj je izraz prevelik za izračun. Upotrijebite manje brojeve.</string>
+    <string name="math_error_no_certain_digit">Zbog zaokruživanja u ovom rezultatu nema nijedne pouzdane znamenke. Upotrijebite manje ili cijele brojeve.</string>
+    <string name="math_error_number_range">Neki je broj ovdje prevelik ili premalen. Ograničenje je %1$s.</string>
+    <string name="math_error_divisor_near_zero">Djelitelj se nakon zaokruživanja ne može razlikovati od nule. Promijenite ga u veću vrijednost.</string>
+    <string name="math_error_division_by_zero">Dijeljenje s nulom. Promijenite djelitelj u vrijednost različitu od nule.</string>
+    <string name="math_error_ends_early">Izraz završava prerano. Dodajte broj ili zatvorenu zagradu koja nedostaje.</string>
+    <string name="math_error_unexpected">Neočekivano „%1$s” na položaju %2$d. Provjerite nedostaje li operator ili zagrada.</string>
+    <string name="math_error_unclosed">Zagrada „(” nije zatvorena. Dodajte „)” koja nedostaje.</string>
+    <string name="math_error_unclosed_call">Poziv funkcije %1$s( nije zatvoren. Dodajte „)” koja nedostaje.</string>
+    <string name="math_error_unknown_name">Nepoznat naziv „%1$s”. Upotrijebite pi, e ili funkciju kao što je sqrt(2).</string>
+    <string name="math_error_unknown_function">Nepoznata funkcija „%1$s”. Pokušajte sa sqrt, ln, log, log2, sin, abs, round, min ili max.</string>
+    <string name="math_error_invalid_radix">„%1$s” nije valjan broj u bazi %2$d.</string>
+    <string name="math_error_invalid_number">„%1$s” nije valjan broj.</string>
+    <string name="math_error_undefined">%1$s(%2$s) nije definirano. Provjerite raspon argumenta.</string>
+    <string name="math_error_power">%1$s ^ %2$s nije definirano ili je preveliko.</string>
+    <plurals name="math_error_arguments">
+        <item quantity="one">Funkcija %1$s prima %2$d argument, a ne %3$d.</item>
+        <item quantity="few">Funkcija %1$s prima %2$d argumenta, a ne %3$d.</item>
+        <item quantity="other">Funkcija %1$s prima %2$d argumenata, a ne %3$d.</item>
+    </plurals>
+    <string name="math_operation_shift">pomak</string>
+    <string name="math_error_shift_amount">Pomaci veći od 4096 nisu podržani.</string>
+    <string name="math_error_operand_size">„%1$s” podržava brojeve do približno 4000 bitova. Upotrijebite manje operande.</string>
+    <string name="math_error_not_whole">Za „%1$s” potrebni su cijeli brojevi, a dobiveno je %2$s. Stavite taj broj u round().</string>
+    <string name="math_error_needs_more_digits">Za „%1$s” potrebno je više znamenaka nego što ih je ovdje pouzdano. Upotrijebite manje ili cijele brojeve.</string>
+    <plurals name="math_error_uncertain_digits">
+        <item quantity="one">Za „%1$s” potrebne su sve znamenke, ali u broju %3$s pouzdana je samo %2$d znamenka. Upotrijebite manje ili cijele brojeve.</item>
+        <item quantity="few">Za „%1$s” potrebne su sve znamenke, ali u broju %3$s pouzdane su samo %2$d znamenke. Upotrijebite manje ili cijele brojeve.</item>
+        <item quantity="other">Za „%1$s” potrebne su sve znamenke, ali broj pouzdanih znamenaka u broju %3$s je %2$d. Upotrijebite manje ili cijele brojeve.</item>
+    </plurals>
+</resources>

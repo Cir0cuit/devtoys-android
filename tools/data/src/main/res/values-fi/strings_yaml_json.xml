@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="yaml_json_description">Muunna YAML JSONiksi ja päinvastoin</string>
+    <string name="yaml_json_keywords">yaml, yml, json, muunnin, muunna, converter</string>
+    <string name="yaml_json_to_json">YAML → JSON</string>
+    <string name="yaml_json_to_yaml">JSON → YAML</string>
+    <string name="yaml_json_yaml_input">YAML-syöte</string>
+    <string name="yaml_json_split">Taulukko dokumentteina</string>
+    <string name="yaml_json_notice_custom_tags">Omat tagit säilytetään avaimina: %1$s muuttuu muotoon %2$s.</string>
+    <string name="yaml_json_error_not_integer">”%1$s” ei ole kokonaisluku.</string>
+    <string name="yaml_json_error_not_number">”%1$s” ei ole luku, jota tämä työkalu osaa lukea.</string>
+    <string name="yaml_json_error_no_content">YAMLissa ei ole sisältöä, vain kommentteja tai direktiivejä.</string>
+</resources>

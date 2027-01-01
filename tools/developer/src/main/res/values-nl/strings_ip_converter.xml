@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ip_converter_title">IP-adresconverter</string>
+    <string name="ip_converter_description">IPv4- en IPv6-adressen omzetten en inspecteren</string>
+    <string name="ip_converter_keywords">ip, ipv4, ipv6, adres, decimaal, hex, binair, ptr, reverse dns, ula, 6to4, mapped</string>
+    <string name="ip_converter_input">IP-adres, geheel getal of 0x-hex</string>
+    <string name="ip_converter_error">Voer een IPv4-adres in zoals 192.168.1.1, een IPv6-adres zoals 2001:db8::1, of een getal zoals 3232235777 of 0xC0A80101.</string>
+    <string name="ip_converter_dotted">Decimaal met punten</string>
+    <string name="ip_converter_decimal">Decimaal</string>
+    <string name="ip_converter_hex">Hex</string>
+    <string name="ip_converter_octal">Octaal</string>
+    <string name="ip_converter_binary">Binair</string>
+    <string name="ip_converter_compressed">Verkort</string>
+    <string name="ip_converter_expanded">Volledig</string>
+    <string name="ip_converter_mapped">IPv4-mapped IPv6</string>
+    <string name="ip_converter_6to4">6to4-prefix</string>
+    <string name="ip_converter_embedded">Ingebed IPv4-adres</string>
+    <string name="ip_converter_ptr">Reverse DNS (PTR)</string>
+    <string name="ip_converter_url">Notatie in URL</string>
+    <string name="ip_converter_generate_ula">ULA /48 genereren</string>
+    <string name="ip_converter_ula">Willekeurig uniek lokaal prefix (RFC 4193)</string>
+</resources>

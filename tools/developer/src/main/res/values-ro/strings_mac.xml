@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mac_title">Căutare adrese MAC</string>
+    <string name="mac_description">Formatează o adresă MAC și găsește-i producătorul</string>
+    <string name="mac_keywords">mac, adresă, format, oui, producător, vendor, eui-64, arp, placă de rețea</string>
+    <string name="mac_input">Adresă MAC, IPv6 EUI-64 sau text inserat</string>
+    <string name="mac_hint">Introdu 12 cifre hex, de exemplu 00:1A:2B:3C:4D:5E, sau o adresă IPv6 EUI-64, ori inserează rezultatul comenzii arp -a sau ip neigh.</string>
+    <plurals name="mac_found">
+        <item quantity="one">%1$d adresă găsită</item>
+        <item quantity="few">%1$d adrese găsite</item>
+        <item quantity="other">%1$d de adrese găsite</item>
+    </plurals>
+    <plurals name="mac_found_capped">
+        <item quantity="one">%1$d adresă găsită, se afișează %2$d.</item>
+        <item quantity="few">%1$d adrese găsite, se afișează primele %2$d.</item>
+        <item quantity="other">%1$d de adrese găsite, se afișează primele %2$d.</item>
+    </plurals>
+    <string name="mac_share_title">Adrese MAC</string>
+    <string name="mac_share_csv">Distribuie ca CSV</string>
+    <string name="mac_address">Adresă MAC</string>
+    <string name="mac_vendor">Producător</string>
+    <string name="mac_type">Tip</string>
+    <string name="mac_administration">Administrare</string>
+    <string name="mac_administration_local">Locală (bitul U/L setat)</string>
+    <string name="mac_administration_universal">Universală (atribuită de producător)</string>
+    <string name="mac_format_colon">Cu două puncte</string>
+    <string name="mac_format_hyphen">Cu cratime</string>
+    <string name="mac_format_cisco">Format Cisco cu puncte</string>
+    <string name="mac_eui64">ID de interfață EUI-64</string>
+    <string name="mac_link_local">IPv6 link-local (SLAAC)</string>
+    <string name="mac_type_unicast">Unicast</string>
+    <string name="mac_type_multicast">Multicast</string>
+    <string name="mac_type_broadcast">Broadcast</string>
+    <string name="mac_type_unicast_in_list">unicast</string>
+    <string name="mac_type_multicast_in_list">multicast</string>
+    <string name="mac_type_broadcast_in_list">broadcast</string>
+    <string name="mac_vendor_broadcast">Niciunul: adresă broadcast</string>
+    <string name="mac_vendor_multicast">Niciunul: adresă multicast</string>
+    <string name="mac_vendor_local">Niciunul: adresă administrată local</string>
+    <string name="mac_vendor_loading">Se caută…</string>
+    <string name="mac_vendor_no_list">Nicio listă de producători importată</string>
+    <string name="mac_vendor_unknown">Nu este în lista importată</string>
+    <string name="mac_local_note">Bitul de administrare locală este setat. De obicei este o adresă MAC aleatorie, folosită pentru confidențialitate (Wi-Fi pe Android, iOS și Windows), deci nu are producător.</string>
+    <string name="mac_vendor_list">Listă de producători</string>
+    <string name="mac_vendor_list_loading">Se încarcă lista de producători…</string>
+    <plurals name="mac_vendor_list_imported">
+        <item quantity="one">%1$,d prefix de producător, importat pe %2$s.</item>
+        <item quantity="few">%1$,d prefixe de producători, importate pe %2$s.</item>
+        <item quantity="other">%1$,d de prefixe de producători, importate pe %2$s.</item>
+    </plurals>
+    <string name="mac_vendor_list_none">Numele producătorilor provin din lista publică OUI a IEEE, pe care DevToys nu o include. Atinge „Descarcă” pentru a deschide oui.txt în browser, salvează fișierul cu opțiunea de descărcare a browserului, apoi importă-l aici. Fișierul rămâne pe acest dispozitiv.</string>
+    <string name="mac_replace">Înlocuiește</string>
+    <string name="mac_remove">Elimină</string>
+    <string name="mac_download">Descarcă</string>
+    <string name="mac_import">Importă</string>
+    <string name="mac_error_not_oui">Fișierul nu pare să fie oui.txt de la IEEE. Descarcă oui.txt de la IEEE și importă acel fișier.</string>
+    <string name="mac_error_read">Fișierul nu a putut fi citit.</string>
+</resources>

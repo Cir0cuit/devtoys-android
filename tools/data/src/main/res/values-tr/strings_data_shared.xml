@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="data_json_input">JSON girdisi</string>
+    <plurals name="data_indent_spaces">
+        <item quantity="one">%1$d boşluk</item>
+        <item quantity="other">%1$d boşluk</item>
+    </plurals>
+    <string name="data_minify">Küçült</string>
+    <string name="data_error_parse">Girdi okunamadı. %1$s</string>
+    <string name="data_error_position">Satır %1$d, sütun %2$d: %3$s</string>
+    <string name="data_error_too_deep">Belgede çok fazla iç içe düzey var.</string>
+    <string name="data_error_out_of_memory">Sonuç, bu cihazın belleği için çok büyük.</string>
+</resources>

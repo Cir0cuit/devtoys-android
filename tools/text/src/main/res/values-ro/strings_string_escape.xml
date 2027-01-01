@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="string_escape_title">Escapare șiruri</string>
+    <string name="string_escape_description">Escapează șiruri pentru cod, SQL, shell sau CSV</string>
+    <string name="string_escape_keywords">escape, unescape, string, șir de caractere, json, java, kotlin, sql, shell, csv, regex, unicode, ghilimele</string>
+    <string name="string_escape_format">Format</string>
+    <string name="string_escape_format_sql">Șir SQL</string>
+    <string name="string_escape_format_csv">Câmp CSV</string>
+    <string name="string_escape_format_regex">Literal regex</string>
+    <string name="string_escape_escape">Escapează</string>
+    <string name="string_escape_unescape">Dezescapează</string>
+    <string name="string_escape_escaped">Escapat</string>
+    <string name="string_escape_unescaped">Dezescapat</string>
+    <string name="string_escape_error_unknown">Textul nu a putut fi dezescapat.</string>
+    <string name="string_escape_error_code_point">Punctul de cod de la poziția %1$d depășește U+10FFFF. Folosește cel mult 6 cifre hex, până la 10FFFF.</string>
+    <plurals name="string_escape_error_hex_digits">
+        <item quantity="one">Secvență escape nevalidă la poziția %1$d: se aștepta %2$d cifră hex. Pentru un backslash literal, scrie %3$s.</item>
+        <item quantity="few">Secvență escape nevalidă la poziția %1$d: se așteptau %2$d cifre hex. Pentru un backslash literal, scrie %3$s.</item>
+        <item quantity="other">Secvență escape nevalidă la poziția %1$d: se așteptau %2$d de cifre hex. Pentru un backslash literal, scrie %3$s.</item>
+    </plurals>
+    <string name="string_escape_error_lone_backslash">Backslash izolat la poziția %1$d. Pentru un backslash literal, scrie %2$s.</string>
+    <string name="string_escape_error_unknown_escape">Secvență escape necunoscută %1$s la poziția %2$d. Pentru un backslash literal, scrie %3$s.</string>
+    <string name="string_escape_error_braces">Secvență escape %1$s nevalidă la poziția %2$d. Folosește între acolade 1 până la 6 cifre hex.</string>
+    <string name="string_escape_error_single_quote">Apostrof neînchis la poziția %1$d. Adaugă apostroful de închidere (\').</string>
+    <string name="string_escape_error_double_quote">Ghilimele neînchise. Adaugă ghilimelele de închidere (\").</string>
+    <string name="string_escape_error_csv_end">Câmpul începe cu ghilimele, dar nu se termină cu ghilimele. Adaugă ghilimelele de închidere (\").</string>
+    <string name="string_escape_error_csv_unpaired">Ghilimele fără pereche în interiorul câmpului. Dublează toate ghilimelele din interiorul unui câmp pus între ghilimele (\"\").</string>
+</resources>

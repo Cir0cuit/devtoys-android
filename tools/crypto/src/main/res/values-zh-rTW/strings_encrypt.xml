@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encrypt_title">文字加密</string>
+    <string name="encrypt_description">使用 AES 加密和解密文字</string>
+    <string name="encrypt_keywords">aes, gcm, cbc, 加密, 解密, 密碼, 密文, 加密演算法, 金鑰, cipher, openssl, pbkdf2</string>
+    <string name="encrypt_encrypt">加密</string>
+    <string name="encrypt_decrypt">解密</string>
+    <string name="encrypt_plain_text">明文</string>
+    <string name="encrypt_input_encrypted">密文 (Base64)</string>
+    <string name="encrypt_output_encrypted">加密結果 (Base64)</string>
+    <string name="encrypt_password">密碼</string>
+    <string name="encrypt_raw_key">原始金鑰</string>
+    <string name="encrypt_key">金鑰（十六進位或 Base64）</string>
+    <string name="encrypt_key_note">AES-128、192 或 256 金鑰：16、24 或 32 個位元組</string>
+    <string name="encrypt_iterations">PBKDF2 迭代次數</string>
+    <string name="encrypt_iterations_invalid">請輸入 1000 到 10000000 之間的迭代次數。</string>
+    <string name="encrypt_format_gcm">以 PBKDF2-HMAC-SHA256 衍生 AES-256 金鑰。輸出依序為鹽值、IV、密文和驗證標籤。</string>
+    <string name="encrypt_format_openssl">OpenSSL 格式：%1$s</string>
+    <string name="encrypt_not_utf8">結果不是有效的 UTF-8 文字。</string>
+    <string name="encrypt_not_utf8_password">密碼或迭代次數可能有誤。</string>
+    <string name="encrypt_not_utf8_key">金鑰可能有誤。</string>
+    <string name="encrypt_error_no_password">請輸入密碼。</string>
+    <string name="encrypt_error_key">金鑰必須是 16、24 或 32 個位元組：32、48 或 64 位十六進位數字，或 Base64。</string>
+    <string name="encrypt_error_base64">輸入內容不是有效的 Base64。請貼上完整的密文。</string>
+    <string name="encrypt_error_short_iv">輸入內容太短，不足以包含 IV 和密文。</string>
+    <string name="encrypt_error_short_salt">輸入內容太短，不足以包含鹽值、IV 和驗證標籤。</string>
+    <string name="encrypt_error_no_header">輸入內容沒有 OpenSSL 的 Salted__ 標頭。當初是否以 AES-GCM 或原始金鑰加密？</string>
+    <string name="encrypt_error_auth_password">驗證失敗：密碼或迭代次數錯誤，或資料遭到變更。</string>
+    <string name="encrypt_error_auth_key">驗證失敗：金鑰錯誤，或資料遭到變更。</string>
+    <string name="encrypt_error_padding_password">解密失敗：密碼或迭代次數錯誤，或資料已損毀。</string>
+    <string name="encrypt_error_padding_key">解密失敗：金鑰錯誤，或資料已損毀。</string>
+    <string name="encrypt_error_invalid">輸入內容無效。</string>
+    <string name="encrypt_error_cipher">加密演算法執行失敗 (%1$s)。請檢查金鑰和輸入內容。</string>
+    <string name="encrypt_error_unknown">發生錯誤。請檢查輸入內容。</string>
+</resources>

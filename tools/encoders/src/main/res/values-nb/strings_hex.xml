@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hex_title">Hex-koder / -dekoder</string>
+    <string name="hex_description">Konverter tekst til hex-byte og tilbake</string>
+    <string name="hex_keywords">hex, heksadesimal, kode, dekode, encode, hexdump, byte, c-array</string>
+    <string name="hex_format">Format</string>
+    <string name="hex_format_plain">Uten skilletegn</string>
+    <string name="hex_format_spaced">Med mellomrom</string>
+    <string name="hex_format_colons">Med kolon</string>
+    <string name="hex_format_escaped">\\x-sekvenser</string>
+    <string name="hex_format_list">0x-liste</string>
+    <string name="hex_format_c_array">C-array</string>
+    <string name="hex_format_kotlin">Kotlin-byte</string>
+    <string name="hex_format_python">Python-byte</string>
+    <string name="hex_format_dump">Hex-dump</string>
+    <string name="hex_uppercase">Store bokstaver</string>
+    <string name="hex_error_not_hex">Inndataene inneholder tegn som ikke er hex-sifre (0-9, a-f).</string>
+    <string name="hex_error_odd_length">Hex krever et partall antall sifre. Legg til en 0 foran, eller fjern et siffer.</string>
+    <string name="hex_error_byte_value">«%1$s» er ikke en byteverdi.</string>
+    <string name="hex_error_dump_repeated">Denne dumpen utelater gjentatte linjer (*). Lag den på nytt med hexdump -Cv.</string>
+    <string name="hex_error_dump_line">Denne linjen er ikke en del av en hex-dump: %1$s</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_shared_text">Văn bản</string>
+    <string name="text_shared_regex">Regex</string>
+    <string name="text_shared_ignore_case">Bỏ qua hoa/thường</string>
+    <string name="text_shared_use_result">Dùng kết quả làm đầu vào</string>
+    <string name="text_shared_regex_slow">Việc tìm kết quả khớp mất hơn 2 giây. Dùng mẫu cụ thể hơn hoặc văn bản ngắn hơn.</string>
+    <string name="text_shared_regex_too_deep">Mẫu cần quá nhiều bộ nhớ với văn bản này. Đơn giản hóa các nhóm lặp lại hoặc rút ngắn văn bản.</string>
+    <string name="text_shared_regex_stuck">Các mẫu trước đó vẫn đang chạy. Đóng hẳn ứng dụng rồi mở lại để dùng regex.</string>
+</resources>

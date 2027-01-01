@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encoders_input_encode">एन्कोड करने के लिए टेक्स्ट</string>
+    <string name="encoders_input_decode">डिकोड करने के लिए टेक्स्ट</string>
+    <string name="encoders_output_encoded">एन्कोड किया गया</string>
+    <string name="encoders_output_decoded">डिकोड किया गया</string>
+    <string name="encoders_decode_result">इसे डिकोड करें</string>
+    <string name="encoders_encode_result">इसे एन्कोड करें</string>
+    <string name="encoders_error_not_converted">इस इनपुट को बदला नहीं जा सका।</string>
+    <string name="encoders_binary_summary">बाइनरी डेटा · %1$s · %2$s</string>
+    <string name="encoders_hex_dump">Hex डंप</string>
+    <string name="encoders_hex_dump_beginning">Hex डंप (पहले 4 KB)</string>
+    <string name="encoders_type_unknown">अज्ञात टाइप</string>
+    <string name="encoders_type_png">PNG इमेज</string>
+    <string name="encoders_type_jpeg">JPEG इमेज</string>
+    <string name="encoders_type_gif">GIF इमेज</string>
+    <string name="encoders_type_webp">WebP इमेज</string>
+    <string name="encoders_type_pdf">PDF दस्तावेज़</string>
+    <string name="encoders_type_zip">ZIP आर्काइव</string>
+    <string name="encoders_type_gzip">GZip डेटा</string>
+    <string name="encoders_type_der">DER (ASN.1) डेटा</string>
+    <string name="encoders_type_elf">ELF बाइनरी</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hex_title">Kodér / dekodér hex</string>
+    <string name="hex_description">Prevod textu na hex bajty a späť</string>
+    <string name="hex_keywords">hex, encode, kódovať, dekódovať, šestnástkový, hexdump, bajty, bytes, c array, pole c</string>
+    <string name="hex_format">Formát</string>
+    <string name="hex_format_plain">Bez oddeľovača</string>
+    <string name="hex_format_spaced">S medzerami</string>
+    <string name="hex_format_colons">S dvojbodkami</string>
+    <string name="hex_format_escaped">Sekvencie \\x</string>
+    <string name="hex_format_list">Zoznam 0x</string>
+    <string name="hex_format_c_array">Pole C</string>
+    <string name="hex_format_kotlin">Bajty pre Kotlin</string>
+    <string name="hex_format_python">Bajty pre Python</string>
+    <string name="hex_format_dump">Hex výpis</string>
+    <string name="hex_uppercase">Veľké písmená</string>
+    <string name="hex_error_not_hex">Vstup obsahuje znaky, ktoré nie sú šestnástkové číslice (0-9, a-f).</string>
+    <string name="hex_error_odd_length">Hex vyžaduje párny počet číslic. Pridajte na začiatok 0 alebo jednu číslicu odstráňte.</string>
+    <string name="hex_error_byte_value">„%1$s“ nie je hodnota bajtu.</string>
+    <string name="hex_error_dump_repeated">V tomto výpise sú vynechané opakované riadky (*). Vytvorte ho znova príkazom hexdump -Cv.</string>
+    <string name="hex_error_dump_line">Tento riadok nepatrí do hex výpisu: %1$s</string>
+</resources>

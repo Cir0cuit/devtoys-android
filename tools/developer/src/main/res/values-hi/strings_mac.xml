@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mac_title">MAC एड्रेस लुकअप</string>
+    <string name="mac_description">MAC एड्रेस फ़ॉर्मैट करें और उसका वेंडर खोजें</string>
+    <string name="mac_keywords">mac, address, format, oui, vendor, eui-64, arp, मैक, वेंडर, निर्माता</string>
+    <string name="mac_input">MAC एड्रेस, EUI-64 IPv6 या पेस्ट किया गया टेक्स्ट</string>
+    <string name="mac_hint">00:1A:2B:3C:4D:5E जैसे 12 hex अंक या EUI-64 IPv6 एड्रेस डालें, या arp -a या ip neigh का आउटपुट पेस्ट करें।</string>
+    <plurals name="mac_found">
+        <item quantity="one">%1$d एड्रेस मिला</item>
+        <item quantity="other">%1$d एड्रेस मिले</item>
+    </plurals>
+    <plurals name="mac_found_capped">
+        <item quantity="one">%1$d एड्रेस मिला, पहला %2$d दिखाया जा रहा है।</item>
+        <item quantity="other">%1$d एड्रेस मिले, पहले %2$d दिखाए जा रहे हैं।</item>
+    </plurals>
+    <string name="mac_share_title">MAC एड्रेस</string>
+    <string name="mac_share_csv">CSV के रूप में शेयर करें</string>
+    <string name="mac_address">MAC एड्रेस</string>
+    <string name="mac_vendor">वेंडर</string>
+    <string name="mac_type">टाइप</string>
+    <string name="mac_administration">एड्रेस असाइनमेंट</string>
+    <string name="mac_administration_local">लोकल (U/L बिट सेट है)</string>
+    <string name="mac_administration_universal">यूनिवर्सल (वेंडर ने असाइन किया)</string>
+    <string name="mac_format_colon">कोलन वाला फ़ॉर्मैट</string>
+    <string name="mac_format_hyphen">हाइफ़न वाला फ़ॉर्मैट</string>
+    <string name="mac_format_cisco">Cisco डॉट फ़ॉर्मैट</string>
+    <string name="mac_eui64">EUI-64 इंटरफ़ेस ID</string>
+    <string name="mac_link_local">IPv6 लिंक-लोकल (SLAAC)</string>
+    <string name="mac_type_unicast">यूनिकास्ट</string>
+    <string name="mac_type_multicast">मल्टीकास्ट</string>
+    <string name="mac_type_broadcast">ब्रॉडकास्ट</string>
+    <string name="mac_type_unicast_in_list">यूनिकास्ट</string>
+    <string name="mac_type_multicast_in_list">मल्टीकास्ट</string>
+    <string name="mac_type_broadcast_in_list">ब्रॉडकास्ट</string>
+    <string name="mac_vendor_broadcast">कोई नहीं: ब्रॉडकास्ट एड्रेस</string>
+    <string name="mac_vendor_multicast">कोई नहीं: मल्टीकास्ट एड्रेस</string>
+    <string name="mac_vendor_local">कोई नहीं: लोकल तौर पर असाइन किया गया</string>
+    <string name="mac_vendor_loading">खोजा जा रहा है…</string>
+    <string name="mac_vendor_no_list">वेंडर सूची इंपोर्ट नहीं की गई है</string>
+    <string name="mac_vendor_unknown">इंपोर्ट की गई सूची में नहीं है</string>
+    <string name="mac_local_note">“locally administered” बिट सेट है। आम तौर पर यह निजता के लिए बनाया गया रैंडम MAC होता है (Android, iOS और Windows का वाई-फ़ाई), इसलिए इसका कोई वेंडर नहीं होता।</string>
+    <string name="mac_vendor_list">वेंडर सूची</string>
+    <string name="mac_vendor_list_loading">वेंडर सूची लोड हो रही है…</string>
+    <plurals name="mac_vendor_list_imported">
+        <item quantity="one">%1$,d वेंडर प्रीफ़िक्स, इंपोर्ट की तारीख: %2$s।</item>
+        <item quantity="other">%1$,d वेंडर प्रीफ़िक्स, इंपोर्ट की तारीख: %2$s।</item>
+    </plurals>
+    <string name="mac_vendor_list_none">वेंडर के नाम IEEE की सार्वजनिक OUI सूची से आते हैं, जो DevToys में शामिल नहीं है। oui.txt को अपने ब्राउज़र में खोलने के लिए “डाउनलोड करें” पर टैप करें, उसे ब्राउज़र के डाउनलोड विकल्प से सेव करें और फिर यहां इंपोर्ट करें। फ़ाइल इसी डिवाइस पर रहती है।</string>
+    <string name="mac_replace">बदलें</string>
+    <string name="mac_remove">हटाएं</string>
+    <string name="mac_download">डाउनलोड करें</string>
+    <string name="mac_import">इंपोर्ट करें</string>
+    <string name="mac_error_not_oui">यह IEEE की oui.txt फ़ाइल नहीं लगती। IEEE से oui.txt डाउनलोड करें और उसी फ़ाइल को इंपोर्ट करें।</string>
+    <string name="mac_error_read">फ़ाइल नहीं पढ़ी जा सकी।</string>
+</resources>

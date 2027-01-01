@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="regex_title">Regex-testaus</string>
+    <string name="regex_description">Testaa, korvaa ja pilko tekstiä regexillä</string>
+    <string name="regex_keywords">regex, regexp, säännöllinen lauseke, testaa, korvaa, pilko, osuma, pattern</string>
+    <string name="regex_pattern">Lauseke</string>
+    <string name="regex_engine_note">Javan regex-moottori. Lookbehind ja possessiiviset kvanttorit toimivat eri tavalla kuin JS:ssä ja PCRE:ssä.</string>
+    <string name="regex_copy_as">Kopioi muodossa</string>
+    <string name="regex_sample_text">Esimerkkiteksti</string>
+    <string name="regex_replacement">Korvaava teksti ($1, ${name}, \\$)</string>
+    <string name="regex_flag_ignore_case">Ohita kirjainkoko</string>
+    <string name="regex_flag_multiline">Monirivinen</string>
+    <string name="regex_flag_dot_all">Piste = kaikki</string>
+    <string name="regex_flag_comments">Kommentit</string>
+    <string name="regex_flag_literal">Kirjaimellinen</string>
+    <string name="regex_flag_unix_lines">Unix-rivit</string>
+    <string name="regex_mode_match">Etsi</string>
+    <string name="regex_mode_replace">Korvaa</string>
+    <string name="regex_mode_split">Pilko</string>
+    <string name="regex_matches">Osumat</string>
+    <string name="regex_result">Tulos</string>
+    <string name="regex_parts">Osat</string>
+    <string name="regex_highlighted">Osumat korostettuina</string>
+    <string name="regex_no_matches">Ei osumia</string>
+    <string name="regex_match_line">Osuma %1$d (%2$d–%3$d): %4$s</string>
+    <string name="regex_group_line">Ryhmä %1$s (%2$d–%3$d): %4$s</string>
+    <string name="regex_group_line_null">Ryhmä %1$s: null</string>
+    <plurals name="regex_matches_truncated">
+        <item quantity="one">… (katkaistu, näkyvissä %1$d osuma)</item>
+        <item quantity="other">… (katkaistu, näkyvissä %1$d osumaa)</item>
+    </plurals>
+    <plurals name="regex_parts_truncated">
+        <item quantity="one">… (katkaistu, näkyvissä %1$d osa)</item>
+        <item quantity="other">… (katkaistu, näkyvissä %1$d osaa)</item>
+    </plurals>
+    <string name="regex_error">Virhe: %1$s</string>
+    <string name="regex_error_group">Virhe: %1$s. Viittaa lausekkeen ryhmiin muodossa $1–$n ja kirjoita dollarimerkki muodossa \\$.</string>
+    <string name="regex_slow">Haku on yhä kesken. Lauseke voi aiheuttaa paljon backtrackingia. Yksinkertaista sisäkkäisiä toistoja, kuten (a+)+.</string>
+    <plurals name="regex_too_many_running">
+        <item quantity="one">%1$d aiempi lauseke on yhä käynnissä, eikä sitä voi pysäyttää. Sulje sovellus viimeisimpien sovellusten luettelosta ja avaa se uudelleen.</item>
+        <item quantity="other">%1$d aiempaa lauseketta on yhä käynnissä, eikä niitä voi pysäyttää. Sulje sovellus viimeisimpien sovellusten luettelosta ja avaa se uudelleen.</item>
+    </plurals>
+</resources>

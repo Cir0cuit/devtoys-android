@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_picker_title">Конвертор боја</string>
+    <string name="color_picker_description">Претварање боја: HEX, RGB, HSL и HSV</string>
+    <string name="color_picker_keywords">hex, rgb, hsl, hsv, oklch, lab, cmyk, боја, претварање, пипета, капаљка</string>
+    <string name="color_picker_from_image">Из слике</string>
+    <string name="color_picker_dominant_colors">Доминантне боје</string>
+    <string name="color_picker_use_swatch">Користи: %1$s %2$s</string>
+    <string name="color_picker_format_name">Назив</string>
+</resources>

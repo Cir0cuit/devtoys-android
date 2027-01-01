@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encrypt_title">Šifrovanie textu</string>
+    <string name="encrypt_description">Šifrovanie a dešifrovanie textu pomocou AES</string>
+    <string name="encrypt_keywords">aes, gcm, cbc, encrypt, decrypt, šifrovať, dešifrovať, zašifrovať, šifra, openssl, pbkdf2, heslo</string>
+    <string name="encrypt_encrypt">Šifrovať</string>
+    <string name="encrypt_decrypt">Dešifrovať</string>
+    <string name="encrypt_plain_text">Otvorený text</string>
+    <string name="encrypt_input_encrypted">Šifrovaný text (Base64)</string>
+    <string name="encrypt_output_encrypted">Zašifrované (Base64)</string>
+    <string name="encrypt_password">Heslo</string>
+    <string name="encrypt_raw_key">Priamy kľúč</string>
+    <string name="encrypt_key">Kľúč (hex alebo Base64)</string>
+    <string name="encrypt_key_note">Kľúč AES-128, 192 alebo 256: 16, 24 alebo 32 bajtov</string>
+    <string name="encrypt_iterations">Iterácie PBKDF2</string>
+    <string name="encrypt_iterations_invalid">Zadajte počet iterácií od 1000 do 10000000.</string>
+    <string name="encrypt_format_gcm">Kľúč AES-256 z PBKDF2-HMAC-SHA256. Výstup: soľ, IV, šifrovaný text a tag.</string>
+    <string name="encrypt_format_openssl">Formát OpenSSL: %1$s</string>
+    <string name="encrypt_not_utf8">Výsledok nie je platný text UTF-8.</string>
+    <string name="encrypt_not_utf8_password">Heslo alebo počet iterácií môže byť nesprávny.</string>
+    <string name="encrypt_not_utf8_key">Kľúč môže byť nesprávny.</string>
+    <string name="encrypt_error_no_password">Zadajte heslo.</string>
+    <string name="encrypt_error_key">Kľúč musí mať 16, 24 alebo 32 bajtov: 32, 48 alebo 64 šestnástkových číslic, alebo Base64.</string>
+    <string name="encrypt_error_base64">Vstup nie je platný Base64. Prilepte celý šifrovaný text.</string>
+    <string name="encrypt_error_short_iv">Vstup je príliš krátky na to, aby obsahoval IV a šifrovaný text.</string>
+    <string name="encrypt_error_short_salt">Vstup je príliš krátky na to, aby obsahoval soľ, IV a tag.</string>
+    <string name="encrypt_error_no_header">Vo vstupe chýba hlavička OpenSSL Salted__. Nebol zašifrovaný pomocou AES-GCM alebo priameho kľúča?</string>
+    <string name="encrypt_error_auth_password">Overenie pravosti zlyhalo: nesprávne heslo či počet iterácií, alebo boli údaje zmenené.</string>
+    <string name="encrypt_error_auth_key">Overenie pravosti zlyhalo: nesprávny kľúč, alebo boli údaje zmenené.</string>
+    <string name="encrypt_error_padding_password">Dešifrovanie zlyhalo: nesprávne heslo či počet iterácií, alebo sú údaje poškodené.</string>
+    <string name="encrypt_error_padding_key">Dešifrovanie zlyhalo: nesprávny kľúč, alebo sú údaje poškodené.</string>
+    <string name="encrypt_error_invalid">Neplatný vstup.</string>
+    <string name="encrypt_error_cipher">Šifra zlyhala (%1$s). Skontrolujte kľúč a vstup.</string>
+    <string name="encrypt_error_unknown">Niečo sa pokazilo. Skontrolujte vstup.</string>
+</resources>

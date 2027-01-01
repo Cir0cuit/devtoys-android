@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_title">Laitetiedot</string>
+    <string name="device_description">Näytä OS, näyttö, ABI, muisti ja kieliasetus</string>
+    <string name="device_keywords">laite, puhelin, android, api, sdk, näyttö, dpi, abi, muisti, kieli, alueasetus, user agent, build</string>
+    <string name="device_copy_markdown">Kopioi Markdownina</string>
+    <string name="device_section_device">Laite</string>
+    <string name="device_section_screen">Näyttö</string>
+    <string name="device_section_memory">Muisti</string>
+    <string name="device_section_locale">Alue, kieli ja aika</string>
+    <string name="device_manufacturer">Valmistaja</string>
+    <string name="device_model">Malli</string>
+    <string name="device_brand">Merkki</string>
+    <string name="device_codename">Koodinimi</string>
+    <string name="device_product">Tuote</string>
+    <string name="device_hardware">Laitteisto</string>
+    <string name="device_soc">Järjestelmäpiiri (SoC)</string>
+    <string name="device_abis">Tuetut ABIt</string>
+    <string name="device_android_version">Android-versio</string>
+    <string name="device_api_level">API-taso</string>
+    <string name="device_security_patch">Tietoturvapäivitys</string>
+    <string name="device_build">Koontiversio</string>
+    <string name="device_fingerprint">Sormenjälki</string>
+    <string name="device_kernel">Ydin</string>
+    <string name="device_unknown">Tuntematon</string>
+    <string name="device_resolution">Resoluutio</string>
+    <string name="device_app_window">Sovelluksen ikkuna</string>
+    <string name="device_density">Pikselitiheys</string>
+    <string name="device_refresh_rate">Virkistystaajuus</string>
+    <string name="device_font_scale">Fontin skaalaus</string>
+    <string name="device_refresh_rate_value">%1$s Hz (enint. %2$s Hz)</string>
+    <string name="device_ram_total">RAM yhteensä</string>
+    <string name="device_ram_available">RAM käytettävissä</string>
+    <string name="device_heap_limit">Sovelluksen keon yläraja</string>
+    <string name="device_locale">Alue- ja kieliasetus</string>
+    <string name="device_languages">Ensisijaiset kielet</string>
+    <string name="device_time_zone">Aikavyöhyke</string>
+    <string name="device_user_agent">User agent -tunniste</string>
+    <string name="device_loading">Ladataan…</string>
+    <string name="device_not_available">Ei saatavilla</string>
+</resources>

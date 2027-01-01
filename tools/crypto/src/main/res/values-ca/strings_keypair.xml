@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keypair_title">Generador de parells de claus</string>
+    <string name="keypair_description">Genera claus RSA i EC en PEM, SSH o JWK</string>
+    <string name="keypair_keywords">rsa, ec, ecdsa, ssh, pem, jwk, clau pública, clau privada, openssh, key pair</string>
+    <string name="keypair_type">Tipus de clau</string>
+    <string name="keypair_ssh_comment">Comentari SSH (opcional)</string>
+    <string name="keypair_generate">Genera</string>
+    <string name="keypair_generating">S\'està generant… RSA 4096 pot trigar uns quants segons.</string>
+    <string name="keypair_error">No s\'ha pogut generar la clau (%1$s). Prova un altre tipus de clau.</string>
+    <string name="keypair_ssh_public">Clau pública OpenSSH</string>
+    <string name="keypair_ssh_fingerprint">Empremta SSH</string>
+    <string name="keypair_public_pem">Clau pública (SPKI PEM)</string>
+    <string name="keypair_private_pem">Clau privada (PKCS#8 PEM)</string>
+    <string name="keypair_public_jwk">JWK públic</string>
+    <string name="keypair_private_jwk">JWK privat</string>
+    <string name="keypair_save_public">Desa la clau pública</string>
+    <string name="keypair_save_private">Desa la clau privada</string>
+</resources>

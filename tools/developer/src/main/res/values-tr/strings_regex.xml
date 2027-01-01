@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="regex_title">Regex test aracı</string>
+    <string name="regex_description">Regex ile metin test edin, değiştirin ve bölün</string>
+    <string name="regex_keywords">düzenli ifade, regexp, regular expression, tester, değiştir, böl, desen, eşleşme, pattern</string>
+    <string name="regex_pattern">Desen</string>
+    <string name="regex_engine_note">Java regex motoru. Lookbehind ve possessive niceleyiciler JS ve PCRE\'dekinden farklıdır.</string>
+    <string name="regex_copy_as">Farklı kopyala</string>
+    <string name="regex_sample_text">Örnek metin</string>
+    <string name="regex_replacement">Yeni metin ($1, ${name}, \\$)</string>
+    <string name="regex_flag_ignore_case">Büyük/küçük harfi yok say</string>
+    <string name="regex_flag_multiline">Çok satırlı</string>
+    <string name="regex_flag_dot_all">. satır sonu dahil</string>
+    <string name="regex_flag_comments">Yorumlar</string>
+    <string name="regex_flag_literal">Birebir metin</string>
+    <string name="regex_flag_unix_lines">Unix satırları</string>
+    <string name="regex_mode_match">Eşleştir</string>
+    <string name="regex_mode_replace">Değiştir</string>
+    <string name="regex_mode_split">Böl</string>
+    <string name="regex_matches">Eşleşmeler</string>
+    <string name="regex_result">Sonuç</string>
+    <string name="regex_parts">Parçalar</string>
+    <string name="regex_highlighted">Vurgulanmış</string>
+    <string name="regex_no_matches">Eşleşme yok</string>
+    <string name="regex_match_line">Eşleşme %1$d (%2$d-%3$d): %4$s</string>
+    <string name="regex_group_line">Grup %1$s (%2$d-%3$d): %4$s</string>
+    <string name="regex_group_line_null">Grup %1$s: null</string>
+    <plurals name="regex_matches_truncated">
+        <item quantity="one">… (%1$d eşleşmeden sonra kesildi)</item>
+        <item quantity="other">… (%1$d eşleşmeden sonra kesildi)</item>
+    </plurals>
+    <plurals name="regex_parts_truncated">
+        <item quantity="one">… (%1$d parçadan sonra kesildi)</item>
+        <item quantity="other">… (%1$d parçadan sonra kesildi)</item>
+    </plurals>
+    <string name="regex_error">Hata: %1$s</string>
+    <string name="regex_error_group">Hata: %1$s. Desendeki gruplar için $1 ile $n arası, dolar işaretinin kendisi için \\$ kullanın.</string>
+    <string name="regex_slow">Eşleştirme sürüyor. Desen aşırı geri izleme (backtracking) yapıyor olabilir; (a+)+ gibi iç içe tekrarları sadeleştirin.</string>
+    <plurals name="regex_too_many_running">
+        <item quantity="one">Önceki %1$d desen hâlâ çalışıyor ve durdurulamıyor. Uygulamayı son uygulamalar listesinden kapatıp yeniden açın.</item>
+        <item quantity="other">Önceki %1$d desen hâlâ çalışıyor ve durdurulamıyor. Uygulamayı son uygulamalar listesinden kapatıp yeniden açın.</item>
+    </plurals>
+</resources>

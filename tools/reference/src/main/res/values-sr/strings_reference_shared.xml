@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reference_search_clear">Обриши претрагу</string>
+    <string name="reference_collapse">Скупи: %1$s</string>
+    <string name="reference_expand">Прошири: %1$s</string>
+</resources>

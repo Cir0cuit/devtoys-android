@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="string_escape_title">Escape string</string>
+    <string name="string_escape_description">Escape string untuk kode, SQL, shell, atau CSV</string>
+    <string name="string_escape_keywords">unescape, json, java, kotlin, sql, shell, csv, regex, unicode, quote, tanda kutip</string>
+    <string name="string_escape_format">Format</string>
+    <string name="string_escape_format_sql">String SQL</string>
+    <string name="string_escape_format_csv">Field CSV</string>
+    <string name="string_escape_format_regex">Literal regex</string>
+    <string name="string_escape_escape">Escape</string>
+    <string name="string_escape_unescape">Unescape</string>
+    <string name="string_escape_escaped">Hasil escape</string>
+    <string name="string_escape_unescaped">Hasil unescape</string>
+    <string name="string_escape_error_unknown">Tidak dapat meng-unescape teks.</string>
+    <string name="string_escape_error_code_point">Code point di posisi %1$d melebihi U+10FFFF. Gunakan paling banyak 6 digit hex hingga 10FFFF.</string>
+    <plurals name="string_escape_error_hex_digits">
+        <item quantity="other">Escape tidak valid di posisi %1$d: seharusnya ada %2$d digit hex. Tulis garis miring terbalik literal sebagai %3$s.</item>
+    </plurals>
+    <string name="string_escape_error_lone_backslash">Ada garis miring terbalik yang berdiri sendiri di posisi %1$d. Tulis garis miring terbalik literal sebagai %2$s.</string>
+    <string name="string_escape_error_unknown_escape">Escape %1$s di posisi %2$d tidak dikenal. Tulis garis miring terbalik literal sebagai %3$s.</string>
+    <string name="string_escape_error_braces">Escape %1$s di posisi %2$d tidak valid. Gunakan 1 sampai 6 digit hex di antara kurung kurawal.</string>
+    <string name="string_escape_error_single_quote">Tanda kutip tunggal di posisi %1$d tidak ditutup. Tambahkan \' penutup.</string>
+    <string name="string_escape_error_double_quote">Tanda kutip ganda tidak ditutup. Tambahkan \" penutup.</string>
+    <string name="string_escape_error_csv_end">Field diawali tanda kutip, tetapi tidak diakhiri tanda kutip. Tambahkan \" penutup.</string>
+    <string name="string_escape_error_csv_unpaired">Ada tanda kutip tanpa pasangan di dalam field. Gandakan setiap tanda kutip di dalam field yang diapit tanda kutip (\"\").</string>
+</resources>

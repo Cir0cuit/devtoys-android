@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_save_as">Anomena i desa</string>
+    <string name="json_use_result">Usa el resultat com a entrada</string>
+    <string name="json_indentation">Sagnat</string>
+    <string name="json_indent_tab">Tabulador</string>
+    <string name="json_sort_keys">Ordena les claus</string>
+    <string name="json_tree_copy_value">Copia el valor</string>
+    <string name="json_tree_copy_path">Copia el camí</string>
+    <string name="json_tree_collapse">Replega</string>
+    <string name="json_tree_expand">Desplega</string>
+    <string name="json_tree_show_more">Mostra\'n %1$d més</string>
+    <string name="json_tree_hint">Toca un valor per desplegar-lo o copiar-lo. Mantén-lo premut per copiar-ne el camí.</string>
+    <string name="json_error_position">Línia %1$d, columna %2$d: %3$s.</string>
+    <string name="json_reason_malformed">JSON mal format</string>
+    <string name="json_reason_invalid">JSON no vàlid</string>
+    <string name="json_reason_trailing">hi ha contingut inesperat després del valor JSON</string>
+    <string name="json_reason_end_of_input">final de l\'entrada</string>
+    <string name="json_reason_expected_name">s\'esperava un nom</string>
+    <string name="json_reason_expected_colon">s\'esperava \':\'</string>
+    <string name="json_reason_expected_value">s\'esperava un valor</string>
+    <string name="json_reason_unexpected_value">valor inesperat</string>
+    <string name="json_reason_unterminated_array">matriu sense tancar</string>
+    <string name="json_reason_unterminated_object">objecte sense tancar</string>
+    <string name="json_reason_unterminated_string">cadena sense tancar</string>
+    <string name="json_reason_unterminated_comment">comentari sense tancar</string>
+    <string name="json_reason_unterminated_escape">seqüència d\'escapament incompleta</string>
+    <string name="json_reason_invalid_escape">seqüència d\'escapament no vàlida</string>
+    <string name="json_reason_bad_unicode_escape">seqüència d\'escapament Unicode mal formada: %1$s</string>
+    <string name="json_reason_escaped_apostrophe">el caràcter escapat \"\'\" no és vàlid en mode estricte</string>
+    <string name="json_reason_escaped_newline">no es pot escapar un salt de línia en mode estricte</string>
+    <string name="json_reason_control_characters">en mode estricte no s\'admeten caràcters de control sense escapar (\\u0000-\\u001F)</string>
+    <string name="json_reason_invalid_yaml">YAML no vàlid</string>
+    <string name="json_error_invalid">El JSON no és vàlid.</string>
+    <string name="json_error_invalid_yaml">El YAML no és vàlid</string>
+    <string name="json_error_yaml_too_large">El document és massa gran un cop expandides les àncores.</string>
+    <string name="json_notice_duplicate_key">Clau duplicada «%1$s» a la línia %2$d. Només es conserva l\'últim valor.</string>
+    <string name="json_notice_foreign_numbers">Els valors sense cometes que no són nombres JSON, com ara 0xFF, .5 o NaN, s\'han convertit en cadenes.</string>
+</resources>

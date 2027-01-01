@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_shared_text">Texte</string>
+    <string name="text_shared_regex">Regex</string>
+    <string name="text_shared_ignore_case">Ignorer la casse</string>
+    <string name="text_shared_use_result">Utiliser le résultat comme entrée</string>
+    <string name="text_shared_regex_slow">La recherche a duré plus de 2 s. Utilisez un motif plus précis ou un texte plus court.</string>
+    <string name="text_shared_regex_too_deep">Le motif demande trop de mémoire pour ce texte. Simplifiez les groupes répétés ou raccourcissez le texte.</string>
+    <string name="text_shared_regex_stuck">Des motifs précédents sont encore en cours d\'exécution. Fermez complètement l\'application et rouvrez-la pour utiliser les regex.</string>
+</resources>

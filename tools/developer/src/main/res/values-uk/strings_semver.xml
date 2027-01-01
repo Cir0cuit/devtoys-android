@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="semver_title">Порівняння semver</string>
+    <string name="semver_description">Порівняння, сортування, діапазони версій</string>
+    <string name="semver_keywords">версія, version, порівняти, сортувати, діапазон, npm, cargo, caret, tilde, тильда, залежність</string>
+    <string name="semver_mode_compare">Порівняти</string>
+    <string name="semver_mode_sort">Сортувати</string>
+    <string name="semver_mode_range">Діапазон</string>
+    <string name="semver_version_a">Версія A</string>
+    <string name="semver_version_b">Версія B</string>
+    <string name="semver_error_a">Версія A — не SemVer. Введіть її у вигляді MAJOR.MINOR.PATCH, як-от 1.2.3 або 1.2.3-rc.1.</string>
+    <string name="semver_error_b">Версія B — не SemVer. Введіть її у вигляді MAJOR.MINOR.PATCH, як-от 1.2.3 або 1.2.3-rc.1.</string>
+    <string name="semver_result">Результат</string>
+    <string name="semver_decided_by">Підстава</string>
+    <string name="semver_why_major">Major: %1$s</string>
+    <string name="semver_why_minor">Minor: %1$s</string>
+    <string name="semver_why_patch">Patch: %1$s</string>
+    <string name="semver_why_pre_release">Попередній випуск іде перед своїм випуском</string>
+    <string name="semver_why_longer">Якщо спільні ідентифікатори однакові, старшим є довший попередній випуск</string>
+    <string name="semver_why_identifier">Ідентифікатор попереднього випуску %1$d: %2$s</string>
+    <string name="semver_why_identifier_mixed">Ідентифікатор попереднього випуску %1$d: %2$s (числа йдуть перед текстом)</string>
+    <string name="semver_why_build">Однаковий пріоритет; метадані збірки не враховуються</string>
+    <string name="semver_why_identical">Версії однакові</string>
+    <string name="semver_list">Версії, по одній у рядку</string>
+    <string name="semver_ascending">За зростанням</string>
+    <string name="semver_descending">За спаданням</string>
+    <string name="semver_sorted">Відсортовано</string>
+    <plurals name="semver_skipped">
+        <item quantity="one">Пропущено %1$d рядок, який не є SemVer: %2$s</item>
+        <item quantity="few">Пропущено %1$d рядки, які не є SemVer: %2$s</item>
+        <item quantity="many">Пропущено %1$d рядків, які не є SemVer: %2$s</item>
+        <item quantity="other">Пропущено %1$d рядка, які не є SemVer: %2$s</item>
+    </plurals>
+    <string name="semver_range">Діапазон, як-от ^1.2.3 || &gt;=2.0 &lt;3</string>
+    <string name="semver_requirement">Вимога, як-от &gt;=1.2, &lt;1.5</string>
+    <string name="semver_range_means">Діапазон означає</string>
+    <string name="semver_highest">Найвища версія в діапазоні</string>
+    <string name="semver_none">Немає</string>
+    <plurals name="semver_shown">
+        <item quantity="one">Показано перші %1$d із %2$d версії. Найвищу версію в діапазоні вибрано з усіх.</item>
+        <item quantity="few">Показано перші %1$d із %2$d версій. Найвищу версію в діапазоні вибрано з усіх.</item>
+        <item quantity="many">Показано перші %1$d із %2$d версій. Найвищу версію в діапазоні вибрано з усіх.</item>
+        <item quantity="other">Показано перші %1$d із %2$d версії. Найвищу версію в діапазоні вибрано з усіх.</item>
+    </plurals>
+    <string name="semver_satisfies">Відповідає</string>
+    <string name="semver_fails">Не відповідає %1$s</string>
+    <string name="semver_fails_range">Не відповідає діапазону</string>
+    <string name="semver_fails_pre_release">Попередній випуск виключено: у діапазоні не вказано попереднього випуску для %1$s</string>
+    <string name="semver_invalid">Це не SemVer. Введіть MAJOR.MINOR.PATCH.</string>
+    <string name="semver_error_version">Не вдалося прочитати «%1$s» як версію.</string>
+    <string name="semver_error_number">Число %1$s завелике.</string>
+    <string name="semver_error_range">Не вдалося прочитати цей діапазон.</string>
+    <string name="semver_range_forms">Введіть діапазон у вигляді ^1.2.3, ~1.2, 1.x або &gt;=1.0 &lt;2.0.</string>
+</resources>

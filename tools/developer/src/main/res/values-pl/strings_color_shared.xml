@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_field">Kolor</string>
+    <string name="color_paste">Wklej do pola: %1$s</string>
+    <string name="color_paste_none">W schowku nie ma koloru. Skopiuj kod hex, rgb(), hsl() lub nazwę koloru.</string>
+    <string name="color_error_invalid">To nie jest kolor. Użyj #RRGGBB, rgb(), hsl(), hsv(), lab(), oklch() lub nazwy koloru CSS.</string>
+    <string name="color_red">Czerwony</string>
+    <string name="color_green">Zielony</string>
+    <string name="color_blue">Niebieski</string>
+    <string name="color_alpha">Alfa</string>
+    <string name="color_channel_value">%1$s, wartość</string>
+    <string name="color_image_remove">Usuń obraz</string>
+    <string name="color_image_open_failed">Nie udało się otworzyć obrazu. Wybierz plik JPEG, PNG lub WebP.</string>
+    <string name="color_swatch_light_vibrant">Jasny żywy</string>
+    <string name="color_swatch_vibrant">Żywy</string>
+    <string name="color_swatch_dark_vibrant">Ciemny żywy</string>
+    <string name="color_swatch_light_muted">Jasny stonowany</string>
+    <string name="color_swatch_muted">Stonowany</string>
+    <string name="color_swatch_dark_muted">Ciemny stonowany</string>
+</resources>

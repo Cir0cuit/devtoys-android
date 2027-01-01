@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gzip_description">壓縮和解壓縮 GZip、Zlib、Deflate</string>
+    <string name="gzip_keywords">gzip, zlib, deflate, inflate, 壓縮, 解壓縮, 解壓, gz</string>
+    <string name="gzip_mode_compress">壓縮</string>
+    <string name="gzip_mode_decompress">解壓縮</string>
+    <string name="gzip_encoding_hex">十六進位</string>
+    <string name="gzip_input_compress">要壓縮的文字</string>
+    <string name="gzip_input_decompress">要解壓縮的 Base64 或十六進位資料</string>
+    <string name="gzip_close_file">關閉檔案</string>
+    <string name="gzip_summary">%1$s · %2$s → %3$s</string>
+    <string name="gzip_summary_ratio">%1$s · %2$s → %3$s (%4$d%%)</string>
+    <string name="gzip_output_decompressed">解壓縮結果</string>
+    <string name="gzip_output_hex">壓縮結果（十六進位）</string>
+    <string name="gzip_output_base64">壓縮結果 (Base64)</string>
+    <string name="gzip_too_large_to_show">內容太大，無法在此顯示。請改為儲存成檔案。</string>
+    <string name="gzip_error_invalid">這不是有效的 %1$s 資料，或資料不完整。請檢查是否已完整複製輸入內容。</string>
+    <string name="gzip_error_output_too_large">解壓縮後的資料大於 %1$s。</string>
+    <string name="gzip_error_file_too_large">這個檔案大於 %1$s。</string>
+    <string name="gzip_error_file_open">無法開啟檔案。</string>
+</resources>

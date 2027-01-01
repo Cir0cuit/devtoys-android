@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mac_title">Pencarian alamat MAC</string>
+    <string name="mac_description">Format alamat MAC dan temukan vendornya</string>
+    <string name="mac_keywords">mac address, lookup, format, oui, vendor, produsen, eui-64, arp</string>
+    <string name="mac_input">Alamat MAC, IPv6 EUI-64, atau teks yang ditempel</string>
+    <string name="mac_hint">Masukkan 12 digit hex seperti 00:1A:2B:3C:4D:5E, alamat IPv6 EUI-64, atau tempel output arp -a atau ip neigh.</string>
+    <plurals name="mac_found">
+        <item quantity="other">Ditemukan %1$d alamat</item>
+    </plurals>
+    <plurals name="mac_found_capped">
+        <item quantity="other">Ditemukan %1$d alamat, menampilkan %2$d yang pertama.</item>
+    </plurals>
+    <string name="mac_share_title">Alamat MAC</string>
+    <string name="mac_share_csv">Bagikan sebagai CSV</string>
+    <string name="mac_address">Alamat MAC</string>
+    <string name="mac_vendor">Vendor</string>
+    <string name="mac_type">Jenis</string>
+    <string name="mac_administration">Pengelolaan</string>
+    <string name="mac_administration_local">Lokal (bit U/L aktif)</string>
+    <string name="mac_administration_universal">Universal (ditetapkan vendor)</string>
+    <string name="mac_format_colon">Dipisahkan titik dua</string>
+    <string name="mac_format_hyphen">Dipisahkan tanda hubung</string>
+    <string name="mac_format_cisco">Format titik Cisco</string>
+    <string name="mac_eui64">ID antarmuka EUI-64</string>
+    <string name="mac_link_local">IPv6 link-local (SLAAC)</string>
+    <string name="mac_type_unicast">Unicast</string>
+    <string name="mac_type_multicast">Multicast</string>
+    <string name="mac_type_broadcast">Broadcast</string>
+    <string name="mac_type_unicast_in_list">unicast</string>
+    <string name="mac_type_multicast_in_list">multicast</string>
+    <string name="mac_type_broadcast_in_list">broadcast</string>
+    <string name="mac_vendor_broadcast">Tidak ada: alamat broadcast</string>
+    <string name="mac_vendor_multicast">Tidak ada: alamat multicast</string>
+    <string name="mac_vendor_local">Tidak ada: dikelola secara lokal</string>
+    <string name="mac_vendor_loading">Mencari…</string>
+    <string name="mac_vendor_no_list">Daftar vendor belum diimpor</string>
+    <string name="mac_vendor_unknown">Tidak ada di daftar yang diimpor</string>
+    <string name="mac_local_note">Bit “dikelola secara lokal” aktif. Biasanya ini MAC privasi yang diacak (Wi-Fi Android, iOS, dan Windows), jadi tidak ada vendornya.</string>
+    <string name="mac_vendor_list">Daftar vendor</string>
+    <string name="mac_vendor_list_loading">Memuat daftar vendor…</string>
+    <plurals name="mac_vendor_list_imported">
+        <item quantity="other">%1$,d prefiks vendor, diimpor %2$s.</item>
+    </plurals>
+    <string name="mac_vendor_list_none">Nama vendor berasal dari daftar OUI publik IEEE, yang tidak disertakan dalam DevToys. Ketuk “Download” untuk membuka oui.txt di browser, simpan dengan opsi download browser, lalu impor di sini. File tetap berada di perangkat ini.</string>
+    <string name="mac_replace">Ganti</string>
+    <string name="mac_remove">Hapus</string>
+    <string name="mac_download">Download</string>
+    <string name="mac_import">Impor</string>
+    <string name="mac_error_not_oui">Ini tampaknya bukan oui.txt dari IEEE. Download oui.txt dari IEEE, lalu impor file tersebut.</string>
+    <string name="mac_error_read">Tidak dapat membaca file.</string>
+</resources>

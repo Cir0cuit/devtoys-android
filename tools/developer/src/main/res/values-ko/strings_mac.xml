@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mac_title">MAC 주소 조회</string>
+    <string name="mac_description">MAC 주소 포맷 및 제조사 찾기</string>
+    <string name="mac_keywords">mac, address, format, oui, vendor, eui-64, arp, 맥 주소, 제조사, 벤더, 포맷, 물리적 주소</string>
+    <string name="mac_input">MAC 주소, EUI-64 IPv6 또는 붙여넣은 텍스트</string>
+    <string name="mac_hint">00:1A:2B:3C:4D:5E 같은 16진수 숫자 12자리나 EUI-64 IPv6 주소를 입력하거나, arp -a 또는 ip neigh의 출력을 붙여넣으세요.</string>
+    <plurals name="mac_found">
+        <item quantity="other">주소 %1$d개를 찾았습니다</item>
+    </plurals>
+    <plurals name="mac_found_capped">
+        <item quantity="other">주소 %1$d개를 찾았으며 처음 %2$d개를 표시합니다.</item>
+    </plurals>
+    <string name="mac_share_title">MAC 주소</string>
+    <string name="mac_share_csv">CSV로 공유</string>
+    <string name="mac_address">MAC 주소</string>
+    <string name="mac_vendor">제조사</string>
+    <string name="mac_type">유형</string>
+    <string name="mac_administration">관리 방식</string>
+    <string name="mac_administration_local">로컬(U/L 비트 설정됨)</string>
+    <string name="mac_administration_universal">전역(제조사 할당)</string>
+    <string name="mac_format_colon">콜론 구분</string>
+    <string name="mac_format_hyphen">하이픈 구분</string>
+    <string name="mac_format_cisco">Cisco 점 형식</string>
+    <string name="mac_eui64">EUI-64 인터페이스 ID</string>
+    <string name="mac_link_local">IPv6 링크 로컬(SLAAC)</string>
+    <string name="mac_type_unicast">유니캐스트</string>
+    <string name="mac_type_multicast">멀티캐스트</string>
+    <string name="mac_type_broadcast">브로드캐스트</string>
+    <string name="mac_type_unicast_in_list">유니캐스트</string>
+    <string name="mac_type_multicast_in_list">멀티캐스트</string>
+    <string name="mac_type_broadcast_in_list">브로드캐스트</string>
+    <string name="mac_vendor_broadcast">없음: 브로드캐스트 주소</string>
+    <string name="mac_vendor_multicast">없음: 멀티캐스트 주소</string>
+    <string name="mac_vendor_local">없음: 로컬에서 관리되는 주소</string>
+    <string name="mac_vendor_loading">조회 중…</string>
+    <string name="mac_vendor_no_list">가져온 제조사 목록 없음</string>
+    <string name="mac_vendor_unknown">가져온 목록에 없음</string>
+    <string name="mac_local_note">로컬 관리 비트가 설정되어 있습니다. 대개 개인정보 보호를 위한 무작위 MAC(Android, iOS, Windows의 Wi-Fi)이므로 해당하는 제조사가 없습니다.</string>
+    <string name="mac_vendor_list">제조사 목록</string>
+    <string name="mac_vendor_list_loading">제조사 목록 불러오는 중…</string>
+    <plurals name="mac_vendor_list_imported">
+        <item quantity="other">제조사 접두사 %1$,d개, 가져온 날짜: %2$s.</item>
+    </plurals>
+    <string name="mac_vendor_list_none">제조사 이름은 IEEE의 공개 OUI 목록에서 가져오며, 이 목록은 DevToys에 포함되어 있지 않습니다. “다운로드”를 탭하여 브라우저에서 oui.txt를 열고 브라우저의 다운로드 옵션으로 저장한 다음 여기로 가져오세요. 파일은 이 기기에만 보관됩니다.</string>
+    <string name="mac_replace">교체</string>
+    <string name="mac_remove">제거</string>
+    <string name="mac_download">다운로드</string>
+    <string name="mac_import">가져오기</string>
+    <string name="mac_error_not_oui">IEEE oui.txt가 아닌 것 같습니다. IEEE에서 oui.txt를 다운로드하여 그 파일을 가져오세요.</string>
+    <string name="mac_error_read">파일을 읽을 수 없습니다.</string>
+</resources>

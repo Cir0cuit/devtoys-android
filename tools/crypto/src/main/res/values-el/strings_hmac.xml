@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hmac_title">Υπολογισμός HMAC</string>
+    <string name="hmac_description">Υπογραφή ή επαλήθευση κειμένου με κλειδί HMAC</string>
+    <string name="hmac_keywords">hash, υπογραφή, signature, webhook, επαλήθευση, verify, μυστικό κλειδί, secret</string>
+    <string name="hmac_message_label">Μήνυμα</string>
+    <string name="hmac_key_label">Μυστικό κλειδί</string>
+    <string name="hmac_message_encoding">Μήνυμα</string>
+    <string name="hmac_key_encoding">Κλειδί</string>
+    <string name="hmac_expected_label">Αναμενόμενη υπογραφή (προαιρετικό)</string>
+    <string name="hmac_expected_paste">Επικόλληση υπογραφής</string>
+    <string name="hmac_signature_valid">Έγκυρη υπογραφή</string>
+    <string name="hmac_signature_invalid">Μη έγκυρη υπογραφή. Ελέγξτε το κλειδί, την κωδικοποίησή του και τον αλγόριθμο.</string>
+    <string name="hmac_error_empty_key">Το κλειδί είναι κενό μετά την αποκωδικοποίηση. Εισαγάγετε τουλάχιστον ένα byte.</string>
+    <string name="hmac_error_failed">Δεν ήταν δυνατός ο υπολογισμός του %1$s. Επιλέξτε άλλον αλγόριθμο.</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="url_title">URL koder / dekoder</string>
+    <string name="url_description">Kodiranje (%), dekodiranje i analiza URL-ova</string>
+    <string name="url_keywords">url, kodiraj, dekodiraj, raščlani, upit, query, utm, percent, poveznica, encode</string>
+    <string name="url_mode_parse">Raščlani</string>
+    <string name="url_mode_component">Komponenta</string>
+    <string name="url_mode_full">Cijeli URL</string>
+    <string name="url_mode_form">Obrazac</string>
+    <string name="url_decode_repeatedly">Ponavljaj dekodiranje</string>
+    <string name="url_warning_lone_percent">Iza nekih znakova „%” nema dviju hex znamenki; ostavljeni su kakvi jesu.</string>
+    <string name="url_warning_invalid_utf8">Escape sekvence nisu valjan UTF-8; bajtovi koji nisu valjani prikazani su kao �.</string>
+    <string name="url_parse_input">URL za raščlambu</string>
+    <string name="url_part_scheme">Shema</string>
+    <string name="url_part_user_info">Podaci o korisniku</string>
+    <string name="url_part_host">Host</string>
+    <string name="url_part_port">Port</string>
+    <string name="url_part_path">Putanja</string>
+    <string name="url_part_fragment">Fragment</string>
+    <string name="url_query_parameters">Parametri upita</string>
+    <string name="url_without_tracking">Bez parametara za praćenje</string>
+</resources>

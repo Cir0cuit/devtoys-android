@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="url_title">Encode / Decode URL</string>
+    <string name="url_description">Percent-encode, decode và phân tích URL</string>
+    <string name="url_keywords">parse, query, utm, percent, liên kết, đường dẫn, tham số, mã hóa, giải mã</string>
+    <string name="url_mode_parse">Phân tích</string>
+    <string name="url_mode_component">Thành phần</string>
+    <string name="url_mode_full">Cả URL</string>
+    <string name="url_mode_form">Form</string>
+    <string name="url_decode_repeatedly">Decode nhiều lần</string>
+    <string name="url_warning_lone_percent">Có dấu “%” không có hai chữ số hex theo sau; các dấu này được giữ nguyên.</string>
+    <string name="url_warning_invalid_utf8">Các mã escape không phải UTF-8 hợp lệ; byte không hợp lệ được hiện thành �.</string>
+    <string name="url_parse_input">URL cần phân tích</string>
+    <string name="url_part_scheme">Scheme</string>
+    <string name="url_part_user_info">Thông tin người dùng</string>
+    <string name="url_part_host">Host</string>
+    <string name="url_part_port">Cổng</string>
+    <string name="url_part_path">Đường dẫn</string>
+    <string name="url_part_fragment">Fragment</string>
+    <string name="url_query_parameters">Tham số truy vấn</string>
+    <string name="url_without_tracking">URL không có tham số theo dõi</string>
+</resources>

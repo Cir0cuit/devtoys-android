@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_converters">변환기</string>
+    <string name="category_encoders_decoders">인코더 및 디코더</string>
+    <string name="category_formatters">포매터</string>
+    <string name="category_generators">생성기</string>
+    <string name="category_cryptography">암호화</string>
+    <string name="category_text">텍스트</string>
+    <string name="category_network_system">네트워크 및 시스템</string>
+    <string name="category_graphics">그래픽</string>
+</resources>

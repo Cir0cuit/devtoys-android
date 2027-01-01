@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="data_json_input">JSON-bemenet</string>
+    <plurals name="data_indent_spaces">
+        <item quantity="one">%1$d szóköz</item>
+        <item quantity="other">%1$d szóköz</item>
+    </plurals>
+    <string name="data_minify">Minimalizálás</string>
+    <string name="data_error_parse">A bemenet nem elemezhető. %1$s</string>
+    <string name="data_error_position">%1$d. sor, %2$d. oszlop: %3$s</string>
+    <string name="data_error_too_deep">A dokumentum túl mélyen egymásba ágyazott.</string>
+    <string name="data_error_out_of_memory">Az eredmény túl nagy a készülék memóriájához.</string>
+</resources>

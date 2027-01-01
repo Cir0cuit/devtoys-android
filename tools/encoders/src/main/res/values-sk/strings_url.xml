@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="url_title">Kodér / dekodér URL</string>
+    <string name="url_description">Percentové kódovanie, dekódovanie a rozbor URL</string>
+    <string name="url_keywords">url, encode, decode, kódovať, dekódovať, parse, query, dopyt, parametre, utm, percent, odkaz</string>
+    <string name="url_mode_parse">Rozobrať</string>
+    <string name="url_mode_component">Komponent</string>
+    <string name="url_mode_full">Celá URL</string>
+    <string name="url_mode_form">Formulár</string>
+    <string name="url_decode_repeatedly">Dekódovať opakovane</string>
+    <string name="url_warning_lone_percent">Za niektorými znakmi „%“ nenasledujú dve šestnástkové číslice; zostali bez zmeny.</string>
+    <string name="url_warning_invalid_utf8">Escape sekvencie nie sú platné UTF-8; neplatné bajty sú zobrazené ako �.</string>
+    <string name="url_parse_input">URL na rozbor</string>
+    <string name="url_part_scheme">Schéma</string>
+    <string name="url_part_user_info">Údaje používateľa</string>
+    <string name="url_part_host">Host</string>
+    <string name="url_part_port">Port</string>
+    <string name="url_part_path">Cesta</string>
+    <string name="url_part_fragment">Fragment</string>
+    <string name="url_query_parameters">Parametre dopytu</string>
+    <string name="url_without_tracking">Bez sledovacích parametrov</string>
+</resources>

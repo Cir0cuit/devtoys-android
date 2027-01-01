@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ip_converter_title">IP-osoitemuunnin</string>
+    <string name="ip_converter_description">Muunna ja tarkastele IPv4- ja IPv6-osoitteita</string>
+    <string name="ip_converter_keywords">ip, ipv4, ipv6, osoite, desimaali, heksa, hex, binääri, ptr, käänteinen dns, reverse dns, ula, 6to4, mapped</string>
+    <string name="ip_converter_input">IP-osoite, kokonaisluku tai 0x-heksa</string>
+    <string name="ip_converter_error">Anna IPv4-osoite, esim. 192.168.1.1, IPv6-osoite, esim. 2001:db8::1, tai luku, esim. 3232235777 tai 0xC0A80101.</string>
+    <string name="ip_converter_dotted">Pisteellinen desimaali</string>
+    <string name="ip_converter_decimal">Desimaali</string>
+    <string name="ip_converter_hex">Heksa</string>
+    <string name="ip_converter_octal">Oktaali</string>
+    <string name="ip_converter_binary">Binääri</string>
+    <string name="ip_converter_compressed">Lyhennetty</string>
+    <string name="ip_converter_expanded">Täysi</string>
+    <string name="ip_converter_mapped">IPv4-mapped IPv6 -osoite</string>
+    <string name="ip_converter_6to4">6to4-etuliite</string>
+    <string name="ip_converter_embedded">Upotettu IPv4-osoite</string>
+    <string name="ip_converter_ptr">Käänteinen DNS (PTR)</string>
+    <string name="ip_converter_url">URL-muoto</string>
+    <string name="ip_converter_generate_ula">Luo ULA /48</string>
+    <string name="ip_converter_ula">Satunnainen ULA-etuliite (RFC 4193)</string>
+</resources>

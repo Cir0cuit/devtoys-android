@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idinspect_hint">Felismert azonosítók: UUID, ULID, KSUID, ObjectId és Snowflake.</string>
+    <string name="idinspect_error_empty">Illesszen be egy azonosítót a vizsgálathoz.</string>
+    <string name="idinspect_error_unknown">Ismeretlen azonosító.</string>
+    <string name="idinspect_error_unrecognized">Ismeretlen azonosító. Illesszen be egy UUID-t (32 hexadecimális számjegy vagy Base64), ULID-t (26 karakter), KSUID-t (27 karakter), ObjectId-t (24 hexadecimális számjegy) vagy Snowflake-azonosítót (15–19 számjegy).</string>
+    <string name="idinspect_error_snowflake_too_large">Túl nagy szám egy 64 bites Snowflake-azonosítóhoz: %1$s.</string>
+    <string name="idinspect_type">Típus</string>
+    <string name="idinspect_time_utc">Idő (UTC)</string>
+    <string name="idinspect_time_local">Helyi idő</string>
+    <string name="idinspect_unix_ms">Unix-idő (ms)</string>
+    <string name="idinspect_version">Verzió</string>
+    <string name="idinspect_version_none">nincs</string>
+    <string name="idinspect_variant">Variáns</string>
+    <string name="idinspect_variant_ncs">NCS (elavult)</string>
+    <string name="idinspect_variant_microsoft">Microsoft (elavult)</string>
+    <string name="idinspect_variant_reserved">Fenntartott</string>
+    <string name="idinspect_clock_sequence">Óraszekvencia</string>
+    <string name="idinspect_node">Node</string>
+    <string name="idinspect_canonical">Kanonikus</string>
+    <string name="idinspect_braced_uppercase">Kapcsos zárójelben, nagybetűvel</string>
+    <string name="idinspect_as_ulid">ULID-ként</string>
+    <string name="idinspect_as_uuid">UUID-ként</string>
+    <string name="idinspect_random_process">Véletlen / folyamat</string>
+    <string name="idinspect_counter">Számláló</string>
+    <string name="idinspect_randomness">Véletlen rész</string>
+    <string name="idinspect_payload">Payload</string>
+    <string name="idinspect_time_discord">Discord-idő (UTC)</string>
+    <string name="idinspect_time_twitter">Twitter/X-idő (UTC)</string>
+    <string name="idinspect_machine">Gépazonosító</string>
+    <string name="idinspect_machine_value">%1$d (felső 5 bit: %2$d, alsó 5 bit: %3$d)</string>
+    <string name="idinspect_sequence">Sorszám</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_stats_title">Статистика текста</string>
+    <string name="text_stats_description">Бројање знакова, речи, редова и бајтова</string>
+    <string name="text_stats_keywords">count, број речи, број знакова, анализа, дужина, карактери, бајтови, графеме, редови</string>
+    <string name="text_stats_chars">Знакови (UTF-16 јединице)</string>
+    <string name="text_stats_code_points">Кодне тачке</string>
+    <string name="text_stats_graphemes">Графеме (видљиви знакови)</string>
+    <string name="text_stats_words">Речи</string>
+    <string name="text_stats_sentences">Реченице</string>
+    <string name="text_stats_lines">Редови</string>
+    <plurals name="text_stats_lines_value">
+        <item quantity="one">%1$d (%2$d непразан)</item>
+        <item quantity="few">%1$d (%2$d непразна)</item>
+        <item quantity="other">%1$d (%2$d непразних)</item>
+    </plurals>
+    <string name="text_stats_longest_line">Најдужи ред</string>
+    <plurals name="text_stats_longest_line_value">
+        <item quantity="one">%1$d знак</item>
+        <item quantity="few">%1$d знака</item>
+        <item quantity="other">%1$d знакова</item>
+    </plurals>
+    <string name="text_stats_line_endings">Крајеви редова</string>
+    <string name="text_stats_line_endings_none">Нема</string>
+    <string name="text_stats_line_endings_mixed">Мешани (%1$s)</string>
+    <string name="text_stats_bytes">Бајтови</string>
+    <string name="text_stats_latin1_not_encodable">није могуће у Latin-1</string>
+    <string name="text_stats_reading_time">Време читања</string>
+    <string name="text_stats_under_one_minute">мање од 1 min</string>
+    <plurals name="text_stats_minutes">
+        <item quantity="one">%1$d min</item>
+        <item quantity="few">%1$d min</item>
+        <item quantity="other">%1$d min</item>
+    </plurals>
+    <string name="text_stats_top_words">Најчешће речи</string>
+</resources>

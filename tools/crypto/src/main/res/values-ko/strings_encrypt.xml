@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encrypt_title">텍스트 암호화</string>
+    <string name="encrypt_description">AES로 텍스트 암호화 및 복호화</string>
+    <string name="encrypt_keywords">aes, gcm, cbc, encrypt, decrypt, cipher, openssl, pbkdf2, password, 암호, 복호화, 비밀번호, 대칭 키</string>
+    <string name="encrypt_encrypt">암호화</string>
+    <string name="encrypt_decrypt">복호화</string>
+    <string name="encrypt_plain_text">평문</string>
+    <string name="encrypt_input_encrypted">암호화된 텍스트(Base64)</string>
+    <string name="encrypt_output_encrypted">암호화 결과(Base64)</string>
+    <string name="encrypt_password">비밀번호</string>
+    <string name="encrypt_raw_key">원시 키</string>
+    <string name="encrypt_key">키(hex 또는 Base64)</string>
+    <string name="encrypt_key_note">AES-128, 192 또는 256 키: 16, 24 또는 32바이트</string>
+    <string name="encrypt_iterations">PBKDF2 반복 횟수</string>
+    <string name="encrypt_iterations_invalid">반복 횟수를 1000부터 10000000까지의 숫자로 입력하세요.</string>
+    <string name="encrypt_format_gcm">PBKDF2-HMAC-SHA256으로 만든 AES-256 키. 출력: 솔트, IV, 암호문, 태그 순서.</string>
+    <string name="encrypt_format_openssl">OpenSSL 형식: %1$s</string>
+    <string name="encrypt_not_utf8">결과가 올바른 UTF-8 텍스트가 아닙니다.</string>
+    <string name="encrypt_not_utf8_password">비밀번호 또는 반복 횟수가 잘못되었을 수 있습니다.</string>
+    <string name="encrypt_not_utf8_key">키가 잘못되었을 수 있습니다.</string>
+    <string name="encrypt_error_no_password">비밀번호를 입력하세요.</string>
+    <string name="encrypt_error_key">키는 16, 24 또는 32바이트여야 합니다. 16진수 숫자 32, 48 또는 64자리나 Base64로 입력하세요.</string>
+    <string name="encrypt_error_base64">입력이 올바른 Base64 형식이 아닙니다. 암호화된 텍스트 전체를 붙여넣으세요.</string>
+    <string name="encrypt_error_short_iv">입력이 너무 짧습니다. IV와 암호문이 들어갈 길이가 되지 않습니다.</string>
+    <string name="encrypt_error_short_salt">입력이 너무 짧습니다. 솔트, IV, 태그가 들어갈 길이가 되지 않습니다.</string>
+    <string name="encrypt_error_no_header">입력에 OpenSSL Salted__ 헤더가 없습니다. AES-GCM이나 원시 키로 암호화한 텍스트인가요?</string>
+    <string name="encrypt_error_auth_password">인증 실패: 비밀번호 또는 반복 횟수가 잘못되었거나 데이터가 변경되었습니다.</string>
+    <string name="encrypt_error_auth_key">인증 실패: 키가 잘못되었거나 데이터가 변경되었습니다.</string>
+    <string name="encrypt_error_padding_password">복호화 실패: 비밀번호 또는 반복 횟수가 잘못되었거나 데이터가 손상되었습니다.</string>
+    <string name="encrypt_error_padding_key">복호화 실패: 키가 잘못되었거나 데이터가 손상되었습니다.</string>
+    <string name="encrypt_error_invalid">잘못된 입력입니다.</string>
+    <string name="encrypt_error_cipher">암호화 알고리즘에서 오류가 발생했습니다(%1$s). 키와 입력을 확인하세요.</string>
+    <string name="encrypt_error_unknown">문제가 발생했습니다. 입력을 확인하세요.</string>
+</resources>

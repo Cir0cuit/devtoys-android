@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="basen_description">텍스트를 Base32, Base58, Base85, Base36으로 인코딩</string>
+    <string name="basen_keywords">base32, base58, base85, ascii85, z85, base36, totp, bitcoin, encode, decode, 인코딩, 디코딩, 비트코인</string>
+    <string name="basen_encoding">인코딩</string>
+    <string name="basen_error_base32_character">“%1$s” 문자는 Base32에 없습니다. A-Z와 2-7을 사용하세요.</string>
+    <string name="basen_error_base32hex_character">“%1$s” 문자는 Base32에 없습니다. 0-9와 A-V를 사용하세요.</string>
+    <string name="basen_error_base32_length">이 Base32는 길이가 올바르지 않습니다. 끝까지 복사했는지 확인하세요.</string>
+    <string name="basen_error_too_long">%1$s 인코딩은 키나 해시 같은 짧은 데이터에 적합합니다. 16 KB까지만 입력하세요.</string>
+    <string name="basen_error_alphabet">“%1$s” 문자는 %2$s 문자 집합에 없습니다.</string>
+    <string name="basen_error_z85_bytes">Z85에는 4의 배수인 바이트 수가 필요합니다. 이 입력은 %1$d바이트입니다. 길이 제한이 없는 Ascii85를 사용하세요.</string>
+    <string name="basen_error_z85_length">Z85 텍스트의 길이는 5자의 배수여야 합니다. 끝까지 복사했는지 확인하세요.</string>
+    <string name="basen_error_ascii85_length">이 Ascii85는 문자가 하나 많거나 모자랍니다. 끝까지 복사했는지 확인하세요.</string>
+    <string name="basen_error_base85_character">“%1$s” 문자는 %2$s에서 사용할 수 없습니다.</string>
+    <string name="basen_error_base85_range">범위를 벗어난 %1$s 그룹이 있습니다. 입력을 확인하세요.</string>
+</resources>

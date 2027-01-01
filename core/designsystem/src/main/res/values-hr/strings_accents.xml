@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accent_dynamic">Dinamična</string>
+    <string name="accent_blue">Plava</string>
+    <string name="accent_violet">Ljubičasta</string>
+    <string name="accent_green">Zelena</string>
+    <string name="accent_orange">Narančasta</string>
+    <string name="accent_red">Crvena</string>
+    <string name="accent_yellow">Žuta</string>
+    <string name="accent_teal">Plavozelena</string>
+    <string name="accent_pink">Ružičasta</string>
+    <string name="accent_cyan">Cijan</string>
+    <string name="accent_indigo">Indigo</string>
+</resources>

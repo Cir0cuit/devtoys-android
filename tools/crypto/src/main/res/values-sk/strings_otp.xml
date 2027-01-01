@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="otp_title">Generátor OTP</string>
+    <string name="otp_description">Generovanie a kontrola kódov TOTP a HOTP</string>
+    <string name="otp_keywords">otp, totp, hotp, 2fa, mfa, otpauth, authenticator, jednorazový kód, jednorazové heslo, dvojfaktorové overenie</string>
+    <string name="otp_secret">Tajný kľúč (Base32) alebo URI otpauth</string>
+    <string name="otp_generate_secret">Generovať tajný kľúč</string>
+    <string name="otp_issuer">Vydavateľ</string>
+    <string name="otp_account">Účet</string>
+    <string name="otp_type_totp">TOTP (čas)</string>
+    <string name="otp_type_hotp">HOTP (počítadlo)</string>
+    <plurals name="otp_digits">
+        <item quantity="one">%1$d číslica</item>
+        <item quantity="few">%1$d číslice</item>
+        <item quantity="many">%1$d číslice</item>
+        <item quantity="other">%1$d číslic</item>
+    </plurals>
+    <string name="otp_counter">Počítadlo</string>
+    <string name="otp_counter_invalid">Zadajte celé číslo 0 alebo väčšie.</string>
+    <string name="otp_period">Perióda (sekundy)</string>
+    <string name="otp_period_invalid">Zadajte periódu od 1 do 86400 sekúnd; štandardná je 30.</string>
+    <string name="otp_empty">Zadajte tajný kľúč Base32, prilepte URI otpauth alebo si nechajte tajný kľúč vygenerovať.</string>
+    <string name="otp_next_in">Ďalší kód o %1$d s</string>
+    <string name="otp_code_current">Aktuálny kód</string>
+    <string name="otp_code_previous">Predchádzajúci kód</string>
+    <string name="otp_code_next">Ďalší kód</string>
+    <string name="otp_code_counter">Kód (počítadlo %1$d)</string>
+    <string name="otp_code_counter_next">Ďalší kód (počítadlo %1$d)</string>
+    <string name="otp_uri">URI otpauth</string>
+    <string name="otp_check">Kód na kontrolu</string>
+    <string name="otp_check_current">Platí pre aktuálny krok.</string>
+    <string name="otp_check_previous">Platí pre predchádzajúci krok. Hodiny alebo počítadlo druhej strany sú o jeden krok pozadu.</string>
+    <string name="otp_check_next">Platí pre ďalší krok. Hodiny alebo počítadlo druhej strany sú o jeden krok popredu.</string>
+    <string name="otp_check_invalid">Neplatí ani s odchýlkou jedného kroku. Skontrolujte tajný kľúč, algoritmus, počet číslic a hodiny zariadenia.</string>
+    <string name="otp_error_base32">„%1$s“ nie je znak Base32. Použite iba písmená A-Z a číslice 2-7.</string>
+    <string name="otp_error_secret_short">Tajný kľúč je príliš krátky. Zadajte aspoň 2 znaky Base32.</string>
+    <string name="otp_error_uri_malformed" formatted="false">Chybne zapísaná adresa URI otpauth. Medzery v označení účtu zapíšte ako %20.</string>
+    <string name="otp_error_uri_scheme">Adresa URI sa musí začínať na otpauth://.</string>
+    <string name="otp_error_uri_type">Typ v adrese URI musí byť totp alebo hotp, napríklad otpauth://totp/...</string>
+    <string name="otp_error_uri_no_secret">V adrese URI chýba parameter secret.</string>
+    <string name="otp_error_algorithm">Nepodporovaný algoritmus %1$s. Použite SHA1, SHA256 alebo SHA512.</string>
+    <string name="otp_error_digits">Počet číslic musí byť 6, 7 alebo 8.</string>
+    <string name="otp_error_uri_period">Perióda musí byť kladný počet sekúnd.</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_converters">कन्वर्टर</string>
+    <string name="category_encoders_decoders">एन्कोडर और डिकोडर</string>
+    <string name="category_formatters">फ़ॉर्मैटर</string>
+    <string name="category_generators">जनरेटर</string>
+    <string name="category_cryptography">क्रिप्टोग्राफ़ी</string>
+    <string name="category_text">टेक्स्ट</string>
+    <string name="category_network_system">नेटवर्क और सिस्टम</string>
+    <string name="category_graphics">ग्राफ़िक्स</string>
+</resources>

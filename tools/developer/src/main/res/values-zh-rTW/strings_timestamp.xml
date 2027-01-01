@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="timestamp_title">時間戳記轉換</string>
+    <string name="timestamp_description">轉換時間戳記並計算日期</string>
+    <string name="timestamp_keywords">時間, 日期, 時區, 時間長度, 時間差, 日期計算, 計算機, unix, epoch, iso, excel, filetime, ldap, webkit, cocoa, gps</string>
+    <string name="timestamp_mode_convert">轉換</string>
+    <string name="timestamp_mode_calculate">計算</string>
+    <string name="timestamp_input">時間戳記或日期，每行一個</string>
+    <string name="timestamp_read_as">輸入格式</string>
+    <string name="timestamp_auto_detect">自動偵測</string>
+    <string name="timestamp_now">現在</string>
+    <string name="timestamp_a_is_now">A = 現在</string>
+    <string name="timestamp_date_a">日期 A</string>
+    <string name="timestamp_date_b">日期 B</string>
+    <string name="timestamp_a_plus_duration">A + 時間長度</string>
+    <string name="timestamp_duration_input">時間長度，例如 PT90M 或 -P1DT2H</string>
+    <string name="timestamp_quick_plus_hours">+%1$d 小時</string>
+    <string name="timestamp_quick_plus_days">+%1$d 天</string>
+    <string name="timestamp_quick_minus_days">-%1$d 天</string>
+    <string name="timestamp_duration">時間長度</string>
+    <string name="timestamp_result">結果</string>
+    <string name="timestamp_epoch_unix_seconds">Unix 秒</string>
+    <string name="timestamp_epoch_unix_milliseconds">Unix 毫秒</string>
+    <string name="timestamp_epoch_unix_microseconds">Unix 微秒</string>
+    <string name="timestamp_epoch_unix_nanoseconds">Unix 奈秒</string>
+    <string name="timestamp_epoch_dotnet">.NET 刻度 (ticks)</string>
+    <string name="timestamp_epoch_gps">GPS（閏秒偏移 18 秒）</string>
+    <string name="timestamp_epoch_excel_1900">Excel 序列值，1900</string>
+    <string name="timestamp_epoch_excel_1904">Excel 序列值，1904</string>
+    <string name="timestamp_epoch_dos">FAT / DOS 封裝格式</string>
+    <string name="timestamp_kind_iso_local">不含偏移量的 ISO 8601，視為 %1$s 時間</string>
+    <string name="timestamp_kind_date">日期，%1$s 當天的開始</string>
+    <string name="timestamp_read_as_kind">解讀為：%1$s</string>
+    <string name="timestamp_row_local">當地時間，%1$s</string>
+    <string name="timestamp_row_day_and_week">星期與 ISO 週數</string>
+    <string name="timestamp_row_relative">相對時間</string>
+    <string name="timestamp_row_duration">時間長度 (ISO 8601)</string>
+    <string name="timestamp_row_calendar_difference">日曆時間差</string>
+    <string name="timestamp_row_total_seconds">總秒數</string>
+    <string name="timestamp_row_total_hours">總時數</string>
+    <string name="timestamp_row_total_days">總天數</string>
+    <string name="timestamp_row_business_days">工作日（星期一到星期五）</string>
+    <string name="timestamp_out_of_range">超出範圍</string>
+    <plurals name="timestamp_first_values">
+        <item quantity="other">僅顯示前 %1$d 個值，共 %2$d 個。</item>
+    </plurals>
+    <string name="timestamp_diff_years">%1$d 年</string>
+    <string name="timestamp_diff_months">%1$d 個月</string>
+    <string name="timestamp_diff_days">%1$d 天</string>
+    <string name="timestamp_diff_hours">%1$d 小時</string>
+    <string name="timestamp_diff_minutes">%1$d 分</string>
+    <string name="timestamp_diff_seconds">%1$d 秒</string>
+    <string name="timestamp_relative_now">現在</string>
+    <plurals name="timestamp_in_years">
+        <item quantity="other">%1$d 年後</item>
+    </plurals>
+    <plurals name="timestamp_years_ago">
+        <item quantity="other">%1$d 年前</item>
+    </plurals>
+    <plurals name="timestamp_in_months">
+        <item quantity="other">%1$d 個月後</item>
+    </plurals>
+    <plurals name="timestamp_months_ago">
+        <item quantity="other">%1$d 個月前</item>
+    </plurals>
+    <plurals name="timestamp_in_weeks">
+        <item quantity="other">%1$d 週後</item>
+    </plurals>
+    <plurals name="timestamp_weeks_ago">
+        <item quantity="other">%1$d 週前</item>
+    </plurals>
+    <plurals name="timestamp_in_days">
+        <item quantity="other">%1$d 天後</item>
+    </plurals>
+    <plurals name="timestamp_days_ago">
+        <item quantity="other">%1$d 天前</item>
+    </plurals>
+    <plurals name="timestamp_in_hours">
+        <item quantity="other">%1$d 小時後</item>
+    </plurals>
+    <plurals name="timestamp_hours_ago">
+        <item quantity="other">%1$d 小時前</item>
+    </plurals>
+    <plurals name="timestamp_in_minutes">
+        <item quantity="other">%1$d 分鐘後</item>
+    </plurals>
+    <plurals name="timestamp_minutes_ago">
+        <item quantity="other">%1$d 分鐘前</item>
+    </plurals>
+    <plurals name="timestamp_in_seconds">
+        <item quantity="other">%1$d 秒後</item>
+    </plurals>
+    <plurals name="timestamp_seconds_ago">
+        <item quantity="other">%1$d 秒前</item>
+    </plurals>
+    <string name="timestamp_enter_both_dates">請輸入日期 A 和日期 B。</string>
+    <string name="timestamp_enter_date_a">請輸入日期 A。</string>
+    <string name="timestamp_enter_date_b">請輸入日期 B。</string>
+    <string name="timestamp_error_unreadable">無法解讀此內容。請輸入 Unix 時間戳記（例如 1792186953）或日期（例如 2026-10-16T21:42:33Z）。</string>
+    <string name="timestamp_error_epoch">無法將此內容解讀為「%1$s」。請輸入數字。</string>
+    <string name="timestamp_error_epoch_or_hex">無法將此內容解讀為「%1$s」。請輸入數字或以 0x 開頭的十六進位值。</string>
+    <string name="timestamp_error_date_a">無法解讀日期 A。請輸入 Unix 時間戳記或日期，例如 2026-10-16T21:42:33Z。</string>
+    <string name="timestamp_error_date_b">無法解讀日期 B。請輸入 Unix 時間戳記或日期，例如 2026-10-16T21:42:33Z。</string>
+    <string name="timestamp_error_duration">無法解讀此時間長度。請使用 ISO 8601，例如 PT90M、P1DT2H 或 -P1W。</string>
+    <string name="timestamp_error_result_range">結果超出範圍。請使用較短的時間長度。</string>
+    <string name="timestamp_zone_title">時區</string>
+    <string name="timestamp_zone_search">搜尋城市或地區</string>
+    <string name="timestamp_zone_no_match">沒有符合「%1$s」的時區。請嘗試輸入城市的英文名稱，例如 Tokyo。</string>
+    <string name="timestamp_zone_selected">已選取</string>
+</resources>

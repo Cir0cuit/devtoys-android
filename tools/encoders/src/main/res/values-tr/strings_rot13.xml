@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rot13_title">ROT13 / Klasik şifreler</string>
+    <string name="rot13_description">ROT13, Sezar, Vigenère, XOR ve daha fazlası</string>
+    <string name="rot13_keywords">şifre, cipher, sezar, caesar, rot47, atbash, vigenere, xor, ctf</string>
+    <string name="rot13_cipher">Şifre</string>
+    <string name="rot13_cipher_caesar">Sezar / ROT-N</string>
+    <string name="rot13_cipher_rot18">ROT18 (harfler + rakamlar)</string>
+    <string name="rot13_cipher_atbash">Atbash</string>
+    <string name="rot13_cipher_vigenere">Vigenère</string>
+    <string name="rot13_cipher_xor">XOR (yinelenen anahtar)</string>
+    <string name="rot13_input_text">Metin</string>
+    <string name="rot13_input_hex">Şifresi çözülecek hex</string>
+    <string name="rot13_shift">Kaydırma</string>
+    <string name="rot13_show_all_shifts">Tüm kaydırmaları göster</string>
+    <string name="rot13_key">Anahtar</string>
+    <string name="rot13_encrypt">Şifrele</string>
+    <string name="rot13_decrypt">Şifreyi çöz</string>
+    <string name="rot13_error_key_letters">A-Z harfleri içeren bir anahtar girin.</string>
+    <string name="rot13_error_key_empty">XOR için bir anahtar girin.</string>
+    <string name="rot13_output_encrypted_hex">Şifrelenmiş (hex)</string>
+    <string name="rot13_output_decrypted">Şifresi çözülmüş</string>
+    <string name="rot13_output_result">Sonuç</string>
+    <string name="rot13_all_shifts">Tüm kaydırmalar, İngilizceye en çok benzeyenler önce</string>
+    <string name="rot13_shifts_shortened">İlk %1$,d karakter. Bir satırı kopyaladığınızda metnin tamamı kopyalanır.</string>
+</resources>

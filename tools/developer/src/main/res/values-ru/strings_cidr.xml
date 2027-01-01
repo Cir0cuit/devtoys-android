@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cidr_title">Калькулятор CIDR</string>
+    <string name="cidr_description">Расчёт диапазона адресов подсети</string>
+    <string name="cidr_keywords">ip, subnet, подсеть, сеть, netmask, маска подсети, vlsm, разделить, диапазон, range, агрегация, объединить, merge, wildcard</string>
+    <string name="cidr_mode_subnet">Подсеть</string>
+    <string name="cidr_mode_split">Разделить</string>
+    <string name="cidr_mode_range">Диапазон</string>
+    <string name="cidr_mode_merge">Объединить</string>
+    <string name="cidr_input">Адрес и префикс или маска подсети</string>
+    <string name="cidr_network">Сеть</string>
+    <string name="cidr_netmask">Маска подсети</string>
+    <string name="cidr_wildcard">Обратная маска (wildcard)</string>
+    <string name="cidr_netmask_hex">Маска подсети, hex</string>
+    <string name="cidr_netmask_binary">Маска подсети, двоичная</string>
+    <string name="cidr_broadcast">Широковещательный адрес</string>
+    <string name="cidr_no_broadcast_link">Нет (соединение точка-точка)</string>
+    <string name="cidr_no_broadcast_host">Нет (один хост)</string>
+    <string name="cidr_first_host">Первый хост</string>
+    <string name="cidr_last_host">Последний хост</string>
+    <string name="cidr_usable_hosts">Доступно хостов</string>
+    <string name="cidr_first_address">Первый адрес</string>
+    <string name="cidr_last_address">Последний адрес</string>
+    <string name="cidr_total_addresses">Всего адресов</string>
+    <string name="cidr_subnets_64">Подсетей /64</string>
+    <string name="cidr_reverse_zone">Зона обратного DNS</string>
+    <string name="cidr_all_addresses">Все адреса</string>
+    <string name="cidr_tests">Проверяемые адреса, по одному в строке</string>
+    <string name="cidr_membership">Принадлежность</string>
+    <string name="cidr_member_in">%1$s: входит в %2$s</string>
+    <string name="cidr_member_none">%1$s: не входит ни в один диапазон</string>
+    <string name="cidr_member_invalid">%1$s: не является IP-адресом</string>
+    <string name="cidr_split_input">Сеть для разделения</string>
+    <string name="cidr_split_by_prefix">По префиксу</string>
+    <string name="cidr_split_by_hosts">По числу хостов</string>
+    <string name="cidr_split_prefix">Новая длина префикса</string>
+    <string name="cidr_split_hosts">Хостов в подсетях, например 50, 20, 10</string>
+    <string name="cidr_subnets_label">Подсети</string>
+    <plurals name="cidr_subnets">
+        <item quantity="one">%1$d подсеть</item>
+        <item quantity="few">%1$d подсети</item>
+        <item quantity="many">%1$d подсетей</item>
+        <item quantity="other">%1$d подсети</item>
+    </plurals>
+    <plurals name="cidr_subnets_shown">
+        <item quantity="one">Показаны первые подсети: %1$d из %2$d.</item>
+        <item quantity="few">Показаны первые подсети: %1$d из %2$d.</item>
+        <item quantity="many">Показаны первые подсети: %1$d из %2$d.</item>
+        <item quantity="other">Показаны первые подсети: %1$d из %2$d.</item>
+    </plurals>
+    <string name="cidr_subnet_usable">доступно: %1$d</string>
+    <string name="cidr_subnet_needs_usable">нужно: %1$d, доступно: %2$d</string>
+    <string name="cidr_share_csv">Поделиться как CSV</string>
+    <string name="cidr_range_start">Начальный адрес</string>
+    <string name="cidr_range_end">Конечный адрес</string>
+    <string name="cidr_range_result">Блоки CIDR</string>
+    <string name="cidr_merge_input">Список CIDR, по одному в строке</string>
+    <string name="cidr_merge_result">Объединено (было: %1$d, стало: %2$d)</string>
+    <string name="cidr_error_empty">Введите адрес и префикс, например 192.168.1.0/24.</string>
+    <string name="cidr_error_address">«%1$s» не является адресом IPv4 или IPv6. Используйте вид 192.168.1.0/24 или 2001:db8::/32.</string>
+    <string name="cidr_error_parts">Введите один адрес и один префикс, например 192.168.1.0/24.</string>
+    <string name="cidr_error_prefix">«%1$s» не является длиной префикса или непрерывной маской подсети, такой как 255.255.255.0.</string>
+    <string name="cidr_error_prefix_range">Длина префикса должна быть от 0 до %1$d.</string>
+    <string name="cidr_error_invalid">Некорректный диапазон CIDR.</string>
+    <string name="cidr_error_line">Строка %1$d: %2$s</string>
+    <string name="cidr_error_list">Не удалось прочитать список.</string>
+    <string name="cidr_error_new_prefix">Введите новую длину префикса числом, например 26.</string>
+    <string name="cidr_error_new_prefix_range">Новый префикс должен быть от %1$d до %2$d.</string>
+    <string name="cidr_error_no_counts">Введите количество хостов через запятую, например 50, 20, 10.</string>
+    <string name="cidr_error_host_count">«%1$s» не является количеством хостов. Введите целые числа больше 0.</string>
+    <plurals name="cidr_error_too_many_counts">
+        <item quantity="one">Введите не более %1$d значения.</item>
+        <item quantity="few">Введите не более %1$d значений.</item>
+        <item quantity="many">Введите не более %1$d значений.</item>
+        <item quantity="other">Введите не более %1$d значения.</item>
+    </plurals>
+    <plurals name="cidr_error_hosts_do_not_fit">
+        <item quantity="one">%1$d хост не помещается в /%2$s. Используйте более короткий префикс.</item>
+        <item quantity="few">%1$d хоста не помещаются в /%2$s. Используйте более короткий префикс.</item>
+        <item quantity="many">%1$d хостов не помещаются в /%2$s. Используйте более короткий префикс.</item>
+        <item quantity="other">%1$d хоста не помещаются в /%2$s. Используйте более короткий префикс.</item>
+    </plurals>
+    <plurals name="cidr_error_no_room">
+        <item quantity="one">Не хватает места: %1$d хост не помещается в оставшуюся часть %2$s.</item>
+        <item quantity="few">Не хватает места: %1$d хоста не помещаются в оставшуюся часть %2$s.</item>
+        <item quantity="many">Не хватает места: %1$d хостов не помещаются в оставшуюся часть %2$s.</item>
+        <item quantity="other">Не хватает места: %1$d хоста не помещаются в оставшуюся часть %2$s.</item>
+    </plurals>
+    <string name="cidr_error_split">Не удалось разделить эту сеть.</string>
+    <string name="cidr_error_start">Начало не является адресом IPv4 или IPv6.</string>
+    <string name="cidr_error_end">Конец не является адресом IPv4 или IPv6.</string>
+    <string name="cidr_error_mixed_range">Начало и конец должны быть оба IPv4 или оба IPv6.</string>
+    <string name="cidr_error_reversed_range">Начальный адрес больше конечного. Поменяйте их местами.</string>
+    <string name="cidr_error_convert">Не удалось преобразовать этот диапазон.</string>
+</resources>

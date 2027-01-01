@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crypto_encoding_text">Tekst</string>
+    <string name="crypto_show_named">Vis «%1$s»</string>
+    <string name="crypto_hide_named">Skjul «%1$s»</string>
+    <string name="crypto_matches">Stemmer</string>
+    <string name="crypto_error_input_hex">Inndataene er ikke gyldig hex. Bruk par av 0-9 og a-f.</string>
+    <string name="crypto_error_key_hex">Nøkkelen er ikke gyldig hex. Bruk par av 0-9 og a-f.</string>
+    <string name="crypto_error_message_hex">Meldingen er ikke gyldig hex. Bruk par av 0-9 og a-f.</string>
+    <string name="crypto_error_input_base64">Inndataene er ikke gyldig Base64. Se etter tegn som mangler eller er til overs.</string>
+    <string name="crypto_error_key_base64">Nøkkelen er ikke gyldig Base64. Se etter tegn som mangler eller er til overs.</string>
+    <string name="crypto_error_message_base64">Meldingen er ikke gyldig Base64. Se etter tegn som mangler eller er til overs.</string>
+</resources>

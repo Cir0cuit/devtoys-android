@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="basen_description">Kod tekst som Base32, Base58, Base85 eller Base36</string>
+    <string name="basen_keywords">base32, base58, base85, ascii85, z85, base36, totp, bitcoin, kode, dekode, encode, decode</string>
+    <string name="basen_encoding">Koding</string>
+    <string name="basen_error_base32_character">«%1$s» er ikke et Base32-tegn. Bruk A-Z og 2-7.</string>
+    <string name="basen_error_base32hex_character">«%1$s» er ikke et Base32-tegn. Bruk 0-9 og A-V.</string>
+    <string name="basen_error_base32_length">Denne Base32-teksten har feil lengde. Kontroller at alt ble kopiert.</string>
+    <string name="basen_error_too_long">%1$s er beregnet på korte data som nøkler og hasher. Bruk opptil 16 KB.</string>
+    <string name="basen_error_alphabet">«%1$s» finnes ikke i %2$s-alfabetet.</string>
+    <string name="basen_error_z85_bytes">Z85 krever at antall byte er delelig med 4. Disse inndataene har %1$d; bruk Ascii85, som takler alle lengder.</string>
+    <string name="basen_error_z85_length">Antall tegn i Z85-tekst må være delelig med 5. Kontroller at alt ble kopiert.</string>
+    <string name="basen_error_ascii85_length">Denne Ascii85-teksten har ett tegn for mye eller for lite. Kontroller at alt ble kopiert.</string>
+    <string name="basen_error_base85_character">«%1$s» er ikke et gyldig %2$s-tegn.</string>
+    <string name="basen_error_base85_range">Denne %1$s-gruppen er utenfor det gyldige området. Kontroller inndataene.</string>
+</resources>

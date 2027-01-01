@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chmod_title">Calculadora chmod</string>
+    <string name="chmod_description">Convierte permisos de archivo en valores chmod</string>
+    <string name="chmod_keywords">permisos, linux, unix, octal, umask, setuid, sticky, propietario, permissions</string>
+    <string name="chmod_tab_permissions">Permisos</string>
+    <string name="chmod_input">Octal, simbólico o expresión</string>
+    <string name="chmod_error_input">Introduce un valor octal como 755 o 4755, simbólico como rwxr-xr-x o -rw-r--r--, o una expresión como u+x,go-w.</string>
+    <string name="chmod_applied_to">Aplicado a %1$s (%2$s)</string>
+    <string name="chmod_read">Lectura</string>
+    <string name="chmod_write">Escritura</string>
+    <string name="chmod_execute">Ejecución</string>
+    <string name="chmod_owner">Propietario</string>
+    <string name="chmod_group">Grupo</string>
+    <string name="chmod_public">Otros</string>
+    <string name="chmod_checkbox">%1$s, %2$s</string>
+    <string name="chmod_checkbox_read">lectura</string>
+    <string name="chmod_checkbox_write">escritura</string>
+    <string name="chmod_checkbox_execute">ejecución</string>
+    <string name="chmod_sticky">sticky</string>
+    <string name="chmod_result_octal">Octal</string>
+    <string name="chmod_result_symbolic">Simbólico</string>
+    <string name="chmod_result_file_type">Tipo de archivo</string>
+    <string name="chmod_result_command">Comando</string>
+    <string name="chmod_type_regular">Archivo regular</string>
+    <string name="chmod_type_directory">Directorio</string>
+    <string name="chmod_type_symlink">Enlace simbólico</string>
+    <string name="chmod_type_character_device">Dispositivo de caracteres</string>
+    <string name="chmod_type_block_device">Dispositivo de bloques</string>
+    <string name="chmod_type_pipe">Tubería con nombre</string>
+    <string name="chmod_type_socket">Socket</string>
+    <string name="chmod_umask_error">Introduce la umask en dígitos octales, por ejemplo 022 o 077.</string>
+    <string name="chmod_umask_new_files">Archivos nuevos</string>
+    <string name="chmod_umask_new_directories">Directorios nuevos</string>
+    <string name="chmod_umask_desired">Modo deseado, p. ej. 644 o rwxr-x---</string>
+    <string name="chmod_umask_desired_error">Introduce el modo deseado en octal como 644 o en forma simbólica como rw-r--r--.</string>
+    <string name="chmod_umask_for_files">umask para archivos</string>
+    <string name="chmod_umask_for_directories">umask para directorios</string>
+    <string name="chmod_umask_no_execute">Ninguna: los archivos nuevos nunca reciben bits de ejecución</string>
+</resources>

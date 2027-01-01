@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hmac_title">HMAC-Rechner</string>
+    <string name="hmac_description">Text mit einem HMAC-Schlüssel signieren oder prüfen</string>
+    <string name="hmac_keywords">hash, signatur, signieren, webhook, prüfen, verify, schlüssel, secret</string>
+    <string name="hmac_message_label">Nachricht</string>
+    <string name="hmac_key_label">Geheimer Schlüssel</string>
+    <string name="hmac_message_encoding">Nachricht</string>
+    <string name="hmac_key_encoding">Schlüssel</string>
+    <string name="hmac_expected_label">Erwartete Signatur (optional)</string>
+    <string name="hmac_expected_paste">Signatur einfügen</string>
+    <string name="hmac_signature_valid">Gültige Signatur</string>
+    <string name="hmac_signature_invalid">Ungültig. Schlüssel, dessen Codierung und den Algorithmus prüfen.</string>
+    <string name="hmac_error_empty_key">Der Schlüssel ist nach dem Decodieren leer. Mindestens ein Byte eingeben.</string>
+    <string name="hmac_error_failed">%1$s konnte nicht berechnet werden. Anderen Algorithmus auswählen.</string>
+</resources>

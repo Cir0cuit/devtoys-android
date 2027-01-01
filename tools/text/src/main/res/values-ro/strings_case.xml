@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="case_title">Convertor majuscule/minuscule</string>
+    <string name="case_description">Convertește text în majuscule, minuscule, title, camel, snake sau kebab case</string>
+    <string name="case_keywords">litere mari, litere mici, case, upper, lower, camel, snake, kebab, title, slug, slugify, train, dot</string>
+    <string name="case_upper">Majuscule</string>
+    <string name="case_lower">Minuscule</string>
+    <string name="case_title_case">Inițiale majuscule</string>
+    <string name="case_sentence">Ca în propoziție</string>
+    <string name="case_slug">Slug</string>
+    <string name="case_ascii_fold">Fără diacritice (ASCII)</string>
+    <string name="case_swap">Majuscule inversate</string>
+    <string name="case_alternating">Majuscule alternante</string>
+    <string name="case_detected">Detectat: %1$s</string>
+    <string name="case_share_named">Distribuie „%1$s”</string>
+    <string name="case_device_locale">Folosește setările regionale ale dispozitivului pentru stilurile de text obișnuit</string>
+    <string name="case_hint">Atinge un rând pentru a-l copia, apasă lung pentru a-l distribui.</string>
+</resources>

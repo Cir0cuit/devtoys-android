@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_diff_title">JSON तुलना</string>
+    <string name="json_diff_description">दो JSON दस्तावेज़ों की संरचना के आधार पर तुलना करें</string>
+    <string name="json_diff_keywords">json, diff, compare, अंतर, डिफ़, फ़र्क</string>
+    <string name="json_diff_original">मूल JSON</string>
+    <string name="json_diff_changed">बदला हुआ JSON</string>
+    <string name="json_diff_ignore_order">ऐरे का क्रम अनदेखा करें</string>
+    <string name="json_diff_no_differences">कोई अंतर नहीं</string>
+    <string name="json_diff_equal">दोनों दस्तावेज़ समान हैं।</string>
+    <plurals name="json_diff_added">
+        <item quantity="one">%1$d जोड़ी गई</item>
+        <item quantity="other">%1$d जोड़ी गईं</item>
+    </plurals>
+    <plurals name="json_diff_removed">
+        <item quantity="one">%1$d हटाई गई</item>
+        <item quantity="other">%1$d हटाई गईं</item>
+    </plurals>
+    <plurals name="json_diff_modified">
+        <item quantity="one">%1$d बदली गई</item>
+        <item quantity="other">%1$d बदली गईं</item>
+    </plurals>
+    <string name="json_diff_summary_two">%1$s, %2$s</string>
+    <string name="json_diff_summary_three">%1$s, %2$s, %3$s</string>
+    <string name="json_diff_about_original">मूल JSON: %1$s</string>
+    <string name="json_diff_about_changed">बदला हुआ JSON: %1$s</string>
+    <string name="json_diff_error_original">मूल JSON, लाइन %1$d, कॉलम %2$d: %3$s।</string>
+    <string name="json_diff_error_changed">बदला हुआ JSON, लाइन %1$d, कॉलम %2$d: %3$s।</string>
+</resources>

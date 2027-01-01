@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sql_formatter_title">SQL-formázó</string>
+    <string name="sql_formatter_description">SQL-lekérdezések formázása, minimalizálása</string>
+    <string name="sql_formatter_keywords">sql, format, minify, query, formázás, minimalizálás, lekérdezés</string>
+    <string name="sql_formatter_input">SQL-bemenet</string>
+    <string name="sql_formatter_case_upper">Nagybetűs</string>
+    <string name="sql_formatter_case_lower">Kisbetűs</string>
+    <string name="sql_formatter_case_keep">Eredeti</string>
+    <string name="sql_formatter_output_minified">Minimalizált SQL</string>
+    <string name="sql_formatter_output_formatted">Formázott SQL</string>
+    <string name="sql_formatter_error">A bemenet nem formázható. %1$s</string>
+    <string name="sql_formatter_not_closed">Egy string, idézőjeles név vagy megjegyzés nincs lezárva, ezért a kezdetétől minden változatlan marad.</string>
+</resources>

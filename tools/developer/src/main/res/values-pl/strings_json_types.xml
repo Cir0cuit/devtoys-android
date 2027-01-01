@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_types_title">JSON na typy</string>
+    <string name="json_types_description">Generowanie typowanych modeli z JSON</string>
+    <string name="json_types_keywords">kotlin, typescript, swift, go, java, python, csharp, dart, rust, klasa, model, interfejs, struktura, types</string>
+    <string name="json_types_language">Język</string>
+    <string name="json_types_library">Biblioteka</string>
+    <string name="json_types_library_none">Brak</string>
+    <string name="json_types_all_nullable">Wszystkie nullable</string>
+    <string name="json_types_mutable">Mutowalne</string>
+    <string name="json_types_camel_case">Klucze camelCase</string>
+    <plurals name="json_types_error_depth">
+        <item quantity="one">JSON jest zbyt głęboko zagnieżdżony. Użyj mniej niż %1$d poziomu.</item>
+        <item quantity="few">JSON jest zbyt głęboko zagnieżdżony. Użyj mniej niż %1$d poziomów.</item>
+        <item quantity="many">JSON jest zbyt głęboko zagnieżdżony. Użyj mniej niż %1$d poziomów.</item>
+        <item quantity="other">JSON jest zbyt głęboko zagnieżdżony. Użyj mniej niż %1$d poziomu.</item>
+    </plurals>
+    <string name="json_types_error_stack">JSON jest zbyt głęboko zagnieżdżony, aby go przekonwertować.</string>
+    <string name="json_types_error_invalid">Nieprawidłowy JSON: %1$s</string>
+    <string name="json_types_error_at">linia %1$d, kolumna %2$d: %3$s.</string>
+    <string name="json_types_error_check">sprawdź nawiasy, cudzysłowy i przecinki.</string>
+    <string name="json_types_error_root">na najwyższym poziomie musi być obiekt lub tablica.</string>
+    <string name="json_types_problem_end">nieoczekiwany koniec danych JSON</string>
+    <string name="json_types_problem_key">klucz musi być ciągiem znaków</string>
+    <string name="json_types_problem_colon">oczekiwano \':\' po kluczu</string>
+    <string name="json_types_problem_comma">oczekiwano \',\' lub \'}\'</string>
+    <string name="json_types_problem_rest">nieoczekiwany tekst po końcu danych JSON</string>
+</resources>

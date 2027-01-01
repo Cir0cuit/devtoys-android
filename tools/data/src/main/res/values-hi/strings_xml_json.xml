@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_json_description">XML और JSON को एक-दूसरे में बदलें</string>
+    <string name="xml_json_keywords">xml, json, converter, soap, rss, कन्वर्टर, बदलें</string>
+    <string name="xml_json_to_json">XML से JSON</string>
+    <string name="xml_json_to_xml">JSON से XML</string>
+    <string name="xml_json_root_element">रूट एलिमेंट (वैकल्पिक)</string>
+    <string name="xml_json_root_element_hint">खाली होने पर सबसे ऊपर की इकलौती कुंजी इस्तेमाल होगी</string>
+    <string name="xml_json_error_convert">JSON को बदला नहीं जा सका।</string>
+    <string name="xml_json_error_one_key">रूट एलिमेंट के नाम के लिए JSON के सबसे ऊपर के लेवल पर ठीक एक कुंजी होनी चाहिए। पूरे JSON को एक एलिमेंट में रखने के लिए रूट एलिमेंट का नाम डालें।</string>
+    <string name="xml_json_error_root_array">“%1$s” में ऐरे है, जिससे कई रूट एलिमेंट बन जाएंगे। इसे एक एलिमेंट में रखने के लिए रूट एलिमेंट का नाम डालें।</string>
+    <string name="xml_json_error_attribute_name">“%1$s” मान्य XML एट्रिब्यूट नाम नहीं है। कुंजी का नाम बदलें।</string>
+    <string name="xml_json_error_element_name">“%1$s” मान्य XML एलिमेंट नाम नहीं है। कुंजी का नाम ऐसे बदलें कि वह किसी अक्षर या अंडरस्कोर से शुरू हो और उसमें स्पेस न हो।</string>
+</resources>

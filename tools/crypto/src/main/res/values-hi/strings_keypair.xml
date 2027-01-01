@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keypair_title">कुंजी जोड़ी जनरेटर</string>
+    <string name="keypair_description">RSA और EC कुंजियां PEM, SSH या JWK में जनरेट करें</string>
+    <string name="keypair_keywords">rsa, ec, ecdsa, ssh, pem, jwk, public key, private key, openssh, key pair, सार्वजनिक कुंजी, निजी कुंजी, की पेयर</string>
+    <string name="keypair_type">कुंजी का टाइप</string>
+    <string name="keypair_ssh_comment">SSH कमेंट (वैकल्पिक)</string>
+    <string name="keypair_generate">जनरेट करें</string>
+    <string name="keypair_generating">जनरेट हो रही है… RSA 4096 में कई सेकंड लग सकते हैं।</string>
+    <string name="keypair_error">कुंजी जनरेट नहीं की जा सकी (%1$s)। दूसरे टाइप की कुंजी आज़माएं।</string>
+    <string name="keypair_ssh_public">OpenSSH सार्वजनिक कुंजी</string>
+    <string name="keypair_ssh_fingerprint">SSH फ़िंगरप्रिंट</string>
+    <string name="keypair_public_pem">सार्वजनिक कुंजी (SPKI PEM)</string>
+    <string name="keypair_private_pem">निजी कुंजी (PKCS#8 PEM)</string>
+    <string name="keypair_public_jwk">सार्वजनिक JWK</string>
+    <string name="keypair_private_jwk">निजी JWK</string>
+    <string name="keypair_save_public">सार्वजनिक कुंजी सेव करें</string>
+    <string name="keypair_save_private">निजी कुंजी सेव करें</string>
+</resources>

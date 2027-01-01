@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_json_description">Chuyển đổi giữa XML và JSON</string>
+    <string name="xml_json_keywords">xml, json, converter, soap, rss, chuyển đổi</string>
+    <string name="xml_json_to_json">XML sang JSON</string>
+    <string name="xml_json_to_xml">JSON sang XML</string>
+    <string name="xml_json_root_element">Phần tử gốc (tùy chọn)</string>
+    <string name="xml_json_root_element_hint">Để trống sẽ dùng key duy nhất ở cấp cao nhất</string>
+    <string name="xml_json_error_convert">Không thể chuyển đổi JSON.</string>
+    <string name="xml_json_error_one_key">JSON cần có đúng một key ở cấp cao nhất để đặt tên cho phần tử gốc. Nhập tên phần tử gốc để bọc JSON lại.</string>
+    <string name="xml_json_error_root_array">“%1$s” chứa một mảng nên sẽ tạo ra nhiều phần tử gốc. Nhập tên phần tử gốc để bọc lại.</string>
+    <string name="xml_json_error_attribute_name">“%1$s” không phải tên thuộc tính XML hợp lệ. Đổi tên key.</string>
+    <string name="xml_json_error_element_name">“%1$s” không phải tên phần tử XML hợp lệ. Đổi tên key sao cho tên bắt đầu bằng chữ cái hoặc dấu gạch dưới và không có dấu cách.</string>
+</resources>

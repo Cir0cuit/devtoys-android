@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unicode_inspector_title">Unicode inspektor</string>
+    <string name="unicode_inspector_description">Kodne točke i traženje skrivenih znakova</string>
+    <string name="unicode_inspector_keywords">unicode, ascii, tablica, kodna točka, nevidljivi znakovi, zero width, bidi, homoglif, normalizacija, nfc, utf-8, znak</string>
+    <string name="unicode_inspector_tab_inspect">Pregledaj</string>
+    <string name="unicode_inspector_tab_normalize">Normaliziraj</string>
+    <string name="unicode_inspector_tab_ascii">ASCII tablica</string>
+    <plurals name="unicode_inspector_code_points">
+        <item quantity="one">%1$d kodna točka</item>
+        <item quantity="few">%1$d kodne točke</item>
+        <item quantity="other">%1$d kodnih točaka</item>
+    </plurals>
+    <plurals name="unicode_inspector_suspicious">
+        <item quantity="one">%1$d znak koji je nevidljiv ili mijenja smjer teksta, istaknut u nastavku.</item>
+        <item quantity="few">%1$d znaka koji su nevidljivi ili mijenjaju smjer teksta, istaknuti u nastavku.</item>
+        <item quantity="other">%1$d znakova koji su nevidljivi ili mijenjaju smjer teksta, istaknuti u nastavku.</item>
+    </plurals>
+    <string name="unicode_inspector_remove">Ukloni</string>
+    <string name="unicode_inspector_scripts">Pisma: %1$s</string>
+    <string name="unicode_inspector_mixed_scripts">Različita pisma u jednoj riječi: %1$s. Slova koja izgledaju isto mogu biti različita.</string>
+    <string name="unicode_inspector_unassigned">Nedodijeljeno</string>
+    <string name="unicode_inspector_unknown_category">Nepoznata kategorija</string>
+    <string name="unicode_inspector_no_block">Bez bloka</string>
+    <plurals name="unicode_inspector_form_same">
+        <item quantity="one">%1$s, %2$d kodna točka, isto kao ulaz</item>
+        <item quantity="few">%1$s, %2$d kodne točke, isto kao ulaz</item>
+        <item quantity="other">%1$s, %2$d kodnih točaka, isto kao ulaz</item>
+    </plurals>
+    <plurals name="unicode_inspector_form_differs">
+        <item quantity="one">%1$s, %2$d kodna točka, drukčije od ulaza</item>
+        <item quantity="few">%1$s, %2$d kodne točke, drukčije od ulaza</item>
+        <item quantity="other">%1$s, %2$d kodnih točaka, drukčije od ulaza</item>
+    </plurals>
+    <string name="unicode_inspector_ascii_dec">Dec</string>
+    <string name="unicode_inspector_ascii_hex">Hex</string>
+    <string name="unicode_inspector_ascii_oct">Oct</string>
+    <string name="unicode_inspector_ascii_binary">Binarno</string>
+    <string name="unicode_inspector_ascii_char">Znak</string>
+</resources>

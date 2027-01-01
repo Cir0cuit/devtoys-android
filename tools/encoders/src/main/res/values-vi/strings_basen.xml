@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="basen_description">Encode văn bản thành Base32, Base58, Base85 hoặc Base36</string>
+    <string name="basen_keywords">base32, base58, base85, ascii85, z85, base36, totp, bitcoin, encode, decode, mã hóa, giải mã</string>
+    <string name="basen_encoding">Encoding</string>
+    <string name="basen_error_base32_character">“%1$s” không phải ký tự Base32. Dùng A-Z và 2-7.</string>
+    <string name="basen_error_base32hex_character">“%1$s” không phải ký tự Base32. Dùng 0-9 và A-V.</string>
+    <string name="basen_error_base32_length">Chuỗi Base32 này có độ dài không đúng. Kiểm tra xem đã sao chép đầy đủ chưa.</string>
+    <string name="basen_error_too_long">%1$s chỉ dành cho dữ liệu ngắn như khóa và hash. Dùng tối đa 16 KB.</string>
+    <string name="basen_error_alphabet">“%1$s” không có trong bảng ký tự %2$s.</string>
+    <string name="basen_error_z85_bytes">Z85 cần số byte là bội số của 4. Đầu vào này có %1$d byte; dùng Ascii85 cho độ dài bất kỳ.</string>
+    <string name="basen_error_z85_length">Số ký tự của văn bản Z85 phải là bội số của 5. Kiểm tra xem đã sao chép đầy đủ chưa.</string>
+    <string name="basen_error_ascii85_length">Chuỗi Ascii85 này thừa hoặc thiếu một ký tự. Kiểm tra xem đã sao chép đầy đủ chưa.</string>
+    <string name="basen_error_base85_character">“%1$s” không phải ký tự %2$s hợp lệ.</string>
+    <string name="basen_error_base85_range">Nhóm %1$s này nằm ngoài phạm vi cho phép. Kiểm tra đầu vào.</string>
+</resources>

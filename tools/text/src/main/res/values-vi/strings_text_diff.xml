@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_diff_title">So sánh văn bản</string>
+    <string name="text_diff_description">So sánh hai văn bản theo từng dòng</string>
+    <string name="text_diff_keywords">diff, compare, patch, unified, khác biệt, đối chiếu, khác nhau</string>
+    <string name="text_diff_old_text">Văn bản cũ</string>
+    <string name="text_diff_new_text">Văn bản mới</string>
+    <string name="text_diff_differences">Khác biệt</string>
+    <string name="text_diff_open_old">Mở tệp làm văn bản cũ</string>
+    <string name="text_diff_open_new">Mở tệp làm văn bản mới</string>
+    <string name="text_diff_swap">Hoán đổi văn bản cũ và mới</string>
+    <string name="text_diff_copy_differences">Sao chép các khác biệt</string>
+    <string name="text_diff_share_patch">Chia sẻ patch</string>
+    <string name="text_diff_save_patch">Lưu patch</string>
+    <string name="text_diff_mode_words">Từ</string>
+    <string name="text_diff_mode_chars">Ký tự</string>
+    <string name="text_diff_mode_patch">Patch</string>
+    <string name="text_diff_trim_lines">Bỏ qua khoảng trắng hai đầu dòng</string>
+    <string name="text_diff_ignore_spaces">Bỏ qua khoảng trắng</string>
+    <string name="text_diff_ignore_blank_lines">Bỏ qua dòng trống</string>
+    <string name="text_diff_summary">%1$s, %2$s</string>
+    <plurals name="text_diff_summary_lines">
+        <item quantity="other">+%1$d −%2$d dòng</item>
+    </plurals>
+    <plurals name="text_diff_summary_changes">
+        <item quantity="other">%1$d thay đổi</item>
+    </plurals>
+    <string name="text_diff_computing">Đang tính…</string>
+    <string name="text_diff_empty">Nhập văn bản để so sánh.</string>
+    <string name="text_diff_identical">Hai văn bản giống hệt nhau.</string>
+    <string name="text_diff_only_line_endings">Mọi dòng đều khớp. Chỉ khác kiểu kết thúc dòng.</string>
+    <string name="text_diff_none_with_options">Không có khác biệt với các tùy chọn bỏ qua hiện tại.</string>
+    <string name="text_diff_too_many_differences">Hai văn bản khác nhau ở quá nhiều chỗ nên không thể so sánh. So sánh các phần ngắn hơn.</string>
+    <string name="text_diff_too_large">Hai văn bản quá lớn để so sánh. So sánh các phần ngắn hơn.</string>
+    <string name="text_diff_binary_file">Đây có vẻ là tệp nhị phân. Mở một tệp văn bản.</string>
+</resources>

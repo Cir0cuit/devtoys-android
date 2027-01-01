@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encoders_input_encode">인코딩할 텍스트</string>
+    <string name="encoders_input_decode">디코딩할 텍스트</string>
+    <string name="encoders_output_encoded">인코딩 결과</string>
+    <string name="encoders_output_decoded">디코딩 결과</string>
+    <string name="encoders_decode_result">이 결과 디코딩</string>
+    <string name="encoders_encode_result">이 결과 인코딩</string>
+    <string name="encoders_error_not_converted">이 입력은 변환할 수 없습니다.</string>
+    <string name="encoders_binary_summary">바이너리 데이터 · %1$s · %2$s</string>
+    <string name="encoders_hex_dump">Hex 덤프</string>
+    <string name="encoders_hex_dump_beginning">Hex 덤프(처음 4 KB)</string>
+    <string name="encoders_type_unknown">알 수 없는 유형</string>
+    <string name="encoders_type_png">PNG 이미지</string>
+    <string name="encoders_type_jpeg">JPEG 이미지</string>
+    <string name="encoders_type_gif">GIF 이미지</string>
+    <string name="encoders_type_webp">WebP 이미지</string>
+    <string name="encoders_type_pdf">PDF 문서</string>
+    <string name="encoders_type_zip">ZIP 압축 파일</string>
+    <string name="encoders_type_gzip">GZip 데이터</string>
+    <string name="encoders_type_der">DER(ASN.1) 데이터</string>
+    <string name="encoders_type_elf">ELF 바이너리</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="yaml_json_description">Pretvorba između YAML-a i JSON-a</string>
+    <string name="yaml_json_keywords">yaml, yml, json, pretvornik, pretvori, converter</string>
+    <string name="yaml_json_to_json">YAML u JSON</string>
+    <string name="yaml_json_to_yaml">JSON u YAML</string>
+    <string name="yaml_json_yaml_input">Ulazni YAML</string>
+    <string name="yaml_json_split">Niz kao dokumenti</string>
+    <string name="yaml_json_notice_custom_tags">Prilagođene oznake (tagovi) zadržavaju se kao ključevi: %1$s postaje %2$s.</string>
+    <string name="yaml_json_error_not_integer">„%1$s” nije cijeli broj.</string>
+    <string name="yaml_json_error_not_number">„%1$s” nije broj koji ovaj alat može pročitati.</string>
+    <string name="yaml_json_error_no_content">YAML nema sadržaja, samo komentare ili direktive.</string>
+</resources>

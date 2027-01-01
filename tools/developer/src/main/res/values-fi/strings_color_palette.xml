@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_palette_title">Väripalettigeneraattori</string>
+    <string name="color_palette_description">Luo yhteensopivia värisarjoja yhdestä väristä</string>
+    <string name="color_palette_keywords">väri, paletti, color, palette, hex, rgb, värimalli, väriharmonia, tailwind, sävyt, kuva</string>
+    <string name="color_palette_pick_image">Paletti kuvasta</string>
+    <string name="color_palette_hint">Kopioi värinäyte napauttamalla sitä. Aseta se perusväriksi painamalla pitkään.</string>
+    <string name="color_palette_use_as_base">Aseta perusväriksi %1$s</string>
+    <string name="color_palette_from_image">Kuvasta</string>
+    <string name="color_palette_complementary">Vastavärit</string>
+    <string name="color_palette_analogous">Lähivärit</string>
+    <string name="color_palette_triadic">Kolmiväriharmonia</string>
+    <string name="color_palette_monochromatic">Yksivärinen</string>
+    <string name="color_palette_tints_and_shades">Vaaleat ja tummat sävyt</string>
+    <string name="color_palette_export_as">Vie muodossa</string>
+    <string name="color_palette_share_scale">Jaa asteikko</string>
+    <string name="color_palette_scale">Asteikko</string>
+    <string name="color_palette_export_css">CSS-muuttujat</string>
+    <string name="color_palette_export_tailwind">Tailwind-määritys</string>
+    <string name="color_palette_export_json">Design-tokenit (JSON)</string>
+</resources>

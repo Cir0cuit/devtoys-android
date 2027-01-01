@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="number_base_title">Prevodník číselných sústav</string>
+    <string name="number_base_description">Prevod čísel medzi bin, oct, dec a hex</string>
+    <string name="number_base_keywords">base, základ, sústava, binárny, dvojkový, osmičkový, desiatkový, šestnástkový, hex, dvojkový doplnok, so znamienkom, endian, radix</string>
+    <string name="number_base_number">Číslo</string>
+    <string name="number_base_input_base">Základ vstupu</string>
+    <string name="number_base_tab_dec">Dec</string>
+    <string name="number_base_tab_hex">Hex</string>
+    <string name="number_base_tab_bin">Bin</string>
+    <string name="number_base_tab_oct">Oct</string>
+    <string name="number_base_width">Bitová šírka</string>
+    <string name="number_base_width_any">Ľubovoľná</string>
+    <string name="number_base_width_bits">%1$d bitov</string>
+    <string name="number_base_other_base">Iný základ</string>
+    <string name="number_base_group_digits">Zoskupiť číslice</string>
+    <string name="number_base_prefix">Prefix</string>
+    <string name="number_base_decimal">Desiatkovo</string>
+    <string name="number_base_unsigned">Bez znamienka</string>
+    <string name="number_base_signed">So znamienkom</string>
+    <string name="number_base_hexadecimal">Šestnástkovo</string>
+    <string name="number_base_binary">Binárne</string>
+    <string name="number_base_octal">Osmičkovo</string>
+    <string name="number_base_base_n">Základ %1$d</string>
+    <string name="number_base_bytes_big_endian">Bajty, big-endian</string>
+    <string name="number_base_bytes_little_endian">Bajty, little-endian</string>
+    <string name="number_base_error_decimal">Toto nie je platné desiatkové číslo. Použite číslice 0-9.</string>
+    <string name="number_base_error_hexadecimal">Toto nie je platné šestnástkové číslo. Použite číslice 0-9 a A-F.</string>
+    <string name="number_base_error_binary">Toto nie je platné binárne číslo. Použite iba 0 a 1.</string>
+    <string name="number_base_error_octal">Toto nie je platné osmičkové číslo. Použite číslice 0-7.</string>
+    <plurals name="number_base_error_too_wide">
+        <item quantity="one">Toto číslo sa nezmestí do %1$d bitu. Vyberte väčšiu bitovú šírku alebo možnosť „Ľubovoľná“.</item>
+        <item quantity="few">Toto číslo sa nezmestí do %1$d bitov. Vyberte väčšiu bitovú šírku alebo možnosť „Ľubovoľná“.</item>
+        <item quantity="many">Toto číslo sa nezmestí do %1$d bitu. Vyberte väčšiu bitovú šírku alebo možnosť „Ľubovoľná“.</item>
+        <item quantity="other">Toto číslo sa nezmestí do %1$d bitov. Vyberte väčšiu bitovú šírku alebo možnosť „Ľubovoľná“.</item>
+    </plurals>
+</resources>

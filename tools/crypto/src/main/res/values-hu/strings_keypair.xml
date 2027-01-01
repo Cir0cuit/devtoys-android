@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keypair_title">Kulcspár-generátor</string>
+    <string name="keypair_description">RSA- és EC-kulcsok generálása: PEM, SSH, JWK</string>
+    <string name="keypair_keywords">rsa, ec, ecdsa, ssh, pem, jwk, openssh, public key, private key, nyilvános kulcs, privát kulcs, titkos kulcs</string>
+    <string name="keypair_type">Kulcstípus</string>
+    <string name="keypair_ssh_comment">SSH-megjegyzés (nem kötelező)</string>
+    <string name="keypair_generate">Generálás</string>
+    <string name="keypair_generating">Generálás… RSA 4096 esetén több másodpercig is tarthat.</string>
+    <string name="keypair_error">A kulcs nem generálható (%1$s). Próbálkozzon másik kulcstípussal.</string>
+    <string name="keypair_ssh_public">Nyilvános OpenSSH-kulcs</string>
+    <string name="keypair_ssh_fingerprint">SSH-ujjlenyomat</string>
+    <string name="keypair_public_pem">Nyilvános kulcs (SPKI PEM)</string>
+    <string name="keypair_private_pem">Privát kulcs (PKCS#8 PEM)</string>
+    <string name="keypair_public_jwk">Nyilvános JWK</string>
+    <string name="keypair_private_jwk">Privát JWK</string>
+    <string name="keypair_save_public">Nyilvános kulcs mentése</string>
+    <string name="keypair_save_private">Privát kulcs mentése</string>
+</resources>

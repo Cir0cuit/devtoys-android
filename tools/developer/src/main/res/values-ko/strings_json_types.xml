@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_types_title">JSON → 타입</string>
+    <string name="json_types_description">JSON으로 타입이 지정된 모델 생성</string>
+    <string name="json_types_keywords">json, types, kotlin, typescript, swift, go, java, python, csharp, dart, rust, class, model, 클래스, 모델, 코드 생성</string>
+    <string name="json_types_language">언어</string>
+    <string name="json_types_library">라이브러리</string>
+    <string name="json_types_library_none">없음</string>
+    <string name="json_types_all_nullable">모두 null 허용</string>
+    <string name="json_types_mutable">변경 가능</string>
+    <string name="json_types_camel_case">camelCase 키</string>
+    <plurals name="json_types_error_depth">
+        <item quantity="other">JSON 중첩이 너무 깊습니다. %1$d단계 미만으로 줄이세요.</item>
+    </plurals>
+    <string name="json_types_error_stack">JSON 중첩이 너무 깊어 변환할 수 없습니다.</string>
+    <string name="json_types_error_invalid">올바른 JSON 형식이 아닙니다: %1$s</string>
+    <string name="json_types_error_at">줄 %1$d, 열 %2$d: %3$s.</string>
+    <string name="json_types_error_check">대괄호, 중괄호, 따옴표, 쉼표를 확인하세요.</string>
+    <string name="json_types_error_root">최상위는 객체 또는 배열이어야 합니다.</string>
+    <string name="json_types_problem_end">JSON이 예기치 않게 끝남</string>
+    <string name="json_types_problem_key">키는 문자열이어야 함</string>
+    <string name="json_types_problem_colon">키 뒤에 \':\' 필요</string>
+    <string name="json_types_problem_comma">\',\' 또는 \'}\' 필요</string>
+    <string name="json_types_problem_rest">JSON이 끝난 뒤에 예기치 않은 텍스트가 있음</string>
+</resources>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cidr_title">Calculator CIDR</string>
+    <string name="cidr_description">Calculează intervalul de adrese al unei subrețele</string>
+    <string name="cidr_keywords">ip, subrețea, subnet, rețea, mască de rețea, netmask, vlsm, împărțire, split, interval, range, agregare, combinare, merge, wildcard</string>
+    <string name="cidr_mode_subnet">Subrețea</string>
+    <string name="cidr_mode_split">Împarte</string>
+    <string name="cidr_mode_range">Interval</string>
+    <string name="cidr_mode_merge">Combină</string>
+    <string name="cidr_input">Adresă și prefix sau mască de rețea</string>
+    <string name="cidr_network">Rețea</string>
+    <string name="cidr_netmask">Mască de rețea</string>
+    <string name="cidr_wildcard">Mască wildcard</string>
+    <string name="cidr_netmask_hex">Mască de rețea, hex</string>
+    <string name="cidr_netmask_binary">Mască de rețea, binar</string>
+    <string name="cidr_broadcast">Broadcast</string>
+    <string name="cidr_no_broadcast_link">Niciuna (legătură punct la punct)</string>
+    <string name="cidr_no_broadcast_host">Niciuna (un singur host)</string>
+    <string name="cidr_first_host">Primul host</string>
+    <string name="cidr_last_host">Ultimul host</string>
+    <string name="cidr_usable_hosts">Hosturi utilizabile</string>
+    <string name="cidr_first_address">Prima adresă</string>
+    <string name="cidr_last_address">Ultima adresă</string>
+    <string name="cidr_total_addresses">Total adrese</string>
+    <string name="cidr_subnets_64">Subrețele /64</string>
+    <string name="cidr_reverse_zone">Zonă DNS inversă</string>
+    <string name="cidr_all_addresses">Toate adresele</string>
+    <string name="cidr_tests">Adrese de verificat, câte una pe linie</string>
+    <string name="cidr_membership">Apartenență</string>
+    <string name="cidr_member_in">%1$s: în %2$s</string>
+    <string name="cidr_member_none">%1$s: în niciun interval</string>
+    <string name="cidr_member_invalid">%1$s: nu este o adresă IP</string>
+    <string name="cidr_split_input">Rețeaua de împărțit</string>
+    <string name="cidr_split_by_prefix">După prefix</string>
+    <string name="cidr_split_by_hosts">După hosturi</string>
+    <string name="cidr_split_prefix">Lungimea noului prefix</string>
+    <string name="cidr_split_hosts">Hosturi per subrețea, de exemplu 50, 20, 10</string>
+    <string name="cidr_subnets_label">Subrețele</string>
+    <plurals name="cidr_subnets">
+        <item quantity="one">%1$d subrețea</item>
+        <item quantity="few">%1$d subrețele</item>
+        <item quantity="other">%1$d de subrețele</item>
+    </plurals>
+    <plurals name="cidr_subnets_shown">
+        <item quantity="one">Se afișează %1$d din %2$d subrețea.</item>
+        <item quantity="few">Se afișează primele %1$d din %2$d subrețele.</item>
+        <item quantity="other">Se afișează primele %1$d din %2$d de subrețele.</item>
+    </plurals>
+    <string name="cidr_subnet_usable">utilizabile: %1$d</string>
+    <string name="cidr_subnet_needs_usable">necesare: %1$d, utilizabile: %2$d</string>
+    <string name="cidr_share_csv">Distribuie ca CSV</string>
+    <string name="cidr_range_start">Adresa de început</string>
+    <string name="cidr_range_end">Adresa de sfârșit</string>
+    <string name="cidr_range_result">Blocuri CIDR</string>
+    <string name="cidr_merge_input">Listă de rețele CIDR, câte una pe linie</string>
+    <string name="cidr_merge_result">Combinate (%1$d la intrare, %2$d la ieșire)</string>
+    <string name="cidr_error_empty">Introdu o adresă și un prefix, de exemplu 192.168.1.0/24.</string>
+    <string name="cidr_error_address">„%1$s” nu este o adresă IPv4 sau IPv6. Folosește o formă precum 192.168.1.0/24 sau 2001:db8::/32.</string>
+    <string name="cidr_error_parts">Introdu o singură adresă și un singur prefix, de exemplu 192.168.1.0/24.</string>
+    <string name="cidr_error_prefix">„%1$s” nu este o lungime de prefix sau o mască de rețea contiguă, precum 255.255.255.0.</string>
+    <string name="cidr_error_prefix_range">Lungimea prefixului trebuie să fie între 0 și %1$d.</string>
+    <string name="cidr_error_invalid">Intervalul CIDR nu este valid.</string>
+    <string name="cidr_error_line">Linia %1$d: %2$s</string>
+    <string name="cidr_error_list">Lista nu a putut fi citită.</string>
+    <string name="cidr_error_new_prefix">Introdu lungimea noului prefix ca număr, de exemplu 26.</string>
+    <string name="cidr_error_new_prefix_range">Noul prefix trebuie să fie între %1$d și %2$d.</string>
+    <string name="cidr_error_no_counts">Introdu numărul de hosturi pentru fiecare subrețea, separat prin virgule, de exemplu 50, 20, 10.</string>
+    <string name="cidr_error_host_count">„%1$s” nu este un număr de hosturi. Introdu numere întregi mai mari decât 0.</string>
+    <plurals name="cidr_error_too_many_counts">
+        <item quantity="one">Introdu cel mult %1$d număr de hosturi.</item>
+        <item quantity="few">Introdu cel mult %1$d numere de hosturi.</item>
+        <item quantity="other">Introdu cel mult %1$d de numere de hosturi.</item>
+    </plurals>
+    <plurals name="cidr_error_hosts_do_not_fit">
+        <item quantity="one">%1$d host nu încape într-o rețea /%2$s. Folosește un prefix mai scurt.</item>
+        <item quantity="few">%1$d hosturi nu încap într-o rețea /%2$s. Folosește un prefix mai scurt.</item>
+        <item quantity="other">%1$d de hosturi nu încap într-o rețea /%2$s. Folosește un prefix mai scurt.</item>
+    </plurals>
+    <plurals name="cidr_error_no_room">
+        <item quantity="one">Spațiu insuficient: %1$d host nu încape în ce a rămas din %2$s.</item>
+        <item quantity="few">Spațiu insuficient: %1$d hosturi nu încap în ce a rămas din %2$s.</item>
+        <item quantity="other">Spațiu insuficient: %1$d de hosturi nu încap în ce a rămas din %2$s.</item>
+    </plurals>
+    <string name="cidr_error_split">Rețeaua nu a putut fi împărțită.</string>
+    <string name="cidr_error_start">Adresa de început nu este o adresă IPv4 sau IPv6.</string>
+    <string name="cidr_error_end">Adresa de sfârșit nu este o adresă IPv4 sau IPv6.</string>
+    <string name="cidr_error_mixed_range">Începutul și sfârșitul trebuie să fie ambele IPv4 sau ambele IPv6.</string>
+    <string name="cidr_error_reversed_range">Adresa de început este după adresa de sfârșit. Inversează-le.</string>
+    <string name="cidr_error_convert">Intervalul nu a putut fi convertit.</string>
+</resources>

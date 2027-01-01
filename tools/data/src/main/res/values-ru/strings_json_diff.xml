@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_diff_title">Сравнение JSON</string>
+    <string name="json_diff_description">Структурное сравнение двух документов JSON</string>
+    <string name="json_diff_keywords">diff, compare, сравнить, различия, отличия, разница</string>
+    <string name="json_diff_original">Исходный JSON</string>
+    <string name="json_diff_changed">Изменённый JSON</string>
+    <string name="json_diff_ignore_order">Не учитывать порядок в массивах</string>
+    <string name="json_diff_no_differences">Различий нет</string>
+    <string name="json_diff_equal">Документы одинаковы.</string>
+    <plurals name="json_diff_added">
+        <item quantity="one">%1$d добавлено</item>
+        <item quantity="few">%1$d добавлено</item>
+        <item quantity="many">%1$d добавлено</item>
+        <item quantity="other">%1$d добавлено</item>
+    </plurals>
+    <plurals name="json_diff_removed">
+        <item quantity="one">%1$d удалено</item>
+        <item quantity="few">%1$d удалено</item>
+        <item quantity="many">%1$d удалено</item>
+        <item quantity="other">%1$d удалено</item>
+    </plurals>
+    <plurals name="json_diff_modified">
+        <item quantity="one">%1$d изменено</item>
+        <item quantity="few">%1$d изменено</item>
+        <item quantity="many">%1$d изменено</item>
+        <item quantity="other">%1$d изменено</item>
+    </plurals>
+    <string name="json_diff_summary_two">%1$s, %2$s</string>
+    <string name="json_diff_summary_three">%1$s, %2$s, %3$s</string>
+    <string name="json_diff_about_original">Исходный JSON: %1$s</string>
+    <string name="json_diff_about_changed">Изменённый JSON: %1$s</string>
+    <string name="json_diff_error_original">Исходный JSON, строка %1$d, столбец %2$d: %3$s.</string>
+    <string name="json_diff_error_changed">Изменённый JSON, строка %1$d, столбец %2$d: %3$s.</string>
+</resources>

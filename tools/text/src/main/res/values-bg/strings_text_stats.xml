@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_stats_title">Статистика за текст</string>
+    <string name="text_stats_description">Брой знаци, думи, редове и байтове</string>
+    <string name="text_stats_keywords">count, statistics, analyzer, length, words, characters, bytes, graphemes, lines, броене, брояч, дължина, символи</string>
+    <string name="text_stats_chars">Знаци (UTF-16 единици)</string>
+    <string name="text_stats_code_points">Кодови точки</string>
+    <string name="text_stats_graphemes">Графеми (видими знаци)</string>
+    <string name="text_stats_words">Думи</string>
+    <string name="text_stats_sentences">Изречения</string>
+    <string name="text_stats_lines">Редове</string>
+    <plurals name="text_stats_lines_value">
+        <item quantity="one">%1$d (%2$d непразен)</item>
+        <item quantity="other">%1$d (%2$d непразни)</item>
+    </plurals>
+    <string name="text_stats_longest_line">Най-дълъг ред</string>
+    <plurals name="text_stats_longest_line_value">
+        <item quantity="one">%1$d знак</item>
+        <item quantity="other">%1$d знака</item>
+    </plurals>
+    <string name="text_stats_line_endings">Краища на редовете</string>
+    <string name="text_stats_line_endings_none">Няма</string>
+    <string name="text_stats_line_endings_mixed">Смесени (%1$s)</string>
+    <string name="text_stats_bytes">Байтове</string>
+    <string name="text_stats_latin1_not_encodable">Не може да се кодира в Latin-1</string>
+    <string name="text_stats_reading_time">Време за четене</string>
+    <string name="text_stats_under_one_minute">под 1 мин</string>
+    <plurals name="text_stats_minutes">
+        <item quantity="one">%1$d мин</item>
+        <item quantity="other">%1$d мин</item>
+    </plurals>
+    <string name="text_stats_top_words">Най-чести думи</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_picker_title">Pretvornik boja</string>
+    <string name="color_picker_description">Pretvorba boja: HEX, RGB, HSL i HSV</string>
+    <string name="color_picker_keywords">boja, hex, rgb, hsl, hsv, oklch, lab, cmyk, kapaljka, color</string>
+    <string name="color_picker_from_image">Iz slike</string>
+    <string name="color_picker_dominant_colors">Dominantne boje</string>
+    <string name="color_picker_use_swatch">Upotrijebi: %1$s %2$s</string>
+    <string name="color_picker_format_name">Naziv</string>
+</resources>

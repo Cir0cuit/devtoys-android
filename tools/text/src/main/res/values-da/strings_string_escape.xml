@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="string_escape_title">Escape af strenge</string>
+    <string name="string_escape_description">Escape strenge til kode, SQL, shell eller CSV</string>
+    <string name="string_escape_keywords">escape, unescape, string, json, java, kotlin, sql, shell, csv, regex, unicode, quote, streng, anførselstegn</string>
+    <string name="string_escape_format">Format</string>
+    <string name="string_escape_format_sql">SQL-streng</string>
+    <string name="string_escape_format_csv">CSV-felt</string>
+    <string name="string_escape_format_regex">Regex-literal</string>
+    <string name="string_escape_escape">Escape</string>
+    <string name="string_escape_unescape">Unescape</string>
+    <string name="string_escape_escaped">Escapet</string>
+    <string name="string_escape_unescaped">Unescapet</string>
+    <string name="string_escape_error_unknown">Teksten kunne ikke unescapes.</string>
+    <string name="string_escape_error_code_point">Kodepunktet på position %1$d er over U+10FFFF. Brug højst 6 hex-cifre op til 10FFFF.</string>
+    <plurals name="string_escape_error_hex_digits">
+        <item quantity="one">Ugyldig escape-sekvens på position %1$d: Der skal være %2$d hex-ciffer. Skriv en almindelig backslash som %3$s.</item>
+        <item quantity="other">Ugyldig escape-sekvens på position %1$d: Der skal være %2$d hex-cifre. Skriv en almindelig backslash som %3$s.</item>
+    </plurals>
+    <string name="string_escape_error_lone_backslash">Enlig backslash på position %1$d. Skriv en almindelig backslash som %2$s.</string>
+    <string name="string_escape_error_unknown_escape">Ukendt escape-sekvens %1$s på position %2$d. Skriv en almindelig backslash som %3$s.</string>
+    <string name="string_escape_error_braces">Ugyldig %1$s-sekvens på position %2$d. Brug 1 til 6 hex-cifre mellem de krøllede parenteser.</string>
+    <string name="string_escape_error_single_quote">Uafsluttet enkelt anførselstegn på position %1$d. Tilføj det afsluttende \'.</string>
+    <string name="string_escape_error_double_quote">Uafsluttet dobbelt anførselstegn. Tilføj det afsluttende \".</string>
+    <string name="string_escape_error_csv_end">Feltet starter med et anførselstegn, men slutter ikke med et. Tilføj det afsluttende \".</string>
+    <string name="string_escape_error_csv_unpaired">Uparret anførselstegn inde i feltet. Skriv hvert anførselstegn dobbelt (\"\") i et felt, der står i anførselstegn.</string>
+</resources>

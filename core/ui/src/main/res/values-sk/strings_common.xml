@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Späť</string>
+    <string name="common_about_tool">O tomto nástroji</string>
+    <string name="common_favorite_add">Pridať medzi obľúbené</string>
+    <string name="common_favorite_remove">Odstrániť z obľúbených</string>
+    <string name="common_cancel">Zrušiť</string>
+    <string name="common_close">Zavrieť</string>
+    <string name="common_done">Hotovo</string>
+    <string name="common_ok">OK</string>
+    <string name="common_clear">Vymazať</string>
+    <string name="common_copy">Kopírovať</string>
+    <string name="common_paste">Prilepiť</string>
+    <string name="common_save">Uložiť</string>
+    <string name="common_share">Zdieľať</string>
+    <string name="common_open_file">Otvoriť súbor</string>
+    <string name="common_search">Hľadať</string>
+    <string name="common_input">Vstup</string>
+    <string name="common_output">Výstup</string>
+    <string name="common_encode">Kódovať</string>
+    <string name="common_decode">Dekódovať</string>
+    <string name="common_copy_named">Kopírovať: %1$s</string>
+    <string name="common_clear_named">Vymazať: %1$s</string>
+    <string name="common_paste_named">Prilepiť do poľa: %1$s</string>
+    <string name="common_output_empty">Tu sa zobrazí výsledok.</string>
+    <string name="common_long_text_note">Zobrazené znaky: prvých %1$,d z %2$,d. Celý text získate skopírovaním alebo uložením.</string>
+    <string name="common_long_text_locked">%1$s, %2$s. Text je príliš dlhý na úpravu na tomto mieste.</string>
+    <string name="common_long_text_beginning">%1$s, %2$s. Zobrazený je začiatok.</string>
+    <plurals name="common_characters">
+        <item quantity="one">%1$,d znak</item>
+        <item quantity="few">%1$,d znaky</item>
+        <item quantity="many">%1$,d znaku</item>
+        <item quantity="other">%1$,d znakov</item>
+    </plurals>
+    <plurals name="common_lines">
+        <item quantity="one">%1$,d riadok</item>
+        <item quantity="few">%1$,d riadky</item>
+        <item quantity="many">%1$,d riadka</item>
+        <item quantity="other">%1$,d riadkov</item>
+    </plurals>
+    <string name="common_copied">Skopírované</string>
+    <string name="common_saved">Uložené</string>
+    <string name="common_clipboard_too_large">Príliš veľké pre schránku</string>
+    <string name="common_share_too_large">Príliš veľké na zdieľanie ako text. Uložte to radšej ako súbor.</string>
+    <string name="common_no_share_target">Žiadna aplikácia neprijíma zdieľaný text</string>
+    <string name="common_no_file_manager">Nenašiel sa žiadny správca súborov</string>
+    <string name="common_file_open_failed">Súbor sa nepodarilo otvoriť</string>
+    <string name="common_file_save_failed">Súbor sa nepodarilo uložiť</string>
+    <string name="common_file_too_large">Súbor je väčší ako %1$s</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hex_title">Hex-kódoló / -dekódoló</string>
+    <string name="hex_description">Szöveg átalakítása hex bájtokká és vissza</string>
+    <string name="hex_keywords">hex, encode, hexdump, bytes, c array, hexadecimális, kódolás, dekódolás, bájtok, tömb</string>
+    <string name="hex_format">Formátum</string>
+    <string name="hex_format_plain">Egyszerű</string>
+    <string name="hex_format_spaced">Szóközzel</string>
+    <string name="hex_format_colons">Kettősponttal</string>
+    <string name="hex_format_escaped">\\x escape-ek</string>
+    <string name="hex_format_list">0x-lista</string>
+    <string name="hex_format_c_array">C-tömb</string>
+    <string name="hex_format_kotlin">Kotlin-bájtok</string>
+    <string name="hex_format_python">Python-bájtok</string>
+    <string name="hex_format_dump">Hex dump</string>
+    <string name="hex_uppercase">Nagybetűs</string>
+    <string name="hex_error_not_hex">A bemenetben olyan karakterek vannak, amelyek nem hexadecimális számjegyek (0-9, a-f).</string>
+    <string name="hex_error_odd_length">A hexhez páros számú számjegy kell. Írjon elé egy 0-t, vagy töröljön egy számjegyet.</string>
+    <string name="hex_error_byte_value">„%1$s” nem bájtérték.</string>
+    <string name="hex_error_dump_repeated">Ebből a dumpból kimaradtak az ismétlődő sorok (*). Készítse el újra ezzel: hexdump -Cv.</string>
+    <string name="hex_error_dump_line">Ez a sor nem hex dump része: %1$s</string>
+</resources>

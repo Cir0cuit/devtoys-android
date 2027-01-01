@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_save_as">Guardar como</string>
+    <string name="json_use_result">Usar resultado como entrada</string>
+    <string name="json_indentation">Sangría</string>
+    <string name="json_indent_tab">Tab</string>
+    <string name="json_sort_keys">Ordenar claves</string>
+    <string name="json_tree_copy_value">Copiar valor</string>
+    <string name="json_tree_copy_path">Copiar ruta</string>
+    <string name="json_tree_collapse">Contraer</string>
+    <string name="json_tree_expand">Expandir</string>
+    <string name="json_tree_show_more">Mostrar %1$d más</string>
+    <string name="json_tree_hint">Toca un valor para expandirlo o copiarlo. Mantenlo presionado para copiar su ruta.</string>
+    <string name="json_error_position">Línea %1$d, columna %2$d: %3$s.</string>
+    <string name="json_reason_malformed">JSON mal formado</string>
+    <string name="json_reason_invalid">JSON no válido</string>
+    <string name="json_reason_trailing">contenido inesperado después del valor JSON</string>
+    <string name="json_reason_end_of_input">fin de la entrada</string>
+    <string name="json_reason_expected_name">se esperaba un nombre</string>
+    <string name="json_reason_expected_colon">se esperaba \':\'</string>
+    <string name="json_reason_expected_value">se esperaba un valor</string>
+    <string name="json_reason_unexpected_value">valor inesperado</string>
+    <string name="json_reason_unterminated_array">array sin cerrar</string>
+    <string name="json_reason_unterminated_object">objeto sin cerrar</string>
+    <string name="json_reason_unterminated_string">cadena sin cerrar</string>
+    <string name="json_reason_unterminated_comment">comentario sin cerrar</string>
+    <string name="json_reason_unterminated_escape">secuencia de escape incompleta</string>
+    <string name="json_reason_invalid_escape">secuencia de escape no válida</string>
+    <string name="json_reason_bad_unicode_escape">secuencia de escape Unicode mal formada %1$s</string>
+    <string name="json_reason_escaped_apostrophe">carácter escapado \"\'\" no válido en modo estricto</string>
+    <string name="json_reason_escaped_newline">no se puede escapar un salto de línea en modo estricto</string>
+    <string name="json_reason_control_characters">no se admiten caracteres de control sin escapar (\\u0000-\\u001F) en modo estricto</string>
+    <string name="json_reason_invalid_yaml">YAML no válido</string>
+    <string name="json_error_invalid">JSON no válido.</string>
+    <string name="json_error_invalid_yaml">YAML no válido</string>
+    <string name="json_error_yaml_too_large">El documento es demasiado grande una vez expandidas sus anclas.</string>
+    <string name="json_notice_duplicate_key">Clave duplicada “%1$s” en la línea %2$d. Solo se conserva el último valor.</string>
+    <string name="json_notice_foreign_numbers">Los valores sin comillas que no son números JSON, como 0xFF, .5 o NaN, se convirtieron en cadenas.</string>
+</resources>

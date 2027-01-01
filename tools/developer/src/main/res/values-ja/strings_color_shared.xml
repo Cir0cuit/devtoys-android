@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_field">色</string>
+    <string name="color_paste">「%1$s」に貼り付け</string>
+    <string name="color_paste_none">クリップボードに色がありません。16 進カラーコード、rgb()、hsl()、または色名をコピーしてください。</string>
+    <string name="color_error_invalid">色として認識できません。#RRGGBB、rgb()、hsl()、hsv()、lab()、oklch()、または CSS の色名を使用してください。</string>
+    <string name="color_red">赤</string>
+    <string name="color_green">緑</string>
+    <string name="color_blue">青</string>
+    <string name="color_alpha">アルファ</string>
+    <string name="color_channel_value">%1$sの値</string>
+    <string name="color_image_remove">画像を削除</string>
+    <string name="color_image_open_failed">画像を開けませんでした。JPEG、PNG、または WebP の画像を選択してください。</string>
+    <string name="color_swatch_light_vibrant">明るく鮮やかな色</string>
+    <string name="color_swatch_vibrant">鮮やかな色</string>
+    <string name="color_swatch_dark_vibrant">暗く鮮やかな色</string>
+    <string name="color_swatch_light_muted">明るくくすんだ色</string>
+    <string name="color_swatch_muted">くすんだ色</string>
+    <string name="color_swatch_dark_muted">暗くくすんだ色</string>
+</resources>

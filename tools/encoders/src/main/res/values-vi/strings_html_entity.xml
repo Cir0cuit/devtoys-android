@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="html_entity_title">Encode HTML entity</string>
+    <string name="html_entity_description">Encode HTML entity, tìm và sao chép ký hiệu</string>
+    <string name="html_entity_keywords">decode, escape, unescape, symbol, special character, arrow, currency, copy, unicode, emoji, ký tự đặc biệt, ký hiệu, mũi tên, tiền tệ, biểu tượng</string>
+    <string name="html_entity_mode_symbols">Ký hiệu</string>
+    <string name="html_entity_search">Tìm theo tên hoặc ký hiệu</string>
+    <string name="html_entity_no_match">Không có entity nào khớp với “%1$s”.</string>
+    <string name="html_entity_copy_symbol">Ký hiệu</string>
+    <string name="html_entity_copy_code">Mã</string>
+    <string name="html_entity_category_letter">HTML entity: %1$s</string>
+    <plurals name="html_entity_count">
+        <item quantity="other">%1$d entity</item>
+    </plurals>
+    <string name="html_entity_emoji_smileys">Emoji: Mặt cười &amp; cảm xúc</string>
+    <string name="html_entity_emoji_people">Emoji: Con người &amp; cơ thể</string>
+    <string name="html_entity_emoji_animals">Emoji: Động vật &amp; thiên nhiên</string>
+    <string name="html_entity_emoji_food">Emoji: Đồ ăn &amp; thức uống</string>
+    <string name="html_entity_emoji_travel">Emoji: Du lịch &amp; địa điểm</string>
+    <string name="html_entity_emoji_activities">Emoji: Hoạt động</string>
+    <string name="html_entity_emoji_objects">Emoji: Đồ vật</string>
+    <string name="html_entity_emoji_symbols">Emoji: Biểu tượng</string>
+    <string name="html_entity_emoji_flags">Emoji: Cờ</string>
+</resources>

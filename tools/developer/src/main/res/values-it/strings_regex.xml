@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="regex_title">Tester regex</string>
+    <string name="regex_description">Prova una regex, sostituisci e dividi il testo</string>
+    <string name="regex_keywords">regex, espressione regolare, espressioni regolari, provare, sostituire, dividere, pattern, corrispondenza</string>
+    <string name="regex_pattern">Pattern</string>
+    <string name="regex_engine_note">Motore regex di Java. Lookbehind e quantificatori possessivi differiscono da JS e PCRE.</string>
+    <string name="regex_copy_as">Copia come</string>
+    <string name="regex_sample_text">Testo di esempio</string>
+    <string name="regex_replacement">Sostituisci con ($1, ${nome}, \\$)</string>
+    <string name="regex_flag_ignore_case">Ignora maiuscole/minuscole</string>
+    <string name="regex_flag_multiline">Multilinea</string>
+    <string name="regex_flag_dot_all">Dot all</string>
+    <string name="regex_flag_comments">Commenti</string>
+    <string name="regex_flag_literal">Letterale</string>
+    <string name="regex_flag_unix_lines">Righe Unix</string>
+    <string name="regex_mode_match">Trova</string>
+    <string name="regex_mode_replace">Sostituisci</string>
+    <string name="regex_mode_split">Dividi</string>
+    <string name="regex_matches">Corrispondenze</string>
+    <string name="regex_result">Risultato</string>
+    <string name="regex_parts">Parti</string>
+    <string name="regex_highlighted">Testo evidenziato</string>
+    <string name="regex_no_matches">Nessuna corrispondenza</string>
+    <string name="regex_match_line">Corrispondenza %1$d (%2$d-%3$d): %4$s</string>
+    <string name="regex_group_line">Gruppo %1$s (%2$d-%3$d): %4$s</string>
+    <string name="regex_group_line_null">Gruppo %1$s: null</string>
+    <plurals name="regex_matches_truncated">
+        <item quantity="one">… (elenco troncato dopo %1$d corrispondenza)</item>
+        <item quantity="many">… (elenco troncato dopo %1$d di corrispondenze)</item>
+        <item quantity="other">… (elenco troncato dopo %1$d corrispondenze)</item>
+    </plurals>
+    <plurals name="regex_parts_truncated">
+        <item quantity="one">… (elenco troncato dopo %1$d parte)</item>
+        <item quantity="many">… (elenco troncato dopo %1$d di parti)</item>
+        <item quantity="other">… (elenco troncato dopo %1$d parti)</item>
+    </plurals>
+    <string name="regex_error">Errore: %1$s</string>
+    <string name="regex_error_group">Errore: %1$s. Usa da $1 a $n per i gruppi del pattern oppure \\$ per il simbolo del dollaro letterale.</string>
+    <string name="regex_slow">Ricerca ancora in corso. Il pattern potrebbe causare molto backtracking: semplifica le ripetizioni annidate come (a+)+.</string>
+    <plurals name="regex_too_many_running">
+        <item quantity="one">%1$d pattern precedente è ancora in esecuzione e non si può interrompere. Chiudi l\'app dall\'elenco delle app recenti e riaprila.</item>
+        <item quantity="many">%1$d di pattern precedenti sono ancora in esecuzione e non si possono interrompere. Chiudi l\'app dall\'elenco delle app recenti e riaprila.</item>
+        <item quantity="other">%1$d pattern precedenti sono ancora in esecuzione e non si possono interrompere. Chiudi l\'app dall\'elenco delle app recenti e riaprila.</item>
+    </plurals>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unicode_inspector_title">Unicode инспектор</string>
+    <string name="unicode_inspector_description">Преглед на кодови точки и търсене на скрити знаци</string>
+    <string name="unicode_inspector_keywords">unicode, ascii, table, code point, invisible, zero width, bidi, homoglyph, normalize, nfc, utf-8, character, невидими знаци, символ, таблица, нормализация</string>
+    <string name="unicode_inspector_tab_inspect">Преглед</string>
+    <string name="unicode_inspector_tab_normalize">Нормализиране</string>
+    <string name="unicode_inspector_tab_ascii">ASCII таблица</string>
+    <plurals name="unicode_inspector_code_points">
+        <item quantity="one">%1$d кодова точка</item>
+        <item quantity="other">%1$d кодови точки</item>
+    </plurals>
+    <plurals name="unicode_inspector_suspicious">
+        <item quantity="one">%1$d невидим или променящ посоката знак, откроен по-долу.</item>
+        <item quantity="other">%1$d невидими или променящи посоката знака, откроени по-долу.</item>
+    </plurals>
+    <string name="unicode_inspector_remove">Премахване</string>
+    <string name="unicode_inspector_scripts">Писмености: %1$s</string>
+    <string name="unicode_inspector_mixed_scripts">Смесени писмености в една дума: %1$s. Букви, които изглеждат еднакво, може да са различни.</string>
+    <string name="unicode_inspector_unassigned">Неприсвоена</string>
+    <string name="unicode_inspector_unknown_category">Неизвестна категория</string>
+    <string name="unicode_inspector_no_block">Без блок</string>
+    <plurals name="unicode_inspector_form_same">
+        <item quantity="one">%1$s, %2$d кодова точка, съвпада с входния текст</item>
+        <item quantity="other">%1$s, %2$d кодови точки, съвпада с входния текст</item>
+    </plurals>
+    <plurals name="unicode_inspector_form_differs">
+        <item quantity="one">%1$s, %2$d кодова точка, различава се от входния текст</item>
+        <item quantity="other">%1$s, %2$d кодови точки, различава се от входния текст</item>
+    </plurals>
+    <string name="unicode_inspector_ascii_dec">Dec</string>
+    <string name="unicode_inspector_ascii_hex">Hex</string>
+    <string name="unicode_inspector_ascii_oct">Oct</string>
+    <string name="unicode_inspector_ascii_binary">Двоично</string>
+    <string name="unicode_inspector_ascii_char">Знак</string>
+</resources>

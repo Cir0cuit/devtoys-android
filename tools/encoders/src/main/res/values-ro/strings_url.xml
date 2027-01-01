@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="url_title">Codificare / decodificare URL</string>
+    <string name="url_description">Codifică procentual, decodifică și analizează URL-uri</string>
+    <string name="url_keywords">link, encode, decode, encoder, parse, parametri, query, utm, percent, procent, adresă web</string>
+    <string name="url_mode_parse">Analizează</string>
+    <string name="url_mode_component">Componentă</string>
+    <string name="url_mode_full">URL complet</string>
+    <string name="url_mode_form">Formular</string>
+    <string name="url_decode_repeatedly">Decodifică repetat</string>
+    <string name="url_warning_lone_percent">Unele semne „%” nu sunt urmate de două cifre hex; au fost păstrate ca atare.</string>
+    <string name="url_warning_invalid_utf8">Secvențele escape nu sunt UTF-8 valid; byții nevalizi sunt afișați ca �.</string>
+    <string name="url_parse_input">URL de analizat</string>
+    <string name="url_part_scheme">Schemă</string>
+    <string name="url_part_user_info">Date utilizator</string>
+    <string name="url_part_host">Host</string>
+    <string name="url_part_port">Port</string>
+    <string name="url_part_path">Cale</string>
+    <string name="url_part_fragment">Fragment</string>
+    <string name="url_query_parameters">Parametri query</string>
+    <string name="url_without_tracking">Fără parametri de urmărire</string>
+</resources>

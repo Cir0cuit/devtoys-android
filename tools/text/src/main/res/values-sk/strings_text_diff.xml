@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_diff_title">Porovnanie textov</string>
+    <string name="text_diff_description">Porovnanie dvoch textov po riadkoch</string>
+    <string name="text_diff_keywords">diff, compare, porovnať, rozdiely, patch, unified</string>
+    <string name="text_diff_old_text">Starý text</string>
+    <string name="text_diff_new_text">Nový text</string>
+    <string name="text_diff_differences">Rozdiely</string>
+    <string name="text_diff_open_old">Otvoriť súbor ako starý text</string>
+    <string name="text_diff_open_new">Otvoriť súbor ako nový text</string>
+    <string name="text_diff_swap">Vymeniť starý a nový text</string>
+    <string name="text_diff_copy_differences">Kopírovať rozdiely</string>
+    <string name="text_diff_share_patch">Zdieľať patch</string>
+    <string name="text_diff_save_patch">Uložiť patch</string>
+    <string name="text_diff_mode_words">Slová</string>
+    <string name="text_diff_mode_chars">Znaky</string>
+    <string name="text_diff_mode_patch">Patch</string>
+    <string name="text_diff_trim_lines">Orezať riadky</string>
+    <string name="text_diff_ignore_spaces">Ignorovať medzery</string>
+    <string name="text_diff_ignore_blank_lines">Ignorovať prázdne riadky</string>
+    <string name="text_diff_summary">%1$s, %2$s</string>
+    <plurals name="text_diff_summary_lines">
+        <item quantity="one">+%1$d −%2$d riadok</item>
+        <item quantity="few">+%1$d −%2$d riadky</item>
+        <item quantity="many">+%1$d −%2$d riadka</item>
+        <item quantity="other">+%1$d −%2$d riadkov</item>
+    </plurals>
+    <plurals name="text_diff_summary_changes">
+        <item quantity="one">%1$d zmena</item>
+        <item quantity="few">%1$d zmeny</item>
+        <item quantity="many">%1$d zmeny</item>
+        <item quantity="other">%1$d zmien</item>
+    </plurals>
+    <string name="text_diff_computing">Porovnáva sa…</string>
+    <string name="text_diff_empty">Zadajte text na porovnanie.</string>
+    <string name="text_diff_identical">Texty sú zhodné.</string>
+    <string name="text_diff_only_line_endings">Všetky riadky sa zhodujú. Líšia sa iba konce riadkov.</string>
+    <string name="text_diff_none_with_options">Pri zapnutých voľbách ignorovania nie sú žiadne rozdiely.</string>
+    <string name="text_diff_too_many_differences">Texty sa líšia na príliš mnohých miestach a nedajú sa porovnať. Porovnajte kratšie časti.</string>
+    <string name="text_diff_too_large">Texty sú príliš veľké na porovnanie. Porovnajte kratšie časti.</string>
+    <string name="text_diff_binary_file">Toto vyzerá ako binárny súbor. Otvorte namiesto neho textový súbor.</string>
+</resources>

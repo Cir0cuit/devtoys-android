@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_picker_title">Kleurconverter</string>
+    <string name="color_picker_description">Kleuren omzetten tussen HEX, RGB, HSL en HSV</string>
+    <string name="color_picker_keywords">kleur, color, hex, rgb, hsl, hsv, oklch, lab, cmyk, pipet, kleurkiezer</string>
+    <string name="color_picker_from_image">Uit afbeelding</string>
+    <string name="color_picker_dominant_colors">Dominante kleuren</string>
+    <string name="color_picker_use_swatch">“%1$s” %2$s gebruiken</string>
+    <string name="color_picker_format_name">Naam</string>
+</resources>

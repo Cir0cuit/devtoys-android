@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_diff_title">Teksten vergelijken</string>
+    <string name="text_diff_description">Twee teksten regel voor regel vergelijken</string>
+    <string name="text_diff_keywords">diff, compare, verschil, verschillen, patch, unified</string>
+    <string name="text_diff_old_text">Oude tekst</string>
+    <string name="text_diff_new_text">Nieuwe tekst</string>
+    <string name="text_diff_differences">Verschillen</string>
+    <string name="text_diff_open_old">Bestand openen als oude tekst</string>
+    <string name="text_diff_open_new">Bestand openen als nieuwe tekst</string>
+    <string name="text_diff_swap">Oude en nieuwe tekst omwisselen</string>
+    <string name="text_diff_copy_differences">Verschillen kopiëren</string>
+    <string name="text_diff_share_patch">Patch delen</string>
+    <string name="text_diff_save_patch">Patch opslaan</string>
+    <string name="text_diff_mode_words">Woorden</string>
+    <string name="text_diff_mode_chars">Tekens</string>
+    <string name="text_diff_mode_patch">Patch</string>
+    <string name="text_diff_trim_lines">Regels trimmen</string>
+    <string name="text_diff_ignore_spaces">Witruimte negeren</string>
+    <string name="text_diff_ignore_blank_lines">Lege regels negeren</string>
+    <string name="text_diff_summary">%1$s, %2$s</string>
+    <plurals name="text_diff_summary_lines">
+        <item quantity="one">+%1$d −%2$d regels</item>
+        <item quantity="other">+%1$d −%2$d regels</item>
+    </plurals>
+    <plurals name="text_diff_summary_changes">
+        <item quantity="one">%1$d wijziging</item>
+        <item quantity="other">%1$d wijzigingen</item>
+    </plurals>
+    <string name="text_diff_computing">Berekenen…</string>
+    <string name="text_diff_empty">Voer tekst in om te vergelijken.</string>
+    <string name="text_diff_identical">De teksten zijn identiek.</string>
+    <string name="text_diff_only_line_endings">Alle regels komen overeen. Alleen de regeleinden verschillen.</string>
+    <string name="text_diff_none_with_options">Geen verschillen met de huidige negeeropties.</string>
+    <string name="text_diff_too_many_differences">De teksten verschillen op te veel plaatsen om te vergelijken. Vergelijk kortere delen.</string>
+    <string name="text_diff_too_large">De teksten zijn te groot om te vergelijken. Vergelijk kortere delen.</string>
+    <string name="text_diff_binary_file">Dit lijkt een binair bestand. Open een tekstbestand.</string>
+</resources>

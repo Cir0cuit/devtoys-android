@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="html_entity_title">Кодер сутностей HTML</string>
+    <string name="html_entity_description">Кодування сутностей HTML, пошук і копіювання символів</string>
+    <string name="html_entity_keywords">entity, мнемоніка, кодувати, декодувати, escape, unescape, екранування, символ, спецсимвол, стрілка, валюта, копіювати, unicode, емодзі, emoji</string>
+    <string name="html_entity_mode_symbols">Символи</string>
+    <string name="html_entity_search">Пошук за назвою або символом</string>
+    <string name="html_entity_no_match">За запитом «%1$s» сутностей не знайдено.</string>
+    <string name="html_entity_copy_symbol">Символ</string>
+    <string name="html_entity_copy_code">Код</string>
+    <string name="html_entity_category_letter">Сутності HTML: %1$s</string>
+    <plurals name="html_entity_count">
+        <item quantity="one">%1$d сутність</item>
+        <item quantity="few">%1$d сутності</item>
+        <item quantity="many">%1$d сутностей</item>
+        <item quantity="other">%1$d сутності</item>
+    </plurals>
+    <string name="html_entity_emoji_smileys">Емодзі: смайлики й емоції</string>
+    <string name="html_entity_emoji_people">Емодзі: люди й тіло</string>
+    <string name="html_entity_emoji_animals">Емодзі: тварини й природа</string>
+    <string name="html_entity_emoji_food">Емодзі: їжа та напої</string>
+    <string name="html_entity_emoji_travel">Емодзі: подорожі й місця</string>
+    <string name="html_entity_emoji_activities">Емодзі: заняття</string>
+    <string name="html_entity_emoji_objects">Емодзі: предмети</string>
+    <string name="html_entity_emoji_symbols">Емодзі: символи</string>
+    <string name="html_entity_emoji_flags">Емодзі: прапори</string>
+</resources>

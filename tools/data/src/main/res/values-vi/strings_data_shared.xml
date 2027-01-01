@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="data_json_input">Đầu vào JSON</string>
+    <plurals name="data_indent_spaces">
+        <item quantity="other">%1$d dấu cách</item>
+    </plurals>
+    <string name="data_minify">Rút gọn</string>
+    <string name="data_error_parse">Không thể phân tích đầu vào. %1$s</string>
+    <string name="data_error_position">Dòng %1$d, cột %2$d: %3$s</string>
+    <string name="data_error_too_deep">Tài liệu lồng nhau quá sâu.</string>
+    <string name="data_error_out_of_memory">Kết quả quá lớn so với bộ nhớ của thiết bị này.</string>
+</resources>

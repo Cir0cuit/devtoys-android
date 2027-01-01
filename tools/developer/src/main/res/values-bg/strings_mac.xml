@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mac_title">Справка за MAC адрес</string>
+    <string name="mac_description">Формат и производител на MAC адрес</string>
+    <string name="mac_keywords">mac, address, format, oui, vendor, eui-64, arp, производител, мрежова карта</string>
+    <string name="mac_input">MAC адрес, EUI-64 IPv6 или поставен текст</string>
+    <string name="mac_hint">Въведете 12 шестнадесетични цифри като 00:1A:2B:3C:4D:5E или EUI-64 IPv6 адрес, или поставете резултата от arp -a или ip neigh.</string>
+    <plurals name="mac_found">
+        <item quantity="one">Намерен е %1$d адрес</item>
+        <item quantity="other">Намерени са %1$d адреса</item>
+    </plurals>
+    <plurals name="mac_found_capped">
+        <item quantity="one">Намерен е %1$d адрес, показани са първите %2$d.</item>
+        <item quantity="other">Намерени са %1$d адреса, показани са първите %2$d.</item>
+    </plurals>
+    <string name="mac_share_title">MAC адреси</string>
+    <string name="mac_share_csv">Споделяне като CSV</string>
+    <string name="mac_address">MAC адрес</string>
+    <string name="mac_vendor">Производител</string>
+    <string name="mac_type">Тип</string>
+    <string name="mac_administration">Администриране</string>
+    <string name="mac_administration_local">Локално (битът U/L е 1)</string>
+    <string name="mac_administration_universal">Универсално (зададен от производителя)</string>
+    <string name="mac_format_colon">С двоеточия</string>
+    <string name="mac_format_hyphen">С дефиси</string>
+    <string name="mac_format_cisco">Формат на Cisco с точки</string>
+    <string name="mac_eui64">EUI-64 ID на интерфейса</string>
+    <string name="mac_link_local">IPv6 link-local (SLAAC)</string>
+    <string name="mac_type_unicast">Unicast</string>
+    <string name="mac_type_multicast">Multicast</string>
+    <string name="mac_type_broadcast">Broadcast</string>
+    <string name="mac_type_unicast_in_list">unicast</string>
+    <string name="mac_type_multicast_in_list">multicast</string>
+    <string name="mac_type_broadcast_in_list">broadcast</string>
+    <string name="mac_vendor_broadcast">Няма: broadcast адрес</string>
+    <string name="mac_vendor_multicast">Няма: multicast адрес</string>
+    <string name="mac_vendor_local">Няма: локално администриран</string>
+    <string name="mac_vendor_loading">Търсене…</string>
+    <string name="mac_vendor_no_list">Няма импортиран списък с производители</string>
+    <string name="mac_vendor_unknown">Няма го в импортирания списък</string>
+    <string name="mac_local_note">Битът за локално администриране е 1. Обикновено това е случаен MAC адрес за поверителност (Wi-Fi в Android, iOS и Windows), затова няма производител.</string>
+    <string name="mac_vendor_list">Списък с производители</string>
+    <string name="mac_vendor_list_loading">Списъкът с производители се зарежда…</string>
+    <plurals name="mac_vendor_list_imported">
+        <item quantity="one">%1$,d префикс на производител, импортиран на %2$s.</item>
+        <item quantity="other">%1$,d префикса на производители, импортирани на %2$s.</item>
+    </plurals>
+    <string name="mac_vendor_list_none">Имената на производителите са от публичния OUI списък на IEEE, който не е включен в DevToys. Докоснете „Изтегляне“, за да отворите oui.txt в браузъра, запазете файла с опцията за изтегляне на браузъра и след това го импортирайте тук. Файлът остава на това устройство.</string>
+    <string name="mac_replace">Замяна</string>
+    <string name="mac_remove">Премахване</string>
+    <string name="mac_download">Изтегляне</string>
+    <string name="mac_import">Импортиране</string>
+    <string name="mac_error_not_oui">Това не прилича на oui.txt на IEEE. Изтеглете oui.txt от IEEE и импортирайте този файл.</string>
+    <string name="mac_error_read">Файлът не може да се прочете.</string>
+</resources>

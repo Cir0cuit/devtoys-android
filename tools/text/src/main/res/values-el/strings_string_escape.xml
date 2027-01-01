@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="string_escape_title">Escape συμβολοσειρών</string>
+    <string name="string_escape_description">Escape συμβολοσειρών για κώδικα, SQL, shell ή CSV</string>
+    <string name="string_escape_keywords">unescape, string, χαρακτήρας διαφυγής, διαφυγή, json, java, kotlin, regex, unicode, εισαγωγικά, quote, συμβολοσειρά</string>
+    <string name="string_escape_format">Μορφή</string>
+    <string name="string_escape_format_sql">Συμβολοσειρά SQL</string>
+    <string name="string_escape_format_csv">Πεδίο CSV</string>
+    <string name="string_escape_format_regex">Regex για ακριβές κείμενο</string>
+    <string name="string_escape_escape">Escape</string>
+    <string name="string_escape_unescape">Unescape</string>
+    <string name="string_escape_escaped">Με escape</string>
+    <string name="string_escape_unescaped">Χωρίς escape</string>
+    <string name="string_escape_error_unknown">Δεν ήταν δυνατό το unescape του κειμένου.</string>
+    <string name="string_escape_error_code_point">Το κωδικό σημείο στη θέση %1$d είναι πάνω από το U+10FFFF. Χρησιμοποιήστε το πολύ 6 ψηφία hex, έως 10FFFF.</string>
+    <plurals name="string_escape_error_hex_digits">
+        <item quantity="one">Μη έγκυρο escape στη θέση %1$d: αναμενόταν %2$d ψηφίο hex. Για μια απλή ανάστροφη κάθετο γράψτε %3$s.</item>
+        <item quantity="other">Μη έγκυρο escape στη θέση %1$d: αναμένονταν %2$d ψηφία hex. Για μια απλή ανάστροφη κάθετο γράψτε %3$s.</item>
+    </plurals>
+    <string name="string_escape_error_lone_backslash">Μεμονωμένη ανάστροφη κάθετος στη θέση %1$d. Για μια απλή ανάστροφη κάθετο γράψτε %2$s.</string>
+    <string name="string_escape_error_unknown_escape">Άγνωστο escape %1$s στη θέση %2$d. Για μια απλή ανάστροφη κάθετο γράψτε %3$s.</string>
+    <string name="string_escape_error_braces">Μη έγκυρο escape %1$s στη θέση %2$d. Χρησιμοποιήστε 1 έως 6 ψηφία hex ανάμεσα στα άγκιστρα.</string>
+    <string name="string_escape_error_single_quote">Το μονό εισαγωγικό στη θέση %1$d δεν κλείνει. Προσθέστε το \' που λείπει.</string>
+    <string name="string_escape_error_double_quote">Ένα διπλό εισαγωγικό δεν κλείνει. Προσθέστε το \" που λείπει.</string>
+    <string name="string_escape_error_csv_end">Το πεδίο αρχίζει με εισαγωγικό αλλά δεν τελειώνει με εισαγωγικό. Προσθέστε το \" στο τέλος.</string>
+    <string name="string_escape_error_csv_unpaired">Εισαγωγικό χωρίς ζεύγος μέσα στο πεδίο. Διπλασιάστε κάθε εισαγωγικό μέσα σε πεδίο με εισαγωγικά (\"\").</string>
+</resources>

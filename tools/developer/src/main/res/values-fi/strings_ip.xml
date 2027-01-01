@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ip_label_class">Luokka</string>
+    <string name="ip_label_type">Osoitetyyppi</string>
+    <string name="ip_class_d">D (multicast)</string>
+    <string name="ip_class_e">E (varattu)</string>
+    <string name="ip_type_this_network">”Tämä” verkko</string>
+    <string name="ip_type_private">Yksityinen (RFC 1918)</string>
+    <string name="ip_type_cgnat">Jaettu osoiteavaruus, CGNAT (RFC 6598)</string>
+    <string name="ip_type_loopback">Loopback</string>
+    <string name="ip_type_link_local">Link-local</string>
+    <string name="ip_type_ietf">IETF-protokollien varaukset</string>
+    <string name="ip_type_documentation">Dokumentaatio</string>
+    <string name="ip_type_test_net_1">Dokumentaatio (TEST-NET-1)</string>
+    <string name="ip_type_test_net_2">Dokumentaatio (TEST-NET-2)</string>
+    <string name="ip_type_test_net_3">Dokumentaatio (TEST-NET-3)</string>
+    <string name="ip_type_6to4_relay">6to4-välityksen anycast, vanhentunut (RFC 7526)</string>
+    <string name="ip_type_benchmarking">Suorituskykytestaus (RFC 2544)</string>
+    <string name="ip_type_multicast">Multicast</string>
+    <string name="ip_type_limited_broadcast">Rajoitettu yleislähetys</string>
+    <string name="ip_type_reserved">Varattu</string>
+    <string name="ip_type_unspecified">Määrittämätön</string>
+    <string name="ip_type_ipv4_mapped">IPv4-mapped-osoite</string>
+    <string name="ip_type_nat64_local">Paikallisesti käytettävä NAT64 (RFC 8215)</string>
+    <string name="ip_type_discard">Vain hylättävälle liikenteelle (RFC 6666)</string>
+    <string name="ip_type_ula">Unique local (ULA)</string>
+    <string name="ip_type_global_unicast">Globaali unicast</string>
+    <string name="ip_type_public">Julkinen</string>
+</resources>

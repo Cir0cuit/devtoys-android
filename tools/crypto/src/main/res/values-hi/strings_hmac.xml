@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hmac_title">HMAC कैलकुलेटर</string>
+    <string name="hmac_description">HMAC कुंजी से टेक्स्ट साइन या वेरिफ़ाई करें</string>
+    <string name="hmac_keywords">hmac, hash, signature, webhook, verify, हैश, सिग्नेचर, हस्ताक्षर, वेरिफ़ाई</string>
+    <string name="hmac_message_label">मैसेज</string>
+    <string name="hmac_key_label">सीक्रेट कुंजी</string>
+    <string name="hmac_message_encoding">मैसेज</string>
+    <string name="hmac_key_encoding">कुंजी</string>
+    <string name="hmac_expected_label">अपेक्षित सिग्नेचर (वैकल्पिक)</string>
+    <string name="hmac_expected_paste">सिग्नेचर पेस्ट करें</string>
+    <string name="hmac_signature_valid">सिग्नेचर मान्य है</string>
+    <string name="hmac_signature_invalid">सिग्नेचर अमान्य है। कुंजी, उसकी एन्कोडिंग और एल्गोरिदम जांचें।</string>
+    <string name="hmac_error_empty_key">डिकोड करने पर कुंजी खाली निकली। कम से कम एक बाइट डालें।</string>
+    <string name="hmac_error_failed">%1$s नहीं निकाला जा सका। दूसरा एल्गोरिदम चुनें।</string>
+</resources>

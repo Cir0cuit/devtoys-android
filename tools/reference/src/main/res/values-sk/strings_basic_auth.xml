@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="basic_auth_title">Hlavička Basic Auth</string>
+    <string name="basic_auth_description">Tvorba a dekódovanie hlavičiek HTTP Basic Auth</string>
+    <string name="basic_auth_keywords">basic, auth, authorization, autorizácia, header, http, base64, prihlasovacie údaje, meno a heslo, curl</string>
+    <string name="basic_auth_input">Hlavička Authorization alebo token</string>
+    <string name="basic_auth_username">Používateľské meno</string>
+    <string name="basic_auth_password">Heslo</string>
+    <string name="basic_auth_password_show">Zobraziť heslo</string>
+    <string name="basic_auth_password_hide">Skryť heslo</string>
+    <string name="basic_auth_header">Hlavička</string>
+    <string name="basic_auth_value">Hodnota</string>
+    <string name="basic_auth_error_user_colon">Používateľské meno nesmie obsahovať dvojbodku (:). Odstráňte ju, dvojbodka môže byť iba v hesle.</string>
+    <string name="basic_auth_error_not_base64">Toto nie je platný Base64. Prilepte hlavičku alebo hodnotu za slovom „Basic“.</string>
+    <string name="basic_auth_error_no_colon">V dekódovanom texte chýba dvojbodka, takže nemá tvar meno:heslo. Skontrolujte, či je prilepená hodnota Basic Auth.</string>
+</resources>

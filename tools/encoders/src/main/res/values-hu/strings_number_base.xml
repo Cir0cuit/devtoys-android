@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="number_base_title">Számrendszer-átváltó</string>
+    <string name="number_base_description">Számok átváltása: bin, oct, dec és hex</string>
+    <string name="number_base_keywords">base, converter, binary, hex, two\'s complement, signed, endian, radix, bináris, kettes, hexadecimális, oktális, kettes komplemens, előjeles, konverter</string>
+    <string name="number_base_number">Szám</string>
+    <string name="number_base_input_base">Bemenet számrendszere</string>
+    <string name="number_base_tab_dec">Dec</string>
+    <string name="number_base_tab_hex">Hex</string>
+    <string name="number_base_tab_bin">Bin</string>
+    <string name="number_base_tab_oct">Oct</string>
+    <string name="number_base_width">Bitszélesség</string>
+    <string name="number_base_width_any">Bármilyen</string>
+    <string name="number_base_width_bits">%1$d bites</string>
+    <string name="number_base_other_base">Más számrendszer</string>
+    <string name="number_base_group_digits">Számjegyek csoportosítása</string>
+    <string name="number_base_prefix">Előtag</string>
+    <string name="number_base_decimal">Decimális</string>
+    <string name="number_base_unsigned">Előjel nélküli</string>
+    <string name="number_base_signed">Előjeles</string>
+    <string name="number_base_hexadecimal">Hexadecimális</string>
+    <string name="number_base_binary">Bináris</string>
+    <string name="number_base_octal">Oktális</string>
+    <string name="number_base_base_n">Számrendszer: %1$d</string>
+    <string name="number_base_bytes_big_endian">Bájtok, big-endian</string>
+    <string name="number_base_bytes_little_endian">Bájtok, little-endian</string>
+    <string name="number_base_error_decimal">Ez nem érvényes decimális szám. Használható számjegyek: 0-9.</string>
+    <string name="number_base_error_hexadecimal">Ez nem érvényes hexadecimális szám. Használható számjegyek: 0-9 és A-F.</string>
+    <string name="number_base_error_binary">Ez nem érvényes bináris szám. Csak 0 és 1 használható.</string>
+    <string name="number_base_error_octal">Ez nem érvényes oktális szám. Használható számjegyek: 0-7.</string>
+    <plurals name="number_base_error_too_wide">
+        <item quantity="one">Ez a szám nem fér el %1$d biten. Válasszon nagyobb bitszélességet vagy a „Bármilyen” lehetőséget.</item>
+        <item quantity="other">Ez a szám nem fér el %1$d biten. Válasszon nagyobb bitszélességet vagy a „Bármilyen” lehetőséget.</item>
+    </plurals>
+</resources>

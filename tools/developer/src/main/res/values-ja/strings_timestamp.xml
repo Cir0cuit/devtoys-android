@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="timestamp_title">タイムスタンプ変換</string>
+    <string name="timestamp_description">タイムスタンプの変換と日付の計算</string>
+    <string name="timestamp_keywords">time, stamp, date, unix, epoch, iso, zone, excel, filetime, ldap, webkit, cocoa, gps, duration, difference, calculator, 日時, 時刻, UNIX 時間, エポック秒, タイムゾーン, 日数計算</string>
+    <string name="timestamp_mode_convert">変換</string>
+    <string name="timestamp_mode_calculate">計算</string>
+    <string name="timestamp_input">タイムスタンプまたは日付 (1 行に 1 つ)</string>
+    <string name="timestamp_read_as">入力の形式</string>
+    <string name="timestamp_auto_detect">自動検出</string>
+    <string name="timestamp_now">現在</string>
+    <string name="timestamp_a_is_now">A = 現在</string>
+    <string name="timestamp_date_a">日付 A</string>
+    <string name="timestamp_date_b">日付 B</string>
+    <string name="timestamp_a_plus_duration">A + 期間</string>
+    <string name="timestamp_duration_input">期間 (例: PT90M、-P1DT2H)</string>
+    <string name="timestamp_quick_plus_hours">+%1$d 時間</string>
+    <string name="timestamp_quick_plus_days">+%1$d 日</string>
+    <string name="timestamp_quick_minus_days">-%1$d 日</string>
+    <string name="timestamp_duration">期間</string>
+    <string name="timestamp_result">結果</string>
+    <string name="timestamp_epoch_unix_seconds">Unix 秒</string>
+    <string name="timestamp_epoch_unix_milliseconds">Unix ミリ秒</string>
+    <string name="timestamp_epoch_unix_microseconds">Unix マイクロ秒</string>
+    <string name="timestamp_epoch_unix_nanoseconds">Unix ナノ秒</string>
+    <string name="timestamp_epoch_dotnet">.NET ティック</string>
+    <string name="timestamp_epoch_gps">GPS (うるう秒の差 18 秒)</string>
+    <string name="timestamp_epoch_excel_1900">Excel シリアル値 (1900)</string>
+    <string name="timestamp_epoch_excel_1904">Excel シリアル値 (1904)</string>
+    <string name="timestamp_epoch_dos">FAT / DOS パック形式</string>
+    <string name="timestamp_kind_iso_local">オフセットなしの ISO 8601 (%1$s の時刻)</string>
+    <string name="timestamp_kind_date">日付 (%1$s での 1 日の始まり)</string>
+    <string name="timestamp_read_as_kind">%1$s として解釈</string>
+    <string name="timestamp_row_local">現地時刻、%1$s</string>
+    <string name="timestamp_row_day_and_week">曜日と ISO 週番号</string>
+    <string name="timestamp_row_relative">相対時間</string>
+    <string name="timestamp_row_duration">期間 (ISO 8601)</string>
+    <string name="timestamp_row_calendar_difference">暦上の差</string>
+    <string name="timestamp_row_total_seconds">合計秒数</string>
+    <string name="timestamp_row_total_hours">合計時間数</string>
+    <string name="timestamp_row_total_days">合計日数</string>
+    <string name="timestamp_row_business_days">営業日数 (月〜金)</string>
+    <string name="timestamp_out_of_range">範囲外</string>
+    <plurals name="timestamp_first_values">
+        <item quantity="other">%2$d 件の値のうち、最初の %1$d 件を表示しています。</item>
+    </plurals>
+    <string name="timestamp_diff_years">%1$d 年</string>
+    <string name="timestamp_diff_months">%1$d か月</string>
+    <string name="timestamp_diff_days">%1$d 日</string>
+    <string name="timestamp_diff_hours">%1$d 時間</string>
+    <string name="timestamp_diff_minutes">%1$d 分</string>
+    <string name="timestamp_diff_seconds">%1$d 秒</string>
+    <string name="timestamp_relative_now">今</string>
+    <plurals name="timestamp_in_years">
+        <item quantity="other">%1$d 年後</item>
+    </plurals>
+    <plurals name="timestamp_years_ago">
+        <item quantity="other">%1$d 年前</item>
+    </plurals>
+    <plurals name="timestamp_in_months">
+        <item quantity="other">%1$d か月後</item>
+    </plurals>
+    <plurals name="timestamp_months_ago">
+        <item quantity="other">%1$d か月前</item>
+    </plurals>
+    <plurals name="timestamp_in_weeks">
+        <item quantity="other">%1$d 週間後</item>
+    </plurals>
+    <plurals name="timestamp_weeks_ago">
+        <item quantity="other">%1$d 週間前</item>
+    </plurals>
+    <plurals name="timestamp_in_days">
+        <item quantity="other">%1$d 日後</item>
+    </plurals>
+    <plurals name="timestamp_days_ago">
+        <item quantity="other">%1$d 日前</item>
+    </plurals>
+    <plurals name="timestamp_in_hours">
+        <item quantity="other">%1$d 時間後</item>
+    </plurals>
+    <plurals name="timestamp_hours_ago">
+        <item quantity="other">%1$d 時間前</item>
+    </plurals>
+    <plurals name="timestamp_in_minutes">
+        <item quantity="other">%1$d 分後</item>
+    </plurals>
+    <plurals name="timestamp_minutes_ago">
+        <item quantity="other">%1$d 分前</item>
+    </plurals>
+    <plurals name="timestamp_in_seconds">
+        <item quantity="other">%1$d 秒後</item>
+    </plurals>
+    <plurals name="timestamp_seconds_ago">
+        <item quantity="other">%1$d 秒前</item>
+    </plurals>
+    <string name="timestamp_enter_both_dates">日付 A と日付 B を入力してください。</string>
+    <string name="timestamp_enter_date_a">日付 A を入力してください。</string>
+    <string name="timestamp_enter_date_b">日付 B を入力してください。</string>
+    <string name="timestamp_error_unreadable">読み取れません。1792186953 のような Unix タイムスタンプ、または 2026-10-16T21:42:33Z のような日付を入力してください。</string>
+    <string name="timestamp_error_epoch">%1$s として読み取れません。数値を入力してください。</string>
+    <string name="timestamp_error_epoch_or_hex">%1$s として読み取れません。数値または 0x 付きの 16 進数を入力してください。</string>
+    <string name="timestamp_error_date_a">日付 A を読み取れません。Unix タイムスタンプ、または 2026-10-16T21:42:33Z のような日付を入力してください。</string>
+    <string name="timestamp_error_date_b">日付 B を読み取れません。Unix タイムスタンプ、または 2026-10-16T21:42:33Z のような日付を入力してください。</string>
+    <string name="timestamp_error_duration">この期間を読み取れません。ISO 8601 形式を使用してください (例: PT90M、P1DT2H、-P1W)。</string>
+    <string name="timestamp_error_result_range">結果が範囲外です。より短い期間を使用してください。</string>
+    <string name="timestamp_zone_title">タイムゾーン</string>
+    <string name="timestamp_zone_search">都市または地域を検索</string>
+    <string name="timestamp_zone_no_match">「%1$s」に一致するタイムゾーンはありません。Tokyo のような都市名を試してください。</string>
+    <string name="timestamp_zone_selected">選択済み</string>
+</resources>

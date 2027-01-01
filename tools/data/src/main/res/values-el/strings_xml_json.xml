@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_json_description">Μετατροπή μεταξύ XML και JSON</string>
+    <string name="xml_json_keywords">μετατροπή, μετατροπέας, converter, soap, rss</string>
+    <string name="xml_json_to_json">XML σε JSON</string>
+    <string name="xml_json_to_xml">JSON σε XML</string>
+    <string name="xml_json_root_element">Ριζικό στοιχείο (προαιρετικό)</string>
+    <string name="xml_json_root_element_hint">Αν είναι κενό: το μοναδικό κλειδί πρώτου επιπέδου</string>
+    <string name="xml_json_error_convert">Δεν ήταν δυνατή η μετατροπή του JSON.</string>
+    <string name="xml_json_error_one_key">Το JSON πρέπει να έχει ακριβώς ένα κλειδί πρώτου επιπέδου, που δίνει το όνομα στο ριζικό στοιχείο. Εισαγάγετε όνομα ριζικού στοιχείου για να περικλείσει το JSON.</string>
+    <string name="xml_json_error_root_array">Το «%1$s» περιέχει πίνακα, άρα θα προέκυπταν πολλά ριζικά στοιχεία. Εισαγάγετε όνομα ριζικού στοιχείου για να τον περικλείσει.</string>
+    <string name="xml_json_error_attribute_name">Το «%1$s» δεν είναι έγκυρο όνομα χαρακτηριστικού XML. Μετονομάστε το κλειδί.</string>
+    <string name="xml_json_error_element_name">Το «%1$s» δεν είναι έγκυρο όνομα στοιχείου XML. Μετονομάστε το κλειδί ώστε να αρχίζει με γράμμα ή κάτω παύλα και να μην περιέχει κενά.</string>
+</resources>

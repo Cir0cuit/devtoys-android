@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ip_converter_title">IP 位址轉換</string>
+    <string name="ip_converter_description">轉換和檢視 IPv4 與 IPv6 位址</string>
+    <string name="ip_converter_keywords">ip, ipv4, ipv6, 位址, 十進位, 十六進位, 二進位, ptr, 反向 dns, ula, 6to4, 對應, hex</string>
+    <string name="ip_converter_input">IP 位址、整數或 0x 十六進位值</string>
+    <string name="ip_converter_error">請輸入 IPv4 位址（例如 192.168.1.1）、IPv6 位址（例如 2001:db8::1），或數字（例如 3232235777 或 0xC0A80101）。</string>
+    <string name="ip_converter_dotted">點分十進位</string>
+    <string name="ip_converter_decimal">十進位</string>
+    <string name="ip_converter_hex">十六進位</string>
+    <string name="ip_converter_octal">八進位</string>
+    <string name="ip_converter_binary">二進位</string>
+    <string name="ip_converter_compressed">縮寫格式</string>
+    <string name="ip_converter_expanded">完整格式</string>
+    <string name="ip_converter_mapped">IPv4 對應的 IPv6</string>
+    <string name="ip_converter_6to4">6to4 前綴</string>
+    <string name="ip_converter_embedded">內嵌的 IPv4</string>
+    <string name="ip_converter_ptr">反向 DNS (PTR)</string>
+    <string name="ip_converter_url">URL 寫法</string>
+    <string name="ip_converter_generate_ula">產生 ULA /48</string>
+    <string name="ip_converter_ula">隨機唯一本機前綴 (RFC 4193)</string>
+</resources>

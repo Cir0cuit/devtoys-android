@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="x509_title">Dekodér certifikátov X.509</string>
+    <string name="x509_description">Rozbor certifikátov PEM, DER a PKCS#7</string>
+    <string name="x509_keywords">x509, certificate, certifikát, pem, der, crt, cer, p7b, ssl, tls, pin, platnosť, vydavateľ</string>
+    <string name="x509_input">Certifikát PEM alebo Base64</string>
+    <string name="x509_empty">Prilepte certifikát alebo otvorte súbor .pem, .crt, .cer alebo .p7b a zobrazia sa jeho polia.</string>
+    <string name="x509_error_input">Certifikát sa nepodarilo prečítať. Prilepte celý blok PEM alebo jeho telo v Base64.</string>
+    <string name="x509_error_file">Z tohto súboru sa nepodarilo prečítať certifikát. Vyberte súbor .pem, .crt, .cer alebo .p7b.</string>
+    <plurals name="x509_unreadable">
+        <item quantity="one">%1$d blok certifikátu sa nepodarilo prečítať a nezobrazuje sa.</item>
+        <item quantity="few">%1$d bloky certifikátov sa nepodarilo prečítať a nezobrazujú sa.</item>
+        <item quantity="many">%1$d bloku certifikátu sa nepodarilo prečítať a nezobrazuje sa.</item>
+        <item quantity="other">%1$d blokov certifikátov sa nepodarilo prečítať a nezobrazuje sa.</item>
+    </plurals>
+    <string name="x509_certificate">Certifikát</string>
+    <string name="x509_certificate_of">Certifikát %1$d z %2$d</string>
+    <string name="x509_copy_fields">Kopírovať všetky polia</string>
+    <string name="x509_share_fields">Zdieľať polia</string>
+    <string name="x509_more_actions">Ďalšie akcie</string>
+    <string name="x509_copy_base64">Kopírovať telo v Base64</string>
+    <string name="x509_save_pem">Uložiť ako PEM</string>
+    <string name="x509_save_der">Uložiť ako DER (.crt)</string>
+    <string name="x509_show_more">Zobraziť viac (zostáva %1$d)</string>
+    <string name="x509_field_subject">Subjekt</string>
+    <string name="x509_field_san">Alternatívne názvy subjektu</string>
+    <string name="x509_field_issuer">Vydavateľ</string>
+    <string name="x509_field_status">Stav</string>
+    <string name="x509_field_valid_from">Platný od</string>
+    <string name="x509_field_valid_to">Platný do</string>
+    <string name="x509_field_public_key">Verejný kľúč</string>
+    <string name="x509_field_key_usage">Použitie kľúča</string>
+    <string name="x509_field_extended_key_usage">Rozšírené použitie kľúča</string>
+    <string name="x509_field_basic_constraints">Základné obmedzenia</string>
+    <string name="x509_field_serial">Sériové číslo</string>
+    <string name="x509_field_signature_algorithm">Algoritmus podpisu</string>
+    <string name="x509_field_version">Verzia</string>
+    <string name="x509_field_sha256">Odtlačok SHA-256</string>
+    <string name="x509_field_sha1">Odtlačok SHA-1</string>
+    <string name="x509_field_pin">Pin verejného kľúča (SHA-256)</string>
+    <string name="x509_field_subject_key_id">Identifikátor kľúča subjektu</string>
+    <string name="x509_field_authority_key_id">Identifikátor kľúča autority</string>
+    <string name="x509_copied_field">%1$s: %2$s</string>
+    <string name="x509_status_expired">Platnosť vypršala</string>
+    <string name="x509_status_not_yet">Zatiaľ neplatný</string>
+    <plurals name="x509_status_valid">
+        <item quantity="one">Platný, vyprší o %1$d deň</item>
+        <item quantity="few">Platný, vyprší o %1$d dni</item>
+        <item quantity="many">Platný, vyprší o %1$d dňa</item>
+        <item quantity="other">Platný, vyprší o %1$d dní</item>
+    </plurals>
+    <plurals name="x509_key_bits">
+        <item quantity="one">%1$s %2$d bit</item>
+        <item quantity="few">%1$s %2$d bity</item>
+        <item quantity="many">%1$s %2$d bitu</item>
+        <item quantity="other">%1$s %2$d bitov</item>
+    </plurals>
+    <string name="x509_san_binary">(binárne)</string>
+    <string name="x509_not_ca">Nie je CA</string>
+    <string name="x509_ca_unlimited">CA, dĺžka cesty bez obmedzenia</string>
+    <string name="x509_ca_path_length">CA, dĺžka cesty %1$d</string>
+</resources>

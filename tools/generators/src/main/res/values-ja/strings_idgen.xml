@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idgen_title">ID・トークン生成</string>
+    <string name="idgen_description">ULID、NanoID、Snowflake、KSUID、トークン</string>
+    <string name="idgen_keywords">ulid, nanoid, snowflake, ksuid, objectid, token, secret, api key, id, inspect, decode, 識別子, シークレット, API キー, 検査</string>
+    <string name="idgen_tab_inspect">検査</string>
+    <string name="idgen_field_id">ID</string>
+    <string name="idgen_type">種類</string>
+    <string name="idgen_kind_token">ランダムトークン</string>
+    <string name="idgen_alphabet">使用する文字</string>
+    <string name="idgen_alphabet_url">URL セーフ</string>
+    <string name="idgen_alphabet_alphanumeric">英数字</string>
+    <string name="idgen_hex">16 進数</string>
+    <string name="idgen_alphabet_numbers">数字</string>
+    <string name="idgen_alphabet_custom">カスタム</string>
+    <string name="idgen_custom_alphabet">使用する文字 (カスタム)</string>
+    <string name="idgen_error_alphabet">使用する文字には、異なる文字が 2 文字以上必要です。スペースと絵文字は数に含まれません。</string>
+    <string name="idgen_size">文字数</string>
+    <string name="idgen_epoch">エポック</string>
+    <string name="idgen_machine_id">マシン ID (0〜1023)</string>
+    <string name="idgen_error_machine">マシン ID は 0〜1023 の整数にしてください。</string>
+    <string name="idgen_bytes">バイト数</string>
+    <string name="idgen_encoding">エンコード形式</string>
+    <string name="idgen_prefix">プレフィックス (例: sk_live_)</string>
+    <plurals name="idgen_entropy">
+        <item quantity="other">エントロピーは %1$d ビットです。</item>
+    </plurals>
+    <plurals name="idgen_collision">
+        <item quantity="other">約 %1$s 個の ID を生成すると、衝突の確率が 1%% になります。</item>
+    </plurals>
+    <string name="idgen_million">%1$.1f × 100 万</string>
+    <string name="idgen_billion">%1$.1f × 10 億</string>
+    <string name="idgen_trillion">%1$.1f 兆</string>
+</resources>

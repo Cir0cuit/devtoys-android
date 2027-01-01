@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rot13_title">ROT13 / क्लासिक साइफ़र</string>
+    <string name="rot13_description">ROT13, Caesar, Vigenère, XOR और अन्य साइफ़र</string>
+    <string name="rot13_keywords">rot13, cipher, caesar, rot47, atbash, vigenere, xor, ctf, सीज़र, गुप्त कोड</string>
+    <string name="rot13_cipher">साइफ़र</string>
+    <string name="rot13_cipher_caesar">Caesar / ROT-N</string>
+    <string name="rot13_cipher_rot18">ROT18 (अक्षर + अंक)</string>
+    <string name="rot13_cipher_atbash">Atbash</string>
+    <string name="rot13_cipher_vigenere">Vigenère</string>
+    <string name="rot13_cipher_xor">XOR (दोहराई जाने वाली कुंजी)</string>
+    <string name="rot13_input_text">टेक्स्ट</string>
+    <string name="rot13_input_hex">डिक्रिप्ट करने के लिए hex</string>
+    <string name="rot13_shift">शिफ़्ट</string>
+    <string name="rot13_show_all_shifts">सभी शिफ़्ट दिखाएं</string>
+    <string name="rot13_key">कुंजी</string>
+    <string name="rot13_encrypt">एन्क्रिप्ट करें</string>
+    <string name="rot13_decrypt">डिक्रिप्ट करें</string>
+    <string name="rot13_error_key_letters">ऐसी कुंजी डालें जिसमें A-Z अक्षर हों।</string>
+    <string name="rot13_error_key_empty">XOR करने के लिए कुंजी डालें।</string>
+    <string name="rot13_output_encrypted_hex">एन्क्रिप्ट किया गया (hex)</string>
+    <string name="rot13_output_decrypted">डिक्रिप्ट किया गया</string>
+    <string name="rot13_output_result">नतीजा</string>
+    <string name="rot13_all_shifts">सभी शिफ़्ट, अंग्रेज़ी से सबसे मिलते-जुलते पहले</string>
+    <string name="rot13_shifts_shortened">पहले %1$,d कैरेक्टर। किसी पंक्ति को कॉपी करने पर पूरा टेक्स्ट कॉपी होता है।</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_palette_title">Generátor barevných palet</string>
+    <string name="color_palette_description">Tvorba ladících schémat z jedné barvy</string>
+    <string name="color_palette_keywords">barva, barvy, paleta, hex, rgb, schéma, tailwind, odstíny, obrázek</string>
+    <string name="color_palette_pick_image">Paleta z obrázku</string>
+    <string name="color_palette_hint">Klepnutím na vzorek zkopírujete barvu, podržením ji nastavíte jako základní.</string>
+    <string name="color_palette_use_as_base">Nastavit %1$s jako základní barvu</string>
+    <string name="color_palette_from_image">Z obrázku</string>
+    <string name="color_palette_complementary">Komplementární</string>
+    <string name="color_palette_analogous">Analogické</string>
+    <string name="color_palette_triadic">Triadické</string>
+    <string name="color_palette_monochromatic">Monochromatické</string>
+    <string name="color_palette_tints_and_shades">Světlejší a tmavší odstíny</string>
+    <string name="color_palette_export_as">Exportovat jako</string>
+    <string name="color_palette_share_scale">Sdílet škálu</string>
+    <string name="color_palette_scale">Škála</string>
+    <string name="color_palette_export_css">Proměnné CSS</string>
+    <string name="color_palette_export_tailwind">Konfigurace Tailwind</string>
+    <string name="color_palette_export_json">Designové tokeny (JSON)</string>
+</resources>

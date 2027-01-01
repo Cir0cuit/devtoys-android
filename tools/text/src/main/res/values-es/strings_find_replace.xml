@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_replace_title">Buscar y reemplazar</string>
+    <string name="find_replace_description">Reemplaza texto o coincidencias de una regex</string>
+    <string name="find_replace_keywords">find, replace, sustituir, regex, expresión regular, cambiar, sed</string>
+    <string name="find_replace_find">Buscar</string>
+    <string name="find_replace_with">Reemplazar con</string>
+    <string name="find_replace_with_syntax">Reemplazar con (%1$s)</string>
+    <string name="find_replace_whole_word">Palabra completa</string>
+    <string name="find_replace_multiline">^$ por línea</string>
+    <string name="find_replace_dot_all">. incluye saltos de línea</string>
+    <string name="find_replace_result">Resultado</string>
+    <plurals name="find_replace_count">
+        <item quantity="one">%1$d coincidencia reemplazada</item>
+        <item quantity="many">%1$d de coincidencias reemplazadas</item>
+        <item quantity="other">%1$d coincidencias reemplazadas</item>
+    </plurals>
+    <string name="find_replace_share_result">Compartir resultado</string>
+    <string name="find_replace_copy_result">Copiar resultado</string>
+    <string name="find_replace_error_pattern">Patrón no válido: %1$s. Escapa los caracteres especiales con \\ o desactiva Regex.</string>
+    <string name="find_replace_error_pattern_at">Patrón no válido: %1$s cerca de la posición %2$d. Escapa los caracteres especiales con \\ o desactiva Regex.</string>
+    <string name="find_replace_error_replacement">Reemplazo no válido: %1$s. Escribe un $ literal como %2$s y una \\ literal como %3$s.</string>
+    <string name="find_replace_error_group">Reemplazo no válido: %1$s. Usa un número de grupo que exista en el patrón.</string>
+</resources>

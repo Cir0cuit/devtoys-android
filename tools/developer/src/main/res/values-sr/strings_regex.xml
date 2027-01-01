@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="regex_title">Тестер регуларних израза</string>
+    <string name="regex_description">Тестирање, замена и подела текста регексом</string>
+    <string name="regex_keywords">regex, regexp, регекс, регуларни израз, тестирање, замена, подела, образац, подударање</string>
+    <string name="regex_pattern">Образац</string>
+    <string name="regex_engine_note">Java регекс механизам. Lookbehind и посесивни квантификатори се разликују од оних у JS-у и PCRE-у.</string>
+    <string name="regex_copy_as">Копирај као</string>
+    <string name="regex_sample_text">Текст за пробу</string>
+    <string name="regex_replacement">Замени са ($1, ${name}, \\$)</string>
+    <string name="regex_flag_ignore_case">Занемари величину слова</string>
+    <string name="regex_flag_multiline">Више редова</string>
+    <string name="regex_flag_dot_all">Тачка = сваки знак</string>
+    <string name="regex_flag_comments">Коментари</string>
+    <string name="regex_flag_literal">Дословно</string>
+    <string name="regex_flag_unix_lines">Unix редови</string>
+    <string name="regex_mode_match">Пронађи</string>
+    <string name="regex_mode_replace">Замени</string>
+    <string name="regex_mode_split">Подели</string>
+    <string name="regex_matches">Подударања</string>
+    <string name="regex_result">Резултат</string>
+    <string name="regex_parts">Делови</string>
+    <string name="regex_highlighted">Истакнуто</string>
+    <string name="regex_no_matches">Нема подударања</string>
+    <string name="regex_match_line">Подударање %1$d (%2$d–%3$d): %4$s</string>
+    <string name="regex_group_line">Група %1$s (%2$d–%3$d): %4$s</string>
+    <string name="regex_group_line_null">Група %1$s: null</string>
+    <plurals name="regex_matches_truncated">
+        <item quantity="one">… (скраћено после %1$d подударања)</item>
+        <item quantity="few">… (скраћено после %1$d подударања)</item>
+        <item quantity="other">… (скраћено после %1$d подударања)</item>
+    </plurals>
+    <plurals name="regex_parts_truncated">
+        <item quantity="one">… (скраћено после %1$d дела)</item>
+        <item quantity="few">… (скраћено после %1$d дела)</item>
+        <item quantity="other">… (скраћено после %1$d делова)</item>
+    </plurals>
+    <string name="regex_error">Грешка: %1$s</string>
+    <string name="regex_error_group">Грешка: %1$s. Користите $1 до $n за групе у обрасцу или \\$ за сам знак долара.</string>
+    <string name="regex_slow">Претрага још траје. Могуће је да образац изазива превише враћања уназад (backtracking); поједноставите угнежђена понављања као што је (a+)+.</string>
+    <plurals name="regex_too_many_running">
+        <item quantity="one">%1$d ранији образац се још извршава и није га могуће зауставити. Затворите апликацију на листи недавних апликација и поново је отворите.</item>
+        <item quantity="few">%1$d ранија обрасца се још извршавају и није их могуће зауставити. Затворите апликацију на листи недавних апликација и поново је отворите.</item>
+        <item quantity="other">%1$d ранијих образаца се још извршава и није их могуће зауставити. Затворите апликацију на листи недавних апликација и поново је отворите.</item>
+    </plurals>
+</resources>

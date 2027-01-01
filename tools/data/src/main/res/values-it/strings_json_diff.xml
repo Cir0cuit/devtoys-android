@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_diff_title">Diff JSON</string>
+    <string name="json_diff_description">Confronta due documenti JSON in base alla struttura</string>
+    <string name="json_diff_keywords">json, confronto, confrontare, differenze, compare</string>
+    <string name="json_diff_original">JSON originale</string>
+    <string name="json_diff_changed">JSON modificato</string>
+    <string name="json_diff_ignore_order">Ignora l\'ordine degli array</string>
+    <string name="json_diff_no_differences">Nessuna differenza</string>
+    <string name="json_diff_equal">I documenti sono uguali.</string>
+    <plurals name="json_diff_added">
+        <item quantity="one">%1$d aggiunto</item>
+        <item quantity="many">%1$d aggiunti</item>
+        <item quantity="other">%1$d aggiunti</item>
+    </plurals>
+    <plurals name="json_diff_removed">
+        <item quantity="one">%1$d rimosso</item>
+        <item quantity="many">%1$d rimossi</item>
+        <item quantity="other">%1$d rimossi</item>
+    </plurals>
+    <plurals name="json_diff_modified">
+        <item quantity="one">%1$d modificato</item>
+        <item quantity="many">%1$d modificati</item>
+        <item quantity="other">%1$d modificati</item>
+    </plurals>
+    <string name="json_diff_summary_two">%1$s, %2$s</string>
+    <string name="json_diff_summary_three">%1$s, %2$s, %3$s</string>
+    <string name="json_diff_about_original">JSON originale: %1$s</string>
+    <string name="json_diff_about_changed">JSON modificato: %1$s</string>
+    <string name="json_diff_error_original">JSON originale, riga %1$d, colonna %2$d: %3$s.</string>
+    <string name="json_diff_error_changed">JSON modificato, riga %1$d, colonna %2$d: %3$s.</string>
+</resources>

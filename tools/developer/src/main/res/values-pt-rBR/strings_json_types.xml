@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_types_title">JSON para tipos</string>
+    <string name="json_types_description">Gerar modelos tipados a partir de JSON</string>
+    <string name="json_types_keywords">json, types, kotlin, typescript, swift, go, java, python, csharp, dart, rust, classe, modelo</string>
+    <string name="json_types_language">Linguagem</string>
+    <string name="json_types_library">Biblioteca</string>
+    <string name="json_types_library_none">Nenhuma</string>
+    <string name="json_types_all_nullable">Tudo anulável</string>
+    <string name="json_types_mutable">Mutável</string>
+    <string name="json_types_camel_case">Chaves em camelCase</string>
+    <plurals name="json_types_error_depth">
+        <item quantity="one">O JSON tem níveis de aninhamento demais. Use menos de %1$d nível.</item>
+        <item quantity="many">O JSON tem níveis de aninhamento demais. Use menos de %1$d de níveis.</item>
+        <item quantity="other">O JSON tem níveis de aninhamento demais. Use menos de %1$d níveis.</item>
+    </plurals>
+    <string name="json_types_error_stack">O JSON tem níveis de aninhamento demais para ser convertido.</string>
+    <string name="json_types_error_invalid">JSON inválido: %1$s</string>
+    <string name="json_types_error_at">linha %1$d, coluna %2$d: %3$s.</string>
+    <string name="json_types_error_check">verifique colchetes, chaves, aspas e vírgulas.</string>
+    <string name="json_types_error_root">o nível superior deve ser um objeto ou um array.</string>
+    <string name="json_types_problem_end">fim inesperado do JSON</string>
+    <string name="json_types_problem_key">a chave de um campo deve ser uma string</string>
+    <string name="json_types_problem_colon">era esperado \':\' após a chave de um campo</string>
+    <string name="json_types_problem_comma">era esperado \',\' ou \'}\'</string>
+    <string name="json_types_problem_rest">texto inesperado após o fim do JSON</string>
+</resources>

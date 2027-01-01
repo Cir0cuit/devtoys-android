@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="csv_viewer_title">Prehliadač a prevodník CSV</string>
+    <string name="csv_viewer_description">Zobrazenie CSV alebo JSON v tabuľke a prevod</string>
+    <string name="csv_viewer_keywords">csv, tsv, tabuľka, table, viewer, html, markdown, json, sql, stĺpce, zobraziť</string>
+    <string name="csv_viewer_input">Vstup CSV, TSV alebo JSON</string>
+    <string name="csv_viewer_delimiter">Oddeľovač</string>
+    <string name="csv_viewer_delimiter_auto">Automaticky</string>
+    <string name="csv_viewer_delimiter_comma">Čiarka</string>
+    <string name="csv_viewer_delimiter_semicolon">Bodkočiarka</string>
+    <string name="csv_viewer_delimiter_tab">Tabulátor</string>
+    <string name="csv_viewer_delimiter_pipe">Zvislá čiara</string>
+    <string name="csv_viewer_delimiter_auto_comma">Auto: čiarka</string>
+    <string name="csv_viewer_delimiter_auto_semicolon">Auto: bodkočiarka</string>
+    <string name="csv_viewer_delimiter_auto_tab">Auto: tabulátor</string>
+    <string name="csv_viewer_delimiter_auto_pipe">Auto: zvislá čiara</string>
+    <string name="csv_viewer_delimiter_auto_other">Auto: %1$s</string>
+    <string name="csv_viewer_header">Hlavička</string>
+    <string name="csv_viewer_export_as">Exportovať ako</string>
+    <string name="csv_viewer_infer_types">Rozpoznať čísla, logické hodnoty a null</string>
+    <string name="csv_viewer_table_name">Názov tabuľky</string>
+    <string name="csv_viewer_empty_as_null">Prázdne ako NULL</string>
+    <string name="csv_viewer_save_file">Uložiť súbor %1$s</string>
+    <string name="csv_viewer_export_failed">Nepodarilo sa vytvoriť export %1$s.</string>
+    <plurals name="csv_viewer_data_rows">
+        <item quantity="one">%1$,d riadok údajov</item>
+        <item quantity="few">%1$,d riadky údajov</item>
+        <item quantity="many">%1$,d riadka údajov</item>
+        <item quantity="other">%1$,d riadkov údajov</item>
+    </plurals>
+    <plurals name="csv_viewer_columns">
+        <item quantity="one">%1$,d stĺpec</item>
+        <item quantity="few">%1$,d stĺpce</item>
+        <item quantity="many">%1$,d stĺpca</item>
+        <item quantity="other">%1$,d stĺpcov</item>
+    </plurals>
+    <string name="csv_viewer_size">%1$s, %2$s.</string>
+    <string name="csv_viewer_size_json">%1$s, %2$s, načítané ako JSON.</string>
+    <string name="csv_viewer_size_first_rows">%1$s, %2$s, zobrazených je prvých %3$,d riadkov.</string>
+    <string name="csv_viewer_size_first_rows_json">%1$s, %2$s, zobrazených je prvých %3$,d riadkov, načítané ako JSON.</string>
+    <string name="csv_viewer_size_first_columns">%1$s, %2$s, zobrazených je prvých %3$d stĺpcov.</string>
+    <string name="csv_viewer_size_first_columns_json">%1$s, %2$s, zobrazených je prvých %3$d stĺpcov, načítané ako JSON.</string>
+    <string name="csv_viewer_size_first_both">%1$s, %2$s, zobrazených je prvých %3$,d riadkov a %4$d stĺpcov.</string>
+    <string name="csv_viewer_size_first_both_json">%1$s, %2$s, zobrazených je prvých %3$,d riadkov a %4$d stĺpcov, načítané ako JSON.</string>
+    <string name="csv_viewer_tap_hint">Klepnutím na bunku zobrazíte celý jej obsah.</string>
+    <string name="csv_viewer_empty">Zadajte CSV alebo pole objektov JSON a zobrazí sa ako tabuľka.</string>
+    <string name="csv_viewer_column">Stĺpec %1$d</string>
+    <string name="csv_viewer_open_cell">Zobraziť celú bunku</string>
+    <string name="csv_viewer_cell_empty">(prázdne)</string>
+    <string name="csv_viewer_notice_unclosed_quote">Úvodzovky otvorené na riadku %1$d nie sú uzavreté, preto je všetko za nimi jedna bunka.</string>
+    <string name="csv_viewer_error_json">Vstup sa nepodarilo prečítať ako JSON. %1$s Použite pole objektov alebo text CSV.</string>
+    <string name="csv_viewer_error_too_many_cells">Tento JSON vyžaduje príliš veľkú tabuľku: %1$s a %2$s. Jeho objekty majú možno každý iné kľúče.</string>
+    <plurals name="csv_viewer_needed_rows">
+        <item quantity="one">%1$,d riadok</item>
+        <item quantity="few">%1$,d riadky</item>
+        <item quantity="many">%1$,d riadka</item>
+        <item quantity="other">%1$,d riadkov</item>
+    </plurals>
+    <plurals name="csv_viewer_needed_columns">
+        <item quantity="one">%1$,d stĺpec</item>
+        <item quantity="few">%1$,d stĺpce</item>
+        <item quantity="many">%1$,d stĺpca</item>
+        <item quantity="other">%1$,d stĺpcov</item>
+    </plurals>
+</resources>

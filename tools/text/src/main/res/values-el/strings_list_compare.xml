@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="list_compare_title">Σύγκριση λιστών</string>
+    <string name="list_compare_description">Εύρεση γραμμών και στις δύο λίστες ή μόνο στη μία</string>
+    <string name="list_compare_keywords">λίστα, compare, σύνολο, τομή, intersection, ένωση, union, διαφορά, difference, λείπει, γραμμές</string>
+    <string name="list_compare_list_a">Λίστα A</string>
+    <string name="list_compare_list_b">Λίστα B</string>
+    <string name="list_compare_result">Αποτέλεσμα</string>
+    <string name="list_compare_list_a_header">Λίστα A, ένα στοιχείο ανά γραμμή</string>
+    <string name="list_compare_list_b_header">Λίστα B, ένα στοιχείο ανά γραμμή</string>
+    <string name="list_compare_trim">Περικοπή κενών</string>
+    <string name="list_compare_skip_empty">Χωρίς κενές γραμμές</string>
+    <string name="list_compare_show">Εμφάνιση</string>
+    <string name="list_compare_set_both">Και στις δύο</string>
+    <string name="list_compare_set_only_a">Μόνο στην A</string>
+    <string name="list_compare_set_only_b">Μόνο στη B</string>
+    <string name="list_compare_set_union">Σε οποιαδήποτε (ένωση)</string>
+    <string name="list_compare_set_either_not_both">Στη μία, όχι και στις δύο</string>
+    <string name="list_compare_set_with_count">%1$s (%2$d)</string>
+    <plurals name="list_compare_items">
+        <item quantity="one">%1$d στοιχείο</item>
+        <item quantity="other">%1$d στοιχεία</item>
+    </plurals>
+</resources>

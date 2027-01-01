@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="data_json_input">JSON 입력</string>
+    <plurals name="data_indent_spaces">
+        <item quantity="other">%1$d칸</item>
+    </plurals>
+    <string name="data_minify">최소화</string>
+    <string name="data_error_parse">입력을 파싱할 수 없습니다. %1$s</string>
+    <string name="data_error_position">줄 %1$d, 열 %2$d: %3$s</string>
+    <string name="data_error_too_deep">문서의 중첩이 너무 깊습니다.</string>
+    <string name="data_error_out_of_memory">결과가 너무 커서 이 기기의 메모리로 처리할 수 없습니다.</string>
+</resources>

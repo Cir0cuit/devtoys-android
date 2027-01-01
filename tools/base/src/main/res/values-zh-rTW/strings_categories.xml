@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_converters">轉換工具</string>
+    <string name="category_encoders_decoders">編碼與解碼</string>
+    <string name="category_formatters">格式化工具</string>
+    <string name="category_generators">產生器</string>
+    <string name="category_cryptography">密碼學</string>
+    <string name="category_text">文字</string>
+    <string name="category_network_system">網路與系統</string>
+    <string name="category_graphics">圖形</string>
+</resources>

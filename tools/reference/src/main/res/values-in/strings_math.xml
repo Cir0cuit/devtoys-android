@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="math_title">Evaluator matematika</string>
+    <string name="math_description">Hitung ekspresi dengan hex, biner, dan bitwise</string>
+    <string name="math_keywords">math, calculator, kalkulator, expression, programmer, hex, binary, evaluate, hitung</string>
+    <string name="math_expression">Ekspresi</string>
+    <string name="math_help">Operator: %1$s (pangkat), %2$s. Fungsi: %3$s.</string>
+    <string name="math_decimal">Desimal</string>
+    <string name="math_hex">Hex</string>
+    <string name="math_binary">Biner</string>
+    <string name="math_octal">Oktal</string>
+    <string name="math_hex_64">Hex (64-bit)</string>
+    <string name="math_binary_64">Biner (64-bit)</string>
+    <string name="math_octal_64">Oktal (64-bit)</string>
+    <string name="math_error_too_long">Ekspresi terlalu panjang. Batasnya %1$d karakter.</string>
+    <string name="math_error_too_large">Ekspresi ini terlalu besar untuk dihitung. Gunakan bilangan yang lebih kecil.</string>
+    <string name="math_error_no_certain_digit">Setelah pembulatan, tidak ada digit yang pasti dalam hasil ini. Gunakan bilangan yang lebih kecil atau bilangan bulat.</string>
+    <string name="math_error_number_range">Ada bilangan yang terlalu besar atau terlalu kecil. Batasnya %1$s.</string>
+    <string name="math_error_divisor_near_zero">Setelah pembulatan, pembagi tidak dapat dibedakan dari nol. Ubah ke nilai yang lebih besar.</string>
+    <string name="math_error_division_by_zero">Pembagian dengan nol. Ubah pembagi ke nilai selain nol.</string>
+    <string name="math_error_ends_early">Ekspresi belum lengkap. Tambahkan bilangan atau tanda kurung tutup yang kurang.</string>
+    <string name="math_error_unexpected">“%1$s” tidak terduga di posisi %2$d. Periksa apakah ada operator atau tanda kurung yang kurang.</string>
+    <string name="math_error_unclosed">Ada “(” yang tidak ditutup. Tambahkan “)” yang kurang.</string>
+    <string name="math_error_unclosed_call">Pemanggilan %1$s( tidak ditutup. Tambahkan “)” yang kurang.</string>
+    <string name="math_error_unknown_name">Nama “%1$s” tidak dikenal. Gunakan pi, e, atau fungsi seperti sqrt(2).</string>
+    <string name="math_error_unknown_function">Fungsi “%1$s” tidak dikenal. Coba sqrt, ln, log, log2, sin, abs, round, min, atau max.</string>
+    <string name="math_error_invalid_radix">“%1$s” bukan bilangan basis %2$d yang valid.</string>
+    <string name="math_error_invalid_number">“%1$s” bukan bilangan yang valid.</string>
+    <string name="math_error_undefined">%1$s(%2$s) tidak terdefinisi. Periksa rentang argumennya.</string>
+    <string name="math_error_power">%1$s ^ %2$s tidak terdefinisi atau terlalu besar.</string>
+    <plurals name="math_error_arguments">
+        <item quantity="other">%1$s memerlukan %2$d argumen, bukan %3$d.</item>
+    </plurals>
+    <string name="math_operation_shift">geser bit</string>
+    <string name="math_error_shift_amount">Pergeseran bit lebih dari 4096 tidak didukung.</string>
+    <string name="math_error_operand_size">“%1$s” mendukung bilangan hingga sekitar 4000 bit. Gunakan operand yang lebih kecil.</string>
+    <string name="math_error_not_whole">“%1$s” memerlukan bilangan bulat, tetapi menerima %2$s. Bungkus dengan round().</string>
+    <string name="math_error_needs_more_digits">“%1$s” memerlukan lebih banyak digit daripada yang pasti di sini. Gunakan bilangan yang lebih kecil atau bilangan bulat.</string>
+    <plurals name="math_error_uncertain_digits">
+        <item quantity="other">“%1$s” memerlukan semua digit, tetapi hanya %2$d digit dari %3$s yang pasti. Gunakan bilangan yang lebih kecil atau bilangan bulat.</item>
+    </plurals>
+</resources>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="csv_viewer_title">CSV-katselin ja -muunnin</string>
+    <string name="csv_viewer_description">Näytä CSV tai JSON taulukkona ja muunna se</string>
+    <string name="csv_viewer_keywords">csv, tsv, taulukko, katselu, html, markdown, json, sql, sarake, excel</string>
+    <string name="csv_viewer_input">CSV-, TSV- tai JSON-syöte</string>
+    <string name="csv_viewer_delimiter">Erotin</string>
+    <string name="csv_viewer_delimiter_auto">Automaattinen</string>
+    <string name="csv_viewer_delimiter_comma">Pilkku</string>
+    <string name="csv_viewer_delimiter_semicolon">Puolipiste</string>
+    <string name="csv_viewer_delimiter_tab">Sarkain</string>
+    <string name="csv_viewer_delimiter_pipe">Pystyviiva</string>
+    <string name="csv_viewer_delimiter_auto_comma">Autom.: pilkku</string>
+    <string name="csv_viewer_delimiter_auto_semicolon">Autom.: puolipiste</string>
+    <string name="csv_viewer_delimiter_auto_tab">Autom.: sarkain</string>
+    <string name="csv_viewer_delimiter_auto_pipe">Autom.: pystyviiva</string>
+    <string name="csv_viewer_delimiter_auto_other">Autom.: %1$s</string>
+    <string name="csv_viewer_header">Otsikkorivi</string>
+    <string name="csv_viewer_export_as">Vie muodossa</string>
+    <string name="csv_viewer_infer_types">Tunnista luvut, totuusarvot ja null</string>
+    <string name="csv_viewer_table_name">Taulun nimi</string>
+    <string name="csv_viewer_empty_as_null">Tyhjä on NULL</string>
+    <string name="csv_viewer_save_file">Tallenna tiedosto muodossa %1$s</string>
+    <string name="csv_viewer_export_failed">Vienti ei onnistunut muodossa %1$s.</string>
+    <plurals name="csv_viewer_data_rows">
+        <item quantity="one">%1$,d datarivi</item>
+        <item quantity="other">%1$,d datariviä</item>
+    </plurals>
+    <plurals name="csv_viewer_columns">
+        <item quantity="one">%1$,d sarake</item>
+        <item quantity="other">%1$,d saraketta</item>
+    </plurals>
+    <string name="csv_viewer_size">%1$s, %2$s.</string>
+    <string name="csv_viewer_size_json">%1$s, %2$s, luettu JSONina.</string>
+    <string name="csv_viewer_size_first_rows">%1$s, %2$s, näytetään %3$,d ensimmäistä riviä.</string>
+    <string name="csv_viewer_size_first_rows_json">%1$s, %2$s, näytetään %3$,d ensimmäistä riviä, luettu JSONina.</string>
+    <string name="csv_viewer_size_first_columns">%1$s, %2$s, näytetään %3$d ensimmäistä saraketta.</string>
+    <string name="csv_viewer_size_first_columns_json">%1$s, %2$s, näytetään %3$d ensimmäistä saraketta, luettu JSONina.</string>
+    <string name="csv_viewer_size_first_both">%1$s, %2$s, näytetään %3$,d ensimmäistä riviä ja %4$d ensimmäistä saraketta.</string>
+    <string name="csv_viewer_size_first_both_json">%1$s, %2$s, näytetään %3$,d ensimmäistä riviä ja %4$d ensimmäistä saraketta, luettu JSONina.</string>
+    <string name="csv_viewer_tap_hint">Näytä solun koko sisältö napauttamalla sitä.</string>
+    <string name="csv_viewer_empty">Anna CSV-tekstiä tai objekteja sisältävä JSON-taulukko, niin näet sen taulukkona.</string>
+    <string name="csv_viewer_column">Sarake %1$d</string>
+    <string name="csv_viewer_open_cell">Näytä koko solu</string>
+    <string name="csv_viewer_cell_empty">(tyhjä)</string>
+    <string name="csv_viewer_notice_unclosed_quote">Rivillä %1$d alkavalta lainaukselta puuttuu loppumerkki, joten kaikki sen jälkeen on samaa solua.</string>
+    <string name="csv_viewer_error_json">Syötettä ei voitu lukea JSONina. %1$s Käytä objekteja sisältävää JSON-taulukkoa tai CSV-tekstiä.</string>
+    <string name="csv_viewer_error_too_many_cells">Tämä JSON vaatisi liian suuren taulukon: %1$s ja %2$s. Sen objekteissa voi olla keskenään eri avaimet.</string>
+    <plurals name="csv_viewer_needed_rows">
+        <item quantity="one">%1$,d rivi</item>
+        <item quantity="other">%1$,d riviä</item>
+    </plurals>
+    <plurals name="csv_viewer_needed_columns">
+        <item quantity="one">%1$,d sarake</item>
+        <item quantity="other">%1$,d saraketta</item>
+    </plurals>
+</resources>

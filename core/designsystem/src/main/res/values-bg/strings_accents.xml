@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accent_dynamic">Динамичен</string>
+    <string name="accent_blue">Синьо</string>
+    <string name="accent_violet">Виолетово</string>
+    <string name="accent_green">Зелено</string>
+    <string name="accent_orange">Оранжево</string>
+    <string name="accent_red">Червено</string>
+    <string name="accent_yellow">Жълто</string>
+    <string name="accent_teal">Синьо-зелено</string>
+    <string name="accent_pink">Розово</string>
+    <string name="accent_cyan">Циан</string>
+    <string name="accent_indigo">Индиго</string>
+</resources>

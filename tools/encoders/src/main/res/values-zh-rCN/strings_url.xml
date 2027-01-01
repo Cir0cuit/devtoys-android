@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="url_title">URL 编码 / 解码</string>
+    <string name="url_description">百分号编码、解码和解析 URL</string>
+    <string name="url_keywords">utm, urlencode, 网址, 链接, 解析, 查询参数, 百分号编码</string>
+    <string name="url_mode_parse">解析</string>
+    <string name="url_mode_component">组件</string>
+    <string name="url_mode_full">完整 URL</string>
+    <string name="url_mode_form">表单</string>
+    <string name="url_decode_repeatedly">重复解码</string>
+    <string name="url_warning_lone_percent">部分“%”后面没有两位十六进制数字，已保持原样。</string>
+    <string name="url_warning_invalid_utf8">百分号编码不是有效的 UTF-8，无效字节显示为 �。</string>
+    <string name="url_parse_input">要解析的 URL</string>
+    <string name="url_part_scheme">协议</string>
+    <string name="url_part_user_info">用户信息</string>
+    <string name="url_part_host">主机</string>
+    <string name="url_part_port">端口</string>
+    <string name="url_part_path">路径</string>
+    <string name="url_part_fragment">片段</string>
+    <string name="url_query_parameters">查询参数</string>
+    <string name="url_without_tracking">移除跟踪参数后的 URL</string>
+</resources>

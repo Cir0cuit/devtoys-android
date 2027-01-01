@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accent_dynamic">動態</string>
+    <string name="accent_blue">藍色</string>
+    <string name="accent_violet">紫羅蘭色</string>
+    <string name="accent_green">綠色</string>
+    <string name="accent_orange">橘色</string>
+    <string name="accent_red">紅色</string>
+    <string name="accent_yellow">黃色</string>
+    <string name="accent_teal">藍綠色</string>
+    <string name="accent_pink">粉紅色</string>
+    <string name="accent_cyan">青色</string>
+    <string name="accent_indigo">靛藍色</string>
+</resources>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="uuid_title">UUID генератор</string>
+    <string name="uuid_description">Генериране и декодиране на UUID v1–v7</string>
+    <string name="uuid_keywords">uuid, guid, generate, v7, v5, decode, идентификатор, генериране, декодиране</string>
+    <string name="uuid_version">Версия</string>
+    <string name="uuid_version_v4">v4, случаен</string>
+    <string name="uuid_version_v7">v7, подреден по време</string>
+    <string name="uuid_version_v1">v1, време + възел</string>
+    <string name="uuid_version_v5">v5, име, SHA-1</string>
+    <string name="uuid_version_v3">v3, име, MD5</string>
+    <string name="uuid_version_nil">Nil</string>
+    <string name="uuid_version_max">Max</string>
+    <string name="uuid_namespace">Пространство от имена</string>
+    <string name="uuid_namespace_custom">Собствено</string>
+    <string name="uuid_namespace_uuid">UUID на пространството от имена</string>
+    <string name="uuid_name">Име</string>
+    <string name="uuid_namespace_missing">Въведете UUID на пространството от имена.</string>
+    <string name="uuid_error_namespace">Собственото пространство от имена не е валиден UUID. Въведете 32 шестнадесетични цифри, със или без дефиси.</string>
+    <string name="uuid_format">Формат</string>
+    <string name="uuid_format_plain">Обикновен</string>
+    <string name="uuid_format_braces">Със скоби</string>
+    <string name="uuid_uppercase">Главни букви</string>
+    <string name="uuid_hyphens">Дефиси</string>
+    <string name="uuid_json_array">JSON масив</string>
+    <plurals name="uuid_count">
+        <item quantity="one">%1$d UUID</item>
+        <item quantity="other">%1$d UUID</item>
+    </plurals>
+</resources>

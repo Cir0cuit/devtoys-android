@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_json_description">Konverter mellom XML og JSON</string>
+    <string name="xml_json_keywords">xml, json, konvertere, omforme, converter, soap, rss</string>
+    <string name="xml_json_to_json">XML til JSON</string>
+    <string name="xml_json_to_xml">JSON til XML</string>
+    <string name="xml_json_root_element">Rotelement (valgfritt)</string>
+    <string name="xml_json_root_element_hint">Tomt felt bruker den eneste nøkkelen på øverste nivå</string>
+    <string name="xml_json_error_convert">Kunne ikke konvertere JSON-dataene.</string>
+    <string name="xml_json_error_one_key">JSON-dataene må ha nøyaktig én nøkkel på øverste nivå som gir rotelementet navn. Skriv inn et navn på rotelementet for å pakke dem inn.</string>
+    <string name="xml_json_error_root_array">«%1$s» inneholder en array, og det ville gitt flere rotelementer. Skriv inn et navn på rotelementet for å pakke den inn.</string>
+    <string name="xml_json_error_attribute_name">«%1$s» er ikke et gyldig navn på et XML-attributt. Gi nøkkelen et nytt navn.</string>
+    <string name="xml_json_error_element_name">«%1$s» er ikke et gyldig navn på et XML-element. Gi nøkkelen et navn som begynner med en bokstav eller understrek og ikke har mellomrom.</string>
+</resources>

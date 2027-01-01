@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="csv_viewer_title">Penampil &amp; konverter CSV</string>
+    <string name="csv_viewer_description">Lihat CSV atau JSON sebagai tabel dan konversi</string>
+    <string name="csv_viewer_keywords">tsv, table, tabel, viewer, converter, html, markdown, json, sql, spreadsheet</string>
+    <string name="csv_viewer_input">Input CSV, TSV, atau JSON</string>
+    <string name="csv_viewer_delimiter">Pemisah</string>
+    <string name="csv_viewer_delimiter_auto">Otomatis</string>
+    <string name="csv_viewer_delimiter_comma">Koma</string>
+    <string name="csv_viewer_delimiter_semicolon">Titik koma</string>
+    <string name="csv_viewer_delimiter_tab">Tab</string>
+    <string name="csv_viewer_delimiter_pipe">Pipe</string>
+    <string name="csv_viewer_delimiter_auto_comma">Otomatis: koma</string>
+    <string name="csv_viewer_delimiter_auto_semicolon">Otomatis: titik koma</string>
+    <string name="csv_viewer_delimiter_auto_tab">Otomatis: tab</string>
+    <string name="csv_viewer_delimiter_auto_pipe">Otomatis: pipe</string>
+    <string name="csv_viewer_delimiter_auto_other">Otomatis: %1$s</string>
+    <string name="csv_viewer_header">Header</string>
+    <string name="csv_viewer_export_as">Ekspor sebagai</string>
+    <string name="csv_viewer_infer_types">Deteksi bilangan, boolean, dan null</string>
+    <string name="csv_viewer_table_name">Nama tabel</string>
+    <string name="csv_viewer_empty_as_null">Kosong jadi NULL</string>
+    <string name="csv_viewer_save_file">Simpan file %1$s</string>
+    <string name="csv_viewer_export_failed">Tidak dapat membuat ekspor %1$s.</string>
+    <plurals name="csv_viewer_data_rows">
+        <item quantity="other">%1$,d baris data</item>
+    </plurals>
+    <plurals name="csv_viewer_columns">
+        <item quantity="other">%1$,d kolom</item>
+    </plurals>
+    <string name="csv_viewer_size">%1$s, %2$s.</string>
+    <string name="csv_viewer_size_json">%1$s, %2$s, dibaca sebagai JSON.</string>
+    <string name="csv_viewer_size_first_rows">%1$s, %2$s, menampilkan %3$,d baris pertama.</string>
+    <string name="csv_viewer_size_first_rows_json">%1$s, %2$s, menampilkan %3$,d baris pertama, dibaca sebagai JSON.</string>
+    <string name="csv_viewer_size_first_columns">%1$s, %2$s, menampilkan %3$d kolom pertama.</string>
+    <string name="csv_viewer_size_first_columns_json">%1$s, %2$s, menampilkan %3$d kolom pertama, dibaca sebagai JSON.</string>
+    <string name="csv_viewer_size_first_both">%1$s, %2$s, menampilkan %3$,d baris dan %4$d kolom pertama.</string>
+    <string name="csv_viewer_size_first_both_json">%1$s, %2$s, menampilkan %3$,d baris dan %4$d kolom pertama, dibaca sebagai JSON.</string>
+    <string name="csv_viewer_tap_hint">Ketuk sel untuk melihat seluruh isinya.</string>
+    <string name="csv_viewer_empty">Masukkan CSV atau array objek JSON untuk melihatnya sebagai tabel.</string>
+    <string name="csv_viewer_column">Kolom %1$d</string>
+    <string name="csv_viewer_open_cell">Tampilkan seluruh isi sel</string>
+    <string name="csv_viewer_cell_empty">(kosong)</string>
+    <string name="csv_viewer_notice_unclosed_quote">Tanda kutip yang dibuka di baris %1$d tidak pernah ditutup, jadi semua teks setelahnya menjadi satu sel.</string>
+    <string name="csv_viewer_error_json">Tidak dapat membaca input sebagai JSON. %1$s Gunakan array objek atau teks CSV.</string>
+    <string name="csv_viewer_error_too_many_cells">JSON ini membutuhkan tabel dengan %1$s dan %2$s, dan ukuran itu terlalu besar. Mungkin setiap objeknya memakai key yang berbeda.</string>
+    <plurals name="csv_viewer_needed_rows">
+        <item quantity="other">%1$,d baris</item>
+    </plurals>
+    <plurals name="csv_viewer_needed_columns">
+        <item quantity="other">%1$,d kolom</item>
+    </plurals>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ip_label_class">Kelas</string>
+    <string name="ip_label_type">Jenis alamat</string>
+    <string name="ip_class_d">D (multicast)</string>
+    <string name="ip_class_e">E (dicadangkan)</string>
+    <string name="ip_type_this_network">Jaringan “ini”</string>
+    <string name="ip_type_private">Privat (RFC 1918)</string>
+    <string name="ip_type_cgnat">Ruang alamat bersama, CGNAT (RFC 6598)</string>
+    <string name="ip_type_loopback">Loopback</string>
+    <string name="ip_type_link_local">Link-local</string>
+    <string name="ip_type_ietf">Alokasi protokol IETF</string>
+    <string name="ip_type_documentation">Dokumentasi</string>
+    <string name="ip_type_test_net_1">Dokumentasi (TEST-NET-1)</string>
+    <string name="ip_type_test_net_2">Dokumentasi (TEST-NET-2)</string>
+    <string name="ip_type_test_net_3">Dokumentasi (TEST-NET-3)</string>
+    <string name="ip_type_6to4_relay">Anycast relay 6to4, usang (RFC 7526)</string>
+    <string name="ip_type_benchmarking">Benchmarking (RFC 2544)</string>
+    <string name="ip_type_multicast">Multicast</string>
+    <string name="ip_type_limited_broadcast">Broadcast terbatas</string>
+    <string name="ip_type_reserved">Dicadangkan</string>
+    <string name="ip_type_unspecified">Tidak ditentukan</string>
+    <string name="ip_type_ipv4_mapped">IPv4-mapped</string>
+    <string name="ip_type_nat64_local">NAT64 untuk penggunaan lokal (RFC 8215)</string>
+    <string name="ip_type_discard">Khusus untuk dibuang (RFC 6666)</string>
+    <string name="ip_type_ula">Unique local (ULA)</string>
+    <string name="ip_type_global_unicast">Global unicast</string>
+    <string name="ip_type_public">Publik</string>
+</resources>

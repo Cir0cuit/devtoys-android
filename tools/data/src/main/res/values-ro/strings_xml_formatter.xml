@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_formatter_title">Formatare XML</string>
+    <string name="xml_formatter_description">Formatează, minifică și interoghează XML cu XPath</string>
+    <string name="xml_formatter_keywords">xml, format, formatter, minificare, minify, xpath, interogare, indentare</string>
+    <string name="xml_formatter_input">Intrare XML</string>
+    <string name="xml_formatter_xpath">Interogare XPath (opțional)</string>
+    <string name="xml_formatter_xpath_hint">Folosește d: pentru namespace-ul implicit</string>
+    <string name="xml_formatter_formatted">XML formatat</string>
+    <string name="xml_formatter_minified">XML minificat</string>
+    <string name="xml_formatter_xpath_result">Rezultat</string>
+    <string name="xml_formatter_no_matches">Nicio potrivire</string>
+    <plurals name="xml_formatter_matches">
+        <item quantity="one">%1$d potrivire</item>
+        <item quantity="few">%1$d potriviri</item>
+        <item quantity="other">%1$d de potriviri</item>
+    </plurals>
+    <plurals name="xml_formatter_matches_limited">
+        <item quantity="one">%1$d potrivire, afișate primele %2$d</item>
+        <item quantity="few">%1$d potriviri, afișate primele %2$d</item>
+        <item quantity="other">%1$d de potriviri, afișate primele %2$d</item>
+    </plurals>
+    <string name="xml_formatter_error_dtd">Subseturile interne DTD nu sunt acceptate</string>
+    <string name="xml_formatter_error_end_tag">se aștepta %1$s, dar s-a găsit %2$s</string>
+    <string name="xml_formatter_error_query">Interogarea nu a putut fi executată. %1$s</string>
+    <string name="xml_formatter_error_xpath">Expresia XPath nu este validă. Verifică sintaxa, de exemplu %1$s.</string>
+    <string name="xml_formatter_error_xpath_reason">Expresia XPath nu este validă. %1$s. Verifică sintaxa, de exemplu %2$s.</string>
+</resources>

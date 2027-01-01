@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_formatter_title">XML форматер</string>
+    <string name="xml_formatter_description">Форматирање, минификовање и XPath упити за XML</string>
+    <string name="xml_formatter_keywords">xpath, format, minify, форматирање, минификовање, упит, улепшавање</string>
+    <string name="xml_formatter_input">XML улаз</string>
+    <string name="xml_formatter_xpath">XPath упит (опционо)</string>
+    <string name="xml_formatter_xpath_hint">За подразумевани именски простор користите d:</string>
+    <string name="xml_formatter_formatted">Форматиран XML</string>
+    <string name="xml_formatter_minified">Минификован XML</string>
+    <string name="xml_formatter_xpath_result">Резултат</string>
+    <string name="xml_formatter_no_matches">Нема подударања</string>
+    <plurals name="xml_formatter_matches">
+        <item quantity="one">%1$d подударање</item>
+        <item quantity="few">%1$d подударања</item>
+        <item quantity="other">%1$d подударања</item>
+    </plurals>
+    <plurals name="xml_formatter_matches_limited">
+        <item quantity="one">%1$d подударање, приказано је првих %2$d</item>
+        <item quantity="few">%1$d подударања, приказано је првих %2$d</item>
+        <item quantity="other">%1$d подударања, приказано је првих %2$d</item>
+    </plurals>
+    <string name="xml_formatter_error_dtd">Интерни DTD подскупови нису подржани</string>
+    <string name="xml_formatter_error_end_tag">очекивано је %1$s, а пронађено је %2$s</string>
+    <string name="xml_formatter_error_query">Није могуће извршити упит. %1$s</string>
+    <string name="xml_formatter_error_xpath">Неисправан XPath израз. Проверите синтаксу, на пример %1$s.</string>
+    <string name="xml_formatter_error_xpath_reason">Неисправан XPath израз. %1$s. Проверите синтаксу, на пример %2$s.</string>
+</resources>

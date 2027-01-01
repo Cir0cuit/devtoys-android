@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="semver_title">Поређење Semver верзија</string>
+    <string name="semver_description">Поређење, сортирање и провера опсега верзија</string>
+    <string name="semver_keywords">npm, cargo, caret, tilde, верзија, упоређивање, сортирање, опсег, зависност, семантичко верзионисање</string>
+    <string name="semver_mode_compare">Упореди</string>
+    <string name="semver_mode_sort">Сортирај</string>
+    <string name="semver_mode_range">Опсег</string>
+    <string name="semver_version_a">Верзија A</string>
+    <string name="semver_version_b">Верзија B</string>
+    <string name="semver_error_a">Верзија A није SemVer. Користите MAJOR.MINOR.PATCH, на пример 1.2.3 или 1.2.3-rc.1.</string>
+    <string name="semver_error_b">Верзија B није SemVer. Користите MAJOR.MINOR.PATCH, на пример 1.2.3 или 1.2.3-rc.1.</string>
+    <string name="semver_result">Резултат</string>
+    <string name="semver_decided_by">Одлучује</string>
+    <string name="semver_why_major">Major %1$s</string>
+    <string name="semver_why_minor">Minor %1$s</string>
+    <string name="semver_why_patch">Patch %1$s</string>
+    <string name="semver_why_pre_release">Предиздање долази пре свог издања</string>
+    <string name="semver_why_longer">Када су заједнички идентификатори једнаки, предност има дуже предиздање</string>
+    <string name="semver_why_identifier">Идентификатор предиздања %1$d: %2$s</string>
+    <string name="semver_why_identifier_mixed">Идентификатор предиздања %1$d: %2$s (бројеви долазе пре текста)</string>
+    <string name="semver_why_build">Исти приоритет; метаподаци билда се занемарују</string>
+    <string name="semver_why_identical">Идентичне верзије</string>
+    <string name="semver_list">Верзије, једна по реду</string>
+    <string name="semver_ascending">Растуће</string>
+    <string name="semver_descending">Опадајуће</string>
+    <string name="semver_sorted">Сортирано</string>
+    <plurals name="semver_skipped">
+        <item quantity="one">Прескочен је %1$d ред који није SemVer: %2$s</item>
+        <item quantity="few">Прескочена су %1$d реда који нису SemVer: %2$s</item>
+        <item quantity="other">Прескочено је %1$d редова који нису SemVer: %2$s</item>
+    </plurals>
+    <string name="semver_range">Опсег, нпр. ^1.2.3 || &gt;=2.0 &lt;3</string>
+    <string name="semver_requirement">Захтев, нпр. &gt;=1.2, &lt;1.5</string>
+    <string name="semver_range_means">Опсег значи</string>
+    <string name="semver_highest">Највиша одговарајућа</string>
+    <string name="semver_none">Нема</string>
+    <plurals name="semver_shown">
+        <item quantity="one">Приказано је првих %1$d од %2$d верзије. Највиша одговарајућа се тражи међу свима.</item>
+        <item quantity="few">Приказано је првих %1$d од %2$d верзије. Највиша одговарајућа се тражи међу свима.</item>
+        <item quantity="other">Приказано је првих %1$d од %2$d верзија. Највиша одговарајућа се тражи међу свима.</item>
+    </plurals>
+    <string name="semver_satisfies">Задовољава</string>
+    <string name="semver_fails">Не задовољава %1$s</string>
+    <string name="semver_fails_range">Не задовољава опсег</string>
+    <string name="semver_fails_pre_release">Предиздање је искључено: опсег не наводи ниједно предиздање верзије %1$s</string>
+    <string name="semver_invalid">Није SemVer. Користите MAJOR.MINOR.PATCH.</string>
+    <string name="semver_error_version">Није могуће прочитати „%1$s“ као верзију.</string>
+    <string name="semver_error_number">Број %1$s је превелик.</string>
+    <string name="semver_error_range">Није могуће прочитати овај опсег.</string>
+    <string name="semver_range_forms">Користите облике као што су ^1.2.3, ~1.2, 1.x или &gt;=1.0 &lt;2.0.</string>
+</resources>

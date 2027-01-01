@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_tools">Strumenti</string>
+    <string name="tab_favorites">Preferiti</string>
+    <string name="tab_settings">Impostazioni</string>
+    <string name="tools_search">Cerca tra %1$d strumenti</string>
+    <string name="tools_search_clear">Cancella ricerca</string>
+    <string name="tools_search_empty">Nessuno strumento corrisponde a “%1$s”. Prova una parola più corta.</string>
+    <string name="tools_recent">Recenti</string>
+    <string name="tools_favorite">Preferito</string>
+    <string name="favorites_empty">Ancora nessun preferito</string>
+    <string name="favorites_empty_note">Apri uno strumento e tocca la stella oppure tienilo premuto nell\'elenco.</string>
+    <string name="share_no_tool">Nessuno strumento può aprire questo contenuto</string>
+    <string name="share_open_failed">Impossibile aprire il file: %1$s</string>
+    <string name="share_open_image">Apri l\'immagine con</string>
+    <string name="share_open_text">Apri il testo con</string>
+    <string name="share_open_file">Apri %1$s con</string>
+    <string name="settings_language">Lingua</string>
+    <string name="settings_language_system">Predefinita di sistema</string>
+    <string name="settings_appearance">Aspetto</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_theme_system">Sistema</string>
+    <string name="settings_theme_light">Chiaro</string>
+    <string name="settings_theme_dark">Scuro</string>
+    <string name="settings_accent">Colore d\'accento</string>
+    <string name="settings_amoled">Nero AMOLED</string>
+    <string name="settings_amoled_note">Sfondo nero puro nel tema scuro</string>
+    <string name="settings_amoled_unavailable">Disponibile con il tema scuro</string>
+    <string name="settings_display">Schermo</string>
+    <string name="settings_hide_status_bar">Nascondi la barra di stato</string>
+    <string name="settings_accessibility">Accessibilità</string>
+    <string name="settings_high_contrast">Contrasto elevato</string>
+    <string name="settings_high_contrast_note">Testo e contorni più contrastati</string>
+    <string name="settings_about">Informazioni</string>
+    <string name="settings_report">Segnala un bug o richiedi una funzionalità</string>
+    <string name="settings_source">Codice sorgente</string>
+    <string name="settings_libraries">Licenze open source</string>
+    <string name="settings_license">Licenza (Apache 2.0)</string>
+    <string name="settings_privacy">Informativa sulla privacy</string>
+    <string name="settings_version">Versione %1$s</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="basen_description">Kodiranje u Base32, Base58, Base85 ili Base36</string>
+    <string name="basen_keywords">base32, base58, base85, ascii85, z85, base36, totp, bitcoin, kodiraj, dekodiraj, encode, decode</string>
+    <string name="basen_encoding">Kodiranje</string>
+    <string name="basen_error_base32_character">„%1$s” nije Base32 znak. Upotrijebite A-Z i 2-7.</string>
+    <string name="basen_error_base32hex_character">„%1$s” nije Base32 znak. Upotrijebite 0-9 i A-V.</string>
+    <string name="basen_error_base32_length">Duljina ovog Base32 teksta nije ispravna. Provjerite je li kopiran u cijelosti.</string>
+    <string name="basen_error_too_long">%1$s je namijenjen kratkim podacima, kao što su ključevi i hashevi. Unesite najviše 16 KB.</string>
+    <string name="basen_error_alphabet">„%1$s” nije u %2$s abecedi.</string>
+    <string name="basen_error_z85_bytes">Za Z85 broj bajtova mora biti višekratnik broja 4. Broj bajtova u ovom unosu: %1$d. Za bilo koju duljinu upotrijebite Ascii85.</string>
+    <string name="basen_error_z85_length">Broj znakova Z85 teksta mora biti višekratnik broja 5. Provjerite je li kopiran u cijelosti.</string>
+    <string name="basen_error_ascii85_length">Ovaj Ascii85 ima jedan znak previše ili premalo. Provjerite je li kopiran u cijelosti.</string>
+    <string name="basen_error_base85_character">„%1$s” nije valjan %2$s znak.</string>
+    <string name="basen_error_base85_range">Ova %1$s grupa je izvan raspona. Provjerite unos.</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crypto_encoding_text">Text</string>
+    <string name="crypto_show_named">Visa ”%1$s”</string>
+    <string name="crypto_hide_named">Dölj ”%1$s”</string>
+    <string name="crypto_matches">Stämmer</string>
+    <string name="crypto_error_input_hex">Indata är inte giltig hex. Använd par av 0-9 och a-f.</string>
+    <string name="crypto_error_key_hex">Nyckeln är inte giltig hex. Använd par av 0-9 och a-f.</string>
+    <string name="crypto_error_message_hex">Meddelandet är inte giltig hex. Använd par av 0-9 och a-f.</string>
+    <string name="crypto_error_input_base64">Indata är inte giltig Base64. Kontrollera om tecken saknas eller är för många.</string>
+    <string name="crypto_error_key_base64">Nyckeln är inte giltig Base64. Kontrollera om tecken saknas eller är för många.</string>
+    <string name="crypto_error_message_base64">Meddelandet är inte giltig Base64. Kontrollera om tecken saknas eller är för många.</string>
+</resources>

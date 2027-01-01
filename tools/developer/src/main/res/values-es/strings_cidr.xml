@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cidr_title">Calculadora CIDR</string>
+    <string name="cidr_description">Calcula el rango de direcciones de una subred</string>
+    <string name="cidr_keywords">ip, subred, subnet, red, máscara de red, netmask, vlsm, dividir, rango, agregar, combinar, wildcard</string>
+    <string name="cidr_mode_subnet">Subred</string>
+    <string name="cidr_mode_split">Dividir</string>
+    <string name="cidr_mode_range">Rango</string>
+    <string name="cidr_mode_merge">Combinar</string>
+    <string name="cidr_input">Dirección y prefijo o máscara de red</string>
+    <string name="cidr_network">Red</string>
+    <string name="cidr_netmask">Máscara de red</string>
+    <string name="cidr_wildcard">Máscara wildcard</string>
+    <string name="cidr_netmask_hex">Máscara de red en hex</string>
+    <string name="cidr_netmask_binary">Máscara de red en binario</string>
+    <string name="cidr_broadcast">Broadcast</string>
+    <string name="cidr_no_broadcast_link">Ninguno (enlace punto a punto)</string>
+    <string name="cidr_no_broadcast_host">Ninguno (un solo host)</string>
+    <string name="cidr_first_host">Primer host</string>
+    <string name="cidr_last_host">Último host</string>
+    <string name="cidr_usable_hosts">Hosts utilizables</string>
+    <string name="cidr_first_address">Primera dirección</string>
+    <string name="cidr_last_address">Última dirección</string>
+    <string name="cidr_total_addresses">Total de direcciones</string>
+    <string name="cidr_subnets_64">Subredes /64</string>
+    <string name="cidr_reverse_zone">Zona DNS inversa</string>
+    <string name="cidr_all_addresses">Todas las direcciones</string>
+    <string name="cidr_tests">Direcciones para comprobar, una por línea</string>
+    <string name="cidr_membership">Pertenencia</string>
+    <string name="cidr_member_in">%1$s: en %2$s</string>
+    <string name="cidr_member_none">%1$s: no está en ningún rango</string>
+    <string name="cidr_member_invalid">%1$s: no es una dirección IP</string>
+    <string name="cidr_split_input">Red para dividir</string>
+    <string name="cidr_split_by_prefix">Por prefijo</string>
+    <string name="cidr_split_by_hosts">Por n.º de hosts</string>
+    <string name="cidr_split_prefix">Nueva longitud del prefijo</string>
+    <string name="cidr_split_hosts">Hosts por subred, p. ej. 50, 20, 10</string>
+    <string name="cidr_subnets_label">Subredes</string>
+    <plurals name="cidr_subnets">
+        <item quantity="one">%1$d subred</item>
+        <item quantity="many">%1$d de subredes</item>
+        <item quantity="other">%1$d subredes</item>
+    </plurals>
+    <plurals name="cidr_subnets_shown">
+        <item quantity="one">Se muestra solo el principio: %1$d de %2$d subred.</item>
+        <item quantity="many">Se muestran las primeras %1$d de %2$d de subredes.</item>
+        <item quantity="other">Se muestran las primeras %1$d de %2$d subredes.</item>
+    </plurals>
+    <string name="cidr_subnet_usable">utilizables: %1$d</string>
+    <string name="cidr_subnet_needs_usable">necesarios: %1$d, utilizables: %2$d</string>
+    <string name="cidr_share_csv">Compartir como CSV</string>
+    <string name="cidr_range_start">Dirección inicial</string>
+    <string name="cidr_range_end">Dirección final</string>
+    <string name="cidr_range_result">Bloques CIDR</string>
+    <string name="cidr_merge_input">Lista de CIDR, uno por línea</string>
+    <string name="cidr_merge_result">Resultado combinado (entrada: %1$d, salida: %2$d)</string>
+    <string name="cidr_error_empty">Introduce una dirección y un prefijo, por ejemplo 192.168.1.0/24.</string>
+    <string name="cidr_error_address">“%1$s” no es una dirección IPv4 ni IPv6. Usa un formato como 192.168.1.0/24 o 2001:db8::/32.</string>
+    <string name="cidr_error_parts">Introduce una dirección y un prefijo, por ejemplo 192.168.1.0/24.</string>
+    <string name="cidr_error_prefix">“%1$s” no es una longitud de prefijo ni una máscara de red contigua como 255.255.255.0.</string>
+    <string name="cidr_error_prefix_range">La longitud del prefijo debe estar entre 0 y %1$d.</string>
+    <string name="cidr_error_invalid">No es un rango CIDR válido.</string>
+    <string name="cidr_error_line">Línea %1$d: %2$s</string>
+    <string name="cidr_error_list">No se pudo leer la lista.</string>
+    <string name="cidr_error_new_prefix">Introduce la nueva longitud del prefijo como número, por ejemplo 26.</string>
+    <string name="cidr_error_new_prefix_range">El nuevo prefijo debe estar entre %1$d y %2$d.</string>
+    <string name="cidr_error_no_counts">Introduce los números de hosts separados por comas, por ejemplo 50, 20, 10.</string>
+    <string name="cidr_error_host_count">“%1$s” no es un número de hosts. Introduce números enteros mayores que 0.</string>
+    <plurals name="cidr_error_too_many_counts">
+        <item quantity="one">Introduce como máximo %1$d número de hosts.</item>
+        <item quantity="many">Introduce como máximo %1$d de números de hosts.</item>
+        <item quantity="other">Introduce como máximo %1$d números de hosts.</item>
+    </plurals>
+    <plurals name="cidr_error_hosts_do_not_fit">
+        <item quantity="one">%1$d host no cabe en una red /%2$s. Usa un prefijo más corto.</item>
+        <item quantity="many">%1$d de hosts no caben en una red /%2$s. Usa un prefijo más corto.</item>
+        <item quantity="other">%1$d hosts no caben en una red /%2$s. Usa un prefijo más corto.</item>
+    </plurals>
+    <plurals name="cidr_error_no_room">
+        <item quantity="one">No hay espacio suficiente: %1$d host no cabe en lo que queda de %2$s.</item>
+        <item quantity="many">No hay espacio suficiente: %1$d de hosts no caben en lo que queda de %2$s.</item>
+        <item quantity="other">No hay espacio suficiente: %1$d hosts no caben en lo que queda de %2$s.</item>
+    </plurals>
+    <string name="cidr_error_split">No se pudo dividir esta red.</string>
+    <string name="cidr_error_start">La dirección inicial no es IPv4 ni IPv6.</string>
+    <string name="cidr_error_end">La dirección final no es IPv4 ni IPv6.</string>
+    <string name="cidr_error_mixed_range">Las direcciones inicial y final deben ser ambas IPv4 o ambas IPv6.</string>
+    <string name="cidr_error_reversed_range">La dirección inicial es posterior a la final. Intercámbialas.</string>
+    <string name="cidr_error_convert">No se pudo convertir este rango.</string>
+</resources>

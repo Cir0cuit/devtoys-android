@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="base64_title">Base64-koder / -dekoder</string>
+    <string name="base64_description">Kod og dekod Base64-tekst</string>
+    <string name="base64_keywords">base64, kode, dekode, encode, decode, url-safe, mime</string>
+    <string name="base64_alphabet_standard">Standard</string>
+    <string name="base64_alphabet_url_safe">URL-sikker</string>
+    <string name="base64_option_padding">Padding (=)</string>
+    <string name="base64_option_wrap">Bryt ved 76</string>
+    <string name="base64_error_length">Denne Base64-teksten har ett tegn for mye eller for lite. Kontroller at alt ble kopiert.</string>
+    <string name="base64_error_invalid">Dette er ikke gyldig Base64. Bruk bare A-Z, a-z, 0-9, + / (eller - _) og = som padding.</string>
+</resources>

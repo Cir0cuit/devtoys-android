@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="html_entity_title">Encodeur d\'entités HTML</string>
+    <string name="html_entity_description">Encoder des entités HTML, trouver et copier des symboles</string>
+    <string name="html_entity_keywords">html, entité, entity, encoder, décoder, échapper, symbole, caractère spécial, flèche, devise, monnaie, copier, unicode, emoji, accent</string>
+    <string name="html_entity_mode_symbols">Symboles</string>
+    <string name="html_entity_search">Rechercher par nom ou symbole</string>
+    <string name="html_entity_no_match">Aucune entité ne correspond à « %1$s ».</string>
+    <string name="html_entity_copy_symbol">Symbole</string>
+    <string name="html_entity_copy_code">Code</string>
+    <string name="html_entity_category_letter">Entités HTML : %1$s</string>
+    <plurals name="html_entity_count">
+        <item quantity="one">%1$d entité</item>
+        <item quantity="many">%1$d d\'entités</item>
+        <item quantity="other">%1$d entités</item>
+    </plurals>
+    <string name="html_entity_emoji_smileys">Emoji : smileys et émotions</string>
+    <string name="html_entity_emoji_people">Emoji : personnes et corps</string>
+    <string name="html_entity_emoji_animals">Emoji : animaux et nature</string>
+    <string name="html_entity_emoji_food">Emoji : nourriture et boissons</string>
+    <string name="html_entity_emoji_travel">Emoji : voyages et lieux</string>
+    <string name="html_entity_emoji_activities">Emoji : activités</string>
+    <string name="html_entity_emoji_objects">Emoji : objets</string>
+    <string name="html_entity_emoji_symbols">Emoji : symboles</string>
+    <string name="html_entity_emoji_flags">Emoji : drapeaux</string>
+</resources>

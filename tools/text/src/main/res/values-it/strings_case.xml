@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="case_title">Maiuscole/minuscole</string>
+    <string name="case_description">Converti testo in maiuscolo, minuscolo, title, camel, snake o kebab case</string>
+    <string name="case_keywords">case, convertitore, maiuscolo, minuscolo, iniziali maiuscole, upper, lower, camel, snake, kebab, title, slug, slugify, train, dot</string>
+    <string name="case_upper">Maiuscolo</string>
+    <string name="case_lower">Minuscolo</string>
+    <string name="case_title_case">Title Case</string>
+    <string name="case_sentence">Maiuscola a inizio frase</string>
+    <string name="case_slug">Slug</string>
+    <string name="case_ascii_fold">ASCII senza accenti</string>
+    <string name="case_swap">Maiuscole/minuscole invertite</string>
+    <string name="case_alternating">Maiuscole alternate</string>
+    <string name="case_detected">Rilevato: %1$s</string>
+    <string name="case_share_named">Condividi “%1$s”</string>
+    <string name="case_device_locale">Testo normale: usa le impostazioni locali del dispositivo</string>
+    <string name="case_hint">Tocca una riga per copiarla, tienila premuta per condividerla.</string>
+</resources>

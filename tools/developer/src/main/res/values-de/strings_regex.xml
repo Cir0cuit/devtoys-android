@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="regex_title">Regex-Tester</string>
+    <string name="regex_description">Text mit einer Regex testen, ersetzen und aufteilen</string>
+    <string name="regex_keywords">regex, regulärer ausdruck, regexp, testen, ersetzen, replace, aufteilen, split, muster, pattern</string>
+    <string name="regex_pattern">Muster</string>
+    <string name="regex_engine_note">Regex-Engine von Java. Lookbehind und possessive Quantoren unterscheiden sich von JS und PCRE.</string>
+    <string name="regex_copy_as">Kopieren als</string>
+    <string name="regex_sample_text">Beispieltext</string>
+    <string name="regex_replacement">Ersetzen durch ($1, ${name}, \\$)</string>
+    <string name="regex_flag_ignore_case">Groß/klein egal</string>
+    <string name="regex_flag_multiline">Mehrzeilig</string>
+    <string name="regex_flag_dot_all">Punkt = alles</string>
+    <string name="regex_flag_comments">Kommentare</string>
+    <string name="regex_flag_literal">Wörtlich</string>
+    <string name="regex_flag_unix_lines">Unix-Zeilen</string>
+    <string name="regex_mode_match">Suchen</string>
+    <string name="regex_mode_replace">Ersetzen</string>
+    <string name="regex_mode_split">Aufteilen</string>
+    <string name="regex_matches">Treffer</string>
+    <string name="regex_result">Ergebnis</string>
+    <string name="regex_parts">Teile</string>
+    <string name="regex_highlighted">Hervorgehoben</string>
+    <string name="regex_no_matches">Keine Treffer</string>
+    <string name="regex_match_line">Treffer %1$d (%2$d–%3$d): %4$s</string>
+    <string name="regex_group_line">Gruppe %1$s (%2$d–%3$d): %4$s</string>
+    <string name="regex_group_line_null">Gruppe %1$s: null</string>
+    <plurals name="regex_matches_truncated">
+        <item quantity="one">… (nach %1$d Treffer abgeschnitten)</item>
+        <item quantity="other">… (nach %1$d Treffern abgeschnitten)</item>
+    </plurals>
+    <plurals name="regex_parts_truncated">
+        <item quantity="one">… (nach %1$d Teil abgeschnitten)</item>
+        <item quantity="other">… (nach %1$d Teilen abgeschnitten)</item>
+    </plurals>
+    <string name="regex_error">Fehler: %1$s</string>
+    <string name="regex_error_group">Fehler: %1$s. $1 bis $n für Gruppen im Muster verwenden oder \\$ für ein echtes Dollarzeichen.</string>
+    <string name="regex_slow">Die Suche läuft noch. Das Muster löst womöglich starkes Backtracking aus; verschachtelte Wiederholungen wie (a+)+ vereinfachen.</string>
+    <plurals name="regex_too_many_running">
+        <item quantity="one">%1$d früheres Muster läuft noch und kann nicht gestoppt werden. Die App in der Liste der zuletzt verwendeten Apps schließen und neu öffnen.</item>
+        <item quantity="other">%1$d frühere Muster laufen noch und können nicht gestoppt werden. Die App in der Liste der zuletzt verwendeten Apps schließen und neu öffnen.</item>
+    </plurals>
+</resources>

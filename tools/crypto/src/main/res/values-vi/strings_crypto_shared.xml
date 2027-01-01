@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crypto_encoding_text">Văn bản</string>
+    <string name="crypto_show_named">Hiện “%1$s”</string>
+    <string name="crypto_hide_named">Ẩn “%1$s”</string>
+    <string name="crypto_matches">Khớp</string>
+    <string name="crypto_error_input_hex">Đầu vào không phải hex hợp lệ. Dùng các cặp ký tự 0-9 và a-f.</string>
+    <string name="crypto_error_key_hex">Khóa không phải hex hợp lệ. Dùng các cặp ký tự 0-9 và a-f.</string>
+    <string name="crypto_error_message_hex">Thông điệp không phải hex hợp lệ. Dùng các cặp ký tự 0-9 và a-f.</string>
+    <string name="crypto_error_input_base64">Đầu vào không phải Base64 hợp lệ. Kiểm tra xem có thiếu hoặc thừa ký tự không.</string>
+    <string name="crypto_error_key_base64">Khóa không phải Base64 hợp lệ. Kiểm tra xem có thiếu hoặc thừa ký tự không.</string>
+    <string name="crypto_error_message_base64">Thông điệp không phải Base64 hợp lệ. Kiểm tra xem có thiếu hoặc thừa ký tự không.</string>
+</resources>

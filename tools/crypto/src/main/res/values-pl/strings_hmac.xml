@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hmac_title">Kalkulator HMAC</string>
+    <string name="hmac_description">Podpisywanie i weryfikacja tekstu kluczem HMAC</string>
+    <string name="hmac_keywords">hash, skrót, podpis, webhook, weryfikacja, klucz, sygnatura, signature</string>
+    <string name="hmac_message_label">Wiadomość</string>
+    <string name="hmac_key_label">Tajny klucz</string>
+    <string name="hmac_message_encoding">Wiadomość</string>
+    <string name="hmac_key_encoding">Klucz</string>
+    <string name="hmac_expected_label">Oczekiwany podpis (opcjonalnie)</string>
+    <string name="hmac_expected_paste">Wklej podpis</string>
+    <string name="hmac_signature_valid">Podpis prawidłowy</string>
+    <string name="hmac_signature_invalid">Podpis nieprawidłowy. Sprawdź klucz, jego kodowanie i algorytm.</string>
+    <string name="hmac_error_empty_key">Klucz po zdekodowaniu jest pusty. Wpisz co najmniej jeden bajt.</string>
+    <string name="hmac_error_failed">Nie udało się obliczyć %1$s. Wybierz inny algorytm.</string>
+</resources>

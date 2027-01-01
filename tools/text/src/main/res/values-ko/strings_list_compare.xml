@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="list_compare_title">목록 비교</string>
+    <string name="list_compare_description">양쪽 목록 또는 한쪽에만 있는 줄 찾기</string>
+    <string name="list_compare_keywords">list, compare, set, intersection, union, difference, missing, lines, 리스트, 집합, 교집합, 합집합, 차집합, 누락</string>
+    <string name="list_compare_list_a">목록 A</string>
+    <string name="list_compare_list_b">목록 B</string>
+    <string name="list_compare_result">결과</string>
+    <string name="list_compare_list_a_header">목록 A, 한 줄에 한 항목</string>
+    <string name="list_compare_list_b_header">목록 B, 한 줄에 한 항목</string>
+    <string name="list_compare_trim">앞뒤 공백 제거</string>
+    <string name="list_compare_skip_empty">빈 줄 제외</string>
+    <string name="list_compare_show">표시</string>
+    <string name="list_compare_set_both">양쪽 모두</string>
+    <string name="list_compare_set_only_a">A에만 있음</string>
+    <string name="list_compare_set_only_b">B에만 있음</string>
+    <string name="list_compare_set_union">A 또는 B(합집합)</string>
+    <string name="list_compare_set_either_not_both">한쪽에만 있음</string>
+    <string name="list_compare_set_with_count">%1$s (%2$d)</string>
+    <plurals name="list_compare_items">
+        <item quantity="other">항목 %1$d개</item>
+    </plurals>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_json_description">Zwischen XML und JSON umwandeln</string>
+    <string name="xml_json_keywords">xml, json, konverter, converter, umwandeln, konvertieren, soap, rss</string>
+    <string name="xml_json_to_json">XML zu JSON</string>
+    <string name="xml_json_to_xml">JSON zu XML</string>
+    <string name="xml_json_root_element">Wurzelelement (optional)</string>
+    <string name="xml_json_root_element_hint">Leer: einziger Schlüssel der obersten Ebene</string>
+    <string name="xml_json_error_convert">Das JSON konnte nicht umgewandelt werden.</string>
+    <string name="xml_json_error_one_key">Das JSON braucht genau einen Schlüssel auf oberster Ebene als Namen für das Wurzelelement. Einen Namen für das Wurzelelement eingeben, um das JSON darin einzuschließen.</string>
+    <string name="xml_json_error_root_array">„%1$s“ enthält ein Array, das ergäbe mehrere Wurzelelemente. Einen Namen für das Wurzelelement eingeben, um es darin einzuschließen.</string>
+    <string name="xml_json_error_attribute_name">„%1$s“ ist kein gültiger XML-Attributname. Schlüssel umbenennen.</string>
+    <string name="xml_json_error_element_name">„%1$s“ ist kein gültiger XML-Elementname. Schlüssel so umbenennen, dass er mit einem Buchstaben oder Unterstrich beginnt und keine Leerzeichen enthält.</string>
+</resources>

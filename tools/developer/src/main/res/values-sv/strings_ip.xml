@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ip_label_class">Klass</string>
+    <string name="ip_label_type">Adresstyp</string>
+    <string name="ip_class_d">D (multicast)</string>
+    <string name="ip_class_e">E (reserverad)</string>
+    <string name="ip_type_this_network">”Detta” nätverk</string>
+    <string name="ip_type_private">Privat (RFC 1918)</string>
+    <string name="ip_type_cgnat">Delat adressutrymme, CGNAT (RFC 6598)</string>
+    <string name="ip_type_loopback">Loopback</string>
+    <string name="ip_type_link_local">Link-local</string>
+    <string name="ip_type_ietf">IETF-protokolltilldelningar</string>
+    <string name="ip_type_documentation">Dokumentation</string>
+    <string name="ip_type_test_net_1">Dokumentation (TEST-NET-1)</string>
+    <string name="ip_type_test_net_2">Dokumentation (TEST-NET-2)</string>
+    <string name="ip_type_test_net_3">Dokumentation (TEST-NET-3)</string>
+    <string name="ip_type_6to4_relay">Anycast för 6to4-relä, utfasad (RFC 7526)</string>
+    <string name="ip_type_benchmarking">Prestandatest (RFC 2544)</string>
+    <string name="ip_type_multicast">Multicast</string>
+    <string name="ip_type_limited_broadcast">Begränsad broadcast</string>
+    <string name="ip_type_reserved">Reserverad</string>
+    <string name="ip_type_unspecified">Ospecificerad</string>
+    <string name="ip_type_ipv4_mapped">IPv4-mappad</string>
+    <string name="ip_type_nat64_local">NAT64 för lokal användning (RFC 8215)</string>
+    <string name="ip_type_discard">Endast för kassering (RFC 6666)</string>
+    <string name="ip_type_ula">Unik lokal (ULA)</string>
+    <string name="ip_type_global_unicast">Global unicast</string>
+    <string name="ip_type_public">Publik</string>
+</resources>

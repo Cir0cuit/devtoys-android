@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="data_json_input">Входен JSON</string>
+    <plurals name="data_indent_spaces">
+        <item quantity="one">%1$d интервал</item>
+        <item quantity="other">%1$d интервала</item>
+    </plurals>
+    <string name="data_minify">Минифициране</string>
+    <string name="data_error_parse">Входните данни не може да се прочетат. %1$s</string>
+    <string name="data_error_position">Ред %1$d, колона %2$d: %3$s</string>
+    <string name="data_error_too_deep">Документът има твърде много нива на влагане.</string>
+    <string name="data_error_out_of_memory">Резултатът е твърде голям за паметта на това устройство.</string>
+</resources>

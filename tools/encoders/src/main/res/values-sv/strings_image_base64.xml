@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="image_base64_title">Bild ↔ Base64</string>
+    <string name="image_base64_description">Gör om bilder till Base64 och tillbaka</string>
+    <string name="image_base64_keywords">bild, base64, koda, avkoda, foto, data uri, image</string>
+    <string name="image_base64_mode_encode">Till Base64</string>
+    <string name="image_base64_mode_decode">Till bild</string>
+    <string name="image_base64_pick_image">Välj bild</string>
+    <string name="image_base64_take_photo">Ta foto</string>
+    <string name="image_base64_no_camera">Ingen kameraapp är tillgänglig</string>
+    <string name="image_base64_add_prefix">Lägg till data-URI-prefix</string>
+    <string name="image_base64_selected_image">Vald bild</string>
+    <string name="image_base64_save_txt">Spara som .txt</string>
+    <string name="image_base64_copy_all">Kopiera allt</string>
+    <string name="image_base64_copy_all_unavailable">Kopiera allt, inte tillgängligt: för långt för urklipp</string>
+    <string name="image_base64_clipboard_too_long">För långt för Androids urklipp. Spara det som en textfil.</string>
+    <string name="image_base64_shortened">Visar de första %1$d av %2$,d tecken.</string>
+    <string name="image_base64_warning_not_image">Filen kunde inte läsas som en bild, så utdata är en kodning av filens råa byte.</string>
+    <string name="image_base64_error_too_large">Bilden är för stor för att läsas in. Prova en mindre.</string>
+    <string name="image_base64_error_open">Det gick inte att läsa in bilden: filen kunde inte öppnas. Prova en annan fil.</string>
+    <string name="image_base64_error_load_reason">Det gick inte att läsa in bilden: %1$s. Prova en annan fil.</string>
+    <string name="image_base64_error_load">Det gick inte att läsa in bilden. Prova en annan fil.</string>
+    <string name="image_base64_load_txt">Läs in .txt</string>
+    <string name="image_base64_save_png">Spara PNG</string>
+    <string name="image_base64_decode_input">Base64 eller data-URI</string>
+    <string name="image_base64_preview">Förhandsgranskning · %1$d × %2$d</string>
+    <string name="image_base64_decoded_image">Avkodad bild</string>
+    <string name="image_base64_share_chooser">Dela bild</string>
+    <string name="image_base64_error_share">Det gick inte att dela bilden</string>
+    <string name="image_base64_error_not_image">Base64-texten är inte en bild som enheten kan läsa. Kontrollera att den är fullständig.</string>
+    <string name="image_base64_error_invalid">Det gick inte att avkoda Base64-texten. Kontrollera att den är fullständig.</string>
+    <string name="image_base64_error_too_large_device">Bilden är för stor för enheten. Prova en mindre.</string>
+    <string name="image_base64_error_clipboard_empty">Det finns ingen text i urklipp. Kopiera Base64-texten först.</string>
+    <string name="image_base64_error_clipboard">Det gick inte att läsa urklipp. Prova att läsa in en .txt-fil i stället.</string>
+    <string name="image_base64_error_text_file_reason">Det gick inte att läsa textfilen: %1$s</string>
+    <string name="image_base64_error_text_file">Det gick inte att läsa textfilen.</string>
+</resources>

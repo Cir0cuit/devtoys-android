@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encrypt_title">Criptografia de texto</string>
+    <string name="encrypt_description">Criptografar e descriptografar texto com AES</string>
+    <string name="encrypt_keywords">aes, gcm, cbc, criptografar, descriptografar, encriptar, cifrar, decifrar, cifra, encrypt, decrypt, openssl, pbkdf2, senha</string>
+    <string name="encrypt_encrypt">Criptografar</string>
+    <string name="encrypt_decrypt">Descriptografar</string>
+    <string name="encrypt_plain_text">Texto simples</string>
+    <string name="encrypt_input_encrypted">Texto criptografado (Base64)</string>
+    <string name="encrypt_output_encrypted">Criptografado (Base64)</string>
+    <string name="encrypt_password">Senha</string>
+    <string name="encrypt_raw_key">Chave bruta</string>
+    <string name="encrypt_key">Chave (hex ou Base64)</string>
+    <string name="encrypt_key_note">Chave AES-128, 192 ou 256: 16, 24 ou 32 bytes</string>
+    <string name="encrypt_iterations">Iterações do PBKDF2</string>
+    <string name="encrypt_iterations_invalid">Digite de 1000 a 10000000 iterações.</string>
+    <string name="encrypt_format_gcm">Chave AES-256 derivada com PBKDF2-HMAC-SHA256. Saída: salt, IV, texto cifrado e tag.</string>
+    <string name="encrypt_format_openssl">Formato OpenSSL: %1$s</string>
+    <string name="encrypt_not_utf8">O resultado não é texto UTF-8 válido.</string>
+    <string name="encrypt_not_utf8_password">A senha ou o número de iterações pode estar incorreto.</string>
+    <string name="encrypt_not_utf8_key">A chave pode estar incorreta.</string>
+    <string name="encrypt_error_no_password">Digite uma senha.</string>
+    <string name="encrypt_error_key">A chave deve ter 16, 24 ou 32 bytes: 32, 48 ou 64 dígitos hexadecimais, ou Base64.</string>
+    <string name="encrypt_error_base64">A entrada não é Base64 válido. Cole o texto criptografado inteiro.</string>
+    <string name="encrypt_error_short_iv">A entrada é curta demais para conter um IV e o texto cifrado.</string>
+    <string name="encrypt_error_short_salt">A entrada é curta demais para conter salt, IV e tag.</string>
+    <string name="encrypt_error_no_header">A entrada não tem o cabeçalho Salted__ do OpenSSL. Ela foi criptografada com AES-GCM ou com uma chave bruta?</string>
+    <string name="encrypt_error_auth_password">Falha na autenticação: a senha ou o número de iterações está incorreto, ou os dados foram alterados.</string>
+    <string name="encrypt_error_auth_key">Falha na autenticação: a chave está incorreta ou os dados foram alterados.</string>
+    <string name="encrypt_error_padding_password">Falha ao descriptografar: a senha ou o número de iterações está incorreto, ou os dados estão corrompidos.</string>
+    <string name="encrypt_error_padding_key">Falha ao descriptografar: a chave está incorreta ou os dados estão corrompidos.</string>
+    <string name="encrypt_error_invalid">Entrada inválida.</string>
+    <string name="encrypt_error_cipher">A cifra falhou (%1$s). Verifique a chave e a entrada.</string>
+    <string name="encrypt_error_unknown">Algo deu errado. Verifique a entrada.</string>
+</resources>

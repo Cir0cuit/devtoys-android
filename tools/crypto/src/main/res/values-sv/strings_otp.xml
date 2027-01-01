@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="otp_title">OTP-generator</string>
+    <string name="otp_description">Generera och kontrollera TOTP- och HOTP-koder</string>
+    <string name="otp_keywords">otp, totp, hotp, 2fa, mfa, otpauth, authenticator, engångskod, engångslösenord, tvåfaktorsautentisering</string>
+    <string name="otp_secret">Hemlighet (Base32) eller otpauth-URI</string>
+    <string name="otp_generate_secret">Generera en hemlighet</string>
+    <string name="otp_issuer">Utfärdare</string>
+    <string name="otp_account">Konto</string>
+    <string name="otp_type_totp">TOTP (tid)</string>
+    <string name="otp_type_hotp">HOTP (räknare)</string>
+    <plurals name="otp_digits">
+        <item quantity="one">%1$d siffra</item>
+        <item quantity="other">%1$d siffror</item>
+    </plurals>
+    <string name="otp_counter">Räknare</string>
+    <string name="otp_counter_invalid">Ange ett heltal som är 0 eller större.</string>
+    <string name="otp_period">Period (sekunder)</string>
+    <string name="otp_period_invalid">Ange en period från 1 till 86400 sekunder; 30 är standard.</string>
+    <string name="otp_empty">Ange en Base32-hemlighet, klistra in en otpauth-URI eller generera en hemlighet.</string>
+    <string name="otp_next_in">Nästa kod om %1$d s</string>
+    <string name="otp_code_current">Aktuell kod</string>
+    <string name="otp_code_previous">Föregående kod</string>
+    <string name="otp_code_next">Nästa kod</string>
+    <string name="otp_code_counter">Kod (räknare %1$d)</string>
+    <string name="otp_code_counter_next">Nästa kod (räknare %1$d)</string>
+    <string name="otp_uri">otpauth-URI</string>
+    <string name="otp_check">Kontrollera en kod</string>
+    <string name="otp_check_current">Giltig för det aktuella steget.</string>
+    <string name="otp_check_previous">Giltig för föregående steg. Den andra klockan eller räknaren ligger ett steg efter.</string>
+    <string name="otp_check_next">Giltig för nästa steg. Den andra klockan eller räknaren ligger ett steg före.</string>
+    <string name="otp_check_invalid">Inte giltig inom ett steg. Kontrollera hemligheten, algoritmen, antalet siffror och enhetens klocka.</string>
+    <string name="otp_error_base32">”%1$s” är inte ett Base32-tecken. Använd bara bokstäverna A-Z och siffrorna 2-7.</string>
+    <string name="otp_error_secret_short">Hemligheten är för kort. Ange minst 2 Base32-tecken.</string>
+    <string name="otp_error_uri_malformed" formatted="false">otpauth-URI:n är felaktigt utformad. Skriv mellanslag i etiketten som %20.</string>
+    <string name="otp_error_uri_scheme">URI:n måste börja med otpauth://.</string>
+    <string name="otp_error_uri_type">URI:ns typ måste vara totp eller hotp, som i otpauth://totp/...</string>
+    <string name="otp_error_uri_no_secret">URI:n saknar parametern secret.</string>
+    <string name="otp_error_algorithm">Algoritmen %1$s stöds inte. Använd SHA1, SHA256 eller SHA512.</string>
+    <string name="otp_error_digits">Antalet siffror måste vara 6, 7 eller 8.</string>
+    <string name="otp_error_uri_period">Perioden måste vara ett positivt antal sekunder.</string>
+</resources>

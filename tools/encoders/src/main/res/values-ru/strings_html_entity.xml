@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="html_entity_title">Кодер HTML-сущностей</string>
+    <string name="html_entity_description">Кодирование HTML-сущностей, поиск и копирование символов</string>
+    <string name="html_entity_keywords">entity, encode, decode, escape, unescape, мнемоники, экранирование, символ, спецсимволы, стрелка, валюта, копировать, unicode, эмодзи</string>
+    <string name="html_entity_mode_symbols">Символы</string>
+    <string name="html_entity_search">Поиск по названию или символу</string>
+    <string name="html_entity_no_match">По запросу «%1$s» сущностей не найдено.</string>
+    <string name="html_entity_copy_symbol">Символ</string>
+    <string name="html_entity_copy_code">Код</string>
+    <string name="html_entity_category_letter">HTML-сущности: %1$s</string>
+    <plurals name="html_entity_count">
+        <item quantity="one">%1$d сущность</item>
+        <item quantity="few">%1$d сущности</item>
+        <item quantity="many">%1$d сущностей</item>
+        <item quantity="other">%1$d сущности</item>
+    </plurals>
+    <string name="html_entity_emoji_smileys">Эмодзи: смайлики и эмоции</string>
+    <string name="html_entity_emoji_people">Эмодзи: люди и тело</string>
+    <string name="html_entity_emoji_animals">Эмодзи: животные и природа</string>
+    <string name="html_entity_emoji_food">Эмодзи: еда и напитки</string>
+    <string name="html_entity_emoji_travel">Эмодзи: путешествия и места</string>
+    <string name="html_entity_emoji_activities">Эмодзи: занятия</string>
+    <string name="html_entity_emoji_objects">Эмодзи: предметы</string>
+    <string name="html_entity_emoji_symbols">Эмодзи: символы</string>
+    <string name="html_entity_emoji_flags">Эмодзи: флаги</string>
+</resources>

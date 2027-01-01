@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hash_title">Hash / Sağlama toplamı</string>
+    <string name="hash_description">Metin veya dosya hash\'i hesaplayın: MD5, SHA, CRC</string>
+    <string name="hash_keywords">md5, sha, checksum, özet, dosya, crc32, sha256sum, doğrula, bütünlük, karma</string>
+    <string name="hash_mode_text">Metin</string>
+    <string name="hash_mode_files">Dosyalar</string>
+    <string name="hash_text_label">Metin</string>
+    <string name="hash_input_encoding">Girdi</string>
+    <string name="hash_output_format">Çıktı</string>
+    <string name="hash_choose_files">Dosya seç</string>
+    <plurals name="hash_file_count">
+        <item quantity="one">%1$d dosya</item>
+        <item quantity="other">%1$d dosya</item>
+    </plurals>
+    <string name="hash_files_read_failed">Dosyalar okunamadı. Yeniden seçin.</string>
+    <string name="hash_compare_label">Beklenen sağlama toplamı (isteğe bağlı)</string>
+    <string name="hash_compare_paste">Sağlama toplamını yapıştır</string>
+    <string name="hash_compare_match">%1$s ile eşleşiyor</string>
+    <string name="hash_compare_no_match">Eşleşme yok. Sağlama toplamının eksiksiz olduğundan ve algoritmasının seçildiğinden emin olun.</string>
+    <string name="hash_verify_open">Sağlama toplamı dosyasıyla doğrula</string>
+    <string name="hash_verify_against">%1$s dosyasına göre kontrol ediliyor</string>
+    <string name="hash_verify_stop">Doğrulamayı durdur</string>
+    <string name="hash_verify_no_lines">%1$s dosyasında sağlama toplamı satırı bulunamadı. sha256sum veya BSD biçimini kullanın.</string>
+    <string name="hash_status_ok">Tamam</string>
+    <string name="hash_status_failed">Eşleşmiyor</string>
+    <string name="hash_status_pending">Hesaplanıyor</string>
+    <string name="hash_status_missing">Eksik</string>
+    <plurals name="hash_verify_rest_pending">
+        <item quantity="one">Listedeki %1$,d dosya kontrol ediliyor</item>
+        <item quantity="other">Listedeki %1$,d dosya kontrol ediliyor</item>
+    </plurals>
+    <plurals name="hash_verify_rest_missing">
+        <item quantity="one">Listedeki %1$,d dosya seçilmedi</item>
+        <item quantity="other">Listedeki %1$,d dosya seçilmedi</item>
+    </plurals>
+    <string name="hash_copy_all">Tümünü kopyala</string>
+</resources>

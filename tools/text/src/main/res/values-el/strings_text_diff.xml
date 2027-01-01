@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_diff_title">Σύγκριση κειμένων</string>
+    <string name="text_diff_description">Σύγκριση δύο κειμένων γραμμή προς γραμμή</string>
+    <string name="text_diff_keywords">diff, compare, διαφορές, αλλαγές, patch, unified, κείμενο</string>
+    <string name="text_diff_old_text">Παλιό κείμενο</string>
+    <string name="text_diff_new_text">Νέο κείμενο</string>
+    <string name="text_diff_differences">Διαφορές</string>
+    <string name="text_diff_open_old">Άνοιγμα αρχείου ως παλιού κειμένου</string>
+    <string name="text_diff_open_new">Άνοιγμα αρχείου ως νέου κειμένου</string>
+    <string name="text_diff_swap">Εναλλαγή παλιού και νέου κειμένου</string>
+    <string name="text_diff_copy_differences">Αντιγραφή διαφορών</string>
+    <string name="text_diff_share_patch">Κοινοποίηση patch</string>
+    <string name="text_diff_save_patch">Αποθήκευση patch</string>
+    <string name="text_diff_mode_words">Λέξεις</string>
+    <string name="text_diff_mode_chars">Χαρακτήρες</string>
+    <string name="text_diff_mode_patch">Patch</string>
+    <string name="text_diff_trim_lines">Περικοπή κενών</string>
+    <string name="text_diff_ignore_spaces">Αγνόηση κενών</string>
+    <string name="text_diff_ignore_blank_lines">Αγνόηση κενών γραμμών</string>
+    <string name="text_diff_summary">%1$s, %2$s</string>
+    <plurals name="text_diff_summary_lines">
+        <item quantity="one">+%1$d −%2$d γραμμές</item>
+        <item quantity="other">+%1$d −%2$d γραμμές</item>
+    </plurals>
+    <plurals name="text_diff_summary_changes">
+        <item quantity="one">%1$d αλλαγή</item>
+        <item quantity="other">%1$d αλλαγές</item>
+    </plurals>
+    <string name="text_diff_computing">Υπολογισμός…</string>
+    <string name="text_diff_empty">Εισαγάγετε κείμενο για σύγκριση.</string>
+    <string name="text_diff_identical">Τα κείμενα είναι πανομοιότυπα.</string>
+    <string name="text_diff_only_line_endings">Όλες οι γραμμές ταιριάζουν. Διαφέρουν μόνο τα τέλη γραμμών.</string>
+    <string name="text_diff_none_with_options">Καμία διαφορά με τις τρέχουσες επιλογές αγνόησης.</string>
+    <string name="text_diff_too_many_differences">Τα κείμενα διαφέρουν σε υπερβολικά πολλά σημεία για σύγκριση. Συγκρίνετε μικρότερα τμήματα.</string>
+    <string name="text_diff_too_large">Τα κείμενα είναι υπερβολικά μεγάλα για σύγκριση. Συγκρίνετε μικρότερα τμήματα.</string>
+    <string name="text_diff_binary_file">Αυτό φαίνεται να είναι δυαδικό αρχείο. Ανοίξτε ένα αρχείο κειμένου.</string>
+</resources>

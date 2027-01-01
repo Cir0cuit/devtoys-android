@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_replace_title">찾기 및 바꾸기</string>
+    <string name="find_replace_description">텍스트 또는 정규식 일치 항목 바꾸기</string>
+    <string name="find_replace_keywords">find, replace, search, regex, substitute, sed, 검색, 치환, 교체, 정규식</string>
+    <string name="find_replace_find">찾을 내용</string>
+    <string name="find_replace_with">바꿀 내용</string>
+    <string name="find_replace_with_syntax">바꿀 내용(%1$s)</string>
+    <string name="find_replace_whole_word">단어 단위로</string>
+    <string name="find_replace_multiline">줄마다 ^$ 적용</string>
+    <string name="find_replace_dot_all">.에 줄바꿈 포함</string>
+    <string name="find_replace_result">결과</string>
+    <plurals name="find_replace_count">
+        <item quantity="other">일치 항목 %1$d개를 바꿈</item>
+    </plurals>
+    <string name="find_replace_share_result">결과 공유</string>
+    <string name="find_replace_copy_result">결과 복사</string>
+    <string name="find_replace_error_pattern">잘못된 패턴: %1$s. 특수 문자를 \\로 이스케이프하거나 “정규식”을 끄세요.</string>
+    <string name="find_replace_error_pattern_at">잘못된 패턴: %1$s, 위치 %2$d 부근. 특수 문자를 \\로 이스케이프하거나 “정규식”을 끄세요.</string>
+    <string name="find_replace_error_replacement">바꿀 내용이 올바르지 않습니다: %1$s. $ 문자 자체는 %2$s, \\ 문자 자체는 %3$s 형태로 쓰세요.</string>
+    <string name="find_replace_error_group">바꿀 내용이 올바르지 않습니다: %1$s. 패턴에 있는 그룹 번호를 사용하세요.</string>
+</resources>

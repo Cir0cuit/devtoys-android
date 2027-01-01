@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="case_title">Hoofdletterconverter</string>
+    <string name="case_description">Tekst omzetten in hoofdletters, kleine letters, title, camel, snake of kebab case</string>
+    <string name="case_keywords">case, upper, lower, hoofdletters, kleine letters, camel, snake, kebab, title, slug, slugify, train, dot</string>
+    <string name="case_upper">Hoofdletters</string>
+    <string name="case_lower">Kleine letters</string>
+    <string name="case_title_case">Title case</string>
+    <string name="case_sentence">Zoals in een zin</string>
+    <string name="case_slug">Slug</string>
+    <string name="case_ascii_fold">ASCII zonder accenten</string>
+    <string name="case_swap">Hoofd- en kleine letters omwisselen</string>
+    <string name="case_alternating">Om en om hoofdletters</string>
+    <string name="case_detected">Herkend: %1$s</string>
+    <string name="case_share_named">“%1$s” delen</string>
+    <string name="case_device_locale">Landinstelling van apparaat gebruiken voor gewone tekst</string>
+    <string name="case_hint">Tik op een rij om deze te kopiëren, houd lang ingedrukt om te delen.</string>
+</resources>

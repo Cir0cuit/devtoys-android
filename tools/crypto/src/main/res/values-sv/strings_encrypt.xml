@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encrypt_title">Textkryptering</string>
+    <string name="encrypt_description">Kryptera och dekryptera text med AES</string>
+    <string name="encrypt_keywords">aes, gcm, cbc, kryptera, dekryptera, chiffer, openssl, pbkdf2, lösenord, encrypt, decrypt</string>
+    <string name="encrypt_encrypt">Kryptera</string>
+    <string name="encrypt_decrypt">Dekryptera</string>
+    <string name="encrypt_plain_text">Klartext</string>
+    <string name="encrypt_input_encrypted">Krypterad text (Base64)</string>
+    <string name="encrypt_output_encrypted">Krypterad (Base64)</string>
+    <string name="encrypt_password">Lösenord</string>
+    <string name="encrypt_raw_key">Rå nyckel</string>
+    <string name="encrypt_key">Nyckel (hex eller Base64)</string>
+    <string name="encrypt_key_note">AES-nyckel på 128, 192 eller 256 bitar: 16, 24 eller 32 byte</string>
+    <string name="encrypt_iterations">PBKDF2-iterationer</string>
+    <string name="encrypt_iterations_invalid">Ange 1000 till 10000000 iterationer.</string>
+    <string name="encrypt_format_gcm">AES-256-nyckel från PBKDF2-HMAC-SHA256. Utdata: salt, IV, krypterad text och tagg.</string>
+    <string name="encrypt_format_openssl">OpenSSL-format: %1$s</string>
+    <string name="encrypt_not_utf8">Resultatet är inte giltig UTF-8-text.</string>
+    <string name="encrypt_not_utf8_password">Lösenordet eller antalet iterationer kan vara fel.</string>
+    <string name="encrypt_not_utf8_key">Nyckeln kan vara fel.</string>
+    <string name="encrypt_error_no_password">Ange ett lösenord.</string>
+    <string name="encrypt_error_key">Nyckeln måste vara 16, 24 eller 32 byte: 32, 48 eller 64 hex-siffror, eller Base64.</string>
+    <string name="encrypt_error_base64">Indata är inte giltig Base64. Klistra in hela den krypterade texten.</string>
+    <string name="encrypt_error_short_iv">Indata är för kort för att innehålla IV och krypterad text.</string>
+    <string name="encrypt_error_short_salt">Indata är för kort för att innehålla salt, IV och tagg.</string>
+    <string name="encrypt_error_no_header">Indata saknar OpenSSL-headern Salted__. Krypterades texten med AES-GCM eller en rå nyckel?</string>
+    <string name="encrypt_error_auth_password">Autentiseringen misslyckades: fel lösenord eller antal iterationer, eller så har data ändrats.</string>
+    <string name="encrypt_error_auth_key">Autentiseringen misslyckades: fel nyckel, eller så har data ändrats.</string>
+    <string name="encrypt_error_padding_password">Dekrypteringen misslyckades: fel lösenord eller antal iterationer, eller så har data skadats.</string>
+    <string name="encrypt_error_padding_key">Dekrypteringen misslyckades: fel nyckel, eller så har data skadats.</string>
+    <string name="encrypt_error_invalid">Ogiltig indata.</string>
+    <string name="encrypt_error_cipher">Fel i chiffret (%1$s). Kontrollera nyckeln och indata.</string>
+    <string name="encrypt_error_unknown">Något gick fel. Kontrollera indata.</string>
+</resources>

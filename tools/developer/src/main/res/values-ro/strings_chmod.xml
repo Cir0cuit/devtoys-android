@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chmod_title">Calculator chmod</string>
+    <string name="chmod_description">Transformă permisiuni de fișiere în valori chmod</string>
+    <string name="chmod_keywords">permisiuni, drepturi, permissions, linux, octal, umask, setuid, sticky, fișiere</string>
+    <string name="chmod_tab_permissions">Permisiuni</string>
+    <string name="chmod_input">Octal, simbolic sau expresie</string>
+    <string name="chmod_error_input">Introdu o valoare octală, de exemplu 755 sau 4755, una simbolică, de exemplu rwxr-xr-x sau -rw-r--r--, ori o expresie, de exemplu u+x,go-w.</string>
+    <string name="chmod_applied_to">Aplicat la %1$s (%2$s)</string>
+    <string name="chmod_read">Citire</string>
+    <string name="chmod_write">Scriere</string>
+    <string name="chmod_execute">Execuție</string>
+    <string name="chmod_owner">Proprietar</string>
+    <string name="chmod_group">Grup</string>
+    <string name="chmod_public">Alții</string>
+    <string name="chmod_checkbox">%1$s, %2$s</string>
+    <string name="chmod_checkbox_read">citire</string>
+    <string name="chmod_checkbox_write">scriere</string>
+    <string name="chmod_checkbox_execute">execuție</string>
+    <string name="chmod_sticky">sticky</string>
+    <string name="chmod_result_octal">Octal</string>
+    <string name="chmod_result_symbolic">Simbolic</string>
+    <string name="chmod_result_file_type">Tip de fișier</string>
+    <string name="chmod_result_command">Comandă</string>
+    <string name="chmod_type_regular">Fișier obișnuit</string>
+    <string name="chmod_type_directory">Director</string>
+    <string name="chmod_type_symlink">Link simbolic</string>
+    <string name="chmod_type_character_device">Dispozitiv de tip caracter</string>
+    <string name="chmod_type_block_device">Dispozitiv de tip bloc</string>
+    <string name="chmod_type_pipe">Pipe cu nume</string>
+    <string name="chmod_type_socket">Socket</string>
+    <string name="chmod_umask_error">Introdu umask în cifre octale, de exemplu 022 sau 077.</string>
+    <string name="chmod_umask_new_files">Fișiere noi</string>
+    <string name="chmod_umask_new_directories">Directoare noi</string>
+    <string name="chmod_umask_desired">Mod dorit, de exemplu 644 sau rwxr-x---</string>
+    <string name="chmod_umask_desired_error">Introdu modul dorit în format octal, de exemplu 644, sau simbolic, de exemplu rw-r--r--.</string>
+    <string name="chmod_umask_for_files">umask pentru fișiere</string>
+    <string name="chmod_umask_for_directories">umask pentru directoare</string>
+    <string name="chmod_umask_no_execute">Niciunul: fișierele noi nu primesc niciodată biți de execuție</string>
+</resources>

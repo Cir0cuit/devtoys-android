@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_palette_title">Генератор палітр кольорів</string>
+    <string name="color_palette_description">Гармонійні колірні схеми з одного кольору</string>
+    <string name="color_palette_keywords">колір, палітра, hex, rgb, схема, tailwind, відтінки, тони, зображення, color, palette</string>
+    <string name="color_palette_pick_image">Палітра із зображення</string>
+    <string name="color_palette_hint">Торкніться зразка, щоб скопіювати його. Утримуйте, щоб зробити базовим кольором.</string>
+    <string name="color_palette_use_as_base">Зробити базовим кольором: %1$s</string>
+    <string name="color_palette_from_image">Із зображення</string>
+    <string name="color_palette_complementary">Комплементарна</string>
+    <string name="color_palette_analogous">Аналогова</string>
+    <string name="color_palette_triadic">Тріадна</string>
+    <string name="color_palette_monochromatic">Монохромна</string>
+    <string name="color_palette_tints_and_shades">Світліші й темніші відтінки</string>
+    <string name="color_palette_export_as">Експортувати як</string>
+    <string name="color_palette_share_scale">Поділитися шкалою</string>
+    <string name="color_palette_scale">Шкала</string>
+    <string name="color_palette_export_css">Змінні CSS</string>
+    <string name="color_palette_export_tailwind">Конфігурація Tailwind</string>
+    <string name="color_palette_export_json">Дизайн-токени (JSON)</string>
+</resources>

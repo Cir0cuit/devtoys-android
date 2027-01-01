@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="line_tools_title">Linjeværktøjer</string>
+    <string name="line_tools_description">Sortér, filtrér, saml eller ret linjer, fjern dubletter</string>
+    <string name="line_tools_keywords">line, sort, dedupe, count, grep, filter, join, split, crlf, uniq, shuffle, linjer, sortere, dubletter, blande</string>
+    <string name="line_tools_operation">Handling</string>
+    <string name="line_tools_op_sort">Sortér A–Z</string>
+    <string name="line_tools_op_sort_desc">Sortér Z–A</string>
+    <string name="line_tools_op_natural">Sortér naturligt</string>
+    <string name="line_tools_op_sort_ignore_case">Sortér, ignorér store/små bogstaver</string>
+    <string name="line_tools_op_sort_length">Sortér efter længde</string>
+    <string name="line_tools_op_reverse">Vend rækkefølgen</string>
+    <string name="line_tools_op_shuffle">Bland</string>
+    <string name="line_tools_op_dedupe">Fjern dubletter</string>
+    <string name="line_tools_op_dedupe_ignore_case">Fjern dubletter, ignorér store/små bogstaver</string>
+    <string name="line_tools_op_duplicates">Behold kun dubletter</string>
+    <string name="line_tools_op_count_each">Tæl forekomster</string>
+    <string name="line_tools_op_filter">Filtrér linjer (grep)</string>
+    <string name="line_tools_op_join">Saml linjer til en liste</string>
+    <string name="line_tools_op_split">Opdel i linjer</string>
+    <string name="line_tools_op_remove_blank">Fjern tomme linjer</string>
+    <string name="line_tools_op_trim">Trim linjer</string>
+    <string name="line_tools_op_trim_end">Fjern blanktegn sidst på linjen</string>
+    <string name="line_tools_op_number">Nummerér linjer</string>
+    <string name="line_tools_op_unnumber">Fjern linjenumre</string>
+    <string name="line_tools_op_tabs_to_spaces">Tabulatorer til mellemrum</string>
+    <string name="line_tools_op_spaces_to_tabs">Indledende mellemrum til tabulatorer</string>
+    <string name="line_tools_op_to_lf">Linjeafslutninger til LF</string>
+    <string name="line_tools_op_to_crlf">Linjeafslutninger til CRLF</string>
+    <string name="line_tools_op_remove_bom">Fjern BOM</string>
+    <string name="line_tools_pattern_regex">Regulært udtryk</string>
+    <string name="line_tools_pattern_text">Tekst, der skal findes</string>
+    <string name="line_tools_invert">Invertér</string>
+    <string name="line_tools_shuffle_again">Bland igen</string>
+    <string name="line_tools_separator">Skilletegn</string>
+    <string name="line_tools_wrap">Parenteser</string>
+    <string name="line_tools_wrap_none">Ingen</string>
+    <string name="line_tools_quote">Anførselstegn</string>
+    <string name="line_tools_quote_none">Ingen</string>
+    <string name="line_tools_quote_single">\'a\' (fordobler \' i teksten)</string>
+    <string name="line_tools_quote_double">\"a\" (\\\" i teksten)</string>
+    <string name="line_tools_delimiter">Skilletegn</string>
+    <string name="line_tools_delimiter_hint">Lad feltet være tomt for at opdele ved blanktegn</string>
+    <string name="line_tools_tab_width">Tabulatorbredde</string>
+    <string name="line_tools_output_title">Output, %1$s</string>
+    <string name="line_tools_output_title_ending">Output, %1$s, %2$s</string>
+    <plurals name="line_tools_lines">
+        <item quantity="one">%1$d linje</item>
+        <item quantity="other">%1$d linjer</item>
+    </plurals>
+    <plurals name="line_tools_lines_of">
+        <item quantity="one">%1$d af %2$d linje</item>
+        <item quantity="other">%1$d af %2$d linjer</item>
+    </plurals>
+    <string name="line_tools_mixed_endings">Blandede linjeafslutninger</string>
+    <string name="line_tools_ending_and_bom">%1$s, BOM</string>
+    <string name="line_tools_error_regex">Ugyldig regex: %1$s. Escape specialtegn som ( [ . * med \\.</string>
+    <string name="line_tools_error_unclosed_class">der mangler en ] til at lukke tegnklassen</string>
+    <string name="line_tools_error_too_large">Resultatet er for stort til enhedens hukommelse.</string>
+</resources>

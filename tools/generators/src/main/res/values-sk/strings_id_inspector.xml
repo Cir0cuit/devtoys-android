@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idinspect_hint">Rozpozná ID typu UUID, ULID, KSUID, ObjectId a Snowflake.</string>
+    <string name="idinspect_error_empty">Prilepte ID, ktoré chcete preskúmať.</string>
+    <string name="idinspect_error_unknown">Nerozpoznané ID.</string>
+    <string name="idinspect_error_unrecognized">Nerozpoznané ID. Prilepte UUID (32 šestnástkových číslic alebo Base64), ULID (26 znakov), KSUID (27 znakov), ObjectId (24 šestnástkových číslic) alebo Snowflake (15–19 číslic).</string>
+    <string name="idinspect_error_snowflake_too_large">Číslo %1$s je príliš veľké na 64-bitové ID Snowflake.</string>
+    <string name="idinspect_type">Typ</string>
+    <string name="idinspect_time_utc">Čas (UTC)</string>
+    <string name="idinspect_time_local">Miestny čas</string>
+    <string name="idinspect_unix_ms">Unixový čas (ms)</string>
+    <string name="idinspect_version">Verzia</string>
+    <string name="idinspect_version_none">žiadna</string>
+    <string name="idinspect_variant">Variant</string>
+    <string name="idinspect_variant_ncs">NCS (zastaraný)</string>
+    <string name="idinspect_variant_microsoft">Microsoft (zastaraný)</string>
+    <string name="idinspect_variant_reserved">Rezervovaný</string>
+    <string name="idinspect_clock_sequence">Sekvencia hodín</string>
+    <string name="idinspect_node">Uzol</string>
+    <string name="idinspect_canonical">Kanonický zápis</string>
+    <string name="idinspect_braced_uppercase">V zložených zátvorkách, veľké písmená</string>
+    <string name="idinspect_as_ulid">Ako ULID</string>
+    <string name="idinspect_as_uuid">Ako UUID</string>
+    <string name="idinspect_random_process">Náhodná hodnota / proces</string>
+    <string name="idinspect_counter">Počítadlo</string>
+    <string name="idinspect_randomness">Náhodná časť</string>
+    <string name="idinspect_payload">Payload</string>
+    <string name="idinspect_time_discord">Čas Discord (UTC)</string>
+    <string name="idinspect_time_twitter">Čas Twitter / X (UTC)</string>
+    <string name="idinspect_machine">ID stroja</string>
+    <string name="idinspect_machine_value">%1$d (vyšších 5 bitov: %2$d, nižších 5 bitov: %3$d)</string>
+    <string name="idinspect_sequence">Poradové číslo</string>
+</resources>

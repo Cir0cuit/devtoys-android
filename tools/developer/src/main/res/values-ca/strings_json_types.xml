@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_types_title">JSON a tipus</string>
+    <string name="json_types_description">Genera models tipats a partir de JSON</string>
+    <string name="json_types_keywords">tipus, kotlin, typescript, swift, go, java, python, csharp, dart, rust, classe, model, generar codi</string>
+    <string name="json_types_language">Llenguatge</string>
+    <string name="json_types_library">Biblioteca</string>
+    <string name="json_types_library_none">Cap</string>
+    <string name="json_types_all_nullable">Tot pot ser null</string>
+    <string name="json_types_mutable">Mutable</string>
+    <string name="json_types_camel_case">Claus en camelCase</string>
+    <plurals name="json_types_error_depth">
+        <item quantity="one">El JSON té massa nivells d\'imbricació. N\'hi ha d\'haver menys de %1$d.</item>
+        <item quantity="many">El JSON té massa nivells d\'imbricació. N\'hi ha d\'haver menys de %1$d.</item>
+        <item quantity="other">El JSON té massa nivells d\'imbricació. N\'hi ha d\'haver menys de %1$d.</item>
+    </plurals>
+    <string name="json_types_error_stack">El JSON té massa nivells d\'imbricació per convertir-lo.</string>
+    <string name="json_types_error_invalid">El JSON no és vàlid: %1$s</string>
+    <string name="json_types_error_at">línia %1$d, columna %2$d: %3$s.</string>
+    <string name="json_types_error_check">comprova els claudàtors, les claus {}, les cometes i les comes.</string>
+    <string name="json_types_error_root">el nivell superior ha de ser un objecte o una matriu.</string>
+    <string name="json_types_problem_end">final inesperat del JSON</string>
+    <string name="json_types_problem_key">una clau ha de ser una cadena</string>
+    <string name="json_types_problem_colon">s\'esperava \':\' després d\'una clau</string>
+    <string name="json_types_problem_comma">s\'esperava \',\' o \'}\'</string>
+    <string name="json_types_problem_rest">text inesperat després del final del JSON</string>
+</resources>

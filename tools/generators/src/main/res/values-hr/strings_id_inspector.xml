@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idinspect_hint">Prepoznaje UUID, ULID, KSUID, ObjectId i Snowflake ID-ove.</string>
+    <string name="idinspect_error_empty">Zalijepite ID da biste ga pregledali.</string>
+    <string name="idinspect_error_unknown">ID nije prepoznat.</string>
+    <string name="idinspect_error_unrecognized">ID nije prepoznat. Zalijepite UUID (32 hex znamenke ili Base64), ULID (26 znakova), KSUID (27 znakova), ObjectId (24 hex znamenke) ili Snowflake (15–19 znamenki).</string>
+    <string name="idinspect_error_snowflake_too_large">%1$s je prevelik broj za 64-bitni Snowflake ID.</string>
+    <string name="idinspect_type">Vrsta</string>
+    <string name="idinspect_time_utc">Vrijeme (UTC)</string>
+    <string name="idinspect_time_local">Lokalno vrijeme</string>
+    <string name="idinspect_unix_ms">Unix vrijeme (ms)</string>
+    <string name="idinspect_version">Verzija</string>
+    <string name="idinspect_version_none">nije primjenjivo</string>
+    <string name="idinspect_variant">Varijanta</string>
+    <string name="idinspect_variant_ncs">NCS (zastarjelo)</string>
+    <string name="idinspect_variant_microsoft">Microsoft (zastarjelo)</string>
+    <string name="idinspect_variant_reserved">Rezervirano</string>
+    <string name="idinspect_clock_sequence">Sekvenca sata</string>
+    <string name="idinspect_node">Čvor</string>
+    <string name="idinspect_canonical">Kanonski oblik</string>
+    <string name="idinspect_braced_uppercase">U vitičastim zagradama, velika slova</string>
+    <string name="idinspect_as_ulid">Kao ULID</string>
+    <string name="idinspect_as_uuid">Kao UUID</string>
+    <string name="idinspect_random_process">Nasumično / proces</string>
+    <string name="idinspect_counter">Brojač</string>
+    <string name="idinspect_randomness">Nasumični dio</string>
+    <string name="idinspect_payload">Payload</string>
+    <string name="idinspect_time_discord">Discord vrijeme (UTC)</string>
+    <string name="idinspect_time_twitter">Twitter / X vrijeme (UTC)</string>
+    <string name="idinspect_machine">ID stroja</string>
+    <string name="idinspect_machine_value">%1$d (viših 5 bitova: %2$d, nižih 5 bitova: %3$d)</string>
+    <string name="idinspect_sequence">Redni broj</string>
+</resources>

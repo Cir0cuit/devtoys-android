@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_stats_title">Статистика тексту</string>
+    <string name="text_stats_description">Кількість символів, слів, рядків і байтів</string>
+    <string name="text_stats_keywords">підрахунок, порахувати, лічильник, аналіз, довжина, слова, символи, байти, графеми, рядки, count</string>
+    <string name="text_stats_chars">Символи (одиниці UTF-16)</string>
+    <string name="text_stats_code_points">Кодові точки</string>
+    <string name="text_stats_graphemes">Графеми (видимі символи)</string>
+    <string name="text_stats_words">Слова</string>
+    <string name="text_stats_sentences">Речення</string>
+    <string name="text_stats_lines">Рядки</string>
+    <plurals name="text_stats_lines_value">
+        <item quantity="one">%1$d (непорожніх: %2$d)</item>
+        <item quantity="few">%1$d (непорожніх: %2$d)</item>
+        <item quantity="many">%1$d (непорожніх: %2$d)</item>
+        <item quantity="other">%1$d (непорожніх: %2$d)</item>
+    </plurals>
+    <string name="text_stats_longest_line">Найдовший рядок</string>
+    <plurals name="text_stats_longest_line_value">
+        <item quantity="one">%1$d символ</item>
+        <item quantity="few">%1$d символи</item>
+        <item quantity="many">%1$d символів</item>
+        <item quantity="other">%1$d символу</item>
+    </plurals>
+    <string name="text_stats_line_endings">Кінці рядків</string>
+    <string name="text_stats_line_endings_none">Немає</string>
+    <string name="text_stats_line_endings_mixed">Змішані (%1$s)</string>
+    <string name="text_stats_bytes">Байти</string>
+    <string name="text_stats_latin1_not_encodable">не кодується в Latin-1</string>
+    <string name="text_stats_reading_time">Час читання</string>
+    <string name="text_stats_under_one_minute">менше 1 хв</string>
+    <plurals name="text_stats_minutes">
+        <item quantity="one">%1$d хв</item>
+        <item quantity="few">%1$d хв</item>
+        <item quantity="many">%1$d хв</item>
+        <item quantity="other">%1$d хв</item>
+    </plurals>
+    <string name="text_stats_top_words">Найчастіші слова</string>
+</resources>

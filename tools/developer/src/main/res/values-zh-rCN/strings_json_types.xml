@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_types_title">JSON 转类型定义</string>
+    <string name="json_types_description">由 JSON 生成带类型的模型代码</string>
+    <string name="json_types_keywords">kotlin, typescript, swift, go, java, python, csharp, dart, rust, 模型, 实体类, 代码生成, 结构体</string>
+    <string name="json_types_language">语言</string>
+    <string name="json_types_library">库</string>
+    <string name="json_types_library_none">无</string>
+    <string name="json_types_all_nullable">全部可为空</string>
+    <string name="json_types_mutable">可变</string>
+    <string name="json_types_camel_case">camelCase 键名</string>
+    <plurals name="json_types_error_depth">
+        <item quantity="other">JSON 嵌套过深。嵌套层数必须少于 %1$d 层。</item>
+    </plurals>
+    <string name="json_types_error_stack">JSON 嵌套过深，无法转换。</string>
+    <string name="json_types_error_invalid">不是有效的 JSON：%1$s</string>
+    <string name="json_types_error_at">第 %1$d 行，第 %2$d 列：%3$s。</string>
+    <string name="json_types_error_check">请检查括号、引号和逗号。</string>
+    <string name="json_types_error_root">顶层必须是对象或数组。</string>
+    <string name="json_types_problem_end">JSON 意外结束</string>
+    <string name="json_types_problem_key">键必须是字符串</string>
+    <string name="json_types_problem_colon">键后应为 \':\'</string>
+    <string name="json_types_problem_comma">应为 \',\' 或 \'}\'</string>
+    <string name="json_types_problem_rest">JSON 结束后有意外的文本</string>
+</resources>

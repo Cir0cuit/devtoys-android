@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="case_title">Büyük/küçük harf dönüştürücü</string>
+    <string name="case_description">Büyük, küçük, başlık, camel, snake, kebab düzeni</string>
+    <string name="case_keywords">case, upper, lower, camel, snake, kebab, title, slug, slugify, train, dot, harf düzeni</string>
+    <string name="case_upper">Büyük harf</string>
+    <string name="case_lower">Küçük harf</string>
+    <string name="case_title_case">Başlık düzeni</string>
+    <string name="case_sentence">Cümle düzeni</string>
+    <string name="case_slug">Slug</string>
+    <string name="case_ascii_fold">ASCII karşılığı</string>
+    <string name="case_swap">Ters harf düzeni</string>
+    <string name="case_alternating">Dönüşümlü harf düzeni</string>
+    <string name="case_detected">Algılanan: %1$s</string>
+    <string name="case_share_named">Paylaş: %1$s</string>
+    <string name="case_device_locale">Normal yazı düzenlerinde cihazın yerel ayarını kullan</string>
+    <string name="case_hint">Kopyalamak için satıra dokunun, paylaşmak için uzun basın.</string>
+</resources>

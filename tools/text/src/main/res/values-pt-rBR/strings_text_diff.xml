@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_diff_title">Comparador de textos</string>
+    <string name="text_diff_description">Comparar dois textos linha por linha</string>
+    <string name="text_diff_keywords">diff, comparar, diferença, patch, unified</string>
+    <string name="text_diff_old_text">Texto antigo</string>
+    <string name="text_diff_new_text">Texto novo</string>
+    <string name="text_diff_differences">Diferenças</string>
+    <string name="text_diff_open_old">Abrir arquivo como texto antigo</string>
+    <string name="text_diff_open_new">Abrir arquivo como texto novo</string>
+    <string name="text_diff_swap">Trocar texto antigo e novo</string>
+    <string name="text_diff_copy_differences">Copiar diferenças</string>
+    <string name="text_diff_share_patch">Compartilhar patch</string>
+    <string name="text_diff_save_patch">Salvar patch</string>
+    <string name="text_diff_mode_words">Palavras</string>
+    <string name="text_diff_mode_chars">Caracteres</string>
+    <string name="text_diff_mode_patch">Patch</string>
+    <string name="text_diff_trim_lines">Aparar linhas</string>
+    <string name="text_diff_ignore_spaces">Ignorar espaços</string>
+    <string name="text_diff_ignore_blank_lines">Ignorar linhas em branco</string>
+    <string name="text_diff_summary">%1$s, %2$s</string>
+    <plurals name="text_diff_summary_lines">
+        <item quantity="one">+%1$d −%2$d linha</item>
+        <item quantity="many">+%1$d −%2$d de linhas</item>
+        <item quantity="other">+%1$d −%2$d linhas</item>
+    </plurals>
+    <plurals name="text_diff_summary_changes">
+        <item quantity="one">%1$d alteração</item>
+        <item quantity="many">%1$d de alterações</item>
+        <item quantity="other">%1$d alterações</item>
+    </plurals>
+    <string name="text_diff_computing">Calculando…</string>
+    <string name="text_diff_empty">Digite os textos para comparar.</string>
+    <string name="text_diff_identical">Os textos são idênticos.</string>
+    <string name="text_diff_only_line_endings">Todas as linhas são iguais. Só os fins de linha diferem.</string>
+    <string name="text_diff_none_with_options">Nenhuma diferença com as opções “Ignorar” atuais.</string>
+    <string name="text_diff_too_many_differences">Os textos diferem em pontos demais para comparar. Compare trechos mais curtos.</string>
+    <string name="text_diff_too_large">Os textos são grandes demais para comparar. Compare trechos mais curtos.</string>
+    <string name="text_diff_binary_file">Este arquivo parece ser binário. Abra um arquivo de texto.</string>
+</resources>

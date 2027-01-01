@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="yaml_json_description">YAML ile JSON arasında dönüştürme yapın</string>
+    <string name="yaml_json_keywords">yml, dönüştürücü, çevirici, dönüştür, converter</string>
+    <string name="yaml_json_to_json">YAML\'den JSON\'a</string>
+    <string name="yaml_json_to_yaml">JSON\'dan YAML\'ye</string>
+    <string name="yaml_json_yaml_input">YAML girdisi</string>
+    <string name="yaml_json_split">Diziyi belgelere böl</string>
+    <string name="yaml_json_notice_custom_tags">Özel etiketler anahtar olarak korunur: %1$s → %2$s.</string>
+    <string name="yaml_json_error_not_integer">“%1$s” bir tam sayı değil.</string>
+    <string name="yaml_json_error_not_number">“%1$s” bu aracın okuyabileceği bir sayı değil.</string>
+    <string name="yaml_json_error_no_content">YAML içerik barındırmıyor, yalnızca yorum veya yönerge var.</string>
+</resources>

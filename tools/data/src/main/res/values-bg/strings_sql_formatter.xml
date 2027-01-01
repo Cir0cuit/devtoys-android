@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sql_formatter_title">Форматиране на SQL</string>
+    <string name="sql_formatter_description">Форматиране или минифициране на SQL заявки</string>
+    <string name="sql_formatter_keywords">sql, format, minify, query, форматер, минифициране, заявка</string>
+    <string name="sql_formatter_input">Входен SQL</string>
+    <string name="sql_formatter_case_upper">Главни букви</string>
+    <string name="sql_formatter_case_lower">Малки букви</string>
+    <string name="sql_formatter_case_keep">Без промяна</string>
+    <string name="sql_formatter_output_minified">Минифициран SQL</string>
+    <string name="sql_formatter_output_formatted">Форматиран SQL</string>
+    <string name="sql_formatter_error">Входните данни не може да се форматират. %1$s</string>
+    <string name="sql_formatter_not_closed">Има незатворен низ, име в кавички или коментар, затова всичко след началото му е оставено без промяна.</string>
+</resources>

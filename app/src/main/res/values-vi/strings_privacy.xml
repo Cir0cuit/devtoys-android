@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_title">CHÍNH SÁCH QUYỀN RIÊNG TƯ CỦA DEVTOYS</string>
+    <string name="privacy_updated">Cập nhật lần cuối: Tháng 12 năm 2026</string>
+    <string name="privacy_intro">DevToys là ứng dụng nguồn mở do Bartłomiej Aleksander Smolnik (Cir0cuit) (“tôi” hoặc “của tôi”) duy trì. Trang này thông báo cho bạn về các chính sách của tôi liên quan đến việc thu thập, sử dụng và tiết lộ dữ liệu cá nhân khi bạn sử dụng ứng dụng này (“Ứng dụng”).</string>
+    <string name="privacy_zero_data_title">1. NGUYÊN TẮC “KHÔNG DỮ LIỆU” NGHIÊM NGẶT</string>
+    <string name="privacy_zero_data">Ứng dụng được xây dựng trên cam kết nền tảng về quyền riêng tư và giảm thiểu dữ liệu. Tôi không thu thập, xử lý, ghi lại hay truyền đi bất kỳ dữ liệu cá nhân, số liệu phân tích việc sử dụng, dữ liệu đo từ xa hay báo cáo sự cố nào.</string>
+    <string name="privacy_local_title">2. CHỈ XỬ LÝ TRÊN THIẾT BỊ</string>
+    <string name="privacy_local">Mọi thao tác và tiện ích do Ứng dụng cung cấp đều chỉ xử lý dữ liệu trên thiết bị của bạn, không có ngoại lệ. Dữ liệu bạn nhập, cấu hình và kết quả được tạo ra không bao giờ rời khỏi thiết bị của bạn và không bao giờ đi qua máy chủ của tôi hay hạ tầng của bất kỳ bên thứ ba nào. Ứng dụng được loại khỏi tính năng sao lưu lên đám mây của Android. Nếu bạn chuyển sang thiết bị mới bằng tính năng chuyển trực tiếp của Android, các cài đặt, mục yêu thích và danh sách hãng đã nhập sẽ được sao chép sang thiết bị đó.</string>
+    <string name="privacy_no_sharing_title">3. KHÔNG THU THẬP HAY CHIA SẺ DỮ LIỆU</string>
+    <string name="privacy_no_sharing">Vì Ứng dụng không thu thập bất kỳ dữ liệu nào nên hoàn toàn không có việc chia sẻ, bán hay phân phối dữ liệu cho bất kỳ bên thứ ba, nhà quảng cáo hay nhà cung cấp dịch vụ phân tích nào. Tôi không theo dõi hành vi của bạn và cũng không lập hồ sơ dựa trên việc bạn sử dụng Ứng dụng.</string>
+    <string name="privacy_permissions_title">4. QUYỀN TRÊN THIẾT BỊ</string>
+    <string name="privacy_permissions">Ứng dụng không yêu cầu bất kỳ quyền nào trên thiết bị và không có quyền truy cập mạng. Việc chụp ảnh, chọn ảnh, mở hoặc lưu tệp đều diễn ra qua các màn hình của chính Android, và Ứng dụng chỉ nhận được mục mà bạn chọn. Ứng dụng chỉ đọc bộ nhớ tạm khi bạn nhấn nút “Dán” và chỉ ghi vào đó khi bạn sao chép một kết quả. Nếu bạn nhập danh sách hãng của địa chỉ MAC, danh sách đó chỉ được lưu trong bộ nhớ lưu trữ riêng của ứng dụng và không bao giờ rời khỏi thiết bị của bạn.</string>
+    <string name="privacy_shared_content_title">5. NỘI DUNG CHIA SẺ TỪ ỨNG DỤNG KHÁC</string>
+    <string name="privacy_shared_content">Bạn có thể gửi văn bản, ảnh hoặc tệp đến Ứng dụng qua menu chia sẻ của Android, hoặc mở tệp bằng Ứng dụng từ trình quản lý tệp. Nội dung được chia sẻ hoặc mở chỉ được chuyển đến công cụ bạn chọn (hoặc công cụ duy nhất xử lý loại tệp đó), được xử lý trên thiết bị của bạn và không được giữ lâu hơn thời gian công cụ đó giữ đầu vào của nó. Văn bản dài có thể còn lại trong bộ nhớ đệm riêng của Ứng dụng khoảng một ngày. Nội dung này không bao giờ được lưu ở nơi khác hay truyền đi. Ứng dụng chỉ nhận được những gì bạn chủ động chia sẻ hoặc mở.</string>
+    <string name="privacy_children_title">6. QUYỀN RIÊNG TƯ CỦA TRẺ EM</string>
+    <string name="privacy_children">Chính sách không dữ liệu nghiêm ngặt của tôi áp dụng cho tất cả mọi người. Tôi không thu thập bất kỳ thông tin nhận dạng cá nhân nào của bất kỳ ai, kể cả trẻ em dưới 13 tuổi.</string>
+    <string name="privacy_changes_title">7. THAY ĐỔI ĐỐI VỚI CHÍNH SÁCH QUYỀN RIÊNG TƯ NÀY</string>
+    <string name="privacy_changes">Các thay đổi đối với Chính sách quyền riêng tư này được công bố trong Ứng dụng và trong repository mã nguồn công khai. Các thay đổi có hiệu lực khi được công bố.</string>
+    <string name="privacy_contact_title">8. LIÊN HỆ</string>
+    <string name="privacy_contact">Nếu bạn có câu hỏi về Chính sách quyền riêng tư này, vui lòng tạo issue tại:\n%1$s</string>
+    <string name="privacy_translation_note">Đây là bản dịch. Nếu bản dịch khác với bản tiếng Anh thì bản tiếng Anh được áp dụng.</string>
+</resources>

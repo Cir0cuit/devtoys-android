@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accent_dynamic">Dynamická</string>
+    <string name="accent_blue">Modrá</string>
+    <string name="accent_violet">Fialová</string>
+    <string name="accent_green">Zelená</string>
+    <string name="accent_orange">Oranžová</string>
+    <string name="accent_red">Červená</string>
+    <string name="accent_yellow">Žlutá</string>
+    <string name="accent_teal">Modrozelená</string>
+    <string name="accent_pink">Růžová</string>
+    <string name="accent_cyan">Azurová</string>
+    <string name="accent_indigo">Indigová</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_formatter_title">XML-formaterare</string>
+    <string name="xml_formatter_description">Formatera, minifiera och sök i XML med XPath</string>
+    <string name="xml_formatter_keywords">xml, formatera, minifiera, xpath, fråga, indrag</string>
+    <string name="xml_formatter_input">XML-indata</string>
+    <string name="xml_formatter_xpath">XPath-fråga (valfritt)</string>
+    <string name="xml_formatter_xpath_hint">Använd d: för ett standardnamnrum</string>
+    <string name="xml_formatter_formatted">Formaterad XML</string>
+    <string name="xml_formatter_minified">Minifierad XML</string>
+    <string name="xml_formatter_xpath_result">Resultat</string>
+    <string name="xml_formatter_no_matches">Inga träffar</string>
+    <plurals name="xml_formatter_matches">
+        <item quantity="one">%1$d träff</item>
+        <item quantity="other">%1$d träffar</item>
+    </plurals>
+    <plurals name="xml_formatter_matches_limited">
+        <item quantity="one">%1$d träff, de första %2$d visas</item>
+        <item quantity="other">%1$d träffar, de första %2$d visas</item>
+    </plurals>
+    <string name="xml_formatter_error_dtd">Interna DTD-delmängder stöds inte</string>
+    <string name="xml_formatter_error_end_tag">%1$s förväntades men %2$s hittades</string>
+    <string name="xml_formatter_error_query">Det gick inte att köra frågan. %1$s</string>
+    <string name="xml_formatter_error_xpath">Ogiltigt XPath-uttryck. Kontrollera syntaxen, t.ex. %1$s.</string>
+    <string name="xml_formatter_error_xpath_reason">Ogiltigt XPath-uttryck. %1$s. Kontrollera syntaxen, t.ex. %2$s.</string>
+</resources>

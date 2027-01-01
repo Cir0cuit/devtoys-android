@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_save_as">Αποθήκευση ως</string>
+    <string name="json_use_result">Χρήση του αποτελέσματος ως εισόδου</string>
+    <string name="json_indentation">Εσοχή</string>
+    <string name="json_indent_tab">Tab</string>
+    <string name="json_sort_keys">Ταξινόμηση κλειδιών</string>
+    <string name="json_tree_copy_value">Αντιγραφή τιμής</string>
+    <string name="json_tree_copy_path">Αντιγραφή διαδρομής</string>
+    <string name="json_tree_collapse">Σύμπτυξη</string>
+    <string name="json_tree_expand">Ανάπτυξη</string>
+    <string name="json_tree_show_more">Εμφάνιση %1$d ακόμη</string>
+    <string name="json_tree_hint">Πατήστε μια τιμή για ανάπτυξη ή αντιγραφή. Πατήστε παρατεταμένα για αντιγραφή της διαδρομής της.</string>
+    <string name="json_error_position">Γραμμή %1$d, στήλη %2$d: %3$s.</string>
+    <string name="json_reason_malformed">JSON εσφαλμένης μορφής</string>
+    <string name="json_reason_invalid">μη έγκυρο JSON</string>
+    <string name="json_reason_trailing">μη αναμενόμενο περιεχόμενο μετά την τιμή JSON</string>
+    <string name="json_reason_end_of_input">τέλος της εισόδου</string>
+    <string name="json_reason_expected_name">αναμενόταν όνομα κλειδιού</string>
+    <string name="json_reason_expected_colon">αναμενόταν \':\'</string>
+    <string name="json_reason_expected_value">αναμενόταν τιμή</string>
+    <string name="json_reason_unexpected_value">μη αναμενόμενη τιμή</string>
+    <string name="json_reason_unterminated_array">πίνακας που δεν κλείνει</string>
+    <string name="json_reason_unterminated_object">αντικείμενο που δεν κλείνει</string>
+    <string name="json_reason_unterminated_string">συμβολοσειρά που δεν κλείνει</string>
+    <string name="json_reason_unterminated_comment">σχόλιο που δεν κλείνει</string>
+    <string name="json_reason_unterminated_escape">ημιτελής ακολουθία διαφυγής</string>
+    <string name="json_reason_invalid_escape">μη έγκυρη ακολουθία διαφυγής</string>
+    <string name="json_reason_bad_unicode_escape">escape Unicode εσφαλμένης μορφής %1$s</string>
+    <string name="json_reason_escaped_apostrophe">μη έγκυρο escape του χαρακτήρα \"\'\" στην αυστηρή λειτουργία</string>
+    <string name="json_reason_escaped_newline">δεν επιτρέπεται escape σε αλλαγή γραμμής στην αυστηρή λειτουργία</string>
+    <string name="json_reason_control_characters">χαρακτήρες ελέγχου (\\u0000-\\u001F) χωρίς escape δεν επιτρέπονται στην αυστηρή λειτουργία</string>
+    <string name="json_reason_invalid_yaml">μη έγκυρο YAML</string>
+    <string name="json_error_invalid">Μη έγκυρο JSON.</string>
+    <string name="json_error_invalid_yaml">Μη έγκυρο YAML</string>
+    <string name="json_error_yaml_too_large">Το έγγραφο γίνεται υπερβολικά μεγάλο μετά την ανάπτυξη των anchor.</string>
+    <string name="json_notice_duplicate_key">Διπλότυπο κλειδί «%1$s» στη γραμμή %2$d. Διατηρείται μόνο η τελευταία τιμή.</string>
+    <string name="json_notice_foreign_numbers">Τιμές χωρίς εισαγωγικά που δεν είναι αριθμοί JSON, όπως 0xFF, .5 ή NaN, έγιναν συμβολοσειρές.</string>
+</resources>

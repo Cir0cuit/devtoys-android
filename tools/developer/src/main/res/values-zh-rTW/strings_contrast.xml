@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="contrast_title">對比度檢查</string>
+    <string name="contrast_description">檢查兩種顏色的 WCAG 對比度</string>
+    <string name="contrast_keywords">對比, wcag, 無障礙, a11y, 顏色, 色彩, 色盲, 色弱, 可讀性, contrast</string>
+    <string name="contrast_text_color">文字顏色</string>
+    <string name="contrast_background">背景</string>
+    <string name="contrast_swap">對調文字和背景顏色</string>
+    <string name="contrast_fix_aa">修正至 AA</string>
+    <string name="contrast_fix_aaa">修正至 AAA</string>
+    <string name="contrast_soften">柔化</string>
+    <string name="contrast_fix_impossible">在此背景上，這個文字顏色不論調亮或調暗都無法達到 %1$s。請選擇較淺或較深的背景。</string>
+    <string name="contrast_sample_large">大型文字，24 px 或 19 px 粗體</string>
+    <string name="contrast_sample_normal">一般內文看起來像這樣。</string>
+    <string name="contrast_check_aa_normal">AA 一般文字</string>
+    <string name="contrast_check_aa_large">AA 大型文字</string>
+    <string name="contrast_check_aaa_normal">AAA 一般文字</string>
+    <string name="contrast_check_aaa_large">AAA 大型文字</string>
+    <string name="contrast_check_ui">介面元件與圖形</string>
+    <string name="contrast_check_comfort">閱讀舒適度</string>
+    <string name="contrast_needs">至少 %1$s</string>
+    <string name="contrast_comfort_limit">%1$s 以下</string>
+    <string name="contrast_comfort_glare">對比度太高會刺眼；請輕觸「柔化」</string>
+    <string name="contrast_pass">通過</string>
+    <string name="contrast_fail">未通過</string>
+    <string name="contrast_too_high">過高</string>
+    <string name="contrast_vision_simulation">色覺模擬</string>
+    <string name="contrast_vision_protanopia">紅色盲</string>
+    <string name="contrast_vision_deuteranopia">綠色盲</string>
+    <string name="contrast_vision_tritanopia">藍色盲</string>
+</resources>

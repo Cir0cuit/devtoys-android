@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="base64_title">Base64 kodlayıcı / çözücü</string>
+    <string name="base64_description">Metni Base64 ile kodlayın veya kodunu çözün</string>
+    <string name="base64_keywords">kodla, kodu çöz, encode, decode, url-safe, mime</string>
+    <string name="base64_alphabet_standard">Standart</string>
+    <string name="base64_alphabet_url_safe">URL uyumlu</string>
+    <string name="base64_option_padding">= dolgusu</string>
+    <string name="base64_option_wrap">76\'da satır kır</string>
+    <string name="base64_error_length">Bu Base64 metni bir karakter fazla veya eksik. Tamamının kopyalandığını kontrol edin.</string>
+    <string name="base64_error_invalid">Bu geçerli bir Base64 değil. Yalnızca A-Z, a-z, 0-9, + / (veya - _) ve = dolgusu kullanın.</string>
+</resources>

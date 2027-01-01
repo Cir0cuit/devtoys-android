@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="line_tools_title">Instrumente pentru linii</string>
+    <string name="line_tools_description">Sortează, filtrează, deduplică, unește sau corectează linii</string>
+    <string name="line_tools_keywords">linie, rânduri, sortare, sort, duplicate, dedupe, numărare, grep, filtrare, unire, join, împărțire, split, crlf, uniq, amestecare</string>
+    <string name="line_tools_operation">Operație</string>
+    <string name="line_tools_op_sort">Sortează A–Z</string>
+    <string name="line_tools_op_sort_desc">Sortează Z–A</string>
+    <string name="line_tools_op_natural">Sortează natural</string>
+    <string name="line_tools_op_sort_ignore_case">Sortează, ignoră majuscule/minuscule</string>
+    <string name="line_tools_op_sort_length">Sortează după lungime</string>
+    <string name="line_tools_op_reverse">Inversează ordinea</string>
+    <string name="line_tools_op_shuffle">Amestecă</string>
+    <string name="line_tools_op_dedupe">Elimină duplicatele</string>
+    <string name="line_tools_op_dedupe_ignore_case">Elimină duplicatele, ignoră majuscule/minuscule</string>
+    <string name="line_tools_op_duplicates">Păstrează doar duplicatele</string>
+    <string name="line_tools_op_count_each">Numără aparițiile</string>
+    <string name="line_tools_op_filter">Filtrează liniile (grep)</string>
+    <string name="line_tools_op_join">Unește liniile într-o listă</string>
+    <string name="line_tools_op_split">Împarte în linii</string>
+    <string name="line_tools_op_remove_blank">Elimină liniile goale</string>
+    <string name="line_tools_op_trim">Elimină spațiile de la capete</string>
+    <string name="line_tools_op_trim_end">Elimină spațiile albe de la final</string>
+    <string name="line_tools_op_number">Numerotează liniile</string>
+    <string name="line_tools_op_unnumber">Elimină numerele liniilor</string>
+    <string name="line_tools_op_tabs_to_spaces">Taburi în spații</string>
+    <string name="line_tools_op_spaces_to_tabs">Spații de la început în taburi</string>
+    <string name="line_tools_op_to_lf">Sfârșituri de linie în LF</string>
+    <string name="line_tools_op_to_crlf">Sfârșituri de linie în CRLF</string>
+    <string name="line_tools_op_remove_bom">Elimină BOM</string>
+    <string name="line_tools_pattern_regex">Expresie regulată</string>
+    <string name="line_tools_pattern_text">Text de găsit</string>
+    <string name="line_tools_invert">Inversează</string>
+    <string name="line_tools_shuffle_again">Amestecă din nou</string>
+    <string name="line_tools_separator">Separator</string>
+    <string name="line_tools_wrap">Încadrare</string>
+    <string name="line_tools_wrap_none">Fără</string>
+    <string name="line_tools_quote">Ghilimele</string>
+    <string name="line_tools_quote_none">Fără</string>
+    <string name="line_tools_quote_single">\'a\' (dublează \' din interior)</string>
+    <string name="line_tools_quote_double">\"a\" (\\\" în interior)</string>
+    <string name="line_tools_delimiter">Separator</string>
+    <string name="line_tools_delimiter_hint">Lasă gol pentru a împărți la spații albe</string>
+    <string name="line_tools_tab_width">Lățimea tabului</string>
+    <string name="line_tools_output_title">Ieșire, %1$s</string>
+    <string name="line_tools_output_title_ending">Ieșire, %1$s, %2$s</string>
+    <plurals name="line_tools_lines">
+        <item quantity="one">%1$d linie</item>
+        <item quantity="few">%1$d linii</item>
+        <item quantity="other">%1$d de linii</item>
+    </plurals>
+    <plurals name="line_tools_lines_of">
+        <item quantity="one">%1$d din %2$d linie</item>
+        <item quantity="few">%1$d din %2$d linii</item>
+        <item quantity="other">%1$d din %2$d de linii</item>
+    </plurals>
+    <string name="line_tools_mixed_endings">sfârșituri de linie mixte</string>
+    <string name="line_tools_ending_and_bom">%1$s, BOM</string>
+    <string name="line_tools_error_regex">Regex nevalid: %1$s. Escapează caracterele speciale, precum ( [ . *, cu \\.</string>
+    <string name="line_tools_error_unclosed_class">Lipsește ] la sfârșitul clasei de caractere</string>
+    <string name="line_tools_error_too_large">Rezultatul este prea mare pentru memoria acestui dispozitiv.</string>
+</resources>

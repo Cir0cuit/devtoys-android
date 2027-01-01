@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="html_entity_title">HTML 實體編碼</string>
+    <string name="html_entity_description">編碼 HTML 實體，尋找並複製符號</string>
+    <string name="html_entity_keywords">html, entity, 解碼, 跳脫, 取消跳脫, 符號, 特殊字元, 箭頭, 貨幣, 複製, 表情符號, unicode, emoji</string>
+    <string name="html_entity_mode_symbols">符號</string>
+    <string name="html_entity_search">依名稱或符號搜尋</string>
+    <string name="html_entity_no_match">沒有符合「%1$s」的實體。</string>
+    <string name="html_entity_copy_symbol">符號</string>
+    <string name="html_entity_copy_code">代碼</string>
+    <string name="html_entity_category_letter">HTML 實體：%1$s</string>
+    <plurals name="html_entity_count">
+        <item quantity="other">%1$d 個實體</item>
+    </plurals>
+    <string name="html_entity_emoji_smileys">表情符號：笑臉與情緒</string>
+    <string name="html_entity_emoji_people">表情符號：人物與身體</string>
+    <string name="html_entity_emoji_animals">表情符號：動物與自然</string>
+    <string name="html_entity_emoji_food">表情符號：食物與飲料</string>
+    <string name="html_entity_emoji_travel">表情符號：旅遊與地點</string>
+    <string name="html_entity_emoji_activities">表情符號：活動</string>
+    <string name="html_entity_emoji_objects">表情符號：物品</string>
+    <string name="html_entity_emoji_symbols">表情符號：符號</string>
+    <string name="html_entity_emoji_flags">表情符號：旗幟</string>
+</resources>

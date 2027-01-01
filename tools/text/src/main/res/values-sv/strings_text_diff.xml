@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_diff_title">Textjämförelse</string>
+    <string name="text_diff_description">Jämför två texter rad för rad</string>
+    <string name="text_diff_keywords">diff, jämför, skillnad, patch, unified</string>
+    <string name="text_diff_old_text">Gammal text</string>
+    <string name="text_diff_new_text">Ny text</string>
+    <string name="text_diff_differences">Skillnader</string>
+    <string name="text_diff_open_old">Öppna fil som gammal text</string>
+    <string name="text_diff_open_new">Öppna fil som ny text</string>
+    <string name="text_diff_swap">Byt plats på gammal och ny text</string>
+    <string name="text_diff_copy_differences">Kopiera skillnader</string>
+    <string name="text_diff_share_patch">Dela patch</string>
+    <string name="text_diff_save_patch">Spara patch</string>
+    <string name="text_diff_mode_words">Ord</string>
+    <string name="text_diff_mode_chars">Tecken</string>
+    <string name="text_diff_mode_patch">Patch</string>
+    <string name="text_diff_trim_lines">Trimma rader</string>
+    <string name="text_diff_ignore_spaces">Ignorera mellanslag</string>
+    <string name="text_diff_ignore_blank_lines">Ignorera tomma rader</string>
+    <string name="text_diff_summary">%1$s, %2$s</string>
+    <plurals name="text_diff_summary_lines">
+        <item quantity="one">+%1$d −%2$d rader</item>
+        <item quantity="other">+%1$d −%2$d rader</item>
+    </plurals>
+    <plurals name="text_diff_summary_changes">
+        <item quantity="one">%1$d ändring</item>
+        <item quantity="other">%1$d ändringar</item>
+    </plurals>
+    <string name="text_diff_computing">Beräknar …</string>
+    <string name="text_diff_empty">Ange text att jämföra.</string>
+    <string name="text_diff_identical">Texterna är identiska.</string>
+    <string name="text_diff_only_line_endings">Alla rader stämmer överens. Bara radsluten skiljer sig åt.</string>
+    <string name="text_diff_none_with_options">Inga skillnader med de valda ignoreringsalternativen.</string>
+    <string name="text_diff_too_many_differences">Texterna skiljer sig åt på för många ställen för att kunna jämföras. Jämför kortare delar.</string>
+    <string name="text_diff_too_large">Texterna är för stora för att jämföras. Jämför kortare delar.</string>
+    <string name="text_diff_binary_file">Detta ser ut som en binärfil. Öppna en textfil i stället.</string>
+</resources>

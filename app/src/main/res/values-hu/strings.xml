@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_tools">Eszközök</string>
+    <string name="tab_favorites">Kedvencek</string>
+    <string name="tab_settings">Beállítások</string>
+    <string name="tools_search">Keresés %1$d eszköz között</string>
+    <string name="tools_search_clear">Keresés törlése</string>
+    <string name="tools_search_empty">Nincs ilyen eszköz: „%1$s”. Próbálkozzon rövidebb szóval.</string>
+    <string name="tools_recent">Legutóbbiak</string>
+    <string name="tools_favorite">Kedvenc</string>
+    <string name="favorites_empty">Még nincsenek kedvencek</string>
+    <string name="favorites_empty_note">Nyisson meg egy eszközt, és koppintson a csillagra, vagy tartsa nyomva az eszközt a listában.</string>
+    <string name="share_no_tool">Ezt egyik eszköz sem tudja megnyitni</string>
+    <string name="share_open_failed">A fájl nem nyitható meg: %1$s</string>
+    <string name="share_open_image">Kép megnyitása ezzel</string>
+    <string name="share_open_text">Szöveg megnyitása ezzel</string>
+    <string name="share_open_file">„%1$s” megnyitása ezzel</string>
+    <string name="settings_language">Nyelv</string>
+    <string name="settings_language_system">Rendszer alapértelmezése</string>
+    <string name="settings_appearance">Megjelenés</string>
+    <string name="settings_theme">Téma</string>
+    <string name="settings_theme_system">Rendszer</string>
+    <string name="settings_theme_light">Világos</string>
+    <string name="settings_theme_dark">Sötét</string>
+    <string name="settings_accent">Kiemelőszín</string>
+    <string name="settings_amoled">AMOLED-fekete</string>
+    <string name="settings_amoled_note">Teljesen fekete háttér a sötét témában</string>
+    <string name="settings_amoled_unavailable">Sötét témában érhető el</string>
+    <string name="settings_display">Kijelző</string>
+    <string name="settings_hide_status_bar">Állapotsor elrejtése</string>
+    <string name="settings_accessibility">Kisegítő lehetőségek</string>
+    <string name="settings_high_contrast">Nagy kontraszt</string>
+    <string name="settings_high_contrast_note">Kontrasztosabb szövegek és körvonalak</string>
+    <string name="settings_about">Névjegy</string>
+    <string name="settings_report">Hiba jelentése vagy funkció kérése</string>
+    <string name="settings_source">Forráskód</string>
+    <string name="settings_libraries">Nyílt forráskódú licencek</string>
+    <string name="settings_license">Licenc (Apache 2.0)</string>
+    <string name="settings_privacy">Adatvédelmi szabályzat</string>
+    <string name="settings_version">Verzió: %1$s</string>
+</resources>

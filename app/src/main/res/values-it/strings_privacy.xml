@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_title">INFORMATIVA SULLA PRIVACY DI DEVTOYS</string>
+    <string name="privacy_updated">Ultimo aggiornamento: dicembre 2026</string>
+    <string name="privacy_intro">DevToys è un\'applicazione open source mantenuta da Bartłomiej Aleksander Smolnik (Cir0cuit) (“io”, “me” o “mio”). Questa pagina ti informa sulle mie politiche relative alla raccolta, all\'uso e alla divulgazione dei dati personali quando utilizzi l\'applicazione (l\'“Applicazione”).</string>
+    <string name="privacy_zero_data_title">1. RIGOROSA POLITICA “ZERO DATI”</string>
+    <string name="privacy_zero_data">L\'Applicazione si basa su un impegno fondamentale per la privacy e la minimizzazione dei dati. Non raccolgo, elaboro, registro né trasmetto alcun dato personale, statistica di utilizzo, dato di telemetria o segnalazione di arresto anomalo.</string>
+    <string name="privacy_local_title">2. ELABORAZIONE ESCLUSIVAMENTE LOCALE</string>
+    <string name="privacy_local">Tutte le operazioni e le utilità offerte dall\'Applicazione elaborano i dati unicamente ed esclusivamente sul tuo dispositivo locale. I dati che inserisci, le configurazioni e i risultati generati non lasciano mai il tuo dispositivo e non transitano mai attraverso i miei server o infrastrutture di terze parti. L\'Applicazione è esclusa dal backup su cloud di Android. Se passi a un nuovo dispositivo con il trasferimento diretto di Android, le impostazioni, i preferiti e un eventuale elenco di produttori importato vengono copiati su di esso.</string>
+    <string name="privacy_no_sharing_title">3. NESSUNA RACCOLTA O CONDIVISIONE DI DATI</string>
+    <string name="privacy_no_sharing">Poiché l\'Applicazione non raccoglie alcun dato, non avviene in alcun modo la condivisione, la vendita o la distribuzione di dati a terze parti, inserzionisti o fornitori di servizi di analisi. Non traccio il tuo comportamento né creo profili basati sul tuo utilizzo dell\'Applicazione.</string>
+    <string name="privacy_permissions_title">4. AUTORIZZAZIONI DEL DISPOSITIVO</string>
+    <string name="privacy_permissions">L\'Applicazione non richiede alcuna autorizzazione del dispositivo e non ha accesso alla rete. Per scattare una foto, scegliere un\'immagine e aprire o salvare un file si utilizzano le schermate di Android, e l\'Applicazione riceve soltanto l\'elemento che scegli. L\'Applicazione legge gli appunti solo quando tocchi un pulsante Incolla e vi scrive solo quando copi un risultato. Se importi un elenco di produttori MAC, questo viene salvato solo nello spazio di archiviazione privato dell\'app e non lascia mai il tuo dispositivo.</string>
+    <string name="privacy_shared_content_title">5. CONTENUTI CONDIVISI DA ALTRE APP</string>
+    <string name="privacy_shared_content">Puoi inviare testo, immagini o file all\'Applicazione tramite il menu di condivisione di Android oppure aprire file con essa da un gestore di file. I contenuti condivisi o aperti vengono passati solo allo strumento che scegli (o all\'unico strumento che gestisce quel tipo di file), elaborati sul tuo dispositivo e conservati non più a lungo di quanto quello strumento conservi il proprio input. I testi lunghi possono rimanere nella cache privata dell\'Applicazione per circa un giorno. I contenuti non vengono mai memorizzati altrove né trasmessi. L\'Applicazione riceve solo ciò che condividi o apri esplicitamente.</string>
+    <string name="privacy_children_title">6. PRIVACY DEI MINORI</string>
+    <string name="privacy_children">La mia rigorosa politica “zero dati” si applica a tutti. Non raccolgo informazioni di identificazione personale da nessuno, compresi i minori di 13 anni.</string>
+    <string name="privacy_changes_title">7. MODIFICHE ALLA PRESENTE INFORMATIVA SULLA PRIVACY</string>
+    <string name="privacy_changes">Le modifiche alla presente Informativa sulla privacy vengono pubblicate nell\'Applicazione e nel repository pubblico del codice sorgente. Le modifiche hanno effetto dal momento della pubblicazione.</string>
+    <string name="privacy_contact_title">8. CONTATTI</string>
+    <string name="privacy_contact">Per qualsiasi domanda sulla presente Informativa sulla privacy, apri una issue all\'indirizzo:\n%1$s</string>
+    <string name="privacy_translation_note">Questa è una traduzione. In caso di differenze rispetto alla versione inglese, prevale la versione inglese.</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_field">Szín</string>
+    <string name="color_paste">Beillesztés ide: %1$s</string>
+    <string name="color_paste_none">A vágólapon nincs szín. Másoljon egy hex kódot, rgb() vagy hsl() alakot vagy színnevet.</string>
+    <string name="color_error_invalid">Ez nem szín. Használjon #RRGGBB, rgb(), hsl(), hsv(), lab() vagy oklch() alakot vagy CSS-színnevet.</string>
+    <string name="color_red">Piros</string>
+    <string name="color_green">Zöld</string>
+    <string name="color_blue">Kék</string>
+    <string name="color_alpha">Alfa</string>
+    <string name="color_channel_value">%1$s értéke</string>
+    <string name="color_image_remove">Kép eltávolítása</string>
+    <string name="color_image_open_failed">A kép nem nyitható meg. Válasszon JPEG, PNG vagy WebP képet.</string>
+    <string name="color_swatch_light_vibrant">Világos élénk</string>
+    <string name="color_swatch_vibrant">Élénk</string>
+    <string name="color_swatch_dark_vibrant">Sötét élénk</string>
+    <string name="color_swatch_light_muted">Világos tompa</string>
+    <string name="color_swatch_muted">Tompa</string>
+    <string name="color_swatch_dark_muted">Sötét tompa</string>
+</resources>

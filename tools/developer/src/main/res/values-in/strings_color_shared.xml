@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_field">Warna</string>
+    <string name="color_paste">Tempel ke “%1$s”</string>
+    <string name="color_paste_none">Tidak ada warna di papan klip. Salin kode hex, rgb(), hsl(), atau nama warna.</string>
+    <string name="color_error_invalid">Bukan warna. Gunakan #RRGGBB, rgb(), hsl(), hsv(), lab(), oklch(), atau nama warna CSS.</string>
+    <string name="color_red">Merah</string>
+    <string name="color_green">Hijau</string>
+    <string name="color_blue">Biru</string>
+    <string name="color_alpha">Alpha</string>
+    <string name="color_channel_value">Nilai “%1$s”</string>
+    <string name="color_image_remove">Hapus gambar</string>
+    <string name="color_image_open_failed">Tidak dapat membuka gambar. Pilih gambar JPEG, PNG, atau WebP.</string>
+    <string name="color_swatch_light_vibrant">Cerah muda</string>
+    <string name="color_swatch_vibrant">Cerah</string>
+    <string name="color_swatch_dark_vibrant">Cerah tua</string>
+    <string name="color_swatch_light_muted">Lembut muda</string>
+    <string name="color_swatch_muted">Lembut</string>
+    <string name="color_swatch_dark_muted">Lembut tua</string>
+</resources>

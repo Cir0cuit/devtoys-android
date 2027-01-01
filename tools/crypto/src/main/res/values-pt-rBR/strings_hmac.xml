@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hmac_title">Calculadora HMAC</string>
+    <string name="hmac_description">Assinar ou verificar texto com chave HMAC</string>
+    <string name="hmac_keywords">hash, assinatura, assinar, webhook, verificar, chave secreta</string>
+    <string name="hmac_message_label">Mensagem</string>
+    <string name="hmac_key_label">Chave secreta</string>
+    <string name="hmac_message_encoding">Mensagem</string>
+    <string name="hmac_key_encoding">Chave</string>
+    <string name="hmac_expected_label">Assinatura esperada (opcional)</string>
+    <string name="hmac_expected_paste">Colar assinatura</string>
+    <string name="hmac_signature_valid">Assinatura válida</string>
+    <string name="hmac_signature_invalid">Assinatura inválida. Verifique a chave, a codificação dela e o algoritmo.</string>
+    <string name="hmac_error_empty_key">A chave fica vazia após a decodificação. Digite pelo menos um byte.</string>
+    <string name="hmac_error_failed">Não foi possível calcular %1$s. Escolha outro algoritmo.</string>
+</resources>

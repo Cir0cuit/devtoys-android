@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gzip_description">Comprimeix i descomprimeix GZip, Zlib i Deflate</string>
+    <string name="gzip_keywords">gzip, zlib, deflate, inflate, comprimir, descomprimir, compressió, gz</string>
+    <string name="gzip_mode_compress">Comprimeix</string>
+    <string name="gzip_mode_decompress">Descomprimeix</string>
+    <string name="gzip_encoding_hex">Hex</string>
+    <string name="gzip_input_compress">Text per comprimir</string>
+    <string name="gzip_input_decompress">Base64 o hex per descomprimir</string>
+    <string name="gzip_close_file">Tanca el fitxer</string>
+    <string name="gzip_summary">%1$s · %2$s → %3$s</string>
+    <string name="gzip_summary_ratio">%1$s · %2$s → %3$s (%4$d%%)</string>
+    <string name="gzip_output_decompressed">Descomprimit</string>
+    <string name="gzip_output_hex">Comprimit (hex)</string>
+    <string name="gzip_output_base64">Comprimit (Base64)</string>
+    <string name="gzip_too_large_to_show">Massa gran per mostrar-ho aquí. Desa-ho com a fitxer.</string>
+    <string name="gzip_error_invalid">Aquestes dades %1$s no són vàlides o són incompletes. Comprova que s\'hagi copiat tota l\'entrada.</string>
+    <string name="gzip_error_output_too_large">Les dades descomprimides ocupen més de %1$s.</string>
+    <string name="gzip_error_file_too_large">Aquest fitxer ocupa més de %1$s.</string>
+    <string name="gzip_error_file_open">No s\'ha pogut obrir el fitxer.</string>
+</resources>

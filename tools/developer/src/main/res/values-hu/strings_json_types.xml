@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_types_title">JSON-ból típusok</string>
+    <string name="json_types_description">Típusos modellek generálása JSON-ból</string>
+    <string name="json_types_keywords">json, types, kotlin, typescript, swift, go, java, python, csharp, dart, rust, class, model, típus, osztály, modell</string>
+    <string name="json_types_language">Nyelv</string>
+    <string name="json_types_library">Könyvtár</string>
+    <string name="json_types_library_none">Nincs</string>
+    <string name="json_types_all_nullable">Minden mező lehet null</string>
+    <string name="json_types_mutable">Módosítható</string>
+    <string name="json_types_camel_case">camelCase kulcsok</string>
+    <plurals name="json_types_error_depth">
+        <item quantity="one">A JSON túl mélyen egymásba ágyazott. Maradjon %1$d szint alatt.</item>
+        <item quantity="other">A JSON túl mélyen egymásba ágyazott. Maradjon %1$d szint alatt.</item>
+    </plurals>
+    <string name="json_types_error_stack">A JSON túl mélyen egymásba ágyazott az átalakításhoz.</string>
+    <string name="json_types_error_invalid">Érvénytelen JSON: %1$s</string>
+    <string name="json_types_error_at">%1$d. sor, %2$d. oszlop: %3$s.</string>
+    <string name="json_types_error_check">ellenőrizze a zárójeleket, az idézőjeleket és a vesszőket.</string>
+    <string name="json_types_error_root">a legfelső szinten objektumnak vagy tömbnek kell állnia.</string>
+    <string name="json_types_problem_end">váratlanul véget ért a JSON</string>
+    <string name="json_types_problem_key">a kulcs csak string lehet</string>
+    <string name="json_types_problem_colon">a kulcs után „:” szükséges</string>
+    <string name="json_types_problem_comma">„,” vagy „}” szükséges</string>
+    <string name="json_types_problem_rest">váratlan szöveg a JSON vége után</string>
+</resources>

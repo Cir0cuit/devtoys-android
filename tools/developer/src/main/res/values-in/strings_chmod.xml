@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chmod_title">Kalkulator chmod</string>
+    <string name="chmod_description">Ubah izin file menjadi nilai chmod</string>
+    <string name="chmod_keywords">permissions, izin file, hak akses, linux, octal, oktal, umask, setuid, sticky</string>
+    <string name="chmod_tab_permissions">Izin</string>
+    <string name="chmod_input">Oktal, simbolik, atau ekspresi</string>
+    <string name="chmod_error_input">Masukkan oktal seperti 755 atau 4755, simbolik seperti rwxr-xr-x atau -rw-r--r--, atau ekspresi seperti u+x,go-w.</string>
+    <string name="chmod_applied_to">Diterapkan pada %1$s (%2$s)</string>
+    <string name="chmod_read">Baca</string>
+    <string name="chmod_write">Tulis</string>
+    <string name="chmod_execute">Eksekusi</string>
+    <string name="chmod_owner">Pemilik</string>
+    <string name="chmod_group">Grup</string>
+    <string name="chmod_public">Publik</string>
+    <string name="chmod_checkbox">%1$s, %2$s</string>
+    <string name="chmod_checkbox_read">baca</string>
+    <string name="chmod_checkbox_write">tulis</string>
+    <string name="chmod_checkbox_execute">eksekusi</string>
+    <string name="chmod_sticky">sticky</string>
+    <string name="chmod_result_octal">Oktal</string>
+    <string name="chmod_result_symbolic">Simbolik</string>
+    <string name="chmod_result_file_type">Jenis file</string>
+    <string name="chmod_result_command">Perintah</string>
+    <string name="chmod_type_regular">File biasa</string>
+    <string name="chmod_type_directory">Direktori</string>
+    <string name="chmod_type_symlink">Symbolic link</string>
+    <string name="chmod_type_character_device">Perangkat karakter</string>
+    <string name="chmod_type_block_device">Perangkat blok</string>
+    <string name="chmod_type_pipe">Named pipe</string>
+    <string name="chmod_type_socket">Socket</string>
+    <string name="chmod_umask_error">Masukkan umask berupa digit oktal, seperti 022 atau 077.</string>
+    <string name="chmod_umask_new_files">File baru</string>
+    <string name="chmod_umask_new_directories">Direktori baru</string>
+    <string name="chmod_umask_desired">Mode yang diinginkan, seperti 644 atau rwxr-x---</string>
+    <string name="chmod_umask_desired_error">Masukkan mode yang diinginkan dalam bentuk oktal seperti 644 atau simbolik seperti rw-r--r--.</string>
+    <string name="chmod_umask_for_files">umask untuk file</string>
+    <string name="chmod_umask_for_directories">umask untuk direktori</string>
+    <string name="chmod_umask_no_execute">Tidak ada: file baru tidak pernah mendapat bit eksekusi</string>
+</resources>

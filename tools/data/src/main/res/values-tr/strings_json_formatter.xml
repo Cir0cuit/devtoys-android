@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_formatter_title">JSON biçimlendirici</string>
+    <string name="json_formatter_description">JSON\'u biçimlendirin, doğrulayın, escape edin</string>
+    <string name="json_formatter_keywords">format, formatla, biçimlendir, küçült, minify, doğrula, escape, stringify, ağaç, sırala, beautify</string>
+    <string name="json_formatter_mode_format">Biçimlendir</string>
+    <string name="json_formatter_mode_escape">Escape et</string>
+    <string name="json_formatter_mode_unescape">Unescape et</string>
+    <string name="json_formatter_text_input">Metin girdisi</string>
+    <string name="json_formatter_lenient">Esnek</string>
+    <string name="json_formatter_tree_view">Ağaç görünümü</string>
+    <string name="json_formatter_error_string">Geçerli bir JSON string\'i değil. %1$s</string>
+    <string name="json_formatter_error_try_lenient">%1$s Hatayı orada düzeltin veya yorumları, tek tırnakları, tırnaksız anahtarları ve sondaki virgülleri kabul etmek için “Esnek” seçeneğini açın.</string>
+</resources>

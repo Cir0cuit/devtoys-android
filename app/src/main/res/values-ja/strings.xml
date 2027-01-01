@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_tools">ツール</string>
+    <string name="tab_favorites">お気に入り</string>
+    <string name="tab_settings">設定</string>
+    <string name="tools_search">%1$d 個のツールを検索</string>
+    <string name="tools_search_clear">検索をクリア</string>
+    <string name="tools_search_empty">「%1$s」に一致するツールはありません。短い語句で試してください。</string>
+    <string name="tools_recent">最近使用</string>
+    <string name="tools_favorite">お気に入り</string>
+    <string name="favorites_empty">お気に入りはまだありません</string>
+    <string name="favorites_empty_note">ツールを開いてスターをタップするか、一覧でツールを長押ししてください。</string>
+    <string name="share_no_tool">これを開けるツールはありません</string>
+    <string name="share_open_failed">ファイルを開けませんでした: %1$s</string>
+    <string name="share_open_image">画像を開くツール</string>
+    <string name="share_open_text">テキストを開くツール</string>
+    <string name="share_open_file">「%1$s」を開くツール</string>
+    <string name="settings_language">言語</string>
+    <string name="settings_language_system">システムのデフォルト</string>
+    <string name="settings_appearance">外観</string>
+    <string name="settings_theme">テーマ</string>
+    <string name="settings_theme_system">システム</string>
+    <string name="settings_theme_light">ライト</string>
+    <string name="settings_theme_dark">ダーク</string>
+    <string name="settings_accent">アクセントカラー</string>
+    <string name="settings_amoled">AMOLED ブラック</string>
+    <string name="settings_amoled_note">ダークテーマの背景を真っ黒にします</string>
+    <string name="settings_amoled_unavailable">ダークテーマで利用できます</string>
+    <string name="settings_display">ディスプレイ</string>
+    <string name="settings_hide_status_bar">ステータスバーを非表示</string>
+    <string name="settings_accessibility">ユーザー補助</string>
+    <string name="settings_high_contrast">ハイコントラスト</string>
+    <string name="settings_high_contrast_note">テキストと枠線のコントラストを強めます</string>
+    <string name="settings_about">このアプリについて</string>
+    <string name="settings_report">バグの報告・機能のリクエスト</string>
+    <string name="settings_source">ソースコード</string>
+    <string name="settings_libraries">オープンソースライセンス</string>
+    <string name="settings_license">ライセンス (Apache 2.0)</string>
+    <string name="settings_privacy">プライバシーポリシー</string>
+    <string name="settings_version">バージョン %1$s</string>
+</resources>

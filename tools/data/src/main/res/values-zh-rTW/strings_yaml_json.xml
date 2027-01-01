@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="yaml_json_description">YAML 與 JSON 互相轉換</string>
+    <string name="yaml_json_keywords">yaml, yml, json, 轉換, 轉換器, 設定檔</string>
+    <string name="yaml_json_to_json">YAML 轉 JSON</string>
+    <string name="yaml_json_to_yaml">JSON 轉 YAML</string>
+    <string name="yaml_json_yaml_input">YAML 輸入</string>
+    <string name="yaml_json_split">陣列拆成多份文件</string>
+    <string name="yaml_json_notice_custom_tags">自訂標籤會保留為鍵：%1$s 會變成 %2$s。</string>
+    <string name="yaml_json_error_not_integer">「%1$s」不是整數。</string>
+    <string name="yaml_json_error_not_number">「%1$s」不是此工具能讀取的數字。</string>
+    <string name="yaml_json_error_no_content">這份 YAML 沒有內容，只有註解或指示詞。</string>
+</resources>

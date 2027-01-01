@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lorem_title">Generator Lorem Ipsum</string>
+    <string name="lorem_description">Buat teks placeholder</string>
+    <string name="lorem_keywords">text, placeholder, dummy, teks contoh, teks pengisi</string>
+    <string name="lorem_unit">Satuan</string>
+    <string name="lorem_unit_words">Kata</string>
+    <string name="lorem_unit_sentences">Kalimat</string>
+    <string name="lorem_unit_paragraphs">Paragraf</string>
+    <string name="lorem_unit_characters">Karakter</string>
+    <string name="lorem_format_plain">Teks biasa</string>
+    <string name="lorem_start_classic">Awali dengan “Lorem ipsum”</string>
+    <string name="lorem_regenerate">Buat ulang</string>
+    <string name="lorem_error_count">Masukkan bilangan bulat dari 1 sampai %1$d.</string>
+    <string name="lorem_result">Teks · %1$s · %2$s</string>
+    <plurals name="lorem_words">
+        <item quantity="other">%1$,d kata</item>
+    </plurals>
+    <plurals name="lorem_chars">
+        <item quantity="other">%1$,d karakter</item>
+    </plurals>
+</resources>

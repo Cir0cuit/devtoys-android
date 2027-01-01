@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_palette_title">रंग पैलेट जनरेटर</string>
+    <string name="color_palette_description">एक रंग से मेल खाती कलर स्कीम बनाएं</string>
+    <string name="color_palette_keywords">color, palette, hex, rgb, scheme, tailwind, shades, tints, image, कलर, पैलेट, शेड, इमेज</string>
+    <string name="color_palette_pick_image">इमेज से पैलेट</string>
+    <string name="color_palette_hint">किसी रंग को कॉपी करने के लिए उस पर टैप करें। उसे मूल रंग बनाने के लिए दबाकर रखें।</string>
+    <string name="color_palette_use_as_base">%1$s को मूल रंग बनाएं</string>
+    <string name="color_palette_from_image">इमेज से</string>
+    <string name="color_palette_complementary">कॉम्प्लिमेंटरी</string>
+    <string name="color_palette_analogous">एनालॉगस</string>
+    <string name="color_palette_triadic">ट्रायडिक</string>
+    <string name="color_palette_monochromatic">मोनोक्रोमैटिक</string>
+    <string name="color_palette_tints_and_shades">टिंट और शेड</string>
+    <string name="color_palette_export_as">इस रूप में एक्सपोर्ट करें</string>
+    <string name="color_palette_share_scale">स्केल शेयर करें</string>
+    <string name="color_palette_scale">स्केल</string>
+    <string name="color_palette_export_css">CSS वैरिएबल</string>
+    <string name="color_palette_export_tailwind">Tailwind कॉन्फ़िगरेशन</string>
+    <string name="color_palette_export_json">डिज़ाइन टोकन (JSON)</string>
+</resources>

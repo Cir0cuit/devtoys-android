@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unicode_inspector_title">Inspecteur Unicode</string>
+    <string name="unicode_inspector_description">Inspecter les points de code, trouver les caractères cachés</string>
+    <string name="unicode_inspector_keywords">unicode, ascii, table, point de code, code point, invisible, zero width, largeur nulle, bidi, homoglyphe, normaliser, nfc, utf-8, caractère</string>
+    <string name="unicode_inspector_tab_inspect">Inspecter</string>
+    <string name="unicode_inspector_tab_normalize">Normaliser</string>
+    <string name="unicode_inspector_tab_ascii">Table ASCII</string>
+    <plurals name="unicode_inspector_code_points">
+        <item quantity="one">%1$d point de code</item>
+        <item quantity="many">%1$d de points de code</item>
+        <item quantity="other">%1$d points de code</item>
+    </plurals>
+    <plurals name="unicode_inspector_suspicious">
+        <item quantity="one">%1$d caractère invisible ou modifiant le sens d\'écriture, surligné ci-dessous.</item>
+        <item quantity="many">%1$d de caractères invisibles ou modifiant le sens d\'écriture, surlignés ci-dessous.</item>
+        <item quantity="other">%1$d caractères invisibles ou modifiant le sens d\'écriture, surlignés ci-dessous.</item>
+    </plurals>
+    <string name="unicode_inspector_remove">Supprimer</string>
+    <string name="unicode_inspector_scripts">Écritures : %1$s</string>
+    <string name="unicode_inspector_mixed_scripts">Plusieurs écritures dans un même mot : %1$s. Des lettres d\'apparence identique peuvent être différentes.</string>
+    <string name="unicode_inspector_unassigned">Non attribué</string>
+    <string name="unicode_inspector_unknown_category">Catégorie inconnue</string>
+    <string name="unicode_inspector_no_block">Aucun bloc</string>
+    <plurals name="unicode_inspector_form_same">
+        <item quantity="one">%1$s, %2$d point de code, identique à l\'entrée</item>
+        <item quantity="many">%1$s, %2$d de points de code, identique à l\'entrée</item>
+        <item quantity="other">%1$s, %2$d points de code, identique à l\'entrée</item>
+    </plurals>
+    <plurals name="unicode_inspector_form_differs">
+        <item quantity="one">%1$s, %2$d point de code, différent de l\'entrée</item>
+        <item quantity="many">%1$s, %2$d de points de code, différent de l\'entrée</item>
+        <item quantity="other">%1$s, %2$d points de code, différent de l\'entrée</item>
+    </plurals>
+    <string name="unicode_inspector_ascii_dec">Déc</string>
+    <string name="unicode_inspector_ascii_hex">Hex</string>
+    <string name="unicode_inspector_ascii_oct">Oct</string>
+    <string name="unicode_inspector_ascii_binary">Binaire</string>
+    <string name="unicode_inspector_ascii_char">Car.</string>
+</resources>

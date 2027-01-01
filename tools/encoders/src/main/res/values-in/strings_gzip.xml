@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gzip_description">Kompres dan dekompres GZip, Zlib, Deflate</string>
+    <string name="gzip_keywords">gzip, zlib, deflate, inflate, compress, decompress, kompresi, dekompresi, gz</string>
+    <string name="gzip_mode_compress">Kompres</string>
+    <string name="gzip_mode_decompress">Dekompres</string>
+    <string name="gzip_encoding_hex">Hex</string>
+    <string name="gzip_input_compress">Teks untuk dikompres</string>
+    <string name="gzip_input_decompress">Base64 atau hex untuk didekompres</string>
+    <string name="gzip_close_file">Tutup file</string>
+    <string name="gzip_summary">%1$s · %2$s → %3$s</string>
+    <string name="gzip_summary_ratio">%1$s · %2$s → %3$s (%4$d%%)</string>
+    <string name="gzip_output_decompressed">Hasil dekompresi</string>
+    <string name="gzip_output_hex">Hasil kompresi (hex)</string>
+    <string name="gzip_output_base64">Hasil kompresi (Base64)</string>
+    <string name="gzip_too_large_to_show">Terlalu besar untuk ditampilkan di sini. Simpan sebagai file.</string>
+    <string name="gzip_error_invalid">Ini bukan data %1$s yang valid, atau datanya tidak lengkap. Pastikan seluruh input sudah tersalin.</string>
+    <string name="gzip_error_output_too_large">Data hasil dekompresi lebih besar dari %1$s.</string>
+    <string name="gzip_error_file_too_large">File ini lebih besar dari %1$s.</string>
+    <string name="gzip_error_file_open">File tidak dapat dibuka.</string>
+</resources>

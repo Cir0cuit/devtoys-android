@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_stats_title">텍스트 통계</string>
+    <string name="text_stats_description">문자, 단어, 줄, 바이트 수 세기</string>
+    <string name="text_stats_keywords">count, statistics, analyzer, length, words, characters, bytes, graphemes, lines, 글자 수, 글자수 세기, 단어 수, 줄 수, 바이트, 분석</string>
+    <string name="text_stats_chars">문자(UTF-16 단위)</string>
+    <string name="text_stats_code_points">코드 포인트</string>
+    <string name="text_stats_graphemes">문자소(눈에 보이는 문자)</string>
+    <string name="text_stats_words">단어</string>
+    <string name="text_stats_sentences">문장</string>
+    <string name="text_stats_lines">줄</string>
+    <plurals name="text_stats_lines_value">
+        <item quantity="other">%1$d(빈 줄 제외 %2$d)</item>
+    </plurals>
+    <string name="text_stats_longest_line">가장 긴 줄</string>
+    <plurals name="text_stats_longest_line_value">
+        <item quantity="other">%1$d자</item>
+    </plurals>
+    <string name="text_stats_line_endings">줄바꿈 문자</string>
+    <string name="text_stats_line_endings_none">없음</string>
+    <string name="text_stats_line_endings_mixed">혼합(%1$s)</string>
+    <string name="text_stats_bytes">바이트</string>
+    <string name="text_stats_latin1_not_encodable">Latin-1로 인코딩 불가</string>
+    <string name="text_stats_reading_time">읽는 시간</string>
+    <string name="text_stats_under_one_minute">1분 미만</string>
+    <plurals name="text_stats_minutes">
+        <item quantity="other">%1$d분</item>
+    </plurals>
+    <string name="text_stats_top_words">자주 나온 단어</string>
+</resources>

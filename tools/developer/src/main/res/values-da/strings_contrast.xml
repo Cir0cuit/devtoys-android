@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="contrast_title">Kontrasttjek</string>
+    <string name="contrast_description">Kontrollér WCAG-kontrasten mellem to farver</string>
+    <string name="contrast_keywords">contrast, wcag, accessibility, a11y, color, color blindness, kontrast, tilgængelighed, farve, farveblindhed, læsbarhed</string>
+    <string name="contrast_text_color">Tekstfarve</string>
+    <string name="contrast_background">Baggrund</string>
+    <string name="contrast_swap">Byt om på tekst- og baggrundsfarve</string>
+    <string name="contrast_fix_aa">Ret til AA</string>
+    <string name="contrast_fix_aaa">Ret til AAA</string>
+    <string name="contrast_soften">Dæmp</string>
+    <string name="contrast_fix_impossible">Ingen nuance af denne tekstfarve når op på %1$s her. Vælg en lysere eller mørkere baggrund.</string>
+    <string name="contrast_sample_large">Stor tekst, 24 px eller 19 px fed</string>
+    <string name="contrast_sample_normal">Sådan ser normal brødtekst ud.</string>
+    <string name="contrast_check_aa_normal">AA, normal tekst</string>
+    <string name="contrast_check_aa_large">AA, stor tekst</string>
+    <string name="contrast_check_aaa_normal">AAA, normal tekst</string>
+    <string name="contrast_check_aaa_large">AAA, stor tekst</string>
+    <string name="contrast_check_ui">UI-komponenter og grafik</string>
+    <string name="contrast_check_comfort">Behagelig læsning</string>
+    <string name="contrast_needs">kræver %1$s</string>
+    <string name="contrast_comfort_limit">%1$s eller mindre</string>
+    <string name="contrast_comfort_glare">Meget høj kontrast blænder; tryk på “Dæmp”</string>
+    <string name="contrast_pass">Bestået</string>
+    <string name="contrast_fail">Ikke bestået</string>
+    <string name="contrast_too_high">For høj</string>
+    <string name="contrast_vision_simulation">Simulering af farvesyn</string>
+    <string name="contrast_vision_protanopia">Protanopi</string>
+    <string name="contrast_vision_deuteranopia">Deuteranopi</string>
+    <string name="contrast_vision_tritanopia">Tritanopi</string>
+</resources>

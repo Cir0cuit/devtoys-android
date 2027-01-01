@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rot13_title">ROT13 / klassiske chifre</string>
+    <string name="rot13_description">ROT13, Cæsar, Vigenère, XOR og flere</string>
+    <string name="rot13_keywords">rot13, chiffer, cipher, cæsar, caesar, rot47, atbash, vigenere, xor, ctf</string>
+    <string name="rot13_cipher">Chiffer</string>
+    <string name="rot13_cipher_caesar">Cæsar / ROT-N</string>
+    <string name="rot13_cipher_rot18">ROT18 (bokstaver + sifre)</string>
+    <string name="rot13_cipher_atbash">Atbash</string>
+    <string name="rot13_cipher_vigenere">Vigenère</string>
+    <string name="rot13_cipher_xor">XOR (gjentatt nøkkel)</string>
+    <string name="rot13_input_text">Tekst</string>
+    <string name="rot13_input_hex">Hex som skal dekrypteres</string>
+    <string name="rot13_shift">Forskyvning</string>
+    <string name="rot13_show_all_shifts">Vis alle forskyvninger</string>
+    <string name="rot13_key">Nøkkel</string>
+    <string name="rot13_encrypt">Krypter</string>
+    <string name="rot13_decrypt">Dekrypter</string>
+    <string name="rot13_error_key_letters">Skriv inn en nøkkel som inneholder bokstaver (A-Z).</string>
+    <string name="rot13_error_key_empty">Skriv inn en nøkkel for XOR.</string>
+    <string name="rot13_output_encrypted_hex">Kryptert (hex)</string>
+    <string name="rot13_output_decrypted">Dekryptert</string>
+    <string name="rot13_output_result">Resultat</string>
+    <string name="rot13_all_shifts">Alle forskyvninger, mest engelsklignende først</string>
+    <string name="rot13_shifts_shortened">De %1$,d første tegnene. Når du kopierer en rad, kopieres hele teksten.</string>
+</resources>

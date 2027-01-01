@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="string_escape_title">Escapowanie tekstu</string>
+    <string name="string_escape_description">Escapowanie dla kodu, SQL, powłoki lub CSV</string>
+    <string name="string_escape_keywords">escape, unescape, string, ciąg znaków, json, java, kotlin, sql, shell, powłoka, csv, regex, unicode, cudzysłów, znak ucieczki</string>
+    <string name="string_escape_format">Format</string>
+    <string name="string_escape_format_sql">Ciąg znaków SQL</string>
+    <string name="string_escape_format_csv">Pole CSV</string>
+    <string name="string_escape_format_regex">Literał regex</string>
+    <string name="string_escape_escape">Escapuj</string>
+    <string name="string_escape_unescape">Odescapuj</string>
+    <string name="string_escape_escaped">Z escapowaniem</string>
+    <string name="string_escape_unescaped">Bez escapowania</string>
+    <string name="string_escape_error_unknown">Nie udało się usunąć escapowania z tekstu.</string>
+    <string name="string_escape_error_code_point">Punkt kodowy na pozycji %1$d jest większy niż U+10FFFF. Użyj najwyżej 6 cyfr szesnastkowych, do 10FFFF.</string>
+    <plurals name="string_escape_error_hex_digits">
+        <item quantity="one">Nieprawidłowa sekwencja ucieczki na pozycji %1$d: oczekiwano %2$d cyfry szesnastkowej. Zwykły ukośnik odwrotny zapisz jako %3$s.</item>
+        <item quantity="few">Nieprawidłowa sekwencja ucieczki na pozycji %1$d: oczekiwano %2$d cyfr szesnastkowych. Zwykły ukośnik odwrotny zapisz jako %3$s.</item>
+        <item quantity="many">Nieprawidłowa sekwencja ucieczki na pozycji %1$d: oczekiwano %2$d cyfr szesnastkowych. Zwykły ukośnik odwrotny zapisz jako %3$s.</item>
+        <item quantity="other">Nieprawidłowa sekwencja ucieczki na pozycji %1$d: oczekiwano %2$d cyfry szesnastkowej. Zwykły ukośnik odwrotny zapisz jako %3$s.</item>
+    </plurals>
+    <string name="string_escape_error_lone_backslash">Pojedynczy ukośnik odwrotny na pozycji %1$d. Zwykły ukośnik odwrotny zapisz jako %2$s.</string>
+    <string name="string_escape_error_unknown_escape">Nieznana sekwencja ucieczki %1$s na pozycji %2$d. Zwykły ukośnik odwrotny zapisz jako %3$s.</string>
+    <string name="string_escape_error_braces">Nieprawidłowa sekwencja %1$s na pozycji %2$d. Wpisz od 1 do 6 cyfr szesnastkowych między nawiasami klamrowymi.</string>
+    <string name="string_escape_error_single_quote">Niezamknięty apostrof na pozycji %1$d. Dodaj zamykający \'.</string>
+    <string name="string_escape_error_double_quote">Niezamknięty cudzysłów. Dodaj zamykający \".</string>
+    <string name="string_escape_error_csv_end">Pole zaczyna się od cudzysłowu, ale się nim nie kończy. Dodaj zamykający \".</string>
+    <string name="string_escape_error_csv_unpaired">Cudzysłów bez pary wewnątrz pola. W polu ujętym w cudzysłów podwój każdy cudzysłów (\"\").</string>
+</resources>

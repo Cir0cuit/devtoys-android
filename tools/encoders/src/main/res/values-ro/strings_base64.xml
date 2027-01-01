@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="base64_title">Codificare / decodificare Base64</string>
+    <string name="base64_description">Codifică și decodifică text Base64</string>
+    <string name="base64_keywords">base64, encode, decode, encoder, decoder, codare, decodare, url-safe, mime</string>
+    <string name="base64_alphabet_standard">Standard</string>
+    <string name="base64_alphabet_url_safe">URL-safe</string>
+    <string name="base64_option_padding">Padding cu =</string>
+    <string name="base64_option_wrap">Împarte la 76</string>
+    <string name="base64_error_length">Acest text Base64 are un caracter în plus sau în minus. Verifică dacă a fost copiat complet.</string>
+    <string name="base64_error_invalid">Textul nu este Base64 valid. Folosește doar A-Z, a-z, 0-9, + / (sau - _) și = ca padding.</string>
+</resources>

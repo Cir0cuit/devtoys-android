@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_diff_title">टेक्स्ट तुलना</string>
+    <string name="text_diff_description">दो टेक्स्ट की लाइन दर लाइन तुलना करें</string>
+    <string name="text_diff_keywords">diff, compare, patch, unified, अंतर, फ़र्क, डिफ़, पैच</string>
+    <string name="text_diff_old_text">पुराना टेक्स्ट</string>
+    <string name="text_diff_new_text">नया टेक्स्ट</string>
+    <string name="text_diff_differences">अंतर</string>
+    <string name="text_diff_open_old">फ़ाइल को पुराने टेक्स्ट के रूप में खोलें</string>
+    <string name="text_diff_open_new">फ़ाइल को नए टेक्स्ट के रूप में खोलें</string>
+    <string name="text_diff_swap">पुराने और नए टेक्स्ट को आपस में बदलें</string>
+    <string name="text_diff_copy_differences">अंतर कॉपी करें</string>
+    <string name="text_diff_share_patch">पैच शेयर करें</string>
+    <string name="text_diff_save_patch">पैच सेव करें</string>
+    <string name="text_diff_mode_words">शब्द</string>
+    <string name="text_diff_mode_chars">कैरेक्टर</string>
+    <string name="text_diff_mode_patch">पैच</string>
+    <string name="text_diff_trim_lines">लाइनें ट्रिम करें</string>
+    <string name="text_diff_ignore_spaces">स्पेस अनदेखा करें</string>
+    <string name="text_diff_ignore_blank_lines">खाली लाइनें अनदेखी करें</string>
+    <string name="text_diff_summary">%1$s, %2$s</string>
+    <plurals name="text_diff_summary_lines">
+        <item quantity="one">+%1$d −%2$d लाइन</item>
+        <item quantity="other">+%1$d −%2$d लाइनें</item>
+    </plurals>
+    <plurals name="text_diff_summary_changes">
+        <item quantity="one">%1$d बदलाव</item>
+        <item quantity="other">%1$d बदलाव</item>
+    </plurals>
+    <string name="text_diff_computing">तुलना की जा रही है…</string>
+    <string name="text_diff_empty">तुलना करने के लिए टेक्स्ट डालें।</string>
+    <string name="text_diff_identical">दोनों टेक्स्ट एक जैसे हैं।</string>
+    <string name="text_diff_only_line_endings">सभी लाइनें मेल खाती हैं। सिर्फ़ लाइन एंडिंग अलग हैं।</string>
+    <string name="text_diff_none_with_options">अनदेखा करने के मौजूदा विकल्पों के साथ कोई अंतर नहीं है।</string>
+    <string name="text_diff_too_many_differences">टेक्स्ट में इतनी ज़्यादा जगहों पर अंतर है कि तुलना नहीं की जा सकती। छोटे हिस्सों की तुलना करें।</string>
+    <string name="text_diff_too_large">टेक्स्ट तुलना के लिए बहुत बड़े हैं। छोटे हिस्सों की तुलना करें।</string>
+    <string name="text_diff_binary_file">यह बाइनरी फ़ाइल लगती है। इसके बजाय टेक्स्ट फ़ाइल खोलें।</string>
+</resources>

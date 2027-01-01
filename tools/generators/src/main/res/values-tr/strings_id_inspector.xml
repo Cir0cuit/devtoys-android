@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idinspect_hint">UUID, ULID, KSUID, ObjectId ve Snowflake ID\'lerini tanır.</string>
+    <string name="idinspect_error_empty">İncelemek için bir ID yapıştırın.</string>
+    <string name="idinspect_error_unknown">Tanınan bir ID değil.</string>
+    <string name="idinspect_error_unrecognized">Tanınan bir ID değil. UUID (32 hex rakamı veya Base64), ULID (26 karakter), KSUID (27 karakter), ObjectId (24 hex rakamı) veya Snowflake (15–19 rakam) yapıştırın.</string>
+    <string name="idinspect_error_snowflake_too_large">%1$s, 64 bitlik bir Snowflake ID için çok büyük.</string>
+    <string name="idinspect_type">Tür</string>
+    <string name="idinspect_time_utc">Zaman (UTC)</string>
+    <string name="idinspect_time_local">Yerel saat</string>
+    <string name="idinspect_unix_ms">Unix zamanı (ms)</string>
+    <string name="idinspect_version">Sürüm</string>
+    <string name="idinspect_version_none">yok</string>
+    <string name="idinspect_variant">Varyant</string>
+    <string name="idinspect_variant_ncs">NCS (eski)</string>
+    <string name="idinspect_variant_microsoft">Microsoft (eski)</string>
+    <string name="idinspect_variant_reserved">Ayrılmış</string>
+    <string name="idinspect_clock_sequence">Saat sırası (clock sequence)</string>
+    <string name="idinspect_node">Node</string>
+    <string name="idinspect_canonical">Standart yazım</string>
+    <string name="idinspect_braced_uppercase">Süslü parantezli, büyük harf</string>
+    <string name="idinspect_as_ulid">ULID olarak</string>
+    <string name="idinspect_as_uuid">UUID olarak</string>
+    <string name="idinspect_random_process">Rastgele değer / işlem</string>
+    <string name="idinspect_counter">Sayaç</string>
+    <string name="idinspect_randomness">Rastgele kısım</string>
+    <string name="idinspect_payload">Payload</string>
+    <string name="idinspect_time_discord">Discord zamanı (UTC)</string>
+    <string name="idinspect_time_twitter">Twitter / X zamanı (UTC)</string>
+    <string name="idinspect_machine">Makine ID\'si</string>
+    <string name="idinspect_machine_value">%1$d (üst 5 bit %2$d, alt 5 bit %3$d)</string>
+    <string name="idinspect_sequence">Sıra numarası</string>
+</resources>

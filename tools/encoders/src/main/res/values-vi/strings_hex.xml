@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hex_title">Encode / Decode hex</string>
+    <string name="hex_description">Chuyển văn bản sang byte hex và ngược lại</string>
+    <string name="hex_keywords">hexdump, bytes, c array, thập lục phân, mã hóa, giải mã, mảng byte</string>
+    <string name="hex_format">Định dạng</string>
+    <string name="hex_format_plain">Viết liền</string>
+    <string name="hex_format_spaced">Dấu cách</string>
+    <string name="hex_format_colons">Dấu hai chấm</string>
+    <string name="hex_format_escaped">Escape \\x</string>
+    <string name="hex_format_list">Danh sách 0x</string>
+    <string name="hex_format_c_array">Mảng C</string>
+    <string name="hex_format_kotlin">Byte Kotlin</string>
+    <string name="hex_format_python">Byte Python</string>
+    <string name="hex_format_dump">Hex dump</string>
+    <string name="hex_uppercase">Chữ hoa</string>
+    <string name="hex_error_not_hex">Đầu vào có ký tự không phải chữ số hex (0-9, a-f).</string>
+    <string name="hex_error_odd_length">Hex cần có số chữ số chẵn. Thêm số 0 ở đầu hoặc xóa bớt một chữ số.</string>
+    <string name="hex_error_byte_value">“%1$s” không phải giá trị byte.</string>
+    <string name="hex_error_dump_repeated">Bản dump này lược bỏ các dòng lặp lại (*). Tạo lại bằng hexdump -Cv.</string>
+    <string name="hex_error_dump_line">Dòng này không thuộc hex dump: %1$s</string>
+</resources>

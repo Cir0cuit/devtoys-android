@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_formatter_title">XML-formatering</string>
+    <string name="xml_formatter_description">Formatér, minificér og søg i XML med XPath</string>
+    <string name="xml_formatter_keywords">xml, format, formatter, minify, xpath, formatere, minificere, forespørgsel</string>
+    <string name="xml_formatter_input">XML-input</string>
+    <string name="xml_formatter_xpath">XPath-forespørgsel (valgfri)</string>
+    <string name="xml_formatter_xpath_hint">Brug d: til et standard-namespace</string>
+    <string name="xml_formatter_formatted">Formateret XML</string>
+    <string name="xml_formatter_minified">Minificeret XML</string>
+    <string name="xml_formatter_xpath_result">Resultat</string>
+    <string name="xml_formatter_no_matches">Ingen match</string>
+    <plurals name="xml_formatter_matches">
+        <item quantity="one">%1$d match</item>
+        <item quantity="other">%1$d match</item>
+    </plurals>
+    <plurals name="xml_formatter_matches_limited">
+        <item quantity="one">%1$d match, de første %2$d vises</item>
+        <item quantity="other">%1$d match, de første %2$d vises</item>
+    </plurals>
+    <string name="xml_formatter_error_dtd">DTD med internt subset understøttes ikke</string>
+    <string name="xml_formatter_error_end_tag">forventede %1$s, men fandt %2$s</string>
+    <string name="xml_formatter_error_query">Forespørgslen kunne ikke køres. %1$s</string>
+    <string name="xml_formatter_error_xpath">Ugyldigt XPath-udtryk. Kontrollér syntaksen, f.eks. %1$s.</string>
+    <string name="xml_formatter_error_xpath_reason">Ugyldigt XPath-udtryk. %1$s. Kontrollér syntaksen, f.eks. %2$s.</string>
+</resources>

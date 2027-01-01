@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_replace_title">Cerca i substitueix</string>
+    <string name="find_replace_description">Substitueix text o coincidències de regex</string>
+    <string name="find_replace_keywords">cercar, buscar, substituir, reemplaçar, canviar, regex, find, replace, sed</string>
+    <string name="find_replace_find">Cerca</string>
+    <string name="find_replace_with">Substitueix per</string>
+    <string name="find_replace_with_syntax">Substitueix per (%1$s)</string>
+    <string name="find_replace_whole_word">Paraula sencera</string>
+    <string name="find_replace_multiline">^$ a cada línia</string>
+    <string name="find_replace_dot_all">. inclou salts de línia</string>
+    <string name="find_replace_result">Resultat</string>
+    <plurals name="find_replace_count">
+        <item quantity="one">%1$d coincidència substituïda</item>
+        <item quantity="many">%1$d de coincidències substituïdes</item>
+        <item quantity="other">%1$d coincidències substituïdes</item>
+    </plurals>
+    <string name="find_replace_share_result">Comparteix el resultat</string>
+    <string name="find_replace_copy_result">Copia el resultat</string>
+    <string name="find_replace_error_pattern">El patró no és vàlid: %1$s. Escapa els caràcters especials amb \\ o desactiva «Regex».</string>
+    <string name="find_replace_error_pattern_at">El patró no és vàlid: %1$s, a prop de la posició %2$d. Escapa els caràcters especials amb \\ o desactiva «Regex».</string>
+    <string name="find_replace_error_replacement">El text de substitució no és vàlid: %1$s. Escriu un $ literal com a %2$s i una \\ literal com a %3$s.</string>
+    <string name="find_replace_error_group">El text de substitució no és vàlid: %1$s. Usa un número de grup que existeixi al patró.</string>
+</resources>

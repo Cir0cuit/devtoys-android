@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unicode_inspector_title">유니코드 검사기</string>
+    <string name="unicode_inspector_description">코드 포인트 검사 및 숨겨진 문자 찾기</string>
+    <string name="unicode_inspector_keywords">unicode, ascii, table, code point, invisible, zero width, bidi, homoglyph, normalize, nfc, utf-8, character, 아스키 표, 코드 포인트, 보이지 않는 문자, 폭 없는 문자, 정규화, 문자</string>
+    <string name="unicode_inspector_tab_inspect">검사</string>
+    <string name="unicode_inspector_tab_normalize">정규화</string>
+    <string name="unicode_inspector_tab_ascii">ASCII 표</string>
+    <plurals name="unicode_inspector_code_points">
+        <item quantity="other">코드 포인트 %1$d개</item>
+    </plurals>
+    <plurals name="unicode_inspector_suspicious">
+        <item quantity="other">보이지 않거나 텍스트 방향을 바꾸는 문자 %1$d개가 아래에 강조 표시되어 있습니다.</item>
+    </plurals>
+    <string name="unicode_inspector_remove">제거</string>
+    <string name="unicode_inspector_scripts">문자 체계: %1$s</string>
+    <string name="unicode_inspector_mixed_scripts">한 단어에 여러 문자 체계가 섞여 있습니다: %1$s. 비슷해 보여도 다른 문자일 수 있습니다.</string>
+    <string name="unicode_inspector_unassigned">할당되지 않음</string>
+    <string name="unicode_inspector_unknown_category">알 수 없는 범주</string>
+    <string name="unicode_inspector_no_block">블록 없음</string>
+    <plurals name="unicode_inspector_form_same">
+        <item quantity="other">%1$s, 코드 포인트 %2$d개, 입력과 같음</item>
+    </plurals>
+    <plurals name="unicode_inspector_form_differs">
+        <item quantity="other">%1$s, 코드 포인트 %2$d개, 입력과 다름</item>
+    </plurals>
+    <string name="unicode_inspector_ascii_dec">DEC</string>
+    <string name="unicode_inspector_ascii_hex">HEX</string>
+    <string name="unicode_inspector_ascii_oct">OCT</string>
+    <string name="unicode_inspector_ascii_binary">BIN</string>
+    <string name="unicode_inspector_ascii_char">문자</string>
+</resources>

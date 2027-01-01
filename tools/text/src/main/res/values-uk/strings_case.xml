@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="case_title">Конвертер регістру</string>
+    <string name="case_description">Регістр тексту: верхній, нижній, title, camel, snake, kebab</string>
+    <string name="case_keywords">великі літери, малі літери, верхній, нижній, upper, lower, camel, snake, kebab, title, slug, slugify, train, dot, case</string>
+    <string name="case_upper">Верхній регістр</string>
+    <string name="case_lower">Нижній регістр</string>
+    <string name="case_title_case">Кожне слово з великої</string>
+    <string name="case_sentence">Як у реченні</string>
+    <string name="case_slug">Slug</string>
+    <string name="case_ascii_fold">ASCII без діакритики</string>
+    <string name="case_swap">Інвертований регістр</string>
+    <string name="case_alternating">Чергування регістру</string>
+    <string name="case_detected">Виявлено: %1$s</string>
+    <string name="case_share_named">Поділитися: %1$s</string>
+    <string name="case_device_locale">Локаль пристрою для звичайного тексту</string>
+    <string name="case_hint">Натисніть рядок, щоб скопіювати його, утримуйте, щоб поділитися.</string>
+</resources>

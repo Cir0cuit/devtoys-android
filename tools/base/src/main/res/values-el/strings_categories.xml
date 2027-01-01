@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_converters">Μετατροπείς</string>
+    <string name="category_encoders_decoders">Κωδικοποίηση και αποκωδικοποίηση</string>
+    <string name="category_formatters">Μορφοποίηση</string>
+    <string name="category_generators">Γεννήτριες</string>
+    <string name="category_cryptography">Κρυπτογραφία</string>
+    <string name="category_text">Κείμενο</string>
+    <string name="category_network_system">Δίκτυο και σύστημα</string>
+    <string name="category_graphics">Γραφικά</string>
+</resources>

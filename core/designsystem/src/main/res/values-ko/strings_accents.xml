@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accent_dynamic">다이내믹</string>
+    <string name="accent_blue">파란색</string>
+    <string name="accent_violet">보라색</string>
+    <string name="accent_green">초록색</string>
+    <string name="accent_orange">주황색</string>
+    <string name="accent_red">빨간색</string>
+    <string name="accent_yellow">노란색</string>
+    <string name="accent_teal">청록색</string>
+    <string name="accent_pink">분홍색</string>
+    <string name="accent_cyan">하늘색</string>
+    <string name="accent_indigo">남색</string>
+</resources>

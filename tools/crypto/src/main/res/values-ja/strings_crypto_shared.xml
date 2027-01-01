@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crypto_encoding_text">テキスト</string>
+    <string name="crypto_show_named">「%1$s」を表示</string>
+    <string name="crypto_hide_named">「%1$s」を非表示</string>
+    <string name="crypto_matches">一致</string>
+    <string name="crypto_error_input_hex">入力が有効な 16 進数ではありません。0-9 と a-f を 2 文字ずつの組で入力してください。</string>
+    <string name="crypto_error_key_hex">鍵が有効な 16 進数ではありません。0-9 と a-f を 2 文字ずつの組で入力してください。</string>
+    <string name="crypto_error_message_hex">メッセージが有効な 16 進数ではありません。0-9 と a-f を 2 文字ずつの組で入力してください。</string>
+    <string name="crypto_error_input_base64">入力が有効な Base64 ではありません。不足または余分な文字がないか確認してください。</string>
+    <string name="crypto_error_key_base64">鍵が有効な Base64 ではありません。不足または余分な文字がないか確認してください。</string>
+    <string name="crypto_error_message_base64">メッセージが有効な Base64 ではありません。不足または余分な文字がないか確認してください。</string>
+</resources>

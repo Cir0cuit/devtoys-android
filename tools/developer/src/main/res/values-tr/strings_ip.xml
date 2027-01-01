@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ip_label_class">Sınıf</string>
+    <string name="ip_label_type">Adres türü</string>
+    <string name="ip_class_d">D (multicast)</string>
+    <string name="ip_class_e">E (ayrılmış)</string>
+    <string name="ip_type_this_network">“Bu” ağ</string>
+    <string name="ip_type_private">Özel (RFC 1918)</string>
+    <string name="ip_type_cgnat">Paylaşılan adres alanı, CGNAT (RFC 6598)</string>
+    <string name="ip_type_loopback">Loopback</string>
+    <string name="ip_type_link_local">Link-local</string>
+    <string name="ip_type_ietf">IETF protokol atamaları</string>
+    <string name="ip_type_documentation">Dokümantasyon</string>
+    <string name="ip_type_test_net_1">Dokümantasyon (TEST-NET-1)</string>
+    <string name="ip_type_test_net_2">Dokümantasyon (TEST-NET-2)</string>
+    <string name="ip_type_test_net_3">Dokümantasyon (TEST-NET-3)</string>
+    <string name="ip_type_6to4_relay">6to4 relay anycast, kullanımdan kaldırıldı (RFC 7526)</string>
+    <string name="ip_type_benchmarking">Performans testi (RFC 2544)</string>
+    <string name="ip_type_multicast">Multicast</string>
+    <string name="ip_type_limited_broadcast">Sınırlı broadcast</string>
+    <string name="ip_type_reserved">Ayrılmış</string>
+    <string name="ip_type_unspecified">Belirtilmemiş</string>
+    <string name="ip_type_ipv4_mapped">IPv4 eşlemeli</string>
+    <string name="ip_type_nat64_local">Yerel kullanım için NAT64 (RFC 8215)</string>
+    <string name="ip_type_discard">Yalnızca atılan trafik (RFC 6666)</string>
+    <string name="ip_type_ula">Benzersiz yerel (ULA)</string>
+    <string name="ip_type_global_unicast">Küresel unicast</string>
+    <string name="ip_type_public">Genel</string>
+</resources>

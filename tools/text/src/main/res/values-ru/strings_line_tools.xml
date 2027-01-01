@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="line_tools_title">Работа со строками</string>
+    <string name="line_tools_description">Сортировка, фильтр, дубли, склейка, правка</string>
+    <string name="line_tools_keywords">line, sort, dedupe, строки, сортировать, подсчёт, grep, фильтр, объединить, разделить, crlf, uniq, перемешать, повторы</string>
+    <string name="line_tools_operation">Операция</string>
+    <string name="line_tools_op_sort">Сортировать А–Я</string>
+    <string name="line_tools_op_sort_desc">Сортировать Я–А</string>
+    <string name="line_tools_op_natural">Естественная сортировка</string>
+    <string name="line_tools_op_sort_ignore_case">Сортировать без учёта регистра</string>
+    <string name="line_tools_op_sort_length">Сортировать по длине</string>
+    <string name="line_tools_op_reverse">Обратный порядок</string>
+    <string name="line_tools_op_shuffle">Перемешать</string>
+    <string name="line_tools_op_dedupe">Удалить повторы</string>
+    <string name="line_tools_op_dedupe_ignore_case">Удалить повторы без учёта регистра</string>
+    <string name="line_tools_op_duplicates">Оставить только повторы</string>
+    <string name="line_tools_op_count_each">Подсчитать вхождения</string>
+    <string name="line_tools_op_filter">Фильтровать строки (grep)</string>
+    <string name="line_tools_op_join">Объединить строки в список</string>
+    <string name="line_tools_op_split">Разделить на строки</string>
+    <string name="line_tools_op_remove_blank">Удалить пустые строки</string>
+    <string name="line_tools_op_trim">Обрезать пробелы по краям строк</string>
+    <string name="line_tools_op_trim_end">Удалить пробельные символы в конце строк</string>
+    <string name="line_tools_op_number">Пронумеровать строки</string>
+    <string name="line_tools_op_unnumber">Удалить номера строк</string>
+    <string name="line_tools_op_tabs_to_spaces">Табуляции в пробелы</string>
+    <string name="line_tools_op_spaces_to_tabs">Начальные пробелы в табуляции</string>
+    <string name="line_tools_op_to_lf">Концы строк в LF</string>
+    <string name="line_tools_op_to_crlf">Концы строк в CRLF</string>
+    <string name="line_tools_op_remove_bom">Удалить BOM</string>
+    <string name="line_tools_pattern_regex">Регулярное выражение</string>
+    <string name="line_tools_pattern_text">Искомый текст</string>
+    <string name="line_tools_invert">Инвертировать</string>
+    <string name="line_tools_shuffle_again">Перемешать ещё раз</string>
+    <string name="line_tools_separator">Разделитель</string>
+    <string name="line_tools_wrap">Скобки</string>
+    <string name="line_tools_wrap_none">Нет</string>
+    <string name="line_tools_quote">Кавычки</string>
+    <string name="line_tools_quote_none">Нет</string>
+    <string name="line_tools_quote_single">\'a\' (внутри \' удваивается)</string>
+    <string name="line_tools_quote_double">\"a\" (внутри \\\")</string>
+    <string name="line_tools_delimiter">Разделитель</string>
+    <string name="line_tools_delimiter_hint">Если пусто, делить по пробельным символам</string>
+    <string name="line_tools_tab_width">Ширина табуляции</string>
+    <string name="line_tools_output_title">Вывод, %1$s</string>
+    <string name="line_tools_output_title_ending">Вывод, %1$s, %2$s</string>
+    <plurals name="line_tools_lines">
+        <item quantity="one">%1$d строка</item>
+        <item quantity="few">%1$d строки</item>
+        <item quantity="many">%1$d строк</item>
+        <item quantity="other">%1$d строки</item>
+    </plurals>
+    <plurals name="line_tools_lines_of">
+        <item quantity="one">%1$d из %2$d строки</item>
+        <item quantity="few">%1$d из %2$d строк</item>
+        <item quantity="many">%1$d из %2$d строк</item>
+        <item quantity="other">%1$d из %2$d строки</item>
+    </plurals>
+    <string name="line_tools_mixed_endings">Разные концы строк</string>
+    <string name="line_tools_ending_and_bom">%1$s, BOM</string>
+    <string name="line_tools_error_regex">Некорректное регулярное выражение: %1$s. Специальные символы вроде ( [ . * экранируйте с помощью \\.</string>
+    <string name="line_tools_error_unclosed_class">не хватает ] в конце символьного класса</string>
+    <string name="line_tools_error_too_large">Результат слишком большой для памяти этого устройства.</string>
+</resources>

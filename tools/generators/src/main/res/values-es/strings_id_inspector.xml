@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idinspect_hint">Reconoce UUID, ULID, KSUID, ObjectId e ID de Snowflake.</string>
+    <string name="idinspect_error_empty">Pega un ID para inspeccionarlo.</string>
+    <string name="idinspect_error_unknown">No se reconoce el ID.</string>
+    <string name="idinspect_error_unrecognized">No se reconoce el ID. Pega un UUID (32 dígitos hexadecimales o Base64), ULID (26 caracteres), KSUID (27 caracteres), ObjectId (24 dígitos hexadecimales) o Snowflake (15-19 dígitos).</string>
+    <string name="idinspect_error_snowflake_too_large">%1$s es demasiado grande para un ID de Snowflake de 64 bits.</string>
+    <string name="idinspect_type">Tipo</string>
+    <string name="idinspect_time_utc">Hora (UTC)</string>
+    <string name="idinspect_time_local">Hora local</string>
+    <string name="idinspect_unix_ms">Unix en ms</string>
+    <string name="idinspect_version">Versión</string>
+    <string name="idinspect_version_none">no aplicable</string>
+    <string name="idinspect_variant">Variante</string>
+    <string name="idinspect_variant_ncs">NCS (heredada)</string>
+    <string name="idinspect_variant_microsoft">Microsoft (heredada)</string>
+    <string name="idinspect_variant_reserved">Reservada</string>
+    <string name="idinspect_clock_sequence">Secuencia de reloj</string>
+    <string name="idinspect_node">Nodo</string>
+    <string name="idinspect_canonical">Formato canónico</string>
+    <string name="idinspect_braced_uppercase">Con llaves y en mayúsculas</string>
+    <string name="idinspect_as_ulid">Como ULID</string>
+    <string name="idinspect_as_uuid">Como UUID</string>
+    <string name="idinspect_random_process">Aleatorio / proceso</string>
+    <string name="idinspect_counter">Contador</string>
+    <string name="idinspect_randomness">Parte aleatoria</string>
+    <string name="idinspect_payload">Payload</string>
+    <string name="idinspect_time_discord">Hora de Discord (UTC)</string>
+    <string name="idinspect_time_twitter">Hora de Twitter / X (UTC)</string>
+    <string name="idinspect_machine">ID de máquina</string>
+    <string name="idinspect_machine_value">%1$d (5 bits altos: %2$d, 5 bits bajos: %3$d)</string>
+    <string name="idinspect_sequence">Secuencia</string>
+</resources>

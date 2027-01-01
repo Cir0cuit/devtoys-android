@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_picker_title">Renk dönüştürücü</string>
+    <string name="color_picker_description">Renkleri HEX, RGB, HSL ve HSV arasında dönüştürün</string>
+    <string name="color_picker_keywords">color, renk kodu, hex, rgb, hsl, hsv, oklch, lab, cmyk, damlalık, renk seçici</string>
+    <string name="color_picker_from_image">Resimden</string>
+    <string name="color_picker_dominant_colors">Baskın renkler</string>
+    <string name="color_picker_use_swatch">Kullan: %1$s %2$s</string>
+    <string name="color_picker_format_name">Ad</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_formatter_title">Formatador de JSON</string>
+    <string name="json_formatter_description">Formata, valida i escapa JSON</string>
+    <string name="json_formatter_keywords">json, formatar, minificar, validar, escapar, stringify, arbre, ordenar, sagnat, format</string>
+    <string name="json_formatter_mode_format">Formata</string>
+    <string name="json_formatter_mode_escape">Escapa</string>
+    <string name="json_formatter_mode_unescape">Desescapa</string>
+    <string name="json_formatter_text_input">Text d\'entrada</string>
+    <string name="json_formatter_lenient">Tolerant</string>
+    <string name="json_formatter_tree_view">Vista d\'arbre</string>
+    <string name="json_formatter_error_string">No és una cadena JSON vàlida. %1$s</string>
+    <string name="json_formatter_error_try_lenient">%1$s Corregeix-ho allà o activa «Tolerant» per acceptar comentaris, cometes simples, claus sense cometes i comes finals.</string>
+</resources>

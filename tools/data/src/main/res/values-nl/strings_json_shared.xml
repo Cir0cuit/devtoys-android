@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_save_as">Opslaan als</string>
+    <string name="json_use_result">Resultaat als invoer gebruiken</string>
+    <string name="json_indentation">Inspringing</string>
+    <string name="json_indent_tab">Tab</string>
+    <string name="json_sort_keys">Sleutels sorteren</string>
+    <string name="json_tree_copy_value">Waarde kopiëren</string>
+    <string name="json_tree_copy_path">Pad kopiëren</string>
+    <string name="json_tree_collapse">Samenvouwen</string>
+    <string name="json_tree_expand">Uitvouwen</string>
+    <string name="json_tree_show_more">Nog %1$d tonen</string>
+    <string name="json_tree_hint">Tik om een waarde uit te vouwen of te kopiëren. Houd lang ingedrukt om het pad te kopiëren.</string>
+    <string name="json_error_position">Regel %1$d, kolom %2$d: %3$s.</string>
+    <string name="json_reason_malformed">onjuist opgebouwde JSON</string>
+    <string name="json_reason_invalid">ongeldige JSON</string>
+    <string name="json_reason_trailing">onverwachte inhoud na de JSON-waarde</string>
+    <string name="json_reason_end_of_input">einde van de invoer</string>
+    <string name="json_reason_expected_name">naam verwacht</string>
+    <string name="json_reason_expected_colon">\':\' verwacht</string>
+    <string name="json_reason_expected_value">waarde verwacht</string>
+    <string name="json_reason_unexpected_value">onverwachte waarde</string>
+    <string name="json_reason_unterminated_array">niet-afgesloten array</string>
+    <string name="json_reason_unterminated_object">niet-afgesloten object</string>
+    <string name="json_reason_unterminated_string">niet-afgesloten string</string>
+    <string name="json_reason_unterminated_comment">niet-afgesloten commentaar</string>
+    <string name="json_reason_unterminated_escape">niet-afgesloten escape-reeks</string>
+    <string name="json_reason_invalid_escape">ongeldige escape-reeks</string>
+    <string name="json_reason_bad_unicode_escape">onjuist opgebouwde Unicode-escape %1$s</string>
+    <string name="json_reason_escaped_apostrophe">ongeldig teken \"\'\" na een backslash in de strikte modus</string>
+    <string name="json_reason_escaped_newline">een regeleinde na een backslash is niet toegestaan in de strikte modus</string>
+    <string name="json_reason_control_characters">besturingstekens zonder escape (\\u0000-\\u001F) zijn niet toegestaan in de strikte modus</string>
+    <string name="json_reason_invalid_yaml">ongeldige YAML</string>
+    <string name="json_error_invalid">Ongeldige JSON.</string>
+    <string name="json_error_invalid_yaml">Ongeldige YAML</string>
+    <string name="json_error_yaml_too_large">Het document is te groot zodra de anchors zijn uitgewerkt.</string>
+    <string name="json_notice_duplicate_key">Dubbele sleutel “%1$s” op regel %2$d. Alleen de laatste waarde blijft behouden.</string>
+    <string name="json_notice_foreign_numbers">Waarden zonder aanhalingstekens die geen JSON-getallen zijn, zoals 0xFF, .5 of NaN, zijn strings geworden.</string>
+</resources>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="line_tools_title">Операції з рядками</string>
+    <string name="line_tools_description">Сортування, фільтр, дублікати, об\'єднання, виправлення рядків</string>
+    <string name="line_tools_keywords">рядок, сортувати, дублікати, dedupe, підрахунок, grep, фільтрувати, об\'єднати, розділити, crlf, uniq, перемішати, sort</string>
+    <string name="line_tools_operation">Операція</string>
+    <string name="line_tools_op_sort">Сортувати A–Z</string>
+    <string name="line_tools_op_sort_desc">Сортувати Z–A</string>
+    <string name="line_tools_op_natural">Природне сортування</string>
+    <string name="line_tools_op_sort_ignore_case">Сортувати без урахування регістру</string>
+    <string name="line_tools_op_sort_length">Сортувати за довжиною</string>
+    <string name="line_tools_op_reverse">Змінити порядок на зворотний</string>
+    <string name="line_tools_op_shuffle">Перемішати</string>
+    <string name="line_tools_op_dedupe">Вилучити дублікати</string>
+    <string name="line_tools_op_dedupe_ignore_case">Вилучити дублікати без урахування регістру</string>
+    <string name="line_tools_op_duplicates">Залишити лише дублікати</string>
+    <string name="line_tools_op_count_each">Порахувати повторення</string>
+    <string name="line_tools_op_filter">Фільтрувати рядки (grep)</string>
+    <string name="line_tools_op_join">Об\'єднати рядки в список</string>
+    <string name="line_tools_op_split">Розділити на рядки</string>
+    <string name="line_tools_op_remove_blank">Вилучити порожні рядки</string>
+    <string name="line_tools_op_trim">Обрізати пробіли з обох боків</string>
+    <string name="line_tools_op_trim_end">Вилучити пробільні символи в кінці</string>
+    <string name="line_tools_op_number">Пронумерувати рядки</string>
+    <string name="line_tools_op_unnumber">Вилучити номери рядків</string>
+    <string name="line_tools_op_tabs_to_spaces">Замінити табуляції на пробіли</string>
+    <string name="line_tools_op_spaces_to_tabs">Замінити початкові пробіли на табуляції</string>
+    <string name="line_tools_op_to_lf">Замінити кінці рядків на LF</string>
+    <string name="line_tools_op_to_crlf">Замінити кінці рядків на CRLF</string>
+    <string name="line_tools_op_remove_bom">Вилучити BOM</string>
+    <string name="line_tools_pattern_regex">Регулярний вираз</string>
+    <string name="line_tools_pattern_text">Текст для пошуку</string>
+    <string name="line_tools_invert">Інвертувати</string>
+    <string name="line_tools_shuffle_again">Перемішати знову</string>
+    <string name="line_tools_separator">Роздільник</string>
+    <string name="line_tools_wrap">Дужки</string>
+    <string name="line_tools_wrap_none">Немає</string>
+    <string name="line_tools_quote">Лапки</string>
+    <string name="line_tools_quote_none">Немає</string>
+    <string name="line_tools_quote_single">\'a\' (подвоює \' всередині)</string>
+    <string name="line_tools_quote_double">\"a\" (\\\" всередині)</string>
+    <string name="line_tools_delimiter">Роздільник</string>
+    <string name="line_tools_delimiter_hint">Порожнє поле — ділити за пробільними символами</string>
+    <string name="line_tools_tab_width">Ширина табуляції</string>
+    <string name="line_tools_output_title">Результат, %1$s</string>
+    <string name="line_tools_output_title_ending">Результат, %1$s, %2$s</string>
+    <plurals name="line_tools_lines">
+        <item quantity="one">%1$d рядок</item>
+        <item quantity="few">%1$d рядки</item>
+        <item quantity="many">%1$d рядків</item>
+        <item quantity="other">%1$d рядка</item>
+    </plurals>
+    <plurals name="line_tools_lines_of">
+        <item quantity="one">%1$d з %2$d рядка</item>
+        <item quantity="few">%1$d з %2$d рядків</item>
+        <item quantity="many">%1$d з %2$d рядків</item>
+        <item quantity="other">%1$d з %2$d рядка</item>
+    </plurals>
+    <string name="line_tools_mixed_endings">змішані кінці рядків</string>
+    <string name="line_tools_ending_and_bom">%1$s, BOM</string>
+    <string name="line_tools_error_regex">Неправильний regex: %1$s. Екрануйте спеціальні символи, як-от ( [ . *, за допомогою \\.</string>
+    <string name="line_tools_error_unclosed_class">бракує ], що закриває клас символів</string>
+    <string name="line_tools_error_too_large">Результат завеликий для пам\'яті цього пристрою.</string>
+</resources>

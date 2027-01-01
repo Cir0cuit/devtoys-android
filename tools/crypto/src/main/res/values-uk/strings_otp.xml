@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="otp_title">Генератор OTP</string>
+    <string name="otp_description">Генерування й перевірка кодів TOTP і HOTP</string>
+    <string name="otp_keywords">totp, hotp, 2fa, mfa, otpauth, двофакторна автентифікація, двоетапна перевірка, одноразовий код, одноразовий пароль, authenticator</string>
+    <string name="otp_secret">Секрет (Base32) або URI otpauth</string>
+    <string name="otp_generate_secret">Згенерувати секрет</string>
+    <string name="otp_issuer">Видавець</string>
+    <string name="otp_account">Обліковий запис</string>
+    <string name="otp_type_totp">TOTP (час)</string>
+    <string name="otp_type_hotp">HOTP (лічильник)</string>
+    <plurals name="otp_digits">
+        <item quantity="one">%1$d цифра</item>
+        <item quantity="few">%1$d цифри</item>
+        <item quantity="many">%1$d цифр</item>
+        <item quantity="other">%1$d цифри</item>
+    </plurals>
+    <string name="otp_counter">Лічильник</string>
+    <string name="otp_counter_invalid">Введіть ціле число, 0 або більше.</string>
+    <string name="otp_period">Період (секунди)</string>
+    <string name="otp_period_invalid">Введіть період від 1 до 86400 секунд; стандартне значення — 30.</string>
+    <string name="otp_empty">Введіть секрет Base32, вставте URI otpauth або згенеруйте секрет.</string>
+    <string name="otp_next_in">Наступний код через %1$d с</string>
+    <string name="otp_code_current">Поточний код</string>
+    <string name="otp_code_previous">Попередній код</string>
+    <string name="otp_code_next">Наступний код</string>
+    <string name="otp_code_counter">Код (лічильник %1$d)</string>
+    <string name="otp_code_counter_next">Наступний код (лічильник %1$d)</string>
+    <string name="otp_uri">URI otpauth</string>
+    <string name="otp_check">Перевірка коду</string>
+    <string name="otp_check_current">Дійсний для поточного кроку.</string>
+    <string name="otp_check_previous">Дійсний для попереднього кроку. Інший годинник або лічильник відстає на один крок.</string>
+    <string name="otp_check_next">Дійсний для наступного кроку. Інший годинник або лічильник випереджає на один крок.</string>
+    <string name="otp_check_invalid">Недійсний у межах одного кроку. Перевірте секрет, алгоритм, кількість цифр і годинник пристрою.</string>
+    <string name="otp_error_base32">«%1$s» не є символом Base32. Використовуйте лише літери A-Z і цифри 2-7.</string>
+    <string name="otp_error_secret_short">Секрет закороткий. Введіть принаймні 2 символи Base32.</string>
+    <string name="otp_error_uri_malformed" formatted="false">URI otpauth некоректно сформований. Пробіли в назві записуйте як %20.</string>
+    <string name="otp_error_uri_scheme">URI має починатися з otpauth://.</string>
+    <string name="otp_error_uri_type">Тип URI має бути totp або hotp, як-от otpauth://totp/...</string>
+    <string name="otp_error_uri_no_secret">В URI немає параметра secret.</string>
+    <string name="otp_error_algorithm">Алгоритм %1$s не підтримується. Використовуйте SHA1, SHA256 або SHA512.</string>
+    <string name="otp_error_digits">Кількість цифр має бути 6, 7 або 8.</string>
+    <string name="otp_error_uri_period">Період має бути додатною кількістю секунд.</string>
+</resources>

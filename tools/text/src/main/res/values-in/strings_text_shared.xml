@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_shared_text">Teks</string>
+    <string name="text_shared_regex">Regex</string>
+    <string name="text_shared_ignore_case">Abaikan besar/kecil huruf</string>
+    <string name="text_shared_use_result">Gunakan hasil sebagai input</string>
+    <string name="text_shared_regex_slow">Pencocokan memakan waktu lebih dari 2 dtk. Gunakan pola yang lebih spesifik atau teks yang lebih pendek.</string>
+    <string name="text_shared_regex_too_deep">Pola ini membutuhkan terlalu banyak memori untuk teks ini. Sederhanakan grup yang berulang atau perpendek teksnya.</string>
+    <string name="text_shared_regex_stuck">Pola sebelumnya masih berjalan. Tutup aplikasi sepenuhnya, lalu buka lagi untuk menggunakan regex.</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crypto_encoding_text">Text</string>
+    <string name="crypto_show_named">Zobrazit: %1$s</string>
+    <string name="crypto_hide_named">Skrýt: %1$s</string>
+    <string name="crypto_matches">Shoduje se</string>
+    <string name="crypto_error_input_hex">Vstup není v platném formátu hex. Použijte dvojice znaků 0-9 a a-f.</string>
+    <string name="crypto_error_key_hex">Klíč není v platném formátu hex. Použijte dvojice znaků 0-9 a a-f.</string>
+    <string name="crypto_error_message_hex">Zpráva není v platném formátu hex. Použijte dvojice znaků 0-9 a a-f.</string>
+    <string name="crypto_error_input_base64">Vstup není v platném formátu Base64. Zkontrolujte, zda nějaké znaky nechybějí nebo nepřebývají.</string>
+    <string name="crypto_error_key_base64">Klíč není v platném formátu Base64. Zkontrolujte, zda nějaké znaky nechybějí nebo nepřebývají.</string>
+    <string name="crypto_error_message_base64">Zpráva není v platném formátu Base64. Zkontrolujte, zda nějaké znaky nechybějí nebo nepřebývají.</string>
+</resources>

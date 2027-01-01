@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hex_title">十六進位編碼 / 解碼</string>
+    <string name="hex_description">文字與十六進位位元組互相轉換</string>
+    <string name="hex_keywords">hex, 16 進位, 位元組, 轉換, 傾印, hexdump, c 陣列, encode</string>
+    <string name="hex_format">格式</string>
+    <string name="hex_format_plain">無分隔</string>
+    <string name="hex_format_spaced">空格分隔</string>
+    <string name="hex_format_colons">冒號分隔</string>
+    <string name="hex_format_escaped">\\x 跳脫</string>
+    <string name="hex_format_list">0x 清單</string>
+    <string name="hex_format_c_array">C 陣列</string>
+    <string name="hex_format_kotlin">Kotlin 位元組</string>
+    <string name="hex_format_python">Python 位元組</string>
+    <string name="hex_format_dump">十六進位傾印</string>
+    <string name="hex_uppercase">大寫</string>
+    <string name="hex_error_not_hex">輸入內容含有不是十六進位數字 (0-9, a-f) 的字元。</string>
+    <string name="hex_error_odd_length">十六進位的位數必須是偶數。請在開頭補 0 或移除一個數字。</string>
+    <string name="hex_error_byte_value">「%1$s」不是位元組值。</string>
+    <string name="hex_error_dump_repeated">這份傾印省略了重複的行 (*)。請用 hexdump -Cv 重新產生。</string>
+    <string name="hex_error_dump_line">這一行不屬於十六進位傾印：%1$s</string>
+</resources>

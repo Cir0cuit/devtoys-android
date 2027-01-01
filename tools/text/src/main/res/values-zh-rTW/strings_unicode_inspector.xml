@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unicode_inspector_title">Unicode 檢查</string>
+    <string name="unicode_inspector_description">檢視碼位並找出隱藏字元</string>
+    <string name="unicode_inspector_keywords">unicode, ascii, 對照表, 碼位, 字元, 不可見字元, 零寬, 雙向文字, 同形字, 正規化, bidi, nfc, utf-8</string>
+    <string name="unicode_inspector_tab_inspect">檢視</string>
+    <string name="unicode_inspector_tab_normalize">正規化</string>
+    <string name="unicode_inspector_tab_ascii">ASCII 表</string>
+    <plurals name="unicode_inspector_code_points">
+        <item quantity="other">%1$d 個碼位</item>
+    </plurals>
+    <plurals name="unicode_inspector_suspicious">
+        <item quantity="other">有 %1$d 個不可見或會改變文字方向的字元，已在下方醒目顯示。</item>
+    </plurals>
+    <string name="unicode_inspector_remove">移除</string>
+    <string name="unicode_inspector_scripts">文字系統：%1$s</string>
+    <string name="unicode_inspector_mixed_scripts">同一個單字混用多種文字系統：%1$s。外觀相似的字母可能並不相同。</string>
+    <string name="unicode_inspector_unassigned">未指派</string>
+    <string name="unicode_inspector_unknown_category">未知類別</string>
+    <string name="unicode_inspector_no_block">無區塊</string>
+    <plurals name="unicode_inspector_form_same">
+        <item quantity="other">%1$s，%2$d 個碼位，與輸入相同</item>
+    </plurals>
+    <plurals name="unicode_inspector_form_differs">
+        <item quantity="other">%1$s，%2$d 個碼位，與輸入不同</item>
+    </plurals>
+    <string name="unicode_inspector_ascii_dec">Dec</string>
+    <string name="unicode_inspector_ascii_hex">Hex</string>
+    <string name="unicode_inspector_ascii_oct">Oct</string>
+    <string name="unicode_inspector_ascii_binary">Bin</string>
+    <string name="unicode_inspector_ascii_char">字元</string>
+</resources>

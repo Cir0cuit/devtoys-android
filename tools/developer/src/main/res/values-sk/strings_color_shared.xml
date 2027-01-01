@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_field">Farba</string>
+    <string name="color_paste">Prilepiť do poľa: %1$s</string>
+    <string name="color_paste_none">V schránke nie je farba. Skopírujte hex kód, rgb(), hsl() alebo názov farby.</string>
+    <string name="color_error_invalid">Toto nie je farba. Použite #RRGGBB, rgb(), hsl(), hsv(), lab(), oklch() alebo názov farby CSS.</string>
+    <string name="color_red">Červená</string>
+    <string name="color_green">Zelená</string>
+    <string name="color_blue">Modrá</string>
+    <string name="color_alpha">Alfa</string>
+    <string name="color_channel_value">%1$s, hodnota</string>
+    <string name="color_image_remove">Odstrániť obrázok</string>
+    <string name="color_image_open_failed">Obrázok sa nepodarilo otvoriť. Vyberte obrázok JPEG, PNG alebo WebP.</string>
+    <string name="color_swatch_light_vibrant">Svetlá živá</string>
+    <string name="color_swatch_vibrant">Živá</string>
+    <string name="color_swatch_dark_vibrant">Tmavá živá</string>
+    <string name="color_swatch_light_muted">Svetlá tlmená</string>
+    <string name="color_swatch_muted">Tlmená</string>
+    <string name="color_swatch_dark_muted">Tmavá tlmená</string>
+</resources>

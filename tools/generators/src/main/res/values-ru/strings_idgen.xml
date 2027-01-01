@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idgen_title">Генератор ID и токенов</string>
+    <string name="idgen_description">ULID, NanoID, Snowflake, KSUID, токены</string>
+    <string name="idgen_keywords">ulid, nanoid, snowflake, ksuid, objectid, token, секрет, secret, ключ api, api key, идентификатор, анализ, декодировать</string>
+    <string name="idgen_tab_inspect">Анализ</string>
+    <string name="idgen_field_id">ID</string>
+    <string name="idgen_type">Тип</string>
+    <string name="idgen_kind_token">Случайный токен</string>
+    <string name="idgen_alphabet">Алфавит</string>
+    <string name="idgen_alphabet_url">Для URL</string>
+    <string name="idgen_alphabet_alphanumeric">Буквы и цифры</string>
+    <string name="idgen_hex">Hex</string>
+    <string name="idgen_alphabet_numbers">Цифры</string>
+    <string name="idgen_alphabet_custom">Свой</string>
+    <string name="idgen_custom_alphabet">Свой алфавит</string>
+    <string name="idgen_error_alphabet">Свой алфавит должен содержать не менее 2 разных символов. Пробелы и эмодзи не учитываются.</string>
+    <string name="idgen_size">Длина</string>
+    <string name="idgen_epoch">Эпоха</string>
+    <string name="idgen_machine_id">ID машины (0–1023)</string>
+    <string name="idgen_error_machine">ID машины должен быть целым числом от 0 до 1023.</string>
+    <string name="idgen_bytes">Длина в байтах</string>
+    <string name="idgen_encoding">Кодировка</string>
+    <string name="idgen_prefix">Префикс, например sk_live_</string>
+    <plurals name="idgen_entropy">
+        <item quantity="one">Энтропия: %1$d бит.</item>
+        <item quantity="few">Энтропия: %1$d бита.</item>
+        <item quantity="many">Энтропия: %1$d бит.</item>
+        <item quantity="other">Энтропия: %1$d бита.</item>
+    </plurals>
+    <plurals name="idgen_collision">
+        <item quantity="one">Вероятность коллизии достигнет 1 %% примерно после %1$s ID.</item>
+        <item quantity="few">Вероятность коллизии достигнет 1 %% примерно после %1$s ID.</item>
+        <item quantity="many">Вероятность коллизии достигнет 1 %% примерно после %1$s ID.</item>
+        <item quantity="other">Вероятность коллизии достигнет 1 %% примерно после %1$s ID.</item>
+    </plurals>
+    <string name="idgen_million">%1$.1f млн</string>
+    <string name="idgen_billion">%1$.1f млрд</string>
+    <string name="idgen_trillion">%1$.1f трлн</string>
+</resources>

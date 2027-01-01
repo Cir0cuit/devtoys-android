@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="basic_auth_title">Basic auth заглавље</string>
+    <string name="basic_auth_description">Прављење и декодирање HTTP Basic auth заглавља</string>
+    <string name="basic_auth_keywords">authorization, header, http, base64, curl, ауторизација, аутентификација, акредитиви, корисничко име, лозинка</string>
+    <string name="basic_auth_input">Authorization заглавље или токен</string>
+    <string name="basic_auth_username">Корисничко име</string>
+    <string name="basic_auth_password">Лозинка</string>
+    <string name="basic_auth_password_show">Прикажи лозинку</string>
+    <string name="basic_auth_password_hide">Сакриј лозинку</string>
+    <string name="basic_auth_header">Заглавље</string>
+    <string name="basic_auth_value">Вредност</string>
+    <string name="basic_auth_error_user_colon">Корисничко име не може да садржи двотачку (:). Уклоните је; само лозинка може да је садржи.</string>
+    <string name="basic_auth_error_not_base64">Ово није исправан Base64. Налепите заглавље или вредност иза „Basic“.</string>
+    <string name="basic_auth_error_no_colon">Декодирани текст нема двотачку, па није у облику корисник:лозинка. Проверите да ли сте налепили Basic auth вредност.</string>
+</resources>

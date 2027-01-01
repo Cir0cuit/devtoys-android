@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_title">Informácie o zariadení</string>
+    <string name="device_description">OS, obrazovka, ABI, pamäť a miestne nastavenia</string>
+    <string name="device_keywords">device, zariadenie, telefón, mobil, android, api, sdk, displej, dpi, abi, pamäť, jazyk, locale, user agent, build</string>
+    <string name="device_copy_markdown">Kopírovať Markdown</string>
+    <string name="device_section_device">Zariadenie</string>
+    <string name="device_section_screen">Obrazovka</string>
+    <string name="device_section_memory">Pamäť</string>
+    <string name="device_section_locale">Miestne nastavenia a čas</string>
+    <string name="device_manufacturer">Výrobca</string>
+    <string name="device_model">Model</string>
+    <string name="device_brand">Značka</string>
+    <string name="device_codename">Kódový názov</string>
+    <string name="device_product">Produkt</string>
+    <string name="device_hardware">Hardvér</string>
+    <string name="device_soc">SoC</string>
+    <string name="device_abis">Podporované ABI</string>
+    <string name="device_android_version">Verzia Androidu</string>
+    <string name="device_api_level">Úroveň API</string>
+    <string name="device_security_patch">Oprava zabezpečenia</string>
+    <string name="device_build">Číslo zostavy</string>
+    <string name="device_fingerprint">Identifikátor zostavenia</string>
+    <string name="device_kernel">Jadro</string>
+    <string name="device_unknown">Neznáme</string>
+    <string name="device_resolution">Rozlíšenie</string>
+    <string name="device_app_window">Okno aplikácie</string>
+    <string name="device_density">Hustota pixelov</string>
+    <string name="device_refresh_rate">Obnovovacia frekvencia</string>
+    <string name="device_font_scale">Mierka písma</string>
+    <string name="device_refresh_rate_value">%1$s Hz (max. %2$s Hz)</string>
+    <string name="device_ram_total">Celková RAM</string>
+    <string name="device_ram_available">Dostupná RAM</string>
+    <string name="device_heap_limit">Limit haldy aplikácie</string>
+    <string name="device_locale">Miestne nastavenia</string>
+    <string name="device_languages">Preferované jazyky</string>
+    <string name="device_time_zone">Časové pásmo</string>
+    <string name="device_user_agent">User agent</string>
+    <string name="device_loading">Načítava sa…</string>
+    <string name="device_not_available">Nedostupné</string>
+</resources>

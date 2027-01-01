@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_title">ZÁSADY OCHRANY SOUKROMÍ APLIKACE DEVTOYS</string>
+    <string name="privacy_updated">Poslední aktualizace: prosinec 2026</string>
+    <string name="privacy_intro">DevToys je open source aplikace, kterou spravuje Bartłomiej Aleksander Smolnik (Cir0cuit) (dále „já“ nebo „můj“). Tato stránka vás informuje o mých zásadách shromažďování, používání a zpřístupňování osobních údajů při používání této aplikace (dále „Aplikace“).</string>
+    <string name="privacy_zero_data_title">1. PŘÍSNÝ PŘÍSTUP „NULOVÝCH DAT“</string>
+    <string name="privacy_zero_data">Aplikace je postavena na zásadním závazku k ochraně soukromí a minimalizaci údajů. Neshromažďuji, nezpracovávám, nezaznamenávám ani nepřenáším žádné osobní údaje, analytické údaje o používání, telemetrická data ani hlášení o pádech.</string>
+    <string name="privacy_local_title">2. POUZE MÍSTNÍ ZPRACOVÁNÍ</string>
+    <string name="privacy_local">Všechny operace a nástroje, které Aplikace poskytuje, zpracovávají data výhradně a pouze na vašem místním zařízení. Vaše vstupní data, konfigurace a vytvořené výstupy nikdy neopustí vaše zařízení a nikdy neprocházejí přes mé servery ani přes infrastrukturu třetích stran. Aplikace je vyloučena z cloudového zálohování systému Android. Pokud přejdete na nové zařízení pomocí přímého přenosu systému Android, zkopírují se do něj vaše nastavení, oblíbené položky a importovaný seznam výrobců.</string>
+    <string name="privacy_no_sharing_title">3. ŽÁDNÉ SHROMAŽĎOVÁNÍ ANI SDÍLENÍ ÚDAJŮ</string>
+    <string name="privacy_no_sharing">Protože Aplikace neshromažďuje žádné údaje, vůbec nedochází k žádnému sdílení, prodeji ani předávání údajů třetím stranám, inzerentům nebo poskytovatelům analytických služeb. Nesleduji vaše chování ani nevytvářím profily na základě toho, jak Aplikaci používáte.</string>
+    <string name="privacy_permissions_title">4. OPRÁVNĚNÍ ZAŘÍZENÍ</string>
+    <string name="privacy_permissions">Aplikace nežádá o žádná oprávnění zařízení a nemá přístup k síti. Pořízení fotky, výběr obrázku a otevření nebo uložení souboru probíhají na vlastních obrazovkách systému Android a Aplikace obdrží pouze položku, kterou vyberete. Aplikace čte schránku, pouze když klepnete na tlačítko „Vložit“, a zapisuje do ní, pouze když kopírujete výsledek. Pokud importujete seznam výrobců MAC adres, uloží se pouze do soukromého úložiště Aplikace a nikdy neopustí vaše zařízení.</string>
+    <string name="privacy_shared_content_title">5. OBSAH SDÍLENÝ Z JINÝCH APLIKACÍ</string>
+    <string name="privacy_shared_content">Text, obrázky nebo soubory můžete do Aplikace odeslat pomocí nabídky sdílení systému Android nebo v ní můžete otevřít soubory ze správce souborů. Sdílený nebo otevřený obsah se předá pouze nástroji, který zvolíte (nebo jedinému nástroji, který daný typ souboru zpracovává), zpracuje se na vašem zařízení a neuchovává se déle, než tento nástroj uchovává svůj vstup. Dlouhé texty mohou zůstat v soukromé mezipaměti Aplikace přibližně jeden den. Obsah se nikdy neukládá jinam ani nepřenáší. Aplikace obdrží pouze to, co výslovně sdílíte nebo otevřete.</string>
+    <string name="privacy_children_title">6. SOUKROMÍ DĚTÍ</string>
+    <string name="privacy_children">Mé přísné zásady nulových dat platí bez výjimky. Neshromažďuji žádné osobní identifikační údaje od nikoho, včetně dětí mladších 13 let.</string>
+    <string name="privacy_changes_title">7. ZMĚNY TĚCHTO ZÁSAD OCHRANY SOUKROMÍ</string>
+    <string name="privacy_changes">Změny těchto zásad ochrany soukromí se zveřejňují v Aplikaci a ve veřejném repozitáři zdrojového kódu. Změny nabývají účinnosti okamžikem zveřejnění.</string>
+    <string name="privacy_contact_title">8. KONTAKT</string>
+    <string name="privacy_contact">Máte-li k těmto zásadám ochrany soukromí jakékoli dotazy, založte prosím issue na adrese:\n%1$s</string>
+    <string name="privacy_translation_note">Toto je překlad. Pokud se liší od anglické verze, platí anglická verze.</string>
+</resources>

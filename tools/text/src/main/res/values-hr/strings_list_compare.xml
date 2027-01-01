@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="list_compare_title">Usporedba popisa</string>
+    <string name="list_compare_description">Redci u oba popisa ili samo u jednom</string>
+    <string name="list_compare_keywords">popis, lista, usporedi, skup, presjek, unija, razlika, nedostaje, redci</string>
+    <string name="list_compare_list_a">Popis A</string>
+    <string name="list_compare_list_b">Popis B</string>
+    <string name="list_compare_result">Rezultat</string>
+    <string name="list_compare_list_a_header">Popis A, jedna stavka po retku</string>
+    <string name="list_compare_list_b_header">Popis B, jedna stavka po retku</string>
+    <string name="list_compare_trim">Ukloni rubne razmake</string>
+    <string name="list_compare_skip_empty">Preskoči prazne</string>
+    <string name="list_compare_show">Prikaži</string>
+    <string name="list_compare_set_both">U oba</string>
+    <string name="list_compare_set_only_a">Samo u A</string>
+    <string name="list_compare_set_only_b">Samo u B</string>
+    <string name="list_compare_set_union">U bilo kojem (unija)</string>
+    <string name="list_compare_set_either_not_both">U jednom, ne u oba</string>
+    <string name="list_compare_set_with_count">%1$s (%2$d)</string>
+    <plurals name="list_compare_items">
+        <item quantity="one">%1$d stavka</item>
+        <item quantity="few">%1$d stavke</item>
+        <item quantity="other">%1$d stavki</item>
+    </plurals>
+</resources>

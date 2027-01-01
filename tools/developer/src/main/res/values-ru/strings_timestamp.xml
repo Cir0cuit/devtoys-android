@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="timestamp_title">Конвертер меток времени</string>
+    <string name="timestamp_description">Преобразование меток времени и расчёт дат</string>
+    <string name="timestamp_keywords">timestamp, время, дата, unix, epoch, iso, часовой пояс, excel, filetime, ldap, webkit, cocoa, gps, длительность, разница, калькулятор</string>
+    <string name="timestamp_mode_convert">Преобразовать</string>
+    <string name="timestamp_mode_calculate">Вычислить</string>
+    <string name="timestamp_input">Метки времени или даты, по одной в строке</string>
+    <string name="timestamp_read_as">Читать ввод как</string>
+    <string name="timestamp_auto_detect">Автоопределение</string>
+    <string name="timestamp_now">Сейчас</string>
+    <string name="timestamp_a_is_now">A = сейчас</string>
+    <string name="timestamp_date_a">Дата A</string>
+    <string name="timestamp_date_b">Дата B</string>
+    <string name="timestamp_a_plus_duration">A + длительность</string>
+    <string name="timestamp_duration_input">Длительность, например PT90M или -P1DT2H</string>
+    <string name="timestamp_quick_plus_hours">+%1$d ч</string>
+    <string name="timestamp_quick_plus_days">+%1$d дн.</string>
+    <string name="timestamp_quick_minus_days">-%1$d дн.</string>
+    <string name="timestamp_duration">Длительность</string>
+    <string name="timestamp_result">Результат</string>
+    <string name="timestamp_epoch_unix_seconds">Unix, секунды</string>
+    <string name="timestamp_epoch_unix_milliseconds">Unix, миллисекунды</string>
+    <string name="timestamp_epoch_unix_microseconds">Unix, микросекунды</string>
+    <string name="timestamp_epoch_unix_nanoseconds">Unix, наносекунды</string>
+    <string name="timestamp_epoch_dotnet">Тики .NET</string>
+    <string name="timestamp_epoch_gps">GPS (сдвиг 18 с, секунды координации)</string>
+    <string name="timestamp_epoch_excel_1900">Число Excel, 1900</string>
+    <string name="timestamp_epoch_excel_1904">Число Excel, 1904</string>
+    <string name="timestamp_epoch_dos">FAT / DOS, упакованный</string>
+    <string name="timestamp_kind_iso_local">ISO 8601 без смещения, местное время (%1$s)</string>
+    <string name="timestamp_kind_date">Дата, начало дня (%1$s)</string>
+    <string name="timestamp_read_as_kind">Прочитано как: %1$s</string>
+    <string name="timestamp_row_local">Местное время, %1$s</string>
+    <string name="timestamp_row_day_and_week">День и неделя ISO</string>
+    <string name="timestamp_row_relative">Относительно текущего момента</string>
+    <string name="timestamp_row_duration">Длительность (ISO 8601)</string>
+    <string name="timestamp_row_calendar_difference">Календарная разница</string>
+    <string name="timestamp_row_total_seconds">Всего секунд</string>
+    <string name="timestamp_row_total_hours">Всего часов</string>
+    <string name="timestamp_row_total_days">Всего дней</string>
+    <string name="timestamp_row_business_days">Будние дни (пн–пт)</string>
+    <string name="timestamp_out_of_range">Вне диапазона</string>
+    <plurals name="timestamp_first_values">
+        <item quantity="one">Показаны первые значения: %1$d из %2$d.</item>
+        <item quantity="few">Показаны первые значения: %1$d из %2$d.</item>
+        <item quantity="many">Показаны первые значения: %1$d из %2$d.</item>
+        <item quantity="other">Показаны первые значения: %1$d из %2$d.</item>
+    </plurals>
+    <string name="timestamp_diff_years">%1$d г.</string>
+    <string name="timestamp_diff_months">%1$d мес.</string>
+    <string name="timestamp_diff_days">%1$d дн.</string>
+    <string name="timestamp_diff_hours">%1$d ч</string>
+    <string name="timestamp_diff_minutes">%1$d мин</string>
+    <string name="timestamp_diff_seconds">%1$d с</string>
+    <string name="timestamp_relative_now">сейчас</string>
+    <plurals name="timestamp_in_years">
+        <item quantity="one">через %1$d год</item>
+        <item quantity="few">через %1$d года</item>
+        <item quantity="many">через %1$d лет</item>
+        <item quantity="other">через %1$d года</item>
+    </plurals>
+    <plurals name="timestamp_years_ago">
+        <item quantity="one">%1$d год назад</item>
+        <item quantity="few">%1$d года назад</item>
+        <item quantity="many">%1$d лет назад</item>
+        <item quantity="other">%1$d года назад</item>
+    </plurals>
+    <plurals name="timestamp_in_months">
+        <item quantity="one">через %1$d месяц</item>
+        <item quantity="few">через %1$d месяца</item>
+        <item quantity="many">через %1$d месяцев</item>
+        <item quantity="other">через %1$d месяца</item>
+    </plurals>
+    <plurals name="timestamp_months_ago">
+        <item quantity="one">%1$d месяц назад</item>
+        <item quantity="few">%1$d месяца назад</item>
+        <item quantity="many">%1$d месяцев назад</item>
+        <item quantity="other">%1$d месяца назад</item>
+    </plurals>
+    <plurals name="timestamp_in_weeks">
+        <item quantity="one">через %1$d неделю</item>
+        <item quantity="few">через %1$d недели</item>
+        <item quantity="many">через %1$d недель</item>
+        <item quantity="other">через %1$d недели</item>
+    </plurals>
+    <plurals name="timestamp_weeks_ago">
+        <item quantity="one">%1$d неделю назад</item>
+        <item quantity="few">%1$d недели назад</item>
+        <item quantity="many">%1$d недель назад</item>
+        <item quantity="other">%1$d недели назад</item>
+    </plurals>
+    <plurals name="timestamp_in_days">
+        <item quantity="one">через %1$d день</item>
+        <item quantity="few">через %1$d дня</item>
+        <item quantity="many">через %1$d дней</item>
+        <item quantity="other">через %1$d дня</item>
+    </plurals>
+    <plurals name="timestamp_days_ago">
+        <item quantity="one">%1$d день назад</item>
+        <item quantity="few">%1$d дня назад</item>
+        <item quantity="many">%1$d дней назад</item>
+        <item quantity="other">%1$d дня назад</item>
+    </plurals>
+    <plurals name="timestamp_in_hours">
+        <item quantity="one">через %1$d час</item>
+        <item quantity="few">через %1$d часа</item>
+        <item quantity="many">через %1$d часов</item>
+        <item quantity="other">через %1$d часа</item>
+    </plurals>
+    <plurals name="timestamp_hours_ago">
+        <item quantity="one">%1$d час назад</item>
+        <item quantity="few">%1$d часа назад</item>
+        <item quantity="many">%1$d часов назад</item>
+        <item quantity="other">%1$d часа назад</item>
+    </plurals>
+    <plurals name="timestamp_in_minutes">
+        <item quantity="one">через %1$d минуту</item>
+        <item quantity="few">через %1$d минуты</item>
+        <item quantity="many">через %1$d минут</item>
+        <item quantity="other">через %1$d минуты</item>
+    </plurals>
+    <plurals name="timestamp_minutes_ago">
+        <item quantity="one">%1$d минуту назад</item>
+        <item quantity="few">%1$d минуты назад</item>
+        <item quantity="many">%1$d минут назад</item>
+        <item quantity="other">%1$d минуты назад</item>
+    </plurals>
+    <plurals name="timestamp_in_seconds">
+        <item quantity="one">через %1$d секунду</item>
+        <item quantity="few">через %1$d секунды</item>
+        <item quantity="many">через %1$d секунд</item>
+        <item quantity="other">через %1$d секунды</item>
+    </plurals>
+    <plurals name="timestamp_seconds_ago">
+        <item quantity="one">%1$d секунду назад</item>
+        <item quantity="few">%1$d секунды назад</item>
+        <item quantity="many">%1$d секунд назад</item>
+        <item quantity="other">%1$d секунды назад</item>
+    </plurals>
+    <string name="timestamp_enter_both_dates">Введите дату A и дату B.</string>
+    <string name="timestamp_enter_date_a">Введите дату A.</string>
+    <string name="timestamp_enter_date_b">Введите дату B.</string>
+    <string name="timestamp_error_unreadable">Не удалось прочитать ввод. Введите метку времени Unix, например 1792186953, или дату, например 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_epoch">Не удалось прочитать ввод как «%1$s». Введите число.</string>
+    <string name="timestamp_error_epoch_or_hex">Не удалось прочитать ввод как «%1$s». Введите число или hex-значение с 0x.</string>
+    <string name="timestamp_error_date_a">Не удалось прочитать дату A. Введите метку времени Unix или дату, например 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_date_b">Не удалось прочитать дату B. Введите метку времени Unix или дату, например 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_duration">Не удалось прочитать длительность. Используйте ISO 8601, например PT90M, P1DT2H или -P1W.</string>
+    <string name="timestamp_error_result_range">Результат вне диапазона. Укажите меньшую длительность.</string>
+    <string name="timestamp_zone_title">Часовой пояс</string>
+    <string name="timestamp_zone_search">Поиск города или региона</string>
+    <string name="timestamp_zone_no_match">Нет часового пояса по запросу «%1$s». Попробуйте название города, например Tokyo.</string>
+    <string name="timestamp_zone_selected">Выбрано</string>
+</resources>

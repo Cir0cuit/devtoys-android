@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_converters">Konverterek</string>
+    <string name="category_encoders_decoders">Kódolók és dekódolók</string>
+    <string name="category_formatters">Formázók</string>
+    <string name="category_generators">Generátorok</string>
+    <string name="category_cryptography">Kriptográfia</string>
+    <string name="category_text">Szöveg</string>
+    <string name="category_network_system">Hálózat és rendszer</string>
+    <string name="category_graphics">Grafika</string>
+</resources>

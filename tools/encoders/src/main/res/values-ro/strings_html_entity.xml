@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="html_entity_title">Codificare entități HTML</string>
+    <string name="html_entity_description">Codifică entități HTML, găsește și copiază simboluri</string>
+    <string name="html_entity_keywords">html, entity, encode, decodificare, decode, escapare, escape, unescape, simbol, caracter special, săgeată, monedă, copiere, unicode, emoji</string>
+    <string name="html_entity_mode_symbols">Simboluri</string>
+    <string name="html_entity_search">Caută după nume sau simbol</string>
+    <string name="html_entity_no_match">Nicio entitate nu corespunde cu „%1$s”.</string>
+    <string name="html_entity_copy_symbol">Simbol</string>
+    <string name="html_entity_copy_code">Cod</string>
+    <string name="html_entity_category_letter">Entități HTML: %1$s</string>
+    <plurals name="html_entity_count">
+        <item quantity="one">%1$d entitate</item>
+        <item quantity="few">%1$d entități</item>
+        <item quantity="other">%1$d de entități</item>
+    </plurals>
+    <string name="html_entity_emoji_smileys">Emoji: fețe zâmbitoare și emoții</string>
+    <string name="html_entity_emoji_people">Emoji: oameni și corp</string>
+    <string name="html_entity_emoji_animals">Emoji: animale și natură</string>
+    <string name="html_entity_emoji_food">Emoji: mâncare și băutură</string>
+    <string name="html_entity_emoji_travel">Emoji: călătorii și locuri</string>
+    <string name="html_entity_emoji_activities">Emoji: activități</string>
+    <string name="html_entity_emoji_objects">Emoji: obiecte</string>
+    <string name="html_entity_emoji_symbols">Emoji: simboluri</string>
+    <string name="html_entity_emoji_flags">Emoji: steaguri</string>
+</resources>

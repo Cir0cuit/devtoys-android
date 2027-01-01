@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="csv_viewer_title">CSV व्यूअर और कन्वर्टर</string>
+    <string name="csv_viewer_description">CSV या JSON को टेबल में देखें और बदलें</string>
+    <string name="csv_viewer_keywords">csv, tsv, table, viewer, html, markdown, json, sql, टेबल, तालिका</string>
+    <string name="csv_viewer_input">CSV, TSV या JSON इनपुट</string>
+    <string name="csv_viewer_delimiter">डेलिमिटर</string>
+    <string name="csv_viewer_delimiter_auto">ऑटो</string>
+    <string name="csv_viewer_delimiter_comma">कॉमा</string>
+    <string name="csv_viewer_delimiter_semicolon">सेमीकोलन</string>
+    <string name="csv_viewer_delimiter_tab">टैब</string>
+    <string name="csv_viewer_delimiter_pipe">पाइप</string>
+    <string name="csv_viewer_delimiter_auto_comma">ऑटो: कॉमा</string>
+    <string name="csv_viewer_delimiter_auto_semicolon">ऑटो: सेमीकोलन</string>
+    <string name="csv_viewer_delimiter_auto_tab">ऑटो: टैब</string>
+    <string name="csv_viewer_delimiter_auto_pipe">ऑटो: पाइप</string>
+    <string name="csv_viewer_delimiter_auto_other">ऑटो: %1$s</string>
+    <string name="csv_viewer_header">हेडर</string>
+    <string name="csv_viewer_export_as">एक्सपोर्ट फ़ॉर्मैट</string>
+    <string name="csv_viewer_infer_types">संख्या, बूलियन और null पहचानें</string>
+    <string name="csv_viewer_table_name">टेबल का नाम</string>
+    <string name="csv_viewer_empty_as_null">खाली सेल = NULL</string>
+    <string name="csv_viewer_save_file">%1$s फ़ाइल सेव करें</string>
+    <string name="csv_viewer_export_failed">%1$s एक्सपोर्ट नहीं बनाया जा सका।</string>
+    <plurals name="csv_viewer_data_rows">
+        <item quantity="one">%1$,d डेटा पंक्ति</item>
+        <item quantity="other">%1$,d डेटा पंक्तियां</item>
+    </plurals>
+    <plurals name="csv_viewer_columns">
+        <item quantity="one">%1$,d कॉलम</item>
+        <item quantity="other">%1$,d कॉलम</item>
+    </plurals>
+    <string name="csv_viewer_size">%1$s, %2$s।</string>
+    <string name="csv_viewer_size_json">%1$s, %2$s, JSON के रूप में पढ़ा गया।</string>
+    <string name="csv_viewer_size_first_rows">%1$s, %2$s, पहली %3$,d पंक्तियां दिखाई जा रही हैं।</string>
+    <string name="csv_viewer_size_first_rows_json">%1$s, %2$s, पहली %3$,d पंक्तियां दिखाई जा रही हैं, JSON के रूप में पढ़ा गया।</string>
+    <string name="csv_viewer_size_first_columns">%1$s, %2$s, पहले %3$d कॉलम दिखाए जा रहे हैं।</string>
+    <string name="csv_viewer_size_first_columns_json">%1$s, %2$s, पहले %3$d कॉलम दिखाए जा रहे हैं, JSON के रूप में पढ़ा गया।</string>
+    <string name="csv_viewer_size_first_both">%1$s, %2$s, पहली %3$,d पंक्तियां और पहले %4$d कॉलम दिखाए जा रहे हैं।</string>
+    <string name="csv_viewer_size_first_both_json">%1$s, %2$s, पहली %3$,d पंक्तियां और पहले %4$d कॉलम दिखाए जा रहे हैं, JSON के रूप में पढ़ा गया।</string>
+    <string name="csv_viewer_tap_hint">पूरा सेल देखने के लिए उस पर टैप करें।</string>
+    <string name="csv_viewer_empty">टेबल देखने के लिए CSV या ऑब्जेक्ट का JSON ऐरे डालें।</string>
+    <string name="csv_viewer_column">कॉलम %1$d</string>
+    <string name="csv_viewer_open_cell">पूरा सेल दिखाएं</string>
+    <string name="csv_viewer_cell_empty">(खाली)</string>
+    <string name="csv_viewer_notice_unclosed_quote">लाइन %1$d पर खुला कोट कहीं बंद नहीं हुआ है, इसलिए उसके बाद का सब कुछ एक ही सेल है।</string>
+    <string name="csv_viewer_error_json">इनपुट को JSON के रूप में नहीं पढ़ा जा सका। %1$s ऑब्जेक्ट का ऐरे या CSV टेक्स्ट डालें।</string>
+    <string name="csv_viewer_error_too_many_cells">इस JSON के लिए %1$s और %2$s वाली टेबल चाहिए, जो बहुत बड़ी है। हो सकता है कि इसके हर ऑब्जेक्ट में अलग-अलग कुंजियां हों।</string>
+    <plurals name="csv_viewer_needed_rows">
+        <item quantity="one">%1$,d पंक्ति</item>
+        <item quantity="other">%1$,d पंक्तियों</item>
+    </plurals>
+    <plurals name="csv_viewer_needed_columns">
+        <item quantity="one">%1$,d कॉलम</item>
+        <item quantity="other">%1$,d कॉलम</item>
+    </plurals>
+</resources>

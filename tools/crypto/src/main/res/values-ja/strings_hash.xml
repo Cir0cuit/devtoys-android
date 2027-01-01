@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hash_title">ハッシュ / チェックサム</string>
+    <string name="hash_description">テキストやファイルの MD5、SHA、CRC を計算</string>
+    <string name="hash_keywords">hash, md5, sha, checksum, file, crc32, sha256sum, verify, ハッシュ値, ファイル, 検証, 改ざん</string>
+    <string name="hash_mode_text">テキスト</string>
+    <string name="hash_mode_files">ファイル</string>
+    <string name="hash_text_label">テキスト</string>
+    <string name="hash_input_encoding">入力</string>
+    <string name="hash_output_format">出力</string>
+    <string name="hash_choose_files">ファイルを選択</string>
+    <plurals name="hash_file_count">
+        <item quantity="other">%1$d 個のファイル</item>
+    </plurals>
+    <string name="hash_files_read_failed">ファイルを読み取れませんでした。もう一度選択してください。</string>
+    <string name="hash_compare_label">比較するチェックサム (省略可)</string>
+    <string name="hash_compare_paste">チェックサムを貼り付け</string>
+    <string name="hash_compare_match">%1$s と一致</string>
+    <string name="hash_compare_no_match">一致しません。チェックサムが途中で切れていないか、対応するアルゴリズムが選択されているかを確認してください。</string>
+    <string name="hash_verify_open">チェックサムファイルで検証</string>
+    <string name="hash_verify_against">%1$s と照合</string>
+    <string name="hash_verify_stop">検証を終了</string>
+    <string name="hash_verify_no_lines">%1$s にチェックサムの行が見つかりません。sha256sum 形式または BSD 形式のファイルを使用してください。</string>
+    <string name="hash_status_ok">OK</string>
+    <string name="hash_status_failed">不一致</string>
+    <string name="hash_status_pending">確認中</string>
+    <string name="hash_status_missing">未選択</string>
+    <plurals name="hash_verify_rest_pending">
+        <item quantity="other">リスト内の %1$,d 個のファイルを確認中</item>
+    </plurals>
+    <plurals name="hash_verify_rest_missing">
+        <item quantity="other">リスト内の %1$,d 個のファイルが未選択</item>
+    </plurals>
+    <string name="hash_copy_all">すべてコピー</string>
+</resources>

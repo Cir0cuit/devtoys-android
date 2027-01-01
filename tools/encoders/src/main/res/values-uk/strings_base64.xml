@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="base64_title">Кодер / декодер Base64</string>
+    <string name="base64_description">Кодування й декодування тексту Base64</string>
+    <string name="base64_keywords">кодувати, декодувати, розкодувати, encode, decode, url-safe, mime</string>
+    <string name="base64_alphabet_standard">Стандартний</string>
+    <string name="base64_alphabet_url_safe">Для URL</string>
+    <string name="base64_option_padding">Доповнення =</string>
+    <string name="base64_option_wrap">Рядки по 76</string>
+    <string name="base64_error_length">У цьому Base64 на один символ більше або менше, ніж треба. Перевірте, чи його скопійовано повністю.</string>
+    <string name="base64_error_invalid">Це не Base64. Використовуйте лише A-Z, a-z, 0-9, + / (або - _) і доповнення =.</string>
+</resources>

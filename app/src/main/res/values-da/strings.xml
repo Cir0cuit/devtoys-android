@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_tools">Værktøjer</string>
+    <string name="tab_favorites">Favoritter</string>
+    <string name="tab_settings">Indstillinger</string>
+    <string name="tools_search">Søg i %1$d værktøjer</string>
+    <string name="tools_search_clear">Ryd søgning</string>
+    <string name="tools_search_empty">Ingen værktøjer matcher “%1$s”. Prøv et kortere ord.</string>
+    <string name="tools_recent">Seneste</string>
+    <string name="tools_favorite">Favorit</string>
+    <string name="favorites_empty">Ingen favoritter endnu</string>
+    <string name="favorites_empty_note">Åbn et værktøj, og tryk på stjernen, eller hold fingeren på værktøjet på listen.</string>
+    <string name="share_no_tool">Intet værktøj kan åbne dette</string>
+    <string name="share_open_failed">Filen kunne ikke åbnes: %1$s</string>
+    <string name="share_open_image">Åbn billede med</string>
+    <string name="share_open_text">Åbn tekst med</string>
+    <string name="share_open_file">Åbn %1$s med</string>
+    <string name="settings_language">Sprog</string>
+    <string name="settings_language_system">Systemstandard</string>
+    <string name="settings_appearance">Udseende</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Lyst</string>
+    <string name="settings_theme_dark">Mørkt</string>
+    <string name="settings_accent">Accentfarve</string>
+    <string name="settings_amoled">AMOLED-sort</string>
+    <string name="settings_amoled_note">Helt sort baggrund i mørkt tema</string>
+    <string name="settings_amoled_unavailable">Tilgængelig i mørkt tema</string>
+    <string name="settings_display">Skærm</string>
+    <string name="settings_hide_status_bar">Skjul statuslinje</string>
+    <string name="settings_accessibility">Hjælpefunktioner</string>
+    <string name="settings_high_contrast">Høj kontrast</string>
+    <string name="settings_high_contrast_note">Kraftigere kontrast for tekst og konturer</string>
+    <string name="settings_about">Om</string>
+    <string name="settings_report">Rapportér en fejl, eller foreslå en funktion</string>
+    <string name="settings_source">Kildekode</string>
+    <string name="settings_libraries">Open source-licenser</string>
+    <string name="settings_license">Licens (Apache 2.0)</string>
+    <string name="settings_privacy">Privatlivspolitik</string>
+    <string name="settings_version">Version %1$s</string>
+</resources>

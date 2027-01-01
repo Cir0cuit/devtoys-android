@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="contrast_title">Kontrast denetleyici</string>
+    <string name="contrast_description">İki renk arasındaki WCAG kontrastını kontrol edin</string>
+    <string name="contrast_keywords">wcag, erişilebilirlik, a11y, renk, renk körlüğü, okunabilirlik, contrast, karşıtlık</string>
+    <string name="contrast_text_color">Metin rengi</string>
+    <string name="contrast_background">Arka plan</string>
+    <string name="contrast_swap">Metin ve arka plan renklerinin yerini değiştir</string>
+    <string name="contrast_fix_aa">AA\'ya uydur</string>
+    <string name="contrast_fix_aaa">AAA\'ya uydur</string>
+    <string name="contrast_soften">Yumuşat</string>
+    <string name="contrast_fix_impossible">Bu metin renginin hiçbir tonu burada %1$s oranına ulaşmıyor. Daha açık veya daha koyu bir arka plan seçin.</string>
+    <string name="contrast_sample_large">Büyük metin, 24 px veya 19 px kalın</string>
+    <string name="contrast_sample_normal">Normal gövde metni böyle görünür.</string>
+    <string name="contrast_check_aa_normal">AA normal metin</string>
+    <string name="contrast_check_aa_large">AA büyük metin</string>
+    <string name="contrast_check_aaa_normal">AAA normal metin</string>
+    <string name="contrast_check_aaa_large">AAA büyük metin</string>
+    <string name="contrast_check_ui">Arayüz bileşenleri ve grafikler</string>
+    <string name="contrast_check_comfort">Rahat okuma</string>
+    <string name="contrast_needs">en az %1$s gerekli</string>
+    <string name="contrast_comfort_limit">en fazla %1$s</string>
+    <string name="contrast_comfort_glare">Çok yüksek kontrast göz alır; “Yumuşat” düğmesine dokunun</string>
+    <string name="contrast_pass">Geçti</string>
+    <string name="contrast_fail">Kaldı</string>
+    <string name="contrast_too_high">Çok yüksek</string>
+    <string name="contrast_vision_simulation">Renk görme simülasyonu</string>
+    <string name="contrast_vision_protanopia">Protanopi</string>
+    <string name="contrast_vision_deuteranopia">Döteranopi</string>
+    <string name="contrast_vision_tritanopia">Tritanopi</string>
+</resources>

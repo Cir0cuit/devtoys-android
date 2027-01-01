@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Enrere</string>
+    <string name="common_about_tool">Quant a aquesta eina</string>
+    <string name="common_favorite_add">Afegeix als preferits</string>
+    <string name="common_favorite_remove">Elimina dels preferits</string>
+    <string name="common_cancel">Cancel·la</string>
+    <string name="common_close">Tanca</string>
+    <string name="common_done">Fet</string>
+    <string name="common_ok">D\'acord</string>
+    <string name="common_clear">Esborra</string>
+    <string name="common_copy">Copia</string>
+    <string name="common_paste">Enganxa</string>
+    <string name="common_save">Desa</string>
+    <string name="common_share">Comparteix</string>
+    <string name="common_open_file">Obre un fitxer</string>
+    <string name="common_search">Cerca</string>
+    <string name="common_input">Entrada</string>
+    <string name="common_output">Sortida</string>
+    <string name="common_encode">Codifica</string>
+    <string name="common_decode">Descodifica</string>
+    <string name="common_copy_named">Copia «%1$s»</string>
+    <string name="common_clear_named">Esborra «%1$s»</string>
+    <string name="common_paste_named">Enganxa a «%1$s»</string>
+    <string name="common_output_empty">El resultat apareix aquí.</string>
+    <string name="common_long_text_note">Es mostren els primers %1$,d de %2$,d caràcters. Copia o desa per obtenir-ho tot.</string>
+    <string name="common_long_text_locked">%1$s, %2$s. Massa llarg per editar-lo aquí.</string>
+    <string name="common_long_text_beginning">%1$s, %2$s. Se\'n mostra el començament.</string>
+    <plurals name="common_characters">
+        <item quantity="one">%1$,d caràcter</item>
+        <item quantity="many">%1$,d de caràcters</item>
+        <item quantity="other">%1$,d caràcters</item>
+    </plurals>
+    <plurals name="common_lines">
+        <item quantity="one">%1$,d línia</item>
+        <item quantity="many">%1$,d de línies</item>
+        <item quantity="other">%1$,d línies</item>
+    </plurals>
+    <string name="common_copied">Copiat</string>
+    <string name="common_saved">Desat</string>
+    <string name="common_clipboard_too_large">Massa gran per al porta-retalls</string>
+    <string name="common_share_too_large">Massa gran per compartir-ho com a text. Desa-ho com a fitxer.</string>
+    <string name="common_no_share_target">Cap aplicació pot rebre text compartit</string>
+    <string name="common_no_file_manager">No s\'ha trobat cap gestor de fitxers</string>
+    <string name="common_file_open_failed">No s\'ha pogut obrir el fitxer</string>
+    <string name="common_file_save_failed">No s\'ha pogut desar el fitxer</string>
+    <string name="common_file_too_large">El fitxer és més gran de %1$s</string>
+</resources>

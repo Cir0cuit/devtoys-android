@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="url_title">URL 인코더 / 디코더</string>
+    <string name="url_description">URL 퍼센트 인코딩, 디코딩 및 파싱</string>
+    <string name="url_keywords">url, encode, parse, query, utm, percent, 퍼센트 인코딩, 쿼리 매개변수, 파라미터, 링크, 주소</string>
+    <string name="url_mode_parse">파싱</string>
+    <string name="url_mode_component">구성 요소</string>
+    <string name="url_mode_full">전체 URL</string>
+    <string name="url_mode_form">폼</string>
+    <string name="url_decode_repeatedly">반복 디코딩</string>
+    <string name="url_warning_lone_percent">뒤에 16진수 숫자 두 개가 오지 않는 “%” 기호가 있어 그대로 두었습니다.</string>
+    <string name="url_warning_invalid_utf8">퍼센트 이스케이프가 올바른 UTF-8이 아닙니다. 잘못된 바이트는 � 문자로 표시됩니다.</string>
+    <string name="url_parse_input">파싱할 URL</string>
+    <string name="url_part_scheme">스킴</string>
+    <string name="url_part_user_info">사용자 정보</string>
+    <string name="url_part_host">호스트</string>
+    <string name="url_part_port">포트</string>
+    <string name="url_part_path">경로</string>
+    <string name="url_part_fragment">프래그먼트</string>
+    <string name="url_query_parameters">쿼리 매개변수</string>
+    <string name="url_without_tracking">추적 매개변수 제외</string>
+</resources>

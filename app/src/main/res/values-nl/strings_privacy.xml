@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_title">PRIVACYBELEID VAN DEVTOYS</string>
+    <string name="privacy_updated">Laatst bijgewerkt: december 2026</string>
+    <string name="privacy_intro">DevToys is een opensourceapplicatie die wordt onderhouden door Bartłomiej Aleksander Smolnik (Cir0cuit) (“ik”, “mij” of “mijn”). Op deze pagina informeer ik je over mijn beleid voor het verzamelen, gebruiken en openbaar maken van persoonsgegevens wanneer je de applicatie (de “Applicatie”) gebruikt.</string>
+    <string name="privacy_zero_data_title">1. STRIKT “ZERO DATA”-BELEID</string>
+    <string name="privacy_zero_data">Privacy en dataminimalisatie zijn het fundament waarop de Applicatie is gebouwd. Ik verzamel, verwerk, registreer of verzend geen persoonsgegevens, gebruiksstatistieken, telemetriegegevens of crashrapporten.</string>
+    <string name="privacy_local_title">2. UITSLUITEND LOKALE VERWERKING</string>
+    <string name="privacy_local">Alle bewerkingen en tools van de Applicatie verwerken gegevens strikt en uitsluitend lokaal op je apparaat. Je invoergegevens, configuraties en gegenereerde uitvoer verlaten je apparaat nooit en worden nooit via mijn servers of infrastructuur van derden geleid. De Applicatie is uitgesloten van de cloudback-up van Android. Als je overstapt op een nieuw apparaat met de rechtstreekse overdracht van Android, worden je instellingen, je favorieten en een geïmporteerde fabrikantenlijst daarnaar gekopieerd.</string>
+    <string name="privacy_no_sharing_title">3. GEEN VERZAMELING OF DELING VAN GEGEVENS</string>
+    <string name="privacy_no_sharing">Omdat de Applicatie geen gegevens verzamelt, worden er absoluut geen gegevens gedeeld met, verkocht aan of verspreid onder derden, adverteerders of aanbieders van analysediensten. Ik volg je gedrag niet en stel geen profielen op basis van je gebruik van de Applicatie op.</string>
+    <string name="privacy_permissions_title">4. APPARAATRECHTEN</string>
+    <string name="privacy_permissions">De Applicatie vraagt geen apparaatrechten en heeft geen netwerktoegang. Een foto maken, een afbeelding kiezen en een bestand openen of opslaan verloopt via de eigen schermen van Android, en de Applicatie ontvangt alleen het item dat je kiest. De Applicatie leest het klembord alleen wanneer je op een knop “Plakken” tikt, en schrijft er alleen naar wanneer je een resultaat kopieert. Als je een lijst met MAC-fabrikanten importeert, wordt die alleen opgeslagen in de privéopslag van de app en verlaat die nooit je apparaat.</string>
+    <string name="privacy_shared_content_title">5. INHOUD DIE VANUIT ANDERE APPS WORDT GEDEELD</string>
+    <string name="privacy_shared_content">Je kunt tekst, afbeeldingen of bestanden naar de Applicatie sturen via het deelmenu van Android, of er bestanden mee openen vanuit een bestandsbeheerder. Gedeelde of geopende inhoud wordt alleen doorgegeven aan de tool die je kiest (of aan de enige tool die dat bestandstype verwerkt), op je apparaat verwerkt en niet langer bewaard dan die tool zijn invoer bewaart. Lange teksten kunnen ongeveer een dag in de privécache van de Applicatie blijven staan. De inhoud wordt nooit ergens anders opgeslagen en nooit verzonden. De Applicatie ontvangt alleen wat je uitdrukkelijk deelt of opent.</string>
+    <string name="privacy_children_title">6. PRIVACY VAN KINDEREN</string>
+    <string name="privacy_children">Mijn strikte “zero data”-beleid geldt voor iedereen. Ik verzamel van niemand persoonlijk identificeerbare informatie, ook niet van kinderen jonger dan 13 jaar.</string>
+    <string name="privacy_changes_title">7. WIJZIGINGEN IN DIT PRIVACYBELEID</string>
+    <string name="privacy_changes">Wijzigingen in dit privacybeleid worden gepubliceerd in de Applicatie en in de openbare broncoderepository. Wijzigingen gaan in zodra ze zijn gepubliceerd.</string>
+    <string name="privacy_contact_title">8. CONTACT</string>
+    <string name="privacy_contact">Als je vragen hebt over dit privacybeleid, open dan een issue op:\n%1$s</string>
+    <string name="privacy_translation_note">Dit is een vertaling. Als deze afwijkt van de Engelse versie, geldt de Engelse versie.</string>
+</resources>

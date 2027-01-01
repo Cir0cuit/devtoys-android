@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_shared_text">Текст</string>
+    <string name="text_shared_regex">Regex</string>
+    <string name="text_shared_ignore_case">Без учёта регистра</string>
+    <string name="text_shared_use_result">Использовать результат как ввод</string>
+    <string name="text_shared_regex_slow">Поиск совпадений занял больше 2 с. Используйте более точный шаблон или более короткий текст.</string>
+    <string name="text_shared_regex_too_deep">Для этого текста шаблону нужно слишком много памяти. Упростите повторяющиеся группы или сократите текст.</string>
+    <string name="text_shared_regex_stuck">Предыдущие шаблоны ещё выполняются. Чтобы использовать regex, полностью закройте приложение и откройте его снова.</string>
+</resources>

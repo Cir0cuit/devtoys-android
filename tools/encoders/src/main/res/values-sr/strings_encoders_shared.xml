@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encoders_input_encode">Текст за кодирање</string>
+    <string name="encoders_input_decode">Текст за декодирање</string>
+    <string name="encoders_output_encoded">Кодирано</string>
+    <string name="encoders_output_decoded">Декодирано</string>
+    <string name="encoders_decode_result">Декодирај ово</string>
+    <string name="encoders_encode_result">Кодирај ово</string>
+    <string name="encoders_error_not_converted">Није могуће претворити овај улаз.</string>
+    <string name="encoders_binary_summary">Бинарни подаци · %1$s · %2$s</string>
+    <string name="encoders_hex_dump">Хекс дамп</string>
+    <string name="encoders_hex_dump_beginning">Хекс дамп (прва 4 KB)</string>
+    <string name="encoders_type_unknown">непознат тип</string>
+    <string name="encoders_type_png">PNG слика</string>
+    <string name="encoders_type_jpeg">JPEG слика</string>
+    <string name="encoders_type_gif">GIF слика</string>
+    <string name="encoders_type_webp">WebP слика</string>
+    <string name="encoders_type_pdf">PDF документ</string>
+    <string name="encoders_type_zip">ZIP архива</string>
+    <string name="encoders_type_gzip">GZip подаци</string>
+    <string name="encoders_type_der">DER (ASN.1) подаци</string>
+    <string name="encoders_type_elf">ELF бинарни фајл</string>
+</resources>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="otp_title">OTP oluşturucu</string>
+    <string name="otp_description">TOTP ve HOTP kodu oluşturun ve kontrol edin</string>
+    <string name="otp_keywords">totp, hotp, 2fa, mfa, otpauth, authenticator, iki adımlı doğrulama, iki faktörlü, tek kullanımlık kod, doğrulama kodu</string>
+    <string name="otp_secret">Gizli anahtar (Base32) veya otpauth URI\'si</string>
+    <string name="otp_generate_secret">Gizli anahtar oluştur</string>
+    <string name="otp_issuer">Hizmet</string>
+    <string name="otp_account">Hesap</string>
+    <string name="otp_type_totp">TOTP (zaman)</string>
+    <string name="otp_type_hotp">HOTP (sayaç)</string>
+    <plurals name="otp_digits">
+        <item quantity="one">%1$d hane</item>
+        <item quantity="other">%1$d hane</item>
+    </plurals>
+    <string name="otp_counter">Sayaç</string>
+    <string name="otp_counter_invalid">0 veya daha büyük bir tam sayı girin.</string>
+    <string name="otp_period">Süre (saniye)</string>
+    <string name="otp_period_invalid">1 ile 86400 saniye arasında bir süre girin; standart değer 30\'dur.</string>
+    <string name="otp_empty">Base32 biçiminde bir gizli anahtar girin, bir otpauth URI\'si yapıştırın veya gizli anahtar oluşturun.</string>
+    <string name="otp_next_in">Sonraki kod: %1$d s sonra</string>
+    <string name="otp_code_current">Şu anki kod</string>
+    <string name="otp_code_previous">Önceki kod</string>
+    <string name="otp_code_next">Sonraki kod</string>
+    <string name="otp_code_counter">Kod (sayaç %1$d)</string>
+    <string name="otp_code_counter_next">Sonraki kod (sayaç %1$d)</string>
+    <string name="otp_uri">otpauth URI\'si</string>
+    <string name="otp_check">Kod kontrol et</string>
+    <string name="otp_check_current">Şu anki adım için geçerli.</string>
+    <string name="otp_check_previous">Önceki adım için geçerli. Karşı taraftaki saat veya sayaç bir adım geride.</string>
+    <string name="otp_check_next">Sonraki adım için geçerli. Karşı taraftaki saat veya sayaç bir adım ileride.</string>
+    <string name="otp_check_invalid">Bir adımlık sapmayla da geçerli değil. Gizli anahtarı, algoritmayı, hane sayısını ve cihazın saatini kontrol edin.</string>
+    <string name="otp_error_base32">“%1$s” bir Base32 karakteri değil. Yalnızca A-Z harflerini ve 2-7 rakamlarını kullanın.</string>
+    <string name="otp_error_secret_short">Gizli anahtar çok kısa. En az 2 Base32 karakteri girin.</string>
+    <string name="otp_error_uri_malformed" formatted="false">otpauth URI\'si hatalı biçimli. Etiketteki boşlukları %20 olarak yazın.</string>
+    <string name="otp_error_uri_scheme">URI, otpauth:// ile başlamalıdır.</string>
+    <string name="otp_error_uri_type">URI türü totp veya hotp olmalıdır, örneğin otpauth://totp/...</string>
+    <string name="otp_error_uri_no_secret">URI\'de secret parametresi yok.</string>
+    <string name="otp_error_algorithm">%1$s algoritması desteklenmiyor. SHA1, SHA256 veya SHA512 kullanın.</string>
+    <string name="otp_error_digits">Hane sayısı 6, 7 veya 8 olmalıdır.</string>
+    <string name="otp_error_uri_period">Süre, saniye cinsinden pozitif bir sayı olmalıdır.</string>
+</resources>

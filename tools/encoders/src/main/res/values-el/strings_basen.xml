@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="basen_description">Κωδικοποίηση κειμένου σε Base32, Base58, Base85 ή Base36</string>
+    <string name="basen_keywords">ascii85, z85, base36, totp, bitcoin, κωδικοποίηση, αποκωδικοποίηση, encode, decode</string>
+    <string name="basen_encoding">Τύπος κωδικοποίησης</string>
+    <string name="basen_error_base32_character">Το «%1$s» δεν είναι χαρακτήρας Base32. Χρησιμοποιήστε A-Z και 2-7.</string>
+    <string name="basen_error_base32hex_character">Το «%1$s» δεν είναι χαρακτήρας Base32. Χρησιμοποιήστε 0-9 και A-V.</string>
+    <string name="basen_error_base32_length">Αυτό το Base32 έχει λάθος μήκος. Ελέγξτε ότι αντιγράφηκε ολόκληρο.</string>
+    <string name="basen_error_too_long">Το %1$s προορίζεται για σύντομα δεδομένα, όπως κλειδιά και hash. Χρησιμοποιήστε έως 16 KB.</string>
+    <string name="basen_error_alphabet">Το «%1$s» δεν ανήκει στο αλφάβητο %2$s.</string>
+    <string name="basen_error_z85_bytes">Το Z85 χρειάζεται πλήθος byte που είναι πολλαπλάσιο του 4. Αυτή η είσοδος έχει %1$d. Για οποιοδήποτε μήκος χρησιμοποιήστε Ascii85.</string>
+    <string name="basen_error_z85_length">Το μήκος ενός κειμένου Z85 πρέπει να είναι πολλαπλάσιο των 5 χαρακτήρων. Ελέγξτε ότι αντιγράφηκε ολόκληρο.</string>
+    <string name="basen_error_ascii85_length">Αυτό το Ascii85 έχει έναν χαρακτήρα παραπάνω ή λιγότερο. Ελέγξτε ότι αντιγράφηκε ολόκληρο.</string>
+    <string name="basen_error_base85_character">Το «%1$s» δεν είναι έγκυρος χαρακτήρας %2$s.</string>
+    <string name="basen_error_base85_range">Αυτή η ομάδα %1$s είναι εκτός εύρους. Ελέγξτε την είσοδο.</string>
+</resources>

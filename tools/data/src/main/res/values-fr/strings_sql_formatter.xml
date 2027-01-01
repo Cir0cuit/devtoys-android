@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sql_formatter_title">Formateur SQL</string>
+    <string name="sql_formatter_description">Formater ou minifier des requêtes SQL</string>
+    <string name="sql_formatter_keywords">sql, formater, formatage, minifier, requête, format, minify, query, indenter</string>
+    <string name="sql_formatter_input">Entrée SQL</string>
+    <string name="sql_formatter_case_upper">Majuscules</string>
+    <string name="sql_formatter_case_lower">Minuscules</string>
+    <string name="sql_formatter_case_keep">Inchangé</string>
+    <string name="sql_formatter_output_minified">SQL minifié</string>
+    <string name="sql_formatter_output_formatted">SQL formaté</string>
+    <string name="sql_formatter_error">Impossible de formater l\'entrée. %1$s</string>
+    <string name="sql_formatter_not_closed">Une chaîne, un nom entre guillemets ou un commentaire n\'est pas fermé : tout ce qui suit son début est conservé tel quel.</string>
+</resources>

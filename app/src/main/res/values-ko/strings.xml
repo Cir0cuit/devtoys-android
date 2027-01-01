@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_tools">도구</string>
+    <string name="tab_favorites">즐겨찾기</string>
+    <string name="tab_settings">설정</string>
+    <string name="tools_search">도구 %1$d개 검색</string>
+    <string name="tools_search_clear">검색어 지우기</string>
+    <string name="tools_search_empty">“%1$s”에 맞는 도구가 없습니다. 더 짧은 단어로 검색해 보세요.</string>
+    <string name="tools_recent">최근 사용</string>
+    <string name="tools_favorite">즐겨찾기</string>
+    <string name="favorites_empty">아직 즐겨찾기가 없습니다</string>
+    <string name="favorites_empty_note">도구를 열어 별표를 탭하거나 목록에서 도구를 길게 누르세요.</string>
+    <string name="share_no_tool">이 콘텐츠를 열 수 있는 도구가 없습니다</string>
+    <string name="share_open_failed">파일을 열 수 없습니다: %1$s</string>
+    <string name="share_open_image">이미지를 열 도구</string>
+    <string name="share_open_text">텍스트를 열 도구</string>
+    <string name="share_open_file">%1$s 파일을 열 도구</string>
+    <string name="settings_language">언어</string>
+    <string name="settings_language_system">시스템 기본값</string>
+    <string name="settings_appearance">모양</string>
+    <string name="settings_theme">테마</string>
+    <string name="settings_theme_system">시스템</string>
+    <string name="settings_theme_light">밝게</string>
+    <string name="settings_theme_dark">어둡게</string>
+    <string name="settings_accent">강조 색상</string>
+    <string name="settings_amoled">AMOLED 블랙</string>
+    <string name="settings_amoled_note">어두운 테마에서 완전한 검은색 배경 사용</string>
+    <string name="settings_amoled_unavailable">어두운 테마에서 사용 가능</string>
+    <string name="settings_display">디스플레이</string>
+    <string name="settings_hide_status_bar">상태 표시줄 숨기기</string>
+    <string name="settings_accessibility">접근성</string>
+    <string name="settings_high_contrast">고대비</string>
+    <string name="settings_high_contrast_note">텍스트와 윤곽선의 대비를 높임</string>
+    <string name="settings_about">정보</string>
+    <string name="settings_report">버그 신고 또는 기능 요청</string>
+    <string name="settings_source">소스 코드</string>
+    <string name="settings_libraries">오픈소스 라이선스</string>
+    <string name="settings_license">라이선스(Apache 2.0)</string>
+    <string name="settings_privacy">개인정보처리방침</string>
+    <string name="settings_version">버전 %1$s</string>
+</resources>

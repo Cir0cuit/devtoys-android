@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="base64_title">Enkoder / dekoder Base64</string>
+    <string name="base64_description">Enkode dan dekode teks Base64</string>
+    <string name="base64_keywords">encode, decode, encoder, decoder, url-safe, mime</string>
+    <string name="base64_alphabet_standard">Standar</string>
+    <string name="base64_alphabet_url_safe">URL-safe</string>
+    <string name="base64_option_padding">Padding =</string>
+    <string name="base64_option_wrap">Wrap per 76</string>
+    <string name="base64_error_length">Base64 ini kelebihan atau kekurangan satu karakter. Pastikan semuanya sudah tersalin.</string>
+    <string name="base64_error_invalid">Ini bukan Base64 yang valid. Gunakan hanya A-Z, a-z, 0-9, + / (atau - _) dan padding =.</string>
+</resources>

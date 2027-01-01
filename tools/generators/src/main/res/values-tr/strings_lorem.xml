@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lorem_title">Lorem Ipsum oluşturucu</string>
+    <string name="lorem_description">Yer tutucu metin oluşturun</string>
+    <string name="lorem_keywords">metin, placeholder, dummy, örnek metin, dolgu metni, sahte metin</string>
+    <string name="lorem_unit">Birim</string>
+    <string name="lorem_unit_words">Kelime</string>
+    <string name="lorem_unit_sentences">Cümle</string>
+    <string name="lorem_unit_paragraphs">Paragraf</string>
+    <string name="lorem_unit_characters">Karakter</string>
+    <string name="lorem_format_plain">Düz</string>
+    <string name="lorem_start_classic">“Lorem ipsum” ile başla</string>
+    <string name="lorem_regenerate">Yeniden oluştur</string>
+    <string name="lorem_error_count">1 ile %1$d arasında bir tam sayı girin.</string>
+    <string name="lorem_result">Metin · %1$s · %2$s</string>
+    <plurals name="lorem_words">
+        <item quantity="one">%1$,d kelime</item>
+        <item quantity="other">%1$,d kelime</item>
+    </plurals>
+    <plurals name="lorem_chars">
+        <item quantity="one">%1$,d karakter</item>
+        <item quantity="other">%1$,d karakter</item>
+    </plurals>
+</resources>

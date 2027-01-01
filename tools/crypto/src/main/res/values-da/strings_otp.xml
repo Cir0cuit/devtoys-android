@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="otp_title">OTP-generator</string>
+    <string name="otp_description">Generér og kontrollér TOTP- og HOTP-koder</string>
+    <string name="otp_keywords">otp, totp, hotp, 2fa, mfa, otpauth, authenticator, engangskode, totrinsbekræftelse, tofaktor</string>
+    <string name="otp_secret">Hemmelighed (Base32) eller otpauth-URI</string>
+    <string name="otp_generate_secret">Generér en hemmelighed</string>
+    <string name="otp_issuer">Udsteder</string>
+    <string name="otp_account">Konto</string>
+    <string name="otp_type_totp">TOTP (tid)</string>
+    <string name="otp_type_hotp">HOTP (tæller)</string>
+    <plurals name="otp_digits">
+        <item quantity="one">%1$d ciffer</item>
+        <item quantity="other">%1$d cifre</item>
+    </plurals>
+    <string name="otp_counter">Tæller</string>
+    <string name="otp_counter_invalid">Indtast et heltal, 0 eller derover.</string>
+    <string name="otp_period">Periode (sekunder)</string>
+    <string name="otp_period_invalid">Indtast en periode på 1 til 86400 sekunder; 30 er standard.</string>
+    <string name="otp_empty">Indtast en Base32-hemmelighed, indsæt en otpauth-URI, eller generér en hemmelighed.</string>
+    <string name="otp_next_in">Næste kode om %1$d s</string>
+    <string name="otp_code_current">Aktuel kode</string>
+    <string name="otp_code_previous">Forrige kode</string>
+    <string name="otp_code_next">Næste kode</string>
+    <string name="otp_code_counter">Kode (tæller %1$d)</string>
+    <string name="otp_code_counter_next">Næste kode (tæller %1$d)</string>
+    <string name="otp_uri">otpauth-URI</string>
+    <string name="otp_check">Kontrollér en kode</string>
+    <string name="otp_check_current">Gyldig for det aktuelle trin.</string>
+    <string name="otp_check_previous">Gyldig for det forrige trin. Det andet ur eller den anden tæller er ét trin bagud.</string>
+    <string name="otp_check_next">Gyldig for det næste trin. Det andet ur eller den anden tæller er ét trin foran.</string>
+    <string name="otp_check_invalid">Ikke gyldig inden for ét trin. Kontrollér hemmeligheden, algoritmen, antallet af cifre og enhedens ur.</string>
+    <string name="otp_error_base32">“%1$s” er ikke et Base32-tegn. Brug kun bogstaverne A-Z og cifrene 2-7.</string>
+    <string name="otp_error_secret_short">Hemmeligheden er for kort. Indtast mindst 2 Base32-tegn.</string>
+    <string name="otp_error_uri_malformed" formatted="false">otpauth-URI\'en er forkert udformet. Skriv mellemrum i etiketten som %20.</string>
+    <string name="otp_error_uri_scheme">URI\'en skal starte med otpauth://.</string>
+    <string name="otp_error_uri_type">URI-typen skal være totp eller hotp, som i otpauth://totp/...</string>
+    <string name="otp_error_uri_no_secret">URI\'en har ingen secret-parameter.</string>
+    <string name="otp_error_algorithm">Algoritmen %1$s understøttes ikke. Brug SHA1, SHA256 eller SHA512.</string>
+    <string name="otp_error_digits">Antallet af cifre skal være 6, 7 eller 8.</string>
+    <string name="otp_error_uri_period">Perioden skal være et positivt antal sekunder.</string>
+</resources>

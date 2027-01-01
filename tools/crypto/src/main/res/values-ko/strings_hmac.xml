@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hmac_title">HMAC 계산기</string>
+    <string name="hmac_description">HMAC 키로 텍스트 서명 또는 검증</string>
+    <string name="hmac_keywords">hmac, hash, signature, webhook, verify, 해시, 서명, 웹훅, 검증, 비밀 키</string>
+    <string name="hmac_message_label">메시지</string>
+    <string name="hmac_key_label">비밀 키</string>
+    <string name="hmac_message_encoding">메시지</string>
+    <string name="hmac_key_encoding">키</string>
+    <string name="hmac_expected_label">비교할 서명(선택 사항)</string>
+    <string name="hmac_expected_paste">서명 붙여넣기</string>
+    <string name="hmac_signature_valid">유효한 서명</string>
+    <string name="hmac_signature_invalid">서명이 유효하지 않습니다. 키, 키 인코딩, 알고리즘을 확인하세요.</string>
+    <string name="hmac_error_empty_key">디코딩한 키가 비어 있습니다. 1바이트 이상 입력하세요.</string>
+    <string name="hmac_error_failed">%1$s 값을 계산할 수 없습니다. 다른 알고리즘을 선택하세요.</string>
+</resources>

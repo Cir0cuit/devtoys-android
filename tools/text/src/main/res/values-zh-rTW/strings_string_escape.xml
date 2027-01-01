@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="string_escape_title">字串跳脫</string>
+    <string name="string_escape_description">為程式碼、SQL、Shell 或 CSV 跳脫字串</string>
+    <string name="string_escape_keywords">跳脫字元, 取消跳脫, 逸出, 轉義, 引號, json, java, kotlin, sql, shell, csv, regex, unicode, escape</string>
+    <string name="string_escape_format">格式</string>
+    <string name="string_escape_format_sql">SQL 字串</string>
+    <string name="string_escape_format_csv">CSV 欄位</string>
+    <string name="string_escape_format_regex">Regex 常值</string>
+    <string name="string_escape_escape">跳脫</string>
+    <string name="string_escape_unescape">取消跳脫</string>
+    <string name="string_escape_escaped">跳脫後</string>
+    <string name="string_escape_unescaped">取消跳脫後</string>
+    <string name="string_escape_error_unknown">無法取消跳脫這段文字。</string>
+    <string name="string_escape_error_code_point">位置 %1$d 的碼位大於 U+10FFFF。最多使用 6 位十六進位數字，上限為 10FFFF。</string>
+    <plurals name="string_escape_error_hex_digits">
+        <item quantity="other">位置 %1$d 的跳脫序列無效：應為 %2$d 位十六進位數字。若要輸入反斜線本身，請寫成 %3$s。</item>
+    </plurals>
+    <string name="string_escape_error_lone_backslash">位置 %1$d 有單獨的反斜線。若要輸入反斜線本身，請寫成 %2$s。</string>
+    <string name="string_escape_error_unknown_escape">位置 %2$d 有未知的跳脫序列 %1$s。若要輸入反斜線本身，請寫成 %3$s。</string>
+    <string name="string_escape_error_braces">位置 %2$d 的 %1$s 跳脫序列無效。請在大括號內使用 1 到 6 位十六進位數字。</string>
+    <string name="string_escape_error_single_quote">位置 %1$d 的單引號沒有結尾。請加上結尾的 \'。</string>
+    <string name="string_escape_error_double_quote">雙引號沒有結尾。請加上結尾的 \"。</string>
+    <string name="string_escape_error_csv_end">欄位以引號開頭，但結尾沒有引號。請加上結尾的 \"。</string>
+    <string name="string_escape_error_csv_unpaired">欄位內有未成對的引號。在加引號的欄位中，每個引號都要寫兩次 (\"\")。</string>
+</resources>

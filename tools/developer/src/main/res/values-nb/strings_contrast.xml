@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="contrast_title">Kontrastsjekker</string>
+    <string name="contrast_description">Sjekk WCAG-kontrasten mellom to farger</string>
+    <string name="contrast_keywords">kontrast, contrast, wcag, tilgjengelighet, universell utforming, uu, a11y, farge, fargeblindhet</string>
+    <string name="contrast_text_color">Tekstfarge</string>
+    <string name="contrast_background">Bakgrunn</string>
+    <string name="contrast_swap">Bytt om tekst- og bakgrunnsfarge</string>
+    <string name="contrast_fix_aa">Juster til AA</string>
+    <string name="contrast_fix_aaa">Juster til AAA</string>
+    <string name="contrast_soften">Demp</string>
+    <string name="contrast_fix_impossible">Ingen nyanse av denne tekstfargen når %1$s her. Velg en lysere eller mørkere bakgrunn.</string>
+    <string name="contrast_sample_large">Stor tekst, 24 px eller 19 px fet</string>
+    <string name="contrast_sample_normal">Slik ser vanlig brødtekst ut.</string>
+    <string name="contrast_check_aa_normal">AA vanlig tekst</string>
+    <string name="contrast_check_aa_large">AA stor tekst</string>
+    <string name="contrast_check_aaa_normal">AAA vanlig tekst</string>
+    <string name="contrast_check_aaa_large">AAA stor tekst</string>
+    <string name="contrast_check_ui">UI-komponenter og grafikk</string>
+    <string name="contrast_check_comfort">Behagelig lesing</string>
+    <string name="contrast_needs">krever %1$s</string>
+    <string name="contrast_comfort_limit">%1$s eller lavere</string>
+    <string name="contrast_comfort_glare">Svært høy kontrast blender; trykk på «Demp»</string>
+    <string name="contrast_pass">Bestått</string>
+    <string name="contrast_fail">Ikke bestått</string>
+    <string name="contrast_too_high">For høy</string>
+    <string name="contrast_vision_simulation">Simulering av fargesyn</string>
+    <string name="contrast_vision_protanopia">Protanopi</string>
+    <string name="contrast_vision_deuteranopia">Deuteranopi</string>
+    <string name="contrast_vision_tritanopia">Tritanopi</string>
+</resources>

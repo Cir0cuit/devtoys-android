@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lorem_title">Lorem-Ipsum-Generator</string>
+    <string name="lorem_description">Platzhaltertext generieren</string>
+    <string name="lorem_keywords">lorem, ipsum, text, blindtext, fülltext, platzhalter, placeholder, dummy, mustertext</string>
+    <string name="lorem_unit">Einheit</string>
+    <string name="lorem_unit_words">Wörter</string>
+    <string name="lorem_unit_sentences">Sätze</string>
+    <string name="lorem_unit_paragraphs">Absätze</string>
+    <string name="lorem_unit_characters">Zeichen</string>
+    <string name="lorem_format_plain">Nur Text</string>
+    <string name="lorem_start_classic">Mit „Lorem ipsum“ beginnen</string>
+    <string name="lorem_regenerate">Neu generieren</string>
+    <string name="lorem_error_count">Ganze Zahl von 1 bis %1$d eingeben.</string>
+    <string name="lorem_result">Text · %1$s · %2$s</string>
+    <plurals name="lorem_words">
+        <item quantity="one">%1$,d Wort</item>
+        <item quantity="other">%1$,d Wörter</item>
+    </plurals>
+    <plurals name="lorem_chars">
+        <item quantity="one">%1$,d Zeichen</item>
+        <item quantity="other">%1$,d Zeichen</item>
+    </plurals>
+</resources>

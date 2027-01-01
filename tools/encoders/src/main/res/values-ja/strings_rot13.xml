@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rot13_title">ROT13 / 古典暗号</string>
+    <string name="rot13_description">ROT13、シーザー、ヴィジュネル、XOR など</string>
+    <string name="rot13_keywords">rot13, cipher, caesar, rot47, atbash, vigenere, xor, ctf, シーザー暗号, ヴィジュネル暗号, 換字式暗号</string>
+    <string name="rot13_cipher">暗号</string>
+    <string name="rot13_cipher_caesar">シーザー / ROT-N</string>
+    <string name="rot13_cipher_rot18">ROT18 (英字 + 数字)</string>
+    <string name="rot13_cipher_atbash">アトバシュ</string>
+    <string name="rot13_cipher_vigenere">ヴィジュネル</string>
+    <string name="rot13_cipher_xor">XOR (繰り返し鍵)</string>
+    <string name="rot13_input_text">テキスト</string>
+    <string name="rot13_input_hex">復号する 16 進データ</string>
+    <string name="rot13_shift">シフト数</string>
+    <string name="rot13_show_all_shifts">すべてのシフトを表示</string>
+    <string name="rot13_key">鍵</string>
+    <string name="rot13_encrypt">暗号化</string>
+    <string name="rot13_decrypt">復号</string>
+    <string name="rot13_error_key_letters">A-Z の文字を含む鍵を入力してください。</string>
+    <string name="rot13_error_key_empty">XOR に使用する鍵を入力してください。</string>
+    <string name="rot13_output_encrypted_hex">暗号化結果 (16 進)</string>
+    <string name="rot13_output_decrypted">復号結果</string>
+    <string name="rot13_output_result">結果</string>
+    <string name="rot13_all_shifts">すべてのシフト (英語らしい順)</string>
+    <string name="rot13_shifts_shortened">先頭の %1$,d 文字です。行をコピーすると全文がコピーされます。</string>
+</resources>

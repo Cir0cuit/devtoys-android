@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unicode_inspector_title">Unicode-inspector</string>
+    <string name="unicode_inspector_description">Codepunten inspecteren en verborgen tekens vinden</string>
+    <string name="unicode_inspector_keywords">ascii, tabel, codepunt, code point, onzichtbaar, zero width, bidi, homoglyph, normaliseren, nfc, utf-8, teken</string>
+    <string name="unicode_inspector_tab_inspect">Inspecteren</string>
+    <string name="unicode_inspector_tab_normalize">Normaliseren</string>
+    <string name="unicode_inspector_tab_ascii">ASCII-tabel</string>
+    <plurals name="unicode_inspector_code_points">
+        <item quantity="one">%1$d codepunt</item>
+        <item quantity="other">%1$d codepunten</item>
+    </plurals>
+    <plurals name="unicode_inspector_suspicious">
+        <item quantity="one">%1$d onzichtbaar of richtingveranderend teken, hieronder gemarkeerd.</item>
+        <item quantity="other">%1$d onzichtbare of richtingveranderende tekens, hieronder gemarkeerd.</item>
+    </plurals>
+    <string name="unicode_inspector_remove">Verwijderen</string>
+    <string name="unicode_inspector_scripts">Schriften: %1$s</string>
+    <string name="unicode_inspector_mixed_scripts">Verschillende schriften in één woord: %1$s. Letters die op elkaar lijken, kunnen verschillend zijn.</string>
+    <string name="unicode_inspector_unassigned">Niet toegewezen</string>
+    <string name="unicode_inspector_unknown_category">Onbekende categorie</string>
+    <string name="unicode_inspector_no_block">Geen blok</string>
+    <plurals name="unicode_inspector_form_same">
+        <item quantity="one">%1$s, %2$d codepunt, gelijk aan de invoer</item>
+        <item quantity="other">%1$s, %2$d codepunten, gelijk aan de invoer</item>
+    </plurals>
+    <plurals name="unicode_inspector_form_differs">
+        <item quantity="one">%1$s, %2$d codepunt, wijkt af van de invoer</item>
+        <item quantity="other">%1$s, %2$d codepunten, wijkt af van de invoer</item>
+    </plurals>
+    <string name="unicode_inspector_ascii_dec">Dec</string>
+    <string name="unicode_inspector_ascii_hex">Hex</string>
+    <string name="unicode_inspector_ascii_oct">Oct</string>
+    <string name="unicode_inspector_ascii_binary">Binair</string>
+    <string name="unicode_inspector_ascii_char">Teken</string>
+</resources>

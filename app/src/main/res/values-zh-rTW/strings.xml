@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_tools">工具</string>
+    <string name="tab_favorites">最愛</string>
+    <string name="tab_settings">設定</string>
+    <string name="tools_search">搜尋 %1$d 個工具</string>
+    <string name="tools_search_clear">清除搜尋內容</string>
+    <string name="tools_search_empty">沒有符合「%1$s」的工具。請嘗試較短的字詞。</string>
+    <string name="tools_recent">最近使用</string>
+    <string name="tools_favorite">最愛</string>
+    <string name="favorites_empty">尚無最愛的工具</string>
+    <string name="favorites_empty_note">開啟工具後輕觸星號，或在清單中長按工具。</string>
+    <string name="share_no_tool">沒有工具可以開啟此內容</string>
+    <string name="share_open_failed">無法開啟檔案：%1$s</string>
+    <string name="share_open_image">選擇開啟圖片的工具</string>
+    <string name="share_open_text">選擇開啟文字的工具</string>
+    <string name="share_open_file">選擇開啟「%1$s」的工具</string>
+    <string name="settings_language">語言</string>
+    <string name="settings_language_system">系統預設</string>
+    <string name="settings_appearance">外觀</string>
+    <string name="settings_theme">主題</string>
+    <string name="settings_theme_system">系統</string>
+    <string name="settings_theme_light">淺色</string>
+    <string name="settings_theme_dark">深色</string>
+    <string name="settings_accent">強調色</string>
+    <string name="settings_amoled">AMOLED 純黑</string>
+    <string name="settings_amoled_note">深色主題使用純黑背景</string>
+    <string name="settings_amoled_unavailable">僅適用於深色主題</string>
+    <string name="settings_display">顯示</string>
+    <string name="settings_hide_status_bar">隱藏狀態列</string>
+    <string name="settings_accessibility">無障礙功能</string>
+    <string name="settings_high_contrast">高對比</string>
+    <string name="settings_high_contrast_note">提高文字與外框的對比度</string>
+    <string name="settings_about">關於</string>
+    <string name="settings_report">回報錯誤或提出功能建議</string>
+    <string name="settings_source">原始碼</string>
+    <string name="settings_libraries">開放原始碼授權</string>
+    <string name="settings_license">授權 (Apache 2.0)</string>
+    <string name="settings_privacy">隱私權政策</string>
+    <string name="settings_version">版本 %1$s</string>
+</resources>

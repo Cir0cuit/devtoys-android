@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lorem_title">Генератор Lorem Ipsum</string>
+    <string name="lorem_description">Генерация текста-заполнителя</string>
+    <string name="lorem_keywords">текст, рыба, рыбатекст, заглушка, placeholder, dummy</string>
+    <string name="lorem_unit">Единица</string>
+    <string name="lorem_unit_words">Слова</string>
+    <string name="lorem_unit_sentences">Предложения</string>
+    <string name="lorem_unit_paragraphs">Абзацы</string>
+    <string name="lorem_unit_characters">Символы</string>
+    <string name="lorem_format_plain">Обычный</string>
+    <string name="lorem_start_classic">Начинать с «Lorem ipsum»</string>
+    <string name="lorem_regenerate">Сгенерировать заново</string>
+    <string name="lorem_error_count">Введите целое число от 1 до %1$d.</string>
+    <string name="lorem_result">Текст · %1$s · %2$s</string>
+    <plurals name="lorem_words">
+        <item quantity="one">%1$,d слово</item>
+        <item quantity="few">%1$,d слова</item>
+        <item quantity="many">%1$,d слов</item>
+        <item quantity="other">%1$,d слова</item>
+    </plurals>
+    <plurals name="lorem_chars">
+        <item quantity="one">%1$,d символ</item>
+        <item quantity="few">%1$,d символа</item>
+        <item quantity="many">%1$,d символов</item>
+        <item quantity="other">%1$,d символа</item>
+    </plurals>
+</resources>

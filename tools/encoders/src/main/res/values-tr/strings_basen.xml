@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="basen_description">Metni kodlayın: Base32, Base58, Base85, Base36</string>
+    <string name="basen_keywords">ascii85, z85, base36, totp, bitcoin, kodla, kodu çöz, encode, decode</string>
+    <string name="basen_encoding">Kodlama</string>
+    <string name="basen_error_base32_character">“%1$s” bir Base32 karakteri değil. A-Z ve 2-7 kullanın.</string>
+    <string name="basen_error_base32hex_character">“%1$s” bir Base32 karakteri değil. 0-9 ve A-V kullanın.</string>
+    <string name="basen_error_base32_length">Bu Base32 metninin uzunluğu yanlış. Tamamının kopyalandığını kontrol edin.</string>
+    <string name="basen_error_too_long">%1$s, anahtar ve hash gibi kısa veriler içindir. En fazla 16 KB kullanın.</string>
+    <string name="basen_error_alphabet">“%1$s” karakteri %2$s alfabesinde yok.</string>
+    <string name="basen_error_z85_bytes">Z85 için bayt sayısı 4\'ün katı olmalıdır. Bu girdide %1$d bayt var; her uzunluk için Ascii85 kullanın.</string>
+    <string name="basen_error_z85_length">Z85 metninin uzunluğu 5 karakterin katı olmalıdır. Tamamının kopyalandığını kontrol edin.</string>
+    <string name="basen_error_ascii85_length">Bu Ascii85 metninde bir karakter fazla veya eksik. Tamamının kopyalandığını kontrol edin.</string>
+    <string name="basen_error_base85_character">“%1$s” geçerli bir %2$s karakteri değil.</string>
+    <string name="basen_error_base85_range">Bu %1$s grubu aralık dışında. Girdiyi kontrol edin.</string>
+</resources>

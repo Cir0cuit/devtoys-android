@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="list_compare_title">Porovnání seznamů</string>
+    <string name="list_compare_description">Hledání řádků v obou seznamech nebo jen v jednom</string>
+    <string name="list_compare_keywords">seznam, porovnat, množina, průnik, sjednocení, rozdíl, chybějící, řádky</string>
+    <string name="list_compare_list_a">Seznam A</string>
+    <string name="list_compare_list_b">Seznam B</string>
+    <string name="list_compare_result">Výsledek</string>
+    <string name="list_compare_list_a_header">Seznam A, jedna položka na řádek</string>
+    <string name="list_compare_list_b_header">Seznam B, jedna položka na řádek</string>
+    <string name="list_compare_trim">Oříznout mezery</string>
+    <string name="list_compare_skip_empty">Vynechat prázdné</string>
+    <string name="list_compare_show">Zobrazit</string>
+    <string name="list_compare_set_both">V obou</string>
+    <string name="list_compare_set_only_a">Jen v A</string>
+    <string name="list_compare_set_only_b">Jen v B</string>
+    <string name="list_compare_set_union">V A nebo B (sjednocení)</string>
+    <string name="list_compare_set_either_not_both">V jednom, ne v obou</string>
+    <string name="list_compare_set_with_count">%1$s (%2$d)</string>
+    <plurals name="list_compare_items">
+        <item quantity="one">%1$d položka</item>
+        <item quantity="few">%1$d položky</item>
+        <item quantity="many">%1$d položky</item>
+        <item quantity="other">%1$d položek</item>
+    </plurals>
+</resources>

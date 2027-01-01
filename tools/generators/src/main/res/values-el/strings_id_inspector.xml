@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idinspect_hint">Αναγνωρίζει ID τύπου UUID, ULID, KSUID, ObjectId και Snowflake.</string>
+    <string name="idinspect_error_empty">Επικολλήστε ένα ID για εξέταση.</string>
+    <string name="idinspect_error_unknown">Το ID δεν αναγνωρίζεται.</string>
+    <string name="idinspect_error_unrecognized">Το ID δεν αναγνωρίζεται. Επικολλήστε ένα UUID (32 ψηφία hex ή Base64), ULID (26 χαρακτήρες), KSUID (27 χαρακτήρες), ObjectId (24 ψηφία hex) ή Snowflake (15–19 ψηφία).</string>
+    <string name="idinspect_error_snowflake_too_large">Το %1$s είναι πολύ μεγάλο για Snowflake ID των 64 bit.</string>
+    <string name="idinspect_type">Τύπος</string>
+    <string name="idinspect_time_utc">Ώρα (UTC)</string>
+    <string name="idinspect_time_local">Τοπική ώρα</string>
+    <string name="idinspect_unix_ms">Unix ms</string>
+    <string name="idinspect_version">Έκδοση</string>
+    <string name="idinspect_version_none">Καμία</string>
+    <string name="idinspect_variant">Παραλλαγή</string>
+    <string name="idinspect_variant_ncs">NCS (παλαιού τύπου)</string>
+    <string name="idinspect_variant_microsoft">Microsoft (παλαιού τύπου)</string>
+    <string name="idinspect_variant_reserved">Δεσμευμένη</string>
+    <string name="idinspect_clock_sequence">Ακολουθία ρολογιού</string>
+    <string name="idinspect_node">Node</string>
+    <string name="idinspect_canonical">Κανονική μορφή</string>
+    <string name="idinspect_braced_uppercase">Με άγκιστρα, κεφαλαία</string>
+    <string name="idinspect_as_ulid">Ως ULID</string>
+    <string name="idinspect_as_uuid">Ως UUID</string>
+    <string name="idinspect_random_process">Τυχαία τιμή / διεργασία</string>
+    <string name="idinspect_counter">Μετρητής</string>
+    <string name="idinspect_randomness">Τυχαίο τμήμα</string>
+    <string name="idinspect_payload">Payload</string>
+    <string name="idinspect_time_discord">Ώρα Discord (UTC)</string>
+    <string name="idinspect_time_twitter">Ώρα Twitter / X (UTC)</string>
+    <string name="idinspect_machine">ID μηχανήματος</string>
+    <string name="idinspect_machine_value">%1$d (5 ανώτερα bit: %2$d, 5 κατώτερα bit: %3$d)</string>
+    <string name="idinspect_sequence">Αριθμός ακολουθίας</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="string_escape_title">Escape chuỗi</string>
+    <string name="string_escape_description">Escape chuỗi cho mã nguồn, SQL, shell hoặc CSV</string>
+    <string name="string_escape_keywords">unescape, string, json, java, kotlin, sql, shell, csv, regex, unicode, quote, ký tự đặc biệt, dấu nháy</string>
+    <string name="string_escape_format">Định dạng</string>
+    <string name="string_escape_format_sql">Chuỗi SQL</string>
+    <string name="string_escape_format_csv">Trường CSV</string>
+    <string name="string_escape_format_regex">Regex nguyên văn</string>
+    <string name="string_escape_escape">Escape</string>
+    <string name="string_escape_unescape">Unescape</string>
+    <string name="string_escape_escaped">Đã escape</string>
+    <string name="string_escape_unescaped">Đã unescape</string>
+    <string name="string_escape_error_unknown">Không thể unescape văn bản.</string>
+    <string name="string_escape_error_code_point">Code point ở vị trí %1$d lớn hơn U+10FFFF. Dùng tối đa 6 chữ số hex, đến 10FFFF.</string>
+    <plurals name="string_escape_error_hex_digits">
+        <item quantity="other">Escape không hợp lệ ở vị trí %1$d: cần %2$d chữ số hex. Để có ký tự \\, viết %3$s.</item>
+    </plurals>
+    <string name="string_escape_error_lone_backslash">Dấu \\ đứng lẻ ở vị trí %1$d. Để có ký tự \\, viết %2$s.</string>
+    <string name="string_escape_error_unknown_escape">Escape %1$s ở vị trí %2$d không xác định. Để có ký tự \\, viết %3$s.</string>
+    <string name="string_escape_error_braces">Escape %1$s ở vị trí %2$d không hợp lệ. Dùng từ 1 đến 6 chữ số hex giữa hai dấu ngoặc nhọn.</string>
+    <string name="string_escape_error_single_quote">Dấu nháy đơn ở vị trí %1$d chưa được đóng. Thêm dấu \' đóng.</string>
+    <string name="string_escape_error_double_quote">Dấu nháy kép chưa được đóng. Thêm dấu \" đóng.</string>
+    <string name="string_escape_error_csv_end">Trường bắt đầu bằng dấu nháy kép nhưng không kết thúc bằng dấu nháy kép. Thêm dấu \" đóng.</string>
+    <string name="string_escape_error_csv_unpaired">Có dấu nháy kép không thành cặp trong trường. Viết đôi mọi dấu nháy kép bên trong trường có dấu nháy (\"\").</string>
+</resources>

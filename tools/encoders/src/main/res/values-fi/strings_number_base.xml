@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="number_base_title">Lukujärjestelmämuunnin</string>
+    <string name="number_base_description">Muunna lukuja: bin, okt, des ja heksa</string>
+    <string name="number_base_keywords">kantaluku, muunnin, binääri, heksa, hex, oktaali, desimaali, kahden komplementti, etumerkki, endian, tavujärjestys, radix</string>
+    <string name="number_base_number">Luku</string>
+    <string name="number_base_input_base">Syötteen kantaluku</string>
+    <string name="number_base_tab_dec">Des</string>
+    <string name="number_base_tab_hex">Heksa</string>
+    <string name="number_base_tab_bin">Bin</string>
+    <string name="number_base_tab_oct">Okt</string>
+    <string name="number_base_width">Bittileveys</string>
+    <string name="number_base_width_any">Mikä tahansa</string>
+    <string name="number_base_width_bits">%1$d-bittinen</string>
+    <string name="number_base_other_base">Muu kantaluku</string>
+    <string name="number_base_group_digits">Ryhmittele numerot</string>
+    <string name="number_base_prefix">Etuliite</string>
+    <string name="number_base_decimal">Desimaali</string>
+    <string name="number_base_unsigned">Etumerkitön</string>
+    <string name="number_base_signed">Etumerkillinen</string>
+    <string name="number_base_hexadecimal">Heksadesimaali</string>
+    <string name="number_base_binary">Binääri</string>
+    <string name="number_base_octal">Oktaali</string>
+    <string name="number_base_base_n">Kantaluku %1$d</string>
+    <string name="number_base_bytes_big_endian">Tavut, big-endian</string>
+    <string name="number_base_bytes_little_endian">Tavut, little-endian</string>
+    <string name="number_base_error_decimal">Tämä ei ole kelvollinen desimaaliluku. Käytä numeroita 0-9.</string>
+    <string name="number_base_error_hexadecimal">Tämä ei ole kelvollinen heksadesimaaliluku. Käytä merkkejä 0-9 ja A-F.</string>
+    <string name="number_base_error_binary">Tämä ei ole kelvollinen binääriluku. Käytä vain numeroita 0 ja 1.</string>
+    <string name="number_base_error_octal">Tämä ei ole kelvollinen oktaaliluku. Käytä numeroita 0-7.</string>
+    <plurals name="number_base_error_too_wide">
+        <item quantity="one">Luku ei mahdu %1$d bittiin. Valitse suurempi bittileveys tai ”Mikä tahansa”.</item>
+        <item quantity="other">Luku ei mahdu %1$d bittiin. Valitse suurempi bittileveys tai ”Mikä tahansa”.</item>
+    </plurals>
+</resources>

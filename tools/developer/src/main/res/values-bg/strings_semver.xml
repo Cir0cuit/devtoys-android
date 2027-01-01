@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="semver_title">Сравняване на semver</string>
+    <string name="semver_description">Сравняване, сортиране и диапазони на версии</string>
+    <string name="semver_keywords">semver, version, compare, sort, range, npm, cargo, caret, tilde, dependency, версия, сортиране, диапазон, зависимост</string>
+    <string name="semver_mode_compare">Сравняване</string>
+    <string name="semver_mode_sort">Сортиране</string>
+    <string name="semver_mode_range">Диапазон</string>
+    <string name="semver_version_a">Версия A</string>
+    <string name="semver_version_b">Версия B</string>
+    <string name="semver_error_a">Версия A не е SemVer. Използвайте MAJOR.MINOR.PATCH, например 1.2.3 или 1.2.3-rc.1.</string>
+    <string name="semver_error_b">Версия B не е SemVer. Използвайте MAJOR.MINOR.PATCH, например 1.2.3 или 1.2.3-rc.1.</string>
+    <string name="semver_result">Резултат</string>
+    <string name="semver_decided_by">Решаваща разлика</string>
+    <string name="semver_why_major">Major: %1$s</string>
+    <string name="semver_why_minor">Minor: %1$s</string>
+    <string name="semver_why_patch">Patch: %1$s</string>
+    <string name="semver_why_pre_release">Предварителната версия се нарежда преди окончателната</string>
+    <string name="semver_why_longer">При еднакви общи идентификатори по-висока е по-дългата предварителна версия</string>
+    <string name="semver_why_identifier">Идентификатор %1$d на предварителната версия: %2$s</string>
+    <string name="semver_why_identifier_mixed">Идентификатор %1$d на предварителната версия: %2$s (числата са преди текста)</string>
+    <string name="semver_why_build">Еднакъв приоритет; метаданните на компилацията се пренебрегват</string>
+    <string name="semver_why_identical">Еднакви</string>
+    <string name="semver_list">Версии, по една на ред</string>
+    <string name="semver_ascending">Възходящо</string>
+    <string name="semver_descending">Низходящо</string>
+    <string name="semver_sorted">Сортирани</string>
+    <plurals name="semver_skipped">
+        <item quantity="one">Пропуснат е %1$d ред, който не е SemVer: %2$s</item>
+        <item quantity="other">Пропуснати са %1$d реда, които не са SemVer: %2$s</item>
+    </plurals>
+    <string name="semver_range">Диапазон, например ^1.2.3 || &gt;=2.0 &lt;3</string>
+    <string name="semver_requirement">Изискване, например &gt;=1.2, &lt;1.5</string>
+    <string name="semver_range_means">Диапазонът означава</string>
+    <string name="semver_highest">Най-висока в диапазона</string>
+    <string name="semver_none">Няма</string>
+    <plurals name="semver_shown">
+        <item quantity="one">Показани са първите %1$d от %2$d версия. Най-високата в диапазона е избрана измежду всички.</item>
+        <item quantity="other">Показани са първите %1$d от %2$d версии. Най-високата в диапазона е избрана измежду всички.</item>
+    </plurals>
+    <string name="semver_satisfies">Отговаря</string>
+    <string name="semver_fails">Не отговаря на %1$s</string>
+    <string name="semver_fails_range">Не отговаря на диапазона</string>
+    <string name="semver_fails_pre_release">Предварителната версия е изключена: диапазонът не посочва предварителна версия на %1$s</string>
+    <string name="semver_invalid">Не е SemVer. Използвайте MAJOR.MINOR.PATCH.</string>
+    <string name="semver_error_version">„%1$s“ не може да се прочете като версия.</string>
+    <string name="semver_error_number">Числото %1$s е твърде голямо.</string>
+    <string name="semver_error_range">Този диапазон не може да се прочете.</string>
+    <string name="semver_range_forms">Използвайте запис като ^1.2.3, ~1.2, 1.x или &gt;=1.0 &lt;2.0.</string>
+</resources>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="string_escape_title">Échappement de chaînes</string>
+    <string name="string_escape_description">Échapper des chaînes pour du code, SQL, shell ou CSV</string>
+    <string name="string_escape_keywords">échapper, escape, unescape, chaîne, string, json, java, kotlin, sql, shell, csv, regex, unicode, guillemets</string>
+    <string name="string_escape_format">Format</string>
+    <string name="string_escape_format_sql">Chaîne SQL</string>
+    <string name="string_escape_format_csv">Champ CSV</string>
+    <string name="string_escape_format_regex">Regex littérale</string>
+    <string name="string_escape_escape">Échapper</string>
+    <string name="string_escape_unescape">Déséchapper</string>
+    <string name="string_escape_escaped">Échappé</string>
+    <string name="string_escape_unescaped">Déséchappé</string>
+    <string name="string_escape_error_unknown">Impossible de déséchapper le texte.</string>
+    <string name="string_escape_error_code_point">Le point de code à la position %1$d dépasse U+10FFFF. Utilisez au maximum 6 chiffres hexadécimaux, jusqu\'à 10FFFF.</string>
+    <plurals name="string_escape_error_hex_digits">
+        <item quantity="one">Séquence d\'échappement non valide à la position %1$d : %2$d chiffre hexadécimal attendu. Écrivez un antislash littéral sous la forme %3$s.</item>
+        <item quantity="many">Séquence d\'échappement non valide à la position %1$d : %2$d de chiffres hexadécimaux attendus. Écrivez un antislash littéral sous la forme %3$s.</item>
+        <item quantity="other">Séquence d\'échappement non valide à la position %1$d : %2$d chiffres hexadécimaux attendus. Écrivez un antislash littéral sous la forme %3$s.</item>
+    </plurals>
+    <string name="string_escape_error_lone_backslash">Antislash isolé à la position %1$d. Écrivez un antislash littéral sous la forme %2$s.</string>
+    <string name="string_escape_error_unknown_escape">Séquence d\'échappement %1$s inconnue à la position %2$d. Écrivez un antislash littéral sous la forme %3$s.</string>
+    <string name="string_escape_error_braces">Séquence d\'échappement %1$s non valide à la position %2$d. Utilisez de 1 à 6 chiffres hexadécimaux entre les accolades.</string>
+    <string name="string_escape_error_single_quote">Guillemet simple non fermé à la position %1$d. Ajoutez le \' fermant.</string>
+    <string name="string_escape_error_double_quote">Guillemet double non fermé. Ajoutez le \" fermant.</string>
+    <string name="string_escape_error_csv_end">Le champ commence par un guillemet, mais ne se termine pas par un guillemet. Ajoutez le \" fermant.</string>
+    <string name="string_escape_error_csv_unpaired">Guillemet non apparié dans le champ. Doublez chaque guillemet à l\'intérieur d\'un champ entre guillemets (\"\").</string>
+</resources>

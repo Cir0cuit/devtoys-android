@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unicode_inspector_title">Inspektor Unicode</string>
+    <string name="unicode_inspector_description">Rozbor kódových bodů a hledání skrytých znaků</string>
+    <string name="unicode_inspector_keywords">unicode, ascii, tabulka, kódový bod, neviditelný, nulová šířka, bidi, homoglyf, normalizovat, nfc, utf-8, znak</string>
+    <string name="unicode_inspector_tab_inspect">Prozkoumat</string>
+    <string name="unicode_inspector_tab_normalize">Normalizovat</string>
+    <string name="unicode_inspector_tab_ascii">Tabulka ASCII</string>
+    <plurals name="unicode_inspector_code_points">
+        <item quantity="one">%1$d kódový bod</item>
+        <item quantity="few">%1$d kódové body</item>
+        <item quantity="many">%1$d kódového bodu</item>
+        <item quantity="other">%1$d kódových bodů</item>
+    </plurals>
+    <plurals name="unicode_inspector_suspicious">
+        <item quantity="one">%1$d neviditelný znak nebo znak měnící směr textu, zvýrazněn níže.</item>
+        <item quantity="few">%1$d neviditelné znaky nebo znaky měnící směr textu, zvýrazněny níže.</item>
+        <item quantity="many">%1$d neviditelného znaku nebo znaku měnícího směr textu, zvýrazněno níže.</item>
+        <item quantity="other">%1$d neviditelných znaků nebo znaků měnících směr textu, zvýrazněno níže.</item>
+    </plurals>
+    <string name="unicode_inspector_remove">Odstranit</string>
+    <string name="unicode_inspector_scripts">Písma: %1$s</string>
+    <string name="unicode_inspector_mixed_scripts">Různá písma v jednom slově: %1$s. Písmena, která vypadají stejně, mohou být různá.</string>
+    <string name="unicode_inspector_unassigned">Nepřiřazeno</string>
+    <string name="unicode_inspector_unknown_category">Neznámá kategorie</string>
+    <string name="unicode_inspector_no_block">Žádný blok</string>
+    <plurals name="unicode_inspector_form_same">
+        <item quantity="one">%1$s, %2$d kódový bod, shodné se vstupem</item>
+        <item quantity="few">%1$s, %2$d kódové body, shodné se vstupem</item>
+        <item quantity="many">%1$s, %2$d kódového bodu, shodné se vstupem</item>
+        <item quantity="other">%1$s, %2$d kódových bodů, shodné se vstupem</item>
+    </plurals>
+    <plurals name="unicode_inspector_form_differs">
+        <item quantity="one">%1$s, %2$d kódový bod, liší se od vstupu</item>
+        <item quantity="few">%1$s, %2$d kódové body, liší se od vstupu</item>
+        <item quantity="many">%1$s, %2$d kódového bodu, liší se od vstupu</item>
+        <item quantity="other">%1$s, %2$d kódových bodů, liší se od vstupu</item>
+    </plurals>
+    <string name="unicode_inspector_ascii_dec">Dec</string>
+    <string name="unicode_inspector_ascii_hex">Hex</string>
+    <string name="unicode_inspector_ascii_oct">Oct</string>
+    <string name="unicode_inspector_ascii_binary">Bin</string>
+    <string name="unicode_inspector_ascii_char">Znak</string>
+</resources>

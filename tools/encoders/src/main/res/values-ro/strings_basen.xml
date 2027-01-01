@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="basen_description">Codifică text ca Base32, Base58, Base85 sau Base36</string>
+    <string name="basen_keywords">ascii85, z85, base36, totp, bitcoin, codificare, decodificare, codare, encode, decode</string>
+    <string name="basen_encoding">Codificare</string>
+    <string name="basen_error_base32_character">„%1$s” nu este un caracter Base32. Folosește A-Z și 2-7.</string>
+    <string name="basen_error_base32hex_character">„%1$s” nu este un caracter Base32. Folosește 0-9 și A-V.</string>
+    <string name="basen_error_base32_length">Acest text Base32 are o lungime greșită. Verifică dacă a fost copiat complet.</string>
+    <string name="basen_error_too_long">%1$s este destinat datelor scurte, precum chei și hashuri. Folosește cel mult 16 KB.</string>
+    <string name="basen_error_alphabet">„%1$s” nu face parte din alfabetul %2$s.</string>
+    <string name="basen_error_z85_bytes">Z85 necesită un număr de byți multiplu de 4. Byți în intrare: %1$d. Pentru orice altă lungime, folosește Ascii85.</string>
+    <string name="basen_error_z85_length">Numărul de caractere al unui text Z85 trebuie să fie multiplu de 5. Verifică dacă a fost copiat complet.</string>
+    <string name="basen_error_ascii85_length">Acest text Ascii85 are un caracter în plus sau în minus. Verifică dacă a fost copiat complet.</string>
+    <string name="basen_error_base85_character">„%1$s” nu este un caracter %2$s valid.</string>
+    <string name="basen_error_base85_range">Acest grup %1$s este în afara intervalului permis. Verifică intrarea.</string>
+</resources>

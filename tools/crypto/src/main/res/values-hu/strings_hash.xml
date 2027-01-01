@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hash_title">Hash / ellenőrzőösszeg</string>
+    <string name="hash_description">MD5-, SHA- és CRC-hash szöveghez vagy fájlokhoz</string>
+    <string name="hash_keywords">hash, md5, sha, checksum, crc32, sha256sum, ellenőrző összeg, fájl, ellenőrzés, kivonat, hasítás</string>
+    <string name="hash_mode_text">Szöveg</string>
+    <string name="hash_mode_files">Fájlok</string>
+    <string name="hash_text_label">Szöveg</string>
+    <string name="hash_input_encoding">Bemenet</string>
+    <string name="hash_output_format">Kimenet</string>
+    <string name="hash_choose_files">Fájlok kiválasztása</string>
+    <plurals name="hash_file_count">
+        <item quantity="one">%1$d fájl</item>
+        <item quantity="other">%1$d fájl</item>
+    </plurals>
+    <string name="hash_files_read_failed">A fájlok nem olvashatók. Válassza ki őket újra.</string>
+    <string name="hash_compare_label">Összehasonlítás ellenőrzőösszeggel (nem kötelező)</string>
+    <string name="hash_compare_paste">Ellenőrzőösszeg beillesztése</string>
+    <string name="hash_compare_match">Egyezik ezzel: %1$s</string>
+    <string name="hash_compare_no_match">Nem egyezik. Ellenőrizze, hogy az ellenőrzőösszeg teljes-e, és ki van-e választva az algoritmusa.</string>
+    <string name="hash_verify_open">Ellenőrzés ellenőrzőösszeg-fájllal</string>
+    <string name="hash_verify_against">Ellenőrzés ezzel: %1$s</string>
+    <string name="hash_verify_stop">Ellenőrzés leállítása</string>
+    <string name="hash_verify_no_lines">Nincs ellenőrzőösszeget tartalmazó sor ebben a fájlban: %1$s. A sha256sum vagy a BSD formátuma használható.</string>
+    <string name="hash_status_ok">OK</string>
+    <string name="hash_status_failed">Eltér</string>
+    <string name="hash_status_pending">Ellenőrzés…</string>
+    <string name="hash_status_missing">Hiányzik</string>
+    <plurals name="hash_verify_rest_pending">
+        <item quantity="one">%1$,d felsorolt fájl ellenőrzése folyamatban</item>
+        <item quantity="other">%1$,d felsorolt fájl ellenőrzése folyamatban</item>
+    </plurals>
+    <plurals name="hash_verify_rest_missing">
+        <item quantity="one">%1$,d felsorolt fájl nincs kiválasztva</item>
+        <item quantity="other">%1$,d felsorolt fájl nincs kiválasztva</item>
+    </plurals>
+    <string name="hash_copy_all">Összes másolása</string>
+</resources>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="semver_title">SemVer 비교</string>
+    <string name="semver_description">버전 비교, 정렬 및 범위 확인</string>
+    <string name="semver_keywords">semver, version, compare, sort, range, npm, cargo, caret, tilde, dependency, 시맨틱 버전, 유의적 버전, 버전, 정렬, 범위, 의존성</string>
+    <string name="semver_mode_compare">비교</string>
+    <string name="semver_mode_sort">정렬</string>
+    <string name="semver_mode_range">범위</string>
+    <string name="semver_version_a">버전 A</string>
+    <string name="semver_version_b">버전 B</string>
+    <string name="semver_error_a">버전 A가 SemVer 형식이 아닙니다. 1.2.3 또는 1.2.3-rc.1처럼 MAJOR.MINOR.PATCH 형식을 사용하세요.</string>
+    <string name="semver_error_b">버전 B가 SemVer 형식이 아닙니다. 1.2.3 또는 1.2.3-rc.1처럼 MAJOR.MINOR.PATCH 형식을 사용하세요.</string>
+    <string name="semver_result">결과</string>
+    <string name="semver_decided_by">판단 기준</string>
+    <string name="semver_why_major">메이저 %1$s</string>
+    <string name="semver_why_minor">마이너 %1$s</string>
+    <string name="semver_why_patch">패치 %1$s</string>
+    <string name="semver_why_pre_release">사전 릴리스는 해당 정식 릴리스보다 앞에 정렬됨</string>
+    <string name="semver_why_longer">공통 식별자가 같으면 더 긴 사전 릴리스의 우선순위가 높음</string>
+    <string name="semver_why_identifier">사전 릴리스 식별자 %1$d: %2$s</string>
+    <string name="semver_why_identifier_mixed">사전 릴리스 식별자 %1$d: %2$s (숫자가 텍스트보다 앞에 정렬됨)</string>
+    <string name="semver_why_build">우선순위 동일, 빌드 메타데이터는 무시됨</string>
+    <string name="semver_why_identical">동일함</string>
+    <string name="semver_list">버전, 한 줄에 하나씩</string>
+    <string name="semver_ascending">오름차순</string>
+    <string name="semver_descending">내림차순</string>
+    <string name="semver_sorted">정렬 결과</string>
+    <plurals name="semver_skipped">
+        <item quantity="other">SemVer 형식이 아닌 %1$d줄을 건너뜀: %2$s</item>
+    </plurals>
+    <string name="semver_range">범위(예: ^1.2.3 || &gt;=2.0 &lt;3)</string>
+    <string name="semver_requirement">요구 사항(예: &gt;=1.2, &lt;1.5)</string>
+    <string name="semver_range_means">범위의 의미</string>
+    <string name="semver_highest">일치하는 최고 버전</string>
+    <string name="semver_none">없음</string>
+    <plurals name="semver_shown">
+        <item quantity="other">전체 버전 %2$d개 중 처음 %1$d개를 표시합니다. 일치하는 최고 버전은 전체에서 찾은 것입니다.</item>
+    </plurals>
+    <string name="semver_satisfies">충족</string>
+    <string name="semver_fails">%1$s 미충족</string>
+    <string name="semver_fails_range">범위 미충족</string>
+    <string name="semver_fails_pre_release">사전 릴리스 제외됨: 범위에 %1$s의 사전 릴리스가 지정되어 있지 않음</string>
+    <string name="semver_invalid">SemVer 형식이 아닙니다. MAJOR.MINOR.PATCH 형식을 사용하세요.</string>
+    <string name="semver_error_version">“%1$s” 값을 버전으로 읽을 수 없습니다.</string>
+    <string name="semver_error_number">숫자가 너무 큽니다: %1$s.</string>
+    <string name="semver_error_range">이 범위를 읽을 수 없습니다.</string>
+    <string name="semver_range_forms">^1.2.3, ~1.2, 1.x 또는 &gt;=1.0 &lt;2.0 같은 형식을 사용하세요.</string>
+</resources>

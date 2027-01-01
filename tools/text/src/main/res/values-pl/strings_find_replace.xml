@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_replace_title">Znajdź i zamień</string>
+    <string name="find_replace_description">Zamiana tekstu lub dopasowań regex</string>
+    <string name="find_replace_keywords">zamiana, zastąp, szukaj, wyszukiwanie, regex, wyrażenie regularne, podmiana, sed, replace</string>
+    <string name="find_replace_find">Znajdź</string>
+    <string name="find_replace_with">Zamień na</string>
+    <string name="find_replace_with_syntax">Zamień na (%1$s)</string>
+    <string name="find_replace_whole_word">Całe słowo</string>
+    <string name="find_replace_multiline">^$ w każdej linii</string>
+    <string name="find_replace_dot_all">. obejmuje nową linię</string>
+    <string name="find_replace_result">Wynik</string>
+    <plurals name="find_replace_count">
+        <item quantity="one">Zamieniono %1$d dopasowanie</item>
+        <item quantity="few">Zamieniono %1$d dopasowania</item>
+        <item quantity="many">Zamieniono %1$d dopasowań</item>
+        <item quantity="other">Zamieniono %1$d dopasowania</item>
+    </plurals>
+    <string name="find_replace_share_result">Udostępnij wynik</string>
+    <string name="find_replace_copy_result">Skopiuj wynik</string>
+    <string name="find_replace_error_pattern">Nieprawidłowy wzorzec: %1$s. Poprzedź znaki specjalne znakiem \\ albo wyłącz opcję „Regex”.</string>
+    <string name="find_replace_error_pattern_at">Nieprawidłowy wzorzec: %1$s w pobliżu pozycji %2$d. Poprzedź znaki specjalne znakiem \\ albo wyłącz opcję „Regex”.</string>
+    <string name="find_replace_error_replacement">Nieprawidłowy tekst zastępczy: %1$s. Zwykły znak $ zapisz jako %2$s, a zwykły \\ jako %3$s.</string>
+    <string name="find_replace_error_group">Nieprawidłowy tekst zastępczy: %1$s. Użyj numeru grupy, która istnieje we wzorcu.</string>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ip_label_class">Класа</string>
+    <string name="ip_label_type">Тип адресе</string>
+    <string name="ip_class_d">D (мултикаст)</string>
+    <string name="ip_class_e">E (резервисана)</string>
+    <string name="ip_type_this_network">„Ова“ мрежа</string>
+    <string name="ip_type_private">Приватна (RFC 1918)</string>
+    <string name="ip_type_cgnat">Дељени адресни простор, CGNAT (RFC 6598)</string>
+    <string name="ip_type_loopback">Повратна петља (loopback)</string>
+    <string name="ip_type_link_local">Локална за линк (link-local)</string>
+    <string name="ip_type_ietf">IETF доделе за протоколе</string>
+    <string name="ip_type_documentation">Документација</string>
+    <string name="ip_type_test_net_1">Документација (TEST-NET-1)</string>
+    <string name="ip_type_test_net_2">Документација (TEST-NET-2)</string>
+    <string name="ip_type_test_net_3">Документација (TEST-NET-3)</string>
+    <string name="ip_type_6to4_relay">6to4 релејни еникаст, застарело (RFC 7526)</string>
+    <string name="ip_type_benchmarking">Тестирање перформанси (RFC 2544)</string>
+    <string name="ip_type_multicast">Мултикаст</string>
+    <string name="ip_type_limited_broadcast">Ограничени броудкаст</string>
+    <string name="ip_type_reserved">Резервисана</string>
+    <string name="ip_type_unspecified">Неодређена</string>
+    <string name="ip_type_ipv4_mapped">IPv4-mapped (мапирана IPv4)</string>
+    <string name="ip_type_nat64_local">NAT64 за локалну употребу (RFC 8215)</string>
+    <string name="ip_type_discard">Само за одбацивање (RFC 6666)</string>
+    <string name="ip_type_ula">Јединствена локална (ULA)</string>
+    <string name="ip_type_global_unicast">Глобални уникаст</string>
+    <string name="ip_type_public">Јавна</string>
+</resources>

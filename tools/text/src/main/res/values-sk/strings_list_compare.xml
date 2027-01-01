@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="list_compare_title">Porovnanie zoznamov</string>
+    <string name="list_compare_description">Hľadanie riadkov v oboch zoznamoch či len v jednom</string>
+    <string name="list_compare_keywords">list, zoznam, compare, porovnať, množina, prienik, zjednotenie, rozdiel, chýbajúce, riadky</string>
+    <string name="list_compare_list_a">Zoznam A</string>
+    <string name="list_compare_list_b">Zoznam B</string>
+    <string name="list_compare_result">Výsledok</string>
+    <string name="list_compare_list_a_header">Zoznam A, jedna položka na riadok</string>
+    <string name="list_compare_list_b_header">Zoznam B, jedna položka na riadok</string>
+    <string name="list_compare_trim">Orezať medzery</string>
+    <string name="list_compare_skip_empty">Vynechať prázdne</string>
+    <string name="list_compare_show">Zobraziť</string>
+    <string name="list_compare_set_both">V oboch</string>
+    <string name="list_compare_set_only_a">Iba v A</string>
+    <string name="list_compare_set_only_b">Iba v B</string>
+    <string name="list_compare_set_union">V A alebo B (zjednotenie)</string>
+    <string name="list_compare_set_either_not_both">V jednom, nie v oboch</string>
+    <string name="list_compare_set_with_count">%1$s (%2$d)</string>
+    <plurals name="list_compare_items">
+        <item quantity="one">%1$d položka</item>
+        <item quantity="few">%1$d položky</item>
+        <item quantity="many">%1$d položky</item>
+        <item quantity="other">%1$d položiek</item>
+    </plurals>
+</resources>

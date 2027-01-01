@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_title">DEVTOYS 隱私權政策</string>
+    <string name="privacy_updated">上次更新：2026 年 12 月</string>
+    <string name="privacy_intro">DevToys 是由 Bartłomiej Aleksander Smolnik (Cir0cuit)（以下稱「我」或「我的」）維護的開放原始碼應用程式（以下稱「本應用程式」）。本頁說明你使用本應用程式時，我在蒐集、使用與揭露個人資料方面的政策。</string>
+    <string name="privacy_zero_data_title">1. 嚴格的「零資料」立場</string>
+    <string name="privacy_zero_data">本應用程式的根本承諾是保護隱私與資料最小化。我不會蒐集、處理、記錄或傳輸任何個人資料、使用情況分析、遙測資料或當機報告。</string>
+    <string name="privacy_local_title">2. 僅在本機處理</string>
+    <string name="privacy_local">本應用程式提供的所有操作與工具，都嚴格且僅在你的本機裝置上處理資料。你輸入的資料、設定與產生的輸出絕不會離開你的裝置，也絕不會經過我的伺服器或任何第三方基礎設施。本應用程式已排除在 Android 雲端備份之外。如果你使用 Android 的直接傳輸功能換用新裝置，你的設定、最愛和已匯入的廠商清單會複製到新裝置。</string>
+    <string name="privacy_no_sharing_title">3. 不蒐集也不分享資料</string>
+    <string name="privacy_no_sharing">由於本應用程式不蒐集任何資料，因此絕不會向任何第三方、廣告商或分析服務供應商分享、出售或散布資料。我不會追蹤你的行為，也不會根據你使用本應用程式的情況建立個人檔案。</string>
+    <string name="privacy_permissions_title">4. 裝置權限</string>
+    <string name="privacy_permissions">本應用程式不要求任何裝置權限，也沒有網路存取權。拍照、選擇圖片以及開啟或儲存檔案，都透過 Android 本身的畫面進行，本應用程式只會收到你選擇的項目。本應用程式只在你輕觸「貼上」按鈕時讀取剪貼簿，也只在你複製結果時寫入剪貼簿。如果你匯入 MAC 廠商清單，該清單只會儲存在本應用程式的私人儲存空間，絕不會離開你的裝置。</string>
+    <string name="privacy_shared_content_title">5. 從其他應用程式分享的內容</string>
+    <string name="privacy_shared_content">你可以透過 Android 分享選單將文字、圖片或檔案傳送到本應用程式，也可以從檔案管理員使用本應用程式開啟檔案。分享或開啟的內容只會交給你選擇的工具（或唯一能處理該檔案類型的工具），在你的裝置上處理，保留時間不會超過該工具保留其輸入內容的時間。長篇文字可能會在本應用程式的私人快取中保留約一天。這些內容絕不會儲存在其他地方，也絕不會傳輸出去。本應用程式只會收到你明確分享或開啟的內容。</string>
+    <string name="privacy_children_title">6. 兒童隱私</string>
+    <string name="privacy_children">我嚴格的零資料政策適用於所有人。我不會蒐集任何人的個人識別資訊，包括未滿 13 歲的兒童。</string>
+    <string name="privacy_changes_title">7. 本隱私權政策的變更</string>
+    <string name="privacy_changes">本隱私權政策的變更會發布在本應用程式與公開的原始碼儲存庫中。變更自發布時起生效。</string>
+    <string name="privacy_contact_title">8. 聯絡方式</string>
+    <string name="privacy_contact">如果你對本隱私權政策有任何疑問，請在以下網址建立 issue：\n%1$s</string>
+    <string name="privacy_translation_note">本文為翻譯版本。如與英文版有出入，以英文版為準。</string>
+</resources>

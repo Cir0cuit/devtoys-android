@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encoders_input_encode">Text de codificat</string>
+    <string name="encoders_input_decode">Text de decodificat</string>
+    <string name="encoders_output_encoded">Codificat</string>
+    <string name="encoders_output_decoded">Decodificat</string>
+    <string name="encoders_decode_result">Decodifică rezultatul</string>
+    <string name="encoders_encode_result">Codifică rezultatul</string>
+    <string name="encoders_error_not_converted">Intrarea nu a putut fi convertită.</string>
+    <string name="encoders_binary_summary">Date binare · %1$s · %2$s</string>
+    <string name="encoders_hex_dump">Dump hex</string>
+    <string name="encoders_hex_dump_beginning">Dump hex (primii 4 KB)</string>
+    <string name="encoders_type_unknown">tip necunoscut</string>
+    <string name="encoders_type_png">imagine PNG</string>
+    <string name="encoders_type_jpeg">imagine JPEG</string>
+    <string name="encoders_type_gif">imagine GIF</string>
+    <string name="encoders_type_webp">imagine WebP</string>
+    <string name="encoders_type_pdf">document PDF</string>
+    <string name="encoders_type_zip">arhivă ZIP</string>
+    <string name="encoders_type_gzip">date GZip</string>
+    <string name="encoders_type_der">date DER (ASN.1)</string>
+    <string name="encoders_type_elf">fișier binar ELF</string>
+</resources>

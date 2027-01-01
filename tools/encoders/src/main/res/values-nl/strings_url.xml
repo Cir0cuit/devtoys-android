@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="url_title">URL-encoder / -decoder</string>
+    <string name="url_description">URL\'s percent-coderen, decoderen en ontleden</string>
+    <string name="url_keywords">encode, decode, coderen, decoderen, parsen, query, utm, percent, link</string>
+    <string name="url_mode_parse">Ontleden</string>
+    <string name="url_mode_component">Component</string>
+    <string name="url_mode_full">Hele URL</string>
+    <string name="url_mode_form">Formulier</string>
+    <string name="url_decode_repeatedly">Herhaald decoderen</string>
+    <string name="url_warning_lone_percent">Sommige %-tekens worden niet gevolgd door twee hex-cijfers. Ze zijn ongewijzigd gebleven.</string>
+    <string name="url_warning_invalid_utf8">De escapes zijn geen geldige UTF-8. Ongeldige bytes worden getoond als �.</string>
+    <string name="url_parse_input">Te ontleden URL</string>
+    <string name="url_part_scheme">Schema</string>
+    <string name="url_part_user_info">Gebruikersinfo</string>
+    <string name="url_part_host">Host</string>
+    <string name="url_part_port">Poort</string>
+    <string name="url_part_path">Pad</string>
+    <string name="url_part_fragment">Fragment</string>
+    <string name="url_query_parameters">Queryparameters</string>
+    <string name="url_without_tracking">Zonder trackingparameters</string>
+</resources>

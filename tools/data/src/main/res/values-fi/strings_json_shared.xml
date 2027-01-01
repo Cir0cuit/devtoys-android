@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_save_as">Tallenna nimellä</string>
+    <string name="json_use_result">Käytä tulosta syötteenä</string>
+    <string name="json_indentation">Sisennys</string>
+    <string name="json_indent_tab">Sarkain</string>
+    <string name="json_sort_keys">Lajittele avaimet</string>
+    <string name="json_tree_copy_value">Kopioi arvo</string>
+    <string name="json_tree_copy_path">Kopioi polku</string>
+    <string name="json_tree_collapse">Supista</string>
+    <string name="json_tree_expand">Laajenna</string>
+    <string name="json_tree_show_more">Näytä %1$d lisää</string>
+    <string name="json_tree_hint">Laajenna tai kopioi arvo napauttamalla. Kopioi sen polku painamalla pitkään.</string>
+    <string name="json_error_position">Rivi %1$d, sarake %2$d: %3$s.</string>
+    <string name="json_reason_malformed">virheellisesti muotoiltu JSON</string>
+    <string name="json_reason_invalid">virheellinen JSON</string>
+    <string name="json_reason_trailing">odottamatonta sisältöä JSON-arvon jälkeen</string>
+    <string name="json_reason_end_of_input">syöte päättyi kesken</string>
+    <string name="json_reason_expected_name">odotettiin avainta</string>
+    <string name="json_reason_expected_colon">odotettiin merkkiä ”:”</string>
+    <string name="json_reason_expected_value">odotettiin arvoa</string>
+    <string name="json_reason_unexpected_value">odottamaton arvo</string>
+    <string name="json_reason_unterminated_array">taulukkoa ei ole suljettu</string>
+    <string name="json_reason_unterminated_object">objektia ei ole suljettu</string>
+    <string name="json_reason_unterminated_string">merkkijonoa ei ole suljettu</string>
+    <string name="json_reason_unterminated_comment">kommenttia ei ole suljettu</string>
+    <string name="json_reason_unterminated_escape">escape-sekvenssi on kesken</string>
+    <string name="json_reason_invalid_escape">virheellinen escape-sekvenssi</string>
+    <string name="json_reason_bad_unicode_escape">virheellisesti muotoiltu Unicode-escape %1$s</string>
+    <string name="json_reason_escaped_apostrophe">merkkiä ”\'” ei saa escapoida tiukassa tilassa</string>
+    <string name="json_reason_escaped_newline">rivinvaihtoa ei voi escapoida tiukassa tilassa</string>
+    <string name="json_reason_control_characters">escapoimattomat ohjausmerkit (\\u0000-\\u001F) eivät ole sallittuja tiukassa tilassa</string>
+    <string name="json_reason_invalid_yaml">virheellinen YAML</string>
+    <string name="json_error_invalid">Virheellinen JSON.</string>
+    <string name="json_error_invalid_yaml">Virheellinen YAML</string>
+    <string name="json_error_yaml_too_large">Dokumentti on liian suuri, kun sen ankkurit on laajennettu.</string>
+    <string name="json_notice_duplicate_key">Toistuva avain ”%1$s” rivillä %2$d. Vain viimeinen arvo säilytetään.</string>
+    <string name="json_notice_foreign_numbers">Lainausmerkittömät arvot, jotka eivät ole JSON-lukuja, kuten 0xFF, .5 tai NaN, muutettiin merkkijonoiksi.</string>
+</resources>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_stats_title">文字統計</string>
+    <string name="text_stats_description">計算字元、單字、行和位元組的數量</string>
+    <string name="text_stats_keywords">字數, 計數, 統計, 分析, 長度, 單字, 字元, 位元組, 字素, 行數</string>
+    <string name="text_stats_chars">字元（UTF-16 單位）</string>
+    <string name="text_stats_code_points">碼位</string>
+    <string name="text_stats_graphemes">字素（可見字元）</string>
+    <string name="text_stats_words">單字</string>
+    <string name="text_stats_sentences">句子</string>
+    <string name="text_stats_lines">行</string>
+    <plurals name="text_stats_lines_value">
+        <item quantity="other">%1$d（%2$d 行非空白）</item>
+    </plurals>
+    <string name="text_stats_longest_line">最長的行</string>
+    <plurals name="text_stats_longest_line_value">
+        <item quantity="other">%1$d 個字元</item>
+    </plurals>
+    <string name="text_stats_line_endings">行尾字元</string>
+    <string name="text_stats_line_endings_none">無</string>
+    <string name="text_stats_line_endings_mixed">混用 (%1$s)</string>
+    <string name="text_stats_bytes">位元組</string>
+    <string name="text_stats_latin1_not_encodable">無法以 Latin-1 編碼</string>
+    <string name="text_stats_reading_time">閱讀時間</string>
+    <string name="text_stats_under_one_minute">不到 1 分鐘</string>
+    <plurals name="text_stats_minutes">
+        <item quantity="other">%1$d 分鐘</item>
+    </plurals>
+    <string name="text_stats_top_words">最常出現的單字</string>
+</resources>

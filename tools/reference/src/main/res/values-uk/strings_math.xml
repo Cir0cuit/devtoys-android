@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="math_title">Калькулятор виразів</string>
+    <string name="math_description">Обчислення з hex, bin і побітовими операціями</string>
+    <string name="math_keywords">математика, обчислити, вираз, програміста, hex, шістнадцяткове, двійкове, побітові, bitwise, math</string>
+    <string name="math_expression">Вираз</string>
+    <string name="math_help">Оператори: %1$s (степінь), %2$s. Функції: %3$s.</string>
+    <string name="math_decimal">Десяткове</string>
+    <string name="math_hex">Шістнадцяткове</string>
+    <string name="math_binary">Двійкове</string>
+    <string name="math_octal">Вісімкове</string>
+    <string name="math_hex_64">Шістнадцяткове (64 біти)</string>
+    <string name="math_binary_64">Двійкове (64 біти)</string>
+    <string name="math_octal_64">Вісімкове (64 біти)</string>
+    <string name="math_error_too_long">Вираз задовгий. Обмеження за кількістю символів: %1$d.</string>
+    <string name="math_error_too_large">Вираз завеликий для обчислення. Використайте менші числа.</string>
+    <string name="math_error_no_certain_digit">Через округлення в результаті не лишилося жодної достовірної цифри. Використайте менші або цілі числа.</string>
+    <string name="math_error_number_range">Одне з чисел завелике або замале. Межа: %1$s.</string>
+    <string name="math_error_divisor_near_zero">Після округлення дільник не відрізнити від нуля. Збільште його.</string>
+    <string name="math_error_division_by_zero">Ділення на нуль. Змініть дільник на ненульове значення.</string>
+    <string name="math_error_ends_early">Вираз обривається. Додайте число або закривну дужку, якої бракує.</string>
+    <string name="math_error_unexpected">Неочікуваний символ «%1$s» у позиції %2$d. Перевірте, чи не бракує оператора або дужки.</string>
+    <string name="math_error_unclosed">Дужку «(» не закрито. Додайте «)».</string>
+    <string name="math_error_unclosed_call">Виклик %1$s( не закрито. Додайте «)».</string>
+    <string name="math_error_unknown_name">Невідоме ім\'я «%1$s». Використайте pi, e або функцію, наприклад sqrt(2).</string>
+    <string name="math_error_unknown_function">Невідома функція «%1$s». Спробуйте sqrt, ln, log, log2, sin, abs, round, min або max.</string>
+    <string name="math_error_invalid_radix">«%1$s» — неправильне число для системи числення з основою %2$d.</string>
+    <string name="math_error_invalid_number">«%1$s» — неправильне число.</string>
+    <string name="math_error_undefined">Значення %1$s(%2$s) не визначене. Перевірте діапазон аргументу.</string>
+    <string name="math_error_power">Значення %1$s ^ %2$s не визначене або завелике.</string>
+    <plurals name="math_error_arguments">
+        <item quantity="one">%1$s приймає %2$d аргумент, а не %3$d.</item>
+        <item quantity="few">%1$s приймає %2$d аргументи, а не %3$d.</item>
+        <item quantity="many">%1$s приймає %2$d аргументів, а не %3$d.</item>
+        <item quantity="other">%1$s приймає %2$d аргументу, а не %3$d.</item>
+    </plurals>
+    <string name="math_operation_shift">зсув</string>
+    <string name="math_error_shift_amount">Зсув більш ніж на 4096 не підтримується.</string>
+    <string name="math_error_operand_size">Операція «%1$s» підтримує числа приблизно до 4000 бітів. Використайте менші операнди.</string>
+    <string name="math_error_not_whole">Операція «%1$s» потребує цілих чисел, а отримала %2$s. Огорніть це значення функцією round().</string>
+    <string name="math_error_needs_more_digits">Операції «%1$s» потрібно більше цифр, ніж тут достовірно відомо. Використайте менші або цілі числа.</string>
+    <plurals name="math_error_uncertain_digits">
+        <item quantity="one">Операції «%1$s» потрібні всі цифри, але в числі %3$s достовірна лише %2$d цифра. Використайте менші або цілі числа.</item>
+        <item quantity="few">Операції «%1$s» потрібні всі цифри, але в числі %3$s достовірні лише %2$d цифри. Використайте менші або цілі числа.</item>
+        <item quantity="many">Операції «%1$s» потрібні всі цифри, але в числі %3$s достовірних цифр лише %2$d. Використайте менші або цілі числа.</item>
+        <item quantity="other">Операції «%1$s» потрібні всі цифри, але в числі %3$s достовірні лише %2$d цифри. Використайте менші або цілі числа.</item>
+    </plurals>
+</resources>

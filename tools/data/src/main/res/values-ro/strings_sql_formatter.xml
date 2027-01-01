@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sql_formatter_title">Formatare SQL</string>
+    <string name="sql_formatter_description">Formatează sau minifică interogări SQL</string>
+    <string name="sql_formatter_keywords">sql, format, formatter, minificare, minify, interogare, query, bază de date</string>
+    <string name="sql_formatter_input">Intrare SQL</string>
+    <string name="sql_formatter_case_upper">Majuscule</string>
+    <string name="sql_formatter_case_lower">Minuscule</string>
+    <string name="sql_formatter_case_keep">Neschimbat</string>
+    <string name="sql_formatter_output_minified">SQL minificat</string>
+    <string name="sql_formatter_output_formatted">SQL formatat</string>
+    <string name="sql_formatter_error">Intrarea nu a putut fi formatată. %1$s</string>
+    <string name="sql_formatter_not_closed">Un șir, un nume între ghilimele sau un comentariu nu este închis, așa că tot ce urmează după începutul lui rămâne neschimbat.</string>
+</resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_tools">Алатке</string>
+    <string name="tab_favorites">Омиљено</string>
+    <string name="tab_settings">Подешавања</string>
+    <string name="tools_search">Претражи алатке (%1$d)</string>
+    <string name="tools_search_clear">Обриши претрагу</string>
+    <string name="tools_search_empty">Ниједна алатка не одговара упиту „%1$s“. Пробајте краћу реч.</string>
+    <string name="tools_recent">Недавно</string>
+    <string name="tools_favorite">Омиљена алатка</string>
+    <string name="favorites_empty">Још нема омиљених алатки</string>
+    <string name="favorites_empty_note">Отворите алатку и додирните звездицу или додирните и задржите алатку на листи.</string>
+    <string name="share_no_tool">Ниједна алатка не може ово да отвори</string>
+    <string name="share_open_failed">Није могуће отворити фајл: %1$s</string>
+    <string name="share_open_image">Отвори слику помоћу</string>
+    <string name="share_open_text">Отвори текст помоћу</string>
+    <string name="share_open_file">Отвори „%1$s“ помоћу</string>
+    <string name="settings_language">Језик</string>
+    <string name="settings_language_system">Језик система</string>
+    <string name="settings_appearance">Изглед</string>
+    <string name="settings_theme">Тема</string>
+    <string name="settings_theme_system">Системска</string>
+    <string name="settings_theme_light">Светла</string>
+    <string name="settings_theme_dark">Тамна</string>
+    <string name="settings_accent">Боја истицања</string>
+    <string name="settings_amoled">AMOLED црна</string>
+    <string name="settings_amoled_note">Потпуно црна позадина у тамној теми</string>
+    <string name="settings_amoled_unavailable">Доступно у тамној теми</string>
+    <string name="settings_display">Екран</string>
+    <string name="settings_hide_status_bar">Сакриј статусну траку</string>
+    <string name="settings_accessibility">Приступачност</string>
+    <string name="settings_high_contrast">Висок контраст</string>
+    <string name="settings_high_contrast_note">Јачи контраст текста и ивица</string>
+    <string name="settings_about">О апликацији</string>
+    <string name="settings_report">Пријави грешку или предложи функцију</string>
+    <string name="settings_source">Изворни код</string>
+    <string name="settings_libraries">Лиценце отвореног кода</string>
+    <string name="settings_license">Лиценца (Apache 2.0)</string>
+    <string name="settings_privacy">Политика приватности</string>
+    <string name="settings_version">Верзија %1$s</string>
+</resources>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="semver_title">SemVer-összehasonlító</string>
+    <string name="semver_description">Verziók összevetése, rendezése, tartományvizsgálat</string>
+    <string name="semver_keywords">semver, version, compare, sort, range, npm, cargo, caret, tilde, dependency, verzió, összehasonlítás, rendezés, tartomány, függőség</string>
+    <string name="semver_mode_compare">Összevetés</string>
+    <string name="semver_mode_sort">Rendezés</string>
+    <string name="semver_mode_range">Tartomány</string>
+    <string name="semver_version_a">Verzió (A)</string>
+    <string name="semver_version_b">Verzió (B)</string>
+    <string name="semver_error_a">Az A verzió nem SemVer. Használja a MAJOR.MINOR.PATCH alakot, például 1.2.3 vagy 1.2.3-rc.1.</string>
+    <string name="semver_error_b">A B verzió nem SemVer. Használja a MAJOR.MINOR.PATCH alakot, például 1.2.3 vagy 1.2.3-rc.1.</string>
+    <string name="semver_result">Eredmény</string>
+    <string name="semver_decided_by">Döntő szempont</string>
+    <string name="semver_why_major">Major: %1$s</string>
+    <string name="semver_why_minor">Minor: %1$s</string>
+    <string name="semver_why_patch">Patch: %1$s</string>
+    <string name="semver_why_pre_release">Az előzetes kiadás megelőzi a hozzá tartozó végleges kiadást</string>
+    <string name="semver_why_longer">Ha a közös azonosítók egyeznek, a hosszabb előzetes kiadás a magasabb</string>
+    <string name="semver_why_identifier">Előzetes kiadás %1$d. azonosítója: %2$s</string>
+    <string name="semver_why_identifier_mixed">Előzetes kiadás %1$d. azonosítója: %2$s (a számok megelőzik a szöveget)</string>
+    <string name="semver_why_build">Azonos rangú; a build-metaadat nem számít</string>
+    <string name="semver_why_identical">Azonos</string>
+    <string name="semver_list">Verziók, soronként egy</string>
+    <string name="semver_ascending">Növekvő</string>
+    <string name="semver_descending">Csökkenő</string>
+    <string name="semver_sorted">Rendezve</string>
+    <plurals name="semver_skipped">
+        <item quantity="one">%1$d sor kihagyva, mert nem SemVer: %2$s</item>
+        <item quantity="other">%1$d sor kihagyva, mert nem SemVer: %2$s</item>
+    </plurals>
+    <string name="semver_range">Tartomány, pl. ^1.2.3 || &gt;=2.0 &lt;3</string>
+    <string name="semver_requirement">Követelmény, pl. &gt;=1.2, &lt;1.5</string>
+    <string name="semver_range_means">A tartomány jelentése</string>
+    <string name="semver_highest">Legmagasabb megfelelő</string>
+    <string name="semver_none">Nincs</string>
+    <plurals name="semver_shown">
+        <item quantity="one">Az első %1$d verzió látható, összesen %2$d van. A legmagasabb megfelelő az összes közül való.</item>
+        <item quantity="other">Az első %1$d verzió látható, összesen %2$d van. A legmagasabb megfelelő az összes közül való.</item>
+    </plurals>
+    <string name="semver_satisfies">Megfelel</string>
+    <string name="semver_fails">Nem teljesül: %1$s</string>
+    <string name="semver_fails_range">Nincs a tartományban</string>
+    <string name="semver_fails_pre_release">Az előzetes kiadás kizárva: a tartomány nem ad meg előzetes kiadást ehhez a verzióhoz: %1$s</string>
+    <string name="semver_invalid">Nem SemVer. Használja a MAJOR.MINOR.PATCH alakot.</string>
+    <string name="semver_error_version">Nem értelmezhető verzióként: „%1$s”.</string>
+    <string name="semver_error_number">Túl nagy szám: %1$s.</string>
+    <string name="semver_error_range">Ez a tartomány nem értelmezhető.</string>
+    <string name="semver_range_forms">Használjon ilyen alakot: ^1.2.3, ~1.2, 1.x vagy &gt;=1.0 &lt;2.0.</string>
+</resources>

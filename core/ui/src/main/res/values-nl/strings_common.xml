@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Terug</string>
+    <string name="common_about_tool">Over deze tool</string>
+    <string name="common_favorite_add">Toevoegen aan favorieten</string>
+    <string name="common_favorite_remove">Verwijderen uit favorieten</string>
+    <string name="common_cancel">Annuleren</string>
+    <string name="common_close">Sluiten</string>
+    <string name="common_done">Klaar</string>
+    <string name="common_ok">OK</string>
+    <string name="common_clear">Wissen</string>
+    <string name="common_copy">Kopiëren</string>
+    <string name="common_paste">Plakken</string>
+    <string name="common_save">Opslaan</string>
+    <string name="common_share">Delen</string>
+    <string name="common_open_file">Bestand openen</string>
+    <string name="common_search">Zoeken</string>
+    <string name="common_input">Invoer</string>
+    <string name="common_output">Uitvoer</string>
+    <string name="common_encode">Coderen</string>
+    <string name="common_decode">Decoderen</string>
+    <string name="common_copy_named">“%1$s” kopiëren</string>
+    <string name="common_clear_named">“%1$s” wissen</string>
+    <string name="common_paste_named">Plakken in “%1$s”</string>
+    <string name="common_output_empty">Het resultaat verschijnt hier.</string>
+    <string name="common_long_text_note">De eerste %1$,d van %2$,d tekens worden getoond. Kopieer de tekst of sla deze op om alles te krijgen.</string>
+    <string name="common_long_text_locked">%1$s, %2$s. Te lang om hier te bewerken.</string>
+    <string name="common_long_text_beginning">%1$s, %2$s. Alleen het begin wordt getoond.</string>
+    <plurals name="common_characters">
+        <item quantity="one">%1$,d teken</item>
+        <item quantity="other">%1$,d tekens</item>
+    </plurals>
+    <plurals name="common_lines">
+        <item quantity="one">%1$,d regel</item>
+        <item quantity="other">%1$,d regels</item>
+    </plurals>
+    <string name="common_copied">Gekopieerd</string>
+    <string name="common_saved">Opgeslagen</string>
+    <string name="common_clipboard_too_large">Te groot voor het klembord</string>
+    <string name="common_share_too_large">Te groot om als tekst te delen. Sla het op als bestand.</string>
+    <string name="common_no_share_target">Geen app kan gedeelde tekst ontvangen</string>
+    <string name="common_no_file_manager">Geen bestandsbeheerder gevonden</string>
+    <string name="common_file_open_failed">Kan het bestand niet openen</string>
+    <string name="common_file_save_failed">Kan het bestand niet opslaan</string>
+    <string name="common_file_too_large">Bestand is groter dan %1$s</string>
+</resources>

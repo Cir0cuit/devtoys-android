@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_replace_title">Etsi ja korvaa</string>
+    <string name="find_replace_description">Korvaa tekstiä tai regex-osumia</string>
+    <string name="find_replace_keywords">etsi, korvaa, hae, find, replace, regex, vaihda, sed</string>
+    <string name="find_replace_find">Etsi</string>
+    <string name="find_replace_with">Korvaava teksti</string>
+    <string name="find_replace_with_syntax">Korvaava teksti (%1$s)</string>
+    <string name="find_replace_whole_word">Koko sana</string>
+    <string name="find_replace_multiline">^$ joka rivillä</string>
+    <string name="find_replace_dot_all">. myös rivinvaihto</string>
+    <string name="find_replace_result">Tulos</string>
+    <plurals name="find_replace_count">
+        <item quantity="one">%1$d osuma korvattu</item>
+        <item quantity="other">%1$d osumaa korvattu</item>
+    </plurals>
+    <string name="find_replace_share_result">Jaa tulos</string>
+    <string name="find_replace_copy_result">Kopioi tulos</string>
+    <string name="find_replace_error_pattern">Virheellinen lauseke: %1$s. Lisää erikoismerkkien eteen \\ tai poista ”Regex” käytöstä.</string>
+    <string name="find_replace_error_pattern_at">Virheellinen lauseke: %1$s lähellä kohtaa %2$d. Lisää erikoismerkkien eteen \\ tai poista ”Regex” käytöstä.</string>
+    <string name="find_replace_error_replacement">Virheellinen korvaava teksti: %1$s. Kirjoita $-merkki muodossa %2$s ja \\-merkki muodossa %3$s.</string>
+    <string name="find_replace_error_group">Virheellinen korvaava teksti: %1$s. Käytä ryhmän numeroa, joka löytyy lausekkeesta.</string>
+</resources>

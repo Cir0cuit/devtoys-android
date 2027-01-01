@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="data_json_input">Wejściowy JSON</string>
+    <plurals name="data_indent_spaces">
+        <item quantity="one">%1$d spacja</item>
+        <item quantity="few">%1$d spacje</item>
+        <item quantity="many">%1$d spacji</item>
+        <item quantity="other">%1$d spacji</item>
+    </plurals>
+    <string name="data_minify">Minifikuj</string>
+    <string name="data_error_parse">Nie udało się odczytać danych wejściowych. %1$s</string>
+    <string name="data_error_position">Linia %1$d, kolumna %2$d: %3$s</string>
+    <string name="data_error_too_deep">Dokument ma zbyt wiele poziomów zagnieżdżenia.</string>
+    <string name="data_error_out_of_memory">Wynik jest za duży dla pamięci tego urządzenia.</string>
+</resources>

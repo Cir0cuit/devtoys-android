@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="data_json_input">Είσοδος JSON</string>
+    <plurals name="data_indent_spaces">
+        <item quantity="one">%1$d κενό</item>
+        <item quantity="other">%1$d κενά</item>
+    </plurals>
+    <string name="data_minify">Minify</string>
+    <string name="data_error_parse">Δεν ήταν δυνατή η ανάλυση της εισόδου. %1$s</string>
+    <string name="data_error_position">Γραμμή %1$d, στήλη %2$d: %3$s</string>
+    <string name="data_error_too_deep">Το έγγραφο έχει υπερβολικά πολλά επίπεδα ένθεσης.</string>
+    <string name="data_error_out_of_memory">Το αποτέλεσμα είναι υπερβολικά μεγάλο για τη μνήμη αυτής της συσκευής.</string>
+</resources>

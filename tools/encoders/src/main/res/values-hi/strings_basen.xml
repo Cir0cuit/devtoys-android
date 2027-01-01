@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="basen_description">टेक्स्ट को Base32, Base58, Base85 या Base36 में एन्कोड करें</string>
+    <string name="basen_keywords">base32, base58, base85, ascii85, z85, base36, totp, bitcoin, encode, decode, एन्कोड, डिकोड</string>
+    <string name="basen_encoding">एन्कोडिंग</string>
+    <string name="basen_error_base32_character">“%1$s” Base32 कैरेक्टर नहीं है। A-Z और 2-7 इस्तेमाल करें।</string>
+    <string name="basen_error_base32hex_character">“%1$s” Base32 कैरेक्टर नहीं है। 0-9 और A-V इस्तेमाल करें।</string>
+    <string name="basen_error_base32_length">इस Base32 की लंबाई गलत है। देखें कि इसे पूरा कॉपी किया गया है या नहीं।</string>
+    <string name="basen_error_too_long">%1$s कुंजियों और हैश जैसे छोटे डेटा के लिए है। 16 KB तक का डेटा इस्तेमाल करें।</string>
+    <string name="basen_error_alphabet">“%1$s” %2$s के कैरेक्टर सेट में नहीं है।</string>
+    <string name="basen_error_z85_bytes">Z85 के लिए बाइट की संख्या 4 का गुणज होनी चाहिए। इस इनपुट में बाइट की संख्या %1$d है। किसी भी लंबाई के लिए Ascii85 इस्तेमाल करें।</string>
+    <string name="basen_error_z85_length">Z85 टेक्स्ट में कैरेक्टर की संख्या 5 का गुणज होनी चाहिए। देखें कि इसे पूरा कॉपी किया गया है या नहीं।</string>
+    <string name="basen_error_ascii85_length">इस Ascii85 में एक कैरेक्टर ज़्यादा या कम है। देखें कि इसे पूरा कॉपी किया गया है या नहीं।</string>
+    <string name="basen_error_base85_character">“%1$s” मान्य %2$s कैरेक्टर नहीं है।</string>
+    <string name="basen_error_base85_range">यह %1$s ग्रुप रेंज से बाहर है। इनपुट जांचें।</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_formatter_title">Форматування JSON</string>
+    <string name="json_formatter_description">Форматування, перевірка й екранування JSON</string>
+    <string name="json_formatter_keywords">форматувати, format, мініфікувати, minify, стиснути, валідація, перевірити, escape, stringify, дерево, сортування</string>
+    <string name="json_formatter_mode_format">Форматувати</string>
+    <string name="json_formatter_mode_escape">Екранувати</string>
+    <string name="json_formatter_mode_unescape">Розекранувати</string>
+    <string name="json_formatter_text_input">Вхідний текст</string>
+    <string name="json_formatter_lenient">Нестрогий режим</string>
+    <string name="json_formatter_tree_view">Дерево</string>
+    <string name="json_formatter_error_string">Це не рядок JSON. %1$s</string>
+    <string name="json_formatter_error_try_lenient">%1$s Виправте помилку в цьому місці або ввімкніть «Нестрогий режим», щоб дозволити коментарі, одинарні лапки, ключі без лапок і кінцеві коми.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_formatter_title">Định dạng JSON</string>
+    <string name="json_formatter_description">Định dạng, kiểm tra và escape JSON</string>
+    <string name="json_formatter_keywords">format, formatter, minify, validate, escape, stringify, tree, sort, rút gọn, kiểm tra, cây, sắp xếp, làm đẹp</string>
+    <string name="json_formatter_mode_format">Định dạng</string>
+    <string name="json_formatter_mode_escape">Escape</string>
+    <string name="json_formatter_mode_unescape">Unescape</string>
+    <string name="json_formatter_text_input">Đầu vào văn bản</string>
+    <string name="json_formatter_lenient">Nới lỏng</string>
+    <string name="json_formatter_tree_view">Xem dạng cây</string>
+    <string name="json_formatter_error_string">Không phải chuỗi JSON hợp lệ. %1$s</string>
+    <string name="json_formatter_error_try_lenient">%1$s Sửa lỗi ở đó hoặc bật “Nới lỏng” để chấp nhận chú thích, dấu nháy đơn, key không có dấu nháy và dấu phẩy thừa ở cuối.</string>
+</resources>

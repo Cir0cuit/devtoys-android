@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ip_converter_title">Конвертер IP-адресов</string>
+    <string name="ip_converter_description">Преобразование и анализ адресов IPv4 и IPv6</string>
+    <string name="ip_converter_keywords">ip, ipv4, ipv6, address, адрес, десятичный, hex, двоичный, ptr, обратный dns, reverse dns, ula, 6to4, mapped</string>
+    <string name="ip_converter_input">IP-адрес, целое число или hex с 0x</string>
+    <string name="ip_converter_error">Введите адрес IPv4, например 192.168.1.1, адрес IPv6, например 2001:db8::1, или число, например 3232235777 или 0xC0A80101.</string>
+    <string name="ip_converter_dotted">Десятичный с точками</string>
+    <string name="ip_converter_decimal">Десятичный</string>
+    <string name="ip_converter_hex">Hex</string>
+    <string name="ip_converter_octal">Восьмеричный</string>
+    <string name="ip_converter_binary">Двоичный</string>
+    <string name="ip_converter_compressed">Сокращённый</string>
+    <string name="ip_converter_expanded">Полный</string>
+    <string name="ip_converter_mapped">IPv4-mapped IPv6</string>
+    <string name="ip_converter_6to4">Префикс 6to4</string>
+    <string name="ip_converter_embedded">Встроенный IPv4</string>
+    <string name="ip_converter_ptr">Обратный DNS (PTR)</string>
+    <string name="ip_converter_url">Запись в URL</string>
+    <string name="ip_converter_generate_ula">Сгенерировать ULA /48</string>
+    <string name="ip_converter_ula">Случайный уникальный локальный префикс (RFC 4193)</string>
+</resources>

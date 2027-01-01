@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="timestamp_title">Μετατροπέας χρονοσημάνσεων</string>
+    <string name="timestamp_description">Μετατροπή χρονοσημάνσεων και υπολογισμός ημερομηνιών</string>
+    <string name="timestamp_keywords">timestamp, ώρα, ημερομηνία, date, unix, epoch, iso, ζώνη ώρας, excel, filetime, ldap, webkit, cocoa, gps, διάρκεια, διαφορά, χρονοσήμανση</string>
+    <string name="timestamp_mode_convert">Μετατροπή</string>
+    <string name="timestamp_mode_calculate">Υπολογισμός</string>
+    <string name="timestamp_input">Χρονοσημάνσεις ή ημερομηνίες, μία ανά γραμμή</string>
+    <string name="timestamp_read_as">Ανάγνωση εισόδου ως</string>
+    <string name="timestamp_auto_detect">Αυτόματος εντοπισμός</string>
+    <string name="timestamp_now">Τώρα</string>
+    <string name="timestamp_a_is_now">A = τώρα</string>
+    <string name="timestamp_date_a">Ημερομηνία A</string>
+    <string name="timestamp_date_b">Ημερομηνία B</string>
+    <string name="timestamp_a_plus_duration">A + διάρκεια</string>
+    <string name="timestamp_duration_input">Διάρκεια, π.χ. PT90M ή -P1DT2H</string>
+    <string name="timestamp_quick_plus_hours">+%1$d ώ.</string>
+    <string name="timestamp_quick_plus_days">+%1$d ημ.</string>
+    <string name="timestamp_quick_minus_days">-%1$d ημ.</string>
+    <string name="timestamp_duration">Διάρκεια</string>
+    <string name="timestamp_result">Αποτέλεσμα</string>
+    <string name="timestamp_epoch_unix_seconds">Unix σε δευτερόλεπτα</string>
+    <string name="timestamp_epoch_unix_milliseconds">Unix σε χιλιοστά δευτερολέπτου</string>
+    <string name="timestamp_epoch_unix_microseconds">Unix σε μικροδευτερόλεπτα</string>
+    <string name="timestamp_epoch_unix_nanoseconds">Unix σε νανοδευτερόλεπτα</string>
+    <string name="timestamp_epoch_dotnet">Tick του .NET</string>
+    <string name="timestamp_epoch_gps">GPS (διαφορά 18 εμβόλιμων δευτ.)</string>
+    <string name="timestamp_epoch_excel_1900">Σειριακός αριθμός Excel, 1900</string>
+    <string name="timestamp_epoch_excel_1904">Σειριακός αριθμός Excel, 1904</string>
+    <string name="timestamp_epoch_dos">FAT / DOS (συμπτυγμένη μορφή)</string>
+    <string name="timestamp_kind_iso_local">ISO 8601 χωρίς διαφορά από UTC, τοπική ώρα: %1$s</string>
+    <string name="timestamp_kind_date">Ημερομηνία, αρχή της ημέρας: %1$s</string>
+    <string name="timestamp_read_as_kind">Ερμηνεία ως %1$s</string>
+    <string name="timestamp_row_local">Τοπική ώρα, %1$s</string>
+    <string name="timestamp_row_day_and_week">Ημέρα και εβδομάδα ISO</string>
+    <string name="timestamp_row_relative">Σε σχέση με τώρα</string>
+    <string name="timestamp_row_duration">Διάρκεια (ISO 8601)</string>
+    <string name="timestamp_row_calendar_difference">Ημερολογιακή διαφορά</string>
+    <string name="timestamp_row_total_seconds">Σύνολο δευτερολέπτων</string>
+    <string name="timestamp_row_total_hours">Σύνολο ωρών</string>
+    <string name="timestamp_row_total_days">Σύνολο ημερών</string>
+    <string name="timestamp_row_business_days">Εργάσιμες ημέρες (Δευ–Παρ)</string>
+    <string name="timestamp_out_of_range">Εκτός εύρους</string>
+    <plurals name="timestamp_first_values">
+        <item quantity="one">Εμφανίζεται %1$d από %2$d τιμή.</item>
+        <item quantity="other">Εμφανίζονται οι πρώτες %1$d από %2$d τιμές.</item>
+    </plurals>
+    <string name="timestamp_diff_years">%1$d έτ.</string>
+    <string name="timestamp_diff_months">%1$d μήν.</string>
+    <string name="timestamp_diff_days">%1$d ημ.</string>
+    <string name="timestamp_diff_hours">%1$d ώ.</string>
+    <string name="timestamp_diff_minutes">%1$d λ.</string>
+    <string name="timestamp_diff_seconds">%1$d δ.</string>
+    <string name="timestamp_relative_now">τώρα</string>
+    <plurals name="timestamp_in_years">
+        <item quantity="one">σε %1$d έτος</item>
+        <item quantity="other">σε %1$d έτη</item>
+    </plurals>
+    <plurals name="timestamp_years_ago">
+        <item quantity="one">πριν από %1$d έτος</item>
+        <item quantity="other">πριν από %1$d έτη</item>
+    </plurals>
+    <plurals name="timestamp_in_months">
+        <item quantity="one">σε %1$d μήνα</item>
+        <item quantity="other">σε %1$d μήνες</item>
+    </plurals>
+    <plurals name="timestamp_months_ago">
+        <item quantity="one">πριν από %1$d μήνα</item>
+        <item quantity="other">πριν από %1$d μήνες</item>
+    </plurals>
+    <plurals name="timestamp_in_weeks">
+        <item quantity="one">σε %1$d εβδομάδα</item>
+        <item quantity="other">σε %1$d εβδομάδες</item>
+    </plurals>
+    <plurals name="timestamp_weeks_ago">
+        <item quantity="one">πριν από %1$d εβδομάδα</item>
+        <item quantity="other">πριν από %1$d εβδομάδες</item>
+    </plurals>
+    <plurals name="timestamp_in_days">
+        <item quantity="one">σε %1$d ημέρα</item>
+        <item quantity="other">σε %1$d ημέρες</item>
+    </plurals>
+    <plurals name="timestamp_days_ago">
+        <item quantity="one">πριν από %1$d ημέρα</item>
+        <item quantity="other">πριν από %1$d ημέρες</item>
+    </plurals>
+    <plurals name="timestamp_in_hours">
+        <item quantity="one">σε %1$d ώρα</item>
+        <item quantity="other">σε %1$d ώρες</item>
+    </plurals>
+    <plurals name="timestamp_hours_ago">
+        <item quantity="one">πριν από %1$d ώρα</item>
+        <item quantity="other">πριν από %1$d ώρες</item>
+    </plurals>
+    <plurals name="timestamp_in_minutes">
+        <item quantity="one">σε %1$d λεπτό</item>
+        <item quantity="other">σε %1$d λεπτά</item>
+    </plurals>
+    <plurals name="timestamp_minutes_ago">
+        <item quantity="one">πριν από %1$d λεπτό</item>
+        <item quantity="other">πριν από %1$d λεπτά</item>
+    </plurals>
+    <plurals name="timestamp_in_seconds">
+        <item quantity="one">σε %1$d δευτερόλεπτο</item>
+        <item quantity="other">σε %1$d δευτερόλεπτα</item>
+    </plurals>
+    <plurals name="timestamp_seconds_ago">
+        <item quantity="one">πριν από %1$d δευτερόλεπτο</item>
+        <item quantity="other">πριν από %1$d δευτερόλεπτα</item>
+    </plurals>
+    <string name="timestamp_enter_both_dates">Εισαγάγετε την ημερομηνία A και την ημερομηνία B.</string>
+    <string name="timestamp_enter_date_a">Εισαγάγετε την ημερομηνία A.</string>
+    <string name="timestamp_enter_date_b">Εισαγάγετε την ημερομηνία B.</string>
+    <string name="timestamp_error_unreadable">Η είσοδος δεν αναγνωρίζεται. Εισαγάγετε χρονοσήμανση Unix, π.χ. 1792186953, ή ημερομηνία, π.χ. 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_epoch">Η είσοδος δεν αναγνωρίζεται ως «%1$s». Εισαγάγετε έναν αριθμό.</string>
+    <string name="timestamp_error_epoch_or_hex">Η είσοδος δεν αναγνωρίζεται ως «%1$s». Εισαγάγετε έναν αριθμό ή μια τιμή hex με 0x.</string>
+    <string name="timestamp_error_date_a">Η ημερομηνία A δεν αναγνωρίζεται. Εισαγάγετε χρονοσήμανση Unix ή ημερομηνία, π.χ. 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_date_b">Η ημερομηνία B δεν αναγνωρίζεται. Εισαγάγετε χρονοσήμανση Unix ή ημερομηνία, π.χ. 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_duration">Η διάρκεια δεν αναγνωρίζεται. Χρησιμοποιήστε ISO 8601, π.χ. PT90M, P1DT2H ή -P1W.</string>
+    <string name="timestamp_error_result_range">Το αποτέλεσμα είναι εκτός εύρους. Χρησιμοποιήστε μικρότερη διάρκεια.</string>
+    <string name="timestamp_zone_title">Ζώνη ώρας</string>
+    <string name="timestamp_zone_search">Αναζήτηση πόλης ή περιοχής</string>
+    <string name="timestamp_zone_no_match">Καμία ζώνη ώρας δεν ταιριάζει με το «%1$s». Δοκιμάστε όνομα πόλης, π.χ. Tokyo.</string>
+    <string name="timestamp_zone_selected">Επιλεγμένη</string>
+</resources>

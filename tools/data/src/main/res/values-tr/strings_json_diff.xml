@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_diff_title">JSON karşılaştırma</string>
+    <string name="json_diff_description">İki JSON belgesini yapısına göre karşılaştırın</string>
+    <string name="json_diff_keywords">diff, fark, farklar, karşılaştır, compare</string>
+    <string name="json_diff_original">Özgün JSON</string>
+    <string name="json_diff_changed">Değiştirilmiş JSON</string>
+    <string name="json_diff_ignore_order">Dizi sırasını yok say</string>
+    <string name="json_diff_no_differences">Fark yok</string>
+    <string name="json_diff_equal">Belgeler eşit.</string>
+    <plurals name="json_diff_added">
+        <item quantity="one">%1$d eklendi</item>
+        <item quantity="other">%1$d eklendi</item>
+    </plurals>
+    <plurals name="json_diff_removed">
+        <item quantity="one">%1$d kaldırıldı</item>
+        <item quantity="other">%1$d kaldırıldı</item>
+    </plurals>
+    <plurals name="json_diff_modified">
+        <item quantity="one">%1$d değişti</item>
+        <item quantity="other">%1$d değişti</item>
+    </plurals>
+    <string name="json_diff_summary_two">%1$s, %2$s</string>
+    <string name="json_diff_summary_three">%1$s, %2$s, %3$s</string>
+    <string name="json_diff_about_original">Özgün JSON: %1$s</string>
+    <string name="json_diff_about_changed">Değiştirilmiş JSON: %1$s</string>
+    <string name="json_diff_error_original">Özgün JSON, satır %1$d, sütun %2$d: %3$s.</string>
+    <string name="json_diff_error_changed">Değiştirilmiş JSON, satır %1$d, sütun %2$d: %3$s.</string>
+</resources>

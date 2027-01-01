@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="image_base64_title">이미지 ↔ Base64</string>
+    <string name="image_base64_description">이미지와 Base64 간 변환</string>
+    <string name="image_base64_keywords">image, base64, encode, decode, picture, 사진, 그림, 인코딩, 디코딩, data uri</string>
+    <string name="image_base64_mode_encode">Base64로</string>
+    <string name="image_base64_mode_decode">이미지로</string>
+    <string name="image_base64_pick_image">이미지 선택</string>
+    <string name="image_base64_take_photo">사진 촬영</string>
+    <string name="image_base64_no_camera">사용할 수 있는 카메라 앱이 없습니다</string>
+    <string name="image_base64_add_prefix">data URI 접두사 추가</string>
+    <string name="image_base64_selected_image">선택한 이미지</string>
+    <string name="image_base64_save_txt">.txt로 저장</string>
+    <string name="image_base64_copy_all">모두 복사</string>
+    <string name="image_base64_copy_all_unavailable">모두 복사, 사용할 수 없음: 클립보드에 넣기에는 너무 깁니다</string>
+    <string name="image_base64_clipboard_too_long">Android 클립보드에 넣기에는 너무 깁니다. 텍스트 파일로 저장하세요.</string>
+    <string name="image_base64_shortened">전체 %2$,d자 중 처음 %1$d자를 표시합니다.</string>
+    <string name="image_base64_warning_not_image">이 파일을 이미지로 읽을 수 없어 파일의 원시 바이트를 그대로 인코딩했습니다.</string>
+    <string name="image_base64_error_too_large">이미지가 너무 커서 불러올 수 없습니다. 더 작은 이미지를 사용해 보세요.</string>
+    <string name="image_base64_error_open">파일이 열리지 않아 이미지를 불러올 수 없습니다. 다른 파일을 사용해 보세요.</string>
+    <string name="image_base64_error_load_reason">이미지를 불러올 수 없습니다: %1$s. 다른 파일을 사용해 보세요.</string>
+    <string name="image_base64_error_load">이미지를 불러올 수 없습니다. 다른 파일을 사용해 보세요.</string>
+    <string name="image_base64_load_txt">.txt 불러오기</string>
+    <string name="image_base64_save_png">PNG 저장</string>
+    <string name="image_base64_decode_input">Base64 또는 data URI</string>
+    <string name="image_base64_preview">미리보기 · %1$d × %2$d</string>
+    <string name="image_base64_decoded_image">디코딩된 이미지</string>
+    <string name="image_base64_share_chooser">이미지 공유</string>
+    <string name="image_base64_error_share">이미지를 공유할 수 없습니다</string>
+    <string name="image_base64_error_not_image">이 Base64는 이 기기에서 읽을 수 있는 이미지가 아닙니다. 빠진 부분이 없는지 확인하세요.</string>
+    <string name="image_base64_error_invalid">이 Base64를 디코딩할 수 없습니다. 빠진 부분이 없는지 확인하세요.</string>
+    <string name="image_base64_error_too_large_device">이미지가 너무 커서 이 기기에서 처리할 수 없습니다. 더 작은 이미지를 사용해 보세요.</string>
+    <string name="image_base64_error_clipboard_empty">클립보드에 텍스트가 없습니다. 먼저 Base64를 복사하세요.</string>
+    <string name="image_base64_error_clipboard">클립보드를 읽을 수 없습니다. 대신 .txt 파일을 불러와 보세요.</string>
+    <string name="image_base64_error_text_file_reason">텍스트 파일을 읽을 수 없습니다: %1$s</string>
+    <string name="image_base64_error_text_file">텍스트 파일을 읽을 수 없습니다.</string>
+</resources>

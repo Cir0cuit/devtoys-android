@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Quay lại</string>
+    <string name="common_about_tool">Giới thiệu công cụ này</string>
+    <string name="common_favorite_add">Thêm vào mục yêu thích</string>
+    <string name="common_favorite_remove">Xóa khỏi mục yêu thích</string>
+    <string name="common_cancel">Hủy</string>
+    <string name="common_close">Đóng</string>
+    <string name="common_done">Xong</string>
+    <string name="common_ok">OK</string>
+    <string name="common_clear">Xóa</string>
+    <string name="common_copy">Sao chép</string>
+    <string name="common_paste">Dán</string>
+    <string name="common_save">Lưu</string>
+    <string name="common_share">Chia sẻ</string>
+    <string name="common_open_file">Mở tệp</string>
+    <string name="common_search">Tìm kiếm</string>
+    <string name="common_input">Đầu vào</string>
+    <string name="common_output">Đầu ra</string>
+    <string name="common_encode">Encode</string>
+    <string name="common_decode">Decode</string>
+    <string name="common_copy_named">Sao chép “%1$s”</string>
+    <string name="common_clear_named">Xóa “%1$s”</string>
+    <string name="common_paste_named">Dán vào “%1$s”</string>
+    <string name="common_output_empty">Kết quả sẽ hiện ở đây.</string>
+    <string name="common_long_text_note">Đang hiện %1$,d ký tự đầu tiên trong tổng số %2$,d. Sao chép hoặc lưu để lấy toàn bộ.</string>
+    <string name="common_long_text_locked">%1$s, %2$s. Quá dài để chỉnh sửa tại đây.</string>
+    <string name="common_long_text_beginning">%1$s, %2$s. Đang hiện phần đầu.</string>
+    <plurals name="common_characters">
+        <item quantity="other">%1$,d ký tự</item>
+    </plurals>
+    <plurals name="common_lines">
+        <item quantity="other">%1$,d dòng</item>
+    </plurals>
+    <string name="common_copied">Đã sao chép</string>
+    <string name="common_saved">Đã lưu</string>
+    <string name="common_clipboard_too_large">Quá lớn đối với bộ nhớ tạm</string>
+    <string name="common_share_too_large">Quá lớn để chia sẻ dưới dạng văn bản. Lưu thành tệp thay vì chia sẻ.</string>
+    <string name="common_no_share_target">Không có ứng dụng nào nhận được văn bản chia sẻ</string>
+    <string name="common_no_file_manager">Không tìm thấy trình quản lý tệp</string>
+    <string name="common_file_open_failed">Không thể mở tệp</string>
+    <string name="common_file_save_failed">Không thể lưu tệp</string>
+    <string name="common_file_too_large">Tệp lớn hơn %1$s</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="basic_auth_title">Basic Auth 标头</string>
+    <string name="basic_auth_description">生成和解码 HTTP Basic 认证标头</string>
+    <string name="basic_auth_keywords">authorization, http, base64, curl, 基本认证, 身份验证, 请求头, 凭据, 用户名, 密码</string>
+    <string name="basic_auth_input">Authorization 标头或令牌</string>
+    <string name="basic_auth_username">用户名</string>
+    <string name="basic_auth_password">密码</string>
+    <string name="basic_auth_password_show">显示密码</string>
+    <string name="basic_auth_password_hide">隐藏密码</string>
+    <string name="basic_auth_header">标头</string>
+    <string name="basic_auth_value">值</string>
+    <string name="basic_auth_error_user_colon">用户名不能包含冒号 (:)，请将其删除。只有密码可以包含冒号。</string>
+    <string name="basic_auth_error_not_base64">不是有效的 Base64。请粘贴整个标头，或“Basic”后面的值。</string>
+    <string name="basic_auth_error_no_colon">解码后的文本中没有冒号，不符合“用户名:密码”格式。请检查粘贴的是否为 Basic 认证的值。</string>
+</resources>

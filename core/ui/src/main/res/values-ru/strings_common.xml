@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Назад</string>
+    <string name="common_about_tool">Об инструменте</string>
+    <string name="common_favorite_add">Добавить в избранное</string>
+    <string name="common_favorite_remove">Удалить из избранного</string>
+    <string name="common_cancel">Отмена</string>
+    <string name="common_close">Закрыть</string>
+    <string name="common_done">Готово</string>
+    <string name="common_ok">ОК</string>
+    <string name="common_clear">Очистить</string>
+    <string name="common_copy">Копировать</string>
+    <string name="common_paste">Вставить</string>
+    <string name="common_save">Сохранить</string>
+    <string name="common_share">Поделиться</string>
+    <string name="common_open_file">Открыть файл</string>
+    <string name="common_search">Поиск</string>
+    <string name="common_input">Ввод</string>
+    <string name="common_output">Вывод</string>
+    <string name="common_encode">Кодировать</string>
+    <string name="common_decode">Декодировать</string>
+    <string name="common_copy_named">Копировать «%1$s»</string>
+    <string name="common_clear_named">Очистить «%1$s»</string>
+    <string name="common_paste_named">Вставить в «%1$s»</string>
+    <string name="common_output_empty">Здесь появится результат.</string>
+    <string name="common_long_text_note">Показано начало, символов: %1$,d из %2$,d. Чтобы получить весь текст, скопируйте или сохраните его.</string>
+    <string name="common_long_text_locked">%1$s, %2$s. Текст слишком длинный, здесь его нельзя изменить.</string>
+    <string name="common_long_text_beginning">%1$s, %2$s. Показано начало.</string>
+    <plurals name="common_characters">
+        <item quantity="one">%1$,d символ</item>
+        <item quantity="few">%1$,d символа</item>
+        <item quantity="many">%1$,d символов</item>
+        <item quantity="other">%1$,d символа</item>
+    </plurals>
+    <plurals name="common_lines">
+        <item quantity="one">%1$,d строка</item>
+        <item quantity="few">%1$,d строки</item>
+        <item quantity="many">%1$,d строк</item>
+        <item quantity="other">%1$,d строки</item>
+    </plurals>
+    <string name="common_copied">Скопировано</string>
+    <string name="common_saved">Сохранено</string>
+    <string name="common_clipboard_too_large">Слишком большой объём для буфера обмена</string>
+    <string name="common_share_too_large">Текст слишком большой для отправки. Сохраните его как файл.</string>
+    <string name="common_no_share_target">Нет приложения, которое может принять текст</string>
+    <string name="common_no_file_manager">Файловый менеджер не найден</string>
+    <string name="common_file_open_failed">Не удалось открыть файл</string>
+    <string name="common_file_save_failed">Не удалось сохранить файл</string>
+    <string name="common_file_too_large">Размер файла больше %1$s</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crypto_encoding_text">Teksti</string>
+    <string name="crypto_show_named">Näytä ”%1$s”</string>
+    <string name="crypto_hide_named">Piilota ”%1$s”</string>
+    <string name="crypto_matches">Täsmää</string>
+    <string name="crypto_error_input_hex">Syöte ei ole kelvollista heksadataa. Käytä merkkipareja, joissa on merkkejä 0-9 ja a-f.</string>
+    <string name="crypto_error_key_hex">Avain ei ole kelvollista heksadataa. Käytä merkkipareja, joissa on merkkejä 0-9 ja a-f.</string>
+    <string name="crypto_error_message_hex">Viesti ei ole kelvollista heksadataa. Käytä merkkipareja, joissa on merkkejä 0-9 ja a-f.</string>
+    <string name="crypto_error_input_base64">Syöte ei ole kelvollista Base64-dataa. Tarkista, puuttuuko merkkejä tai onko niitä liikaa.</string>
+    <string name="crypto_error_key_base64">Avain ei ole kelvollista Base64-dataa. Tarkista, puuttuuko merkkejä tai onko niitä liikaa.</string>
+    <string name="crypto_error_message_base64">Viesti ei ole kelvollista Base64-dataa. Tarkista, puuttuuko merkkejä tai onko niitä liikaa.</string>
+</resources>

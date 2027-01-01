@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="otp_title">OTP 생성기</string>
+    <string name="otp_description">TOTP 및 HOTP 코드 생성 및 확인</string>
+    <string name="otp_keywords">otp, totp, hotp, 2fa, mfa, otpauth, authenticator, 일회용 비밀번호, 2단계 인증, 인증 앱, 인증 코드</string>
+    <string name="otp_secret">비밀 키(Base32) 또는 otpauth URI</string>
+    <string name="otp_generate_secret">비밀 키 생성</string>
+    <string name="otp_issuer">발급자</string>
+    <string name="otp_account">계정</string>
+    <string name="otp_type_totp">TOTP(시간)</string>
+    <string name="otp_type_hotp">HOTP(카운터)</string>
+    <plurals name="otp_digits">
+        <item quantity="other">%1$d자리</item>
+    </plurals>
+    <string name="otp_counter">카운터</string>
+    <string name="otp_counter_invalid">0 이상의 정수를 입력하세요.</string>
+    <string name="otp_period">주기(초)</string>
+    <string name="otp_period_invalid">주기를 1초에서 86400초 사이로 입력하세요. 표준은 30초입니다.</string>
+    <string name="otp_empty">Base32 비밀 키를 입력하거나, otpauth URI를 붙여넣거나, 비밀 키를 생성하세요.</string>
+    <string name="otp_next_in">%1$d초 후 다음 코드</string>
+    <string name="otp_code_current">현재 코드</string>
+    <string name="otp_code_previous">이전 코드</string>
+    <string name="otp_code_next">다음 코드</string>
+    <string name="otp_code_counter">코드(카운터 %1$d)</string>
+    <string name="otp_code_counter_next">다음 코드(카운터 %1$d)</string>
+    <string name="otp_uri">otpauth URI</string>
+    <string name="otp_check">코드 확인</string>
+    <string name="otp_check_current">현재 단계에서 유효합니다.</string>
+    <string name="otp_check_previous">이전 단계에서 유효합니다. 상대측 시계 또는 카운터가 한 단계 뒤처져 있습니다.</string>
+    <string name="otp_check_next">다음 단계에서 유효합니다. 상대측 시계 또는 카운터가 한 단계 앞서 있습니다.</string>
+    <string name="otp_check_invalid">앞뒤 한 단계 이내에서 유효하지 않습니다. 비밀 키, 알고리즘, 자릿수, 기기 시계를 확인하세요.</string>
+    <string name="otp_error_base32">“%1$s”: Base32 문자가 아닙니다. 영문자 A-Z와 숫자 2-7만 사용하세요.</string>
+    <string name="otp_error_secret_short">비밀 키가 너무 짧습니다. Base32 문자를 2자 이상 입력하세요.</string>
+    <string name="otp_error_uri_malformed" formatted="false">otpauth URI의 형식이 잘못되었습니다. 레이블의 공백은 %20으로 입력하세요.</string>
+    <string name="otp_error_uri_scheme">URI는 otpauth://로 시작해야 합니다.</string>
+    <string name="otp_error_uri_type">URI 유형은 otpauth://totp/...와 같이 totp 또는 hotp여야 합니다.</string>
+    <string name="otp_error_uri_no_secret">URI에 secret 매개변수가 없습니다.</string>
+    <string name="otp_error_algorithm">지원되지 않는 알고리즘: %1$s. SHA1, SHA256 또는 SHA512를 사용하세요.</string>
+    <string name="otp_error_digits">자릿수는 6, 7 또는 8이어야 합니다.</string>
+    <string name="otp_error_uri_period">주기는 0보다 큰 초 단위 숫자여야 합니다.</string>
+</resources>

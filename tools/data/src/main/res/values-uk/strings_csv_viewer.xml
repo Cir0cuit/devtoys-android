@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="csv_viewer_title">CSV: перегляд і конвертація</string>
+    <string name="csv_viewer_description">Перегляд CSV або JSON як таблиці, конвертація</string>
+    <string name="csv_viewer_keywords">tsv, таблиця, переглядач, конвертер, html, markdown, json, sql, table, viewer</string>
+    <string name="csv_viewer_input">Вхідні дані CSV, TSV або JSON</string>
+    <string name="csv_viewer_delimiter">Роздільник</string>
+    <string name="csv_viewer_delimiter_auto">Авто</string>
+    <string name="csv_viewer_delimiter_comma">Кома</string>
+    <string name="csv_viewer_delimiter_semicolon">Крапка з комою</string>
+    <string name="csv_viewer_delimiter_tab">Табуляція</string>
+    <string name="csv_viewer_delimiter_pipe">Вертикальна риска</string>
+    <string name="csv_viewer_delimiter_auto_comma">Авто: кома</string>
+    <string name="csv_viewer_delimiter_auto_semicolon">Авто: крапка з комою</string>
+    <string name="csv_viewer_delimiter_auto_tab">Авто: табуляція</string>
+    <string name="csv_viewer_delimiter_auto_pipe">Авто: вертикальна риска</string>
+    <string name="csv_viewer_delimiter_auto_other">Авто: %1$s</string>
+    <string name="csv_viewer_header">Заголовок</string>
+    <string name="csv_viewer_export_as">Експортувати як</string>
+    <string name="csv_viewer_infer_types">Розпізнавати числа, логічні значення та null</string>
+    <string name="csv_viewer_table_name">Назва таблиці</string>
+    <string name="csv_viewer_empty_as_null">Порожнє — NULL</string>
+    <string name="csv_viewer_save_file">Зберегти файл %1$s</string>
+    <string name="csv_viewer_export_failed">Не вдалося експортувати в %1$s.</string>
+    <plurals name="csv_viewer_data_rows">
+        <item quantity="one">%1$,d рядок даних</item>
+        <item quantity="few">%1$,d рядки даних</item>
+        <item quantity="many">%1$,d рядків даних</item>
+        <item quantity="other">%1$,d рядка даних</item>
+    </plurals>
+    <plurals name="csv_viewer_columns">
+        <item quantity="one">%1$,d стовпець</item>
+        <item quantity="few">%1$,d стовпці</item>
+        <item quantity="many">%1$,d стовпців</item>
+        <item quantity="other">%1$,d стовпця</item>
+    </plurals>
+    <string name="csv_viewer_size">%1$s, %2$s.</string>
+    <string name="csv_viewer_size_json">%1$s, %2$s, прочитано як JSON.</string>
+    <string name="csv_viewer_size_first_rows">%1$s, %2$s, показано перші %3$,d рядків.</string>
+    <string name="csv_viewer_size_first_rows_json">%1$s, %2$s, показано перші %3$,d рядків, прочитано як JSON.</string>
+    <string name="csv_viewer_size_first_columns">%1$s, %2$s, показано перші %3$d стовпців.</string>
+    <string name="csv_viewer_size_first_columns_json">%1$s, %2$s, показано перші %3$d стовпців, прочитано як JSON.</string>
+    <string name="csv_viewer_size_first_both">%1$s, %2$s, показано перші %3$,d рядків і %4$d стовпців.</string>
+    <string name="csv_viewer_size_first_both_json">%1$s, %2$s, показано перші %3$,d рядків і %4$d стовпців, прочитано як JSON.</string>
+    <string name="csv_viewer_tap_hint">Натисніть клітинку, щоб побачити її повністю.</string>
+    <string name="csv_viewer_empty">Введіть CSV або масив об\'єктів JSON, щоб побачити таблицю.</string>
+    <string name="csv_viewer_column">Стовпець %1$d</string>
+    <string name="csv_viewer_open_cell">Показати клітинку повністю</string>
+    <string name="csv_viewer_cell_empty">(порожньо)</string>
+    <string name="csv_viewer_notice_unclosed_quote">Лапки, відкриті в рядку %1$d, ніде не закрито, тому все після них — одна клітинка.</string>
+    <string name="csv_viewer_error_json">Не вдалося прочитати вхідні дані як JSON. %1$s Використайте масив об\'єктів або текст CSV.</string>
+    <string name="csv_viewer_error_too_many_cells">Для цього JSON потрібна таблиця на %1$s і %2$s, а це забагато. Можливо, кожен об\'єкт має інші ключі.</string>
+    <plurals name="csv_viewer_needed_rows">
+        <item quantity="one">%1$,d рядок</item>
+        <item quantity="few">%1$,d рядки</item>
+        <item quantity="many">%1$,d рядків</item>
+        <item quantity="other">%1$,d рядка</item>
+    </plurals>
+    <plurals name="csv_viewer_needed_columns">
+        <item quantity="one">%1$,d стовпець</item>
+        <item quantity="few">%1$,d стовпці</item>
+        <item quantity="many">%1$,d стовпців</item>
+        <item quantity="other">%1$,d стовпця</item>
+    </plurals>
+</resources>

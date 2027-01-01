@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_title">Geräteinformationen</string>
+    <string name="device_description">OS, Display, ABI, RAM und Gebietsschema</string>
+    <string name="device_keywords">gerät, handy, telefon, android, api, sdk, display, bildschirm, dpi, abi, arbeitsspeicher, ram, gebietsschema, user agent, build</string>
+    <string name="device_copy_markdown">Markdown kopieren</string>
+    <string name="device_section_device">Gerät</string>
+    <string name="device_section_screen">Display</string>
+    <string name="device_section_memory">Arbeitsspeicher</string>
+    <string name="device_section_locale">Gebietsschema und Zeit</string>
+    <string name="device_manufacturer">Hersteller</string>
+    <string name="device_model">Modell</string>
+    <string name="device_brand">Marke</string>
+    <string name="device_codename">Codename</string>
+    <string name="device_product">Produkt</string>
+    <string name="device_hardware">Hardware</string>
+    <string name="device_soc">SoC</string>
+    <string name="device_abis">Unterstützte ABIs</string>
+    <string name="device_android_version">Android-Version</string>
+    <string name="device_api_level">API-Level</string>
+    <string name="device_security_patch">Sicherheitspatch</string>
+    <string name="device_build">Build</string>
+    <string name="device_fingerprint">Build-Fingerabdruck</string>
+    <string name="device_kernel">Kernel</string>
+    <string name="device_unknown">Unbekannt</string>
+    <string name="device_resolution">Auflösung</string>
+    <string name="device_app_window">App-Fenster</string>
+    <string name="device_density">Pixeldichte</string>
+    <string name="device_refresh_rate">Bildwiederholrate</string>
+    <string name="device_font_scale">Schriftskalierung</string>
+    <string name="device_refresh_rate_value">%1$s Hz (max. %2$s Hz)</string>
+    <string name="device_ram_total">RAM gesamt</string>
+    <string name="device_ram_available">RAM verfügbar</string>
+    <string name="device_heap_limit">Heap-Limit der App</string>
+    <string name="device_locale">Gebietsschema</string>
+    <string name="device_languages">Bevorzugte Sprachen</string>
+    <string name="device_time_zone">Zeitzone</string>
+    <string name="device_user_agent">User-Agent</string>
+    <string name="device_loading">Wird geladen …</string>
+    <string name="device_not_available">Nicht verfügbar</string>
+</resources>

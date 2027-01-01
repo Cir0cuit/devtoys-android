@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lorem_title">Lorem ipsum-generátor</string>
+    <string name="lorem_description">Helykitöltő szöveg generálása</string>
+    <string name="lorem_keywords">lorem, ipsum, text, placeholder, dummy, szöveg, helykitöltő, mintaszöveg, vakszöveg</string>
+    <string name="lorem_unit">Egység</string>
+    <string name="lorem_unit_words">Szavak</string>
+    <string name="lorem_unit_sentences">Mondatok</string>
+    <string name="lorem_unit_paragraphs">Bekezdések</string>
+    <string name="lorem_unit_characters">Karakterek</string>
+    <string name="lorem_format_plain">Egyszerű</string>
+    <string name="lorem_start_classic">Kezdés ezzel: „Lorem ipsum”</string>
+    <string name="lorem_regenerate">Újragenerálás</string>
+    <string name="lorem_error_count">Adjon meg egy egész számot 1 és %1$d között.</string>
+    <string name="lorem_result">Szöveg · %1$s · %2$s</string>
+    <plurals name="lorem_words">
+        <item quantity="one">%1$,d szó</item>
+        <item quantity="other">%1$,d szó</item>
+    </plurals>
+    <plurals name="lorem_chars">
+        <item quantity="one">%1$,d karakter</item>
+        <item quantity="other">%1$,d karakter</item>
+    </plurals>
+</resources>

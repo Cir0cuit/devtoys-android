@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="html_entity_title">Enkoder entitas HTML</string>
+    <string name="html_entity_description">Enkode entitas HTML, cari dan salin simbol</string>
+    <string name="html_entity_keywords">entity, encode, decode, dekode, escape, unescape, symbol, karakter khusus, arrow, panah, mata uang, copy, unicode, emoji</string>
+    <string name="html_entity_mode_symbols">Simbol</string>
+    <string name="html_entity_search">Cari nama atau simbol</string>
+    <string name="html_entity_no_match">Tidak ada entitas yang cocok dengan “%1$s”.</string>
+    <string name="html_entity_copy_symbol">Simbol</string>
+    <string name="html_entity_copy_code">Kode</string>
+    <string name="html_entity_category_letter">Entitas HTML: %1$s</string>
+    <plurals name="html_entity_count">
+        <item quantity="other">%1$d entitas</item>
+    </plurals>
+    <string name="html_entity_emoji_smileys">Emoji: Smiley &amp; emosi</string>
+    <string name="html_entity_emoji_people">Emoji: Orang &amp; tubuh</string>
+    <string name="html_entity_emoji_animals">Emoji: Hewan &amp; alam</string>
+    <string name="html_entity_emoji_food">Emoji: Makanan &amp; minuman</string>
+    <string name="html_entity_emoji_travel">Emoji: Perjalanan &amp; tempat</string>
+    <string name="html_entity_emoji_activities">Emoji: Aktivitas</string>
+    <string name="html_entity_emoji_objects">Emoji: Objek</string>
+    <string name="html_entity_emoji_symbols">Emoji: Simbol</string>
+    <string name="html_entity_emoji_flags">Emoji: Bendera</string>
+</resources>

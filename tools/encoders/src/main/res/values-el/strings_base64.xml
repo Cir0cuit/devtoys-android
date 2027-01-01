@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="base64_title">Base64: κωδικοποίηση / αποκωδικοποίηση</string>
+    <string name="base64_description">Κωδικοποίηση και αποκωδικοποίηση κειμένου Base64</string>
+    <string name="base64_keywords">encode, decode, encoder, decoder, url-safe, mime</string>
+    <string name="base64_alphabet_standard">Τυπικό</string>
+    <string name="base64_alphabet_url_safe">URL-safe</string>
+    <string name="base64_option_padding">Συμπλήρωση με =</string>
+    <string name="base64_option_wrap">Αναδίπλωση στους 76</string>
+    <string name="base64_error_length">Αυτό το Base64 έχει έναν χαρακτήρα παραπάνω ή λιγότερο. Ελέγξτε ότι αντιγράφηκε ολόκληρο.</string>
+    <string name="base64_error_invalid">Δεν είναι έγκυρο Base64. Χρησιμοποιήστε μόνο A-Z, a-z, 0-9, + / (ή - _) και συμπλήρωση με =.</string>
+</resources>

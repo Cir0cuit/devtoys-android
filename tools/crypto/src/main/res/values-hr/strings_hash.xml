@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hash_title">Hash / kontrolni zbroj</string>
+    <string name="hash_description">MD5, SHA i CRC hash teksta ili datoteka</string>
+    <string name="hash_keywords">md5, sha, checksum, sažetak, provjera, datoteka, crc32, sha256sum, provjeri, integritet</string>
+    <string name="hash_mode_text">Tekst</string>
+    <string name="hash_mode_files">Datoteke</string>
+    <string name="hash_text_label">Tekst</string>
+    <string name="hash_input_encoding">Ulaz</string>
+    <string name="hash_output_format">Izlaz</string>
+    <string name="hash_choose_files">Odaberi datoteke</string>
+    <plurals name="hash_file_count">
+        <item quantity="one">%1$d datoteka</item>
+        <item quantity="few">%1$d datoteke</item>
+        <item quantity="other">%1$d datoteka</item>
+    </plurals>
+    <string name="hash_files_read_failed">Čitanje datoteka nije uspjelo. Odaberite ih ponovno.</string>
+    <string name="hash_compare_label">Usporedi s kontrolnim zbrojem (neobavezno)</string>
+    <string name="hash_compare_paste">Zalijepi kontrolni zbroj</string>
+    <string name="hash_compare_match">Podudara se: %1$s</string>
+    <string name="hash_compare_no_match">Nema podudaranja. Provjerite je li kontrolni zbroj potpun i je li odabran njegov algoritam.</string>
+    <string name="hash_verify_open">Provjeri prema datoteci kontrolnih zbrojeva</string>
+    <string name="hash_verify_against">Provjera prema datoteci %1$s</string>
+    <string name="hash_verify_stop">Zaustavi provjeru</string>
+    <string name="hash_verify_no_lines">U datoteci %1$s nema redaka s kontrolnim zbrojevima. Upotrijebite format naredbe sha256sum ili BSD format.</string>
+    <string name="hash_status_ok">U redu</string>
+    <string name="hash_status_failed">Neispravno</string>
+    <string name="hash_status_pending">Provjera</string>
+    <string name="hash_status_missing">Nedostaje</string>
+    <plurals name="hash_verify_rest_pending">
+        <item quantity="one">Provjerava se %1$,d navedena datoteka</item>
+        <item quantity="few">Provjeravaju se %1$,d navedene datoteke</item>
+        <item quantity="other">Provjerava se %1$,d navedenih datoteka</item>
+    </plurals>
+    <plurals name="hash_verify_rest_missing">
+        <item quantity="one">%1$,d navedena datoteka nije odabrana</item>
+        <item quantity="few">%1$,d navedene datoteke nisu odabrane</item>
+        <item quantity="other">%1$,d navedenih datoteka nije odabrano</item>
+    </plurals>
+    <string name="hash_copy_all">Kopiraj sve</string>
+</resources>

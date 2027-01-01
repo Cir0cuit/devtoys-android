@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="line_tools_title">Outils de lignes</string>
+    <string name="line_tools_description">Trier, filtrer, dédoublonner, joindre ou corriger des lignes</string>
+    <string name="line_tools_keywords">ligne, trier, tri, doublons, dédoublonner, compter, grep, filtrer, joindre, découper, crlf, uniq, mélanger, sort</string>
+    <string name="line_tools_operation">Opération</string>
+    <string name="line_tools_op_sort">Trier de A à Z</string>
+    <string name="line_tools_op_sort_desc">Trier de Z à A</string>
+    <string name="line_tools_op_natural">Tri naturel</string>
+    <string name="line_tools_op_sort_ignore_case">Trier en ignorant la casse</string>
+    <string name="line_tools_op_sort_length">Trier par longueur</string>
+    <string name="line_tools_op_reverse">Inverser l\'ordre</string>
+    <string name="line_tools_op_shuffle">Mélanger</string>
+    <string name="line_tools_op_dedupe">Supprimer les doublons</string>
+    <string name="line_tools_op_dedupe_ignore_case">Supprimer les doublons en ignorant la casse</string>
+    <string name="line_tools_op_duplicates">Garder uniquement les doublons</string>
+    <string name="line_tools_op_count_each">Compter les occurrences</string>
+    <string name="line_tools_op_filter">Filtrer les lignes (grep)</string>
+    <string name="line_tools_op_join">Joindre les lignes en une liste</string>
+    <string name="line_tools_op_split">Découper en lignes</string>
+    <string name="line_tools_op_remove_blank">Supprimer les lignes vides</string>
+    <string name="line_tools_op_trim">Supprimer les espaces aux extrémités</string>
+    <string name="line_tools_op_trim_end">Supprimer les espaces blancs en fin de ligne</string>
+    <string name="line_tools_op_number">Numéroter les lignes</string>
+    <string name="line_tools_op_unnumber">Supprimer les numéros de ligne</string>
+    <string name="line_tools_op_tabs_to_spaces">Tabulations en espaces</string>
+    <string name="line_tools_op_spaces_to_tabs">Espaces de début de ligne en tabulations</string>
+    <string name="line_tools_op_to_lf">Fins de ligne en LF</string>
+    <string name="line_tools_op_to_crlf">Fins de ligne en CRLF</string>
+    <string name="line_tools_op_remove_bom">Supprimer le BOM</string>
+    <string name="line_tools_pattern_regex">Expression régulière</string>
+    <string name="line_tools_pattern_text">Texte à rechercher</string>
+    <string name="line_tools_invert">Inverser</string>
+    <string name="line_tools_shuffle_again">Mélanger à nouveau</string>
+    <string name="line_tools_separator">Séparateur</string>
+    <string name="line_tools_wrap">Encadrement</string>
+    <string name="line_tools_wrap_none">Aucun</string>
+    <string name="line_tools_quote">Guillemets</string>
+    <string name="line_tools_quote_none">Aucun</string>
+    <string name="line_tools_quote_single">\'a\' (\' doublé à l\'intérieur)</string>
+    <string name="line_tools_quote_double">\"a\" (\\\" à l\'intérieur)</string>
+    <string name="line_tools_delimiter">Séparateur</string>
+    <string name="line_tools_delimiter_hint">Laissez vide pour découper aux espaces blancs</string>
+    <string name="line_tools_tab_width">Largeur de tabulation</string>
+    <string name="line_tools_output_title">Sortie, %1$s</string>
+    <string name="line_tools_output_title_ending">Sortie, %1$s, %2$s</string>
+    <plurals name="line_tools_lines">
+        <item quantity="one">%1$d ligne</item>
+        <item quantity="many">%1$d de lignes</item>
+        <item quantity="other">%1$d lignes</item>
+    </plurals>
+    <plurals name="line_tools_lines_of">
+        <item quantity="one">%1$d sur %2$d ligne</item>
+        <item quantity="many">%1$d sur %2$d de lignes</item>
+        <item quantity="other">%1$d sur %2$d lignes</item>
+    </plurals>
+    <string name="line_tools_mixed_endings">fins de ligne mixtes</string>
+    <string name="line_tools_ending_and_bom">%1$s, BOM</string>
+    <string name="line_tools_error_regex">Regex non valide : %1$s. Échappez les caractères spéciaux tels que ( [ . * avec \\.</string>
+    <string name="line_tools_error_unclosed_class">il manque ] pour fermer la classe de caractères</string>
+    <string name="line_tools_error_too_large">Le résultat est trop volumineux pour la mémoire de cet appareil.</string>
+</resources>

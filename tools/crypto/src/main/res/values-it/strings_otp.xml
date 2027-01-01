@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="otp_title">Generatore di codici OTP</string>
+    <string name="otp_description">Genera e controlla codici TOTP e HOTP</string>
+    <string name="otp_keywords">totp, hotp, 2fa, mfa, otpauth, authenticator, autenticazione a due fattori, codice monouso, verifica in due passaggi</string>
+    <string name="otp_secret">Segreto (Base32) o URI otpauth</string>
+    <string name="otp_generate_secret">Genera un segreto</string>
+    <string name="otp_issuer">Emittente</string>
+    <string name="otp_account">Account</string>
+    <string name="otp_type_totp">TOTP (tempo)</string>
+    <string name="otp_type_hotp">HOTP (contatore)</string>
+    <plurals name="otp_digits">
+        <item quantity="one">%1$d cifra</item>
+        <item quantity="many">%1$d di cifre</item>
+        <item quantity="other">%1$d cifre</item>
+    </plurals>
+    <string name="otp_counter">Contatore</string>
+    <string name="otp_counter_invalid">Inserisci un numero intero, da 0 in su.</string>
+    <string name="otp_period">Periodo (secondi)</string>
+    <string name="otp_period_invalid">Inserisci un periodo da 1 a 86400 secondi; il valore standard è 30.</string>
+    <string name="otp_empty">Inserisci un segreto Base32, incolla un URI otpauth o genera un segreto.</string>
+    <string name="otp_next_in">Prossimo codice tra %1$d s</string>
+    <string name="otp_code_current">Codice attuale</string>
+    <string name="otp_code_previous">Codice precedente</string>
+    <string name="otp_code_next">Codice successivo</string>
+    <string name="otp_code_counter">Codice (contatore %1$d)</string>
+    <string name="otp_code_counter_next">Codice successivo (contatore %1$d)</string>
+    <string name="otp_uri">URI otpauth</string>
+    <string name="otp_check">Controlla un codice</string>
+    <string name="otp_check_current">Valido per il passo attuale.</string>
+    <string name="otp_check_previous">Valido per il passo precedente. L\'altro orologio o contatore è indietro di un passo.</string>
+    <string name="otp_check_next">Valido per il passo successivo. L\'altro orologio o contatore è avanti di un passo.</string>
+    <string name="otp_check_invalid">Non valido, nemmeno con un passo di scarto. Controlla il segreto, l\'algoritmo, il numero di cifre e l\'orologio del dispositivo.</string>
+    <string name="otp_error_base32">“%1$s” non è un carattere Base32. Usa solo le lettere A-Z e le cifre 2-7.</string>
+    <string name="otp_error_secret_short">Il segreto è troppo corto. Inserisci almeno 2 caratteri Base32.</string>
+    <string name="otp_error_uri_malformed" formatted="false">L\'URI otpauth è malformato. Nell\'etichetta scrivi gli spazi come %20.</string>
+    <string name="otp_error_uri_scheme">L\'URI deve iniziare con otpauth://.</string>
+    <string name="otp_error_uri_type">Il tipo dell\'URI deve essere totp o hotp, come in otpauth://totp/...</string>
+    <string name="otp_error_uri_no_secret">Nell\'URI manca il parametro secret.</string>
+    <string name="otp_error_algorithm">Algoritmo %1$s non supportato. Usa SHA1, SHA256 o SHA512.</string>
+    <string name="otp_error_digits">Il numero di cifre deve essere 6, 7 o 8.</string>
+    <string name="otp_error_uri_period">Il periodo deve essere un numero positivo di secondi.</string>
+</resources>

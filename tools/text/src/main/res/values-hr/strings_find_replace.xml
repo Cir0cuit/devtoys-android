@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_replace_title">Pronađi i zamijeni</string>
+    <string name="find_replace_description">Zamjena teksta ili regex podudaranja</string>
+    <string name="find_replace_keywords">traži, zamjena, pretraži, regex, regularni izraz, sed, find, replace</string>
+    <string name="find_replace_find">Pronađi</string>
+    <string name="find_replace_with">Zamijeni s</string>
+    <string name="find_replace_with_syntax">Zamijeni s (%1$s)</string>
+    <string name="find_replace_whole_word">Cijela riječ</string>
+    <string name="find_replace_multiline">^$ po retku</string>
+    <string name="find_replace_dot_all">. hvata prijelom retka</string>
+    <string name="find_replace_result">Rezultat</string>
+    <plurals name="find_replace_count">
+        <item quantity="one">Zamijenjeno %1$d podudaranje</item>
+        <item quantity="few">Zamijenjena %1$d podudaranja</item>
+        <item quantity="other">Zamijenjeno %1$d podudaranja</item>
+    </plurals>
+    <string name="find_replace_share_result">Podijeli rezultat</string>
+    <string name="find_replace_copy_result">Kopiraj rezultat</string>
+    <string name="find_replace_error_pattern">Uzorak nije valjan: %1$s. Ispred posebnih znakova stavite \\ ili isključite „Regex”.</string>
+    <string name="find_replace_error_pattern_at">Uzorak nije valjan: %1$s, blizu položaja %2$d. Ispred posebnih znakova stavite \\ ili isključite „Regex”.</string>
+    <string name="find_replace_error_replacement">Zamjenski tekst nije valjan: %1$s. Doslovni $ napišite kao %2$s, a doslovni \\ kao %3$s.</string>
+    <string name="find_replace_error_group">Zamjenski tekst nije valjan: %1$s. Upotrijebite broj grupe koja postoji u uzorku.</string>
+</resources>

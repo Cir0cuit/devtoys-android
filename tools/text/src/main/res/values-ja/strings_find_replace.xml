@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_replace_title">検索と置換</string>
+    <string name="find_replace_description">テキストや正規表現のマッチを置換</string>
+    <string name="find_replace_keywords">find, replace, search, regex, substitute, sed, 置き換え, 一括置換</string>
+    <string name="find_replace_find">検索</string>
+    <string name="find_replace_with">置換後の文字列</string>
+    <string name="find_replace_with_syntax">置換後の文字列 (%1$s)</string>
+    <string name="find_replace_whole_word">単語単位</string>
+    <string name="find_replace_multiline">^$ を行ごとに適用</string>
+    <string name="find_replace_dot_all">. が改行にもマッチ</string>
+    <string name="find_replace_result">結果</string>
+    <plurals name="find_replace_count">
+        <item quantity="other">%1$d 件のマッチを置換しました</item>
+    </plurals>
+    <string name="find_replace_share_result">結果を共有</string>
+    <string name="find_replace_copy_result">結果をコピー</string>
+    <string name="find_replace_error_pattern">無効なパターンです: %1$s。特殊文字を \\ でエスケープするか、「正規表現」をオフにしてください。</string>
+    <string name="find_replace_error_pattern_at">無効なパターンです: %1$s (位置 %2$d 付近)。特殊文字を \\ でエスケープするか、「正規表現」をオフにしてください。</string>
+    <string name="find_replace_error_replacement">置換後の文字列が無効です: %1$s。文字としての $ は %2$s、文字としての \\ は %3$s と入力してください。</string>
+    <string name="find_replace_error_group">置換後の文字列が無効です: %1$s。パターンに存在するグループ番号を使用してください。</string>
+</resources>

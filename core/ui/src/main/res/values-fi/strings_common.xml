@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Takaisin</string>
+    <string name="common_about_tool">Tietoja työkalusta</string>
+    <string name="common_favorite_add">Lisää suosikkeihin</string>
+    <string name="common_favorite_remove">Poista suosikeista</string>
+    <string name="common_cancel">Peruuta</string>
+    <string name="common_close">Sulje</string>
+    <string name="common_done">Valmis</string>
+    <string name="common_ok">OK</string>
+    <string name="common_clear">Tyhjennä</string>
+    <string name="common_copy">Kopioi</string>
+    <string name="common_paste">Liitä</string>
+    <string name="common_save">Tallenna</string>
+    <string name="common_share">Jaa</string>
+    <string name="common_open_file">Avaa tiedosto</string>
+    <string name="common_search">Hae</string>
+    <string name="common_input">Syöte</string>
+    <string name="common_output">Tuloste</string>
+    <string name="common_encode">Koodaa</string>
+    <string name="common_decode">Dekoodaa</string>
+    <string name="common_copy_named">Kopioi ”%1$s”</string>
+    <string name="common_clear_named">Tyhjennä ”%1$s”</string>
+    <string name="common_paste_named">Liitä kenttään ”%1$s”</string>
+    <string name="common_output_empty">Tulos näkyy tässä.</string>
+    <string name="common_long_text_note">Näytetään %1$,d ensimmäistä merkkiä (yhteensä %2$,d). Kopioi tai tallenna, niin saat koko tekstin.</string>
+    <string name="common_long_text_locked">%1$s, %2$s. Liian pitkä muokattavaksi tässä.</string>
+    <string name="common_long_text_beginning">%1$s, %2$s. Näytetään alku.</string>
+    <plurals name="common_characters">
+        <item quantity="one">%1$,d merkki</item>
+        <item quantity="other">%1$,d merkkiä</item>
+    </plurals>
+    <plurals name="common_lines">
+        <item quantity="one">%1$,d rivi</item>
+        <item quantity="other">%1$,d riviä</item>
+    </plurals>
+    <string name="common_copied">Kopioitu</string>
+    <string name="common_saved">Tallennettu</string>
+    <string name="common_clipboard_too_large">Liian suuri leikepöydälle</string>
+    <string name="common_share_too_large">Liian suuri jaettavaksi tekstinä. Tallenna se sen sijaan tiedostona.</string>
+    <string name="common_no_share_target">Mikään sovellus ei voi vastaanottaa jaettua tekstiä</string>
+    <string name="common_no_file_manager">Tiedostonhallintaa ei löytynyt</string>
+    <string name="common_file_open_failed">Tiedostoa ei voitu avata</string>
+    <string name="common_file_save_failed">Tiedostoa ei voitu tallentaa</string>
+    <string name="common_file_too_large">Tiedosto on suurempi kuin %1$s</string>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="uuid_title">Tạo UUID</string>
+    <string name="uuid_description">Tạo và decode UUID v1–v7</string>
+    <string name="uuid_keywords">guid, generate, v7, v5, decode, mã định danh, ngẫu nhiên, duy nhất</string>
+    <string name="uuid_version">Phiên bản</string>
+    <string name="uuid_version_v4">v4 ngẫu nhiên</string>
+    <string name="uuid_version_v7">v7 theo thời gian</string>
+    <string name="uuid_version_v1">v1 thời gian + node</string>
+    <string name="uuid_version_v5">v5 tên, SHA-1</string>
+    <string name="uuid_version_v3">v3 tên, MD5</string>
+    <string name="uuid_version_nil">Nil</string>
+    <string name="uuid_version_max">Max</string>
+    <string name="uuid_namespace">Namespace</string>
+    <string name="uuid_namespace_custom">Tùy chỉnh</string>
+    <string name="uuid_namespace_uuid">UUID của namespace</string>
+    <string name="uuid_name">Tên</string>
+    <string name="uuid_namespace_missing">Nhập UUID của namespace.</string>
+    <string name="uuid_error_namespace">Namespace tùy chỉnh không phải UUID hợp lệ. Nhập 32 chữ số hex, có hoặc không có dấu gạch nối.</string>
+    <string name="uuid_format">Định dạng</string>
+    <string name="uuid_format_plain">Không ngoặc</string>
+    <string name="uuid_format_braces">Ngoặc nhọn</string>
+    <string name="uuid_uppercase">Chữ hoa</string>
+    <string name="uuid_hyphens">Dấu gạch nối</string>
+    <string name="uuid_json_array">Mảng JSON</string>
+    <plurals name="uuid_count">
+        <item quantity="other">%1$d UUID</item>
+    </plurals>
+</resources>

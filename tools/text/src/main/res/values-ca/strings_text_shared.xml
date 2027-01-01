@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_shared_text">Text</string>
+    <string name="text_shared_regex">Regex</string>
+    <string name="text_shared_ignore_case">Ignora maj./min.</string>
+    <string name="text_shared_use_result">Usa el resultat com a entrada</string>
+    <string name="text_shared_regex_slow">La cerca de coincidències ha trigat més de 2 s. Usa un patró més específic o un text més curt.</string>
+    <string name="text_shared_regex_too_deep">El patró necessita massa memòria amb aquest text. Simplifica els grups repetits o escurça el text.</string>
+    <string name="text_shared_regex_stuck">Encara s\'estan executant patrons anteriors. Tanca l\'aplicació del tot i torna-la a obrir per usar regex.</string>
+</resources>

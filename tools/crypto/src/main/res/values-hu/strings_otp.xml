@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="otp_title">OTP-generátor</string>
+    <string name="otp_description">TOTP- és HOTP-kódok generálása, ellenőrzése</string>
+    <string name="otp_keywords">otp, totp, hotp, 2fa, mfa, otpauth, authenticator, hitelesítő, egyszeri jelszó, kétlépcsős azonosítás, kétfaktoros</string>
+    <string name="otp_secret">Titok (Base32) vagy otpauth URI</string>
+    <string name="otp_generate_secret">Titok generálása</string>
+    <string name="otp_issuer">Kibocsátó</string>
+    <string name="otp_account">Fiók</string>
+    <string name="otp_type_totp">TOTP (idő)</string>
+    <string name="otp_type_hotp">HOTP (számláló)</string>
+    <plurals name="otp_digits">
+        <item quantity="one">%1$d számjegy</item>
+        <item quantity="other">%1$d számjegy</item>
+    </plurals>
+    <string name="otp_counter">Számláló</string>
+    <string name="otp_counter_invalid">Adjon meg egy egész számot, amely legalább 0.</string>
+    <string name="otp_period">Periódus (másodperc)</string>
+    <string name="otp_period_invalid">A periódus 1 és 86400 másodperc között lehet; a szokásos érték 30.</string>
+    <string name="otp_empty">Adjon meg egy Base32-titkot, illesszen be egy otpauth URI-t, vagy generáljon titkot.</string>
+    <string name="otp_next_in">Következő kód: %1$d s múlva</string>
+    <string name="otp_code_current">Jelenlegi kód</string>
+    <string name="otp_code_previous">Előző kód</string>
+    <string name="otp_code_next">Következő kód</string>
+    <string name="otp_code_counter">Kód (számláló: %1$d)</string>
+    <string name="otp_code_counter_next">Következő kód (számláló: %1$d)</string>
+    <string name="otp_uri">otpauth URI</string>
+    <string name="otp_check">Kód ellenőrzése</string>
+    <string name="otp_check_current">Az aktuális lépésben érvényes.</string>
+    <string name="otp_check_previous">Az előző lépésben érvényes. A másik óra vagy számláló egy lépéssel le van maradva.</string>
+    <string name="otp_check_next">A következő lépésben érvényes. A másik óra vagy számláló egy lépéssel előrébb jár.</string>
+    <string name="otp_check_invalid">Egy lépésnyi eltéréssel sem érvényes. Ellenőrizze a titkot, az algoritmust, a számjegyek számát és a készülék óráját.</string>
+    <string name="otp_error_base32">Nem Base32-karakter: „%1$s”. Csak az A-Z betűk és a 2-7 számjegyek használhatók.</string>
+    <string name="otp_error_secret_short">A titok túl rövid. Legalább 2 Base32-karaktert adjon meg.</string>
+    <string name="otp_error_uri_malformed" formatted="false">Az otpauth URI hibás formátumú. A címkében a szóközt %20 formában írja.</string>
+    <string name="otp_error_uri_scheme">Az URI elején ennek kell állnia: otpauth://.</string>
+    <string name="otp_error_uri_type">Az URI típusa totp vagy hotp lehet, például otpauth://totp/...</string>
+    <string name="otp_error_uri_no_secret">Az URI-ból hiányzik a secret paraméter.</string>
+    <string name="otp_error_algorithm">Nem támogatott algoritmus: %1$s. Használható: SHA1, SHA256 vagy SHA512.</string>
+    <string name="otp_error_digits">A számjegyek száma 6, 7 vagy 8 lehet.</string>
+    <string name="otp_error_uri_period">A periódus csak pozitív számú másodperc lehet.</string>
+</resources>

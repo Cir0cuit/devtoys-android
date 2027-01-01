@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idinspect_hint">UUID、ULID、KSUID、ObjectId、Snowflake ID を認識します。</string>
+    <string name="idinspect_error_empty">検査する ID を貼り付けてください。</string>
+    <string name="idinspect_error_unknown">認識できない ID です。</string>
+    <string name="idinspect_error_unrecognized">認識できない ID です。UUID (16 進数 32 桁または Base64)、ULID (26 文字)、KSUID (27 文字)、ObjectId (16 進数 24 桁)、Snowflake (15〜19 桁) のいずれかを貼り付けてください。</string>
+    <string name="idinspect_error_snowflake_too_large">%1$s は 64 ビットの Snowflake ID としては大きすぎます。</string>
+    <string name="idinspect_type">種類</string>
+    <string name="idinspect_time_utc">時刻 (UTC)</string>
+    <string name="idinspect_time_local">現地時刻</string>
+    <string name="idinspect_unix_ms">Unix 時間 (ms)</string>
+    <string name="idinspect_version">バージョン</string>
+    <string name="idinspect_version_none">該当なし</string>
+    <string name="idinspect_variant">バリアント</string>
+    <string name="idinspect_variant_ncs">NCS (旧形式)</string>
+    <string name="idinspect_variant_microsoft">Microsoft (旧形式)</string>
+    <string name="idinspect_variant_reserved">予約済み</string>
+    <string name="idinspect_clock_sequence">クロックシーケンス</string>
+    <string name="idinspect_node">ノード</string>
+    <string name="idinspect_canonical">標準表記</string>
+    <string name="idinspect_braced_uppercase">波かっこ付き、大文字</string>
+    <string name="idinspect_as_ulid">ULID 表記</string>
+    <string name="idinspect_as_uuid">UUID 表記</string>
+    <string name="idinspect_random_process">乱数 / プロセス</string>
+    <string name="idinspect_counter">カウンター</string>
+    <string name="idinspect_randomness">乱数部分</string>
+    <string name="idinspect_payload">ペイロード</string>
+    <string name="idinspect_time_discord">Discord の時刻 (UTC)</string>
+    <string name="idinspect_time_twitter">Twitter / X の時刻 (UTC)</string>
+    <string name="idinspect_machine">マシン ID</string>
+    <string name="idinspect_machine_value">%1$d (上位 5 ビット: %2$d、下位 5 ビット: %3$d)</string>
+    <string name="idinspect_sequence">シーケンス番号</string>
+</resources>

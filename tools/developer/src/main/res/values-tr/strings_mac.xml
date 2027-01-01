@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mac_title">MAC adresi sorgulama</string>
+    <string name="mac_description">MAC adresini biçimlendirin, üreticisini bulun</string>
+    <string name="mac_keywords">biçim, format, oui, üretici, vendor, marka, eui-64, arp, address</string>
+    <string name="mac_input">MAC adresi, EUI-64 IPv6 veya yapıştırılan metin</string>
+    <string name="mac_hint">00:1A:2B:3C:4D:5E gibi 12 hex rakamı veya bir EUI-64 IPv6 adresi girin ya da arp -a veya ip neigh çıktısını yapıştırın.</string>
+    <plurals name="mac_found">
+        <item quantity="one">%1$d adres bulundu</item>
+        <item quantity="other">%1$d adres bulundu</item>
+    </plurals>
+    <plurals name="mac_found_capped">
+        <item quantity="one">%1$d adres bulundu, ilk %2$d tanesi gösteriliyor.</item>
+        <item quantity="other">%1$d adres bulundu, ilk %2$d tanesi gösteriliyor.</item>
+    </plurals>
+    <string name="mac_share_title">MAC adresleri</string>
+    <string name="mac_share_csv">CSV olarak paylaş</string>
+    <string name="mac_address">MAC adresi</string>
+    <string name="mac_vendor">Üretici</string>
+    <string name="mac_type">Tür</string>
+    <string name="mac_administration">Yönetim</string>
+    <string name="mac_administration_local">Yerel (U/L biti 1)</string>
+    <string name="mac_administration_universal">Evrensel (üretici tarafından atanmış)</string>
+    <string name="mac_format_colon">İki nokta ile ayrılmış</string>
+    <string name="mac_format_hyphen">Kısa çizgi ile ayrılmış</string>
+    <string name="mac_format_cisco">Cisco noktalı biçimi</string>
+    <string name="mac_eui64">EUI-64 arabirim kimliği</string>
+    <string name="mac_link_local">IPv6 link-local (SLAAC)</string>
+    <string name="mac_type_unicast">Unicast</string>
+    <string name="mac_type_multicast">Multicast</string>
+    <string name="mac_type_broadcast">Broadcast</string>
+    <string name="mac_type_unicast_in_list">unicast</string>
+    <string name="mac_type_multicast_in_list">multicast</string>
+    <string name="mac_type_broadcast_in_list">broadcast</string>
+    <string name="mac_vendor_broadcast">Yok: broadcast adresi</string>
+    <string name="mac_vendor_multicast">Yok: multicast adresi</string>
+    <string name="mac_vendor_local">Yok: yerel olarak yönetilen adres</string>
+    <string name="mac_vendor_loading">Aranıyor…</string>
+    <string name="mac_vendor_no_list">Üretici listesi içe aktarılmadı</string>
+    <string name="mac_vendor_unknown">İçe aktarılan listede yok</string>
+    <string name="mac_local_note">Yerel yönetim biti 1. Bu genellikle gizlilik için rastgele oluşturulmuş bir MAC adresidir (Android, iOS ve Windows Wi-Fi), bu yüzden bir üreticisi yoktur.</string>
+    <string name="mac_vendor_list">Üretici listesi</string>
+    <string name="mac_vendor_list_loading">Üretici listesi yükleniyor…</string>
+    <plurals name="mac_vendor_list_imported">
+        <item quantity="one">%1$,d üretici öneki, içe aktarma: %2$s.</item>
+        <item quantity="other">%1$,d üretici öneki, içe aktarma: %2$s.</item>
+    </plurals>
+    <string name="mac_vendor_list_none">Üretici adları, DevToys ile birlikte gelmeyen herkese açık IEEE OUI listesinden alınır. oui.txt dosyasını tarayıcınızda açmak için “İndir” düğmesine dokunun, tarayıcının indirme seçeneğiyle kaydedin, ardından burada içe aktarın. Dosya bu cihazda kalır.</string>
+    <string name="mac_replace">Değiştir</string>
+    <string name="mac_remove">Kaldır</string>
+    <string name="mac_download">İndir</string>
+    <string name="mac_import">İçe aktar</string>
+    <string name="mac_error_not_oui">Bu, IEEE\'nin oui.txt dosyasına benzemiyor. oui.txt dosyasını IEEE\'den indirip o dosyayı içe aktarın.</string>
+    <string name="mac_error_read">Dosya okunamadı.</string>
+</resources>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Назад</string>
+    <string name="common_about_tool">За този инструмент</string>
+    <string name="common_favorite_add">Добавяне към любимите</string>
+    <string name="common_favorite_remove">Премахване от любимите</string>
+    <string name="common_cancel">Отказ</string>
+    <string name="common_close">Затваряне</string>
+    <string name="common_done">Готово</string>
+    <string name="common_ok">ОК</string>
+    <string name="common_clear">Изчистване</string>
+    <string name="common_copy">Копиране</string>
+    <string name="common_paste">Поставяне</string>
+    <string name="common_save">Запазване</string>
+    <string name="common_share">Споделяне</string>
+    <string name="common_open_file">Отваряне на файл</string>
+    <string name="common_search">Търсене</string>
+    <string name="common_input">Входни данни</string>
+    <string name="common_output">Резултат</string>
+    <string name="common_encode">Кодиране</string>
+    <string name="common_decode">Декодиране</string>
+    <string name="common_copy_named">Копиране на „%1$s“</string>
+    <string name="common_clear_named">Изчистване на „%1$s“</string>
+    <string name="common_paste_named">Поставяне в „%1$s“</string>
+    <string name="common_output_empty">Резултатът се показва тук.</string>
+    <string name="common_long_text_note">Показани са първите %1$,d от %2$,d знака. Копирайте или запазете, за да получите всичко.</string>
+    <string name="common_long_text_locked">%1$s, %2$s. Текстът е твърде дълъг за редактиране тук.</string>
+    <string name="common_long_text_beginning">%1$s, %2$s. Показано е началото.</string>
+    <plurals name="common_characters">
+        <item quantity="one">%1$,d знак</item>
+        <item quantity="other">%1$,d знака</item>
+    </plurals>
+    <plurals name="common_lines">
+        <item quantity="one">%1$,d ред</item>
+        <item quantity="other">%1$,d реда</item>
+    </plurals>
+    <string name="common_copied">Копирано</string>
+    <string name="common_saved">Запазено</string>
+    <string name="common_clipboard_too_large">Твърде голямо за буферната памет</string>
+    <string name="common_share_too_large">Твърде голямо за споделяне като текст. Вместо това го запазете като файл.</string>
+    <string name="common_no_share_target">Няма приложение, което може да получи споделен текст</string>
+    <string name="common_no_file_manager">Няма намерен файлов мениджър</string>
+    <string name="common_file_open_failed">Файлът не може да се отвори</string>
+    <string name="common_file_save_failed">Файлът не може да се запази</string>
+    <string name="common_file_too_large">Файлът е по-голям от %1$s</string>
+</resources>

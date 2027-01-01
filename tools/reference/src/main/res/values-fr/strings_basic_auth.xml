@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="basic_auth_title">En-tête Basic Auth</string>
+    <string name="basic_auth_description">Créer et décoder des en-têtes HTTP Basic Auth</string>
+    <string name="basic_auth_keywords">basic, auth, authentification, authorization, en-tête, header, http, base64, identifiants, curl</string>
+    <string name="basic_auth_input">En-tête Authorization ou token</string>
+    <string name="basic_auth_username">Nom d\'utilisateur</string>
+    <string name="basic_auth_password">Mot de passe</string>
+    <string name="basic_auth_password_show">Afficher le mot de passe</string>
+    <string name="basic_auth_password_hide">Masquer le mot de passe</string>
+    <string name="basic_auth_header">En-tête</string>
+    <string name="basic_auth_value">Valeur</string>
+    <string name="basic_auth_error_user_colon">Le nom d\'utilisateur ne peut pas contenir de deux-points (:). Supprimez-le ; seul le mot de passe peut en contenir un.</string>
+    <string name="basic_auth_error_not_base64">Ce n\'est pas du Base64 valide. Collez l\'en-tête ou la valeur qui suit « Basic ».</string>
+    <string name="basic_auth_error_no_colon">Le texte décodé ne contient pas de deux-points, ce n\'est donc pas utilisateur:mot_de_passe. Vérifiez que vous avez collé une valeur Basic Auth.</string>
+</resources>

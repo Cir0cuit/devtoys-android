@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="csv_viewer_title">Преглед и конвертиране на CSV</string>
+    <string name="csv_viewer_description">CSV или JSON като таблица, с конвертиране</string>
+    <string name="csv_viewer_keywords">csv, tsv, table, viewer, html, markdown, json, sql, таблица, конвертор, колони</string>
+    <string name="csv_viewer_input">Входен CSV, TSV или JSON</string>
+    <string name="csv_viewer_delimiter">Разделител</string>
+    <string name="csv_viewer_delimiter_auto">Авто</string>
+    <string name="csv_viewer_delimiter_comma">Запетая</string>
+    <string name="csv_viewer_delimiter_semicolon">Точка и запетая</string>
+    <string name="csv_viewer_delimiter_tab">Табулация</string>
+    <string name="csv_viewer_delimiter_pipe">Черта (|)</string>
+    <string name="csv_viewer_delimiter_auto_comma">Авто: запетая</string>
+    <string name="csv_viewer_delimiter_auto_semicolon">Авто: точка и запетая</string>
+    <string name="csv_viewer_delimiter_auto_tab">Авто: табулация</string>
+    <string name="csv_viewer_delimiter_auto_pipe">Авто: черта (|)</string>
+    <string name="csv_viewer_delimiter_auto_other">Авто: %1$s</string>
+    <string name="csv_viewer_header">Заглавен ред</string>
+    <string name="csv_viewer_export_as">Експортиране като</string>
+    <string name="csv_viewer_infer_types">Разпознаване на числа, булеви стойности и null</string>
+    <string name="csv_viewer_table_name">Име на таблицата</string>
+    <string name="csv_viewer_empty_as_null">Празно = NULL</string>
+    <string name="csv_viewer_save_file">Запазване на %1$s файл</string>
+    <string name="csv_viewer_export_failed">Неуспешно експортиране в %1$s.</string>
+    <plurals name="csv_viewer_data_rows">
+        <item quantity="one">%1$,d ред с данни</item>
+        <item quantity="other">%1$,d реда с данни</item>
+    </plurals>
+    <plurals name="csv_viewer_columns">
+        <item quantity="one">%1$,d колона</item>
+        <item quantity="other">%1$,d колони</item>
+    </plurals>
+    <string name="csv_viewer_size">%1$s, %2$s.</string>
+    <string name="csv_viewer_size_json">%1$s, %2$s, прочетено като JSON.</string>
+    <string name="csv_viewer_size_first_rows">%1$s, %2$s, показани са първите %3$,d реда.</string>
+    <string name="csv_viewer_size_first_rows_json">%1$s, %2$s, показани са първите %3$,d реда, прочетено като JSON.</string>
+    <string name="csv_viewer_size_first_columns">%1$s, %2$s, показани са първите %3$d колони.</string>
+    <string name="csv_viewer_size_first_columns_json">%1$s, %2$s, показани са първите %3$d колони, прочетено като JSON.</string>
+    <string name="csv_viewer_size_first_both">%1$s, %2$s, показани са първите %3$,d реда и %4$d колони.</string>
+    <string name="csv_viewer_size_first_both_json">%1$s, %2$s, показани са първите %3$,d реда и %4$d колони, прочетено като JSON.</string>
+    <string name="csv_viewer_tap_hint">Докоснете клетка, за да я видите цялата.</string>
+    <string name="csv_viewer_empty">Въведете CSV или JSON масив от обекти, за да се покаже като таблица.</string>
+    <string name="csv_viewer_column">Колона %1$d</string>
+    <string name="csv_viewer_open_cell">Показване на цялата клетка</string>
+    <string name="csv_viewer_cell_empty">(празно)</string>
+    <string name="csv_viewer_notice_unclosed_quote">Кавичката, отворена на ред %1$d, не е затворена, затова всичко след нея е една клетка.</string>
+    <string name="csv_viewer_error_json">Входните данни не може да се прочетат като JSON. %1$s Използвайте масив от обекти или CSV текст.</string>
+    <string name="csv_viewer_error_too_many_cells">За този JSON е нужна таблица с %1$s и %2$s, което е твърде много. Възможно е всеки обект да използва различни ключове.</string>
+    <plurals name="csv_viewer_needed_rows">
+        <item quantity="one">%1$,d ред</item>
+        <item quantity="other">%1$,d реда</item>
+    </plurals>
+    <plurals name="csv_viewer_needed_columns">
+        <item quantity="one">%1$,d колона</item>
+        <item quantity="other">%1$,d колони</item>
+    </plurals>
+</resources>

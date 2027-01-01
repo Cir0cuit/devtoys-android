@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="regex_title">Probador de regex</string>
+    <string name="regex_description">Prueba, reemplaza y divide texto con una regex</string>
+    <string name="regex_keywords">expresión regular, expresiones regulares, probar, reemplazar, dividir, patrón, tester, pattern</string>
+    <string name="regex_pattern">Patrón</string>
+    <string name="regex_engine_note">Motor de regex de Java. El lookbehind y los cuantificadores posesivos difieren de JS y PCRE.</string>
+    <string name="regex_copy_as">Copiar como</string>
+    <string name="regex_sample_text">Texto de prueba</string>
+    <string name="regex_replacement">Reemplazar con ($1, ${nombre}, \\$)</string>
+    <string name="regex_flag_ignore_case">Ignorar mayúsculas</string>
+    <string name="regex_flag_multiline">Multilínea</string>
+    <string name="regex_flag_dot_all">Dotall</string>
+    <string name="regex_flag_comments">Comentarios</string>
+    <string name="regex_flag_literal">Literal</string>
+    <string name="regex_flag_unix_lines">Líneas Unix</string>
+    <string name="regex_mode_match">Buscar</string>
+    <string name="regex_mode_replace">Reemplazar</string>
+    <string name="regex_mode_split">Dividir</string>
+    <string name="regex_matches">Coincidencias</string>
+    <string name="regex_result">Resultado</string>
+    <string name="regex_parts">Partes</string>
+    <string name="regex_highlighted">Resaltado</string>
+    <string name="regex_no_matches">Sin coincidencias</string>
+    <string name="regex_match_line">Coincidencia %1$d (%2$d-%3$d): %4$s</string>
+    <string name="regex_group_line">Grupo %1$s (%2$d-%3$d): %4$s</string>
+    <string name="regex_group_line_null">Grupo %1$s: null</string>
+    <plurals name="regex_matches_truncated">
+        <item quantity="one">… (cortado tras %1$d coincidencia)</item>
+        <item quantity="many">… (cortado tras %1$d de coincidencias)</item>
+        <item quantity="other">… (cortado tras %1$d coincidencias)</item>
+    </plurals>
+    <plurals name="regex_parts_truncated">
+        <item quantity="one">… (cortado tras %1$d parte)</item>
+        <item quantity="many">… (cortado tras %1$d de partes)</item>
+        <item quantity="other">… (cortado tras %1$d partes)</item>
+    </plurals>
+    <string name="regex_error">Error: %1$s</string>
+    <string name="regex_error_group">Error: %1$s. Usa de $1 a $n para los grupos del patrón, o \\$ para un signo de dólar literal.</string>
+    <string name="regex_slow">La búsqueda sigue en curso. El patrón puede causar mucho backtracking; simplifica las repeticiones anidadas como (a+)+.</string>
+    <plurals name="regex_too_many_running">
+        <item quantity="one">%1$d patrón anterior sigue en ejecución y no se puede detener. Cierra la app en la lista de apps recientes y vuelve a abrirla.</item>
+        <item quantity="many">%1$d de patrones anteriores siguen en ejecución y no se pueden detener. Cierra la app en la lista de apps recientes y vuelve a abrirla.</item>
+        <item quantity="other">%1$d patrones anteriores siguen en ejecución y no se pueden detener. Cierra la app en la lista de apps recientes y vuelve a abrirla.</item>
+    </plurals>
+</resources>

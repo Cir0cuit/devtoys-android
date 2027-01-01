@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encrypt_title">Шифрование текста</string>
+    <string name="encrypt_description">Шифрование и расшифровка текста с помощью AES</string>
+    <string name="encrypt_keywords">aes, gcm, cbc, зашифровать, расшифровать, расшифровка, шифр, криптография, openssl, pbkdf2, пароль, encrypt, decrypt</string>
+    <string name="encrypt_encrypt">Зашифровать</string>
+    <string name="encrypt_decrypt">Расшифровать</string>
+    <string name="encrypt_plain_text">Открытый текст</string>
+    <string name="encrypt_input_encrypted">Зашифрованный текст (Base64)</string>
+    <string name="encrypt_output_encrypted">Зашифровано (Base64)</string>
+    <string name="encrypt_password">Пароль</string>
+    <string name="encrypt_raw_key">Готовый ключ</string>
+    <string name="encrypt_key">Ключ (hex или Base64)</string>
+    <string name="encrypt_key_note">Ключ AES-128, 192 или 256: 16, 24 или 32 байта</string>
+    <string name="encrypt_iterations">Итерации PBKDF2</string>
+    <string name="encrypt_iterations_invalid">Введите число итераций от 1000 до 10000000.</string>
+    <string name="encrypt_format_gcm">Ключ AES-256 из PBKDF2-HMAC-SHA256. Вывод: соль, IV, шифртекст и тег.</string>
+    <string name="encrypt_format_openssl">Формат OpenSSL: %1$s</string>
+    <string name="encrypt_not_utf8">Результат не является корректным текстом UTF-8.</string>
+    <string name="encrypt_not_utf8_password">Возможно, неверен пароль или число итераций.</string>
+    <string name="encrypt_not_utf8_key">Возможно, неверен ключ.</string>
+    <string name="encrypt_error_no_password">Введите пароль.</string>
+    <string name="encrypt_error_key">Ключ должен содержать 16, 24 или 32 байта: 32, 48 или 64 hex-цифры либо Base64.</string>
+    <string name="encrypt_error_base64">Ввод не является корректным Base64. Вставьте зашифрованный текст целиком.</string>
+    <string name="encrypt_error_short_iv">Входные данные слишком короткие, чтобы содержать IV и шифртекст.</string>
+    <string name="encrypt_error_short_salt">Входные данные слишком короткие, чтобы содержать соль, IV и тег.</string>
+    <string name="encrypt_error_no_header">Во входных данных нет заголовка OpenSSL Salted__. Может быть, текст зашифрован с помощью AES-GCM или готового ключа?</string>
+    <string name="encrypt_error_auth_password">Ошибка аутентификации: неверен пароль или число итераций либо данные были изменены.</string>
+    <string name="encrypt_error_auth_key">Ошибка аутентификации: неверен ключ либо данные были изменены.</string>
+    <string name="encrypt_error_padding_password">Не удалось расшифровать: неверен пароль или число итераций либо данные повреждены.</string>
+    <string name="encrypt_error_padding_key">Не удалось расшифровать: неверен ключ либо данные повреждены.</string>
+    <string name="encrypt_error_invalid">Некорректный ввод.</string>
+    <string name="encrypt_error_cipher">Ошибка шифра (%1$s). Проверьте ключ и входные данные.</string>
+    <string name="encrypt_error_unknown">Что-то пошло не так. Проверьте входные данные.</string>
+</resources>

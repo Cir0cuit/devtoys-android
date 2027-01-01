@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_converters">Convertidors</string>
+    <string name="category_encoders_decoders">Codificadors i descodificadors</string>
+    <string name="category_formatters">Formatadors</string>
+    <string name="category_generators">Generadors</string>
+    <string name="category_cryptography">Criptografia</string>
+    <string name="category_text">Text</string>
+    <string name="category_network_system">Xarxa i sistema</string>
+    <string name="category_graphics">Gràfics</string>
+</resources>

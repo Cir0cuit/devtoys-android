@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rot13_title">ROT13 / klassieke versleuteling</string>
+    <string name="rot13_description">ROT13, Caesar, Vigenère, XOR en meer</string>
+    <string name="rot13_keywords">cipher, geheimschrift, caesar, rot47, atbash, vigenere, xor, ctf</string>
+    <string name="rot13_cipher">Versleuteling</string>
+    <string name="rot13_cipher_caesar">Caesar / ROT-N</string>
+    <string name="rot13_cipher_rot18">ROT18 (letters + cijfers)</string>
+    <string name="rot13_cipher_atbash">Atbash</string>
+    <string name="rot13_cipher_vigenere">Vigenère</string>
+    <string name="rot13_cipher_xor">XOR (herhaalde sleutel)</string>
+    <string name="rot13_input_text">Tekst</string>
+    <string name="rot13_input_hex">Te ontsleutelen hex</string>
+    <string name="rot13_shift">Verschuiving</string>
+    <string name="rot13_show_all_shifts">Alle verschuivingen tonen</string>
+    <string name="rot13_key">Sleutel</string>
+    <string name="rot13_encrypt">Versleutelen</string>
+    <string name="rot13_decrypt">Ontsleutelen</string>
+    <string name="rot13_error_key_letters">Voer een sleutel in die letters A-Z bevat.</string>
+    <string name="rot13_error_key_empty">Voer een sleutel in voor de XOR-bewerking.</string>
+    <string name="rot13_output_encrypted_hex">Versleuteld (hex)</string>
+    <string name="rot13_output_decrypted">Ontsleuteld</string>
+    <string name="rot13_output_result">Resultaat</string>
+    <string name="rot13_all_shifts">Alle verschuivingen, meest Engels ogende eerst</string>
+    <string name="rot13_shifts_shortened">Eerste %1$,d tekens getoond. Als je een rij kopieert, wordt de hele tekst gekopieerd.</string>
+</resources>

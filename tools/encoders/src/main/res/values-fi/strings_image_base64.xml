@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="image_base64_title">Kuva ↔ Base64</string>
+    <string name="image_base64_description">Muunna kuvat Base64:ksi ja takaisin</string>
+    <string name="image_base64_keywords">kuva, image, base64, koodaa, dekoodaa, valokuva, data uri</string>
+    <string name="image_base64_mode_encode">Base64:ksi</string>
+    <string name="image_base64_mode_decode">Kuvaksi</string>
+    <string name="image_base64_pick_image">Valitse kuva</string>
+    <string name="image_base64_take_photo">Ota kuva</string>
+    <string name="image_base64_no_camera">Kamerasovellusta ei ole käytettävissä</string>
+    <string name="image_base64_add_prefix">Lisää data URI -etuliite</string>
+    <string name="image_base64_selected_image">Valittu kuva</string>
+    <string name="image_base64_save_txt">Tallenna .txt-tiedostona</string>
+    <string name="image_base64_copy_all">Kopioi kaikki</string>
+    <string name="image_base64_copy_all_unavailable">Kopioi kaikki, ei käytettävissä: liian pitkä leikepöydälle</string>
+    <string name="image_base64_clipboard_too_long">Liian pitkä Androidin leikepöydälle. Tallenna se tekstitiedostona.</string>
+    <string name="image_base64_shortened">Näytetään %1$d ensimmäistä merkkiä (yhteensä %2$,d).</string>
+    <string name="image_base64_warning_not_image">Tiedostoa ei voitu lukea kuvana, joten tulosteessa ovat sen raakatavut koodattuina.</string>
+    <string name="image_base64_error_too_large">Kuva on liian suuri avattavaksi. Kokeile pienempää.</string>
+    <string name="image_base64_error_open">Kuvaa ei voitu ladata: tiedostoa ei voitu avata. Kokeile toista tiedostoa.</string>
+    <string name="image_base64_error_load_reason">Kuvaa ei voitu ladata: %1$s. Kokeile toista tiedostoa.</string>
+    <string name="image_base64_error_load">Kuvaa ei voitu ladata. Kokeile toista tiedostoa.</string>
+    <string name="image_base64_load_txt">Avaa .txt</string>
+    <string name="image_base64_save_png">Tallenna PNG</string>
+    <string name="image_base64_decode_input">Base64 tai data URI</string>
+    <string name="image_base64_preview">Esikatselu · %1$d × %2$d</string>
+    <string name="image_base64_decoded_image">Dekoodattu kuva</string>
+    <string name="image_base64_share_chooser">Jaa kuva</string>
+    <string name="image_base64_error_share">Kuvaa ei voitu jakaa</string>
+    <string name="image_base64_error_not_image">Tämä Base64 ei ole kuva, jonka tämä laite osaa lukea. Tarkista, että se on kokonainen.</string>
+    <string name="image_base64_error_invalid">Tätä Base64-tekstiä ei voitu dekoodata. Tarkista, että se on kokonainen.</string>
+    <string name="image_base64_error_too_large_device">Kuva on liian suuri tälle laitteelle. Kokeile pienempää.</string>
+    <string name="image_base64_error_clipboard_empty">Leikepöydällä ei ole tekstiä. Kopioi ensin Base64-teksti.</string>
+    <string name="image_base64_error_clipboard">Leikepöytää ei voitu lukea. Kokeile avata .txt-tiedosto.</string>
+    <string name="image_base64_error_text_file_reason">Tekstitiedostoa ei voitu lukea: %1$s</string>
+    <string name="image_base64_error_text_file">Tekstitiedostoa ei voitu lukea.</string>
+</resources>

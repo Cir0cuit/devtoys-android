@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hash_title">Hash / suma de verificació</string>
+    <string name="hash_description">Calcula hashs MD5, SHA i CRC de text o fitxers</string>
+    <string name="hash_keywords">md5, sha, checksum, resum, integritat, fitxer, crc32, sha256sum, verificar, comprovar</string>
+    <string name="hash_mode_text">Text</string>
+    <string name="hash_mode_files">Fitxers</string>
+    <string name="hash_text_label">Text</string>
+    <string name="hash_input_encoding">Entrada</string>
+    <string name="hash_output_format">Sortida</string>
+    <string name="hash_choose_files">Tria fitxers</string>
+    <plurals name="hash_file_count">
+        <item quantity="one">%1$d fitxer</item>
+        <item quantity="many">%1$d de fitxers</item>
+        <item quantity="other">%1$d fitxers</item>
+    </plurals>
+    <string name="hash_files_read_failed">No s\'han pogut llegir els fitxers. Torna\'ls a triar.</string>
+    <string name="hash_compare_label">Compara amb una suma de verificació (opcional)</string>
+    <string name="hash_compare_paste">Enganxa la suma</string>
+    <string name="hash_compare_match">Coincideix amb %1$s</string>
+    <string name="hash_compare_no_match">No coincideix. Comprova que la suma de verificació sigui completa i que el seu algorisme estigui seleccionat.</string>
+    <string name="hash_verify_open">Verifica amb un fitxer de sumes</string>
+    <string name="hash_verify_against">Verificació amb «%1$s»</string>
+    <string name="hash_verify_stop">Atura la verificació</string>
+    <string name="hash_verify_no_lines">No s\'ha trobat cap línia amb una suma de verificació a «%1$s». Usa el format de sha256sum o el format BSD.</string>
+    <string name="hash_status_ok">Correcte</string>
+    <string name="hash_status_failed">Incorrecte</string>
+    <string name="hash_status_pending">En curs</string>
+    <string name="hash_status_missing">Falta</string>
+    <plurals name="hash_verify_rest_pending">
+        <item quantity="one">S\'està comprovant %1$,d fitxer de la llista</item>
+        <item quantity="many">S\'estan comprovant %1$,d de fitxers de la llista</item>
+        <item quantity="other">S\'estan comprovant %1$,d fitxers de la llista</item>
+    </plurals>
+    <plurals name="hash_verify_rest_missing">
+        <item quantity="one">No s\'ha triat %1$,d fitxer de la llista</item>
+        <item quantity="many">No s\'han triat %1$,d de fitxers de la llista</item>
+        <item quantity="other">No s\'han triat %1$,d fitxers de la llista</item>
+    </plurals>
+    <string name="hash_copy_all">Copia-ho tot</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unicode_inspector_title">Інспектор Unicode</string>
+    <string name="unicode_inspector_description">Аналіз кодових точок і пошук прихованих символів</string>
+    <string name="unicode_inspector_keywords">юнікод, ascii, таблиця, code point, невидимі, нульова ширина, zero width, bidi, гомогліф, нормалізація, nfc, utf-8, символ</string>
+    <string name="unicode_inspector_tab_inspect">Аналіз</string>
+    <string name="unicode_inspector_tab_normalize">Нормалізація</string>
+    <string name="unicode_inspector_tab_ascii">Таблиця ASCII</string>
+    <plurals name="unicode_inspector_code_points">
+        <item quantity="one">%1$d кодова точка</item>
+        <item quantity="few">%1$d кодові точки</item>
+        <item quantity="many">%1$d кодових точок</item>
+        <item quantity="other">%1$d кодової точки</item>
+    </plurals>
+    <plurals name="unicode_inspector_suspicious">
+        <item quantity="one">%1$d невидимий символ або символ зміни напрямку, виділено нижче.</item>
+        <item quantity="few">%1$d невидимі символи або символи зміни напрямку, виділено нижче.</item>
+        <item quantity="many">%1$d невидимих символів або символів зміни напрямку, виділено нижче.</item>
+        <item quantity="other">%1$d невидимого символу або символу зміни напрямку, виділено нижче.</item>
+    </plurals>
+    <string name="unicode_inspector_remove">Вилучити</string>
+    <string name="unicode_inspector_scripts">Писемності: %1$s</string>
+    <string name="unicode_inspector_mixed_scripts">Різні писемності в одному слові: %1$s. Схожі на вигляд літери можуть бути різними.</string>
+    <string name="unicode_inspector_unassigned">Не призначено</string>
+    <string name="unicode_inspector_unknown_category">Невідома категорія</string>
+    <string name="unicode_inspector_no_block">Без блоку</string>
+    <plurals name="unicode_inspector_form_same">
+        <item quantity="one">%1$s, %2$d кодова точка, збігається з вхідним текстом</item>
+        <item quantity="few">%1$s, %2$d кодові точки, збігається з вхідним текстом</item>
+        <item quantity="many">%1$s, %2$d кодових точок, збігається з вхідним текстом</item>
+        <item quantity="other">%1$s, %2$d кодової точки, збігається з вхідним текстом</item>
+    </plurals>
+    <plurals name="unicode_inspector_form_differs">
+        <item quantity="one">%1$s, %2$d кодова точка, відрізняється від вхідного тексту</item>
+        <item quantity="few">%1$s, %2$d кодові точки, відрізняється від вхідного тексту</item>
+        <item quantity="many">%1$s, %2$d кодових точок, відрізняється від вхідного тексту</item>
+        <item quantity="other">%1$s, %2$d кодової точки, відрізняється від вхідного тексту</item>
+    </plurals>
+    <string name="unicode_inspector_ascii_dec">Dec</string>
+    <string name="unicode_inspector_ascii_hex">Hex</string>
+    <string name="unicode_inspector_ascii_oct">Oct</string>
+    <string name="unicode_inspector_ascii_binary">Bin</string>
+    <string name="unicode_inspector_ascii_char">Символ</string>
+</resources>

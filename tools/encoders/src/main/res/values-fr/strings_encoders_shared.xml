@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encoders_input_encode">Texte à encoder</string>
+    <string name="encoders_input_decode">Texte à décoder</string>
+    <string name="encoders_output_encoded">Encodé</string>
+    <string name="encoders_output_decoded">Décodé</string>
+    <string name="encoders_decode_result">Décoder ce résultat</string>
+    <string name="encoders_encode_result">Encoder ce résultat</string>
+    <string name="encoders_error_not_converted">Impossible de convertir cette entrée.</string>
+    <string name="encoders_binary_summary">Données binaires · %1$s · %2$s</string>
+    <string name="encoders_hex_dump">Dump hexa</string>
+    <string name="encoders_hex_dump_beginning">Dump hexa (4 premiers KB)</string>
+    <string name="encoders_type_unknown">type inconnu</string>
+    <string name="encoders_type_png">image PNG</string>
+    <string name="encoders_type_jpeg">image JPEG</string>
+    <string name="encoders_type_gif">image GIF</string>
+    <string name="encoders_type_webp">image WebP</string>
+    <string name="encoders_type_pdf">document PDF</string>
+    <string name="encoders_type_zip">archive ZIP</string>
+    <string name="encoders_type_gzip">données GZip</string>
+    <string name="encoders_type_der">données DER (ASN.1)</string>
+    <string name="encoders_type_elf">binaire ELF</string>
+</resources>

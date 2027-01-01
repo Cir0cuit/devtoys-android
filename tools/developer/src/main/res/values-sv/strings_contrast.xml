@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="contrast_title">Kontrastkontroll</string>
+    <string name="contrast_description">Kontrollera WCAG-kontrasten mellan två färger</string>
+    <string name="contrast_keywords">kontrast, wcag, tillgänglighet, a11y, färg, färgblindhet, läsbarhet</string>
+    <string name="contrast_text_color">Textfärg</string>
+    <string name="contrast_background">Bakgrund</string>
+    <string name="contrast_swap">Byt plats på text- och bakgrundsfärg</string>
+    <string name="contrast_fix_aa">Uppfyll AA</string>
+    <string name="contrast_fix_aaa">Uppfyll AAA</string>
+    <string name="contrast_soften">Mjuka upp</string>
+    <string name="contrast_fix_impossible">Ingen nyans av textfärgen når %1$s här. Välj en ljusare eller mörkare bakgrund.</string>
+    <string name="contrast_sample_large">Stor text, 24 px eller 19 px fet</string>
+    <string name="contrast_sample_normal">Så här ser vanlig brödtext ut.</string>
+    <string name="contrast_check_aa_normal">AA, normal text</string>
+    <string name="contrast_check_aa_large">AA, stor text</string>
+    <string name="contrast_check_aaa_normal">AAA, normal text</string>
+    <string name="contrast_check_aaa_large">AAA, stor text</string>
+    <string name="contrast_check_ui">Gränssnittskomponenter och grafik</string>
+    <string name="contrast_check_comfort">Behaglig läsning</string>
+    <string name="contrast_needs">kräver %1$s</string>
+    <string name="contrast_comfort_limit">%1$s eller lägre</string>
+    <string name="contrast_comfort_glare">Mycket hög kontrast bländar. Tryck på ”Mjuka upp”.</string>
+    <string name="contrast_pass">Godkänt</string>
+    <string name="contrast_fail">Underkänt</string>
+    <string name="contrast_too_high">För hög</string>
+    <string name="contrast_vision_simulation">Simulering av färgseende</string>
+    <string name="contrast_vision_protanopia">Protanopi</string>
+    <string name="contrast_vision_deuteranopia">Deuteranopi</string>
+    <string name="contrast_vision_tritanopia">Tritanopi</string>
+</resources>

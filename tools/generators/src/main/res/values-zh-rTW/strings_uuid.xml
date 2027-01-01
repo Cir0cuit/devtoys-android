@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="uuid_title">UUID 產生器</string>
+    <string name="uuid_description">產生和解碼 UUID v1–v7</string>
+    <string name="uuid_keywords">uuid, guid, 產生, 唯一識別碼, 隨機, 解碼, v7, v5</string>
+    <string name="uuid_version">版本</string>
+    <string name="uuid_version_v4">v4 隨機</string>
+    <string name="uuid_version_v7">v7 依時間排序</string>
+    <string name="uuid_version_v1">v1 時間 + 節點</string>
+    <string name="uuid_version_v5">v5 名稱，SHA-1</string>
+    <string name="uuid_version_v3">v3 名稱，MD5</string>
+    <string name="uuid_version_nil">Nil</string>
+    <string name="uuid_version_max">Max</string>
+    <string name="uuid_namespace">命名空間</string>
+    <string name="uuid_namespace_custom">自訂</string>
+    <string name="uuid_namespace_uuid">命名空間 UUID</string>
+    <string name="uuid_name">名稱</string>
+    <string name="uuid_namespace_missing">請輸入命名空間 UUID。</string>
+    <string name="uuid_error_namespace">自訂命名空間不是有效的 UUID。請輸入 32 位十六進位數字，連字號可有可無。</string>
+    <string name="uuid_format">格式</string>
+    <string name="uuid_format_plain">一般</string>
+    <string name="uuid_format_braces">大括號</string>
+    <string name="uuid_uppercase">大寫</string>
+    <string name="uuid_hyphens">連字號</string>
+    <string name="uuid_json_array">JSON 陣列</string>
+    <plurals name="uuid_count">
+        <item quantity="other">%1$d 個 UUID</item>
+    </plurals>
+</resources>

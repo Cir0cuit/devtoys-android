@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="base64_title">Base64 кодер / декодер</string>
+    <string name="base64_description">Кодиране и декодиране на Base64 текст</string>
+    <string name="base64_keywords">base64, encode, decode, url-safe, mime, кодиране, декодиране</string>
+    <string name="base64_alphabet_standard">Стандартна</string>
+    <string name="base64_alphabet_url_safe">URL-safe</string>
+    <string name="base64_option_padding">Допълване с =</string>
+    <string name="base64_option_wrap">Нов ред на 76 знака</string>
+    <string name="base64_error_length">Този Base64 е с един знак по-дълъг или по-къс от нужното. Проверете дали е копиран изцяло.</string>
+    <string name="base64_error_invalid">Това не е валиден Base64. Използвайте само A-Z, a-z, 0-9, + / (или - _) и = за допълване.</string>
+</resources>

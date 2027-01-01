@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_types_title">JSON til typer</string>
+    <string name="json_types_description">Generer typede modeller fra JSON</string>
+    <string name="json_types_keywords">json, typer, types, kotlin, typescript, swift, go, java, python, csharp, dart, rust, klasse, modell</string>
+    <string name="json_types_language">Språk</string>
+    <string name="json_types_library">Bibliotek</string>
+    <string name="json_types_library_none">Ingen</string>
+    <string name="json_types_all_nullable">Alle kan være null</string>
+    <string name="json_types_mutable">Muterbare felt</string>
+    <string name="json_types_camel_case">camelCase-nøkler</string>
+    <plurals name="json_types_error_depth">
+        <item quantity="one">JSON-dataene er for dypt nøstet. Hold deg under %1$d nivå.</item>
+        <item quantity="other">JSON-dataene er for dypt nøstet. Hold deg under %1$d nivåer.</item>
+    </plurals>
+    <string name="json_types_error_stack">JSON-dataene er for dypt nøstet til å konverteres.</string>
+    <string name="json_types_error_invalid">Ikke gyldig JSON: %1$s</string>
+    <string name="json_types_error_at">linje %1$d, kolonne %2$d: %3$s.</string>
+    <string name="json_types_error_check">kontroller hakeparenteser, krøllparenteser, anførselstegn og komma.</string>
+    <string name="json_types_error_root">det øverste nivået må være et objekt eller en array.</string>
+    <string name="json_types_problem_end">uventet slutt på JSON-dataene</string>
+    <string name="json_types_problem_key">en nøkkel må være en streng</string>
+    <string name="json_types_problem_colon">forventet «:» etter en nøkkel</string>
+    <string name="json_types_problem_comma">forventet «,» eller «}»</string>
+    <string name="json_types_problem_rest">uventet tekst etter slutten på JSON-dataene</string>
+</resources>

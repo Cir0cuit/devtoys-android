@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chmod_title">Chmod-beregner</string>
+    <string name="chmod_description">Omsæt filrettigheder til chmod-værdier</string>
+    <string name="chmod_keywords">chmod, permissions, linux, octal, umask, setuid, sticky, rettigheder, filrettigheder, oktal, ejer, gruppe</string>
+    <string name="chmod_tab_permissions">Rettigheder</string>
+    <string name="chmod_input">Oktal, symbolsk eller udtryk</string>
+    <string name="chmod_error_input">Indtast oktalt, f.eks. 755 eller 4755, symbolsk, f.eks. rwxr-xr-x eller -rw-r--r--, eller et udtryk, f.eks. u+x,go-w.</string>
+    <string name="chmod_applied_to">Anvendt på %1$s (%2$s)</string>
+    <string name="chmod_read">Læs</string>
+    <string name="chmod_write">Skriv</string>
+    <string name="chmod_execute">Kør</string>
+    <string name="chmod_owner">Ejer</string>
+    <string name="chmod_group">Gruppe</string>
+    <string name="chmod_public">Andre</string>
+    <string name="chmod_checkbox">%1$s, %2$s</string>
+    <string name="chmod_checkbox_read">læse</string>
+    <string name="chmod_checkbox_write">skrive</string>
+    <string name="chmod_checkbox_execute">køre</string>
+    <string name="chmod_sticky">sticky</string>
+    <string name="chmod_result_octal">Oktal</string>
+    <string name="chmod_result_symbolic">Symbolsk</string>
+    <string name="chmod_result_file_type">Filtype</string>
+    <string name="chmod_result_command">Kommando</string>
+    <string name="chmod_type_regular">Almindelig fil</string>
+    <string name="chmod_type_directory">Mappe</string>
+    <string name="chmod_type_symlink">Symbolsk link</string>
+    <string name="chmod_type_character_device">Tegnenhed</string>
+    <string name="chmod_type_block_device">Blokenhed</string>
+    <string name="chmod_type_pipe">Navngivet pipe</string>
+    <string name="chmod_type_socket">Socket</string>
+    <string name="chmod_umask_error">Indtast umask som oktale cifre, f.eks. 022 eller 077.</string>
+    <string name="chmod_umask_new_files">Nye filer</string>
+    <string name="chmod_umask_new_directories">Nye mapper</string>
+    <string name="chmod_umask_desired">Ønskede rettigheder, f.eks. 644 eller rwxr-x---</string>
+    <string name="chmod_umask_desired_error">Indtast de ønskede rettigheder oktalt, f.eks. 644, eller symbolsk, f.eks. rw-r--r--.</string>
+    <string name="chmod_umask_for_files">umask for filer</string>
+    <string name="chmod_umask_for_directories">umask for mapper</string>
+    <string name="chmod_umask_no_execute">Ingen: Nye filer får aldrig rettighed til kørsel</string>
+</resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_title">Apparaatinformatie</string>
+    <string name="device_description">OS, scherm, ABI, geheugen en landinstelling tonen</string>
+    <string name="device_keywords">device, telefoon, toestel, android, api, sdk, scherm, dpi, abi, geheugen, landinstelling, locale, user agent, build</string>
+    <string name="device_copy_markdown">Markdown kopiëren</string>
+    <string name="device_section_device">Apparaat</string>
+    <string name="device_section_screen">Scherm</string>
+    <string name="device_section_memory">Geheugen</string>
+    <string name="device_section_locale">Landinstelling en tijd</string>
+    <string name="device_manufacturer">Fabrikant</string>
+    <string name="device_model">Model</string>
+    <string name="device_brand">Merk</string>
+    <string name="device_codename">Codenaam</string>
+    <string name="device_product">Product</string>
+    <string name="device_hardware">Hardware</string>
+    <string name="device_soc">SoC</string>
+    <string name="device_abis">Ondersteunde ABI\'s</string>
+    <string name="device_android_version">Android-versie</string>
+    <string name="device_api_level">API-level</string>
+    <string name="device_security_patch">Beveiligingsupdate</string>
+    <string name="device_build">Buildnummer</string>
+    <string name="device_fingerprint">Vingerafdruk van de build</string>
+    <string name="device_kernel">Kernel</string>
+    <string name="device_unknown">Onbekend</string>
+    <string name="device_resolution">Resolutie</string>
+    <string name="device_app_window">App-venster</string>
+    <string name="device_density">Pixeldichtheid</string>
+    <string name="device_refresh_rate">Verversingssnelheid</string>
+    <string name="device_font_scale">Tekstschaal</string>
+    <string name="device_refresh_rate_value">%1$s Hz (max. %2$s Hz)</string>
+    <string name="device_ram_total">Totaal RAM</string>
+    <string name="device_ram_available">Beschikbaar RAM</string>
+    <string name="device_heap_limit">Heaplimiet voor deze app</string>
+    <string name="device_locale">Landinstelling</string>
+    <string name="device_languages">Voorkeurstalen</string>
+    <string name="device_time_zone">Tijdzone</string>
+    <string name="device_user_agent">User agent</string>
+    <string name="device_loading">Laden…</string>
+    <string name="device_not_available">Niet beschikbaar</string>
+</resources>

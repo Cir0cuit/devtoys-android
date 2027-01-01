@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_picker_title">Színkonverter</string>
+    <string name="color_picker_description">Színek átalakítása: HEX, RGB, HSL és HSV</string>
+    <string name="color_picker_keywords">color, hex, rgb, hsl, hsv, oklch, lab, cmyk, eyedropper, szín, átalakítás, színválasztó, pipetta</string>
+    <string name="color_picker_from_image">Képből</string>
+    <string name="color_picker_dominant_colors">Domináns színek</string>
+    <string name="color_picker_use_swatch">Szín használata: %1$s %2$s</string>
+    <string name="color_picker_format_name">Név</string>
+</resources>

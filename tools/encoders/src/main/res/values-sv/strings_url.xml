@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="url_title">URL-kodare och -avkodare</string>
+    <string name="url_description">Procentkoda, avkoda och tolka URL:er</string>
+    <string name="url_keywords">url, koda, avkoda, tolka, query, utm, procent, länk, webbadress</string>
+    <string name="url_mode_parse">Tolka</string>
+    <string name="url_mode_component">Komponent</string>
+    <string name="url_mode_full">Hel URL</string>
+    <string name="url_mode_form">Formulär</string>
+    <string name="url_decode_repeatedly">Avkoda flera gånger</string>
+    <string name="url_warning_lone_percent">Vissa %-tecken följs inte av två hex-siffror. De har behållits som de är.</string>
+    <string name="url_warning_invalid_utf8">Procentkoderna är inte giltig UTF-8. Ogiltiga byte visas som �.</string>
+    <string name="url_parse_input">URL att tolka</string>
+    <string name="url_part_scheme">Schema</string>
+    <string name="url_part_user_info">Användarinfo</string>
+    <string name="url_part_host">Värd</string>
+    <string name="url_part_port">Port</string>
+    <string name="url_part_path">Sökväg</string>
+    <string name="url_part_fragment">Fragment</string>
+    <string name="url_query_parameters">Frågeparametrar</string>
+    <string name="url_without_tracking">Utan spårningsparametrar</string>
+</resources>

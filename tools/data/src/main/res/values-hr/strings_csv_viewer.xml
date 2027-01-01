@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="csv_viewer_title">Preglednik i pretvornik CSV-a</string>
+    <string name="csv_viewer_description">CSV ili JSON kao tablica, uz pretvorbu</string>
+    <string name="csv_viewer_keywords">tsv, tablica, preglednik, html, markdown, json, sql, stupci, table, pretvori</string>
+    <string name="csv_viewer_input">Ulazni CSV, TSV ili JSON</string>
+    <string name="csv_viewer_delimiter">Razdjelnik</string>
+    <string name="csv_viewer_delimiter_auto">Automatski</string>
+    <string name="csv_viewer_delimiter_comma">Zarez</string>
+    <string name="csv_viewer_delimiter_semicolon">Točka-zarez</string>
+    <string name="csv_viewer_delimiter_tab">Tabulator</string>
+    <string name="csv_viewer_delimiter_pipe">Okomita crta</string>
+    <string name="csv_viewer_delimiter_auto_comma">Automatski: zarez</string>
+    <string name="csv_viewer_delimiter_auto_semicolon">Automatski: točka-zarez</string>
+    <string name="csv_viewer_delimiter_auto_tab">Automatski: tabulator</string>
+    <string name="csv_viewer_delimiter_auto_pipe">Automatski: okomita crta</string>
+    <string name="csv_viewer_delimiter_auto_other">Automatski: %1$s</string>
+    <string name="csv_viewer_header">Zaglavlje</string>
+    <string name="csv_viewer_export_as">Izvezi kao</string>
+    <string name="csv_viewer_infer_types">Prepoznaj brojeve, booleove vrijednosti i null</string>
+    <string name="csv_viewer_table_name">Naziv tablice</string>
+    <string name="csv_viewer_empty_as_null">Prazno je NULL</string>
+    <string name="csv_viewer_save_file">Spremi %1$s datoteku</string>
+    <string name="csv_viewer_export_failed">Izrada %1$s izvoza nije uspjela.</string>
+    <plurals name="csv_viewer_data_rows">
+        <item quantity="one">%1$,d redak podataka</item>
+        <item quantity="few">%1$,d retka podataka</item>
+        <item quantity="other">%1$,d redaka podataka</item>
+    </plurals>
+    <plurals name="csv_viewer_columns">
+        <item quantity="one">%1$,d stupac</item>
+        <item quantity="few">%1$,d stupca</item>
+        <item quantity="other">%1$,d stupaca</item>
+    </plurals>
+    <string name="csv_viewer_size">%1$s, %2$s.</string>
+    <string name="csv_viewer_size_json">%1$s, %2$s, pročitano kao JSON.</string>
+    <string name="csv_viewer_size_first_rows">%1$s, %2$s, prikazano prvih %3$,d redaka.</string>
+    <string name="csv_viewer_size_first_rows_json">%1$s, %2$s, prikazano prvih %3$,d redaka, pročitano kao JSON.</string>
+    <string name="csv_viewer_size_first_columns">%1$s, %2$s, prikazano prvih %3$d stupaca.</string>
+    <string name="csv_viewer_size_first_columns_json">%1$s, %2$s, prikazano prvih %3$d stupaca, pročitano kao JSON.</string>
+    <string name="csv_viewer_size_first_both">%1$s, %2$s, prikazano prvih %3$,d redaka i %4$d stupaca.</string>
+    <string name="csv_viewer_size_first_both_json">%1$s, %2$s, prikazano prvih %3$,d redaka i %4$d stupaca, pročitano kao JSON.</string>
+    <string name="csv_viewer_tap_hint">Dodirnite ćeliju da biste vidjeli cijeli sadržaj.</string>
+    <string name="csv_viewer_empty">Unesite CSV ili JSON niz objekata da biste ga vidjeli kao tablicu.</string>
+    <string name="csv_viewer_column">Stupac %1$d</string>
+    <string name="csv_viewer_open_cell">Prikaži cijelu ćeliju</string>
+    <string name="csv_viewer_cell_empty">(prazno)</string>
+    <string name="csv_viewer_notice_unclosed_quote">Navodnik otvoren u retku %1$d nije zatvoren, pa je sve iza njega jedna ćelija.</string>
+    <string name="csv_viewer_error_json">Unos nije moguće pročitati kao JSON. %1$s Upotrijebite niz objekata ili CSV tekst.</string>
+    <string name="csv_viewer_error_too_many_cells">Za ovaj JSON potrebna je tablica od %1$s i %2$s, što je preveliko. Možda svaki objekt ima druge ključeve.</string>
+    <plurals name="csv_viewer_needed_rows">
+        <item quantity="one">%1$,d retka</item>
+        <item quantity="few">%1$,d retka</item>
+        <item quantity="other">%1$,d redaka</item>
+    </plurals>
+    <plurals name="csv_viewer_needed_columns">
+        <item quantity="one">%1$,d stupca</item>
+        <item quantity="few">%1$,d stupca</item>
+        <item quantity="other">%1$,d stupaca</item>
+    </plurals>
+</resources>

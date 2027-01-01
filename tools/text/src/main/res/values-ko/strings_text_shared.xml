@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_shared_text">텍스트</string>
+    <string name="text_shared_regex">정규식</string>
+    <string name="text_shared_ignore_case">대소문자 무시</string>
+    <string name="text_shared_use_result">결과를 입력으로 사용</string>
+    <string name="text_shared_regex_slow">일치 항목을 찾는 데 2초가 넘게 걸렸습니다. 더 구체적인 패턴이나 더 짧은 텍스트를 사용하세요.</string>
+    <string name="text_shared_regex_too_deep">이 텍스트에 패턴을 적용하려면 메모리가 너무 많이 필요합니다. 반복되는 그룹을 단순하게 바꾸거나 텍스트를 줄이세요.</string>
+    <string name="text_shared_regex_stuck">이전 패턴이 아직 실행 중입니다. 정규식을 사용하려면 앱을 완전히 종료한 후 다시 여세요.</string>
+</resources>

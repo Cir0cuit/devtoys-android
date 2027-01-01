@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_picker_title">Konwerter kolorów</string>
+    <string name="color_picker_description">Konwersja kolorów: HEX, RGB, HSL, HSV</string>
+    <string name="color_picker_keywords">kolor, barwa, hex, rgb, hsl, hsv, oklch, lab, cmyk, pipeta, próbnik, color</string>
+    <string name="color_picker_from_image">Z obrazu</string>
+    <string name="color_picker_dominant_colors">Dominujące kolory</string>
+    <string name="color_picker_use_swatch">Użyj koloru: %1$s, %2$s</string>
+    <string name="color_picker_format_name">Nazwa</string>
+</resources>

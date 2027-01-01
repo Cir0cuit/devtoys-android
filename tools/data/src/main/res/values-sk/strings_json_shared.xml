@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_save_as">Uložiť ako</string>
+    <string name="json_use_result">Použiť výsledok ako vstup</string>
+    <string name="json_indentation">Odsadenie</string>
+    <string name="json_indent_tab">Tabulátor</string>
+    <string name="json_sort_keys">Zoradiť kľúče</string>
+    <string name="json_tree_copy_value">Kopírovať hodnotu</string>
+    <string name="json_tree_copy_path">Kopírovať cestu</string>
+    <string name="json_tree_collapse">Zbaliť</string>
+    <string name="json_tree_expand">Rozbaliť</string>
+    <string name="json_tree_show_more">Zobraziť ďalšie (%1$d)</string>
+    <string name="json_tree_hint">Klepnutím hodnotu rozbalíte alebo skopírujete. Pridržaním skopírujete jej cestu.</string>
+    <string name="json_error_position">Riadok %1$d, stĺpec %2$d: %3$s.</string>
+    <string name="json_reason_malformed">chybne zapísaný JSON</string>
+    <string name="json_reason_invalid">neplatný JSON</string>
+    <string name="json_reason_trailing">neočakávaný obsah za hodnotou JSON</string>
+    <string name="json_reason_end_of_input">koniec vstupu</string>
+    <string name="json_reason_expected_name">očakáva sa názov kľúča</string>
+    <string name="json_reason_expected_colon">očakáva sa \':\'</string>
+    <string name="json_reason_expected_value">očakáva sa hodnota</string>
+    <string name="json_reason_unexpected_value">neočakávaná hodnota</string>
+    <string name="json_reason_unterminated_array">neukončené pole</string>
+    <string name="json_reason_unterminated_object">neukončený objekt</string>
+    <string name="json_reason_unterminated_string">neukončený reťazec</string>
+    <string name="json_reason_unterminated_comment">neukončený komentár</string>
+    <string name="json_reason_unterminated_escape">neukončená escape sekvencia</string>
+    <string name="json_reason_invalid_escape">neplatná escape sekvencia</string>
+    <string name="json_reason_bad_unicode_escape">chybne zapísaná escape sekvencia Unicode %1$s</string>
+    <string name="json_reason_escaped_apostrophe">v prísnom režime sa znak \"\'\" nesmie escapovať</string>
+    <string name="json_reason_escaped_newline">v prísnom režime sa znak nového riadka nedá escapovať</string>
+    <string name="json_reason_control_characters">v prísnom režime nie sú povolené neescapované riadiace znaky (\\u0000-\\u001F)</string>
+    <string name="json_reason_invalid_yaml">neplatný YAML</string>
+    <string name="json_error_invalid">Neplatný JSON.</string>
+    <string name="json_error_invalid_yaml">Neplatný YAML</string>
+    <string name="json_error_yaml_too_large">Dokument je po rozvinutí kotiev príliš veľký.</string>
+    <string name="json_notice_duplicate_key">Duplicitný kľúč „%1$s“ na riadku %2$d. Zachová sa iba posledná hodnota.</string>
+    <string name="json_notice_foreign_numbers">Hodnoty bez úvodzoviek, ktoré nie sú číslami JSON, napríklad 0xFF, .5 alebo NaN, sa zmenili na reťazce.</string>
+</resources>

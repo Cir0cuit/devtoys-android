@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="x509_title">Dekodér certifikátů X.509</string>
+    <string name="x509_description">Prozkoumání certifikátů PEM, DER a PKCS#7</string>
+    <string name="x509_keywords">x509, certifikát, pem, der, crt, cer, p7b, ssl, tls, pin, vydavatel, platnost, otisk</string>
+    <string name="x509_input">Certifikát v PEM nebo Base64</string>
+    <string name="x509_empty">Vložte certifikát nebo otevřete soubor .pem, .crt, .cer nebo .p7b a zobrazí se jeho pole.</string>
+    <string name="x509_error_input">Certifikát se nepodařilo přečíst. Vložte celý blok PEM nebo jeho obsah v Base64.</string>
+    <string name="x509_error_file">Z tohoto souboru se nepodařilo přečíst certifikát. Vyberte soubor .pem, .crt, .cer nebo .p7b.</string>
+    <plurals name="x509_unreadable">
+        <item quantity="one">%1$d blok s certifikátem se nepodařilo přečíst a není zobrazen.</item>
+        <item quantity="few">%1$d bloky s certifikáty se nepodařilo přečíst a nejsou zobrazeny.</item>
+        <item quantity="many">%1$d bloku s certifikáty se nepodařilo přečíst a není zobrazeno.</item>
+        <item quantity="other">%1$d bloků s certifikáty se nepodařilo přečíst a není zobrazeno.</item>
+    </plurals>
+    <string name="x509_certificate">Certifikát</string>
+    <string name="x509_certificate_of">Certifikát %1$d z %2$d</string>
+    <string name="x509_copy_fields">Kopírovat všechna pole</string>
+    <string name="x509_share_fields">Sdílet pole</string>
+    <string name="x509_more_actions">Další akce</string>
+    <string name="x509_copy_base64">Kopírovat obsah v Base64</string>
+    <string name="x509_save_pem">Uložit jako PEM</string>
+    <string name="x509_save_der">Uložit jako DER (.crt)</string>
+    <string name="x509_show_more">Zobrazit další (zbývá: %1$d)</string>
+    <string name="x509_field_subject">Subjekt</string>
+    <string name="x509_field_san">Alternativní názvy subjektu</string>
+    <string name="x509_field_issuer">Vydavatel</string>
+    <string name="x509_field_status">Stav</string>
+    <string name="x509_field_valid_from">Platnost od</string>
+    <string name="x509_field_valid_to">Platnost do</string>
+    <string name="x509_field_public_key">Veřejný klíč</string>
+    <string name="x509_field_key_usage">Použití klíče</string>
+    <string name="x509_field_extended_key_usage">Rozšířené použití klíče</string>
+    <string name="x509_field_basic_constraints">Základní omezení</string>
+    <string name="x509_field_serial">Sériové číslo</string>
+    <string name="x509_field_signature_algorithm">Algoritmus podpisu</string>
+    <string name="x509_field_version">Verze</string>
+    <string name="x509_field_sha256">Otisk SHA-256</string>
+    <string name="x509_field_sha1">Otisk SHA-1</string>
+    <string name="x509_field_pin">Pin veřejného klíče (SHA-256)</string>
+    <string name="x509_field_subject_key_id">Identifikátor klíče subjektu</string>
+    <string name="x509_field_authority_key_id">Identifikátor klíče autority</string>
+    <string name="x509_copied_field">%1$s: %2$s</string>
+    <string name="x509_status_expired">Platnost vypršela</string>
+    <string name="x509_status_not_yet">Zatím neplatný</string>
+    <plurals name="x509_status_valid">
+        <item quantity="one">Platný, platnost končí za %1$d den</item>
+        <item quantity="few">Platný, platnost končí za %1$d dny</item>
+        <item quantity="many">Platný, platnost končí za %1$d dne</item>
+        <item quantity="other">Platný, platnost končí za %1$d dní</item>
+    </plurals>
+    <plurals name="x509_key_bits">
+        <item quantity="one">%1$s %2$d bit</item>
+        <item quantity="few">%1$s %2$d bity</item>
+        <item quantity="many">%1$s %2$d bitu</item>
+        <item quantity="other">%1$s %2$d bitů</item>
+    </plurals>
+    <string name="x509_san_binary">(binární)</string>
+    <string name="x509_not_ca">Není CA</string>
+    <string name="x509_ca_unlimited">CA, délka cesty bez omezení</string>
+    <string name="x509_ca_path_length">CA, délka cesty %1$d</string>
+</resources>

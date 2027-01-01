@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_shared_text">Текст</string>
+    <string name="text_shared_regex">Regex</string>
+    <string name="text_shared_ignore_case">Без урахування регістру</string>
+    <string name="text_shared_use_result">Використати результат як вхідні дані</string>
+    <string name="text_shared_regex_slow">Пошук збігів тривав понад 2 с. Використайте точніший шаблон або коротший текст.</string>
+    <string name="text_shared_regex_too_deep">Для цього тексту шаблон потребує забагато пам\'яті. Спростіть групи з повторенням або скоротіть текст.</string>
+    <string name="text_shared_regex_stuck">Попередні шаблони ще виконуються. Повністю закрийте застосунок і відкрийте його знову, щоб користуватися regex.</string>
+</resources>

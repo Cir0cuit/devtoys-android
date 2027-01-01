@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="timestamp_title">Tidsstämpelkonverterare</string>
+    <string name="timestamp_description">Konvertera tidsstämplar och räkna med datum</string>
+    <string name="timestamp_keywords">tid, tidsstämpel, timestamp, datum, unix, epoch, epok, iso, tidszon, excel, filetime, ldap, webkit, cocoa, gps, varaktighet, skillnad, kalkylator</string>
+    <string name="timestamp_mode_convert">Konvertera</string>
+    <string name="timestamp_mode_calculate">Beräkna</string>
+    <string name="timestamp_input">Tidsstämplar eller datum, en per rad</string>
+    <string name="timestamp_read_as">Tolka indata som</string>
+    <string name="timestamp_auto_detect">Automatiskt</string>
+    <string name="timestamp_now">Nu</string>
+    <string name="timestamp_a_is_now">A = nu</string>
+    <string name="timestamp_date_a">Datum A</string>
+    <string name="timestamp_date_b">Datum B</string>
+    <string name="timestamp_a_plus_duration">A + varaktighet</string>
+    <string name="timestamp_duration_input">Varaktighet, t.ex. PT90M eller -P1DT2H</string>
+    <string name="timestamp_quick_plus_hours">+%1$d h</string>
+    <string name="timestamp_quick_plus_days">+%1$d d</string>
+    <string name="timestamp_quick_minus_days">-%1$d d</string>
+    <string name="timestamp_duration">Varaktighet</string>
+    <string name="timestamp_result">Resultat</string>
+    <string name="timestamp_epoch_unix_seconds">Unix-sekunder</string>
+    <string name="timestamp_epoch_unix_milliseconds">Unix-millisekunder</string>
+    <string name="timestamp_epoch_unix_microseconds">Unix-mikrosekunder</string>
+    <string name="timestamp_epoch_unix_nanoseconds">Unix-nanosekunder</string>
+    <string name="timestamp_epoch_dotnet">.NET-ticks</string>
+    <string name="timestamp_epoch_gps">GPS (18 skottsekunder)</string>
+    <string name="timestamp_epoch_excel_1900">Excel-serienummer, 1900</string>
+    <string name="timestamp_epoch_excel_1904">Excel-serienummer, 1904</string>
+    <string name="timestamp_epoch_dos">FAT/DOS, packat</string>
+    <string name="timestamp_kind_iso_local">ISO 8601 utan förskjutning, lokal tid i %1$s</string>
+    <string name="timestamp_kind_date">Datum, dygnets början i %1$s</string>
+    <string name="timestamp_read_as_kind">Tolkat som: %1$s</string>
+    <string name="timestamp_row_local">Lokal tid, %1$s</string>
+    <string name="timestamp_row_day_and_week">Dag och ISO-vecka</string>
+    <string name="timestamp_row_relative">Relativ tid</string>
+    <string name="timestamp_row_duration">Varaktighet (ISO 8601)</string>
+    <string name="timestamp_row_calendar_difference">Skillnad i kalendertid</string>
+    <string name="timestamp_row_total_seconds">Totalt antal sekunder</string>
+    <string name="timestamp_row_total_hours">Totalt antal timmar</string>
+    <string name="timestamp_row_total_days">Totalt antal dagar</string>
+    <string name="timestamp_row_business_days">Vardagar (mån–fre)</string>
+    <string name="timestamp_out_of_range">Utanför intervallet</string>
+    <plurals name="timestamp_first_values">
+        <item quantity="one">Visar de första %1$d av %2$d värde.</item>
+        <item quantity="other">Visar de första %1$d av %2$d värden.</item>
+    </plurals>
+    <string name="timestamp_diff_years">%1$d år</string>
+    <string name="timestamp_diff_months">%1$d mån</string>
+    <string name="timestamp_diff_days">%1$d d</string>
+    <string name="timestamp_diff_hours">%1$d h</string>
+    <string name="timestamp_diff_minutes">%1$d min</string>
+    <string name="timestamp_diff_seconds">%1$d s</string>
+    <string name="timestamp_relative_now">nu</string>
+    <plurals name="timestamp_in_years">
+        <item quantity="one">om %1$d år</item>
+        <item quantity="other">om %1$d år</item>
+    </plurals>
+    <plurals name="timestamp_years_ago">
+        <item quantity="one">för %1$d år sedan</item>
+        <item quantity="other">för %1$d år sedan</item>
+    </plurals>
+    <plurals name="timestamp_in_months">
+        <item quantity="one">om %1$d månad</item>
+        <item quantity="other">om %1$d månader</item>
+    </plurals>
+    <plurals name="timestamp_months_ago">
+        <item quantity="one">för %1$d månad sedan</item>
+        <item quantity="other">för %1$d månader sedan</item>
+    </plurals>
+    <plurals name="timestamp_in_weeks">
+        <item quantity="one">om %1$d vecka</item>
+        <item quantity="other">om %1$d veckor</item>
+    </plurals>
+    <plurals name="timestamp_weeks_ago">
+        <item quantity="one">för %1$d vecka sedan</item>
+        <item quantity="other">för %1$d veckor sedan</item>
+    </plurals>
+    <plurals name="timestamp_in_days">
+        <item quantity="one">om %1$d dag</item>
+        <item quantity="other">om %1$d dagar</item>
+    </plurals>
+    <plurals name="timestamp_days_ago">
+        <item quantity="one">för %1$d dag sedan</item>
+        <item quantity="other">för %1$d dagar sedan</item>
+    </plurals>
+    <plurals name="timestamp_in_hours">
+        <item quantity="one">om %1$d timme</item>
+        <item quantity="other">om %1$d timmar</item>
+    </plurals>
+    <plurals name="timestamp_hours_ago">
+        <item quantity="one">för %1$d timme sedan</item>
+        <item quantity="other">för %1$d timmar sedan</item>
+    </plurals>
+    <plurals name="timestamp_in_minutes">
+        <item quantity="one">om %1$d minut</item>
+        <item quantity="other">om %1$d minuter</item>
+    </plurals>
+    <plurals name="timestamp_minutes_ago">
+        <item quantity="one">för %1$d minut sedan</item>
+        <item quantity="other">för %1$d minuter sedan</item>
+    </plurals>
+    <plurals name="timestamp_in_seconds">
+        <item quantity="one">om %1$d sekund</item>
+        <item quantity="other">om %1$d sekunder</item>
+    </plurals>
+    <plurals name="timestamp_seconds_ago">
+        <item quantity="one">för %1$d sekund sedan</item>
+        <item quantity="other">för %1$d sekunder sedan</item>
+    </plurals>
+    <string name="timestamp_enter_both_dates">Ange datum A och datum B.</string>
+    <string name="timestamp_enter_date_a">Ange datum A.</string>
+    <string name="timestamp_enter_date_b">Ange datum B.</string>
+    <string name="timestamp_error_unreadable">Det här går inte att tolka. Ange en Unix-tidsstämpel som 1792186953 eller ett datum som 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_epoch">Det här går inte att tolka som ”%1$s”. Ange ett tal.</string>
+    <string name="timestamp_error_epoch_or_hex">Det här går inte att tolka som ”%1$s”. Ange ett tal eller ett hex-värde med 0x.</string>
+    <string name="timestamp_error_date_a">Datum A går inte att tolka. Ange en Unix-tidsstämpel eller ett datum som 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_date_b">Datum B går inte att tolka. Ange en Unix-tidsstämpel eller ett datum som 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_duration">Varaktigheten går inte att tolka. Använd ISO 8601, t.ex. PT90M, P1DT2H eller -P1W.</string>
+    <string name="timestamp_error_result_range">Resultatet ligger utanför intervallet. Använd en kortare varaktighet.</string>
+    <string name="timestamp_zone_title">Tidszon</string>
+    <string name="timestamp_zone_search">Sök stad eller region</string>
+    <string name="timestamp_zone_no_match">Ingen tidszon matchar ”%1$s”. Prova ett stadsnamn som Tokyo.</string>
+    <string name="timestamp_zone_selected">Vald</string>
+</resources>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_stats_title">Statystyki tekstu</string>
+    <string name="text_stats_description">Liczba znaków, słów, linii i bajtów</string>
+    <string name="text_stats_keywords">licznik, policz, analiza, długość, słowa, wyrazy, znaki, bajty, grafemy, linie, count</string>
+    <string name="text_stats_chars">Znaki (jednostki UTF-16)</string>
+    <string name="text_stats_code_points">Punkty kodowe</string>
+    <string name="text_stats_graphemes">Grafemy (widoczne znaki)</string>
+    <string name="text_stats_words">Słowa</string>
+    <string name="text_stats_sentences">Zdania</string>
+    <string name="text_stats_lines">Linie</string>
+    <plurals name="text_stats_lines_value">
+        <item quantity="one">%1$d (%2$d niepusta)</item>
+        <item quantity="few">%1$d (%2$d niepuste)</item>
+        <item quantity="many">%1$d (%2$d niepustych)</item>
+        <item quantity="other">%1$d (%2$d niepustej)</item>
+    </plurals>
+    <string name="text_stats_longest_line">Najdłuższa linia</string>
+    <plurals name="text_stats_longest_line_value">
+        <item quantity="one">%1$d znak</item>
+        <item quantity="few">%1$d znaki</item>
+        <item quantity="many">%1$d znaków</item>
+        <item quantity="other">%1$d znaku</item>
+    </plurals>
+    <string name="text_stats_line_endings">Końce linii</string>
+    <string name="text_stats_line_endings_none">Brak</string>
+    <string name="text_stats_line_endings_mixed">Mieszane (%1$s)</string>
+    <string name="text_stats_bytes">Bajty</string>
+    <string name="text_stats_latin1_not_encodable">Nie da się zapisać w Latin-1</string>
+    <string name="text_stats_reading_time">Czas czytania</string>
+    <string name="text_stats_under_one_minute">poniżej 1 min</string>
+    <plurals name="text_stats_minutes">
+        <item quantity="one">%1$d min</item>
+        <item quantity="few">%1$d min</item>
+        <item quantity="many">%1$d min</item>
+        <item quantity="other">%1$d min</item>
+    </plurals>
+    <string name="text_stats_top_words">Najczęstsze słowa</string>
+</resources>

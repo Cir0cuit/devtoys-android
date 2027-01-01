@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_save_as">Simpan sebagai</string>
+    <string name="json_use_result">Gunakan hasil sebagai input</string>
+    <string name="json_indentation">Indentasi</string>
+    <string name="json_indent_tab">Tab</string>
+    <string name="json_sort_keys">Urutkan key</string>
+    <string name="json_tree_copy_value">Salin nilai</string>
+    <string name="json_tree_copy_path">Salin path</string>
+    <string name="json_tree_collapse">Ciutkan</string>
+    <string name="json_tree_expand">Luaskan</string>
+    <string name="json_tree_show_more">Tampilkan %1$d lagi</string>
+    <string name="json_tree_hint">Ketuk untuk meluaskan atau menyalin nilai. Tekan lama untuk menyalin path-nya.</string>
+    <string name="json_error_position">Baris %1$d, kolom %2$d: %3$s.</string>
+    <string name="json_reason_malformed">format JSON salah</string>
+    <string name="json_reason_invalid">JSON tidak valid</string>
+    <string name="json_reason_trailing">ada konten tak terduga setelah nilai JSON</string>
+    <string name="json_reason_end_of_input">input berakhir di sini</string>
+    <string name="json_reason_expected_name">seharusnya ada key</string>
+    <string name="json_reason_expected_colon">seharusnya ada \':\'</string>
+    <string name="json_reason_expected_value">seharusnya ada nilai</string>
+    <string name="json_reason_unexpected_value">nilai tak terduga</string>
+    <string name="json_reason_unterminated_array">array tidak ditutup</string>
+    <string name="json_reason_unterminated_object">objek tidak ditutup</string>
+    <string name="json_reason_unterminated_string">string tidak ditutup</string>
+    <string name="json_reason_unterminated_comment">komentar tidak ditutup</string>
+    <string name="json_reason_unterminated_escape">urutan escape tidak lengkap</string>
+    <string name="json_reason_invalid_escape">urutan escape tidak valid</string>
+    <string name="json_reason_bad_unicode_escape">format escape Unicode %1$s salah</string>
+    <string name="json_reason_escaped_apostrophe">karakter \"\'\" tidak boleh di-escape dalam mode ketat</string>
+    <string name="json_reason_escaped_newline">karakter baris baru tidak boleh di-escape dalam mode ketat</string>
+    <string name="json_reason_control_characters">karakter kontrol (\\u0000-\\u001F) tanpa escape tidak diizinkan dalam mode ketat</string>
+    <string name="json_reason_invalid_yaml">YAML tidak valid</string>
+    <string name="json_error_invalid">JSON tidak valid.</string>
+    <string name="json_error_invalid_yaml">YAML tidak valid</string>
+    <string name="json_error_yaml_too_large">Dokumen menjadi terlalu besar setelah anchor-nya diekspansi.</string>
+    <string name="json_notice_duplicate_key">Key duplikat “%1$s” di baris %2$d. Hanya nilai terakhir yang dipertahankan.</string>
+    <string name="json_notice_foreign_numbers">Nilai tanpa tanda kutip yang bukan bilangan JSON, seperti 0xFF, .5, atau NaN, diubah menjadi string.</string>
+</resources>

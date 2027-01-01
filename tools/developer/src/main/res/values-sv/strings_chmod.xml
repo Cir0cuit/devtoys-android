@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chmod_title">Chmod-kalkylator</string>
+    <string name="chmod_description">Gör om filrättigheter till chmod-värden</string>
+    <string name="chmod_keywords">chmod, rättigheter, behörigheter, filrättigheter, linux, oktal, umask, setuid, sticky</string>
+    <string name="chmod_tab_permissions">Rättigheter</string>
+    <string name="chmod_input">Oktalt, symboliskt eller uttryck</string>
+    <string name="chmod_error_input">Ange oktalt som 755 eller 4755, symboliskt som rwxr-xr-x eller -rw-r--r--, eller ett uttryck som u+x,go-w.</string>
+    <string name="chmod_applied_to">Tillämpat på %1$s (%2$s)</string>
+    <string name="chmod_read">Läs</string>
+    <string name="chmod_write">Skriv</string>
+    <string name="chmod_execute">Kör</string>
+    <string name="chmod_owner">Ägare</string>
+    <string name="chmod_group">Grupp</string>
+    <string name="chmod_public">Övriga</string>
+    <string name="chmod_checkbox">%1$s, %2$s</string>
+    <string name="chmod_checkbox_read">läs</string>
+    <string name="chmod_checkbox_write">skriv</string>
+    <string name="chmod_checkbox_execute">kör</string>
+    <string name="chmod_sticky">sticky</string>
+    <string name="chmod_result_octal">Oktalt</string>
+    <string name="chmod_result_symbolic">Symboliskt</string>
+    <string name="chmod_result_file_type">Filtyp</string>
+    <string name="chmod_result_command">Kommando</string>
+    <string name="chmod_type_regular">Vanlig fil</string>
+    <string name="chmod_type_directory">Katalog</string>
+    <string name="chmod_type_symlink">Symbolisk länk</string>
+    <string name="chmod_type_character_device">Teckenenhet</string>
+    <string name="chmod_type_block_device">Blockenhet</string>
+    <string name="chmod_type_pipe">Namngivet rör (pipe)</string>
+    <string name="chmod_type_socket">Socket</string>
+    <string name="chmod_umask_error">Ange umask med oktala siffror, t.ex. 022 eller 077.</string>
+    <string name="chmod_umask_new_files">Nya filer</string>
+    <string name="chmod_umask_new_directories">Nya kataloger</string>
+    <string name="chmod_umask_desired">Önskade rättigheter, t.ex. 644 eller rwxr-x---</string>
+    <string name="chmod_umask_desired_error">Ange önskade rättigheter oktalt som 644 eller symboliskt som rw-r--r--.</string>
+    <string name="chmod_umask_for_files">umask för filer</string>
+    <string name="chmod_umask_for_directories">umask för kataloger</string>
+    <string name="chmod_umask_no_execute">Ingen: nya filer får aldrig körrättighet</string>
+</resources>

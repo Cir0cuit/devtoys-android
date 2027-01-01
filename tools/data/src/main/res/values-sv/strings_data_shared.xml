@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="data_json_input">JSON-indata</string>
+    <plurals name="data_indent_spaces">
+        <item quantity="one">%1$d mellanslag</item>
+        <item quantity="other">%1$d mellanslag</item>
+    </plurals>
+    <string name="data_minify">Minifiera</string>
+    <string name="data_error_parse">Det gick inte att tolka indata. %1$s</string>
+    <string name="data_error_position">Rad %1$d, kolumn %2$d: %3$s</string>
+    <string name="data_error_too_deep">Dokumentet är för djupt nästlat.</string>
+    <string name="data_error_out_of_memory">Resultatet är för stort för enhetens minne.</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_diff_title">テキスト比較</string>
+    <string name="text_diff_description">2 つのテキストを行ごとに比較</string>
+    <string name="text_diff_keywords">diff, compare, patch, unified, 差分, 違い, パッチ</string>
+    <string name="text_diff_old_text">変更前</string>
+    <string name="text_diff_new_text">変更後</string>
+    <string name="text_diff_differences">差分</string>
+    <string name="text_diff_open_old">ファイルを変更前のテキストとして開く</string>
+    <string name="text_diff_open_new">ファイルを変更後のテキストとして開く</string>
+    <string name="text_diff_swap">変更前と変更後のテキストを入れ替え</string>
+    <string name="text_diff_copy_differences">差分をコピー</string>
+    <string name="text_diff_share_patch">パッチを共有</string>
+    <string name="text_diff_save_patch">パッチを保存</string>
+    <string name="text_diff_mode_words">単語</string>
+    <string name="text_diff_mode_chars">文字</string>
+    <string name="text_diff_mode_patch">パッチ</string>
+    <string name="text_diff_trim_lines">行の前後の空白を無視</string>
+    <string name="text_diff_ignore_spaces">スペースを無視</string>
+    <string name="text_diff_ignore_blank_lines">空行を無視</string>
+    <string name="text_diff_summary">%1$s、%2$s</string>
+    <plurals name="text_diff_summary_lines">
+        <item quantity="other">+%1$d −%2$d 行</item>
+    </plurals>
+    <plurals name="text_diff_summary_changes">
+        <item quantity="other">変更 %1$d 件</item>
+    </plurals>
+    <string name="text_diff_computing">計算中…</string>
+    <string name="text_diff_empty">比較するテキストを入力してください。</string>
+    <string name="text_diff_identical">2 つのテキストは同じです。</string>
+    <string name="text_diff_only_line_endings">すべての行が一致しています。改行コードだけが異なります。</string>
+    <string name="text_diff_none_with_options">現在の無視オプションでは差分はありません。</string>
+    <string name="text_diff_too_many_differences">テキストの異なる箇所が多すぎて比較できません。より短い範囲で比較してください。</string>
+    <string name="text_diff_too_large">テキストが大きすぎて比較できません。より短い範囲で比較してください。</string>
+    <string name="text_diff_binary_file">バイナリファイルのようです。代わりにテキストファイルを開いてください。</string>
+</resources>

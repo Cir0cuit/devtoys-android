@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="semver_title">SemVer-vertailu</string>
+    <string name="semver_description">Vertaa ja lajittele versioita, testaa välejä</string>
+    <string name="semver_keywords">semver, versio, vertaa, lajittele, väli, range, npm, cargo, caret, tilde, riippuvuus</string>
+    <string name="semver_mode_compare">Vertaa</string>
+    <string name="semver_mode_sort">Lajittele</string>
+    <string name="semver_mode_range">Väli</string>
+    <string name="semver_version_a">Versio A</string>
+    <string name="semver_version_b">Versio B</string>
+    <string name="semver_error_a">Versio A ei ole SemVer-muodossa. Käytä muotoa MAJOR.MINOR.PATCH, esim. 1.2.3 tai 1.2.3-rc.1.</string>
+    <string name="semver_error_b">Versio B ei ole SemVer-muodossa. Käytä muotoa MAJOR.MINOR.PATCH, esim. 1.2.3 tai 1.2.3-rc.1.</string>
+    <string name="semver_result">Tulos</string>
+    <string name="semver_decided_by">Peruste</string>
+    <string name="semver_why_major">Major: %1$s</string>
+    <string name="semver_why_minor">Minor: %1$s</string>
+    <string name="semver_why_patch">Patch: %1$s</string>
+    <string name="semver_why_pre_release">Esiversio on järjestyksessä ennen julkaisuversiotaan</string>
+    <string name="semver_why_longer">Pidempi esiversio on suurempi, kun yhteiset tunnisteet ovat samat</string>
+    <string name="semver_why_identifier">Esiversion tunniste %1$d: %2$s</string>
+    <string name="semver_why_identifier_mixed">Esiversion tunniste %1$d: %2$s (numerot ennen tekstiä)</string>
+    <string name="semver_why_build">Sama järjestys, build-metatietoja ei huomioida</string>
+    <string name="semver_why_identical">Identtiset</string>
+    <string name="semver_list">Versiot, yksi riviä kohti</string>
+    <string name="semver_ascending">Nouseva</string>
+    <string name="semver_descending">Laskeva</string>
+    <string name="semver_sorted">Lajiteltu</string>
+    <plurals name="semver_skipped">
+        <item quantity="one">Ohitettiin %1$d rivi, joka ei ole SemVer-muodossa: %2$s</item>
+        <item quantity="other">Ohitettiin %1$d riviä, jotka eivät ole SemVer-muodossa: %2$s</item>
+    </plurals>
+    <string name="semver_range">Väli, esim. ^1.2.3 || &gt;=2.0 &lt;3</string>
+    <string name="semver_requirement">Vaatimus, esim. &gt;=1.2, &lt;1.5</string>
+    <string name="semver_range_means">Väli tarkoittaa</string>
+    <string name="semver_highest">Suurin sopiva</string>
+    <string name="semver_none">Ei mitään</string>
+    <plurals name="semver_shown">
+        <item quantity="one">Näytetään %1$d ensimmäistä versiota (yhteensä %2$d). Suurin sopiva on valittu kaikista.</item>
+        <item quantity="other">Näytetään %1$d ensimmäistä versiota (yhteensä %2$d). Suurin sopiva on valittu kaikista.</item>
+    </plurals>
+    <string name="semver_satisfies">Kuuluu väliin</string>
+    <string name="semver_fails">Ei täytä ehtoa %1$s</string>
+    <string name="semver_fails_range">Ei kuulu väliin</string>
+    <string name="semver_fails_pre_release">Esiversio jätetty pois: välissä ei mainita version %1$s esiversiota</string>
+    <string name="semver_invalid">Ei SemVer-muodossa. Käytä muotoa MAJOR.MINOR.PATCH.</string>
+    <string name="semver_error_version">Tekstiä ”%1$s” ei voi tulkita versioksi.</string>
+    <string name="semver_error_number">Luku %1$s on liian suuri.</string>
+    <string name="semver_error_range">Väliä ei voi tulkita.</string>
+    <string name="semver_range_forms">Käytä muotoa ^1.2.3, ~1.2, 1.x tai &gt;=1.0 &lt;2.0.</string>
+</resources>

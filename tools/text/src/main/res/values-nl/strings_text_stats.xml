@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_stats_title">Tekststatistieken</string>
+    <string name="text_stats_description">Tekens, woorden, regels en bytes tellen</string>
+    <string name="text_stats_keywords">tellen, count, teller, analyse, lengte, woorden, tekens, bytes, grafemen, regels, leestijd</string>
+    <string name="text_stats_chars">Tekens (UTF-16-eenheden)</string>
+    <string name="text_stats_code_points">Codepunten</string>
+    <string name="text_stats_graphemes">Grafemen (zichtbare tekens)</string>
+    <string name="text_stats_words">Woorden</string>
+    <string name="text_stats_sentences">Zinnen</string>
+    <string name="text_stats_lines">Regels</string>
+    <plurals name="text_stats_lines_value">
+        <item quantity="one">%1$d (%2$d niet leeg)</item>
+        <item quantity="other">%1$d (%2$d niet leeg)</item>
+    </plurals>
+    <string name="text_stats_longest_line">Langste regel</string>
+    <plurals name="text_stats_longest_line_value">
+        <item quantity="one">%1$d teken</item>
+        <item quantity="other">%1$d tekens</item>
+    </plurals>
+    <string name="text_stats_line_endings">Regeleinden</string>
+    <string name="text_stats_line_endings_none">Geen</string>
+    <string name="text_stats_line_endings_mixed">Gemengd (%1$s)</string>
+    <string name="text_stats_bytes">Bytes</string>
+    <string name="text_stats_latin1_not_encodable">Niet te coderen in Latin-1</string>
+    <string name="text_stats_reading_time">Leestijd</string>
+    <string name="text_stats_under_one_minute">minder dan 1 min</string>
+    <plurals name="text_stats_minutes">
+        <item quantity="one">%1$d min</item>
+        <item quantity="other">%1$d min</item>
+    </plurals>
+    <string name="text_stats_top_words">Meest gebruikte woorden</string>
+</resources>

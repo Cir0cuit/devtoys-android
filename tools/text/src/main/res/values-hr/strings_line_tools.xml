@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="line_tools_title">Alati za retke</string>
+    <string name="line_tools_description">Sortiranje, filtar, duplikati, spajanje redaka</string>
+    <string name="line_tools_keywords">redak, linija, sortiraj, ukloni duplikate, broji, grep, filtriraj, spoji, razdvoji, crlf, uniq, promiješaj</string>
+    <string name="line_tools_operation">Radnja</string>
+    <string name="line_tools_op_sort">Sortiraj A–Z</string>
+    <string name="line_tools_op_sort_desc">Sortiraj Z–A</string>
+    <string name="line_tools_op_natural">Sortiraj prirodno</string>
+    <string name="line_tools_op_sort_ignore_case">Sortiraj, zanemari veličinu slova</string>
+    <string name="line_tools_op_sort_length">Sortiraj po duljini</string>
+    <string name="line_tools_op_reverse">Obrni redoslijed</string>
+    <string name="line_tools_op_shuffle">Promiješaj</string>
+    <string name="line_tools_op_dedupe">Ukloni duplikate</string>
+    <string name="line_tools_op_dedupe_ignore_case">Ukloni duplikate, zanemari veličinu slova</string>
+    <string name="line_tools_op_duplicates">Zadrži samo duplikate</string>
+    <string name="line_tools_op_count_each">Prebroji pojavljivanja</string>
+    <string name="line_tools_op_filter">Filtriraj retke (grep)</string>
+    <string name="line_tools_op_join">Spoji retke u popis</string>
+    <string name="line_tools_op_split">Razdvoji u retke</string>
+    <string name="line_tools_op_remove_blank">Ukloni prazne retke</string>
+    <string name="line_tools_op_trim">Ukloni bjeline s početka i kraja redaka</string>
+    <string name="line_tools_op_trim_end">Ukloni bjeline s kraja redaka</string>
+    <string name="line_tools_op_number">Numeriraj retke</string>
+    <string name="line_tools_op_unnumber">Ukloni brojeve redaka</string>
+    <string name="line_tools_op_tabs_to_spaces">Pretvori tabulatore u razmake</string>
+    <string name="line_tools_op_spaces_to_tabs">Pretvori početne razmake u tabulatore</string>
+    <string name="line_tools_op_to_lf">Pretvori završetke redaka u LF</string>
+    <string name="line_tools_op_to_crlf">Pretvori završetke redaka u CRLF</string>
+    <string name="line_tools_op_remove_bom">Ukloni BOM</string>
+    <string name="line_tools_pattern_regex">Regularni izraz</string>
+    <string name="line_tools_pattern_text">Traženi tekst</string>
+    <string name="line_tools_invert">Obrni uvjet</string>
+    <string name="line_tools_shuffle_again">Promiješaj ponovno</string>
+    <string name="line_tools_separator">Razdjelnik</string>
+    <string name="line_tools_wrap">Zagrade</string>
+    <string name="line_tools_wrap_none">Ništa</string>
+    <string name="line_tools_quote">Navodnici</string>
+    <string name="line_tools_quote_none">Ništa</string>
+    <string name="line_tools_quote_single">\'a\' (\' postaje \'\')</string>
+    <string name="line_tools_quote_double">\"a\" (\" postaje \\\")</string>
+    <string name="line_tools_delimiter">Razdjelnik</string>
+    <string name="line_tools_delimiter_hint">Ostavite prazno za razdvajanje po bjelinama</string>
+    <string name="line_tools_tab_width">Širina tabulatora</string>
+    <string name="line_tools_output_title">Izlaz, %1$s</string>
+    <string name="line_tools_output_title_ending">Izlaz, %1$s, %2$s</string>
+    <plurals name="line_tools_lines">
+        <item quantity="one">%1$d redak</item>
+        <item quantity="few">%1$d retka</item>
+        <item quantity="other">%1$d redaka</item>
+    </plurals>
+    <plurals name="line_tools_lines_of">
+        <item quantity="one">%1$d od %2$d retka</item>
+        <item quantity="few">%1$d od %2$d retka</item>
+        <item quantity="other">%1$d od %2$d redaka</item>
+    </plurals>
+    <string name="line_tools_mixed_endings">miješani završeci redaka</string>
+    <string name="line_tools_ending_and_bom">%1$s, BOM</string>
+    <string name="line_tools_error_regex">Regex nije valjan: %1$s. Ispred posebnih znakova kao što su ( [ . * stavite \\.</string>
+    <string name="line_tools_error_unclosed_class">nedostaje ] na kraju klase znakova</string>
+    <string name="line_tools_error_too_large">Rezultat je prevelik za memoriju ovog uređaja.</string>
+</resources>

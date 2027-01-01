@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hex_title">Hex-encoder / -decoder</string>
+    <string name="hex_description">Tekst omzetten in hex-bytes en terug</string>
+    <string name="hex_keywords">hexadecimaal, encode, decode, coderen, hexdump, bytes, c-array</string>
+    <string name="hex_format">Indeling</string>
+    <string name="hex_format_plain">Aaneengesloten</string>
+    <string name="hex_format_spaced">Met spaties</string>
+    <string name="hex_format_colons">Met dubbele punten</string>
+    <string name="hex_format_escaped">\\x-escapes</string>
+    <string name="hex_format_list">0x-lijst</string>
+    <string name="hex_format_c_array">C-array</string>
+    <string name="hex_format_kotlin">Kotlin-bytes</string>
+    <string name="hex_format_python">Python-bytes</string>
+    <string name="hex_format_dump">Hexdump</string>
+    <string name="hex_uppercase">Hoofdletters</string>
+    <string name="hex_error_not_hex">De invoer bevat tekens die geen hex-cijfers zijn (0-9, a-f).</string>
+    <string name="hex_error_odd_length">Hex moet een even aantal cijfers hebben. Zet er een 0 voor of verwijder een cijfer.</string>
+    <string name="hex_error_byte_value">“%1$s” is geen bytewaarde.</string>
+    <string name="hex_error_dump_repeated">In deze dump zijn herhaalde regels weggelaten (*). Maak de dump opnieuw met hexdump -Cv.</string>
+    <string name="hex_error_dump_line">Deze regel hoort niet bij een hexdump: %1$s</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_palette_title">Generador de paletas de colores</string>
+    <string name="color_palette_description">Crea combinaciones de colores a partir de uno</string>
+    <string name="color_palette_keywords">color, paleta, palette, hex, rgb, esquema, combinación, tailwind, tonos, matices, imagen</string>
+    <string name="color_palette_pick_image">Paleta desde imagen</string>
+    <string name="color_palette_hint">Toca una muestra para copiarla. Mantenla presionada para usarla como color base.</string>
+    <string name="color_palette_use_as_base">Usar %1$s como color base</string>
+    <string name="color_palette_from_image">De la imagen</string>
+    <string name="color_palette_complementary">Complementarios</string>
+    <string name="color_palette_analogous">Análogos</string>
+    <string name="color_palette_triadic">Triádicos</string>
+    <string name="color_palette_monochromatic">Monocromáticos</string>
+    <string name="color_palette_tints_and_shades">Tonos claros y oscuros</string>
+    <string name="color_palette_export_as">Exportar como</string>
+    <string name="color_palette_share_scale">Compartir escala</string>
+    <string name="color_palette_scale">Escala</string>
+    <string name="color_palette_export_css">Variables CSS</string>
+    <string name="color_palette_export_tailwind">Configuración de Tailwind</string>
+    <string name="color_palette_export_json">Design tokens (JSON)</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sql_formatter_title">Pemformat SQL</string>
+    <string name="sql_formatter_description">Format atau minify query SQL</string>
+    <string name="sql_formatter_keywords">formatter, format, minify, query, kueri, database, basis data, rapikan</string>
+    <string name="sql_formatter_input">Input SQL</string>
+    <string name="sql_formatter_case_upper">Huruf besar</string>
+    <string name="sql_formatter_case_lower">Huruf kecil</string>
+    <string name="sql_formatter_case_keep">Tetap</string>
+    <string name="sql_formatter_output_minified">SQL hasil minify</string>
+    <string name="sql_formatter_output_formatted">SQL terformat</string>
+    <string name="sql_formatter_error">Tidak dapat memformat input. %1$s</string>
+    <string name="sql_formatter_not_closed">Ada string, nama dalam tanda kutip, atau komentar yang tidak ditutup, jadi semua teks sejak awalnya dibiarkan apa adanya.</string>
+</resources>

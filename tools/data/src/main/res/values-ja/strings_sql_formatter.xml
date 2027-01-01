@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sql_formatter_title">SQL 整形</string>
+    <string name="sql_formatter_description">SQL クエリを整形・ミニファイ</string>
+    <string name="sql_formatter_keywords">sql, format, minify, query, フォーマット, フォーマッター, ミニファイ, 圧縮, クエリ</string>
+    <string name="sql_formatter_input">SQL 入力</string>
+    <string name="sql_formatter_case_upper">大文字</string>
+    <string name="sql_formatter_case_lower">小文字</string>
+    <string name="sql_formatter_case_keep">変更なし</string>
+    <string name="sql_formatter_output_minified">ミニファイした SQL</string>
+    <string name="sql_formatter_output_formatted">整形した SQL</string>
+    <string name="sql_formatter_error">入力を整形できませんでした。%1$s</string>
+    <string name="sql_formatter_not_closed">文字列、引用符付きの名前、またはコメントが閉じられていないため、その開始位置以降は元のまま残しています。</string>
+</resources>

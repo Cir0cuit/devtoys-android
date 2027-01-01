@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="line_tools_title">行处理工具</string>
+    <string name="line_tools_description">排序、筛选、去重、合并或修正文本行</string>
+    <string name="line_tools_keywords">grep, crlf, uniq, 排序, 去重, 计数, 过滤, 合并, 拆分, 打乱, 换行符, 空行</string>
+    <string name="line_tools_operation">操作</string>
+    <string name="line_tools_op_sort">按 A–Z 排序</string>
+    <string name="line_tools_op_sort_desc">按 Z–A 排序</string>
+    <string name="line_tools_op_natural">自然排序</string>
+    <string name="line_tools_op_sort_ignore_case">排序（忽略大小写）</string>
+    <string name="line_tools_op_sort_length">按长度排序</string>
+    <string name="line_tools_op_reverse">反转行顺序</string>
+    <string name="line_tools_op_shuffle">打乱</string>
+    <string name="line_tools_op_dedupe">去重</string>
+    <string name="line_tools_op_dedupe_ignore_case">去重（忽略大小写）</string>
+    <string name="line_tools_op_duplicates">仅保留重复项</string>
+    <string name="line_tools_op_count_each">统计出现次数</string>
+    <string name="line_tools_op_filter">筛选行 (grep)</string>
+    <string name="line_tools_op_join">将各行合并为列表</string>
+    <string name="line_tools_op_split">拆分为多行</string>
+    <string name="line_tools_op_remove_blank">删除空行</string>
+    <string name="line_tools_op_trim">去除每行首尾空格</string>
+    <string name="line_tools_op_trim_end">去除行尾空白字符</string>
+    <string name="line_tools_op_number">添加行号</string>
+    <string name="line_tools_op_unnumber">删除行号</string>
+    <string name="line_tools_op_tabs_to_spaces">制表符转空格</string>
+    <string name="line_tools_op_spaces_to_tabs">行首空格转制表符</string>
+    <string name="line_tools_op_to_lf">换行符转为 LF</string>
+    <string name="line_tools_op_to_crlf">换行符转为 CRLF</string>
+    <string name="line_tools_op_remove_bom">删除 BOM</string>
+    <string name="line_tools_pattern_regex">正则表达式</string>
+    <string name="line_tools_pattern_text">要查找的文本</string>
+    <string name="line_tools_invert">反向匹配</string>
+    <string name="line_tools_shuffle_again">重新打乱</string>
+    <string name="line_tools_separator">分隔符</string>
+    <string name="line_tools_wrap">外层括号</string>
+    <string name="line_tools_wrap_none">无</string>
+    <string name="line_tools_quote">引号</string>
+    <string name="line_tools_quote_none">无</string>
+    <string name="line_tools_quote_single">\'a\'（内部的 \' 双写）</string>
+    <string name="line_tools_quote_double">\"a\"（内部用 \\\"）</string>
+    <string name="line_tools_delimiter">分隔符</string>
+    <string name="line_tools_delimiter_hint">留空则按空白字符拆分</string>
+    <string name="line_tools_tab_width">制表符宽度</string>
+    <string name="line_tools_output_title">输出，%1$s</string>
+    <string name="line_tools_output_title_ending">输出，%1$s，%2$s</string>
+    <plurals name="line_tools_lines">
+        <item quantity="other">%1$d 行</item>
+    </plurals>
+    <plurals name="line_tools_lines_of">
+        <item quantity="other">%1$d 行（共 %2$d 行）</item>
+    </plurals>
+    <string name="line_tools_mixed_endings">混合换行符</string>
+    <string name="line_tools_ending_and_bom">%1$s，BOM</string>
+    <string name="line_tools_error_regex">正则表达式无效：%1$s。请用 \\ 转义 ( [ . * 等特殊字符。</string>
+    <string name="line_tools_error_unclosed_class">字符类缺少右括号 ]</string>
+    <string name="line_tools_error_too_large">结果过大，设备内存不足。</string>
+</resources>

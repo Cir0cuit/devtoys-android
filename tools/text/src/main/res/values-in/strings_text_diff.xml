@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_diff_title">Pembanding teks</string>
+    <string name="text_diff_description">Bandingkan dua teks baris demi baris</string>
+    <string name="text_diff_keywords">diff, compare, perbedaan, beda, patch, unified</string>
+    <string name="text_diff_old_text">Teks lama</string>
+    <string name="text_diff_new_text">Teks baru</string>
+    <string name="text_diff_differences">Perbedaan</string>
+    <string name="text_diff_open_old">Buka file sebagai teks lama</string>
+    <string name="text_diff_open_new">Buka file sebagai teks baru</string>
+    <string name="text_diff_swap">Tukar teks lama dan baru</string>
+    <string name="text_diff_copy_differences">Salin perbedaan</string>
+    <string name="text_diff_share_patch">Bagikan patch</string>
+    <string name="text_diff_save_patch">Simpan patch</string>
+    <string name="text_diff_mode_words">Kata</string>
+    <string name="text_diff_mode_chars">Karakter</string>
+    <string name="text_diff_mode_patch">Patch</string>
+    <string name="text_diff_trim_lines">Pangkas baris</string>
+    <string name="text_diff_ignore_spaces">Abaikan spasi</string>
+    <string name="text_diff_ignore_blank_lines">Abaikan baris kosong</string>
+    <string name="text_diff_summary">%1$s, %2$s</string>
+    <plurals name="text_diff_summary_lines">
+        <item quantity="other">+%1$d −%2$d baris</item>
+    </plurals>
+    <plurals name="text_diff_summary_changes">
+        <item quantity="other">%1$d perubahan</item>
+    </plurals>
+    <string name="text_diff_computing">Menghitung…</string>
+    <string name="text_diff_empty">Masukkan teks untuk dibandingkan.</string>
+    <string name="text_diff_identical">Kedua teks identik.</string>
+    <string name="text_diff_only_line_endings">Semua baris cocok. Hanya akhir barisnya yang berbeda.</string>
+    <string name="text_diff_none_with_options">Tidak ada perbedaan dengan opsi “Abaikan” saat ini.</string>
+    <string name="text_diff_too_many_differences">Terlalu banyak perbedaan di antara kedua teks untuk dibandingkan. Bandingkan bagian yang lebih pendek.</string>
+    <string name="text_diff_too_large">Kedua teks terlalu besar untuk dibandingkan. Bandingkan bagian yang lebih pendek.</string>
+    <string name="text_diff_binary_file">Ini tampaknya file biner. Buka file teks.</string>
+</resources>

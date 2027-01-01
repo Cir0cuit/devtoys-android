@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_stats_title">Στατιστικά κειμένου</string>
+    <string name="text_stats_description">Πλήθος χαρακτήρων, λέξεων, γραμμών και byte</string>
+    <string name="text_stats_keywords">μέτρηση, count, statistics, ανάλυση, μήκος, length, λέξεις, χαρακτήρες, bytes, γραφήματα, graphemes, γραμμές</string>
+    <string name="text_stats_chars">Χαρακτήρες (μονάδες UTF-16)</string>
+    <string name="text_stats_code_points">Κωδικά σημεία</string>
+    <string name="text_stats_graphemes">Γραφήματα (ορατοί χαρακτήρες)</string>
+    <string name="text_stats_words">Λέξεις</string>
+    <string name="text_stats_sentences">Προτάσεις</string>
+    <string name="text_stats_lines">Γραμμές</string>
+    <plurals name="text_stats_lines_value">
+        <item quantity="one">%1$d (%2$d μη κενή)</item>
+        <item quantity="other">%1$d (%2$d μη κενές)</item>
+    </plurals>
+    <string name="text_stats_longest_line">Μεγαλύτερη γραμμή</string>
+    <plurals name="text_stats_longest_line_value">
+        <item quantity="one">%1$d χαρακτήρας</item>
+        <item quantity="other">%1$d χαρακτήρες</item>
+    </plurals>
+    <string name="text_stats_line_endings">Τέλη γραμμών</string>
+    <string name="text_stats_line_endings_none">Κανένα</string>
+    <string name="text_stats_line_endings_mixed">Μικτά (%1$s)</string>
+    <string name="text_stats_bytes">Byte</string>
+    <string name="text_stats_latin1_not_encodable">Δεν κωδικοποιείται σε Latin-1</string>
+    <string name="text_stats_reading_time">Χρόνος ανάγνωσης</string>
+    <string name="text_stats_under_one_minute">κάτω από 1 λεπτό</string>
+    <plurals name="text_stats_minutes">
+        <item quantity="one">%1$d λεπτό</item>
+        <item quantity="other">%1$d λεπτά</item>
+    </plurals>
+    <string name="text_stats_top_words">Συχνότερες λέξεις</string>
+</resources>

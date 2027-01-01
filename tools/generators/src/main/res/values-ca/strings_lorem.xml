@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lorem_title">Generador de Lorem Ipsum</string>
+    <string name="lorem_description">Genera text de farciment</string>
+    <string name="lorem_keywords">lorem, ipsum, text, farciment, text de mostra, placeholder, text fictici</string>
+    <string name="lorem_unit">Unitat</string>
+    <string name="lorem_unit_words">Paraules</string>
+    <string name="lorem_unit_sentences">Frases</string>
+    <string name="lorem_unit_paragraphs">Paràgrafs</string>
+    <string name="lorem_unit_characters">Caràcters</string>
+    <string name="lorem_format_plain">Text</string>
+    <string name="lorem_start_classic">Comença per «Lorem ipsum»</string>
+    <string name="lorem_regenerate">Torna a generar</string>
+    <string name="lorem_error_count">Introdueix un nombre enter de l\'1 al %1$d.</string>
+    <string name="lorem_result">Text · %1$s · %2$s</string>
+    <plurals name="lorem_words">
+        <item quantity="one">%1$,d paraula</item>
+        <item quantity="many">%1$,d de paraules</item>
+        <item quantity="other">%1$,d paraules</item>
+    </plurals>
+    <plurals name="lorem_chars">
+        <item quantity="one">%1$,d car.</item>
+        <item quantity="many">%1$,d de car.</item>
+        <item quantity="other">%1$,d car.</item>
+    </plurals>
+</resources>

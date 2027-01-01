@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_json_description">XML en JSON naar elkaar omzetten</string>
+    <string name="xml_json_keywords">xml, json, converter, omzetten, converteren, soap, rss</string>
+    <string name="xml_json_to_json">XML naar JSON</string>
+    <string name="xml_json_to_xml">JSON naar XML</string>
+    <string name="xml_json_root_element">Rootelement (optioneel)</string>
+    <string name="xml_json_root_element_hint">Leeg: de enige sleutel op het hoogste niveau</string>
+    <string name="xml_json_error_convert">Kan de JSON niet omzetten.</string>
+    <string name="xml_json_error_one_key">De JSON moet precies één sleutel op het hoogste niveau hebben als naam voor het rootelement. Voer een naam voor het rootelement in om de JSON daarin te plaatsen.</string>
+    <string name="xml_json_error_root_array">“%1$s” bevat een array en dat zou meerdere rootelementen opleveren. Voer een naam voor het rootelement in om de JSON daarin te plaatsen.</string>
+    <string name="xml_json_error_attribute_name">“%1$s” is geen geldige naam voor een XML-attribuut. Wijzig de naam van de sleutel.</string>
+    <string name="xml_json_error_element_name">“%1$s” is geen geldige naam voor een XML-element. Wijzig de naam van de sleutel, zodat die met een letter of underscore begint en geen spaties bevat.</string>
+</resources>

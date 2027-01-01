@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_json_description">Prevod medzi XML a JSON</string>
+    <string name="xml_json_keywords">xml, json, converter, prevodník, previesť, konvertor, soap, rss</string>
+    <string name="xml_json_to_json">XML na JSON</string>
+    <string name="xml_json_to_xml">JSON na XML</string>
+    <string name="xml_json_root_element">Koreňový prvok (voliteľné)</string>
+    <string name="xml_json_root_element_hint">Prázdne = jediný kľúč najvyššej úrovne</string>
+    <string name="xml_json_error_convert">JSON sa nepodarilo previesť.</string>
+    <string name="xml_json_error_one_key">JSON musí mať práve jeden kľúč najvyššej úrovne, podľa ktorého sa nazve koreňový prvok. Zadajte názov koreňového prvku, do ktorého sa JSON zabalí.</string>
+    <string name="xml_json_error_root_array">„%1$s“ obsahuje pole, z ktorého by vzniklo viac koreňových prvkov. Zadajte názov koreňového prvku, do ktorého sa zabalí.</string>
+    <string name="xml_json_error_attribute_name">„%1$s“ nie je platný názov atribútu XML. Premenujte kľúč.</string>
+    <string name="xml_json_error_element_name">„%1$s“ nie je platný názov prvku XML. Premenujte kľúč tak, aby sa začínal písmenom alebo podčiarkovníkom a neobsahoval medzery.</string>
+</resources>

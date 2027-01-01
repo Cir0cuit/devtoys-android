@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="regex_title">正規表現テスター</string>
+    <string name="regex_description">正規表現でテキストをテスト・置換・分割</string>
+    <string name="regex_keywords">regex, tester, replace, split, pattern, regexp, 置換, 分割, パターン, マッチ</string>
+    <string name="regex_pattern">パターン</string>
+    <string name="regex_engine_note">Java の正規表現エンジンを使用します。後読みと強欲な量指定子 (possessive) の動作は JS や PCRE と異なります。</string>
+    <string name="regex_copy_as">コードとしてコピー</string>
+    <string name="regex_sample_text">サンプルテキスト</string>
+    <string name="regex_replacement">置換後の文字列 ($1, ${name}, \\$)</string>
+    <string name="regex_flag_ignore_case">大文字と小文字を区別しない</string>
+    <string name="regex_flag_multiline">複数行</string>
+    <string name="regex_flag_dot_all">ドットが改行にもマッチ</string>
+    <string name="regex_flag_comments">コメント</string>
+    <string name="regex_flag_literal">リテラル</string>
+    <string name="regex_flag_unix_lines">Unix 改行</string>
+    <string name="regex_mode_match">マッチ</string>
+    <string name="regex_mode_replace">置換</string>
+    <string name="regex_mode_split">分割</string>
+    <string name="regex_matches">マッチ</string>
+    <string name="regex_result">結果</string>
+    <string name="regex_parts">分割結果</string>
+    <string name="regex_highlighted">ハイライト</string>
+    <string name="regex_no_matches">マッチなし</string>
+    <string name="regex_match_line">マッチ %1$d (%2$d-%3$d): %4$s</string>
+    <string name="regex_group_line">グループ %1$s (%2$d-%3$d): %4$s</string>
+    <string name="regex_group_line_null">グループ %1$s: null</string>
+    <plurals name="regex_matches_truncated">
+        <item quantity="other">… (%1$d 件のマッチ以降は省略)</item>
+    </plurals>
+    <plurals name="regex_parts_truncated">
+        <item quantity="other">… (%1$d 個の部分以降は省略)</item>
+    </plurals>
+    <string name="regex_error">エラー: %1$s</string>
+    <string name="regex_error_group">エラー: %1$s。パターン内のグループには $1〜$n を、ドル記号そのものには \\$ を使用してください。</string>
+    <string name="regex_slow">マッチ処理を続けています。パターンで大量のバックトラックが発生している可能性があります。(a+)+ のようなネストした繰り返しを簡潔にしてください。</string>
+    <plurals name="regex_too_many_running">
+        <item quantity="other">以前のパターン %1$d 件がまだ実行中で、停止できません。最近使ったアプリの一覧でこのアプリを閉じて、開き直してください。</item>
+    </plurals>
+</resources>

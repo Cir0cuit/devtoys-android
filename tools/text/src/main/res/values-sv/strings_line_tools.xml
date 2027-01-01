@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="line_tools_title">Radverktyg</string>
+    <string name="line_tools_description">Sortera, filtrera, slå ihop och rätta rader, ta bort dubbletter</string>
+    <string name="line_tools_keywords">rad, rader, sortera, dubbletter, dedupe, räkna, grep, filtrera, slå ihop, dela upp, crlf, uniq, blanda</string>
+    <string name="line_tools_operation">Åtgärd</string>
+    <string name="line_tools_op_sort">Sortera A–Z</string>
+    <string name="line_tools_op_sort_desc">Sortera Z–A</string>
+    <string name="line_tools_op_natural">Sortera naturligt</string>
+    <string name="line_tools_op_sort_ignore_case">Sortera, ignorera skiftläge</string>
+    <string name="line_tools_op_sort_length">Sortera efter längd</string>
+    <string name="line_tools_op_reverse">Vänd ordningen</string>
+    <string name="line_tools_op_shuffle">Blanda</string>
+    <string name="line_tools_op_dedupe">Ta bort dubbletter</string>
+    <string name="line_tools_op_dedupe_ignore_case">Ta bort dubbletter, ignorera skiftläge</string>
+    <string name="line_tools_op_duplicates">Behåll bara dubbletter</string>
+    <string name="line_tools_op_count_each">Räkna förekomster</string>
+    <string name="line_tools_op_filter">Filtrera rader (grep)</string>
+    <string name="line_tools_op_join">Slå ihop rader till en lista</string>
+    <string name="line_tools_op_split">Dela upp i rader</string>
+    <string name="line_tools_op_remove_blank">Ta bort tomma rader</string>
+    <string name="line_tools_op_trim">Trimma rader</string>
+    <string name="line_tools_op_trim_end">Ta bort avslutande blanktecken</string>
+    <string name="line_tools_op_number">Numrera rader</string>
+    <string name="line_tools_op_unnumber">Ta bort radnummer</string>
+    <string name="line_tools_op_tabs_to_spaces">Tabbar till mellanslag</string>
+    <string name="line_tools_op_spaces_to_tabs">Inledande mellanslag till tabbar</string>
+    <string name="line_tools_op_to_lf">Radslut till LF</string>
+    <string name="line_tools_op_to_crlf">Radslut till CRLF</string>
+    <string name="line_tools_op_remove_bom">Ta bort BOM</string>
+    <string name="line_tools_pattern_regex">Reguljärt uttryck</string>
+    <string name="line_tools_pattern_text">Text att söka efter</string>
+    <string name="line_tools_invert">Invertera</string>
+    <string name="line_tools_shuffle_again">Blanda igen</string>
+    <string name="line_tools_separator">Avgränsare</string>
+    <string name="line_tools_wrap">Omge med</string>
+    <string name="line_tools_wrap_none">Inget</string>
+    <string name="line_tools_quote">Citattecken</string>
+    <string name="line_tools_quote_none">Inga</string>
+    <string name="line_tools_quote_single">\'a\' (\' dubbleras i texten)</string>
+    <string name="line_tools_quote_double">\"a\" (\\\" i texten)</string>
+    <string name="line_tools_delimiter">Avgränsare</string>
+    <string name="line_tools_delimiter_hint">Lämna tomt för att dela upp vid blanktecken</string>
+    <string name="line_tools_tab_width">Tabbredd</string>
+    <string name="line_tools_output_title">Utdata, %1$s</string>
+    <string name="line_tools_output_title_ending">Utdata, %1$s, %2$s</string>
+    <plurals name="line_tools_lines">
+        <item quantity="one">%1$d rad</item>
+        <item quantity="other">%1$d rader</item>
+    </plurals>
+    <plurals name="line_tools_lines_of">
+        <item quantity="one">%1$d av %2$d rad</item>
+        <item quantity="other">%1$d av %2$d rader</item>
+    </plurals>
+    <string name="line_tools_mixed_endings">Blandade radslut</string>
+    <string name="line_tools_ending_and_bom">%1$s, BOM</string>
+    <string name="line_tools_error_regex">Ogiltig regex: %1$s. Escapa specialtecken som ( [ . * med \\.</string>
+    <string name="line_tools_error_unclosed_class">] saknas för att stänga teckenklassen</string>
+    <string name="line_tools_error_too_large">Resultatet är för stort för enhetens minne.</string>
+</resources>

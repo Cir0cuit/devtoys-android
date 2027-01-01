@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="list_compare_title">Сравняване на списъци</string>
+    <string name="list_compare_description">Редове и в двата списъка или само в единия</string>
+    <string name="list_compare_keywords">list, compare, set, intersection, union, difference, missing, lines, сечение, обединение, разлика, липсващи, множество</string>
+    <string name="list_compare_list_a">Списък A</string>
+    <string name="list_compare_list_b">Списък B</string>
+    <string name="list_compare_result">Резултат</string>
+    <string name="list_compare_list_a_header">Списък A, по един елемент на ред</string>
+    <string name="list_compare_list_b_header">Списък B, по един елемент на ред</string>
+    <string name="list_compare_trim">Без интервали в краищата</string>
+    <string name="list_compare_skip_empty">Без празни редове</string>
+    <string name="list_compare_show">Показване</string>
+    <string name="list_compare_set_both">И в двата</string>
+    <string name="list_compare_set_only_a">Само в A</string>
+    <string name="list_compare_set_only_b">Само в B</string>
+    <string name="list_compare_set_union">Поне в единия (обединение)</string>
+    <string name="list_compare_set_either_not_both">Само в единия, не и в двата</string>
+    <string name="list_compare_set_with_count">%1$s (%2$d)</string>
+    <plurals name="list_compare_items">
+        <item quantity="one">%1$d елемент</item>
+        <item quantity="other">%1$d елемента</item>
+    </plurals>
+</resources>

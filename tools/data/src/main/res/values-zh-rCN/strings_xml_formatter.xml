@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_formatter_title">XML 格式化</string>
+    <string name="xml_formatter_description">格式化、压缩 XML，用 XPath 查询</string>
+    <string name="xml_formatter_keywords">xpath, 美化, 压缩, 查询, 缩进, 解析</string>
+    <string name="xml_formatter_input">XML 输入</string>
+    <string name="xml_formatter_xpath">XPath 查询（可选）</string>
+    <string name="xml_formatter_xpath_hint">默认命名空间请用 d:</string>
+    <string name="xml_formatter_formatted">格式化后的 XML</string>
+    <string name="xml_formatter_minified">压缩后的 XML</string>
+    <string name="xml_formatter_xpath_result">结果</string>
+    <string name="xml_formatter_no_matches">无匹配项</string>
+    <plurals name="xml_formatter_matches">
+        <item quantity="other">%1$d 个匹配项</item>
+    </plurals>
+    <plurals name="xml_formatter_matches_limited">
+        <item quantity="other">%1$d 个匹配项，仅显示前 %2$d 个</item>
+    </plurals>
+    <string name="xml_formatter_error_dtd">不支持 DTD 内部子集</string>
+    <string name="xml_formatter_error_end_tag">应为 %1$s，实际为 %2$s</string>
+    <string name="xml_formatter_error_query">无法执行查询。%1$s</string>
+    <string name="xml_formatter_error_xpath">XPath 表达式无效。请检查语法，例如 %1$s。</string>
+    <string name="xml_formatter_error_xpath_reason">XPath 表达式无效。%1$s。请检查语法，例如 %2$s。</string>
+</resources>

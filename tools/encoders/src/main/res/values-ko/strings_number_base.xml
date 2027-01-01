@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="number_base_title">진법 변환기</string>
+    <string name="number_base_description">2진수, 8진수, 10진수, 16진수 간 숫자 변환</string>
+    <string name="number_base_keywords">base, converter, binary, hex, two\'s complement, signed, endian, radix, 진수 변환, 이진수, 십육진수, 2의 보수, 부호, 엔디언</string>
+    <string name="number_base_number">숫자</string>
+    <string name="number_base_input_base">입력 진법</string>
+    <string name="number_base_tab_dec">10진</string>
+    <string name="number_base_tab_hex">16진</string>
+    <string name="number_base_tab_bin">2진</string>
+    <string name="number_base_tab_oct">8진</string>
+    <string name="number_base_width">비트 너비</string>
+    <string name="number_base_width_any">제한 없음</string>
+    <string name="number_base_width_bits">%1$d비트</string>
+    <string name="number_base_other_base">다른 진법</string>
+    <string name="number_base_group_digits">자릿수 구분</string>
+    <string name="number_base_prefix">접두사</string>
+    <string name="number_base_decimal">10진수</string>
+    <string name="number_base_unsigned">부호 없음</string>
+    <string name="number_base_signed">부호 있음</string>
+    <string name="number_base_hexadecimal">16진수</string>
+    <string name="number_base_binary">2진수</string>
+    <string name="number_base_octal">8진수</string>
+    <string name="number_base_base_n">%1$d진수</string>
+    <string name="number_base_bytes_big_endian">바이트, 빅 엔디언</string>
+    <string name="number_base_bytes_little_endian">바이트, 리틀 엔디언</string>
+    <string name="number_base_error_decimal">올바른 10진수가 아닙니다. 숫자 0-9를 사용하세요.</string>
+    <string name="number_base_error_hexadecimal">올바른 16진수가 아닙니다. 0-9와 A-F를 사용하세요.</string>
+    <string name="number_base_error_binary">올바른 2진수가 아닙니다. 0과 1만 사용하세요.</string>
+    <string name="number_base_error_octal">올바른 8진수가 아닙니다. 숫자 0-7을 사용하세요.</string>
+    <plurals name="number_base_error_too_wide">
+        <item quantity="other">이 숫자는 %1$d비트에 들어가지 않습니다. 더 큰 비트 너비나 “제한 없음”을 선택하세요.</item>
+    </plurals>
+</resources>

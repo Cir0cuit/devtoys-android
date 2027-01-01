@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="string_escape_title">String escape aracı</string>
+    <string name="string_escape_description">Kod, SQL, kabuk veya CSV için string escape edin</string>
+    <string name="string_escape_keywords">unescape, kaçış karakteri, kaçış dizisi, json, java, kotlin, sql, shell, csv, regex, unicode, tırnak</string>
+    <string name="string_escape_format">Biçim</string>
+    <string name="string_escape_format_sql">SQL string\'i</string>
+    <string name="string_escape_format_csv">CSV alanı</string>
+    <string name="string_escape_format_regex">Regex (birebir metin)</string>
+    <string name="string_escape_escape">Escape et</string>
+    <string name="string_escape_unescape">Unescape et</string>
+    <string name="string_escape_escaped">Escape edilmiş</string>
+    <string name="string_escape_unescaped">Unescape edilmiş</string>
+    <string name="string_escape_error_unknown">Metin unescape edilemedi.</string>
+    <string name="string_escape_error_code_point">%1$d. konumdaki kod noktası U+10FFFF değerinden büyük. En fazla 6 hex rakamı kullanın, üst sınır 10FFFF.</string>
+    <plurals name="string_escape_error_hex_digits">
+        <item quantity="one">%1$d. konumda geçersiz kaçış dizisi: %2$d hex rakamı bekleniyordu. Ters eğik çizginin kendisi için %3$s yazın.</item>
+        <item quantity="other">%1$d. konumda geçersiz kaçış dizisi: %2$d hex rakamı bekleniyordu. Ters eğik çizginin kendisi için %3$s yazın.</item>
+    </plurals>
+    <string name="string_escape_error_lone_backslash">%1$d. konumda tek başına ters eğik çizgi var. Ters eğik çizginin kendisi için %2$s yazın.</string>
+    <string name="string_escape_error_unknown_escape">%2$d. konumda bilinmeyen kaçış dizisi: %1$s. Ters eğik çizginin kendisi için %3$s yazın.</string>
+    <string name="string_escape_error_braces">%2$d. konumda geçersiz %1$s kaçış dizisi. Süslü parantezlerin içine 1–6 hex rakamı yazın.</string>
+    <string name="string_escape_error_single_quote">%1$d. konumdaki tek tırnak kapatılmamış. Kapanış \' işaretini ekleyin.</string>
+    <string name="string_escape_error_double_quote">Çift tırnak kapatılmamış. Kapanış \" işaretini ekleyin.</string>
+    <string name="string_escape_error_csv_end">Alan tırnakla başlıyor ama tırnakla bitmiyor. Kapanış \" işaretini ekleyin.</string>
+    <string name="string_escape_error_csv_unpaired">Alanın içinde eşi olmayan bir tırnak var. Tırnaklı alanın içindeki her tırnağı iki kez yazın (\"\").</string>
+</resources>

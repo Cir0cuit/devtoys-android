@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lorem_title">Lorem Ipsum-generator</string>
+    <string name="lorem_description">Generér fyldtekst</string>
+    <string name="lorem_keywords">lorem, ipsum, text, placeholder, dummy, tekst, fyldtekst, pladsholder, blindtekst</string>
+    <string name="lorem_unit">Enhed</string>
+    <string name="lorem_unit_words">Ord</string>
+    <string name="lorem_unit_sentences">Sætninger</string>
+    <string name="lorem_unit_paragraphs">Afsnit</string>
+    <string name="lorem_unit_characters">Tegn</string>
+    <string name="lorem_format_plain">Almindelig</string>
+    <string name="lorem_start_classic">Start med “Lorem ipsum”</string>
+    <string name="lorem_regenerate">Generér igen</string>
+    <string name="lorem_error_count">Indtast et heltal fra 1 til %1$d.</string>
+    <string name="lorem_result">Tekst · %1$s · %2$s</string>
+    <plurals name="lorem_words">
+        <item quantity="one">%1$,d ord</item>
+        <item quantity="other">%1$,d ord</item>
+    </plurals>
+    <plurals name="lorem_chars">
+        <item quantity="one">%1$,d tegn</item>
+        <item quantity="other">%1$,d tegn</item>
+    </plurals>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_types_title">JSON ke tipe</string>
+    <string name="json_types_description">Buat model bertipe dari JSON</string>
+    <string name="json_types_keywords">types, kotlin, typescript, swift, go, java, python, csharp, dart, rust, class, kelas, model</string>
+    <string name="json_types_language">Bahasa</string>
+    <string name="json_types_library">Library</string>
+    <string name="json_types_library_none">Tidak ada</string>
+    <string name="json_types_all_nullable">Semua nullable</string>
+    <string name="json_types_mutable">Mutable</string>
+    <string name="json_types_camel_case">Key camelCase</string>
+    <plurals name="json_types_error_depth">
+        <item quantity="other">JSON bersarang terlalu dalam. Batasi hingga kurang dari %1$d tingkat.</item>
+    </plurals>
+    <string name="json_types_error_stack">JSON bersarang terlalu dalam untuk dikonversi.</string>
+    <string name="json_types_error_invalid">Bukan JSON yang valid: %1$s</string>
+    <string name="json_types_error_at">baris %1$d, kolom %2$d: %3$s.</string>
+    <string name="json_types_error_check">periksa kurung, tanda kutip, dan koma.</string>
+    <string name="json_types_error_root">tingkat teratas harus berupa objek atau array.</string>
+    <string name="json_types_problem_end">JSON berakhir sebelum lengkap</string>
+    <string name="json_types_problem_key">Key harus berupa string</string>
+    <string name="json_types_problem_colon">Seharusnya ada \':\' setelah key</string>
+    <string name="json_types_problem_comma">Seharusnya ada \',\' atau \'}\'</string>
+    <string name="json_types_problem_rest">Ada teks tak terduga setelah akhir JSON</string>
+</resources>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_stats_title">文本统计</string>
+    <string name="text_stats_description">统计字符数、单词数、行数和字节数</string>
+    <string name="text_stats_keywords">字数, 字数统计, 计数, 分析, 长度, 单词, 字符, 字节, 字素, 行数, 阅读时间</string>
+    <string name="text_stats_chars">字符（UTF-16 码元）</string>
+    <string name="text_stats_code_points">码位</string>
+    <string name="text_stats_graphemes">字素（可见字符）</string>
+    <string name="text_stats_words">单词</string>
+    <string name="text_stats_sentences">句子</string>
+    <string name="text_stats_lines">行</string>
+    <plurals name="text_stats_lines_value">
+        <item quantity="other">%1$d（非空行 %2$d）</item>
+    </plurals>
+    <string name="text_stats_longest_line">最长行</string>
+    <plurals name="text_stats_longest_line_value">
+        <item quantity="other">%1$d 个字符</item>
+    </plurals>
+    <string name="text_stats_line_endings">换行符</string>
+    <string name="text_stats_line_endings_none">无</string>
+    <string name="text_stats_line_endings_mixed">混合 (%1$s)</string>
+    <string name="text_stats_bytes">字节</string>
+    <string name="text_stats_latin1_not_encodable">无法用 Latin-1 编码</string>
+    <string name="text_stats_reading_time">阅读时间</string>
+    <string name="text_stats_under_one_minute">不到 1 分钟</string>
+    <plurals name="text_stats_minutes">
+        <item quantity="other">%1$d 分钟</item>
+    </plurals>
+    <string name="text_stats_top_words">高频词</string>
+</resources>

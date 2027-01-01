@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="list_compare_title">सूची तुलना</string>
+    <string name="list_compare_description">दोनों सूचियों या सिर्फ़ एक में मौजूद लाइनें ढूंढें</string>
+    <string name="list_compare_keywords">list, compare, set, intersection, union, difference, missing, lines, लिस्ट, अंतर, लाइनें, सेट</string>
+    <string name="list_compare_list_a">सूची A</string>
+    <string name="list_compare_list_b">सूची B</string>
+    <string name="list_compare_result">नतीजा</string>
+    <string name="list_compare_list_a_header">सूची A, हर लाइन में एक आइटम</string>
+    <string name="list_compare_list_b_header">सूची B, हर लाइन में एक आइटम</string>
+    <string name="list_compare_trim">स्पेस ट्रिम करें</string>
+    <string name="list_compare_skip_empty">खाली लाइनें छोड़ें</string>
+    <string name="list_compare_show">दिखाएं</string>
+    <string name="list_compare_set_both">दोनों में</string>
+    <string name="list_compare_set_only_a">सिर्फ़ A में</string>
+    <string name="list_compare_set_only_b">सिर्फ़ B में</string>
+    <string name="list_compare_set_union">A या B में (यूनियन)</string>
+    <string name="list_compare_set_either_not_both">किसी एक में, दोनों में नहीं</string>
+    <string name="list_compare_set_with_count">%1$s (%2$d)</string>
+    <plurals name="list_compare_items">
+        <item quantity="one">%1$d आइटम</item>
+        <item quantity="other">%1$d आइटम</item>
+    </plurals>
+</resources>

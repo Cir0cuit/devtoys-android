@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_converters">Конвертеры</string>
+    <string name="category_encoders_decoders">Кодеры и декодеры</string>
+    <string name="category_formatters">Форматирование</string>
+    <string name="category_generators">Генераторы</string>
+    <string name="category_cryptography">Криптография</string>
+    <string name="category_text">Текст</string>
+    <string name="category_network_system">Сеть и система</string>
+    <string name="category_graphics">Графика</string>
+</resources>

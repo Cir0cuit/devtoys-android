@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hex_title">Encoder/decoder hex</string>
+    <string name="hex_description">Converti testo in byte esadecimali e viceversa</string>
+    <string name="hex_keywords">hex, esadecimale, encode, decode, codificare, decodificare, hexdump, byte, array c</string>
+    <string name="hex_format">Formato</string>
+    <string name="hex_format_plain">Semplice</string>
+    <string name="hex_format_spaced">Con spazi</string>
+    <string name="hex_format_colons">Con due punti</string>
+    <string name="hex_format_escaped">Escape \\x</string>
+    <string name="hex_format_list">Elenco 0x</string>
+    <string name="hex_format_c_array">Array C</string>
+    <string name="hex_format_kotlin">Byte Kotlin</string>
+    <string name="hex_format_python">Byte Python</string>
+    <string name="hex_format_dump">Dump hex</string>
+    <string name="hex_uppercase">Maiuscolo</string>
+    <string name="hex_error_not_hex">L\'input contiene caratteri che non sono cifre esadecimali (0-9, a-f).</string>
+    <string name="hex_error_odd_length">L\'hex richiede un numero pari di cifre. Aggiungi uno 0 iniziale o rimuovi una cifra.</string>
+    <string name="hex_error_byte_value">“%1$s” non è il valore di un byte.</string>
+    <string name="hex_error_dump_repeated">Questo dump omette le righe ripetute (*). Ricrealo con hexdump -Cv.</string>
+    <string name="hex_error_dump_line">Questa riga non fa parte di un dump hex: %1$s</string>
+</resources>

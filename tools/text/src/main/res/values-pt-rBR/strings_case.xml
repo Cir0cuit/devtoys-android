@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="case_title">Maiúsculas e minúsculas</string>
+    <string name="case_description">Converter em maiúsculas, minúsculas, título, camel, snake ou kebab case</string>
+    <string name="case_keywords">case, caixa alta, caixa baixa, upper, lower, camel, snake, kebab, título, slug, slugify, train, dot</string>
+    <string name="case_upper">Maiúsculas</string>
+    <string name="case_lower">Minúsculas</string>
+    <string name="case_title_case">Iniciais maiúsculas</string>
+    <string name="case_sentence">Maiúscula no início da frase</string>
+    <string name="case_slug">Slug</string>
+    <string name="case_ascii_fold">Sem acentos (ASCII)</string>
+    <string name="case_swap">Caixa invertida</string>
+    <string name="case_alternating">Caixa alternada</string>
+    <string name="case_detected">Detectado: %1$s</string>
+    <string name="case_share_named">Compartilhar “%1$s”</string>
+    <string name="case_device_locale">Usar a localidade do dispositivo em texto comum</string>
+    <string name="case_hint">Toque em uma linha para copiá-la, mantenha pressionado para compartilhar.</string>
+</resources>

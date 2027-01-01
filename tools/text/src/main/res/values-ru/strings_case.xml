@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="case_title">Конвертер регистра</string>
+    <string name="case_description">Верхний и нижний регистр, title, camel, snake, kebab case</string>
+    <string name="case_keywords">case, upper, lower, прописные, строчные, заглавные, большие буквы, camel, snake, kebab, title, slug, slugify, train, dot</string>
+    <string name="case_upper">Верхний регистр</string>
+    <string name="case_lower">Нижний регистр</string>
+    <string name="case_title_case">Каждое слово с прописной</string>
+    <string name="case_sentence">Как в предложениях</string>
+    <string name="case_slug">Slug</string>
+    <string name="case_ascii_fold">Приведение к ASCII</string>
+    <string name="case_swap">Обратный регистр</string>
+    <string name="case_alternating">Чередующийся регистр</string>
+    <string name="case_detected">Обнаружено: %1$s</string>
+    <string name="case_share_named">Поделиться: %1$s</string>
+    <string name="case_device_locale">Учитывать локаль устройства для регистров обычного текста</string>
+    <string name="case_hint">Нажмите на строку, чтобы скопировать её, удерживайте, чтобы поделиться.</string>
+</resources>

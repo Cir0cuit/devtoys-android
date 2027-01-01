@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hex_title">Hex-Encoder / -Decoder</string>
+    <string name="hex_description">Text in Hex-Bytes umwandeln und zurück</string>
+    <string name="hex_keywords">hex, hexadezimal, codieren, kodieren, encode, hexdump, bytes, c array</string>
+    <string name="hex_format">Format</string>
+    <string name="hex_format_plain">Einfach</string>
+    <string name="hex_format_spaced">Mit Leerzeichen</string>
+    <string name="hex_format_colons">Mit Doppelpunkten</string>
+    <string name="hex_format_escaped">\\x-Escapes</string>
+    <string name="hex_format_list">0x-Liste</string>
+    <string name="hex_format_c_array">C-Array</string>
+    <string name="hex_format_kotlin">Kotlin-Bytes</string>
+    <string name="hex_format_python">Python-Bytes</string>
+    <string name="hex_format_dump">Hexdump</string>
+    <string name="hex_uppercase">Großbuchstaben</string>
+    <string name="hex_error_not_hex">Die Eingabe enthält Zeichen, die keine Hex-Ziffern (0-9, a-f) sind.</string>
+    <string name="hex_error_odd_length">Hex braucht eine gerade Anzahl von Ziffern. Eine 0 voranstellen oder eine Ziffer entfernen.</string>
+    <string name="hex_error_byte_value">„%1$s“ ist kein Byte-Wert.</string>
+    <string name="hex_error_dump_repeated">In diesem Hexdump sind wiederholte Zeilen ausgelassen (*). Mit hexdump -Cv neu erstellen.</string>
+    <string name="hex_error_dump_line">Diese Zeile gehört nicht zu einem Hexdump: %1$s</string>
+</resources>

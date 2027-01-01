@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="csv_viewer_title">Προβολή και μετατροπή CSV</string>
+    <string name="csv_viewer_description">Προβολή CSV ή JSON ως πίνακα και μετατροπή</string>
+    <string name="csv_viewer_keywords">tsv, πίνακας, table, viewer, html, markdown, json, sql, excel, στήλες</string>
+    <string name="csv_viewer_input">Είσοδος CSV, TSV ή JSON</string>
+    <string name="csv_viewer_delimiter">Διαχωριστικό</string>
+    <string name="csv_viewer_delimiter_auto">Αυτόματα</string>
+    <string name="csv_viewer_delimiter_comma">Κόμμα</string>
+    <string name="csv_viewer_delimiter_semicolon">Ερωτηματικό (;)</string>
+    <string name="csv_viewer_delimiter_tab">Tab</string>
+    <string name="csv_viewer_delimiter_pipe">Pipe (|)</string>
+    <string name="csv_viewer_delimiter_auto_comma">Αυτόματα: κόμμα</string>
+    <string name="csv_viewer_delimiter_auto_semicolon">Αυτόματα: ερωτηματικό (;)</string>
+    <string name="csv_viewer_delimiter_auto_tab">Αυτόματα: Tab</string>
+    <string name="csv_viewer_delimiter_auto_pipe">Αυτόματα: pipe (|)</string>
+    <string name="csv_viewer_delimiter_auto_other">Αυτόματα: %1$s</string>
+    <string name="csv_viewer_header">Κεφαλίδα</string>
+    <string name="csv_viewer_export_as">Εξαγωγή ως</string>
+    <string name="csv_viewer_infer_types">Εντοπισμός αριθμών, τιμών boolean και null</string>
+    <string name="csv_viewer_table_name">Όνομα πίνακα</string>
+    <string name="csv_viewer_empty_as_null">Κενό ως NULL</string>
+    <string name="csv_viewer_save_file">Αποθήκευση αρχείου %1$s</string>
+    <string name="csv_viewer_export_failed">Δεν ήταν δυνατή η εξαγωγή σε %1$s.</string>
+    <plurals name="csv_viewer_data_rows">
+        <item quantity="one">%1$,d γραμμή δεδομένων</item>
+        <item quantity="other">%1$,d γραμμές δεδομένων</item>
+    </plurals>
+    <plurals name="csv_viewer_columns">
+        <item quantity="one">%1$,d στήλη</item>
+        <item quantity="other">%1$,d στήλες</item>
+    </plurals>
+    <string name="csv_viewer_size">%1$s, %2$s.</string>
+    <string name="csv_viewer_size_json">%1$s, %2$s, ανάγνωση ως JSON.</string>
+    <string name="csv_viewer_size_first_rows">%1$s, %2$s, εμφανίζονται οι πρώτες %3$,d γραμμές.</string>
+    <string name="csv_viewer_size_first_rows_json">%1$s, %2$s, εμφανίζονται οι πρώτες %3$,d γραμμές, ανάγνωση ως JSON.</string>
+    <string name="csv_viewer_size_first_columns">%1$s, %2$s, εμφανίζονται οι πρώτες %3$d στήλες.</string>
+    <string name="csv_viewer_size_first_columns_json">%1$s, %2$s, εμφανίζονται οι πρώτες %3$d στήλες, ανάγνωση ως JSON.</string>
+    <string name="csv_viewer_size_first_both">%1$s, %2$s, εμφανίζονται οι πρώτες %3$,d γραμμές και %4$d στήλες.</string>
+    <string name="csv_viewer_size_first_both_json">%1$s, %2$s, εμφανίζονται οι πρώτες %3$,d γραμμές και %4$d στήλες, ανάγνωση ως JSON.</string>
+    <string name="csv_viewer_tap_hint">Πατήστε ένα κελί για να το δείτε ολόκληρο.</string>
+    <string name="csv_viewer_empty">Εισαγάγετε CSV ή έναν πίνακα JSON με αντικείμενα για να τα δείτε σε μορφή πίνακα.</string>
+    <string name="csv_viewer_column">Στήλη %1$d</string>
+    <string name="csv_viewer_open_cell">Εμφάνιση ολόκληρου του κελιού</string>
+    <string name="csv_viewer_cell_empty">(κενό)</string>
+    <string name="csv_viewer_notice_unclosed_quote">Το εισαγωγικό που ανοίγει στη γραμμή %1$d δεν κλείνει ποτέ, οπότε όλα όσα ακολουθούν αποτελούν ένα κελί.</string>
+    <string name="csv_viewer_error_json">Δεν ήταν δυνατή η ανάγνωση της εισόδου ως JSON. %1$s Χρησιμοποιήστε έναν πίνακα JSON με αντικείμενα ή κείμενο CSV.</string>
+    <string name="csv_viewer_error_too_many_cells">Αυτό το JSON χρειάζεται πίνακα με %1$s και %2$s, που είναι υπερβολικά μεγάλος. Ίσως κάθε αντικείμενο έχει διαφορετικά κλειδιά.</string>
+    <plurals name="csv_viewer_needed_rows">
+        <item quantity="one">%1$,d γραμμή</item>
+        <item quantity="other">%1$,d γραμμές</item>
+    </plurals>
+    <plurals name="csv_viewer_needed_columns">
+        <item quantity="one">%1$,d στήλη</item>
+        <item quantity="other">%1$,d στήλες</item>
+    </plurals>
+</resources>

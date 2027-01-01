@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_replace_title">Find og erstat</string>
+    <string name="find_replace_description">Erstat tekst eller regex-match</string>
+    <string name="find_replace_keywords">find, replace, search, regex, substitute, sed, søge, erstatte, udskifte</string>
+    <string name="find_replace_find">Find</string>
+    <string name="find_replace_with">Erstat med</string>
+    <string name="find_replace_with_syntax">Erstat med (%1$s)</string>
+    <string name="find_replace_whole_word">Hele ord</string>
+    <string name="find_replace_multiline">^$ pr. linje</string>
+    <string name="find_replace_dot_all">. matcher linjeskift</string>
+    <string name="find_replace_result">Resultat</string>
+    <plurals name="find_replace_count">
+        <item quantity="one">%1$d match erstattet</item>
+        <item quantity="other">%1$d match erstattet</item>
+    </plurals>
+    <string name="find_replace_share_result">Del resultat</string>
+    <string name="find_replace_copy_result">Kopiér resultat</string>
+    <string name="find_replace_error_pattern">Ugyldigt mønster: %1$s. Escape specialtegn med \\, eller slå “Regex” fra.</string>
+    <string name="find_replace_error_pattern_at">Ugyldigt mønster: %1$s nær position %2$d. Escape specialtegn med \\, eller slå “Regex” fra.</string>
+    <string name="find_replace_error_replacement">Ugyldig erstatning: %1$s. Skriv et almindeligt $ som %2$s og en almindelig \\ som %3$s.</string>
+    <string name="find_replace_error_group">Ugyldig erstatning: %1$s. Brug et gruppenummer, der findes i mønsteret.</string>
+</resources>

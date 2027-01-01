@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_formatter_title">JSON 格式化</string>
+    <string name="json_formatter_description">格式化、校验和转义 JSON</string>
+    <string name="json_formatter_keywords">stringify, 美化, 压缩, 校验, 验证, 转义, 树形, 排序, 缩进, 解析</string>
+    <string name="json_formatter_mode_format">格式化</string>
+    <string name="json_formatter_mode_escape">转义</string>
+    <string name="json_formatter_mode_unescape">反转义</string>
+    <string name="json_formatter_text_input">文本输入</string>
+    <string name="json_formatter_lenient">宽松模式</string>
+    <string name="json_formatter_tree_view">树形视图</string>
+    <string name="json_formatter_error_string">不是有效的 JSON 字符串。%1$s</string>
+    <string name="json_formatter_error_try_lenient">%1$s 请修正该处，或开启“宽松模式”以接受注释、单引号、不带引号的键和尾随逗号。</string>
+</resources>

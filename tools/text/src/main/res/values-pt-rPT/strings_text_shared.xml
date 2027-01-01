@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_shared_text">Texto</string>
+    <string name="text_shared_regex">Regex</string>
+    <string name="text_shared_ignore_case">Ignorar maiúsc.</string>
+    <string name="text_shared_use_result">Usar resultado como entrada</string>
+    <string name="text_shared_regex_slow">A procura de correspondências demorou mais de 2 s. Use um padrão mais específico ou um texto mais curto.</string>
+    <string name="text_shared_regex_too_deep">O padrão precisa de demasiada memória com este texto. Simplifique os grupos repetidos ou encurte o texto.</string>
+    <string name="text_shared_regex_stuck">Ainda há padrões anteriores em execução. Feche a aplicação por completo e volte a abri-la para usar regex.</string>
+</resources>

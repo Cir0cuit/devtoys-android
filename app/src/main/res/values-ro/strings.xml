@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_tools">Instrumente</string>
+    <string name="tab_favorites">Favorite</string>
+    <string name="tab_settings">Setări</string>
+    <string name="tools_search">Caută în %1$d de instrumente</string>
+    <string name="tools_search_clear">Șterge căutarea</string>
+    <string name="tools_search_empty">Niciun instrument nu corespunde cu „%1$s”. Încearcă un cuvânt mai scurt.</string>
+    <string name="tools_recent">Recente</string>
+    <string name="tools_favorite">Favorit</string>
+    <string name="favorites_empty">Încă nu ai favorite</string>
+    <string name="favorites_empty_note">Deschide un instrument și atinge steaua sau apasă lung pe el în listă.</string>
+    <string name="share_no_tool">Niciun instrument nu poate deschide acest conținut</string>
+    <string name="share_open_failed">Fișierul nu a putut fi deschis: %1$s</string>
+    <string name="share_open_image">Deschide imaginea cu</string>
+    <string name="share_open_text">Deschide textul cu</string>
+    <string name="share_open_file">Deschide „%1$s” cu</string>
+    <string name="settings_language">Limbă</string>
+    <string name="settings_language_system">Prestabilită de sistem</string>
+    <string name="settings_appearance">Aspect</string>
+    <string name="settings_theme">Temă</string>
+    <string name="settings_theme_system">Sistem</string>
+    <string name="settings_theme_light">Luminoasă</string>
+    <string name="settings_theme_dark">Întunecată</string>
+    <string name="settings_accent">Culoare de accent</string>
+    <string name="settings_amoled">Negru AMOLED</string>
+    <string name="settings_amoled_note">Fundal negru pur în tema întunecată</string>
+    <string name="settings_amoled_unavailable">Disponibil în tema întunecată</string>
+    <string name="settings_display">Ecran</string>
+    <string name="settings_hide_status_bar">Ascunde bara de stare</string>
+    <string name="settings_accessibility">Accesibilitate</string>
+    <string name="settings_high_contrast">Contrast ridicat</string>
+    <string name="settings_high_contrast_note">Contrast mai puternic pentru text și contururi</string>
+    <string name="settings_about">Despre</string>
+    <string name="settings_report">Raportează o eroare sau solicită o funcție</string>
+    <string name="settings_source">Cod sursă</string>
+    <string name="settings_libraries">Licențe open source</string>
+    <string name="settings_license">Licență (Apache 2.0)</string>
+    <string name="settings_privacy">Politica de confidențialitate</string>
+    <string name="settings_version">Versiunea %1$s</string>
+</resources>

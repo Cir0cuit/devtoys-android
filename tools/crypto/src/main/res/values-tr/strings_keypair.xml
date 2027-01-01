@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keypair_title">Anahtar çifti oluşturucu</string>
+    <string name="keypair_description">RSA ve EC anahtarı oluşturun: PEM, SSH veya JWK</string>
+    <string name="keypair_keywords">rsa, ec, ecdsa, ssh, pem, jwk, açık anahtar, genel anahtar, özel anahtar, public key, private key, openssh, keygen</string>
+    <string name="keypair_type">Anahtar türü</string>
+    <string name="keypair_ssh_comment">SSH yorumu (isteğe bağlı)</string>
+    <string name="keypair_generate">Oluştur</string>
+    <string name="keypair_generating">Oluşturuluyor… RSA 4096 birkaç saniye sürebilir.</string>
+    <string name="keypair_error">Anahtar oluşturulamadı (%1$s). Başka bir anahtar türü deneyin.</string>
+    <string name="keypair_ssh_public">OpenSSH açık anahtarı</string>
+    <string name="keypair_ssh_fingerprint">SSH parmak izi</string>
+    <string name="keypair_public_pem">Açık anahtar (SPKI PEM)</string>
+    <string name="keypair_private_pem">Özel anahtar (PKCS#8 PEM)</string>
+    <string name="keypair_public_jwk">Açık anahtar (JWK)</string>
+    <string name="keypair_private_jwk">Özel anahtar (JWK)</string>
+    <string name="keypair_save_public">Açık anahtarı kaydet</string>
+    <string name="keypair_save_private">Özel anahtarı kaydet</string>
+</resources>

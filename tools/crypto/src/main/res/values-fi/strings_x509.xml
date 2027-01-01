@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="x509_title">X.509-varmennedekooderi</string>
+    <string name="x509_description">Tarkastele PEM-, DER- ja PKCS#7-varmenteita</string>
+    <string name="x509_keywords">x509, varmenne, sertifikaatti, certificate, pem, der, crt, cer, p7b, ssl, tls, pin</string>
+    <string name="x509_input">PEM- tai Base64-varmenne</string>
+    <string name="x509_empty">Liitä varmenne tai avaa .pem-, .crt-, .cer- tai .p7b-tiedosto, niin näet sen kentät.</string>
+    <string name="x509_error_input">Varmennetta ei voitu lukea. Liitä koko PEM-lohko tai sen Base64-osa.</string>
+    <string name="x509_error_file">Tästä tiedostosta ei voitu lukea varmennetta. Valitse .pem-, .crt-, .cer- tai .p7b-tiedosto.</string>
+    <plurals name="x509_unreadable">
+        <item quantity="one">%1$d varmennelohkoa ei voitu lukea, eikä sitä näytetä.</item>
+        <item quantity="other">%1$d varmennelohkoa ei voitu lukea, eikä niitä näytetä.</item>
+    </plurals>
+    <string name="x509_certificate">Varmenne</string>
+    <string name="x509_certificate_of">Varmenne %1$d/%2$d</string>
+    <string name="x509_copy_fields">Kopioi kaikki kentät</string>
+    <string name="x509_share_fields">Jaa kentät</string>
+    <string name="x509_more_actions">Lisää toimintoja</string>
+    <string name="x509_copy_base64">Kopioi Base64-osa</string>
+    <string name="x509_save_pem">Tallenna PEM-muodossa</string>
+    <string name="x509_save_der">Tallenna DER-muodossa (.crt)</string>
+    <string name="x509_show_more">Näytä lisää (%1$d jäljellä)</string>
+    <string name="x509_field_subject">Haltija</string>
+    <string name="x509_field_san">Haltijan vaihtoehtoiset nimet</string>
+    <string name="x509_field_issuer">Myöntäjä</string>
+    <string name="x509_field_status">Tila</string>
+    <string name="x509_field_valid_from">Voimassaolo alkaa</string>
+    <string name="x509_field_valid_to">Voimassaolo päättyy</string>
+    <string name="x509_field_public_key">Julkinen avain</string>
+    <string name="x509_field_key_usage">Avaimen käyttö</string>
+    <string name="x509_field_extended_key_usage">Laajennettu avaimen käyttö</string>
+    <string name="x509_field_basic_constraints">Perusrajoitukset</string>
+    <string name="x509_field_serial">Sarjanumero</string>
+    <string name="x509_field_signature_algorithm">Allekirjoitusalgoritmi</string>
+    <string name="x509_field_version">Versio</string>
+    <string name="x509_field_sha256">SHA-256-sormenjälki</string>
+    <string name="x509_field_sha1">SHA-1-sormenjälki</string>
+    <string name="x509_field_pin">Julkisen avaimen pin-tiiviste (SHA-256)</string>
+    <string name="x509_field_subject_key_id">Haltijan avaimen tunniste</string>
+    <string name="x509_field_authority_key_id">Varmentajan avaimen tunniste</string>
+    <string name="x509_copied_field">%1$s: %2$s</string>
+    <string name="x509_status_expired">Vanhentunut</string>
+    <string name="x509_status_not_yet">Ei vielä voimassa</string>
+    <plurals name="x509_status_valid">
+        <item quantity="one">Voimassa, vanhenee %1$d päivän kuluttua</item>
+        <item quantity="other">Voimassa, vanhenee %1$d päivän kuluttua</item>
+    </plurals>
+    <plurals name="x509_key_bits">
+        <item quantity="one">%1$s, %2$d bitti</item>
+        <item quantity="other">%1$s, %2$d bittiä</item>
+    </plurals>
+    <string name="x509_san_binary">(binääridataa)</string>
+    <string name="x509_not_ca">Ei ole CA</string>
+    <string name="x509_ca_unlimited">CA, polun pituutta ei ole rajoitettu</string>
+    <string name="x509_ca_path_length">CA, polun pituus %1$d</string>
+</resources>

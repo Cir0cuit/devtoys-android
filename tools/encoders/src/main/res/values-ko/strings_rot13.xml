@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rot13_title">ROT13 / 고전 암호</string>
+    <string name="rot13_description">ROT13, 카이사르, 비즈네르, XOR 등</string>
+    <string name="rot13_keywords">rot13, cipher, caesar, rot47, atbash, vigenere, xor, ctf, 시저 암호, 카이사르 암호, 비즈네르, 아트바시, 치환 암호</string>
+    <string name="rot13_cipher">암호 방식</string>
+    <string name="rot13_cipher_caesar">카이사르 / ROT-N</string>
+    <string name="rot13_cipher_rot18">ROT18(영문자 + 숫자)</string>
+    <string name="rot13_cipher_atbash">아트바시</string>
+    <string name="rot13_cipher_vigenere">비즈네르</string>
+    <string name="rot13_cipher_xor">XOR(반복 키)</string>
+    <string name="rot13_input_text">텍스트</string>
+    <string name="rot13_input_hex">복호화할 hex</string>
+    <string name="rot13_shift">이동 칸 수</string>
+    <string name="rot13_show_all_shifts">모든 이동 결과 표시</string>
+    <string name="rot13_key">키</string>
+    <string name="rot13_encrypt">암호화</string>
+    <string name="rot13_decrypt">복호화</string>
+    <string name="rot13_error_key_letters">영문자 A-Z가 포함된 키를 입력하세요.</string>
+    <string name="rot13_error_key_empty">XOR에 사용할 키를 입력하세요.</string>
+    <string name="rot13_output_encrypted_hex">암호화 결과(hex)</string>
+    <string name="rot13_output_decrypted">복호화 결과</string>
+    <string name="rot13_output_result">결과</string>
+    <string name="rot13_all_shifts">모든 이동 결과, 영어에 가까운 순</string>
+    <string name="rot13_shifts_shortened">처음 %1$,d자만 표시됩니다. 행을 복사하면 전체 텍스트가 복사됩니다.</string>
+</resources>

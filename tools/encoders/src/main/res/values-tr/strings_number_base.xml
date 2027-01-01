@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="number_base_title">Sayı tabanı dönüştürücü</string>
+    <string name="number_base_description">Sayıları bin, oct, dec ve hex arasında dönüştürün</string>
+    <string name="number_base_keywords">taban, ikili, sekizli, onluk, onaltılık, binary, hex, ikiye tümleyen, two\'s complement, işaretli, endian, radix</string>
+    <string name="number_base_number">Sayı</string>
+    <string name="number_base_input_base">Girdi tabanı</string>
+    <string name="number_base_tab_dec">Dec</string>
+    <string name="number_base_tab_hex">Hex</string>
+    <string name="number_base_tab_bin">Bin</string>
+    <string name="number_base_tab_oct">Oct</string>
+    <string name="number_base_width">Bit genişliği</string>
+    <string name="number_base_width_any">Herhangi</string>
+    <string name="number_base_width_bits">%1$d bit</string>
+    <string name="number_base_other_base">Başka taban</string>
+    <string name="number_base_group_digits">Basamakları grupla</string>
+    <string name="number_base_prefix">Önek</string>
+    <string name="number_base_decimal">Onluk</string>
+    <string name="number_base_unsigned">İşaretsiz</string>
+    <string name="number_base_signed">İşaretli</string>
+    <string name="number_base_hexadecimal">Onaltılık</string>
+    <string name="number_base_binary">İkili</string>
+    <string name="number_base_octal">Sekizli</string>
+    <string name="number_base_base_n">Taban %1$d</string>
+    <string name="number_base_bytes_big_endian">Baytlar, big-endian</string>
+    <string name="number_base_bytes_little_endian">Baytlar, little-endian</string>
+    <string name="number_base_error_decimal">Bu geçerli bir onluk sayı değil. 0-9 rakamlarını kullanın.</string>
+    <string name="number_base_error_hexadecimal">Bu geçerli bir onaltılık sayı değil. 0-9 ve A-F kullanın.</string>
+    <string name="number_base_error_binary">Bu geçerli bir ikili sayı değil. Yalnızca 0 ve 1 kullanın.</string>
+    <string name="number_base_error_octal">Bu geçerli bir sekizli sayı değil. 0-7 rakamlarını kullanın.</string>
+    <plurals name="number_base_error_too_wide">
+        <item quantity="one">Bu sayı %1$d bite sığmıyor. Daha büyük bir bit genişliği veya “Herhangi” seçin.</item>
+        <item quantity="other">Bu sayı %1$d bite sığmıyor. Daha büyük bir bit genişliği veya “Herhangi” seçin.</item>
+    </plurals>
+</resources>

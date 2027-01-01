@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="list_compare_title">列表比较</string>
+    <string name="list_compare_description">找出两个列表共有或独有的行</string>
+    <string name="list_compare_keywords">对比, 集合, 交集, 并集, 差集, 缺少, 重复, 清单</string>
+    <string name="list_compare_list_a">列表 A</string>
+    <string name="list_compare_list_b">列表 B</string>
+    <string name="list_compare_result">结果</string>
+    <string name="list_compare_list_a_header">列表 A，每行一项</string>
+    <string name="list_compare_list_b_header">列表 B，每行一项</string>
+    <string name="list_compare_trim">去除首尾空格</string>
+    <string name="list_compare_skip_empty">跳过空行</string>
+    <string name="list_compare_show">显示</string>
+    <string name="list_compare_set_both">A 和 B 共有</string>
+    <string name="list_compare_set_only_a">仅在 A 中</string>
+    <string name="list_compare_set_only_b">仅在 B 中</string>
+    <string name="list_compare_set_union">A 或 B 中（并集）</string>
+    <string name="list_compare_set_either_not_both">仅在其中一个列表中</string>
+    <string name="list_compare_set_with_count">%1$s (%2$d)</string>
+    <plurals name="list_compare_items">
+        <item quantity="other">%1$d 项</item>
+    </plurals>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hex_title">16 進数エンコード / デコード</string>
+    <string name="hex_description">テキストと 16 進バイトを相互に変換</string>
+    <string name="hex_keywords">hex, encode, decode, hexdump, bytes, c array, 16 進ダンプ, バイト列, ヘキサ</string>
+    <string name="hex_format">形式</string>
+    <string name="hex_format_plain">区切りなし</string>
+    <string name="hex_format_spaced">スペース区切り</string>
+    <string name="hex_format_colons">コロン区切り</string>
+    <string name="hex_format_escaped">\\x エスケープ</string>
+    <string name="hex_format_list">0x リスト</string>
+    <string name="hex_format_c_array">C の配列</string>
+    <string name="hex_format_kotlin">Kotlin のバイト列</string>
+    <string name="hex_format_python">Python のバイト列</string>
+    <string name="hex_format_dump">16 進ダンプ</string>
+    <string name="hex_uppercase">大文字</string>
+    <string name="hex_error_not_hex">入力に 16 進数字 (0-9、a-f) ではない文字が含まれています。</string>
+    <string name="hex_error_odd_length">16 進データは偶数桁にする必要があります。先頭に 0 を追加するか、1 桁削除してください。</string>
+    <string name="hex_error_byte_value">\'%1$s\' はバイト値ではありません。</string>
+    <string name="hex_error_dump_repeated">このダンプでは繰り返しの行が省略されています (*)。hexdump -Cv で作成し直してください。</string>
+    <string name="hex_error_dump_line">この行は 16 進ダンプの一部ではありません: %1$s</string>
+</resources>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idinspect_hint">UUID, ULID, KSUID, ObjectId, Snowflake ID를 인식합니다.</string>
+    <string name="idinspect_error_empty">검사할 ID를 붙여넣으세요.</string>
+    <string name="idinspect_error_unknown">인식할 수 없는 ID입니다.</string>
+    <string name="idinspect_error_unrecognized">인식할 수 없는 ID입니다. UUID(16진수 숫자 32자리 또는 Base64), ULID(26자), KSUID(27자), ObjectId(16진수 숫자 24자리) 또는 Snowflake(숫자 15-19자리)를 붙여넣으세요.</string>
+    <string name="idinspect_error_snowflake_too_large">%1$s: 64비트 Snowflake ID로 쓰기에는 너무 큰 숫자입니다.</string>
+    <string name="idinspect_type">유형</string>
+    <string name="idinspect_time_utc">시간(UTC)</string>
+    <string name="idinspect_time_local">현지 시간</string>
+    <string name="idinspect_unix_ms">Unix 시간(ms)</string>
+    <string name="idinspect_version">버전</string>
+    <string name="idinspect_version_none">해당 없음</string>
+    <string name="idinspect_variant">변형</string>
+    <string name="idinspect_variant_ncs">NCS(레거시)</string>
+    <string name="idinspect_variant_microsoft">Microsoft(레거시)</string>
+    <string name="idinspect_variant_reserved">예약됨</string>
+    <string name="idinspect_clock_sequence">클록 시퀀스</string>
+    <string name="idinspect_node">노드</string>
+    <string name="idinspect_canonical">표준 표기</string>
+    <string name="idinspect_braced_uppercase">중괄호, 대문자</string>
+    <string name="idinspect_as_ulid">ULID 표기</string>
+    <string name="idinspect_as_uuid">UUID 표기</string>
+    <string name="idinspect_random_process">난수 / 프로세스</string>
+    <string name="idinspect_counter">카운터</string>
+    <string name="idinspect_randomness">난수</string>
+    <string name="idinspect_payload">페이로드</string>
+    <string name="idinspect_time_discord">Discord 시간(UTC)</string>
+    <string name="idinspect_time_twitter">Twitter / X 시간(UTC)</string>
+    <string name="idinspect_machine">머신 ID</string>
+    <string name="idinspect_machine_value">%1$d(상위 5비트 %2$d, 하위 5비트 %3$d)</string>
+    <string name="idinspect_sequence">시퀀스</string>
+</resources>

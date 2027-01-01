@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_palette_title">Kleurenpaletgenerator</string>
+    <string name="color_palette_description">Passende kleurenschema\'s maken op basis van één kleur</string>
+    <string name="color_palette_keywords">kleur, palet, hex, rgb, schema, tailwind, shades, tints, tinten, afbeelding, color, palette</string>
+    <string name="color_palette_pick_image">Palet uit afbeelding</string>
+    <string name="color_palette_hint">Tik op een kleurvlak om de kleur te kopiëren. Houd het lang ingedrukt om er de basiskleur van te maken.</string>
+    <string name="color_palette_use_as_base">%1$s als basiskleur gebruiken</string>
+    <string name="color_palette_from_image">Uit afbeelding</string>
+    <string name="color_palette_complementary">Complementair</string>
+    <string name="color_palette_analogous">Analoog</string>
+    <string name="color_palette_triadic">Triadisch</string>
+    <string name="color_palette_monochromatic">Monochromatisch</string>
+    <string name="color_palette_tints_and_shades">Lichte en donkere tinten</string>
+    <string name="color_palette_export_as">Exporteren als</string>
+    <string name="color_palette_share_scale">Schaal delen</string>
+    <string name="color_palette_scale">Schaal</string>
+    <string name="color_palette_export_css">CSS-variabelen</string>
+    <string name="color_palette_export_tailwind">Tailwind-configuratie</string>
+    <string name="color_palette_export_json">Design tokens (JSON)</string>
+</resources>

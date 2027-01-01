@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gzip_description">GZip, Zlib és Deflate tömörítés, kibontás</string>
+    <string name="gzip_keywords">gzip, zlib, deflate, inflate, compress, decompress, gz, tömörítés, kibontás, kicsomagolás</string>
+    <string name="gzip_mode_compress">Tömörítés</string>
+    <string name="gzip_mode_decompress">Kibontás</string>
+    <string name="gzip_encoding_hex">Hex</string>
+    <string name="gzip_input_compress">Tömörítendő szöveg</string>
+    <string name="gzip_input_decompress">Kibontandó Base64 vagy hex</string>
+    <string name="gzip_close_file">Fájl bezárása</string>
+    <string name="gzip_summary">%1$s · %2$s → %3$s</string>
+    <string name="gzip_summary_ratio">%1$s · %2$s → %3$s (%4$d%%)</string>
+    <string name="gzip_output_decompressed">Kibontott</string>
+    <string name="gzip_output_hex">Tömörített (hex)</string>
+    <string name="gzip_output_base64">Tömörített (Base64)</string>
+    <string name="gzip_too_large_to_show">Túl nagy ahhoz, hogy itt megjelenjen. Mentse inkább fájlba.</string>
+    <string name="gzip_error_invalid">Ez nem érvényes %1$s adat, vagy hiányos. Ellenőrizze, hogy a teljes bemenet át lett-e másolva.</string>
+    <string name="gzip_error_output_too_large">A kibontott adat nagyobb, mint %1$s.</string>
+    <string name="gzip_error_file_too_large">Ez a fájl nagyobb, mint %1$s.</string>
+    <string name="gzip_error_file_open">A fájl nem nyitható meg.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sql_formatter_title">Μορφοποίηση SQL</string>
+    <string name="sql_formatter_description">Μορφοποίηση ή minify ερωτημάτων SQL</string>
+    <string name="sql_formatter_keywords">format, formatter, minify, ερώτημα, query, βάση δεδομένων</string>
+    <string name="sql_formatter_input">Είσοδος SQL</string>
+    <string name="sql_formatter_case_upper">Κεφαλαία</string>
+    <string name="sql_formatter_case_lower">Πεζά</string>
+    <string name="sql_formatter_case_keep">Ως έχουν</string>
+    <string name="sql_formatter_output_minified">SQL (minified)</string>
+    <string name="sql_formatter_output_formatted">Μορφοποιημένο SQL</string>
+    <string name="sql_formatter_error">Δεν ήταν δυνατή η μορφοποίηση της εισόδου. %1$s</string>
+    <string name="sql_formatter_not_closed">Μια συμβολοσειρά, ένα όνομα σε εισαγωγικά ή ένα σχόλιο δεν κλείνει, οπότε όλα όσα ακολουθούν μετά την αρχή του μένουν ως έχουν.</string>
+</resources>

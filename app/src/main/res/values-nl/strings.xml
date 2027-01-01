@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_tools">Tools</string>
+    <string name="tab_favorites">Favorieten</string>
+    <string name="tab_settings">Instellingen</string>
+    <string name="tools_search">Zoeken in %1$d tools</string>
+    <string name="tools_search_clear">Zoekopdracht wissen</string>
+    <string name="tools_search_empty">Geen tools gevonden voor “%1$s”. Probeer een korter woord.</string>
+    <string name="tools_recent">Recent</string>
+    <string name="tools_favorite">Favoriet</string>
+    <string name="favorites_empty">Nog geen favorieten</string>
+    <string name="favorites_empty_note">Open een tool en tik op de ster, of houd de tool in de lijst lang ingedrukt.</string>
+    <string name="share_no_tool">Geen enkele tool kan dit openen</string>
+    <string name="share_open_failed">Kan het bestand niet openen: %1$s</string>
+    <string name="share_open_image">Afbeelding openen met</string>
+    <string name="share_open_text">Tekst openen met</string>
+    <string name="share_open_file">%1$s openen met</string>
+    <string name="settings_language">Taal</string>
+    <string name="settings_language_system">Systeemstandaard</string>
+    <string name="settings_appearance">Uiterlijk</string>
+    <string name="settings_theme">Thema</string>
+    <string name="settings_theme_system">Systeem</string>
+    <string name="settings_theme_light">Licht</string>
+    <string name="settings_theme_dark">Donker</string>
+    <string name="settings_accent">Accentkleur</string>
+    <string name="settings_amoled">AMOLED-zwart</string>
+    <string name="settings_amoled_note">Volledig zwarte achtergrond in het donkere thema</string>
+    <string name="settings_amoled_unavailable">Beschikbaar in het donkere thema</string>
+    <string name="settings_display">Weergave</string>
+    <string name="settings_hide_status_bar">Statusbalk verbergen</string>
+    <string name="settings_accessibility">Toegankelijkheid</string>
+    <string name="settings_high_contrast">Hoog contrast</string>
+    <string name="settings_high_contrast_note">Sterker contrast voor tekst en randen</string>
+    <string name="settings_about">Over</string>
+    <string name="settings_report">Bug melden of functie aanvragen</string>
+    <string name="settings_source">Broncode</string>
+    <string name="settings_libraries">Opensourcelicenties</string>
+    <string name="settings_license">Licentie (Apache 2.0)</string>
+    <string name="settings_privacy">Privacybeleid</string>
+    <string name="settings_version">Versie %1$s</string>
+</resources>

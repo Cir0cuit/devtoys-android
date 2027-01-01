@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_field">Culoare</string>
+    <string name="color_paste">Inserează în „%1$s”</string>
+    <string name="color_paste_none">Clipboardul nu conține o culoare. Copiază un cod hex, rgb(), hsl() sau un nume de culoare.</string>
+    <string name="color_error_invalid">Nu este o culoare. Folosește #RRGGBB, rgb(), hsl(), hsv(), lab(), oklch() sau un nume de culoare CSS.</string>
+    <string name="color_red">Roșu</string>
+    <string name="color_green">Verde</string>
+    <string name="color_blue">Albastru</string>
+    <string name="color_alpha">Alfa</string>
+    <string name="color_channel_value">%1$s, valoare</string>
+    <string name="color_image_remove">Elimină imaginea</string>
+    <string name="color_image_open_failed">Imaginea nu a putut fi deschisă. Alege o imagine JPEG, PNG sau WebP.</string>
+    <string name="color_swatch_light_vibrant">Vibrantă deschisă</string>
+    <string name="color_swatch_vibrant">Vibrantă</string>
+    <string name="color_swatch_dark_vibrant">Vibrantă închisă</string>
+    <string name="color_swatch_light_muted">Estompată deschisă</string>
+    <string name="color_swatch_muted">Estompată</string>
+    <string name="color_swatch_dark_muted">Estompată închisă</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lorem_title">Lorem Ipsum генератор</string>
+    <string name="lorem_description">Генерисање пробног текста</string>
+    <string name="lorem_keywords">placeholder, dummy, текст, пробни текст, текст за попуну, пасус, реченице</string>
+    <string name="lorem_unit">Јединица</string>
+    <string name="lorem_unit_words">Речи</string>
+    <string name="lorem_unit_sentences">Реченице</string>
+    <string name="lorem_unit_paragraphs">Пасуси</string>
+    <string name="lorem_unit_characters">Знакови</string>
+    <string name="lorem_format_plain">Текст</string>
+    <string name="lorem_start_classic">Почни са „Lorem ipsum“</string>
+    <string name="lorem_regenerate">Генериши поново</string>
+    <string name="lorem_error_count">Унесите цео број од 1 до %1$d.</string>
+    <string name="lorem_result">Текст · %1$s · %2$s</string>
+    <plurals name="lorem_words">
+        <item quantity="one">%1$,d реч</item>
+        <item quantity="few">%1$,d речи</item>
+        <item quantity="other">%1$,d речи</item>
+    </plurals>
+    <plurals name="lorem_chars">
+        <item quantity="one">%1$,d знак</item>
+        <item quantity="few">%1$,d знака</item>
+        <item quantity="other">%1$,d знакова</item>
+    </plurals>
+</resources>

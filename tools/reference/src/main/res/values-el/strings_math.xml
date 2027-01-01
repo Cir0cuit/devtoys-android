@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="math_title">Υπολογισμός παραστάσεων</string>
+    <string name="math_description">Υπολογισμοί με αριθμούς hex, δυαδικούς και πράξεις bit</string>
+    <string name="math_keywords">μαθηματικά, math, αριθμομηχανή, calculator, κομπιουτεράκι, expression, προγραμματιστής, δεκαεξαδικό, binary, bitwise, evaluate, παράσταση</string>
+    <string name="math_expression">Παράσταση</string>
+    <string name="math_help">Τελεστές: %1$s (δύναμη), %2$s. Συναρτήσεις: %3$s.</string>
+    <string name="math_decimal">Δεκαδικό</string>
+    <string name="math_hex">Hex</string>
+    <string name="math_binary">Δυαδικό</string>
+    <string name="math_octal">Οκταδικό</string>
+    <string name="math_hex_64">Hex (64 bit)</string>
+    <string name="math_binary_64">Δυαδικό (64 bit)</string>
+    <string name="math_octal_64">Οκταδικό (64 bit)</string>
+    <string name="math_error_too_long">Η παράσταση έχει πάρα πολλούς χαρακτήρες. Το όριο είναι %1$d χαρακτήρες.</string>
+    <string name="math_error_too_large">Η παράσταση είναι πολύ μεγάλη για να υπολογιστεί. Χρησιμοποιήστε μικρότερους αριθμούς.</string>
+    <string name="math_error_no_certain_digit">Λόγω στρογγυλοποίησης, κανένα ψηφίο του αποτελέσματος δεν είναι βέβαιο. Χρησιμοποιήστε μικρότερους ή ακέραιους αριθμούς.</string>
+    <string name="math_error_number_range">Ένας αριθμός είναι πολύ μεγάλος ή πολύ μικρός. Το όριο είναι %1$s.</string>
+    <string name="math_error_divisor_near_zero">Μετά τη στρογγυλοποίηση, ο διαιρέτης δεν διακρίνεται από το μηδέν. Χρησιμοποιήστε μεγαλύτερη τιμή.</string>
+    <string name="math_error_division_by_zero">Διαίρεση με το μηδέν. Αλλάξτε τον διαιρέτη σε μη μηδενική τιμή.</string>
+    <string name="math_error_ends_early">Η παράσταση τελειώνει πρόωρα. Προσθέστε τον αριθμό ή τη δεξιά παρένθεση που λείπει.</string>
+    <string name="math_error_unexpected">Μη αναμενόμενο «%1$s» στη θέση %2$d. Ελέγξτε μήπως λείπει τελεστής ή παρένθεση.</string>
+    <string name="math_error_unclosed">Μια «(» δεν κλείνει. Προσθέστε την «)» που λείπει.</string>
+    <string name="math_error_unclosed_call">Η κλήση %1$s( δεν κλείνει. Προσθέστε την «)» που λείπει.</string>
+    <string name="math_error_unknown_name">Άγνωστο όνομα «%1$s». Χρησιμοποιήστε pi, e ή μια συνάρτηση, π.χ. sqrt(2).</string>
+    <string name="math_error_unknown_function">Άγνωστη συνάρτηση «%1$s». Δοκιμάστε sqrt, ln, log, log2, sin, abs, round, min ή max.</string>
+    <string name="math_error_invalid_radix">Το «%1$s» δεν είναι έγκυρος αριθμός με βάση το %2$d.</string>
+    <string name="math_error_invalid_number">Το «%1$s» δεν είναι έγκυρος αριθμός.</string>
+    <string name="math_error_undefined">Το %1$s(%2$s) δεν ορίζεται. Ελέγξτε το εύρος τιμών του ορίσματος.</string>
+    <string name="math_error_power">Το %1$s ^ %2$s δεν ορίζεται ή είναι πολύ μεγάλο.</string>
+    <plurals name="math_error_arguments">
+        <item quantity="one">Η συνάρτηση %1$s δέχεται %2$d όρισμα, όχι %3$d.</item>
+        <item quantity="other">Η συνάρτηση %1$s δέχεται %2$d ορίσματα, όχι %3$d.</item>
+    </plurals>
+    <string name="math_operation_shift">μετατόπιση</string>
+    <string name="math_error_shift_amount">Δεν υποστηρίζεται μετατόπιση πάνω από 4096 θέσεις.</string>
+    <string name="math_error_operand_size">Η πράξη «%1$s» υποστηρίζει αριθμούς έως περίπου 4000 bit. Χρησιμοποιήστε μικρότερους τελεστέους.</string>
+    <string name="math_error_not_whole">Η πράξη «%1$s» χρειάζεται ακέραιους αριθμούς, αλλά δόθηκε %2$s. Βάλτε τον αριθμό μέσα σε round().</string>
+    <string name="math_error_needs_more_digits">Η πράξη «%1$s» χρειάζεται περισσότερα ψηφία από όσα είναι βέβαια εδώ. Χρησιμοποιήστε μικρότερους ή ακέραιους αριθμούς.</string>
+    <plurals name="math_error_uncertain_digits">
+        <item quantity="one">Η πράξη «%1$s» χρειάζεται όλα τα ψηφία, αλλά μόνο %2$d ψηφίο του %3$s είναι βέβαιο. Χρησιμοποιήστε μικρότερους ή ακέραιους αριθμούς.</item>
+        <item quantity="other">Η πράξη «%1$s» χρειάζεται όλα τα ψηφία, αλλά μόνο %2$d ψηφία του %3$s είναι βέβαια. Χρησιμοποιήστε μικρότερους ή ακέραιους αριθμούς.</item>
+    </plurals>
+</resources>

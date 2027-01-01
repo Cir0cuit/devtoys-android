@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idgen_title">Generátor ID a tokenů</string>
+    <string name="idgen_description">ULID, NanoID, Snowflake, KSUID, tokeny</string>
+    <string name="idgen_keywords">ulid, nanoid, snowflake, ksuid, objectid, token, tajný klíč, api klíč, id, identifikátor, prozkoumat, dekódovat</string>
+    <string name="idgen_tab_inspect">Prozkoumat</string>
+    <string name="idgen_field_id">ID</string>
+    <string name="idgen_type">Typ</string>
+    <string name="idgen_kind_token">Náhodný token</string>
+    <string name="idgen_alphabet">Abeceda</string>
+    <string name="idgen_alphabet_url">Vhodná pro URL</string>
+    <string name="idgen_alphabet_alphanumeric">Alfanumerická</string>
+    <string name="idgen_hex">Hex</string>
+    <string name="idgen_alphabet_numbers">Číslice</string>
+    <string name="idgen_alphabet_custom">Vlastní</string>
+    <string name="idgen_custom_alphabet">Vlastní abeceda</string>
+    <string name="idgen_error_alphabet">Vlastní abeceda musí mít alespoň 2 různé znaky. Mezery a emoji se nepočítají.</string>
+    <string name="idgen_size">Délka</string>
+    <string name="idgen_epoch">Epocha</string>
+    <string name="idgen_machine_id">ID stroje (0–1023)</string>
+    <string name="idgen_error_machine">ID stroje musí být celé číslo od 0 do 1023.</string>
+    <string name="idgen_bytes">Počet bajtů</string>
+    <string name="idgen_encoding">Kódování</string>
+    <string name="idgen_prefix">Předpona, např. sk_live_</string>
+    <plurals name="idgen_entropy">
+        <item quantity="one">Entropie: %1$d bit.</item>
+        <item quantity="few">Entropie: %1$d bity.</item>
+        <item quantity="many">Entropie: %1$d bitu.</item>
+        <item quantity="other">Entropie: %1$d bitů.</item>
+    </plurals>
+    <plurals name="idgen_collision">
+        <item quantity="one">Pravděpodobnost kolize dosáhne 1 %% asi po %1$s ID.</item>
+        <item quantity="few">Pravděpodobnost kolize dosáhne 1 %% asi po %1$s ID.</item>
+        <item quantity="many">Pravděpodobnost kolize dosáhne 1 %% asi po %1$s ID.</item>
+        <item quantity="other">Pravděpodobnost kolize dosáhne 1 %% asi po %1$s ID.</item>
+    </plurals>
+    <string name="idgen_million">%1$.1f mil.</string>
+    <string name="idgen_billion">%1$.1f mld.</string>
+    <string name="idgen_trillion">%1$.1f bil.</string>
+</resources>

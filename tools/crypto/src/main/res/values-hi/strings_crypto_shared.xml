@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crypto_encoding_text">टेक्स्ट</string>
+    <string name="crypto_show_named">“%1$s” दिखाएं</string>
+    <string name="crypto_hide_named">“%1$s” छिपाएं</string>
+    <string name="crypto_matches">मेल खाता है</string>
+    <string name="crypto_error_input_hex">इनपुट मान्य hex नहीं है। 0-9 और a-f के जोड़े इस्तेमाल करें।</string>
+    <string name="crypto_error_key_hex">कुंजी मान्य hex नहीं है। 0-9 और a-f के जोड़े इस्तेमाल करें।</string>
+    <string name="crypto_error_message_hex">मैसेज मान्य hex नहीं है। 0-9 और a-f के जोड़े इस्तेमाल करें।</string>
+    <string name="crypto_error_input_base64">इनपुट मान्य Base64 नहीं है। देखें कि कोई कैरेक्टर छूटा या ज़्यादा तो नहीं है।</string>
+    <string name="crypto_error_key_base64">कुंजी मान्य Base64 नहीं है। देखें कि कोई कैरेक्टर छूटा या ज़्यादा तो नहीं है।</string>
+    <string name="crypto_error_message_base64">मैसेज मान्य Base64 नहीं है। देखें कि कोई कैरेक्टर छूटा या ज़्यादा तो नहीं है।</string>
+</resources>

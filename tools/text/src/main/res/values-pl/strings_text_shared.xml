@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_shared_text">Tekst</string>
+    <string name="text_shared_regex">Regex</string>
+    <string name="text_shared_ignore_case">Ignoruj wielkość liter</string>
+    <string name="text_shared_use_result">Użyj wyniku jako wejścia</string>
+    <string name="text_shared_regex_slow">Dopasowywanie trwało ponad 2 s. Użyj dokładniejszego wzorca lub krótszego tekstu.</string>
+    <string name="text_shared_regex_too_deep">Ten wzorzec potrzebuje dla tego tekstu zbyt dużo pamięci. Uprość powtarzane grupy lub skróć tekst.</string>
+    <string name="text_shared_regex_stuck">Wcześniejsze wzorce są nadal przetwarzane. Aby używać regexów, zamknij aplikację całkowicie i otwórz ją ponownie.</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hex_title">Hex: codificar e descodificar</string>
+    <string name="hex_description">Converter texto em bytes hexadecimais e vice-versa</string>
+    <string name="hex_keywords">hexadecimal, codificador, descodificador, hexdump, bytes, array c</string>
+    <string name="hex_format">Formato</string>
+    <string name="hex_format_plain">Simples</string>
+    <string name="hex_format_spaced">Com espaços</string>
+    <string name="hex_format_colons">Com dois pontos</string>
+    <string name="hex_format_escaped">Escapes \\x</string>
+    <string name="hex_format_list">Lista 0x</string>
+    <string name="hex_format_c_array">Array C</string>
+    <string name="hex_format_kotlin">Bytes Kotlin</string>
+    <string name="hex_format_python">Bytes Python</string>
+    <string name="hex_format_dump">Dump hexadecimal</string>
+    <string name="hex_uppercase">Maiúsculas</string>
+    <string name="hex_error_not_hex">A entrada contém caracteres que não são dígitos hexadecimais (0-9, a-f).</string>
+    <string name="hex_error_odd_length">O hexadecimal precisa de um número par de dígitos. Adicione um 0 à esquerda ou remova um dígito.</string>
+    <string name="hex_error_byte_value">«%1$s» não é um valor de byte.</string>
+    <string name="hex_error_dump_repeated">Este dump omite linhas repetidas (*). Volte a gerá-lo com hexdump -Cv.</string>
+    <string name="hex_error_dump_line">Esta linha não faz parte de um dump hexadecimal: %1$s</string>
+</resources>

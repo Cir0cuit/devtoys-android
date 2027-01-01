@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ip_converter_title">IP アドレス変換</string>
+    <string name="ip_converter_description">IPv4・IPv6 アドレスを変換・検査</string>
+    <string name="ip_converter_keywords">ip, ipv4, ipv6, address, decimal, hex, binary, ptr, reverse dns, ula, 6to4, mapped, 逆引き, 10 進数, 16 進数, 2 進数</string>
+    <string name="ip_converter_input">IP アドレス、整数、または 0x 付き 16 進数</string>
+    <string name="ip_converter_error">192.168.1.1 のような IPv4 アドレス、2001:db8::1 のような IPv6 アドレス、または 3232235777 や 0xC0A80101 のような数値を入力してください。</string>
+    <string name="ip_converter_dotted">ドット区切り 10 進数</string>
+    <string name="ip_converter_decimal">10 進数</string>
+    <string name="ip_converter_hex">16 進数</string>
+    <string name="ip_converter_octal">8 進数</string>
+    <string name="ip_converter_binary">2 進数</string>
+    <string name="ip_converter_compressed">短縮表記</string>
+    <string name="ip_converter_expanded">完全表記</string>
+    <string name="ip_converter_mapped">IPv4 射影 IPv6</string>
+    <string name="ip_converter_6to4">6to4 プレフィックス</string>
+    <string name="ip_converter_embedded">埋め込み IPv4</string>
+    <string name="ip_converter_ptr">逆引き DNS (PTR)</string>
+    <string name="ip_converter_url">URL での表記</string>
+    <string name="ip_converter_generate_ula">ULA /48 を生成</string>
+    <string name="ip_converter_ula">ランダムなユニークローカルプレフィックス (RFC 4193)</string>
+</resources>

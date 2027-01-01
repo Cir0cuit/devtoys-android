@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="contrast_title">Verificador de contraste</string>
+    <string name="contrast_description">Verificar o contraste WCAG entre duas cores</string>
+    <string name="contrast_keywords">wcag, acessibilidade, a11y, cor, daltonismo, legibilidade</string>
+    <string name="contrast_text_color">Cor do texto</string>
+    <string name="contrast_background">Fundo</string>
+    <string name="contrast_swap">Trocar as cores do texto e do fundo</string>
+    <string name="contrast_fix_aa">Atingir AA</string>
+    <string name="contrast_fix_aaa">Atingir AAA</string>
+    <string name="contrast_soften">Suavizar</string>
+    <string name="contrast_fix_impossible">Nenhum tom desta cor de texto atinge %1$s aqui. Escolha um fundo mais claro ou mais escuro.</string>
+    <string name="contrast_sample_large">Texto grande, 24 px ou 19 px em negrito</string>
+    <string name="contrast_sample_normal">O texto normal fica assim.</string>
+    <string name="contrast_check_aa_normal">AA, texto normal</string>
+    <string name="contrast_check_aa_large">AA, texto grande</string>
+    <string name="contrast_check_aaa_normal">AAA, texto normal</string>
+    <string name="contrast_check_aaa_large">AAA, texto grande</string>
+    <string name="contrast_check_ui">Componentes de interface e gráficos</string>
+    <string name="contrast_check_comfort">Leitura confortável</string>
+    <string name="contrast_needs">requer %1$s</string>
+    <string name="contrast_comfort_limit">%1$s ou menos</string>
+    <string name="contrast_comfort_glare">Contraste muito alto ofusca; toque em “Suavizar”</string>
+    <string name="contrast_pass">Aprovado</string>
+    <string name="contrast_fail">Reprovado</string>
+    <string name="contrast_too_high">Alto demais</string>
+    <string name="contrast_vision_simulation">Simulação de daltonismo</string>
+    <string name="contrast_vision_protanopia">Protanopia</string>
+    <string name="contrast_vision_deuteranopia">Deuteranopia</string>
+    <string name="contrast_vision_tritanopia">Tritanopia</string>
+</resources>

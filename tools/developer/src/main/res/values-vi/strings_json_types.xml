@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_types_title">JSON sang kiểu dữ liệu</string>
+    <string name="json_types_description">Tạo model có kiểu dữ liệu từ JSON</string>
+    <string name="json_types_keywords">types, kotlin, typescript, swift, go, java, python, csharp, dart, rust, class, model, lớp, sinh mã</string>
+    <string name="json_types_language">Ngôn ngữ</string>
+    <string name="json_types_library">Thư viện</string>
+    <string name="json_types_library_none">Không</string>
+    <string name="json_types_all_nullable">Tất cả nullable</string>
+    <string name="json_types_mutable">Cho phép thay đổi</string>
+    <string name="json_types_camel_case">Key dạng camelCase</string>
+    <plurals name="json_types_error_depth">
+        <item quantity="other">JSON lồng nhau quá sâu. Giữ dưới %1$d cấp.</item>
+    </plurals>
+    <string name="json_types_error_stack">JSON lồng nhau quá sâu, không thể chuyển đổi.</string>
+    <string name="json_types_error_invalid">JSON không hợp lệ: %1$s</string>
+    <string name="json_types_error_at">dòng %1$d, cột %2$d: %3$s.</string>
+    <string name="json_types_error_check">kiểm tra các dấu ngoặc, dấu nháy và dấu phẩy.</string>
+    <string name="json_types_error_root">cấp ngoài cùng phải là đối tượng hoặc mảng.</string>
+    <string name="json_types_problem_end">JSON kết thúc đột ngột</string>
+    <string name="json_types_problem_key">Key phải là chuỗi</string>
+    <string name="json_types_problem_colon">Cần có \':\' sau key</string>
+    <string name="json_types_problem_comma">Cần có \',\' hoặc \'}\'</string>
+    <string name="json_types_problem_rest">Có văn bản thừa sau khi JSON kết thúc</string>
+</resources>

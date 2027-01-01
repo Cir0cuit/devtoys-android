@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="timestamp_title">Aikaleimamuunnin</string>
+    <string name="timestamp_description">Muunna aikaleimoja ja laske päivämääriä</string>
+    <string name="timestamp_keywords">aika, päivämäärä, timestamp, unix, epoch, iso, aikavyöhyke, excel, filetime, ldap, webkit, cocoa, gps, kesto, erotus, laskin</string>
+    <string name="timestamp_mode_convert">Muunna</string>
+    <string name="timestamp_mode_calculate">Laske</string>
+    <string name="timestamp_input">Aikaleimat tai päivämäärät, yksi riviä kohti</string>
+    <string name="timestamp_read_as">Syötteen muoto</string>
+    <string name="timestamp_auto_detect">Tunnista automaattisesti</string>
+    <string name="timestamp_now">Nyt</string>
+    <string name="timestamp_a_is_now">A = nyt</string>
+    <string name="timestamp_date_a">Päivämäärä A</string>
+    <string name="timestamp_date_b">Päivämäärä B</string>
+    <string name="timestamp_a_plus_duration">A + kesto</string>
+    <string name="timestamp_duration_input">Kesto, esim. PT90M tai -P1DT2H</string>
+    <string name="timestamp_quick_plus_hours">+%1$d h</string>
+    <string name="timestamp_quick_plus_days">+%1$d pv</string>
+    <string name="timestamp_quick_minus_days">-%1$d pv</string>
+    <string name="timestamp_duration">Kesto</string>
+    <string name="timestamp_result">Tulos</string>
+    <string name="timestamp_epoch_unix_seconds">Unix-sekunnit</string>
+    <string name="timestamp_epoch_unix_milliseconds">Unix-millisekunnit</string>
+    <string name="timestamp_epoch_unix_microseconds">Unix-mikrosekunnit</string>
+    <string name="timestamp_epoch_unix_nanoseconds">Unix-nanosekunnit</string>
+    <string name="timestamp_epoch_dotnet">.NET-tickit</string>
+    <string name="timestamp_epoch_gps">GPS (karkaussekunteja 18 s)</string>
+    <string name="timestamp_epoch_excel_1900">Excelin järjestysnumero, 1900</string>
+    <string name="timestamp_epoch_excel_1904">Excelin järjestysnumero, 1904</string>
+    <string name="timestamp_epoch_dos">FAT / DOS, pakattu</string>
+    <string name="timestamp_kind_iso_local">ISO 8601 ilman UTC-poikkeamaa, tulkittu paikallisena aikana (%1$s)</string>
+    <string name="timestamp_kind_date">Päivämäärä, vuorokauden alku (%1$s)</string>
+    <string name="timestamp_read_as_kind">Tulkinta: %1$s</string>
+    <string name="timestamp_row_local">Paikallinen, %1$s</string>
+    <string name="timestamp_row_day_and_week">Päivä ja ISO-viikko</string>
+    <string name="timestamp_row_relative">Suhteellinen</string>
+    <string name="timestamp_row_duration">Kesto (ISO 8601)</string>
+    <string name="timestamp_row_calendar_difference">Kalenteriero</string>
+    <string name="timestamp_row_total_seconds">Sekunteja yhteensä</string>
+    <string name="timestamp_row_total_hours">Tunteja yhteensä</string>
+    <string name="timestamp_row_total_days">Päiviä yhteensä</string>
+    <string name="timestamp_row_business_days">Arkipäiviä (ma–pe)</string>
+    <string name="timestamp_out_of_range">Sallitun alueen ulkopuolella</string>
+    <plurals name="timestamp_first_values">
+        <item quantity="one">Näytetään %1$d ensimmäistä arvoa (yhteensä %2$d).</item>
+        <item quantity="other">Näytetään %1$d ensimmäistä arvoa (yhteensä %2$d).</item>
+    </plurals>
+    <string name="timestamp_diff_years">%1$d v</string>
+    <string name="timestamp_diff_months">%1$d kk</string>
+    <string name="timestamp_diff_days">%1$d pv</string>
+    <string name="timestamp_diff_hours">%1$d h</string>
+    <string name="timestamp_diff_minutes">%1$d min</string>
+    <string name="timestamp_diff_seconds">%1$d s</string>
+    <string name="timestamp_relative_now">nyt</string>
+    <plurals name="timestamp_in_years">
+        <item quantity="one">%1$d vuoden kuluttua</item>
+        <item quantity="other">%1$d vuoden kuluttua</item>
+    </plurals>
+    <plurals name="timestamp_years_ago">
+        <item quantity="one">%1$d vuosi sitten</item>
+        <item quantity="other">%1$d vuotta sitten</item>
+    </plurals>
+    <plurals name="timestamp_in_months">
+        <item quantity="one">%1$d kuukauden kuluttua</item>
+        <item quantity="other">%1$d kuukauden kuluttua</item>
+    </plurals>
+    <plurals name="timestamp_months_ago">
+        <item quantity="one">%1$d kuukausi sitten</item>
+        <item quantity="other">%1$d kuukautta sitten</item>
+    </plurals>
+    <plurals name="timestamp_in_weeks">
+        <item quantity="one">%1$d viikon kuluttua</item>
+        <item quantity="other">%1$d viikon kuluttua</item>
+    </plurals>
+    <plurals name="timestamp_weeks_ago">
+        <item quantity="one">%1$d viikko sitten</item>
+        <item quantity="other">%1$d viikkoa sitten</item>
+    </plurals>
+    <plurals name="timestamp_in_days">
+        <item quantity="one">%1$d päivän kuluttua</item>
+        <item quantity="other">%1$d päivän kuluttua</item>
+    </plurals>
+    <plurals name="timestamp_days_ago">
+        <item quantity="one">%1$d päivä sitten</item>
+        <item quantity="other">%1$d päivää sitten</item>
+    </plurals>
+    <plurals name="timestamp_in_hours">
+        <item quantity="one">%1$d tunnin kuluttua</item>
+        <item quantity="other">%1$d tunnin kuluttua</item>
+    </plurals>
+    <plurals name="timestamp_hours_ago">
+        <item quantity="one">%1$d tunti sitten</item>
+        <item quantity="other">%1$d tuntia sitten</item>
+    </plurals>
+    <plurals name="timestamp_in_minutes">
+        <item quantity="one">%1$d minuutin kuluttua</item>
+        <item quantity="other">%1$d minuutin kuluttua</item>
+    </plurals>
+    <plurals name="timestamp_minutes_ago">
+        <item quantity="one">%1$d minuutti sitten</item>
+        <item quantity="other">%1$d minuuttia sitten</item>
+    </plurals>
+    <plurals name="timestamp_in_seconds">
+        <item quantity="one">%1$d sekunnin kuluttua</item>
+        <item quantity="other">%1$d sekunnin kuluttua</item>
+    </plurals>
+    <plurals name="timestamp_seconds_ago">
+        <item quantity="one">%1$d sekunti sitten</item>
+        <item quantity="other">%1$d sekuntia sitten</item>
+    </plurals>
+    <string name="timestamp_enter_both_dates">Anna päivämäärät A ja B.</string>
+    <string name="timestamp_enter_date_a">Anna päivämäärä A.</string>
+    <string name="timestamp_enter_date_b">Anna päivämäärä B.</string>
+    <string name="timestamp_error_unreadable">Syötettä ei voi tulkita. Anna Unix-aikaleima, esim. 1792186953, tai päivämäärä, esim. 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_epoch">Syötettä ei voi tulkita muodossa ”%1$s”. Anna luku.</string>
+    <string name="timestamp_error_epoch_or_hex">Syötettä ei voi tulkita muodossa ”%1$s”. Anna luku tai 0x-heksa-arvo.</string>
+    <string name="timestamp_error_date_a">Päivämäärää A ei voi tulkita. Anna Unix-aikaleima tai päivämäärä, esim. 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_date_b">Päivämäärää B ei voi tulkita. Anna Unix-aikaleima tai päivämäärä, esim. 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_duration">Kestoa ei voi tulkita. Käytä ISO 8601 -muotoa, esim. PT90M, P1DT2H tai -P1W.</string>
+    <string name="timestamp_error_result_range">Tulos on sallitun alueen ulkopuolella. Käytä lyhyempää kestoa.</string>
+    <string name="timestamp_zone_title">Aikavyöhyke</string>
+    <string name="timestamp_zone_search">Hae kaupunkia tai aluetta</string>
+    <string name="timestamp_zone_no_match">Mikään aikavyöhyke ei vastaa hakua ”%1$s”. Kokeile kaupungin nimeä, esim. Tokyo.</string>
+    <string name="timestamp_zone_selected">Valittu</string>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="contrast_title">Перевірка контрасту</string>
+    <string name="contrast_description">Перевірка контрасту двох кольорів за WCAG</string>
+    <string name="contrast_keywords">контраст, контрастність, wcag, доступність, a11y, колір, дальтонізм, contrast</string>
+    <string name="contrast_text_color">Колір тексту</string>
+    <string name="contrast_background">Тло</string>
+    <string name="contrast_swap">Поміняти місцями кольори тексту й тла</string>
+    <string name="contrast_fix_aa">Досягти AA</string>
+    <string name="contrast_fix_aaa">Досягти AAA</string>
+    <string name="contrast_soften">Пом\'якшити</string>
+    <string name="contrast_fix_impossible">Жоден відтінок цього кольору тексту не досягає тут %1$s. Виберіть світліше або темніше тло.</string>
+    <string name="contrast_sample_large">Великий текст, 24 px або 19 px жирний</string>
+    <string name="contrast_sample_normal">Так виглядає звичайний основний текст.</string>
+    <string name="contrast_check_aa_normal">AA, звичайний текст</string>
+    <string name="contrast_check_aa_large">AA, великий текст</string>
+    <string name="contrast_check_aaa_normal">AAA, звичайний текст</string>
+    <string name="contrast_check_aaa_large">AAA, великий текст</string>
+    <string name="contrast_check_ui">Елементи інтерфейсу й графіка</string>
+    <string name="contrast_check_comfort">Комфортне читання</string>
+    <string name="contrast_needs">потрібно %1$s</string>
+    <string name="contrast_comfort_limit">%1$s або менше</string>
+    <string name="contrast_comfort_glare">Дуже високий контраст сліпить; натисніть «Пом\'якшити»</string>
+    <string name="contrast_pass">Пройдено</string>
+    <string name="contrast_fail">Не пройдено</string>
+    <string name="contrast_too_high">Зависокий</string>
+    <string name="contrast_vision_simulation">Імітація порушень колірного зору</string>
+    <string name="contrast_vision_protanopia">Протанопія</string>
+    <string name="contrast_vision_deuteranopia">Дейтеранопія</string>
+    <string name="contrast_vision_tritanopia">Тританопія</string>
+</resources>

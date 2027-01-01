@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keypair_title">Generátor párů klíčů</string>
+    <string name="keypair_description">Generování klíčů RSA a EC: PEM, SSH, JWK</string>
+    <string name="keypair_keywords">rsa, ec, ecdsa, ssh, pem, jwk, veřejný klíč, soukromý klíč, privátní klíč, openssh</string>
+    <string name="keypair_type">Typ klíče</string>
+    <string name="keypair_ssh_comment">Komentář SSH (volitelné)</string>
+    <string name="keypair_generate">Generovat</string>
+    <string name="keypair_generating">Generování… RSA 4096 může trvat několik sekund.</string>
+    <string name="keypair_error">Klíč se nepodařilo vygenerovat (%1$s). Zkuste jiný typ klíče.</string>
+    <string name="keypair_ssh_public">Veřejný klíč OpenSSH</string>
+    <string name="keypair_ssh_fingerprint">Otisk SSH</string>
+    <string name="keypair_public_pem">Veřejný klíč (SPKI PEM)</string>
+    <string name="keypair_private_pem">Soukromý klíč (PKCS#8 PEM)</string>
+    <string name="keypair_public_jwk">Veřejný JWK</string>
+    <string name="keypair_private_jwk">Soukromý JWK</string>
+    <string name="keypair_save_public">Uložit veřejný klíč</string>
+    <string name="keypair_save_private">Uložit soukromý klíč</string>
+</resources>

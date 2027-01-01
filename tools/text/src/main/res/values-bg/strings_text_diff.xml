@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_diff_title">Сравняване на текстове</string>
+    <string name="text_diff_description">Сравняване на два текста ред по ред</string>
+    <string name="text_diff_keywords">diff, compare, patch, unified, разлики, сравнение, промени</string>
+    <string name="text_diff_old_text">Стар текст</string>
+    <string name="text_diff_new_text">Нов текст</string>
+    <string name="text_diff_differences">Разлики</string>
+    <string name="text_diff_open_old">Отваряне на файл като стар текст</string>
+    <string name="text_diff_open_new">Отваряне на файл като нов текст</string>
+    <string name="text_diff_swap">Размяна на стария и новия текст</string>
+    <string name="text_diff_copy_differences">Копиране на разликите</string>
+    <string name="text_diff_share_patch">Споделяне на пача</string>
+    <string name="text_diff_save_patch">Запазване на пача</string>
+    <string name="text_diff_mode_words">Думи</string>
+    <string name="text_diff_mode_chars">Знаци</string>
+    <string name="text_diff_mode_patch">Пач</string>
+    <string name="text_diff_trim_lines">Без интервали в краищата</string>
+    <string name="text_diff_ignore_spaces">Игнориране на интервалите</string>
+    <string name="text_diff_ignore_blank_lines">Игнориране на празните редове</string>
+    <string name="text_diff_summary">%1$s, %2$s</string>
+    <plurals name="text_diff_summary_lines">
+        <item quantity="one">+%1$d −%2$d ред</item>
+        <item quantity="other">+%1$d −%2$d реда</item>
+    </plurals>
+    <plurals name="text_diff_summary_changes">
+        <item quantity="one">%1$d промяна</item>
+        <item quantity="other">%1$d промени</item>
+    </plurals>
+    <string name="text_diff_computing">Изчисляване…</string>
+    <string name="text_diff_empty">Въведете текст за сравняване.</string>
+    <string name="text_diff_identical">Текстовете са еднакви.</string>
+    <string name="text_diff_only_line_endings">Всички редове съвпадат. Различават се само краищата на редовете.</string>
+    <string name="text_diff_none_with_options">Няма разлики при текущите опции за игнориране.</string>
+    <string name="text_diff_too_many_differences">Текстовете се различават на твърде много места, за да се сравнят. Сравнете по-кратки части.</string>
+    <string name="text_diff_too_large">Текстовете са твърде големи за сравняване. Сравнете по-кратки части.</string>
+    <string name="text_diff_binary_file">Това изглежда като двоичен файл. Отворете текстов файл.</string>
+</resources>

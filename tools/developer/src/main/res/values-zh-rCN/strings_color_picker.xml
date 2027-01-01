@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_picker_title">颜色转换</string>
+    <string name="color_picker_description">在 HEX、RGB、HSL 和 HSV 之间转换颜色</string>
+    <string name="color_picker_keywords">hex, rgb, hsl, hsv, oklch, lab, cmyk, 色值, 取色器, 吸管, 拾色器</string>
+    <string name="color_picker_from_image">从图片取色</string>
+    <string name="color_picker_dominant_colors">主要颜色</string>
+    <string name="color_picker_use_swatch">使用%1$s %2$s</string>
+    <string name="color_picker_format_name">名称</string>
+</resources>

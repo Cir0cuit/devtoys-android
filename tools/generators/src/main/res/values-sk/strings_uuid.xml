@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="uuid_title">Generátor UUID</string>
+    <string name="uuid_description">Generovanie a dekódovanie UUID v1–v7</string>
+    <string name="uuid_keywords">uuid, guid, generovať, generate, v7, v5, dekódovať, identifikátor</string>
+    <string name="uuid_version">Verzia</string>
+    <string name="uuid_version_v4">v4 náhodné</string>
+    <string name="uuid_version_v7">v7 zoradené podľa času</string>
+    <string name="uuid_version_v1">v1 čas + uzol</string>
+    <string name="uuid_version_v5">v5 názov, SHA-1</string>
+    <string name="uuid_version_v3">v3 názov, MD5</string>
+    <string name="uuid_version_nil">Nil</string>
+    <string name="uuid_version_max">Max</string>
+    <string name="uuid_namespace">Menný priestor</string>
+    <string name="uuid_namespace_custom">Vlastný</string>
+    <string name="uuid_namespace_uuid">UUID menného priestoru</string>
+    <string name="uuid_name">Názov</string>
+    <string name="uuid_namespace_missing">Zadajte UUID menného priestoru.</string>
+    <string name="uuid_error_namespace">Vlastný menný priestor nie je platné UUID. Zadajte 32 šestnástkových číslic so spojovníkmi alebo bez nich.</string>
+    <string name="uuid_format">Formát</string>
+    <string name="uuid_format_plain">Obyčajný</string>
+    <string name="uuid_format_braces">Zátvorky {}</string>
+    <string name="uuid_uppercase">Veľké písmená</string>
+    <string name="uuid_hyphens">Spojovníky</string>
+    <string name="uuid_json_array">Pole JSON</string>
+    <plurals name="uuid_count">
+        <item quantity="one">%1$d UUID</item>
+        <item quantity="few">%1$d UUID</item>
+        <item quantity="many">%1$d UUID</item>
+        <item quantity="other">%1$d UUID</item>
+    </plurals>
+</resources>

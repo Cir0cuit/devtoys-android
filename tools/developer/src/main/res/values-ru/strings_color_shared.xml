@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_field">Цвет</string>
+    <string name="color_paste">Вставить в «%1$s»</string>
+    <string name="color_paste_none">В буфере обмена нет цвета. Скопируйте hex-код, rgb(), hsl() или название цвета.</string>
+    <string name="color_error_invalid">Это не цвет. Используйте #RRGGBB, rgb(), hsl(), hsv(), lab(), oklch() или название цвета CSS.</string>
+    <string name="color_red">Красный</string>
+    <string name="color_green">Зелёный</string>
+    <string name="color_blue">Синий</string>
+    <string name="color_alpha">Альфа</string>
+    <string name="color_channel_value">%1$s, значение</string>
+    <string name="color_image_remove">Удалить изображение</string>
+    <string name="color_image_open_failed">Не удалось открыть изображение. Выберите файл JPEG, PNG или WebP.</string>
+    <string name="color_swatch_light_vibrant">Светлый насыщенный</string>
+    <string name="color_swatch_vibrant">Насыщенный</string>
+    <string name="color_swatch_dark_vibrant">Тёмный насыщенный</string>
+    <string name="color_swatch_light_muted">Светлый приглушённый</string>
+    <string name="color_swatch_muted">Приглушённый</string>
+    <string name="color_swatch_dark_muted">Тёмный приглушённый</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_replace_title">Cari &amp; ganti</string>
+    <string name="find_replace_description">Ganti teks atau kecocokan regex</string>
+    <string name="find_replace_keywords">find, replace, search, temukan, regex, substitute, sed</string>
+    <string name="find_replace_find">Cari</string>
+    <string name="find_replace_with">Ganti dengan</string>
+    <string name="find_replace_with_syntax">Ganti dengan (%1$s)</string>
+    <string name="find_replace_whole_word">Kata utuh</string>
+    <string name="find_replace_multiline">^$ per baris</string>
+    <string name="find_replace_dot_all">. cocok dengan baris baru</string>
+    <string name="find_replace_result">Hasil</string>
+    <plurals name="find_replace_count">
+        <item quantity="other">%1$d kecocokan diganti</item>
+    </plurals>
+    <string name="find_replace_share_result">Bagikan hasil</string>
+    <string name="find_replace_copy_result">Salin hasil</string>
+    <string name="find_replace_error_pattern">Pola tidak valid: %1$s. Escape karakter khusus dengan \\ atau nonaktifkan “Regex”.</string>
+    <string name="find_replace_error_pattern_at">Pola tidak valid: %1$s di dekat posisi %2$d. Escape karakter khusus dengan \\ atau nonaktifkan “Regex”.</string>
+    <string name="find_replace_error_replacement">Teks pengganti tidak valid: %1$s. Tulis $ literal sebagai %2$s dan \\ literal sebagai %3$s.</string>
+    <string name="find_replace_error_group">Teks pengganti tidak valid: %1$s. Gunakan nomor grup yang ada dalam pola.</string>
+</resources>

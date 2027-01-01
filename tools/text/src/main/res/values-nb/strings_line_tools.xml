@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="line_tools_title">Linjeverktøy</string>
+    <string name="line_tools_description">Sorter, filtrer, dedupliser, slå sammen eller rett linjer</string>
+    <string name="line_tools_keywords">linje, sortere, duplikater, telle, grep, filtrere, slå sammen, dele opp, crlf, uniq, stokke</string>
+    <string name="line_tools_operation">Operasjon</string>
+    <string name="line_tools_op_sort">Sorter A–Å</string>
+    <string name="line_tools_op_sort_desc">Sorter Å–A</string>
+    <string name="line_tools_op_natural">Sorter naturlig</string>
+    <string name="line_tools_op_sort_ignore_case">Sorter, ignorer store/små bokstaver</string>
+    <string name="line_tools_op_sort_length">Sorter etter lengde</string>
+    <string name="line_tools_op_reverse">Snu rekkefølgen</string>
+    <string name="line_tools_op_shuffle">Stokk</string>
+    <string name="line_tools_op_dedupe">Fjern duplikater</string>
+    <string name="line_tools_op_dedupe_ignore_case">Fjern duplikater, ignorer store/små bokstaver</string>
+    <string name="line_tools_op_duplicates">Behold bare duplikater</string>
+    <string name="line_tools_op_count_each">Tell forekomster</string>
+    <string name="line_tools_op_filter">Filtrer linjer (grep)</string>
+    <string name="line_tools_op_join">Slå sammen linjer til en liste</string>
+    <string name="line_tools_op_split">Del opp i linjer</string>
+    <string name="line_tools_op_remove_blank">Fjern tomme linjer</string>
+    <string name="line_tools_op_trim">Trim linjer</string>
+    <string name="line_tools_op_trim_end">Fjern blanktegn på slutten</string>
+    <string name="line_tools_op_number">Nummerer linjer</string>
+    <string name="line_tools_op_unnumber">Fjern linjenumre</string>
+    <string name="line_tools_op_tabs_to_spaces">Tabulatorer til mellomrom</string>
+    <string name="line_tools_op_spaces_to_tabs">Innledende mellomrom til tabulatorer</string>
+    <string name="line_tools_op_to_lf">Linjeslutt til LF</string>
+    <string name="line_tools_op_to_crlf">Linjeslutt til CRLF</string>
+    <string name="line_tools_op_remove_bom">Fjern BOM</string>
+    <string name="line_tools_pattern_regex">Regulært uttrykk</string>
+    <string name="line_tools_pattern_text">Søketekst</string>
+    <string name="line_tools_invert">Inverter</string>
+    <string name="line_tools_shuffle_again">Stokk på nytt</string>
+    <string name="line_tools_separator">Skilletegn</string>
+    <string name="line_tools_wrap">Klammer</string>
+    <string name="line_tools_wrap_none">Ingen</string>
+    <string name="line_tools_quote">Anførselstegn</string>
+    <string name="line_tools_quote_none">Ingen</string>
+    <string name="line_tools_quote_single">\'a\' (dobler \' inni)</string>
+    <string name="line_tools_quote_double">\"a\" (\\\" inni)</string>
+    <string name="line_tools_delimiter">Skilletegn</string>
+    <string name="line_tools_delimiter_hint">La stå tomt for å dele opp ved blanktegn</string>
+    <string name="line_tools_tab_width">Tabulatorbredde</string>
+    <string name="line_tools_output_title">Utdata, %1$s</string>
+    <string name="line_tools_output_title_ending">Utdata, %1$s, %2$s</string>
+    <plurals name="line_tools_lines">
+        <item quantity="one">%1$d linje</item>
+        <item quantity="other">%1$d linjer</item>
+    </plurals>
+    <plurals name="line_tools_lines_of">
+        <item quantity="one">%1$d av %2$d linje</item>
+        <item quantity="other">%1$d av %2$d linjer</item>
+    </plurals>
+    <string name="line_tools_mixed_endings">Blandet linjeslutt</string>
+    <string name="line_tools_ending_and_bom">%1$s, BOM</string>
+    <string name="line_tools_error_regex">Ugyldig regex: %1$s. Escape spesialtegn som ( [ . * med \\.</string>
+    <string name="line_tools_error_unclosed_class">Mangler ] for å lukke tegnklassen</string>
+    <string name="line_tools_error_too_large">Resultatet er for stort for minnet på denne enheten.</string>
+</resources>

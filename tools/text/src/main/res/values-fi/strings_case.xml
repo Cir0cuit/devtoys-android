@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="case_title">Kirjainkokomuunnin</string>
+    <string name="case_description">Muunna teksti: isot, pienet, otsikko, camel, snake tai kebab</string>
+    <string name="case_keywords">case, kirjainkoko, isot kirjaimet, pienet kirjaimet, versaali, camel, snake, kebab, otsikko, slug, slugify, train, dot</string>
+    <string name="case_upper">Isot kirjaimet</string>
+    <string name="case_lower">Pienet kirjaimet</string>
+    <string name="case_title_case">Otsikkotyyli</string>
+    <string name="case_sentence">Virketyyli</string>
+    <string name="case_slug">Slug</string>
+    <string name="case_ascii_fold">ASCII-kirjaimiksi</string>
+    <string name="case_swap">Käänteinen kirjainkoko</string>
+    <string name="case_alternating">Vuorotteleva kirjainkoko</string>
+    <string name="case_detected">Tunnistettu: %1$s</string>
+    <string name="case_share_named">Jaa ”%1$s”</string>
+    <string name="case_device_locale">Käytä laitteen kieliasetusta tavallisen tekstin tyyleissä</string>
+    <string name="case_hint">Kopioi rivi napauttamalla sitä, jaa painamalla pitkään.</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encoders_input_encode">Κείμενο για κωδικοποίηση</string>
+    <string name="encoders_input_decode">Κείμενο για αποκωδικοποίηση</string>
+    <string name="encoders_output_encoded">Κωδικοποιημένο</string>
+    <string name="encoders_output_decoded">Αποκωδικοποιημένο</string>
+    <string name="encoders_decode_result">Αποκωδικοποίηση αποτελέσματος</string>
+    <string name="encoders_encode_result">Κωδικοποίηση αποτελέσματος</string>
+    <string name="encoders_error_not_converted">Δεν ήταν δυνατή η μετατροπή αυτής της εισόδου.</string>
+    <string name="encoders_binary_summary">Δυαδικά δεδομένα · %1$s · %2$s</string>
+    <string name="encoders_hex_dump">Hex dump</string>
+    <string name="encoders_hex_dump_beginning">Hex dump (πρώτα 4 KB)</string>
+    <string name="encoders_type_unknown">άγνωστος τύπος</string>
+    <string name="encoders_type_png">εικόνα PNG</string>
+    <string name="encoders_type_jpeg">εικόνα JPEG</string>
+    <string name="encoders_type_gif">εικόνα GIF</string>
+    <string name="encoders_type_webp">εικόνα WebP</string>
+    <string name="encoders_type_pdf">έγγραφο PDF</string>
+    <string name="encoders_type_zip">αρχείο ZIP</string>
+    <string name="encoders_type_gzip">δεδομένα GZip</string>
+    <string name="encoders_type_der">δεδομένα DER (ASN.1)</string>
+    <string name="encoders_type_elf">δυαδικό αρχείο ELF</string>
+</resources>

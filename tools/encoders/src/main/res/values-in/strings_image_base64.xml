@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="image_base64_title">Gambar ↔ Base64</string>
+    <string name="image_base64_description">Ubah gambar menjadi Base64 dan sebaliknya</string>
+    <string name="image_base64_keywords">image, encode, decode, picture, foto, data uri</string>
+    <string name="image_base64_mode_encode">Ke Base64</string>
+    <string name="image_base64_mode_decode">Ke gambar</string>
+    <string name="image_base64_pick_image">Pilih gambar</string>
+    <string name="image_base64_take_photo">Ambil foto</string>
+    <string name="image_base64_no_camera">Tidak ada aplikasi kamera yang tersedia</string>
+    <string name="image_base64_add_prefix">Tambahkan prefiks data URI</string>
+    <string name="image_base64_selected_image">Gambar yang dipilih</string>
+    <string name="image_base64_save_txt">Simpan sebagai .txt</string>
+    <string name="image_base64_copy_all">Salin semua</string>
+    <string name="image_base64_copy_all_unavailable">Salin semua, tidak tersedia: terlalu panjang untuk papan klip</string>
+    <string name="image_base64_clipboard_too_long">Terlalu panjang untuk papan klip Android. Simpan sebagai file teks.</string>
+    <string name="image_base64_shortened">Menampilkan %1$d karakter pertama dari %2$,d.</string>
+    <string name="image_base64_warning_not_image">File ini tidak dapat dibaca sebagai gambar, jadi yang dienkode adalah byte mentahnya.</string>
+    <string name="image_base64_error_too_large">Gambar ini terlalu besar untuk dimuat. Coba yang lebih kecil.</string>
+    <string name="image_base64_error_open">Tidak dapat memuat gambar: file tidak dapat dibuka. Coba file lain.</string>
+    <string name="image_base64_error_load_reason">Tidak dapat memuat gambar: %1$s. Coba file lain.</string>
+    <string name="image_base64_error_load">Tidak dapat memuat gambar. Coba file lain.</string>
+    <string name="image_base64_load_txt">Muat .txt</string>
+    <string name="image_base64_save_png">Simpan PNG</string>
+    <string name="image_base64_decode_input">Base64 atau data URI</string>
+    <string name="image_base64_preview">Pratinjau · %1$d × %2$d</string>
+    <string name="image_base64_decoded_image">Gambar hasil dekode</string>
+    <string name="image_base64_share_chooser">Bagikan gambar</string>
+    <string name="image_base64_error_share">Tidak dapat membagikan gambar</string>
+    <string name="image_base64_error_not_image">Base64 ini bukan gambar yang dapat dibaca perangkat ini. Pastikan datanya lengkap.</string>
+    <string name="image_base64_error_invalid">Tidak dapat mendekode Base64 ini. Pastikan datanya lengkap.</string>
+    <string name="image_base64_error_too_large_device">Gambar ini terlalu besar untuk perangkat ini. Coba yang lebih kecil.</string>
+    <string name="image_base64_error_clipboard_empty">Papan klip tidak berisi teks. Salin Base64 terlebih dahulu.</string>
+    <string name="image_base64_error_clipboard">Tidak dapat membaca papan klip. Coba muat file .txt.</string>
+    <string name="image_base64_error_text_file_reason">Tidak dapat membaca file teks: %1$s</string>
+    <string name="image_base64_error_text_file">Tidak dapat membaca file teks.</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_shared_text">टेक्स्ट</string>
+    <string name="text_shared_regex">Regex</string>
+    <string name="text_shared_ignore_case">केस अनदेखा करें</string>
+    <string name="text_shared_use_result">नतीजे को इनपुट बनाएं</string>
+    <string name="text_shared_regex_slow">मैच ढूंढने में 2 s से ज़्यादा लगे। ज़्यादा सटीक पैटर्न या छोटा टेक्स्ट इस्तेमाल करें।</string>
+    <string name="text_shared_regex_too_deep">इस टेक्स्ट पर पैटर्न को बहुत ज़्यादा मेमोरी चाहिए। दोहराए जाने वाले ग्रुप आसान बनाएं या टेक्स्ट छोटा करें।</string>
+    <string name="text_shared_regex_stuck">पिछले पैटर्न अब भी चल रहे हैं। regex इस्तेमाल करने के लिए ऐप को पूरी तरह बंद करके फिर से खोलें।</string>
+</resources>

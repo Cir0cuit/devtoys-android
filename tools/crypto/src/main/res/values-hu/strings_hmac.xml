@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hmac_title">HMAC-kalkulátor</string>
+    <string name="hmac_description">Szöveg aláírása vagy ellenőrzése HMAC-kulccsal</string>
+    <string name="hmac_keywords">hmac, hash, signature, webhook, verify, aláírás, ellenőrzés, titkos kulcs</string>
+    <string name="hmac_message_label">Üzenet</string>
+    <string name="hmac_key_label">Titkos kulcs</string>
+    <string name="hmac_message_encoding">Üzenet</string>
+    <string name="hmac_key_encoding">Kulcs</string>
+    <string name="hmac_expected_label">Várt aláírás (nem kötelező)</string>
+    <string name="hmac_expected_paste">Aláírás beillesztése</string>
+    <string name="hmac_signature_valid">Érvényes aláírás</string>
+    <string name="hmac_signature_invalid">Érvénytelen. Ellenőrizze a kulcsot, a kódolását és az algoritmust.</string>
+    <string name="hmac_error_empty_key">A kulcs dekódolás után üres. Legalább egy bájtot adjon meg.</string>
+    <string name="hmac_error_failed">Nem sikerült kiszámítani: %1$s. Válasszon másik algoritmust.</string>
+</resources>

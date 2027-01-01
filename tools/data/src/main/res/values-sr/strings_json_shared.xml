@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_save_as">Сачувај као</string>
+    <string name="json_use_result">Користи резултат као улаз</string>
+    <string name="json_indentation">Увлачење</string>
+    <string name="json_indent_tab">Табулатор</string>
+    <string name="json_sort_keys">Сортирај кључеве</string>
+    <string name="json_tree_copy_value">Копирај вредност</string>
+    <string name="json_tree_copy_path">Копирај путању</string>
+    <string name="json_tree_collapse">Скупи</string>
+    <string name="json_tree_expand">Прошири</string>
+    <string name="json_tree_show_more">Прикажи још %1$d</string>
+    <string name="json_tree_hint">Додирните да бисте проширили или копирали вредност. Додирните и задржите да бисте копирали њену путању.</string>
+    <string name="json_error_position">Ред %1$d, колона %2$d: %3$s.</string>
+    <string name="json_reason_malformed">неправилно формиран JSON</string>
+    <string name="json_reason_invalid">неисправан JSON</string>
+    <string name="json_reason_trailing">неочекиван садржај после JSON вредности</string>
+    <string name="json_reason_end_of_input">крај улаза</string>
+    <string name="json_reason_expected_name">очекиван је назив кључа</string>
+    <string name="json_reason_expected_colon">очекивана је \':\'</string>
+    <string name="json_reason_expected_value">очекивана је вредност</string>
+    <string name="json_reason_unexpected_value">неочекивана вредност</string>
+    <string name="json_reason_unterminated_array">низ није затворен</string>
+    <string name="json_reason_unterminated_object">објекат није затворен</string>
+    <string name="json_reason_unterminated_string">стринг није затворен</string>
+    <string name="json_reason_unterminated_comment">коментар није затворен</string>
+    <string name="json_reason_unterminated_escape">ескејп секвенца није завршена</string>
+    <string name="json_reason_invalid_escape">неисправна ескејп секвенца</string>
+    <string name="json_reason_bad_unicode_escape">неправилно формирана Unicode ескејп секвенца %1$s</string>
+    <string name="json_reason_escaped_apostrophe">ескејпован знак \"\'\" није исправан у строгом режиму</string>
+    <string name="json_reason_escaped_newline">прелом реда не може да се ескејпује у строгом режиму</string>
+    <string name="json_reason_control_characters">неескејповани контролни знакови (\\u0000-\\u001F) нису дозвољени у строгом режиму</string>
+    <string name="json_reason_invalid_yaml">неисправан YAML</string>
+    <string name="json_error_invalid">Неисправан JSON.</string>
+    <string name="json_error_invalid_yaml">Неисправан YAML</string>
+    <string name="json_error_yaml_too_large">Документ је превелик када се његова сидра (anchors) развију.</string>
+    <string name="json_notice_duplicate_key">Дуплирани кључ „%1$s“ у реду %2$d. Задржана је само последња вредност.</string>
+    <string name="json_notice_foreign_numbers">Вредности без наводника које нису JSON бројеви, као што су 0xFF, .5 или NaN, постале су стрингови.</string>
+</resources>

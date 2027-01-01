@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_tools">Инструменти</string>
+    <string name="tab_favorites">Любими</string>
+    <string name="tab_settings">Настройки</string>
+    <string name="tools_search">Търсене в %1$d инструмента</string>
+    <string name="tools_search_clear">Изчистване на търсенето</string>
+    <string name="tools_search_empty">Няма инструменти, които съответстват на „%1$s“. Опитайте с по-кратка дума.</string>
+    <string name="tools_recent">Скорошни</string>
+    <string name="tools_favorite">Любим</string>
+    <string name="favorites_empty">Още няма любими</string>
+    <string name="favorites_empty_note">Отворете инструмент и докоснете звездата или натиснете и задръжте инструмента в списъка.</string>
+    <string name="share_no_tool">Няма инструмент, който може да отвори това</string>
+    <string name="share_open_failed">Файлът не може да се отвори: %1$s</string>
+    <string name="share_open_image">Отваряне на изображението чрез</string>
+    <string name="share_open_text">Отваряне на текста чрез</string>
+    <string name="share_open_file">Отваряне на „%1$s“ чрез</string>
+    <string name="settings_language">Език</string>
+    <string name="settings_language_system">По подразбиране за системата</string>
+    <string name="settings_appearance">Външен вид</string>
+    <string name="settings_theme">Тема</string>
+    <string name="settings_theme_system">Системна</string>
+    <string name="settings_theme_light">Светла</string>
+    <string name="settings_theme_dark">Тъмна</string>
+    <string name="settings_accent">Акцент</string>
+    <string name="settings_amoled">Черно за AMOLED</string>
+    <string name="settings_amoled_note">Чисто черен фон в тъмната тема</string>
+    <string name="settings_amoled_unavailable">Налично в тъмната тема</string>
+    <string name="settings_display">Екран</string>
+    <string name="settings_hide_status_bar">Скриване на лентата на състоянието</string>
+    <string name="settings_accessibility">Достъпност</string>
+    <string name="settings_high_contrast">Висок контраст</string>
+    <string name="settings_high_contrast_note">По-силен контраст на текста и контурите</string>
+    <string name="settings_about">За приложението</string>
+    <string name="settings_report">Съобщаване за грешка или предложение за функция</string>
+    <string name="settings_source">Изходен код</string>
+    <string name="settings_libraries">Лицензи за отворен код</string>
+    <string name="settings_license">Лиценз (Apache 2.0)</string>
+    <string name="settings_privacy">Политика за поверителност</string>
+    <string name="settings_version">Версия %1$s</string>
+</resources>

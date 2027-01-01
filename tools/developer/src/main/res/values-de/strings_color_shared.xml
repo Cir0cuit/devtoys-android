@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_field">Farbe</string>
+    <string name="color_paste">In „%1$s“ einfügen</string>
+    <string name="color_paste_none">Die Zwischenablage enthält keine Farbe. Einen Hex-Code, rgb(), hsl() oder einen Farbnamen kopieren.</string>
+    <string name="color_error_invalid">Keine gültige Farbe. #RRGGBB, rgb(), hsl(), hsv(), lab(), oklch() oder einen CSS-Farbnamen verwenden.</string>
+    <string name="color_red">Rot</string>
+    <string name="color_green">Grün</string>
+    <string name="color_blue">Blau</string>
+    <string name="color_alpha">Alpha</string>
+    <string name="color_channel_value">Wert für %1$s</string>
+    <string name="color_image_remove">Bild entfernen</string>
+    <string name="color_image_open_failed">Bild konnte nicht geöffnet werden. Ein JPEG-, PNG- oder WebP-Bild auswählen.</string>
+    <string name="color_swatch_light_vibrant">Kräftig, hell</string>
+    <string name="color_swatch_vibrant">Kräftig</string>
+    <string name="color_swatch_dark_vibrant">Kräftig, dunkel</string>
+    <string name="color_swatch_light_muted">Gedämpft, hell</string>
+    <string name="color_swatch_muted">Gedämpft</string>
+    <string name="color_swatch_dark_muted">Gedämpft, dunkel</string>
+</resources>

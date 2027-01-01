@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idinspect_hint">Genkender UUID, ULID, KSUID, ObjectId og Snowflake-ID\'er.</string>
+    <string name="idinspect_error_empty">Indsæt et ID for at undersøge det.</string>
+    <string name="idinspect_error_unknown">ID\'et genkendes ikke.</string>
+    <string name="idinspect_error_unrecognized">ID\'et genkendes ikke. Indsæt et UUID (32 hex-cifre eller Base64), ULID (26 tegn), KSUID (27 tegn), ObjectId (24 hex-cifre) eller Snowflake (15–19 cifre).</string>
+    <string name="idinspect_error_snowflake_too_large">%1$s er for stort til et 64-bit Snowflake-ID.</string>
+    <string name="idinspect_type">Type</string>
+    <string name="idinspect_time_utc">Tid (UTC)</string>
+    <string name="idinspect_time_local">Lokal tid</string>
+    <string name="idinspect_unix_ms">Unix-tid (ms)</string>
+    <string name="idinspect_version">Version</string>
+    <string name="idinspect_version_none">Ingen</string>
+    <string name="idinspect_variant">Variant</string>
+    <string name="idinspect_variant_ncs">NCS (ældre)</string>
+    <string name="idinspect_variant_microsoft">Microsoft (ældre)</string>
+    <string name="idinspect_variant_reserved">Reserveret</string>
+    <string name="idinspect_clock_sequence">Clock-sekvens</string>
+    <string name="idinspect_node">Node</string>
+    <string name="idinspect_canonical">Kanonisk</string>
+    <string name="idinspect_braced_uppercase">Krøllede parenteser, store bogstaver</string>
+    <string name="idinspect_as_ulid">Som ULID</string>
+    <string name="idinspect_as_uuid">Som UUID</string>
+    <string name="idinspect_random_process">Tilfældig værdi / proces</string>
+    <string name="idinspect_counter">Tæller</string>
+    <string name="idinspect_randomness">Tilfældig del</string>
+    <string name="idinspect_payload">Payload</string>
+    <string name="idinspect_time_discord">Discord-tid (UTC)</string>
+    <string name="idinspect_time_twitter">Twitter/X-tid (UTC)</string>
+    <string name="idinspect_machine">Maskin-ID</string>
+    <string name="idinspect_machine_value">%1$d (5 høje bits: %2$d, 5 lave bits: %3$d)</string>
+    <string name="idinspect_sequence">Sekvens</string>
+</resources>

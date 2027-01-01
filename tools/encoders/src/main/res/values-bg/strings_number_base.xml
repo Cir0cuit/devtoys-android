@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="number_base_title">Конвертор на бройни системи</string>
+    <string name="number_base_description">Конвертиране на числа между bin, oct, dec и hex</string>
+    <string name="number_base_keywords">base, converter, binary, hex, two\'s complement, signed, endian, radix, двоична, осмична, десетична, шестнадесетична, основа, допълнителен код</string>
+    <string name="number_base_number">Число</string>
+    <string name="number_base_input_base">Основа на въведеното число</string>
+    <string name="number_base_tab_dec">Dec</string>
+    <string name="number_base_tab_hex">Hex</string>
+    <string name="number_base_tab_bin">Bin</string>
+    <string name="number_base_tab_oct">Oct</string>
+    <string name="number_base_width">Разрядност</string>
+    <string name="number_base_width_any">Произволна</string>
+    <string name="number_base_width_bits">%1$d бита</string>
+    <string name="number_base_other_base">Друга основа</string>
+    <string name="number_base_group_digits">Групиране на цифрите</string>
+    <string name="number_base_prefix">Префикс</string>
+    <string name="number_base_decimal">Десетично</string>
+    <string name="number_base_unsigned">Без знак</string>
+    <string name="number_base_signed">Със знак</string>
+    <string name="number_base_hexadecimal">Шестнадесетично</string>
+    <string name="number_base_binary">Двоично</string>
+    <string name="number_base_octal">Осмично</string>
+    <string name="number_base_base_n">Основа %1$d</string>
+    <string name="number_base_bytes_big_endian">Байтове, big-endian</string>
+    <string name="number_base_bytes_little_endian">Байтове, little-endian</string>
+    <string name="number_base_error_decimal">Това не е валидно десетично число. Използвайте цифрите 0-9.</string>
+    <string name="number_base_error_hexadecimal">Това не е валидно шестнадесетично число. Използвайте цифрите 0-9 и A-F.</string>
+    <string name="number_base_error_binary">Това не е валидно двоично число. Използвайте само 0 и 1.</string>
+    <string name="number_base_error_octal">Това не е валидно осмично число. Използвайте цифрите 0-7.</string>
+    <plurals name="number_base_error_too_wide">
+        <item quantity="one">Това число не се побира в %1$d бит. Изберете по-голяма разрядност или „Произволна“.</item>
+        <item quantity="other">Това число не се побира в %1$d бита. Изберете по-голяма разрядност или „Произволна“.</item>
+    </plurals>
+</resources>

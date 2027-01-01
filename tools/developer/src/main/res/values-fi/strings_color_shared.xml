@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_field">Väri</string>
+    <string name="color_paste">Liitä kenttään ”%1$s”</string>
+    <string name="color_paste_none">Leikepöydällä ei ole väriä. Kopioi heksakoodi, rgb(), hsl() tai värin nimi.</string>
+    <string name="color_error_invalid">Tämä ei ole väri. Käytä muotoa #RRGGBB, rgb(), hsl(), hsv(), lab(), oklch() tai CSS-värin nimeä.</string>
+    <string name="color_red">Punainen</string>
+    <string name="color_green">Vihreä</string>
+    <string name="color_blue">Sininen</string>
+    <string name="color_alpha">Alfa</string>
+    <string name="color_channel_value">%1$s, arvo</string>
+    <string name="color_image_remove">Poista kuva</string>
+    <string name="color_image_open_failed">Kuvaa ei voitu avata. Valitse JPEG-, PNG- tai WebP-kuva.</string>
+    <string name="color_swatch_light_vibrant">Vaalea eloisa</string>
+    <string name="color_swatch_vibrant">Eloisa</string>
+    <string name="color_swatch_dark_vibrant">Tumma eloisa</string>
+    <string name="color_swatch_light_muted">Vaalea hillitty</string>
+    <string name="color_swatch_muted">Hillitty</string>
+    <string name="color_swatch_dark_muted">Tumma hillitty</string>
+</resources>

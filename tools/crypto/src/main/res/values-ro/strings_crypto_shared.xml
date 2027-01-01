@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crypto_encoding_text">Text</string>
+    <string name="crypto_show_named">Afișează „%1$s”</string>
+    <string name="crypto_hide_named">Ascunde „%1$s”</string>
+    <string name="crypto_matches">Corespunde</string>
+    <string name="crypto_error_input_hex">Intrarea nu conține hex valid. Folosește perechi de caractere 0-9 și a-f.</string>
+    <string name="crypto_error_key_hex">Cheia nu conține hex valid. Folosește perechi de caractere 0-9 și a-f.</string>
+    <string name="crypto_error_message_hex">Mesajul nu conține hex valid. Folosește perechi de caractere 0-9 și a-f.</string>
+    <string name="crypto_error_input_base64">Intrarea nu conține Base64 valid. Verifică dacă lipsesc caractere sau sunt în plus.</string>
+    <string name="crypto_error_key_base64">Cheia nu conține Base64 valid. Verifică dacă lipsesc caractere sau sunt în plus.</string>
+    <string name="crypto_error_message_base64">Mesajul nu conține Base64 valid. Verifică dacă lipsesc caractere sau sunt în plus.</string>
+</resources>

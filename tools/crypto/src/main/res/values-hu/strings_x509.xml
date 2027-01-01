@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="x509_title">X.509-tanúsítványdekódoló</string>
+    <string name="x509_description">PEM-, DER- és PKCS#7-tanúsítványok vizsgálata</string>
+    <string name="x509_keywords">x509, certificate, pem, der, crt, cer, p7b, ssl, tls, pin, tanúsítvány, lejárat</string>
+    <string name="x509_input">PEM- vagy Base64-tanúsítvány</string>
+    <string name="x509_empty">Illesszen be egy tanúsítványt, vagy nyisson meg egy .pem, .crt, .cer vagy .p7b fájlt a mezők megtekintéséhez.</string>
+    <string name="x509_error_input">A tanúsítvány nem olvasható. Illesszen be egy teljes PEM-blokkot vagy annak Base64-törzsét.</string>
+    <string name="x509_error_file">Ebből a fájlból nem olvasható ki tanúsítvány. Válasszon egy .pem, .crt, .cer vagy .p7b fájlt.</string>
+    <plurals name="x509_unreadable">
+        <item quantity="one">%1$d tanúsítványblokk nem olvasható, ezért nem jelenik meg.</item>
+        <item quantity="other">%1$d tanúsítványblokk nem olvasható, ezért nem jelenik meg.</item>
+    </plurals>
+    <string name="x509_certificate">Tanúsítvány</string>
+    <string name="x509_certificate_of">Tanúsítvány: %1$d/%2$d</string>
+    <string name="x509_copy_fields">Összes mező másolása</string>
+    <string name="x509_share_fields">Mezők megosztása</string>
+    <string name="x509_more_actions">További műveletek</string>
+    <string name="x509_copy_base64">Base64-törzs másolása</string>
+    <string name="x509_save_pem">Mentés PEM-ként</string>
+    <string name="x509_save_der">Mentés DER-ként (.crt)</string>
+    <string name="x509_show_more">Továbbiak megjelenítése (még %1$d)</string>
+    <string name="x509_field_subject">Tulajdonos</string>
+    <string name="x509_field_san">Tulajdonos alternatív nevei</string>
+    <string name="x509_field_issuer">Kibocsátó</string>
+    <string name="x509_field_status">Állapot</string>
+    <string name="x509_field_valid_from">Érvényesség kezdete</string>
+    <string name="x509_field_valid_to">Érvényesség vége</string>
+    <string name="x509_field_public_key">Nyilvános kulcs</string>
+    <string name="x509_field_key_usage">Kulcshasználat</string>
+    <string name="x509_field_extended_key_usage">Kibővített kulcshasználat</string>
+    <string name="x509_field_basic_constraints">Alapvető megkötések</string>
+    <string name="x509_field_serial">Sorozatszám</string>
+    <string name="x509_field_signature_algorithm">Aláírási algoritmus</string>
+    <string name="x509_field_version">Verzió</string>
+    <string name="x509_field_sha256">SHA-256-ujjlenyomat</string>
+    <string name="x509_field_sha1">SHA-1-ujjlenyomat</string>
+    <string name="x509_field_pin">Nyilvános kulcs pinje (SHA-256)</string>
+    <string name="x509_field_subject_key_id">Tulajdonos kulcsazonosítója</string>
+    <string name="x509_field_authority_key_id">Hitelesítésszolgáltató kulcsazonosítója</string>
+    <string name="x509_copied_field">%1$s: %2$s</string>
+    <string name="x509_status_expired">Lejárt</string>
+    <string name="x509_status_not_yet">Még nem érvényes</string>
+    <plurals name="x509_status_valid">
+        <item quantity="one">Érvényes, %1$d nap múlva lejár</item>
+        <item quantity="other">Érvényes, %1$d nap múlva lejár</item>
+    </plurals>
+    <plurals name="x509_key_bits">
+        <item quantity="one">%1$s, %2$d bit</item>
+        <item quantity="other">%1$s, %2$d bit</item>
+    </plurals>
+    <string name="x509_san_binary">(bináris)</string>
+    <string name="x509_not_ca">Nem CA</string>
+    <string name="x509_ca_unlimited">CA, korlátlan útvonalhossz</string>
+    <string name="x509_ca_path_length">CA, útvonalhossz: %1$d</string>
+</resources>

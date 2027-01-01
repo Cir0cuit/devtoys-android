@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="uuid_title">UUID-generator</string>
+    <string name="uuid_description">UUID\'s v1-v7 genereren en decoderen</string>
+    <string name="uuid_keywords">guid, genereren, v7, v5, decoderen, unieke id</string>
+    <string name="uuid_version">Versie</string>
+    <string name="uuid_version_v4">v4 willekeurig</string>
+    <string name="uuid_version_v7">v7 op tijd geordend</string>
+    <string name="uuid_version_v1">v1 tijd + node</string>
+    <string name="uuid_version_v5">v5 naam, SHA-1</string>
+    <string name="uuid_version_v3">v3 naam, MD5</string>
+    <string name="uuid_version_nil">Nil</string>
+    <string name="uuid_version_max">Max</string>
+    <string name="uuid_namespace">Namespace</string>
+    <string name="uuid_namespace_custom">Aangepast</string>
+    <string name="uuid_namespace_uuid">Namespace-UUID</string>
+    <string name="uuid_name">Naam</string>
+    <string name="uuid_namespace_missing">Voer de namespace-UUID in.</string>
+    <string name="uuid_error_namespace">De aangepaste namespace is geen geldige UUID. Voer 32 hex-cijfers in, met of zonder koppeltekens.</string>
+    <string name="uuid_format">Indeling</string>
+    <string name="uuid_format_plain">Standaard</string>
+    <string name="uuid_format_braces">Accolades</string>
+    <string name="uuid_uppercase">Hoofdletters</string>
+    <string name="uuid_hyphens">Koppeltekens</string>
+    <string name="uuid_json_array">JSON-array</string>
+    <plurals name="uuid_count">
+        <item quantity="one">%1$d UUID</item>
+        <item quantity="other">%1$d UUID\'s</item>
+    </plurals>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reference_search_clear">Καθαρισμός αναζήτησης</string>
+    <string name="reference_collapse">Σύμπτυξη: %1$s</string>
+    <string name="reference_expand">Ανάπτυξη: %1$s</string>
+</resources>

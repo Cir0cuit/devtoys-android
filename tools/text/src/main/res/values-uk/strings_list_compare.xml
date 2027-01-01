@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="list_compare_title">Порівняння списків</string>
+    <string name="list_compare_description">Пошук рядків з обох списків або лише з одного</string>
+    <string name="list_compare_keywords">список, порівняти, множина, перетин, об\'єднання, різниця, відсутні, рядки, compare, diff</string>
+    <string name="list_compare_list_a">Список A</string>
+    <string name="list_compare_list_b">Список B</string>
+    <string name="list_compare_result">Результат</string>
+    <string name="list_compare_list_a_header">Список A, по одному елементу в рядку</string>
+    <string name="list_compare_list_b_header">Список B, по одному елементу в рядку</string>
+    <string name="list_compare_trim">Обрізати пробіли</string>
+    <string name="list_compare_skip_empty">Без порожніх</string>
+    <string name="list_compare_show">Показати</string>
+    <string name="list_compare_set_both">В обох</string>
+    <string name="list_compare_set_only_a">Лише в A</string>
+    <string name="list_compare_set_only_b">Лише в B</string>
+    <string name="list_compare_set_union">Хоча б в одному (об\'єднання)</string>
+    <string name="list_compare_set_either_not_both">В одному, але не в обох</string>
+    <string name="list_compare_set_with_count">%1$s (%2$d)</string>
+    <plurals name="list_compare_items">
+        <item quantity="one">%1$d елемент</item>
+        <item quantity="few">%1$d елементи</item>
+        <item quantity="many">%1$d елементів</item>
+        <item quantity="other">%1$d елемента</item>
+    </plurals>
+</resources>

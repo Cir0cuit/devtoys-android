@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_formatter_title">JSON форматер</string>
+    <string name="json_formatter_description">Форматирање, провера и ескејповање JSON-а</string>
+    <string name="json_formatter_keywords">format, minify, stringify, форматирање, минификовање, валидација, провера, ескејповање, стабло, сортирање, улепшавање</string>
+    <string name="json_formatter_mode_format">Форматирај</string>
+    <string name="json_formatter_mode_escape">Ескејпуј</string>
+    <string name="json_formatter_mode_unescape">Деескејпуј</string>
+    <string name="json_formatter_text_input">Текстуални улаз</string>
+    <string name="json_formatter_lenient">Толерантно</string>
+    <string name="json_formatter_tree_view">Приказ стабла</string>
+    <string name="json_formatter_error_string">Ово није исправан JSON стринг. %1$s</string>
+    <string name="json_formatter_error_try_lenient">%1$s Исправите грешку на том месту или укључите „Толерантно“ да бисте дозволили коментаре, апострофе, кључеве без наводника и зарезе на крају.</string>
+</resources>

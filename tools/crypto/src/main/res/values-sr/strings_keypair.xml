@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keypair_title">Генератор пара кључева</string>
+    <string name="keypair_description">Генерисање RSA и EC кључева: PEM, SSH или JWK</string>
+    <string name="keypair_keywords">rsa, ec, ecdsa, ssh, pem, jwk, openssh, јавни кључ, приватни кључ, генерисање кључева</string>
+    <string name="keypair_type">Тип кључа</string>
+    <string name="keypair_ssh_comment">SSH коментар (опционо)</string>
+    <string name="keypair_generate">Генериши</string>
+    <string name="keypair_generating">Генерисање… За RSA 4096 може да потраје неколико секунди.</string>
+    <string name="keypair_error">Није могуће генерисати кључ (%1$s). Пробајте други тип кључа.</string>
+    <string name="keypair_ssh_public">OpenSSH јавни кључ</string>
+    <string name="keypair_ssh_fingerprint">SSH отисак</string>
+    <string name="keypair_public_pem">Јавни кључ (SPKI PEM)</string>
+    <string name="keypair_private_pem">Приватни кључ (PKCS#8 PEM)</string>
+    <string name="keypair_public_jwk">Јавни JWK</string>
+    <string name="keypair_private_jwk">Приватни JWK</string>
+    <string name="keypair_save_public">Сачувај јавни кључ</string>
+    <string name="keypair_save_private">Сачувај приватни кључ</string>
+</resources>

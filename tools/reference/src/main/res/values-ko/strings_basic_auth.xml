@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="basic_auth_title">Basic 인증 헤더</string>
+    <string name="basic_auth_description">HTTP Basic 인증 헤더 생성 및 디코딩</string>
+    <string name="basic_auth_keywords">basic, auth, authorization, header, http, base64, credentials, curl, 자격 증명, 사용자 이름, 비밀번호, 로그인</string>
+    <string name="basic_auth_input">Authorization 헤더 또는 토큰</string>
+    <string name="basic_auth_username">사용자 이름</string>
+    <string name="basic_auth_password">비밀번호</string>
+    <string name="basic_auth_password_show">비밀번호 표시</string>
+    <string name="basic_auth_password_hide">비밀번호 숨기기</string>
+    <string name="basic_auth_header">헤더</string>
+    <string name="basic_auth_value">값</string>
+    <string name="basic_auth_error_user_colon">사용자 이름에는 콜론(:)을 사용할 수 없습니다. 콜론을 제거하세요. 콜론은 비밀번호에만 사용할 수 있습니다.</string>
+    <string name="basic_auth_error_not_base64">올바른 Base64 형식이 아닙니다. 헤더 전체 또는 “Basic” 뒤의 값을 붙여넣으세요.</string>
+    <string name="basic_auth_error_no_colon">디코딩한 텍스트에 콜론이 없어 사용자이름:비밀번호 형식이 아닙니다. Basic 인증 값을 붙여넣었는지 확인하세요.</string>
+</resources>

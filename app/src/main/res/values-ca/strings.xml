@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_tools">Eines</string>
+    <string name="tab_favorites">Preferits</string>
+    <string name="tab_settings">Configuració</string>
+    <string name="tools_search">Cerca entre %1$d eines</string>
+    <string name="tools_search_clear">Esborra la cerca</string>
+    <string name="tools_search_empty">Cap eina coincideix amb «%1$s». Prova una paraula més curta.</string>
+    <string name="tools_recent">Recents</string>
+    <string name="tools_favorite">Preferida</string>
+    <string name="favorites_empty">Encara no hi ha preferits</string>
+    <string name="favorites_empty_note">Obre una eina i toca l\'estrella, o mantén premuda l\'eina a la llista.</string>
+    <string name="share_no_tool">Cap eina pot obrir això</string>
+    <string name="share_open_failed">No s\'ha pogut obrir el fitxer: %1$s</string>
+    <string name="share_open_image">Obre la imatge amb</string>
+    <string name="share_open_text">Obre el text amb</string>
+    <string name="share_open_file">Obre %1$s amb</string>
+    <string name="settings_language">Idioma</string>
+    <string name="settings_language_system">Predeterminat del sistema</string>
+    <string name="settings_appearance">Aparença</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_theme_system">Sistema</string>
+    <string name="settings_theme_light">Clar</string>
+    <string name="settings_theme_dark">Fosc</string>
+    <string name="settings_accent">Color d\'èmfasi</string>
+    <string name="settings_amoled">Negre AMOLED</string>
+    <string name="settings_amoled_note">Fons negre pur amb el tema fosc</string>
+    <string name="settings_amoled_unavailable">Disponible amb el tema fosc</string>
+    <string name="settings_display">Pantalla</string>
+    <string name="settings_hide_status_bar">Amaga la barra d\'estat</string>
+    <string name="settings_accessibility">Accessibilitat</string>
+    <string name="settings_high_contrast">Contrast alt</string>
+    <string name="settings_high_contrast_note">Més contrast en el text i els contorns</string>
+    <string name="settings_about">Quant a</string>
+    <string name="settings_report">Informa d\'un error o demana una funció</string>
+    <string name="settings_source">Codi font</string>
+    <string name="settings_libraries">Llicències de codi obert</string>
+    <string name="settings_license">Llicència (Apache 2.0)</string>
+    <string name="settings_privacy">Política de privacitat</string>
+    <string name="settings_version">Versió %1$s</string>
+</resources>

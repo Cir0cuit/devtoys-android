@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="image_base64_title">Resim ↔ Base64</string>
+    <string name="image_base64_description">Resimleri Base64\'e ve geriye dönüştürün</string>
+    <string name="image_base64_keywords">görsel, image, fotoğraf, png, jpg, data uri, kodla, kodu çöz, encode, decode</string>
+    <string name="image_base64_mode_encode">Base64\'e</string>
+    <string name="image_base64_mode_decode">Resme</string>
+    <string name="image_base64_pick_image">Resim seç</string>
+    <string name="image_base64_take_photo">Fotoğraf çek</string>
+    <string name="image_base64_no_camera">Kullanılabilir kamera uygulaması yok</string>
+    <string name="image_base64_add_prefix">Data URI öneki ekle</string>
+    <string name="image_base64_selected_image">Seçilen resim</string>
+    <string name="image_base64_save_txt">.txt olarak kaydet</string>
+    <string name="image_base64_copy_all">Tümünü kopyala</string>
+    <string name="image_base64_copy_all_unavailable">Tümünü kopyala, kullanılamıyor: pano için çok uzun</string>
+    <string name="image_base64_clipboard_too_long">Android panosu için çok uzun. Metin dosyası olarak kaydedin.</string>
+    <string name="image_base64_shortened">%2$,d karakterin ilk %1$d karakteri gösteriliyor.</string>
+    <string name="image_base64_warning_not_image">Bu dosya resim olarak okunamadı, bu yüzden çıktı dosyanın ham baytlarının kodlanmış hâlidir.</string>
+    <string name="image_base64_error_too_large">Bu resim yüklenemeyecek kadar büyük. Daha küçük bir resim deneyin.</string>
+    <string name="image_base64_error_open">Resim yüklenemedi: dosya açılamadı. Başka bir dosya deneyin.</string>
+    <string name="image_base64_error_load_reason">Resim yüklenemedi: %1$s. Başka bir dosya deneyin.</string>
+    <string name="image_base64_error_load">Resim yüklenemedi. Başka bir dosya deneyin.</string>
+    <string name="image_base64_load_txt">.txt yükle</string>
+    <string name="image_base64_save_png">PNG kaydet</string>
+    <string name="image_base64_decode_input">Base64 veya data URI</string>
+    <string name="image_base64_preview">Önizleme · %1$d × %2$d</string>
+    <string name="image_base64_decoded_image">Kodu çözülmüş resim</string>
+    <string name="image_base64_share_chooser">Resmi paylaş</string>
+    <string name="image_base64_error_share">Resim paylaşılamadı</string>
+    <string name="image_base64_error_not_image">Bu Base64, bu cihazın okuyabileceği bir resim değil. Eksiksiz olduğunu kontrol edin.</string>
+    <string name="image_base64_error_invalid">Bu Base64 metninin kodu çözülemedi. Eksiksiz olduğunu kontrol edin.</string>
+    <string name="image_base64_error_too_large_device">Bu resim, bu cihaz için çok büyük. Daha küçük bir resim deneyin.</string>
+    <string name="image_base64_error_clipboard_empty">Panoda metin yok. Önce Base64 metnini kopyalayın.</string>
+    <string name="image_base64_error_clipboard">Pano okunamadı. Bunun yerine bir .txt dosyası yüklemeyi deneyin.</string>
+    <string name="image_base64_error_text_file_reason">Metin dosyası okunamadı: %1$s</string>
+    <string name="image_base64_error_text_file">Metin dosyası okunamadı.</string>
+</resources>

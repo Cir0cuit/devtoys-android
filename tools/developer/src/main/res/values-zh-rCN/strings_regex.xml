@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="regex_title">正则表达式测试</string>
+    <string name="regex_description">用正则表达式测试、替换和拆分文本</string>
+    <string name="regex_keywords">regex, regexp, 匹配, 替换, 拆分, 模式, 捕获组</string>
+    <string name="regex_pattern">正则表达式</string>
+    <string name="regex_engine_note">使用 Java 正则引擎。后行断言和占有量词与 JS 和 PCRE 不同。</string>
+    <string name="regex_copy_as">复制为</string>
+    <string name="regex_sample_text">示例文本</string>
+    <string name="regex_replacement">替换为 ($1, ${name}, \\$)</string>
+    <string name="regex_flag_ignore_case">忽略大小写</string>
+    <string name="regex_flag_multiline">多行</string>
+    <string name="regex_flag_dot_all">点匹配换行符</string>
+    <string name="regex_flag_comments">注释</string>
+    <string name="regex_flag_literal">纯文本</string>
+    <string name="regex_flag_unix_lines">Unix 换行符</string>
+    <string name="regex_mode_match">匹配</string>
+    <string name="regex_mode_replace">替换</string>
+    <string name="regex_mode_split">拆分</string>
+    <string name="regex_matches">匹配项</string>
+    <string name="regex_result">结果</string>
+    <string name="regex_parts">片段</string>
+    <string name="regex_highlighted">高亮显示</string>
+    <string name="regex_no_matches">无匹配项</string>
+    <string name="regex_match_line">匹配项 %1$d (%2$d-%3$d)：%4$s</string>
+    <string name="regex_group_line">组 %1$s (%2$d-%3$d)：%4$s</string>
+    <string name="regex_group_line_null">组 %1$s：null</string>
+    <plurals name="regex_matches_truncated">
+        <item quantity="other">…（仅列出前 %1$d 个匹配项）</item>
+    </plurals>
+    <plurals name="regex_parts_truncated">
+        <item quantity="other">…（仅列出前 %1$d 个片段）</item>
+    </plurals>
+    <string name="regex_error">错误：%1$s</string>
+    <string name="regex_error_group">错误：%1$s。请用 $1 到 $n 引用正则表达式中的组，或用 \\$ 表示美元符号本身。</string>
+    <string name="regex_slow">仍在匹配。此正则表达式可能产生大量回溯；请简化 (a+)+ 这样的嵌套重复。</string>
+    <plurals name="regex_too_many_running">
+        <item quantity="other">之前的 %1$d 个正则表达式仍在运行，无法停止。请在最近任务列表中关闭应用，然后重新打开。</item>
+    </plurals>
+</resources>

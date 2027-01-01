@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_title">PERSONVERNERKLÆRING FOR DEVTOYS</string>
+    <string name="privacy_updated">Sist oppdatert: desember 2026</string>
+    <string name="privacy_intro">DevToys er en app med åpen kildekode som vedlikeholdes av Bartłomiej Aleksander Smolnik (Cir0cuit) («jeg», «meg» eller «min»). Denne siden informerer deg om mine retningslinjer for innsamling, bruk og utlevering av personopplysninger når du bruker appen («Appen»).</string>
+    <string name="privacy_zero_data_title">1. STRENG «NULLDATA»-LINJE</string>
+    <string name="privacy_zero_data">Appen bygger på en grunnleggende forpliktelse til personvern og dataminimering. Jeg samler ikke inn, behandler, loggfører eller overfører personopplysninger, bruksanalyser, telemetridata eller krasjrapporter.</string>
+    <string name="privacy_local_title">2. KUN LOKAL BEHANDLING</string>
+    <string name="privacy_local">Alle operasjoner og verktøy i Appen behandler data utelukkende på din lokale enhet. Inndataene dine, konfigurasjonene og de genererte utdataene forlater aldri enheten din og sendes aldri via mine servere eller noen tredjeparts infrastruktur. Appen er utelatt fra Androids sikkerhetskopiering i skyen. Hvis du bytter til en ny enhet med Androids direkteoverføring, kopieres innstillingene dine, favorittene og en eventuell importert produsentliste til den nye enheten.</string>
+    <string name="privacy_no_sharing_title">3. INGEN INNSAMLING ELLER DELING AV DATA</string>
+    <string name="privacy_no_sharing">Fordi Appen ikke samler inn data, forekommer det absolutt ingen deling, salg eller distribusjon av data til tredjeparter, annonsører eller analyseleverandører. Jeg sporer ikke atferden din, og jeg bygger heller ikke profiler basert på din bruk av Appen.</string>
+    <string name="privacy_permissions_title">4. ENHETSTILLATELSER</string>
+    <string name="privacy_permissions">Appen ber ikke om noen enhetstillatelser og har ikke nettverkstilgang. Å ta et bilde, velge et bilde og åpne eller lagre en fil skjer i Androids egne skjermbilder, og Appen mottar bare elementet du velger. Appen leser utklippstavlen bare når du trykker på en «Lim inn»-knapp, og skriver til den bare når du kopierer et resultat. Hvis du importerer en liste over MAC-produsenter, lagres den bare i appens private lagringsområde og forlater aldri enheten din.</string>
+    <string name="privacy_shared_content_title">5. INNHOLD DELT FRA ANDRE APPER</string>
+    <string name="privacy_shared_content">Du kan sende tekst, bilder eller filer til Appen via Androids delingsmeny, eller åpne filer med den fra en filbehandler. Delt eller åpnet innhold sendes bare videre til verktøyet du velger (eller til det ene verktøyet som håndterer filtypen), behandles på enheten din og beholdes ikke lenger enn verktøyet beholder sine inndata. Lange tekster kan bli liggende i Appens private cache i omtrent et døgn. Innholdet lagres aldri andre steder og overføres aldri. Appen mottar bare det du uttrykkelig deler eller åpner.</string>
+    <string name="privacy_children_title">6. BARNS PERSONVERN</string>
+    <string name="privacy_children">Min strenge nulldatalinje gjelder for alle. Jeg samler ikke inn personidentifiserende opplysninger fra noen, heller ikke fra barn under 13 år.</string>
+    <string name="privacy_changes_title">7. ENDRINGER I DENNE PERSONVERNERKLÆRINGEN</string>
+    <string name="privacy_changes">Endringer i denne personvernerklæringen publiseres i Appen og i det offentlige kildekoderepoet. Endringene trer i kraft når de publiseres.</string>
+    <string name="privacy_contact_title">8. KONTAKT</string>
+    <string name="privacy_contact">Hvis du har spørsmål om denne personvernerklæringen, kan du opprette en sak på:\n%1$s</string>
+    <string name="privacy_translation_note">Dette er en oversettelse. Hvis den avviker fra den engelske versjonen, gjelder den engelske versjonen.</string>
+</resources>

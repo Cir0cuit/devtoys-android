@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_formatter_title">XML-Formatierer</string>
+    <string name="xml_formatter_description">XML formatieren, minimieren, mit XPath abfragen</string>
+    <string name="xml_formatter_keywords">xml, formatter, formatieren, minimieren, minify, xpath, abfrage, einrücken</string>
+    <string name="xml_formatter_input">XML-Eingabe</string>
+    <string name="xml_formatter_xpath">XPath-Abfrage (optional)</string>
+    <string name="xml_formatter_xpath_hint">d: für einen Standard-Namespace verwenden</string>
+    <string name="xml_formatter_formatted">Formatiertes XML</string>
+    <string name="xml_formatter_minified">Minimiertes XML</string>
+    <string name="xml_formatter_xpath_result">Ergebnis</string>
+    <string name="xml_formatter_no_matches">Keine Treffer</string>
+    <plurals name="xml_formatter_matches">
+        <item quantity="one">%1$d Treffer</item>
+        <item quantity="other">%1$d Treffer</item>
+    </plurals>
+    <plurals name="xml_formatter_matches_limited">
+        <item quantity="one">%1$d Treffer, die ersten %2$d werden angezeigt</item>
+        <item quantity="other">%1$d Treffer, die ersten %2$d werden angezeigt</item>
+    </plurals>
+    <string name="xml_formatter_error_dtd">Interne DTD-Teilmengen werden nicht unterstützt</string>
+    <string name="xml_formatter_error_end_tag">%1$s erwartet, aber %2$s gefunden</string>
+    <string name="xml_formatter_error_query">Die Abfrage konnte nicht ausgeführt werden. %1$s</string>
+    <string name="xml_formatter_error_xpath">Ungültiger XPath-Ausdruck. Syntax prüfen, z. B. %1$s.</string>
+    <string name="xml_formatter_error_xpath_reason">Ungültiger XPath-Ausdruck. %1$s. Syntax prüfen, z. B. %2$s.</string>
+</resources>

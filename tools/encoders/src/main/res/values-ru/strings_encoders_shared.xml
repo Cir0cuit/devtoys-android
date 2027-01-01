@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encoders_input_encode">Текст для кодирования</string>
+    <string name="encoders_input_decode">Текст для декодирования</string>
+    <string name="encoders_output_encoded">Закодировано</string>
+    <string name="encoders_output_decoded">Декодировано</string>
+    <string name="encoders_decode_result">Декодировать это</string>
+    <string name="encoders_encode_result">Кодировать это</string>
+    <string name="encoders_error_not_converted">Не удалось преобразовать эти входные данные.</string>
+    <string name="encoders_binary_summary">Двоичные данные · %1$s · %2$s</string>
+    <string name="encoders_hex_dump">Hex-дамп</string>
+    <string name="encoders_hex_dump_beginning">Hex-дамп (первые 4 KB)</string>
+    <string name="encoders_type_unknown">неизвестный тип</string>
+    <string name="encoders_type_png">изображение PNG</string>
+    <string name="encoders_type_jpeg">изображение JPEG</string>
+    <string name="encoders_type_gif">изображение GIF</string>
+    <string name="encoders_type_webp">изображение WebP</string>
+    <string name="encoders_type_pdf">документ PDF</string>
+    <string name="encoders_type_zip">архив ZIP</string>
+    <string name="encoders_type_gzip">данные GZip</string>
+    <string name="encoders_type_der">данные DER (ASN.1)</string>
+    <string name="encoders_type_elf">двоичный файл ELF</string>
+</resources>

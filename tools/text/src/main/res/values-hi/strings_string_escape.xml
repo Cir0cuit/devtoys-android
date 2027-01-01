@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="string_escape_title">स्ट्रिंग एस्केप</string>
+    <string name="string_escape_description">कोड, SQL, शेल या CSV के लिए स्ट्रिंग एस्केप करें</string>
+    <string name="string_escape_keywords">escape, unescape, string, json, java, kotlin, sql, shell, csv, regex, unicode, quote, अनएस्केप, कोट, शेल</string>
+    <string name="string_escape_format">फ़ॉर्मैट</string>
+    <string name="string_escape_format_sql">SQL स्ट्रिंग</string>
+    <string name="string_escape_format_csv">CSV फ़ील्ड</string>
+    <string name="string_escape_format_regex">Regex लिटरल</string>
+    <string name="string_escape_escape">एस्केप करें</string>
+    <string name="string_escape_unescape">अनएस्केप करें</string>
+    <string name="string_escape_escaped">एस्केप किया गया</string>
+    <string name="string_escape_unescaped">अनएस्केप किया गया</string>
+    <string name="string_escape_error_unknown">टेक्स्ट को अनएस्केप नहीं किया जा सका।</string>
+    <string name="string_escape_error_code_point">पोज़िशन %1$d पर कोड पॉइंट U+10FFFF से ऊपर है। ज़्यादा से ज़्यादा 6 hex अंक, 10FFFF तक, इस्तेमाल करें।</string>
+    <plurals name="string_escape_error_hex_digits">
+        <item quantity="one">पोज़िशन %1$d पर अमान्य एस्केप: %2$d hex अंक होना चाहिए। बैकस्लैश को कैरेक्टर के रूप में लिखने के लिए %3$s लिखें।</item>
+        <item quantity="other">पोज़िशन %1$d पर अमान्य एस्केप: %2$d hex अंक होने चाहिए। बैकस्लैश को कैरेक्टर के रूप में लिखने के लिए %3$s लिखें।</item>
+    </plurals>
+    <string name="string_escape_error_lone_backslash">पोज़िशन %1$d पर अकेला बैकस्लैश है। बैकस्लैश को कैरेक्टर के रूप में लिखने के लिए %2$s लिखें।</string>
+    <string name="string_escape_error_unknown_escape">पोज़िशन %2$d पर अज्ञात एस्केप %1$s है। बैकस्लैश को कैरेक्टर के रूप में लिखने के लिए %3$s लिखें।</string>
+    <string name="string_escape_error_braces">पोज़िशन %2$d पर अमान्य %1$s एस्केप है। कर्ली ब्रैकेट के बीच 1 से 6 hex अंक लिखें।</string>
+    <string name="string_escape_error_single_quote">पोज़िशन %1$d पर खुला सिंगल कोट बंद नहीं किया गया है। बंद करने वाला \' जोड़ें।</string>
+    <string name="string_escape_error_double_quote">डबल कोट बंद नहीं किया गया है। बंद करने वाला \" जोड़ें।</string>
+    <string name="string_escape_error_csv_end">फ़ील्ड कोट से शुरू होता है, लेकिन कोट पर खत्म नहीं होता। बंद करने वाला \" जोड़ें।</string>
+    <string name="string_escape_error_csv_unpaired">फ़ील्ड के अंदर बिना जोड़ी वाला कोट है। कोट किए गए फ़ील्ड के अंदर हर कोट को दो बार लिखें (\"\")।</string>
+</resources>

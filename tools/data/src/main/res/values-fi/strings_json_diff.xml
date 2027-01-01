@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_diff_title">JSON-vertailu</string>
+    <string name="json_diff_description">Vertaa kahta JSON-dokumenttia rakenteen perusteella</string>
+    <string name="json_diff_keywords">json, diff, vertaa, erot, compare</string>
+    <string name="json_diff_original">Alkuperäinen JSON</string>
+    <string name="json_diff_changed">Muutettu JSON</string>
+    <string name="json_diff_ignore_order">Ohita taulukoiden järjestys</string>
+    <string name="json_diff_no_differences">Ei eroja</string>
+    <string name="json_diff_equal">Dokumentit ovat samat.</string>
+    <plurals name="json_diff_added">
+        <item quantity="one">%1$d lisätty</item>
+        <item quantity="other">%1$d lisättyä</item>
+    </plurals>
+    <plurals name="json_diff_removed">
+        <item quantity="one">%1$d poistettu</item>
+        <item quantity="other">%1$d poistettua</item>
+    </plurals>
+    <plurals name="json_diff_modified">
+        <item quantity="one">%1$d muutettu</item>
+        <item quantity="other">%1$d muutettua</item>
+    </plurals>
+    <string name="json_diff_summary_two">%1$s, %2$s</string>
+    <string name="json_diff_summary_three">%1$s, %2$s, %3$s</string>
+    <string name="json_diff_about_original">Alkuperäinen JSON: %1$s</string>
+    <string name="json_diff_about_changed">Muutettu JSON: %1$s</string>
+    <string name="json_diff_error_original">Alkuperäinen JSON, rivi %1$d, sarake %2$d: %3$s.</string>
+    <string name="json_diff_error_changed">Muutettu JSON, rivi %1$d, sarake %2$d: %3$s.</string>
+</resources>

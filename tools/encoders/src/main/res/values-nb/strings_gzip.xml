@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gzip_description">Komprimer og dekomprimer GZip, Zlib, Deflate</string>
+    <string name="gzip_keywords">gzip, zlib, deflate, inflate, komprimere, dekomprimere, pakke ut, compress, gz</string>
+    <string name="gzip_mode_compress">Komprimer</string>
+    <string name="gzip_mode_decompress">Dekomprimer</string>
+    <string name="gzip_encoding_hex">Hex</string>
+    <string name="gzip_input_compress">Tekst som skal komprimeres</string>
+    <string name="gzip_input_decompress">Base64 eller hex som skal dekomprimeres</string>
+    <string name="gzip_close_file">Lukk filen</string>
+    <string name="gzip_summary">%1$s · %2$s → %3$s</string>
+    <string name="gzip_summary_ratio">%1$s · %2$s → %3$s (%4$d %%)</string>
+    <string name="gzip_output_decompressed">Dekomprimert</string>
+    <string name="gzip_output_hex">Komprimert (hex)</string>
+    <string name="gzip_output_base64">Komprimert (Base64)</string>
+    <string name="gzip_too_large_to_show">For stort til å vises her. Lagre det som en fil i stedet.</string>
+    <string name="gzip_error_invalid">Dette er ikke gyldige %1$s-data, eller de er ufullstendige. Kontroller at alle inndataene ble kopiert.</string>
+    <string name="gzip_error_output_too_large">De dekomprimerte dataene er større enn %1$s.</string>
+    <string name="gzip_error_file_too_large">Denne filen er større enn %1$s.</string>
+    <string name="gzip_error_file_open">Kunne ikke åpne filen.</string>
+</resources>

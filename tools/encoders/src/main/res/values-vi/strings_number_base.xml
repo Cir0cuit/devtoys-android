@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="number_base_title">Chuyển đổi hệ cơ số</string>
+    <string name="number_base_description">Chuyển đổi số giữa bin, oct, dec và hex</string>
+    <string name="number_base_keywords">base, converter, binary, hex, two\'s complement, signed, endian, radix, nhị phân, bát phân, thập phân, thập lục phân, bù hai</string>
+    <string name="number_base_number">Số</string>
+    <string name="number_base_input_base">Hệ cơ số đầu vào</string>
+    <string name="number_base_tab_dec">Dec</string>
+    <string name="number_base_tab_hex">Hex</string>
+    <string name="number_base_tab_bin">Bin</string>
+    <string name="number_base_tab_oct">Oct</string>
+    <string name="number_base_width">Độ rộng bit</string>
+    <string name="number_base_width_any">Bất kỳ</string>
+    <string name="number_base_width_bits">%1$d bit</string>
+    <string name="number_base_other_base">Cơ số khác</string>
+    <string name="number_base_group_digits">Nhóm chữ số</string>
+    <string name="number_base_prefix">Tiền tố</string>
+    <string name="number_base_decimal">Thập phân</string>
+    <string name="number_base_unsigned">Không dấu</string>
+    <string name="number_base_signed">Có dấu</string>
+    <string name="number_base_hexadecimal">Thập lục phân</string>
+    <string name="number_base_binary">Nhị phân</string>
+    <string name="number_base_octal">Bát phân</string>
+    <string name="number_base_base_n">Cơ số %1$d</string>
+    <string name="number_base_bytes_big_endian">Byte, big-endian</string>
+    <string name="number_base_bytes_little_endian">Byte, little-endian</string>
+    <string name="number_base_error_decimal">Đây không phải số thập phân hợp lệ. Dùng các chữ số 0-9.</string>
+    <string name="number_base_error_hexadecimal">Đây không phải số thập lục phân hợp lệ. Dùng các chữ số 0-9 và A-F.</string>
+    <string name="number_base_error_binary">Đây không phải số nhị phân hợp lệ. Chỉ dùng 0 và 1.</string>
+    <string name="number_base_error_octal">Đây không phải số bát phân hợp lệ. Dùng các chữ số 0-7.</string>
+    <plurals name="number_base_error_too_wide">
+        <item quantity="other">Số này không vừa trong %1$d bit. Chọn độ rộng bit lớn hơn hoặc “Bất kỳ”.</item>
+    </plurals>
+</resources>

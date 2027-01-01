@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cidr_title">CIDR-laskin</string>
+    <string name="cidr_description">Laske aliverkon osoitealue</string>
+    <string name="cidr_keywords">cidr, ip, aliverkko, subnet, verkko, verkkomaski, peite, netmask, vlsm, pilko, alue, yhdistä, wildcard, jokerimaski</string>
+    <string name="cidr_mode_subnet">Aliverkko</string>
+    <string name="cidr_mode_split">Pilko</string>
+    <string name="cidr_mode_range">Alue</string>
+    <string name="cidr_mode_merge">Yhdistä</string>
+    <string name="cidr_input">Osoite ja etuliite tai verkkomaski</string>
+    <string name="cidr_network">Verkko</string>
+    <string name="cidr_netmask">Verkkomaski</string>
+    <string name="cidr_wildcard">Jokerimaski</string>
+    <string name="cidr_netmask_hex">Verkkomaski heksana</string>
+    <string name="cidr_netmask_binary">Verkkomaski binäärinä</string>
+    <string name="cidr_broadcast">Yleislähetysosoite</string>
+    <string name="cidr_no_broadcast_link">Ei ole (kahden pisteen yhteys)</string>
+    <string name="cidr_no_broadcast_host">Ei ole (yksittäinen isäntä)</string>
+    <string name="cidr_first_host">Ensimmäinen isäntäosoite</string>
+    <string name="cidr_last_host">Viimeinen isäntäosoite</string>
+    <string name="cidr_usable_hosts">Käytettäviä isäntäosoitteita</string>
+    <string name="cidr_first_address">Ensimmäinen osoite</string>
+    <string name="cidr_last_address">Viimeinen osoite</string>
+    <string name="cidr_total_addresses">Osoitteita yhteensä</string>
+    <string name="cidr_subnets_64">/64-aliverkkoja</string>
+    <string name="cidr_reverse_zone">Käänteinen DNS-vyöhyke</string>
+    <string name="cidr_all_addresses">Kaikki osoitteet</string>
+    <string name="cidr_tests">Testattavat osoitteet, yksi riviä kohti</string>
+    <string name="cidr_membership">Kuuluminen verkkoon</string>
+    <string name="cidr_member_in">%1$s: kuuluu verkkoon %2$s</string>
+    <string name="cidr_member_none">%1$s: ei kuulu mihinkään alueeseen</string>
+    <string name="cidr_member_invalid">%1$s: ei ole IP-osoite</string>
+    <string name="cidr_split_input">Pilkottava verkko</string>
+    <string name="cidr_split_by_prefix">Etuliitteellä</string>
+    <string name="cidr_split_by_hosts">Isäntämäärällä</string>
+    <string name="cidr_split_prefix">Uusi etuliitteen pituus</string>
+    <string name="cidr_split_hosts">Isäntiä aliverkossa, esim. 50, 20, 10</string>
+    <string name="cidr_subnets_label">Aliverkot</string>
+    <plurals name="cidr_subnets">
+        <item quantity="one">%1$d aliverkko</item>
+        <item quantity="other">%1$d aliverkkoa</item>
+    </plurals>
+    <plurals name="cidr_subnets_shown">
+        <item quantity="one">Näytetään %1$d ensimmäistä aliverkkoa (yhteensä %2$d).</item>
+        <item quantity="other">Näytetään %1$d ensimmäistä aliverkkoa (yhteensä %2$d).</item>
+    </plurals>
+    <string name="cidr_subnet_usable">käytettävissä %1$d</string>
+    <string name="cidr_subnet_needs_usable">tarve %1$d, käytettävissä %2$d</string>
+    <string name="cidr_share_csv">Jaa CSV:nä</string>
+    <string name="cidr_range_start">Alkuosoite</string>
+    <string name="cidr_range_end">Loppuosoite</string>
+    <string name="cidr_range_result">CIDR-lohkot</string>
+    <string name="cidr_merge_input">CIDR-lista, yksi riviä kohti</string>
+    <string name="cidr_merge_result">Yhdistetty (ennen %1$d, jälkeen %2$d)</string>
+    <string name="cidr_error_empty">Anna osoite ja etuliite, esim. 192.168.1.0/24.</string>
+    <string name="cidr_error_address">”%1$s” ei ole IPv4- eikä IPv6-osoite. Käytä muotoa 192.168.1.0/24 tai 2001:db8::/32.</string>
+    <string name="cidr_error_parts">Anna yksi osoite ja yksi etuliite, esim. 192.168.1.0/24.</string>
+    <string name="cidr_error_prefix">”%1$s” ei ole etuliitteen pituus eikä yhtenäinen verkkomaski, kuten 255.255.255.0.</string>
+    <string name="cidr_error_prefix_range">Etuliitteen pituuden on oltava 0–%1$d.</string>
+    <string name="cidr_error_invalid">CIDR-alue ei ole kelvollinen.</string>
+    <string name="cidr_error_line">Rivi %1$d: %2$s</string>
+    <string name="cidr_error_list">Listaa ei voitu lukea.</string>
+    <string name="cidr_error_new_prefix">Anna uusi etuliitteen pituus lukuna, esim. 26.</string>
+    <string name="cidr_error_new_prefix_range">Uuden etuliitteen on oltava %1$d–%2$d.</string>
+    <string name="cidr_error_no_counts">Anna isäntämäärät pilkuilla erotettuina, esim. 50, 20, 10.</string>
+    <string name="cidr_error_host_count">”%1$s” ei ole isäntämäärä. Anna kokonaislukuja, jotka ovat suurempia kuin 0.</string>
+    <plurals name="cidr_error_too_many_counts">
+        <item quantity="one">Anna enintään %1$d isäntämäärä.</item>
+        <item quantity="other">Anna enintään %1$d isäntämäärää.</item>
+    </plurals>
+    <plurals name="cidr_error_hosts_do_not_fit">
+        <item quantity="one">%1$d isäntä ei mahdu verkkoon /%2$s. Käytä lyhyempää etuliitettä.</item>
+        <item quantity="other">%1$d isäntää ei mahdu verkkoon /%2$s. Käytä lyhyempää etuliitettä.</item>
+    </plurals>
+    <plurals name="cidr_error_no_room">
+        <item quantity="one">Tila ei riitä: %1$d isäntä ei mahdu verkon %2$s jäljellä olevaan osaan.</item>
+        <item quantity="other">Tila ei riitä: %1$d isäntää ei mahdu verkon %2$s jäljellä olevaan osaan.</item>
+    </plurals>
+    <string name="cidr_error_split">Verkkoa ei voitu pilkkoa.</string>
+    <string name="cidr_error_start">Alkuosoite ei ole IPv4- eikä IPv6-osoite.</string>
+    <string name="cidr_error_end">Loppuosoite ei ole IPv4- eikä IPv6-osoite.</string>
+    <string name="cidr_error_mixed_range">Alku- ja loppuosoitteen on molempien oltava joko IPv4- tai IPv6-osoitteita.</string>
+    <string name="cidr_error_reversed_range">Alkuosoite on loppuosoitteen jälkeen. Vaihda ne keskenään.</string>
+    <string name="cidr_error_convert">Aluetta ei voitu muuntaa.</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hmac_title">HMAC-kalkylator</string>
+    <string name="hmac_description">Signera eller verifiera text med en HMAC-nyckel</string>
+    <string name="hmac_keywords">hmac, hash, signatur, signera, webhook, verifiera, hemlig nyckel</string>
+    <string name="hmac_message_label">Meddelande</string>
+    <string name="hmac_key_label">Hemlig nyckel</string>
+    <string name="hmac_message_encoding">Meddelande</string>
+    <string name="hmac_key_encoding">Nyckel</string>
+    <string name="hmac_expected_label">Förväntad signatur (valfritt)</string>
+    <string name="hmac_expected_paste">Klistra in signatur</string>
+    <string name="hmac_signature_valid">Giltig signatur</string>
+    <string name="hmac_signature_invalid">Ogiltig. Kontrollera nyckeln, dess kodning och algoritmen.</string>
+    <string name="hmac_error_empty_key">Nyckeln är tom efter avkodning. Ange minst en byte.</string>
+    <string name="hmac_error_failed">Det gick inte att beräkna %1$s. Välj en annan algoritm.</string>
+</resources>

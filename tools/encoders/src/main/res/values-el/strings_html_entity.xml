@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="html_entity_title">Κωδικοποιητής οντοτήτων HTML</string>
+    <string name="html_entity_description">Κωδικοποίηση οντοτήτων HTML, εύρεση και αντιγραφή συμβόλων</string>
+    <string name="html_entity_keywords">entity, encode, decode, escape, unescape, σύμβολο, ειδικός χαρακτήρας, βέλος, νόμισμα, αντιγραφή, unicode, emoji, οντότητα</string>
+    <string name="html_entity_mode_symbols">Σύμβολα</string>
+    <string name="html_entity_search">Αναζήτηση με όνομα ή σύμβολο</string>
+    <string name="html_entity_no_match">Καμία οντότητα δεν ταιριάζει με το «%1$s».</string>
+    <string name="html_entity_copy_symbol">Σύμβολο</string>
+    <string name="html_entity_copy_code">Κώδικας</string>
+    <string name="html_entity_category_letter">Οντότητες HTML: %1$s</string>
+    <plurals name="html_entity_count">
+        <item quantity="one">%1$d οντότητα</item>
+        <item quantity="other">%1$d οντότητες</item>
+    </plurals>
+    <string name="html_entity_emoji_smileys">Emoji: Φατσούλες και συναισθήματα</string>
+    <string name="html_entity_emoji_people">Emoji: Άνθρωποι και σώμα</string>
+    <string name="html_entity_emoji_animals">Emoji: Ζώα και φύση</string>
+    <string name="html_entity_emoji_food">Emoji: Φαγητά και ποτά</string>
+    <string name="html_entity_emoji_travel">Emoji: Ταξίδια και μέρη</string>
+    <string name="html_entity_emoji_activities">Emoji: Δραστηριότητες</string>
+    <string name="html_entity_emoji_objects">Emoji: Αντικείμενα</string>
+    <string name="html_entity_emoji_symbols">Emoji: Σύμβολα</string>
+    <string name="html_entity_emoji_flags">Emoji: Σημαίες</string>
+</resources>

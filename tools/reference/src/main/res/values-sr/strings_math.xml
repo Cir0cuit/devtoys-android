@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="math_title">Калкулатор израза</string>
+    <string name="math_description">Рачунање израза: хекс, бинарно и битовске операције</string>
+    <string name="math_keywords">math, hex, математика, програмерски калкулатор, хекс, бинарно, битовски, израчунај, дигитрон</string>
+    <string name="math_expression">Израз</string>
+    <string name="math_help">Оператори: %1$s (степен), %2$s. Функције: %3$s.</string>
+    <string name="math_decimal">Децимално</string>
+    <string name="math_hex">Хекс</string>
+    <string name="math_binary">Бинарно</string>
+    <string name="math_octal">Октално</string>
+    <string name="math_hex_64">Хекс (64-битно)</string>
+    <string name="math_binary_64">Бинарно (64-битно)</string>
+    <string name="math_octal_64">Октално (64-битно)</string>
+    <string name="math_error_too_long">Израз је предугачак. Ограничење броја знакова: %1$d.</string>
+    <string name="math_error_too_large">Израз је превелик за израчунавање. Користите мање бројеве.</string>
+    <string name="math_error_no_certain_digit">Због заокруживања ниједна цифра овог резултата није поуздана. Користите мање или целе бројеве.</string>
+    <string name="math_error_number_range">Један број у изразу је превелик или премали. Граница је %1$s.</string>
+    <string name="math_error_divisor_near_zero">Делилац се након заокруживања не разликује од нуле. Замените га већом вредношћу.</string>
+    <string name="math_error_division_by_zero">Дељење нулом. Промените делилац у вредност различиту од нуле.</string>
+    <string name="math_error_ends_early">Израз се прерано завршава. Додајте број или затворену заграду која недостаје.</string>
+    <string name="math_error_unexpected">Неочекивано „%1$s“ на позицији %2$d. Проверите да ли недостаје оператор или заграда.</string>
+    <string name="math_error_unclosed">Заграда „(“ није затворена. Додајте „)“.</string>
+    <string name="math_error_unclosed_call">Позив %1$s( није затворен. Додајте „)“.</string>
+    <string name="math_error_unknown_name">Непознат назив „%1$s“. Користите pi, e или функцију, нпр. sqrt(2).</string>
+    <string name="math_error_unknown_function">Непозната функција „%1$s“. Пробајте sqrt, ln, log, log2, sin, abs, round, min или max.</string>
+    <string name="math_error_invalid_radix">„%1$s“ није исправан број у основи %2$d.</string>
+    <string name="math_error_invalid_number">„%1$s“ није исправан број.</string>
+    <string name="math_error_undefined">%1$s(%2$s) није дефинисано. Проверите опсег аргумента.</string>
+    <string name="math_error_power">%1$s ^ %2$s није дефинисано или је превелико.</string>
+    <plurals name="math_error_arguments">
+        <item quantity="one">Функција %1$s прима %2$d аргумент, а унето је %3$d.</item>
+        <item quantity="few">Функција %1$s прима %2$d аргумента, а унето је %3$d.</item>
+        <item quantity="other">Функција %1$s прима %2$d аргумената, а унето је %3$d.</item>
+    </plurals>
+    <string name="math_operation_shift">померање</string>
+    <string name="math_error_shift_amount">Померање за више од 4096 битова није подржано.</string>
+    <string name="math_error_operand_size">„%1$s“ подржава бројеве до око 4000 битова. Користите мање операнде.</string>
+    <string name="math_error_not_whole">„%1$s“ захтева целе бројеве, а добијено је %2$s. Ставите вредност у round().</string>
+    <string name="math_error_needs_more_digits">„%1$s“ захтева више цифара него што је овде поуздано. Користите мање или целе бројеве.</string>
+    <plurals name="math_error_uncertain_digits">
+        <item quantity="one">„%1$s“ захтева све цифре, а поуздана је само %2$d цифра броја %3$s. Користите мање или целе бројеве.</item>
+        <item quantity="few">„%1$s“ захтева све цифре, а поуздане су само %2$d цифре броја %3$s. Користите мање или целе бројеве.</item>
+        <item quantity="other">„%1$s“ захтева све цифре, а поуздано је само %2$d цифара броја %3$s. Користите мање или целе бројеве.</item>
+    </plurals>
+</resources>

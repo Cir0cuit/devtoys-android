@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="regex_title">Comprovador de regex</string>
+    <string name="regex_description">Prova, substitueix i divideix text amb una regex</string>
+    <string name="regex_keywords">regex, regexp, expressió regular, provar, substituir, dividir, patró, coincidència</string>
+    <string name="regex_pattern">Patró</string>
+    <string name="regex_engine_note">Motor de regex de Java. El lookbehind i els quantificadors possessius són diferents dels de JS i PCRE.</string>
+    <string name="regex_copy_as">Copia com a</string>
+    <string name="regex_sample_text">Text d\'exemple</string>
+    <string name="regex_replacement">Substitueix per ($1, ${nom}, \\$)</string>
+    <string name="regex_flag_ignore_case">Ignora maj./min.</string>
+    <string name="regex_flag_multiline">Multilínia</string>
+    <string name="regex_flag_dot_all">Punt = tot</string>
+    <string name="regex_flag_comments">Comentaris</string>
+    <string name="regex_flag_literal">Literal</string>
+    <string name="regex_flag_unix_lines">Línies Unix</string>
+    <string name="regex_mode_match">Cerca</string>
+    <string name="regex_mode_replace">Substitueix</string>
+    <string name="regex_mode_split">Divideix</string>
+    <string name="regex_matches">Coincidències</string>
+    <string name="regex_result">Resultat</string>
+    <string name="regex_parts">Parts</string>
+    <string name="regex_highlighted">Ressaltat</string>
+    <string name="regex_no_matches">Cap coincidència</string>
+    <string name="regex_match_line">Coincidència %1$d (%2$d–%3$d): %4$s</string>
+    <string name="regex_group_line">Grup %1$s (%2$d–%3$d): %4$s</string>
+    <string name="regex_group_line_null">Grup %1$s: null</string>
+    <plurals name="regex_matches_truncated">
+        <item quantity="one">… (llista tallada, límit: %1$d coincidència)</item>
+        <item quantity="many">… (llista tallada, límit: %1$d de coincidències)</item>
+        <item quantity="other">… (llista tallada, límit: %1$d coincidències)</item>
+    </plurals>
+    <plurals name="regex_parts_truncated">
+        <item quantity="one">… (llista tallada, límit: %1$d part)</item>
+        <item quantity="many">… (llista tallada, límit: %1$d de parts)</item>
+        <item quantity="other">… (llista tallada, límit: %1$d parts)</item>
+    </plurals>
+    <string name="regex_error">Error: %1$s</string>
+    <string name="regex_error_group">Error: %1$s. Usa de $1 a $n per als grups del patró, o \\$ per a un signe de dòlar literal.</string>
+    <string name="regex_slow">Encara s\'estan cercant coincidències. És possible que el patró faci molt backtracking; simplifica les repeticions imbricades com (a+)+.</string>
+    <plurals name="regex_too_many_running">
+        <item quantity="one">%1$d patró anterior encara s\'està executant i no es pot aturar. Tanca l\'aplicació a la llista d\'aplicacions recents i torna-la a obrir.</item>
+        <item quantity="many">%1$d de patrons anteriors encara s\'estan executant i no es poden aturar. Tanca l\'aplicació a la llista d\'aplicacions recents i torna-la a obrir.</item>
+        <item quantity="other">%1$d patrons anteriors encara s\'estan executant i no es poden aturar. Tanca l\'aplicació a la llista d\'aplicacions recents i torna-la a obrir.</item>
+    </plurals>
+</resources>

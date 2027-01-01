@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chmod_title">Calculadora chmod</string>
+    <string name="chmod_description">Converteix permisos de fitxer en valors chmod</string>
+    <string name="chmod_keywords">permisos, linux, unix, octal, umask, setuid, sticky, propietari, grup</string>
+    <string name="chmod_tab_permissions">Permisos</string>
+    <string name="chmod_input">Octal, simbòlic o expressió</string>
+    <string name="chmod_error_input">Introdueix un valor octal com 755 o 4755, un de simbòlic com rwxr-xr-x o -rw-r--r--, o una expressió com u+x,go-w.</string>
+    <string name="chmod_applied_to">Aplicat a %1$s (%2$s)</string>
+    <string name="chmod_read">Lectura</string>
+    <string name="chmod_write">Escriptura</string>
+    <string name="chmod_execute">Execució</string>
+    <string name="chmod_owner">Propietari</string>
+    <string name="chmod_group">Grup</string>
+    <string name="chmod_public">Altres</string>
+    <string name="chmod_checkbox">%1$s, %2$s</string>
+    <string name="chmod_checkbox_read">lectura</string>
+    <string name="chmod_checkbox_write">escriptura</string>
+    <string name="chmod_checkbox_execute">execució</string>
+    <string name="chmod_sticky">sticky</string>
+    <string name="chmod_result_octal">Octal</string>
+    <string name="chmod_result_symbolic">Simbòlic</string>
+    <string name="chmod_result_file_type">Tipus de fitxer</string>
+    <string name="chmod_result_command">Ordre</string>
+    <string name="chmod_type_regular">Fitxer normal</string>
+    <string name="chmod_type_directory">Directori</string>
+    <string name="chmod_type_symlink">Enllaç simbòlic</string>
+    <string name="chmod_type_character_device">Dispositiu de caràcters</string>
+    <string name="chmod_type_block_device">Dispositiu de blocs</string>
+    <string name="chmod_type_pipe">Canonada amb nom</string>
+    <string name="chmod_type_socket">Socket</string>
+    <string name="chmod_umask_error">Introdueix la umask en dígits octals, com ara 022 o 077.</string>
+    <string name="chmod_umask_new_files">Fitxers nous</string>
+    <string name="chmod_umask_new_directories">Directoris nous</string>
+    <string name="chmod_umask_desired">Mode desitjat, com ara 644 o rwxr-x---</string>
+    <string name="chmod_umask_desired_error">Introdueix el mode desitjat en octal, com 644, o en forma simbòlica, com rw-r--r--.</string>
+    <string name="chmod_umask_for_files">umask per a fitxers</string>
+    <string name="chmod_umask_for_directories">umask per a directoris</string>
+    <string name="chmod_umask_no_execute">Cap: els fitxers nous mai no reben bits d\'execució</string>
+</resources>

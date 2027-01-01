@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chmod_title">Калькулятор chmod</string>
+    <string name="chmod_description">Перевод прав на файлы в значения chmod</string>
+    <string name="chmod_keywords">permissions, права доступа, разрешения, linux, восьмеричный, octal, umask, setuid, sticky</string>
+    <string name="chmod_tab_permissions">Права</string>
+    <string name="chmod_input">Восьмеричный, символьный вид или выражение</string>
+    <string name="chmod_error_input">Введите восьмеричное значение, например 755 или 4755, символьное, например rwxr-xr-x или -rw-r--r--, либо выражение, например u+x,go-w.</string>
+    <string name="chmod_applied_to">Применено к %1$s (%2$s)</string>
+    <string name="chmod_read">Чтение</string>
+    <string name="chmod_write">Запись</string>
+    <string name="chmod_execute">Выполнение</string>
+    <string name="chmod_owner">Владелец</string>
+    <string name="chmod_group">Группа</string>
+    <string name="chmod_public">Остальные</string>
+    <string name="chmod_checkbox">%1$s, %2$s</string>
+    <string name="chmod_checkbox_read">чтение</string>
+    <string name="chmod_checkbox_write">запись</string>
+    <string name="chmod_checkbox_execute">выполнение</string>
+    <string name="chmod_sticky">sticky</string>
+    <string name="chmod_result_octal">Восьмеричный вид</string>
+    <string name="chmod_result_symbolic">Символьный вид</string>
+    <string name="chmod_result_file_type">Тип файла</string>
+    <string name="chmod_result_command">Команда</string>
+    <string name="chmod_type_regular">Обычный файл</string>
+    <string name="chmod_type_directory">Каталог</string>
+    <string name="chmod_type_symlink">Символическая ссылка</string>
+    <string name="chmod_type_character_device">Символьное устройство</string>
+    <string name="chmod_type_block_device">Блочное устройство</string>
+    <string name="chmod_type_pipe">Именованный канал</string>
+    <string name="chmod_type_socket">Сокет</string>
+    <string name="chmod_umask_error">Введите umask восьмеричными цифрами, например 022 или 077.</string>
+    <string name="chmod_umask_new_files">Новые файлы</string>
+    <string name="chmod_umask_new_directories">Новые каталоги</string>
+    <string name="chmod_umask_desired">Нужные права, например 644 или rwxr-x---</string>
+    <string name="chmod_umask_desired_error">Введите нужные права в восьмеричном виде, например 644, или в символьном, например rw-r--r--.</string>
+    <string name="chmod_umask_for_files">umask для файлов</string>
+    <string name="chmod_umask_for_directories">umask для каталогов</string>
+    <string name="chmod_umask_no_execute">Нет: новые файлы никогда не получают права на выполнение</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rot13_title">ROT13 / класически шифри</string>
+    <string name="rot13_description">ROT13, Цезар, Виженер, XOR и други</string>
+    <string name="rot13_keywords">rot13, cipher, caesar, rot47, atbash, vigenere, xor, ctf, шифър, цезар, виженер, атбаш</string>
+    <string name="rot13_cipher">Шифър</string>
+    <string name="rot13_cipher_caesar">Цезар / ROT-N</string>
+    <string name="rot13_cipher_rot18">ROT18 (букви + цифри)</string>
+    <string name="rot13_cipher_atbash">Атбаш</string>
+    <string name="rot13_cipher_vigenere">Виженер</string>
+    <string name="rot13_cipher_xor">XOR (повтарящ се ключ)</string>
+    <string name="rot13_input_text">Текст</string>
+    <string name="rot13_input_hex">Hex за дешифроване</string>
+    <string name="rot13_shift">Отместване</string>
+    <string name="rot13_show_all_shifts">Показване на всички отмествания</string>
+    <string name="rot13_key">Ключ</string>
+    <string name="rot13_encrypt">Шифроване</string>
+    <string name="rot13_decrypt">Дешифроване</string>
+    <string name="rot13_error_key_letters">Въведете ключ, който съдържа букви A-Z.</string>
+    <string name="rot13_error_key_empty">Въведете ключ за XOR.</string>
+    <string name="rot13_output_encrypted_hex">Шифровано (hex)</string>
+    <string name="rot13_output_decrypted">Дешифровано</string>
+    <string name="rot13_output_result">Резултат</string>
+    <string name="rot13_all_shifts">Всички отмествания, първо най-близките до английски</string>
+    <string name="rot13_shifts_shortened">Първите %1$,d знака. При копиране на ред се копира целият текст.</string>
+</resources>

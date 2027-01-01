@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="string_escape_title">문자열 이스케이프</string>
+    <string name="string_escape_description">코드, SQL, 셸, CSV용 문자열 이스케이프</string>
+    <string name="string_escape_keywords">escape, unescape, string, json, java, kotlin, sql, shell, csv, regex, unicode, quote, 이스케이프 해제, 따옴표, 백슬래시, 셸, 정규식, 유니코드</string>
+    <string name="string_escape_format">형식</string>
+    <string name="string_escape_format_sql">SQL 문자열</string>
+    <string name="string_escape_format_csv">CSV 필드</string>
+    <string name="string_escape_format_regex">정규식 리터럴</string>
+    <string name="string_escape_escape">이스케이프</string>
+    <string name="string_escape_unescape">이스케이프 해제</string>
+    <string name="string_escape_escaped">이스케이프 결과</string>
+    <string name="string_escape_unescaped">이스케이프 해제 결과</string>
+    <string name="string_escape_error_unknown">텍스트의 이스케이프를 해제할 수 없습니다.</string>
+    <string name="string_escape_error_code_point">위치 %1$d의 코드 포인트가 U+10FFFF보다 큽니다. 10FFFF 이하의 16진수를 최대 6자리로 입력하세요.</string>
+    <plurals name="string_escape_error_hex_digits">
+        <item quantity="other">위치 %1$d의 이스케이프가 올바르지 않습니다. 16진수 숫자 %2$d자리가 필요합니다. 백슬래시 자체는 %3$s 형태로 쓰세요.</item>
+    </plurals>
+    <string name="string_escape_error_lone_backslash">위치 %1$d에 단독 백슬래시가 있습니다. 백슬래시 자체는 %2$s 형태로 쓰세요.</string>
+    <string name="string_escape_error_unknown_escape">위치 %2$d에 알 수 없는 이스케이프가 있습니다: %1$s. 백슬래시 자체는 %3$s 형태로 쓰세요.</string>
+    <string name="string_escape_error_braces">위치 %2$d의 %1$s 이스케이프가 올바르지 않습니다. 중괄호 안에 16진수 숫자를 1~6자리로 쓰세요.</string>
+    <string name="string_escape_error_single_quote">위치 %1$d의 작은따옴표가 닫히지 않았습니다. 닫는 \'를 추가하세요.</string>
+    <string name="string_escape_error_double_quote">큰따옴표가 닫히지 않았습니다. 닫는 \"를 추가하세요.</string>
+    <string name="string_escape_error_csv_end">필드가 따옴표로 시작하지만 따옴표로 끝나지 않습니다. 닫는 \"를 추가하세요.</string>
+    <string name="string_escape_error_csv_unpaired">필드 안에 짝이 맞지 않는 따옴표가 있습니다. 따옴표로 묶은 필드 안의 따옴표는 모두 두 번씩 쓰세요(\"\").</string>
+</resources>

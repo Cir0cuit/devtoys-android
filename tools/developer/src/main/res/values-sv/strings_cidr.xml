@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cidr_title">CIDR-kalkylator</string>
+    <string name="cidr_description">Räkna ut adressintervallet för ett subnät</string>
+    <string name="cidr_keywords">cidr, ip, subnät, subnet, nätverk, nätmask, vlsm, dela upp, intervall, aggregera, slå samman, wildcard</string>
+    <string name="cidr_mode_subnet">Subnät</string>
+    <string name="cidr_mode_split">Dela upp</string>
+    <string name="cidr_mode_range">Intervall</string>
+    <string name="cidr_mode_merge">Slå samman</string>
+    <string name="cidr_input">Adress och prefix eller nätmask</string>
+    <string name="cidr_network">Nätverk</string>
+    <string name="cidr_netmask">Nätmask</string>
+    <string name="cidr_wildcard">Wildcard-mask</string>
+    <string name="cidr_netmask_hex">Nätmask, hex</string>
+    <string name="cidr_netmask_binary">Nätmask, binär</string>
+    <string name="cidr_broadcast">Broadcast</string>
+    <string name="cidr_no_broadcast_link">Ingen (punkt-till-punkt-länk)</string>
+    <string name="cidr_no_broadcast_host">Ingen (enskild värd)</string>
+    <string name="cidr_first_host">Första värd</string>
+    <string name="cidr_last_host">Sista värd</string>
+    <string name="cidr_usable_hosts">Användbara värdadresser</string>
+    <string name="cidr_first_address">Första adress</string>
+    <string name="cidr_last_address">Sista adress</string>
+    <string name="cidr_total_addresses">Antal adresser</string>
+    <string name="cidr_subnets_64">/64-subnät</string>
+    <string name="cidr_reverse_zone">Zon för omvänd DNS</string>
+    <string name="cidr_all_addresses">Alla adresser</string>
+    <string name="cidr_tests">Adresser att testa, en per rad</string>
+    <string name="cidr_membership">Tillhörighet</string>
+    <string name="cidr_member_in">%1$s: i %2$s</string>
+    <string name="cidr_member_none">%1$s: inte i något intervall</string>
+    <string name="cidr_member_invalid">%1$s: ingen IP-adress</string>
+    <string name="cidr_split_input">Nätverk att dela upp</string>
+    <string name="cidr_split_by_prefix">Efter prefix</string>
+    <string name="cidr_split_by_hosts">Efter antal värdar</string>
+    <string name="cidr_split_prefix">Ny prefixlängd</string>
+    <string name="cidr_split_hosts">Värdar per subnät, t.ex. 50, 20, 10</string>
+    <string name="cidr_subnets_label">Subnät</string>
+    <plurals name="cidr_subnets">
+        <item quantity="one">%1$d subnät</item>
+        <item quantity="other">%1$d subnät</item>
+    </plurals>
+    <plurals name="cidr_subnets_shown">
+        <item quantity="one">Visar de första %1$d av %2$d subnät.</item>
+        <item quantity="other">Visar de första %1$d av %2$d subnät.</item>
+    </plurals>
+    <string name="cidr_subnet_usable">användbara: %1$d</string>
+    <string name="cidr_subnet_needs_usable">behöver %1$d, användbara: %2$d</string>
+    <string name="cidr_share_csv">Dela som CSV</string>
+    <string name="cidr_range_start">Startadress</string>
+    <string name="cidr_range_end">Slutadress</string>
+    <string name="cidr_range_result">CIDR-block</string>
+    <string name="cidr_merge_input">CIDR-lista, ett block per rad</string>
+    <string name="cidr_merge_result">Sammanslaget (%1$d in, %2$d ut)</string>
+    <string name="cidr_error_empty">Ange en adress och ett prefix, t.ex. 192.168.1.0/24.</string>
+    <string name="cidr_error_address">”%1$s” är ingen IPv4- eller IPv6-adress. Skriv t.ex. 192.168.1.0/24 eller 2001:db8::/32.</string>
+    <string name="cidr_error_parts">Ange en adress och ett prefix, t.ex. 192.168.1.0/24.</string>
+    <string name="cidr_error_prefix">”%1$s” är varken en prefixlängd eller en sammanhängande nätmask som 255.255.255.0.</string>
+    <string name="cidr_error_prefix_range">Prefixlängden måste vara från 0 till %1$d.</string>
+    <string name="cidr_error_invalid">Inget giltigt CIDR-intervall.</string>
+    <string name="cidr_error_line">Rad %1$d: %2$s</string>
+    <string name="cidr_error_list">Det gick inte att läsa listan.</string>
+    <string name="cidr_error_new_prefix">Ange den nya prefixlängden som ett tal, t.ex. 26.</string>
+    <string name="cidr_error_new_prefix_range">Det nya prefixet måste vara från %1$d till %2$d.</string>
+    <string name="cidr_error_no_counts">Ange antal värdar avgränsade med komma, t.ex. 50, 20, 10.</string>
+    <string name="cidr_error_host_count">”%1$s” är inget antal värdar. Ange heltal större än 0.</string>
+    <plurals name="cidr_error_too_many_counts">
+        <item quantity="one">Ange högst %1$d värdantal.</item>
+        <item quantity="other">Ange högst %1$d värdantal.</item>
+    </plurals>
+    <plurals name="cidr_error_hosts_do_not_fit">
+        <item quantity="one">%1$d värd får inte plats i ett /%2$s. Använd ett kortare prefix.</item>
+        <item quantity="other">%1$d värdar får inte plats i ett /%2$s. Använd ett kortare prefix.</item>
+    </plurals>
+    <plurals name="cidr_error_no_room">
+        <item quantity="one">För lite utrymme: %1$d värd får inte plats i det som är kvar av %2$s.</item>
+        <item quantity="other">För lite utrymme: %1$d värdar får inte plats i det som är kvar av %2$s.</item>
+    </plurals>
+    <string name="cidr_error_split">Det gick inte att dela upp nätverket.</string>
+    <string name="cidr_error_start">Startadressen är ingen IPv4- eller IPv6-adress.</string>
+    <string name="cidr_error_end">Slutadressen är ingen IPv4- eller IPv6-adress.</string>
+    <string name="cidr_error_mixed_range">Start- och slutadressen måste båda vara IPv4 eller båda IPv6.</string>
+    <string name="cidr_error_reversed_range">Startadressen kommer efter slutadressen. Byt plats på dem.</string>
+    <string name="cidr_error_convert">Det gick inte att konvertera intervallet.</string>
+</resources>

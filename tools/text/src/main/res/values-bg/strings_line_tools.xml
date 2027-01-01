@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="line_tools_title">Операции с редове</string>
+    <string name="line_tools_description">Сортиране, филтър, дубликати, съединяване, поправка</string>
+    <string name="line_tools_keywords">line, sort, dedupe, count, grep, filter, join, split, crlf, uniq, shuffle, сортиране, дубликати, филтриране, разделяне, разбъркване</string>
+    <string name="line_tools_operation">Операция</string>
+    <string name="line_tools_op_sort">Сортиране A–Z</string>
+    <string name="line_tools_op_sort_desc">Сортиране Z–A</string>
+    <string name="line_tools_op_natural">Естествено сортиране</string>
+    <string name="line_tools_op_sort_ignore_case">Сортиране без значение от регистъра</string>
+    <string name="line_tools_op_sort_length">Сортиране по дължина</string>
+    <string name="line_tools_op_reverse">Подреждане отзад напред</string>
+    <string name="line_tools_op_shuffle">Разбъркване</string>
+    <string name="line_tools_op_dedupe">Премахване на дубликатите</string>
+    <string name="line_tools_op_dedupe_ignore_case">Премахване на дубликатите без значение от регистъра</string>
+    <string name="line_tools_op_duplicates">Запазване само на дубликатите</string>
+    <string name="line_tools_op_count_each">Преброяване на срещанията</string>
+    <string name="line_tools_op_filter">Филтриране на редове (grep)</string>
+    <string name="line_tools_op_join">Съединяване на редовете в списък</string>
+    <string name="line_tools_op_split">Разделяне на отделни редове</string>
+    <string name="line_tools_op_remove_blank">Премахване на празните редове</string>
+    <string name="line_tools_op_trim">Премахване на интервалите в двата края</string>
+    <string name="line_tools_op_trim_end">Премахване на празните знаци в края</string>
+    <string name="line_tools_op_number">Номериране на редовете</string>
+    <string name="line_tools_op_unnumber">Премахване на номерата на редовете</string>
+    <string name="line_tools_op_tabs_to_spaces">Табулации към интервали</string>
+    <string name="line_tools_op_spaces_to_tabs">Начални интервали към табулации</string>
+    <string name="line_tools_op_to_lf">Краища на редовете към LF</string>
+    <string name="line_tools_op_to_crlf">Краища на редовете към CRLF</string>
+    <string name="line_tools_op_remove_bom">Премахване на BOM</string>
+    <string name="line_tools_pattern_regex">Регулярен израз</string>
+    <string name="line_tools_pattern_text">Текст за търсене</string>
+    <string name="line_tools_invert">Инвертиране</string>
+    <string name="line_tools_shuffle_again">Ново разбъркване</string>
+    <string name="line_tools_separator">Разделител</string>
+    <string name="line_tools_wrap">Скоби</string>
+    <string name="line_tools_wrap_none">Без</string>
+    <string name="line_tools_quote">Кавички</string>
+    <string name="line_tools_quote_none">Без</string>
+    <string name="line_tools_quote_single">\'a\' (удвоява \' вътре)</string>
+    <string name="line_tools_quote_double">\"a\" (\\\" вътре)</string>
+    <string name="line_tools_delimiter">Разделител</string>
+    <string name="line_tools_delimiter_hint">Оставете празно за разделяне по празни знаци</string>
+    <string name="line_tools_tab_width">Ширина на табулацията</string>
+    <string name="line_tools_output_title">Резултат, %1$s</string>
+    <string name="line_tools_output_title_ending">Резултат, %1$s, %2$s</string>
+    <plurals name="line_tools_lines">
+        <item quantity="one">%1$d ред</item>
+        <item quantity="other">%1$d реда</item>
+    </plurals>
+    <plurals name="line_tools_lines_of">
+        <item quantity="one">%1$d от %2$d ред</item>
+        <item quantity="other">%1$d от %2$d реда</item>
+    </plurals>
+    <string name="line_tools_mixed_endings">Смесени краища на редовете</string>
+    <string name="line_tools_ending_and_bom">%1$s, BOM</string>
+    <string name="line_tools_error_regex">Невалиден regex: %1$s. Екранирайте специалните знаци като ( [ . * с \\.</string>
+    <string name="line_tools_error_unclosed_class">липсва ] за затваряне на класа от знаци</string>
+    <string name="line_tools_error_too_large">Резултатът е твърде голям за паметта на това устройство.</string>
+</resources>

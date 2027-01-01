@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_title">PRAVILA O PRIVATNOSTI APLIKACIJE DEVTOYS</string>
+    <string name="privacy_updated">Posljednje ažuriranje: prosinac 2026.</string>
+    <string name="privacy_intro">DevToys je aplikacija otvorenog koda koju održava Bartłomiej Aleksander Smolnik (Cir0cuit) („ja”, „mene” ili „moj”). Ova vas stranica obavještava o mojim pravilima o prikupljanju, upotrebi i otkrivanju osobnih podataka kada upotrebljavate aplikaciju („Aplikacija”).</string>
+    <string name="privacy_zero_data_title">1. STROGO NAČELO „NULA PODATAKA”</string>
+    <string name="privacy_zero_data">Aplikacija se temelji na načelnoj predanosti privatnosti i smanjenju količine podataka na najmanju mjeru. Ne prikupljam, ne obrađujem, ne bilježim i ne prenosim nikakve osobne podatke, analitiku upotrebe, telemetrijske podatke ni izvješća o rušenju.</string>
+    <string name="privacy_local_title">2. ISKLJUČIVO LOKALNA OBRADA</string>
+    <string name="privacy_local">Sve radnje i alati koje Aplikacija pruža obrađuju podatke strogo i isključivo na vašem lokalnom uređaju. Vaši ulazni podaci, konfiguracije i generirani rezultati nikada ne napuštaju vaš uređaj i nikada ne prolaze kroz moje poslužitelje ni infrastrukturu trećih strana. Aplikacija je izuzeta iz Androidova sigurnosnog kopiranja u oblak. Ako prelazite na novi uređaj Androidovim izravnim prijenosom, na njega se kopiraju vaše postavke, favoriti i uvezeni popis proizvođača.</string>
+    <string name="privacy_no_sharing_title">3. BEZ PRIKUPLJANJA I DIJELJENJA PODATAKA</string>
+    <string name="privacy_no_sharing">Budući da Aplikacija ne prikuplja nikakve podatke, nema apsolutno nikakvog dijeljenja, prodaje ni distribucije podataka trećim stranama, oglašivačima ili pružateljima analitike. Ne pratim vaše ponašanje i ne izrađujem profile na temelju vaše upotrebe Aplikacije.</string>
+    <string name="privacy_permissions_title">4. DOPUŠTENJA UREĐAJA</string>
+    <string name="privacy_permissions">Aplikacija ne traži nikakva dopuštenja uređaja i nema pristup mreži. Snimanje fotografije, odabir slike te otvaranje i spremanje datoteke odvijaju se na Androidovim zaslonima, a Aplikacija prima samo stavku koju odaberete. Aplikacija čita međuspremnik samo kada dodirnete gumb „Zalijepi”, a u njega zapisuje samo kada kopirate rezultat. Ako uvezete popis proizvođača za MAC adrese, on se pohranjuje samo u privatnoj pohrani aplikacije i nikada ne napušta vaš uređaj.</string>
+    <string name="privacy_shared_content_title">5. SADRŽAJ PODIJELJEN IZ DRUGIH APLIKACIJA</string>
+    <string name="privacy_shared_content">Tekst, slike ili datoteke možete poslati Aplikaciji putem Androidova izbornika za dijeljenje ili njome otvoriti datoteke iz upravitelja datotekama. Podijeljeni ili otvoreni sadržaj prosljeđuje se samo alatu koji odaberete (ili jedinom alatu koji podržava tu vrstu datoteke), obrađuje se na vašem uređaju i ne čuva se dulje nego što taj alat čuva svoj unos. Dugi tekstovi mogu ostati u privatnoj predmemoriji Aplikacije otprilike jedan dan. Sadržaj se nikada ne pohranjuje drugdje niti se prenosi. Aplikacija prima samo ono što izričito podijelite ili otvorite.</string>
+    <string name="privacy_children_title">6. PRIVATNOST DJECE</string>
+    <string name="privacy_children">Moja stroga pravila „nula podataka” vrijede za sve. Ni od koga, uključujući djecu mlađu od 13 godina, ne prikupljam nikakve podatke koji omogućuju utvrđivanje identiteta.</string>
+    <string name="privacy_changes_title">7. IZMJENE OVIH PRAVILA O PRIVATNOSTI</string>
+    <string name="privacy_changes">Izmjene ovih Pravila o privatnosti objavljuju se u Aplikaciji i u javnom repozitoriju izvornog koda. Izmjene stupaju na snagu objavom.</string>
+    <string name="privacy_contact_title">8. KONTAKT</string>
+    <string name="privacy_contact">Ako imate pitanja o ovim Pravilima o privatnosti, otvorite prijavu (issue) na adresi:\n%1$s</string>
+    <string name="privacy_translation_note">Ovo je prijevod. Ako se razlikuje od engleske verzije, mjerodavna je engleska verzija.</string>
+</resources>

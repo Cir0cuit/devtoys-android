@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_title">PRAVIDLÁ OCHRANY SÚKROMIA APLIKÁCIE DEVTOYS</string>
+    <string name="privacy_updated">Posledná aktualizácia: december 2026</string>
+    <string name="privacy_intro">DevToys je aplikácia s otvoreným zdrojovým kódom, ktorú spravuje Bartłomiej Aleksander Smolnik (Cir0cuit) („ja“, „mňa“ alebo „môj“). Táto stránka vás informuje o mojich pravidlách týkajúcich sa zhromažďovania, používania a sprístupňovania osobných údajov pri používaní aplikácie (ďalej len „Aplikácia“).</string>
+    <string name="privacy_zero_data_title">1. PRÍSNA ZÁSADA „NULOVÝCH ÚDAJOV“</string>
+    <string name="privacy_zero_data">Aplikácia je postavená na základnom záväzku chrániť súkromie a minimalizovať údaje. Nezhromažďujem, nespracúvam, nezaznamenávam ani neprenášam žiadne osobné údaje, analytické údaje o používaní, telemetrické údaje ani hlásenia o zlyhaní.</string>
+    <string name="privacy_local_title">2. VÝLUČNE LOKÁLNE SPRACOVANIE</string>
+    <string name="privacy_local">Všetky operácie a nástroje, ktoré Aplikácia poskytuje, spracúvajú údaje výlučne vo vašom zariadení. Vaše vstupné údaje, konfigurácie a vygenerované výstupy nikdy neopustia vaše zariadenie a nikdy neprechádzajú cez moje servery ani cez infraštruktúru tretích strán. Aplikácia je vylúčená zo zálohovania Androidu do cloudu. Ak prechádzate na nové zariadenie pomocou priameho prenosu v Androide, skopírujú sa doň vaše nastavenia, obľúbené nástroje a importovaný zoznam výrobcov.</string>
+    <string name="privacy_no_sharing_title">3. ŽIADNE ZHROMAŽĎOVANIE ANI ZDIEĽANIE ÚDAJOV</string>
+    <string name="privacy_no_sharing">Keďže Aplikácia nezhromažďuje žiadne údaje, nedochádza k absolútne žiadnemu zdieľaniu, predaju ani poskytovaniu údajov tretím stranám, inzerentom ani poskytovateľom analytických služieb. Nesledujem vaše správanie ani nevytváram profily na základe toho, ako Aplikáciu používate.</string>
+    <string name="privacy_permissions_title">4. POVOLENIA ZARIADENIA</string>
+    <string name="privacy_permissions">Aplikácia nežiada o žiadne povolenia zariadenia a nemá prístup k sieti. Fotenie, výber obrázka a otváranie alebo ukladanie súboru prebieha na vlastných obrazovkách Androidu a Aplikácia dostane iba položku, ktorú vyberiete. Aplikácia číta schránku iba vtedy, keď klepnete na tlačidlo „Prilepiť“, a zapisuje do nej iba vtedy, keď kopírujete výsledok. Ak importujete zoznam výrobcov MAC adries, uloží sa iba v súkromnom úložisku Aplikácie a nikdy neopustí vaše zariadenie.</string>
+    <string name="privacy_shared_content_title">5. OBSAH ZDIEĽANÝ Z INÝCH APLIKÁCIÍ</string>
+    <string name="privacy_shared_content">Do Aplikácie môžete odoslať text, obrázky alebo súbory cez ponuku zdieľania v Androide alebo v nej otvoriť súbory zo správcu súborov. Zdieľaný alebo otvorený obsah sa odovzdá iba nástroju, ktorý vyberiete (alebo jedinému nástroju, ktorý daný typ súboru spracúva), spracuje sa vo vašom zariadení a neuchováva sa dlhšie, než si daný nástroj uchováva svoj vstup. Dlhé texty môžu zostať v súkromnej vyrovnávacej pamäti Aplikácie približne jeden deň. Obsah sa nikdy neukladá inde ani neprenáša. Aplikácia dostane iba to, čo výslovne zdieľate alebo otvoríte.</string>
+    <string name="privacy_children_title">6. OCHRANA SÚKROMIA DETÍ</string>
+    <string name="privacy_children">Moja prísna zásada nulových údajov platí bez výnimky. Nezhromažďujem žiadne údaje umožňujúce identifikáciu osoby od nikoho vrátane detí mladších ako 13 rokov.</string>
+    <string name="privacy_changes_title">7. ZMENY TÝCHTO PRAVIDIEL OCHRANY SÚKROMIA</string>
+    <string name="privacy_changes">Zmeny týchto pravidiel ochrany súkromia sa zverejňujú v Aplikácii a vo verejnom repozitári zdrojového kódu. Zmeny nadobúdajú účinnosť okamihom zverejnenia.</string>
+    <string name="privacy_contact_title">8. KONTAKT</string>
+    <string name="privacy_contact">Ak máte akékoľvek otázky k týmto pravidlám ochrany súkromia, vytvorte issue na adrese:\n%1$s</string>
+    <string name="privacy_translation_note">Toto je preklad. Ak sa líši od anglickej verzie, platí anglická verzia.</string>
+</resources>

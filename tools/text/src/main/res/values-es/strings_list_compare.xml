@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="list_compare_title">Comparador de listas</string>
+    <string name="list_compare_description">Busca líneas en ambas listas o solo en una</string>
+    <string name="list_compare_keywords">lista, comparar, conjunto, intersección, unión, diferencia, faltan, líneas</string>
+    <string name="list_compare_list_a">Lista A</string>
+    <string name="list_compare_list_b">Lista B</string>
+    <string name="list_compare_result">Resultado</string>
+    <string name="list_compare_list_a_header">Lista A, un elemento por línea</string>
+    <string name="list_compare_list_b_header">Lista B, un elemento por línea</string>
+    <string name="list_compare_trim">Recortar espacios</string>
+    <string name="list_compare_skip_empty">Omitir vacías</string>
+    <string name="list_compare_show">Mostrar</string>
+    <string name="list_compare_set_both">En ambas</string>
+    <string name="list_compare_set_only_a">Solo en A</string>
+    <string name="list_compare_set_only_b">Solo en B</string>
+    <string name="list_compare_set_union">En cualquiera (unión)</string>
+    <string name="list_compare_set_either_not_both">En una, no en ambas</string>
+    <string name="list_compare_set_with_count">%1$s (%2$d)</string>
+    <plurals name="list_compare_items">
+        <item quantity="one">%1$d elemento</item>
+        <item quantity="many">%1$d de elementos</item>
+        <item quantity="other">%1$d elementos</item>
+    </plurals>
+</resources>

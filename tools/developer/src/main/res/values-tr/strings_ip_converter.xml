@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ip_converter_title">IP adresi dönüştürücü</string>
+    <string name="ip_converter_description">IPv4 ve IPv6 adreslerini dönüştürün, inceleyin</string>
+    <string name="ip_converter_keywords">ipv4, ipv6, adres, onluk, decimal, hex, ikili, binary, ptr, ters dns, reverse dns, ula, 6to4, mapped</string>
+    <string name="ip_converter_input">IP adresi, tam sayı veya 0x ile hex</string>
+    <string name="ip_converter_error">192.168.1.1 gibi bir IPv4 adresi, 2001:db8::1 gibi bir IPv6 adresi ya da 3232235777 veya 0xC0A80101 gibi bir sayı girin.</string>
+    <string name="ip_converter_dotted">Noktalı onluk</string>
+    <string name="ip_converter_decimal">Onluk</string>
+    <string name="ip_converter_hex">Hex</string>
+    <string name="ip_converter_octal">Sekizli</string>
+    <string name="ip_converter_binary">İkili</string>
+    <string name="ip_converter_compressed">Kısaltılmış</string>
+    <string name="ip_converter_expanded">Tam yazım</string>
+    <string name="ip_converter_mapped">IPv4 eşlemeli IPv6</string>
+    <string name="ip_converter_6to4">6to4 öneki</string>
+    <string name="ip_converter_embedded">Gömülü IPv4</string>
+    <string name="ip_converter_ptr">Ters DNS (PTR)</string>
+    <string name="ip_converter_url">URL\'deki yazımı</string>
+    <string name="ip_converter_generate_ula">ULA /48 oluştur</string>
+    <string name="ip_converter_ula">Rastgele benzersiz yerel önek (RFC 4193)</string>
+</resources>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idinspect_hint">Riconosce ID di tipo UUID, ULID, KSUID, ObjectId e Snowflake.</string>
+    <string name="idinspect_error_empty">Incolla un ID per ispezionarlo.</string>
+    <string name="idinspect_error_unknown">ID non riconosciuto.</string>
+    <string name="idinspect_error_unrecognized">ID non riconosciuto. Incolla un UUID (32 cifre esadecimali o Base64), ULID (26 caratteri), KSUID (27 caratteri), ObjectId (24 cifre esadecimali) o Snowflake (15-19 cifre).</string>
+    <string name="idinspect_error_snowflake_too_large">%1$s è troppo grande per un ID Snowflake a 64 bit.</string>
+    <string name="idinspect_type">Tipo</string>
+    <string name="idinspect_time_utc">Ora (UTC)</string>
+    <string name="idinspect_time_local">Ora locale</string>
+    <string name="idinspect_unix_ms">Unix (ms)</string>
+    <string name="idinspect_version">Versione</string>
+    <string name="idinspect_version_none">n/d</string>
+    <string name="idinspect_variant">Variante</string>
+    <string name="idinspect_variant_ncs">NCS (legacy)</string>
+    <string name="idinspect_variant_microsoft">Microsoft (legacy)</string>
+    <string name="idinspect_variant_reserved">Riservata</string>
+    <string name="idinspect_clock_sequence">Sequenza di clock</string>
+    <string name="idinspect_node">Nodo</string>
+    <string name="idinspect_canonical">Forma canonica</string>
+    <string name="idinspect_braced_uppercase">Tra graffe, maiuscolo</string>
+    <string name="idinspect_as_ulid">Come ULID</string>
+    <string name="idinspect_as_uuid">Come UUID</string>
+    <string name="idinspect_random_process">Casuale / processo</string>
+    <string name="idinspect_counter">Contatore</string>
+    <string name="idinspect_randomness">Parte casuale</string>
+    <string name="idinspect_payload">Payload</string>
+    <string name="idinspect_time_discord">Ora Discord (UTC)</string>
+    <string name="idinspect_time_twitter">Ora Twitter / X (UTC)</string>
+    <string name="idinspect_machine">ID macchina</string>
+    <string name="idinspect_machine_value">%1$d (5 bit alti: %2$d, 5 bit bassi: %3$d)</string>
+    <string name="idinspect_sequence">Sequenza</string>
+</resources>

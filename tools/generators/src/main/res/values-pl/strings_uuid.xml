@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="uuid_title">Generator UUID</string>
+    <string name="uuid_description">Generowanie i dekodowanie UUID v1–v7</string>
+    <string name="uuid_keywords">guid, generuj, v7, v5, v4, dekoduj, identyfikator, unikalny</string>
+    <string name="uuid_version">Wersja</string>
+    <string name="uuid_version_v4">v4 losowy</string>
+    <string name="uuid_version_v7">v7 uporządkowany według czasu</string>
+    <string name="uuid_version_v1">v1 czas + węzeł</string>
+    <string name="uuid_version_v5">v5 nazwa, SHA-1</string>
+    <string name="uuid_version_v3">v3 nazwa, MD5</string>
+    <string name="uuid_version_nil">Nil</string>
+    <string name="uuid_version_max">Max</string>
+    <string name="uuid_namespace">Przestrzeń nazw</string>
+    <string name="uuid_namespace_custom">Własna</string>
+    <string name="uuid_namespace_uuid">UUID przestrzeni nazw</string>
+    <string name="uuid_name">Nazwa</string>
+    <string name="uuid_namespace_missing">Wpisz UUID przestrzeni nazw.</string>
+    <string name="uuid_error_namespace">Własna przestrzeń nazw nie jest prawidłowym UUID. Wpisz 32 cyfry szesnastkowe, z łącznikami lub bez.</string>
+    <string name="uuid_format">Format</string>
+    <string name="uuid_format_plain">Zwykły</string>
+    <string name="uuid_format_braces">Klamry</string>
+    <string name="uuid_uppercase">Wielkie litery</string>
+    <string name="uuid_hyphens">Łączniki</string>
+    <string name="uuid_json_array">Tablica JSON</string>
+    <plurals name="uuid_count">
+        <item quantity="one">%1$d UUID</item>
+        <item quantity="few">%1$d UUID</item>
+        <item quantity="many">%1$d UUID</item>
+        <item quantity="other">%1$d UUID</item>
+    </plurals>
+</resources>

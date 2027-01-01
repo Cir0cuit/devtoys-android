@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hex_title">Kodér / dekodér hex</string>
+    <string name="hex_description">Převod textu na bajty hex a zpět</string>
+    <string name="hex_keywords">hex, kódovat, dekódovat, šestnáctkový, hexadecimální, hexdump, bajty, pole v c</string>
+    <string name="hex_format">Formát</string>
+    <string name="hex_format_plain">Prostý</string>
+    <string name="hex_format_spaced">S mezerami</string>
+    <string name="hex_format_colons">S dvojtečkami</string>
+    <string name="hex_format_escaped">Escape sekvence \\x</string>
+    <string name="hex_format_list">Seznam 0x</string>
+    <string name="hex_format_c_array">Pole v C</string>
+    <string name="hex_format_kotlin">Bajty v Kotlinu</string>
+    <string name="hex_format_python">Bajty v Pythonu</string>
+    <string name="hex_format_dump">Hexdump</string>
+    <string name="hex_uppercase">Velká písmena</string>
+    <string name="hex_error_not_hex">Vstup obsahuje znaky, které nejsou šestnáctkovými číslicemi (0-9, a-f).</string>
+    <string name="hex_error_odd_length">Hex vyžaduje sudý počet číslic. Přidejte na začátek 0 nebo jednu číslici odstraňte.</string>
+    <string name="hex_error_byte_value">„%1$s“ není hodnota bajtu.</string>
+    <string name="hex_error_dump_repeated">V tomto hexdumpu jsou vynechané opakované řádky (*). Vytvořte ho znovu příkazem hexdump -Cv.</string>
+    <string name="hex_error_dump_line">Tento řádek nepatří do hexdumpu: %1$s</string>
+</resources>

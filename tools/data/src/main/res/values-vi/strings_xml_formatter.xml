@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_formatter_title">Định dạng XML</string>
+    <string name="xml_formatter_description">Định dạng, rút gọn và truy vấn XML bằng XPath</string>
+    <string name="xml_formatter_keywords">format, formatter, minify, xpath, rút gọn, truy vấn, làm đẹp</string>
+    <string name="xml_formatter_input">Đầu vào XML</string>
+    <string name="xml_formatter_xpath">Truy vấn XPath (tùy chọn)</string>
+    <string name="xml_formatter_xpath_hint">Dùng d: cho namespace mặc định</string>
+    <string name="xml_formatter_formatted">XML đã định dạng</string>
+    <string name="xml_formatter_minified">XML đã rút gọn</string>
+    <string name="xml_formatter_xpath_result">Kết quả</string>
+    <string name="xml_formatter_no_matches">Không có kết quả khớp</string>
+    <plurals name="xml_formatter_matches">
+        <item quantity="other">%1$d kết quả khớp</item>
+    </plurals>
+    <plurals name="xml_formatter_matches_limited">
+        <item quantity="other">%1$d kết quả khớp, đang hiện %2$d kết quả đầu tiên</item>
+    </plurals>
+    <string name="xml_formatter_error_dtd">Không hỗ trợ tập con nội bộ của DTD</string>
+    <string name="xml_formatter_error_end_tag">cần %1$s nhưng lại gặp %2$s</string>
+    <string name="xml_formatter_error_query">Không thể chạy truy vấn. %1$s</string>
+    <string name="xml_formatter_error_xpath">Biểu thức XPath không hợp lệ. Kiểm tra cú pháp, ví dụ: %1$s.</string>
+    <string name="xml_formatter_error_xpath_reason">Biểu thức XPath không hợp lệ. %1$s. Kiểm tra cú pháp, ví dụ: %2$s.</string>
+</resources>

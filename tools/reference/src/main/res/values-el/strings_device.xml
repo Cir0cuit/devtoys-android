@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_title">Πληροφορίες συσκευής</string>
+    <string name="device_description">Λειτουργικό, οθόνη, ABI, μνήμη και τοπικές ρυθμίσεις</string>
+    <string name="device_keywords">device, κινητό, τηλέφωνο, android, api, sdk, screen, dpi, memory, ram, locale, γλώσσα, user agent, build</string>
+    <string name="device_copy_markdown">Αντιγραφή ως Markdown</string>
+    <string name="device_section_device">Συσκευή</string>
+    <string name="device_section_screen">Οθόνη</string>
+    <string name="device_section_memory">Μνήμη</string>
+    <string name="device_section_locale">Τοπικές ρυθμίσεις και ώρα</string>
+    <string name="device_manufacturer">Κατασκευαστής</string>
+    <string name="device_model">Μοντέλο</string>
+    <string name="device_brand">Μάρκα</string>
+    <string name="device_codename">Κωδική ονομασία</string>
+    <string name="device_product">Προϊόν</string>
+    <string name="device_hardware">Υλικό</string>
+    <string name="device_soc">SoC</string>
+    <string name="device_abis">Υποστηριζόμενα ABI</string>
+    <string name="device_android_version">Έκδοση Android</string>
+    <string name="device_api_level">Επίπεδο API</string>
+    <string name="device_security_patch">Ενημέρωση ασφαλείας</string>
+    <string name="device_build">Αριθμός build</string>
+    <string name="device_fingerprint">Αποτύπωμα build</string>
+    <string name="device_kernel">Πυρήνας</string>
+    <string name="device_unknown">Άγνωστος</string>
+    <string name="device_resolution">Ανάλυση</string>
+    <string name="device_app_window">Παράθυρο εφαρμογής</string>
+    <string name="device_density">Πυκνότητα</string>
+    <string name="device_refresh_rate">Ρυθμός ανανέωσης</string>
+    <string name="device_font_scale">Κλίμακα γραμματοσειράς</string>
+    <string name="device_refresh_rate_value">%1$s Hz (έως %2$s Hz)</string>
+    <string name="device_ram_total">Συνολική RAM</string>
+    <string name="device_ram_available">Διαθέσιμη RAM</string>
+    <string name="device_heap_limit">Όριο heap εφαρμογής</string>
+    <string name="device_locale">Τοπικές ρυθμίσεις</string>
+    <string name="device_languages">Προτιμώμενες γλώσσες</string>
+    <string name="device_time_zone">Ζώνη ώρας</string>
+    <string name="device_user_agent">User agent</string>
+    <string name="device_loading">Φόρτωση…</string>
+    <string name="device_not_available">Μη διαθέσιμο</string>
+</resources>

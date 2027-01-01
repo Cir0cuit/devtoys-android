@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mac_title">Wyszukiwarka adresów MAC</string>
+    <string name="mac_description">Format adresu MAC i jego producent</string>
+    <string name="mac_keywords">adres, formatowanie, oui, producent, dostawca, vendor, eui-64, arp, karta sieciowa</string>
+    <string name="mac_input">Adres MAC, IPv6 EUI-64 lub wklejony tekst</string>
+    <string name="mac_hint">Wpisz 12 cyfr szesnastkowych, np. 00:1A:2B:3C:4D:5E, lub adres IPv6 EUI-64 albo wklej wynik polecenia arp -a lub ip neigh.</string>
+    <plurals name="mac_found">
+        <item quantity="one">Znaleziono %1$d adres</item>
+        <item quantity="few">Znaleziono %1$d adresy</item>
+        <item quantity="many">Znaleziono %1$d adresów</item>
+        <item quantity="other">Znaleziono %1$d adresu</item>
+    </plurals>
+    <plurals name="mac_found_capped">
+        <item quantity="one">Znaleziono %1$d adres, liczba widocznych: %2$d.</item>
+        <item quantity="few">Znaleziono %1$d adresy, liczba widocznych: %2$d.</item>
+        <item quantity="many">Znaleziono %1$d adresów, liczba widocznych: %2$d.</item>
+        <item quantity="other">Znaleziono %1$d adresu, liczba widocznych: %2$d.</item>
+    </plurals>
+    <string name="mac_share_title">Adresy MAC</string>
+    <string name="mac_share_csv">Udostępnij jako CSV</string>
+    <string name="mac_address">Adres MAC</string>
+    <string name="mac_vendor">Producent</string>
+    <string name="mac_type">Typ</string>
+    <string name="mac_administration">Administracja</string>
+    <string name="mac_administration_local">Lokalna (ustawiony bit U/L)</string>
+    <string name="mac_administration_universal">Uniwersalna (adres nadany przez producenta)</string>
+    <string name="mac_format_colon">Z dwukropkami</string>
+    <string name="mac_format_hyphen">Z łącznikami</string>
+    <string name="mac_format_cisco">Format Cisco z kropkami</string>
+    <string name="mac_eui64">ID interfejsu EUI-64</string>
+    <string name="mac_link_local">IPv6 link-local (SLAAC)</string>
+    <string name="mac_type_unicast">Unicast</string>
+    <string name="mac_type_multicast">Multicast</string>
+    <string name="mac_type_broadcast">Broadcast</string>
+    <string name="mac_type_unicast_in_list">unicast</string>
+    <string name="mac_type_multicast_in_list">multicast</string>
+    <string name="mac_type_broadcast_in_list">broadcast</string>
+    <string name="mac_vendor_broadcast">Brak: adres broadcast</string>
+    <string name="mac_vendor_multicast">Brak: adres multicast</string>
+    <string name="mac_vendor_local">Brak: adres administrowany lokalnie</string>
+    <string name="mac_vendor_loading">Wyszukiwanie…</string>
+    <string name="mac_vendor_no_list">Nie zaimportowano listy producentów</string>
+    <string name="mac_vendor_unknown">Brak na zaimportowanej liście</string>
+    <string name="mac_local_note">Bit administracji lokalnej jest ustawiony. Zwykle oznacza to losowy adres MAC chroniący prywatność (Wi-Fi w systemach Android, iOS i Windows), więc nie można wskazać producenta.</string>
+    <string name="mac_vendor_list">Lista producentów</string>
+    <string name="mac_vendor_list_loading">Wczytywanie listy producentów…</string>
+    <plurals name="mac_vendor_list_imported">
+        <item quantity="one">%1$,d prefiks producenta, zaimportowano %2$s.</item>
+        <item quantity="few">%1$,d prefiksy producentów, zaimportowano %2$s.</item>
+        <item quantity="many">%1$,d prefiksów producentów, zaimportowano %2$s.</item>
+        <item quantity="other">%1$,d prefiksu producenta, zaimportowano %2$s.</item>
+    </plurals>
+    <string name="mac_vendor_list_none">Nazwy producentów pochodzą z publicznego wykazu OUI organizacji IEEE, którego DevToys nie zawiera. Kliknij Pobierz, aby otworzyć oui.txt w przeglądarce, zapisz plik za pomocą jej opcji pobierania, a następnie zaimportuj go tutaj. Plik pozostaje na tym urządzeniu.</string>
+    <string name="mac_replace">Zamień</string>
+    <string name="mac_remove">Usuń</string>
+    <string name="mac_download">Pobierz</string>
+    <string name="mac_import">Importuj</string>
+    <string name="mac_error_not_oui">To nie wygląda na plik oui.txt organizacji IEEE. Pobierz oui.txt ze strony IEEE i zaimportuj ten plik.</string>
+    <string name="mac_error_read">Nie udało się odczytać pliku.</string>
+</resources>

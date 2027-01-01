@@ -21,6 +21,13 @@ android {
         versionName = "1.0.6"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // The languages of res/xml/locales_config.xml. Libraries bring texts in many more, and with those in the APK
+        // Android would pick a language the app itself is not translated into.
+        resourceConfigurations += listOf(
+            "en", "bg", "ca", "cs", "da", "de", "el", "es", "fi", "fr", "hi", "hr", "hu", "in", "it", "ja",
+            "ko", "nb", "nl", "pl", "pt-rBR", "pt-rPT", "ro", "ru", "sk", "sr", "sv", "tr", "uk", "vi", "zh-rCN", "zh-rTW"
+        )
         vectorDrawables {
             useSupportLibrary = true
         }
@@ -114,6 +121,7 @@ dependencies {
     ksp("com.google.dagger:hilt-compiler:2.51.1")
 
     testImplementation("junit:junit:4.13.2")
+    testImplementation(project(":core:testing"))
     androidTestImplementation("androidx.test.ext:junit:1.1.5")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
     androidTestImplementation(platform("androidx.compose:compose-bom:2024.02.01"))

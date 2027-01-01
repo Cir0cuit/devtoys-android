@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_diff_title">Comparare texte</string>
+    <string name="text_diff_description">Compară două texte linie cu linie</string>
+    <string name="text_diff_keywords">diff, compară, compare, diferențe, modificări, patch, unified</string>
+    <string name="text_diff_old_text">Text vechi</string>
+    <string name="text_diff_new_text">Text nou</string>
+    <string name="text_diff_differences">Diferențe</string>
+    <string name="text_diff_open_old">Deschide fișierul ca text vechi</string>
+    <string name="text_diff_open_new">Deschide fișierul ca text nou</string>
+    <string name="text_diff_swap">Inversează textul vechi cu cel nou</string>
+    <string name="text_diff_copy_differences">Copiază diferențele</string>
+    <string name="text_diff_share_patch">Distribuie patch-ul</string>
+    <string name="text_diff_save_patch">Salvează patch-ul</string>
+    <string name="text_diff_mode_words">Cuvinte</string>
+    <string name="text_diff_mode_chars">Caractere</string>
+    <string name="text_diff_mode_patch">Patch</string>
+    <string name="text_diff_trim_lines">Ignoră spațiile de la capete</string>
+    <string name="text_diff_ignore_spaces">Ignoră spațiile</string>
+    <string name="text_diff_ignore_blank_lines">Ignoră liniile goale</string>
+    <string name="text_diff_summary">%1$s, %2$s</string>
+    <plurals name="text_diff_summary_lines">
+        <item quantity="one">+%1$d −%2$d linie</item>
+        <item quantity="few">+%1$d −%2$d linii</item>
+        <item quantity="other">+%1$d −%2$d de linii</item>
+    </plurals>
+    <plurals name="text_diff_summary_changes">
+        <item quantity="one">%1$d modificare</item>
+        <item quantity="few">%1$d modificări</item>
+        <item quantity="other">%1$d de modificări</item>
+    </plurals>
+    <string name="text_diff_computing">Se calculează…</string>
+    <string name="text_diff_empty">Introdu textele de comparat.</string>
+    <string name="text_diff_identical">Textele sunt identice.</string>
+    <string name="text_diff_only_line_endings">Toate liniile corespund. Diferă doar sfârșiturile de linie.</string>
+    <string name="text_diff_none_with_options">Nicio diferență cu opțiunile de ignorare actuale.</string>
+    <string name="text_diff_too_many_differences">Textele diferă în prea multe locuri pentru a fi comparate. Compară părți mai scurte.</string>
+    <string name="text_diff_too_large">Textele sunt prea mari pentru a fi comparate. Compară părți mai scurte.</string>
+    <string name="text_diff_binary_file">Acesta pare să fie un fișier binar. Deschide un fișier text.</string>
+</resources>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="number_base_title">進位制轉換</string>
+    <string name="number_base_description">在二、八、十和十六進位之間轉換數字</string>
+    <string name="number_base_keywords">進制, 進位轉換, 二進位, 八進位, 十進位, 十六進位, 二補數, 有號, 端序, 位元組順序, hex, radix</string>
+    <string name="number_base_number">數字</string>
+    <string name="number_base_input_base">輸入的進位制</string>
+    <string name="number_base_tab_dec">十進位</string>
+    <string name="number_base_tab_hex">十六進位</string>
+    <string name="number_base_tab_bin">二進位</string>
+    <string name="number_base_tab_oct">八進位</string>
+    <string name="number_base_width">位元寬度</string>
+    <string name="number_base_width_any">任意</string>
+    <string name="number_base_width_bits">%1$d 位元</string>
+    <string name="number_base_other_base">其他進位</string>
+    <string name="number_base_group_digits">數字分組</string>
+    <string name="number_base_prefix">前綴</string>
+    <string name="number_base_decimal">十進位</string>
+    <string name="number_base_unsigned">無號</string>
+    <string name="number_base_signed">有號</string>
+    <string name="number_base_hexadecimal">十六進位</string>
+    <string name="number_base_binary">二進位</string>
+    <string name="number_base_octal">八進位</string>
+    <string name="number_base_base_n">%1$d 進位</string>
+    <string name="number_base_bytes_big_endian">位元組，大端序</string>
+    <string name="number_base_bytes_little_endian">位元組，小端序</string>
+    <string name="number_base_error_decimal">這不是有效的十進位數字。請使用數字 0-9。</string>
+    <string name="number_base_error_hexadecimal">這不是有效的十六進位數字。請使用數字 0-9 和 A-F。</string>
+    <string name="number_base_error_binary">這不是有效的二進位數字。只能使用 0 和 1。</string>
+    <string name="number_base_error_octal">這不是有效的八進位數字。請使用數字 0-7。</string>
+    <plurals name="number_base_error_too_wide">
+        <item quantity="other">%1$d 位元容納不下這個數字。請選擇更大的位元寬度或「任意」。</item>
+    </plurals>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hex_title">Hex: κωδικοποίηση / αποκωδικοποίηση</string>
+    <string name="hex_description">Μετατροπή κειμένου σε byte hex και αντίστροφα</string>
+    <string name="hex_keywords">encode, decode, δεκαεξαδικό, hexdump, bytes, c array, πίνακας c</string>
+    <string name="hex_format">Μορφή</string>
+    <string name="hex_format_plain">Συνεχόμενα</string>
+    <string name="hex_format_spaced">Με κενά</string>
+    <string name="hex_format_colons">Με «:»</string>
+    <string name="hex_format_escaped">Escape \\x</string>
+    <string name="hex_format_list">Λίστα 0x</string>
+    <string name="hex_format_c_array">Πίνακας C</string>
+    <string name="hex_format_kotlin">Byte σε Kotlin</string>
+    <string name="hex_format_python">Byte σε Python</string>
+    <string name="hex_format_dump">Hex dump</string>
+    <string name="hex_uppercase">Κεφαλαία</string>
+    <string name="hex_error_not_hex">Η είσοδος περιέχει χαρακτήρες που δεν είναι ψηφία hex (0-9, a-f).</string>
+    <string name="hex_error_odd_length">Το hex χρειάζεται άρτιο πλήθος ψηφίων. Προσθέστε ένα 0 στην αρχή ή αφαιρέστε ένα ψηφίο.</string>
+    <string name="hex_error_byte_value">Το «%1$s» δεν είναι τιμή byte.</string>
+    <string name="hex_error_dump_repeated">Από αυτό το dump λείπουν οι επαναλαμβανόμενες γραμμές (*). Δημιουργήστε το ξανά με hexdump -Cv.</string>
+    <string name="hex_error_dump_line">Αυτή η γραμμή δεν ανήκει σε hex dump: %1$s</string>
+</resources>

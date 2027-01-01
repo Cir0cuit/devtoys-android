@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_save_as">Farklı kaydet</string>
+    <string name="json_use_result">Sonucu girdi olarak kullan</string>
+    <string name="json_indentation">Girinti</string>
+    <string name="json_indent_tab">Sekme</string>
+    <string name="json_sort_keys">Anahtarları sırala</string>
+    <string name="json_tree_copy_value">Değeri kopyala</string>
+    <string name="json_tree_copy_path">Yolu kopyala</string>
+    <string name="json_tree_collapse">Daralt</string>
+    <string name="json_tree_expand">Genişlet</string>
+    <string name="json_tree_show_more">%1$d satır daha göster</string>
+    <string name="json_tree_hint">Genişletmek veya değeri kopyalamak için dokunun. Yolunu kopyalamak için uzun basın.</string>
+    <string name="json_error_position">Satır %1$d, sütun %2$d: %3$s.</string>
+    <string name="json_reason_malformed">hatalı biçimli JSON</string>
+    <string name="json_reason_invalid">geçersiz JSON</string>
+    <string name="json_reason_trailing">JSON değerinden sonra beklenmeyen içerik</string>
+    <string name="json_reason_end_of_input">Girdi beklenmedik şekilde bitti</string>
+    <string name="json_reason_expected_name">Anahtar bekleniyordu</string>
+    <string name="json_reason_expected_colon">\':\' bekleniyordu</string>
+    <string name="json_reason_expected_value">Değer bekleniyordu</string>
+    <string name="json_reason_unexpected_value">Beklenmeyen değer</string>
+    <string name="json_reason_unterminated_array">Kapatılmamış dizi</string>
+    <string name="json_reason_unterminated_object">Kapatılmamış nesne</string>
+    <string name="json_reason_unterminated_string">Kapatılmamış string</string>
+    <string name="json_reason_unterminated_comment">Kapatılmamış yorum</string>
+    <string name="json_reason_unterminated_escape">Tamamlanmamış kaçış dizisi</string>
+    <string name="json_reason_invalid_escape">Geçersiz kaçış dizisi</string>
+    <string name="json_reason_bad_unicode_escape">Hatalı biçimli Unicode kaçış dizisi %1$s</string>
+    <string name="json_reason_escaped_apostrophe">Katı modda \"\'\" karakteri escape edilemez</string>
+    <string name="json_reason_escaped_newline">Katı modda yeni satır karakteri escape edilemez</string>
+    <string name="json_reason_control_characters">Katı modda escape edilmemiş kontrol karakterlerine (\\u0000-\\u001F) izin verilmez</string>
+    <string name="json_reason_invalid_yaml">geçersiz YAML</string>
+    <string name="json_error_invalid">Geçersiz JSON.</string>
+    <string name="json_error_invalid_yaml">Geçersiz YAML</string>
+    <string name="json_error_yaml_too_large">Anchor\'lar açıldığında belge çok büyük oluyor.</string>
+    <string name="json_notice_duplicate_key">“%1$s” anahtarı %2$d. satırda yineleniyor. Yalnızca son değer korunur.</string>
+    <string name="json_notice_foreign_numbers">0xFF, .5 veya NaN gibi JSON sayısı olmayan tırnaksız değerler string\'e dönüştürüldü.</string>
+</resources>

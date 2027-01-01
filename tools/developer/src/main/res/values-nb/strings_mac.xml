@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mac_title">MAC-adresseoppslag</string>
+    <string name="mac_description">Formater en MAC-adresse og finn produsenten</string>
+    <string name="mac_keywords">mac, adresse, formatere, oui, produsent, leverandør, vendor, eui-64, arp</string>
+    <string name="mac_input">MAC-adresse, EUI-64-IPv6 eller innlimt tekst</string>
+    <string name="mac_hint">Skriv inn 12 hex-sifre som 00:1A:2B:3C:4D:5E eller en EUI-64-basert IPv6-adresse, eller lim inn utdata fra arp -a eller ip neigh.</string>
+    <plurals name="mac_found">
+        <item quantity="one">Fant %1$d adresse</item>
+        <item quantity="other">Fant %1$d adresser</item>
+    </plurals>
+    <plurals name="mac_found_capped">
+        <item quantity="one">Fant %1$d adresse, viser de %2$d første.</item>
+        <item quantity="other">Fant %1$d adresser, viser de %2$d første.</item>
+    </plurals>
+    <string name="mac_share_title">MAC-adresser</string>
+    <string name="mac_share_csv">Del som CSV</string>
+    <string name="mac_address">MAC-adresse</string>
+    <string name="mac_vendor">Produsent</string>
+    <string name="mac_type">Type</string>
+    <string name="mac_administration">Administrasjon</string>
+    <string name="mac_administration_local">Lokal (U/L-biten er satt)</string>
+    <string name="mac_administration_universal">Universell (tildelt av produsenten)</string>
+    <string name="mac_format_colon">Med kolon</string>
+    <string name="mac_format_hyphen">Med bindestrek</string>
+    <string name="mac_format_cisco">Cisco-format med punktum</string>
+    <string name="mac_eui64">EUI-64-grensesnitt-ID</string>
+    <string name="mac_link_local">IPv6 link-local (SLAAC)</string>
+    <string name="mac_type_unicast">Unicast</string>
+    <string name="mac_type_multicast">Multicast</string>
+    <string name="mac_type_broadcast">Kringkasting (broadcast)</string>
+    <string name="mac_type_unicast_in_list">unicast</string>
+    <string name="mac_type_multicast_in_list">multicast</string>
+    <string name="mac_type_broadcast_in_list">kringkasting (broadcast)</string>
+    <string name="mac_vendor_broadcast">Ingen: kringkastingsadresse (broadcast)</string>
+    <string name="mac_vendor_multicast">Ingen: multicast-adresse</string>
+    <string name="mac_vendor_local">Ingen: lokalt administrert</string>
+    <string name="mac_vendor_loading">Slår opp …</string>
+    <string name="mac_vendor_no_list">Ingen produsentliste er importert</string>
+    <string name="mac_vendor_unknown">Ikke i den importerte listen</string>
+    <string name="mac_local_note">Biten for lokal administrasjon er satt. Dette er vanligvis en tilfeldig MAC-adresse for personvern (Wi-Fi på Android, iOS og Windows), så den har ingen produsent.</string>
+    <string name="mac_vendor_list">Produsentliste</string>
+    <string name="mac_vendor_list_loading">Laster inn produsentlisten …</string>
+    <plurals name="mac_vendor_list_imported">
+        <item quantity="one">%1$,d produsentprefiks, importert %2$s.</item>
+        <item quantity="other">%1$,d produsentprefikser, importert %2$s.</item>
+    </plurals>
+    <string name="mac_vendor_list_none">Produsentnavnene kommer fra IEEEs offentlige OUI-liste, som ikke følger med DevToys. Trykk på «Last ned» for å åpne oui.txt i nettleseren. Lagre filen med nedlastingsvalget i nettleseren, og importer den her. Filen blir værende på denne enheten.</string>
+    <string name="mac_replace">Erstatt</string>
+    <string name="mac_remove">Fjern</string>
+    <string name="mac_download">Last ned</string>
+    <string name="mac_import">Importer</string>
+    <string name="mac_error_not_oui">Dette ser ikke ut som oui.txt fra IEEE. Last ned oui.txt fra IEEE og importer den filen.</string>
+    <string name="mac_error_read">Kunne ikke lese filen.</string>
+</resources>

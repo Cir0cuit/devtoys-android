@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chmod_title">chmod 計算</string>
+    <string name="chmod_description">パーミッションを chmod の値に変換</string>
+    <string name="chmod_keywords">chmod, permissions, linux, octal, umask, setuid, sticky, 権限, アクセス権, 8 進数, 所有者</string>
+    <string name="chmod_tab_permissions">パーミッション</string>
+    <string name="chmod_input">8 進数、記号表記、または式</string>
+    <string name="chmod_error_input">755 や 4755 のような 8 進数、rwxr-xr-x や -rw-r--r-- のような記号表記、または u+x,go-w のような式を入力してください。</string>
+    <string name="chmod_applied_to">%1$s (%2$s) に適用</string>
+    <string name="chmod_read">読み取り</string>
+    <string name="chmod_write">書き込み</string>
+    <string name="chmod_execute">実行</string>
+    <string name="chmod_owner">所有者</string>
+    <string name="chmod_group">グループ</string>
+    <string name="chmod_public">その他</string>
+    <string name="chmod_checkbox">%1$s、%2$s</string>
+    <string name="chmod_checkbox_read">読み取り</string>
+    <string name="chmod_checkbox_write">書き込み</string>
+    <string name="chmod_checkbox_execute">実行</string>
+    <string name="chmod_sticky">sticky</string>
+    <string name="chmod_result_octal">8 進数</string>
+    <string name="chmod_result_symbolic">記号表記</string>
+    <string name="chmod_result_file_type">ファイルの種類</string>
+    <string name="chmod_result_command">コマンド</string>
+    <string name="chmod_type_regular">通常ファイル</string>
+    <string name="chmod_type_directory">ディレクトリ</string>
+    <string name="chmod_type_symlink">シンボリックリンク</string>
+    <string name="chmod_type_character_device">キャラクターデバイス</string>
+    <string name="chmod_type_block_device">ブロックデバイス</string>
+    <string name="chmod_type_pipe">名前付きパイプ</string>
+    <string name="chmod_type_socket">ソケット</string>
+    <string name="chmod_umask_error">umask を 8 進数で入力してください (例: 022、077)。</string>
+    <string name="chmod_umask_new_files">新規ファイル</string>
+    <string name="chmod_umask_new_directories">新規ディレクトリ</string>
+    <string name="chmod_umask_desired">設定したいモード (例: 644、rwxr-x---)</string>
+    <string name="chmod_umask_desired_error">設定したいモードを、644 のような 8 進数または rw-r--r-- のような記号表記で入力してください。</string>
+    <string name="chmod_umask_for_files">ファイル用の umask</string>
+    <string name="chmod_umask_for_directories">ディレクトリ用の umask</string>
+    <string name="chmod_umask_no_execute">なし: 新規ファイルに実行ビットは付きません</string>
+</resources>

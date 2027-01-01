@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hmac_title">HMAC-beregner</string>
+    <string name="hmac_description">Signér eller verificér tekst med en HMAC-nøgle</string>
+    <string name="hmac_keywords">hmac, hash, signature, webhook, verify, signatur, signere, verificere, hemmelig nøgle</string>
+    <string name="hmac_message_label">Meddelelse</string>
+    <string name="hmac_key_label">Hemmelig nøgle</string>
+    <string name="hmac_message_encoding">Meddelelse</string>
+    <string name="hmac_key_encoding">Nøgle</string>
+    <string name="hmac_expected_label">Forventet signatur (valgfri)</string>
+    <string name="hmac_expected_paste">Indsæt signatur</string>
+    <string name="hmac_signature_valid">Gyldig signatur</string>
+    <string name="hmac_signature_invalid">Ugyldig. Kontrollér nøglen, dens indkodning og algoritmen.</string>
+    <string name="hmac_error_empty_key">Nøglen er tom efter afkodning. Indtast mindst én byte.</string>
+    <string name="hmac_error_failed">%1$s kunne ikke beregnes. Vælg en anden algoritme.</string>
+</resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_tools">Työkalut</string>
+    <string name="tab_favorites">Suosikit</string>
+    <string name="tab_settings">Asetukset</string>
+    <string name="tools_search">Hae %1$d työkalusta</string>
+    <string name="tools_search_clear">Tyhjennä haku</string>
+    <string name="tools_search_empty">Mikään työkalu ei vastaa hakua ”%1$s”. Kokeile lyhyempää sanaa.</string>
+    <string name="tools_recent">Viimeksi käytetyt</string>
+    <string name="tools_favorite">Suosikki</string>
+    <string name="favorites_empty">Ei vielä suosikkeja</string>
+    <string name="favorites_empty_note">Avaa työkalu ja napauta tähteä tai paina työkalua pitkään luettelossa.</string>
+    <string name="share_no_tool">Mikään työkalu ei voi avata tätä</string>
+    <string name="share_open_failed">Tiedostoa ei voitu avata: %1$s</string>
+    <string name="share_open_image">Avaa kuva työkalulla</string>
+    <string name="share_open_text">Avaa teksti työkalulla</string>
+    <string name="share_open_file">Avaa ”%1$s” työkalulla</string>
+    <string name="settings_language">Kieli</string>
+    <string name="settings_language_system">Järjestelmän oletus</string>
+    <string name="settings_appearance">Ulkoasu</string>
+    <string name="settings_theme">Teema</string>
+    <string name="settings_theme_system">Järjestelmä</string>
+    <string name="settings_theme_light">Vaalea</string>
+    <string name="settings_theme_dark">Tumma</string>
+    <string name="settings_accent">Korostusväri</string>
+    <string name="settings_amoled">AMOLED-musta</string>
+    <string name="settings_amoled_note">Täysin musta tausta tummassa teemassa</string>
+    <string name="settings_amoled_unavailable">Käytettävissä tummassa teemassa</string>
+    <string name="settings_display">Näyttö</string>
+    <string name="settings_hide_status_bar">Piilota tilapalkki</string>
+    <string name="settings_accessibility">Esteettömyys</string>
+    <string name="settings_high_contrast">Suuri kontrasti</string>
+    <string name="settings_high_contrast_note">Tekstin ja ääriviivojen kontrasti on voimakkaampi</string>
+    <string name="settings_about">Tietoja</string>
+    <string name="settings_report">Ilmoita virheestä tai ehdota ominaisuutta</string>
+    <string name="settings_source">Lähdekoodi</string>
+    <string name="settings_libraries">Avoimen lähdekoodin lisenssit</string>
+    <string name="settings_license">Lisenssi (Apache 2.0)</string>
+    <string name="settings_privacy">Tietosuojakäytäntö</string>
+    <string name="settings_version">Versio %1$s</string>
+</resources>

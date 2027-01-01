@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_replace_title">查找与替换</string>
+    <string name="find_replace_description">替换文本或正则表达式匹配项</string>
+    <string name="find_replace_keywords">regex, sed, 搜索, 正则, 批量替换</string>
+    <string name="find_replace_find">查找</string>
+    <string name="find_replace_with">替换为</string>
+    <string name="find_replace_with_syntax">替换为 (%1$s)</string>
+    <string name="find_replace_whole_word">全字匹配</string>
+    <string name="find_replace_multiline">^$ 逐行匹配</string>
+    <string name="find_replace_dot_all">. 匹配换行符</string>
+    <string name="find_replace_result">结果</string>
+    <plurals name="find_replace_count">
+        <item quantity="other">已替换 %1$d 个匹配项</item>
+    </plurals>
+    <string name="find_replace_share_result">分享结果</string>
+    <string name="find_replace_copy_result">复制结果</string>
+    <string name="find_replace_error_pattern">正则表达式无效：%1$s。请用 \\ 转义特殊字符，或关闭“正则”。</string>
+    <string name="find_replace_error_pattern_at">正则表达式无效：%1$s，位置 %2$d 附近。请用 \\ 转义特殊字符，或关闭“正则”。</string>
+    <string name="find_replace_error_replacement">替换内容无效：%1$s。字面量 $ 请写作 %2$s，字面量 \\ 请写作 %3$s。</string>
+    <string name="find_replace_error_group">替换内容无效：%1$s。请使用正则表达式中存在的组号。</string>
+</resources>

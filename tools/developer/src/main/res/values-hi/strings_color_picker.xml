@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_picker_title">रंग कन्वर्टर</string>
+    <string name="color_picker_description">रंगों को HEX, RGB, HSL और HSV के बीच बदलें</string>
+    <string name="color_picker_keywords">color, hex, rgb, hsl, hsv, oklch, lab, cmyk, eyedropper, कलर, कलर पिकर, कलर कोड</string>
+    <string name="color_picker_from_image">इमेज से</string>
+    <string name="color_picker_dominant_colors">मुख्य रंग</string>
+    <string name="color_picker_use_swatch">%1$s रंग %2$s इस्तेमाल करें</string>
+    <string name="color_picker_format_name">नाम</string>
+</resources>

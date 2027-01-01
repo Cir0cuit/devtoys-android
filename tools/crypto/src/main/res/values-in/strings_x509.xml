@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="x509_title">Dekoder sertifikat X.509</string>
+    <string name="x509_description">Inspeksi sertifikat PEM, DER, dan PKCS#7</string>
+    <string name="x509_keywords">x509, certificate, pem, der, crt, cer, p7b, ssl, tls, pin, decode, penerbit, masa berlaku</string>
+    <string name="x509_input">Sertifikat PEM atau Base64</string>
+    <string name="x509_empty">Tempel sertifikat atau buka file .pem, .crt, .cer, atau .p7b untuk melihat field-nya.</string>
+    <string name="x509_error_input">Tidak dapat membaca sertifikat. Tempel blok PEM lengkap atau isi Base64-nya.</string>
+    <string name="x509_error_file">Tidak dapat membaca sertifikat dari file ini. Pilih file .pem, .crt, .cer, atau .p7b.</string>
+    <plurals name="x509_unreadable">
+        <item quantity="other">%1$d blok sertifikat tidak dapat dibaca dan tidak ditampilkan.</item>
+    </plurals>
+    <string name="x509_certificate">Sertifikat</string>
+    <string name="x509_certificate_of">Sertifikat %1$d dari %2$d</string>
+    <string name="x509_copy_fields">Salin semua field</string>
+    <string name="x509_share_fields">Bagikan field</string>
+    <string name="x509_more_actions">Tindakan lainnya</string>
+    <string name="x509_copy_base64">Salin isi Base64</string>
+    <string name="x509_save_pem">Simpan sebagai PEM</string>
+    <string name="x509_save_der">Simpan sebagai DER (.crt)</string>
+    <string name="x509_show_more">Tampilkan lainnya (sisa %1$d)</string>
+    <string name="x509_field_subject">Subjek</string>
+    <string name="x509_field_san">Nama alternatif subjek</string>
+    <string name="x509_field_issuer">Penerbit</string>
+    <string name="x509_field_status">Status</string>
+    <string name="x509_field_valid_from">Berlaku mulai</string>
+    <string name="x509_field_valid_to">Berlaku hingga</string>
+    <string name="x509_field_public_key">Kunci publik</string>
+    <string name="x509_field_key_usage">Penggunaan kunci</string>
+    <string name="x509_field_extended_key_usage">Penggunaan kunci yang diperluas</string>
+    <string name="x509_field_basic_constraints">Batasan dasar</string>
+    <string name="x509_field_serial">Nomor seri</string>
+    <string name="x509_field_signature_algorithm">Algoritma tanda tangan</string>
+    <string name="x509_field_version">Versi</string>
+    <string name="x509_field_sha256">Sidik jari SHA-256</string>
+    <string name="x509_field_sha1">Sidik jari SHA-1</string>
+    <string name="x509_field_pin">Pin kunci publik (SHA-256)</string>
+    <string name="x509_field_subject_key_id">ID kunci subjek</string>
+    <string name="x509_field_authority_key_id">ID kunci otoritas</string>
+    <string name="x509_copied_field">%1$s: %2$s</string>
+    <string name="x509_status_expired">Kedaluwarsa</string>
+    <string name="x509_status_not_yet">Belum berlaku</string>
+    <plurals name="x509_status_valid">
+        <item quantity="other">Valid, kedaluwarsa dalam %1$d hari</item>
+    </plurals>
+    <plurals name="x509_key_bits">
+        <item quantity="other">%1$s %2$d bit</item>
+    </plurals>
+    <string name="x509_san_binary">(biner)</string>
+    <string name="x509_not_ca">Bukan CA</string>
+    <string name="x509_ca_unlimited">CA, tanpa batas panjang path</string>
+    <string name="x509_ca_path_length">CA, panjang path %1$d</string>
+</resources>

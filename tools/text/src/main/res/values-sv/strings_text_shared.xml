@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_shared_text">Text</string>
+    <string name="text_shared_regex">Regex</string>
+    <string name="text_shared_ignore_case">Ignorera skiftläge</string>
+    <string name="text_shared_use_result">Använd resultatet som indata</string>
+    <string name="text_shared_regex_slow">Matchningen tog över 2 s. Använd ett mer specifikt mönster eller en kortare text.</string>
+    <string name="text_shared_regex_too_deep">Mönstret kräver för mycket minne för den här texten. Förenkla upprepade grupper eller korta texten.</string>
+    <string name="text_shared_regex_stuck">Tidigare mönster körs fortfarande. Stäng appen helt och öppna den igen för att använda regex.</string>
+</resources>

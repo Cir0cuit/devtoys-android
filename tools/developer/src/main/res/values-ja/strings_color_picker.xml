@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_picker_title">カラー変換</string>
+    <string name="color_picker_description">HEX、RGB、HSL、HSV の色を相互に変換</string>
+    <string name="color_picker_keywords">color, hex, rgb, hsl, hsv, oklch, lab, cmyk, eyedropper, カラーコード, スポイト, カラーピッカー</string>
+    <string name="color_picker_from_image">画像から取得</string>
+    <string name="color_picker_dominant_colors">主要な色</string>
+    <string name="color_picker_use_swatch">%1$s %2$s を使用</string>
+    <string name="color_picker_format_name">色名</string>
+</resources>

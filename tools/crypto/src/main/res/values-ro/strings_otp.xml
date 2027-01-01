@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="otp_title">Generator OTP</string>
+    <string name="otp_description">Generează și verifică coduri TOTP și HOTP</string>
+    <string name="otp_keywords">totp, hotp, 2fa, mfa, otpauth, authenticator, parolă unică, cod de unică folosință, autentificare, doi factori</string>
+    <string name="otp_secret">Secret (Base32) sau URI otpauth</string>
+    <string name="otp_generate_secret">Generează un secret</string>
+    <string name="otp_issuer">Emitent</string>
+    <string name="otp_account">Cont</string>
+    <string name="otp_type_totp">TOTP (timp)</string>
+    <string name="otp_type_hotp">HOTP (contor)</string>
+    <plurals name="otp_digits">
+        <item quantity="one">%1$d cifră</item>
+        <item quantity="few">%1$d cifre</item>
+        <item quantity="other">%1$d de cifre</item>
+    </plurals>
+    <string name="otp_counter">Contor</string>
+    <string name="otp_counter_invalid">Introdu un număr întreg, 0 sau mai mare.</string>
+    <string name="otp_period">Perioadă (secunde)</string>
+    <string name="otp_period_invalid">Introdu o perioadă de la 1 la 86400 de secunde; valoarea standard este 30.</string>
+    <string name="otp_empty">Introdu un secret Base32, inserează un URI otpauth sau generează un secret.</string>
+    <string name="otp_next_in">Codul următor în %1$d s</string>
+    <string name="otp_code_current">Codul curent</string>
+    <string name="otp_code_previous">Codul anterior</string>
+    <string name="otp_code_next">Codul următor</string>
+    <string name="otp_code_counter">Cod (contor %1$d)</string>
+    <string name="otp_code_counter_next">Codul următor (contor %1$d)</string>
+    <string name="otp_uri">URI otpauth</string>
+    <string name="otp_check">Verifică un cod</string>
+    <string name="otp_check_current">Valid pentru pasul curent.</string>
+    <string name="otp_check_previous">Valid pentru pasul anterior. Celălalt ceas sau contor este cu un pas în urmă.</string>
+    <string name="otp_check_next">Valid pentru pasul următor. Celălalt ceas sau contor este cu un pas înainte.</string>
+    <string name="otp_check_invalid">Nu este valid la o diferență de cel mult un pas. Verifică secretul, algoritmul, numărul de cifre și ceasul dispozitivului.</string>
+    <string name="otp_error_base32">„%1$s” nu este un caracter Base32. Folosește doar literele A-Z și cifrele 2-7.</string>
+    <string name="otp_error_secret_short">Secretul este prea scurt. Introdu cel puțin 2 caractere Base32.</string>
+    <string name="otp_error_uri_malformed" formatted="false">URI-ul otpauth are un format greșit. Scrie spațiile din etichetă ca %20.</string>
+    <string name="otp_error_uri_scheme">URI-ul trebuie să înceapă cu otpauth://.</string>
+    <string name="otp_error_uri_type">Tipul din URI trebuie să fie totp sau hotp, ca în otpauth://totp/...</string>
+    <string name="otp_error_uri_no_secret">Din URI lipsește parametrul secret.</string>
+    <string name="otp_error_algorithm">Algoritm neacceptat: %1$s. Folosește SHA1, SHA256 sau SHA512.</string>
+    <string name="otp_error_digits">Numărul de cifre trebuie să fie 6, 7 sau 8.</string>
+    <string name="otp_error_uri_period">Perioada trebuie să fie un număr pozitiv de secunde.</string>
+</resources>

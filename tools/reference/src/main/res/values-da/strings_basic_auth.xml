@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="basic_auth_title">Basic auth-header</string>
+    <string name="basic_auth_description">Byg og afkod HTTP Basic auth-headere</string>
+    <string name="basic_auth_keywords">basic, auth, authorization, header, http, base64, credentials, curl, godkendelse, loginoplysninger, brugernavn, adgangskode</string>
+    <string name="basic_auth_input">Authorization-header eller token</string>
+    <string name="basic_auth_username">Brugernavn</string>
+    <string name="basic_auth_password">Adgangskode</string>
+    <string name="basic_auth_password_show">Vis adgangskode</string>
+    <string name="basic_auth_password_hide">Skjul adgangskode</string>
+    <string name="basic_auth_header">Header</string>
+    <string name="basic_auth_value">Værdi</string>
+    <string name="basic_auth_error_user_colon">Brugernavnet må ikke indeholde et kolon (:). Fjern det; kun adgangskoden må indeholde et.</string>
+    <string name="basic_auth_error_not_base64">Dette er ikke gyldig Base64. Indsæt headeren eller værdien efter “Basic”.</string>
+    <string name="basic_auth_error_no_colon">Den afkodede tekst indeholder intet kolon, så den er ikke brugernavn:adgangskode. Kontrollér, at du har indsat en Basic auth-værdi.</string>
+</resources>

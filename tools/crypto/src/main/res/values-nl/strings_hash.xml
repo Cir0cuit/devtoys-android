@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hash_title">Hash / checksum</string>
+    <string name="hash_description">Tekst of bestanden hashen met MD5, SHA en CRC</string>
+    <string name="hash_keywords">md5, sha, controlesom, controlegetal, bestand, crc32, sha256sum, verifiëren, controleren, verify</string>
+    <string name="hash_mode_text">Tekst</string>
+    <string name="hash_mode_files">Bestanden</string>
+    <string name="hash_text_label">Tekst</string>
+    <string name="hash_input_encoding">Invoer</string>
+    <string name="hash_output_format">Uitvoer</string>
+    <string name="hash_choose_files">Bestanden kiezen</string>
+    <plurals name="hash_file_count">
+        <item quantity="one">%1$d bestand</item>
+        <item quantity="other">%1$d bestanden</item>
+    </plurals>
+    <string name="hash_files_read_failed">Kan de bestanden niet lezen. Kies ze opnieuw.</string>
+    <string name="hash_compare_label">Vergelijken met een checksum (optioneel)</string>
+    <string name="hash_compare_paste">Checksum plakken</string>
+    <string name="hash_compare_match">Komt overeen met %1$s</string>
+    <string name="hash_compare_no_match">Komt niet overeen. Controleer of de checksum volledig is en of het juiste algoritme is geselecteerd.</string>
+    <string name="hash_verify_open">Verifiëren met een checksumbestand</string>
+    <string name="hash_verify_against">Verifiëren met %1$s</string>
+    <string name="hash_verify_stop">Verificatie stoppen</string>
+    <string name="hash_verify_no_lines">Geen regels met checksums gevonden in %1$s. Gebruik het sha256sum- of BSD-formaat.</string>
+    <string name="hash_status_ok">OK</string>
+    <string name="hash_status_failed">Wijkt af</string>
+    <string name="hash_status_pending">Bezig</string>
+    <string name="hash_status_missing">Ontbreekt</string>
+    <plurals name="hash_verify_rest_pending">
+        <item quantity="one">%1$,d vermeld bestand wordt gecontroleerd</item>
+        <item quantity="other">%1$,d vermelde bestanden worden gecontroleerd</item>
+    </plurals>
+    <plurals name="hash_verify_rest_missing">
+        <item quantity="one">%1$,d vermeld bestand is niet gekozen</item>
+        <item quantity="other">%1$,d vermelde bestanden zijn niet gekozen</item>
+    </plurals>
+    <string name="hash_copy_all">Alles kopiëren</string>
+</resources>

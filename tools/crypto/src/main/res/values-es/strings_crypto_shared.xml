@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crypto_encoding_text">Texto</string>
+    <string name="crypto_show_named">Mostrar “%1$s”</string>
+    <string name="crypto_hide_named">Ocultar “%1$s”</string>
+    <string name="crypto_matches">Coincide</string>
+    <string name="crypto_error_input_hex">La entrada no es hex válido. Usa pares de 0-9 y a-f.</string>
+    <string name="crypto_error_key_hex">La clave no es hex válido. Usa pares de 0-9 y a-f.</string>
+    <string name="crypto_error_message_hex">El mensaje no es hex válido. Usa pares de 0-9 y a-f.</string>
+    <string name="crypto_error_input_base64">La entrada no es Base64 válido. Comprueba si faltan o sobran caracteres.</string>
+    <string name="crypto_error_key_base64">La clave no es Base64 válido. Comprueba si faltan o sobran caracteres.</string>
+    <string name="crypto_error_message_base64">El mensaje no es Base64 válido. Comprueba si faltan o sobran caracteres.</string>
+</resources>

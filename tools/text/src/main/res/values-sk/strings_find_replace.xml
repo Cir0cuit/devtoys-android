@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_replace_title">Hľadať a nahradiť</string>
+    <string name="find_replace_description">Nahradenie textu alebo zhôd regexu</string>
+    <string name="find_replace_keywords">find, replace, nájsť, zameniť, search, regex, substitute, sed</string>
+    <string name="find_replace_find">Hľadať</string>
+    <string name="find_replace_with">Nahradiť textom</string>
+    <string name="find_replace_with_syntax">Nahradiť textom (%1$s)</string>
+    <string name="find_replace_whole_word">Celé slovo</string>
+    <string name="find_replace_multiline">^$ pre každý riadok</string>
+    <string name="find_replace_dot_all">. aj pre nový riadok</string>
+    <string name="find_replace_result">Výsledok</string>
+    <plurals name="find_replace_count">
+        <item quantity="one">%1$d nahradená zhoda</item>
+        <item quantity="few">%1$d nahradené zhody</item>
+        <item quantity="many">%1$d nahradenej zhody</item>
+        <item quantity="other">%1$d nahradených zhôd</item>
+    </plurals>
+    <string name="find_replace_share_result">Zdieľať výsledok</string>
+    <string name="find_replace_copy_result">Kopírovať výsledok</string>
+    <string name="find_replace_error_pattern">Neplatný vzor: %1$s. Špeciálne znaky escapujte pomocou \\ alebo vypnite voľbu „Regex“.</string>
+    <string name="find_replace_error_pattern_at">Neplatný vzor: %1$s, približne na pozícii %2$d. Špeciálne znaky escapujte pomocou \\ alebo vypnite voľbu „Regex“.</string>
+    <string name="find_replace_error_replacement">Neplatná náhrada: %1$s. Samotný znak $ zapíšte ako %2$s a samotnú \\ ako %3$s.</string>
+    <string name="find_replace_error_group">Neplatná náhrada: %1$s. Použite číslo skupiny, ktorá vo vzore existuje.</string>
+</resources>

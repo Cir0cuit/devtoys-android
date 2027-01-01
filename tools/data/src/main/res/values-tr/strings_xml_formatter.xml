@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_formatter_title">XML biçimlendirici</string>
+    <string name="xml_formatter_description">XML biçimlendirin, küçültün, XPath ile sorgulayın</string>
+    <string name="xml_formatter_keywords">format, formatla, biçimlendir, küçült, minify, xpath, sorgu, beautify</string>
+    <string name="xml_formatter_input">XML girdisi</string>
+    <string name="xml_formatter_xpath">XPath sorgusu (isteğe bağlı)</string>
+    <string name="xml_formatter_xpath_hint">Varsayılan ad alanı için d: kullanın</string>
+    <string name="xml_formatter_formatted">Biçimlendirilmiş XML</string>
+    <string name="xml_formatter_minified">Küçültülmüş XML</string>
+    <string name="xml_formatter_xpath_result">Sonuç</string>
+    <string name="xml_formatter_no_matches">Eşleşme yok</string>
+    <plurals name="xml_formatter_matches">
+        <item quantity="one">%1$d eşleşme</item>
+        <item quantity="other">%1$d eşleşme</item>
+    </plurals>
+    <plurals name="xml_formatter_matches_limited">
+        <item quantity="one">%1$d eşleşme, ilk %2$d tanesi gösteriliyor</item>
+        <item quantity="other">%1$d eşleşme, ilk %2$d tanesi gösteriliyor</item>
+    </plurals>
+    <string name="xml_formatter_error_dtd">DTD iç alt kümeleri desteklenmiyor</string>
+    <string name="xml_formatter_error_end_tag">%1$s bekleniyordu ama %2$s bulundu</string>
+    <string name="xml_formatter_error_query">Sorgu çalıştırılamadı. %1$s</string>
+    <string name="xml_formatter_error_xpath">Geçersiz XPath ifadesi. Söz dizimini kontrol edin, örneğin %1$s.</string>
+    <string name="xml_formatter_error_xpath_reason">Geçersiz XPath ifadesi. %1$s. Söz dizimini kontrol edin, örneğin %2$s.</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_formatter_title">XML 整形</string>
+    <string name="xml_formatter_description">XML を整形・ミニファイ、XPath で検索</string>
+    <string name="xml_formatter_keywords">xml, format, minify, xpath, フォーマット, フォーマッター, ミニファイ, 圧縮, クエリ</string>
+    <string name="xml_formatter_input">XML 入力</string>
+    <string name="xml_formatter_xpath">XPath クエリ (省略可)</string>
+    <string name="xml_formatter_xpath_hint">デフォルト名前空間には d: を使用</string>
+    <string name="xml_formatter_formatted">整形した XML</string>
+    <string name="xml_formatter_minified">ミニファイした XML</string>
+    <string name="xml_formatter_xpath_result">結果</string>
+    <string name="xml_formatter_no_matches">一致なし</string>
+    <plurals name="xml_formatter_matches">
+        <item quantity="other">一致 %1$d 件</item>
+    </plurals>
+    <plurals name="xml_formatter_matches_limited">
+        <item quantity="other">一致 %1$d 件、先頭の %2$d 件を表示</item>
+    </plurals>
+    <string name="xml_formatter_error_dtd">DTD の内部サブセットはサポートされていません</string>
+    <string name="xml_formatter_error_end_tag">%1$s が必要ですが、%2$s が見つかりました</string>
+    <string name="xml_formatter_error_query">クエリを実行できませんでした。%1$s</string>
+    <string name="xml_formatter_error_xpath">有効な XPath 式ではありません。構文を確認してください (例: %1$s)。</string>
+    <string name="xml_formatter_error_xpath_reason">有効な XPath 式ではありません。%1$s。構文を確認してください (例: %2$s)。</string>
+</resources>

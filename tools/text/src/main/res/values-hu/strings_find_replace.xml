@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_replace_title">Keresés és csere</string>
+    <string name="find_replace_description">Szöveg vagy regextalálatok cseréje</string>
+    <string name="find_replace_keywords">find, replace, search, regex, substitute, sed, keresés, csere, helyettesítés</string>
+    <string name="find_replace_find">Keresés</string>
+    <string name="find_replace_with">Csere erre</string>
+    <string name="find_replace_with_syntax">Csere erre (%1$s)</string>
+    <string name="find_replace_whole_word">Egész szó</string>
+    <string name="find_replace_multiline">^$ soronként</string>
+    <string name="find_replace_dot_all">. sortörésre is</string>
+    <string name="find_replace_result">Eredmény</string>
+    <plurals name="find_replace_count">
+        <item quantity="one">%1$d találat cserélve</item>
+        <item quantity="other">%1$d találat cserélve</item>
+    </plurals>
+    <string name="find_replace_share_result">Eredmény megosztása</string>
+    <string name="find_replace_copy_result">Eredmény másolása</string>
+    <string name="find_replace_error_pattern">Érvénytelen minta: %1$s. Tegyen \\ jelet a speciális karakterek elé, vagy kapcsolja ki a Regex kapcsolót.</string>
+    <string name="find_replace_error_pattern_at">Érvénytelen minta (%2$d. pozíció közelében): %1$s. Tegyen \\ jelet a speciális karakterek elé, vagy kapcsolja ki a Regex kapcsolót.</string>
+    <string name="find_replace_error_replacement">Érvénytelen csereszöveg: %1$s. A $ karakter így írható be: %2$s, a \\ karakter pedig így: %3$s.</string>
+    <string name="find_replace_error_group">Érvénytelen csereszöveg: %1$s. Olyan csoportszámot adjon meg, amely létezik a mintában.</string>
+</resources>

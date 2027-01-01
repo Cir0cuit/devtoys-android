@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="basen_description">Enkode teks sebagai Base32, Base58, Base85, atau Base36</string>
+    <string name="basen_keywords">base32, base58, base85, ascii85, z85, base36, totp, bitcoin, encode, decode, dekode</string>
+    <string name="basen_encoding">Encoding</string>
+    <string name="basen_error_base32_character">“%1$s” bukan karakter Base32. Gunakan A-Z dan 2-7.</string>
+    <string name="basen_error_base32hex_character">“%1$s” bukan karakter Base32. Gunakan 0-9 dan A-V.</string>
+    <string name="basen_error_base32_length">Panjang Base32 ini salah. Pastikan semuanya sudah tersalin.</string>
+    <string name="basen_error_too_long">%1$s ditujukan untuk data pendek seperti kunci dan hash. Gunakan paling banyak 16 KB.</string>
+    <string name="basen_error_alphabet">“%1$s” tidak ada dalam alfabet %2$s.</string>
+    <string name="basen_error_z85_bytes">Z85 membutuhkan kelipatan 4 byte. Input ini berisi %1$d byte; gunakan Ascii85 untuk panjang berapa pun.</string>
+    <string name="basen_error_z85_length">Panjang teks Z85 harus kelipatan 5 karakter. Pastikan semuanya sudah tersalin.</string>
+    <string name="basen_error_ascii85_length">Ascii85 ini kelebihan atau kekurangan satu karakter. Pastikan semuanya sudah tersalin.</string>
+    <string name="basen_error_base85_character">“%1$s” bukan karakter %2$s yang valid.</string>
+    <string name="basen_error_base85_range">Grup %1$s ini di luar rentang. Periksa input.</string>
+</resources>

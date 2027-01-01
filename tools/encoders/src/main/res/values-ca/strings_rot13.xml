@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rot13_title">ROT13 / xifratges clàssics</string>
+    <string name="rot13_description">ROT13, Cèsar, Vigenère, XOR i més</string>
+    <string name="rot13_keywords">rot13, xifratge, xifra, cèsar, caesar, rot47, atbash, vigenere, xor, ctf</string>
+    <string name="rot13_cipher">Xifratge</string>
+    <string name="rot13_cipher_caesar">Cèsar / ROT-N</string>
+    <string name="rot13_cipher_rot18">ROT18 (lletres + dígits)</string>
+    <string name="rot13_cipher_atbash">Atbash</string>
+    <string name="rot13_cipher_vigenere">Vigenère</string>
+    <string name="rot13_cipher_xor">XOR (clau repetida)</string>
+    <string name="rot13_input_text">Text</string>
+    <string name="rot13_input_hex">Hex per desxifrar</string>
+    <string name="rot13_shift">Desplaçament</string>
+    <string name="rot13_show_all_shifts">Mostra tots els desplaçaments</string>
+    <string name="rot13_key">Clau</string>
+    <string name="rot13_encrypt">Xifra</string>
+    <string name="rot13_decrypt">Desxifra</string>
+    <string name="rot13_error_key_letters">Introdueix una clau que contingui lletres A-Z.</string>
+    <string name="rot13_error_key_empty">Introdueix una clau per fer l\'XOR.</string>
+    <string name="rot13_output_encrypted_hex">Xifrat (hex)</string>
+    <string name="rot13_output_decrypted">Desxifrat</string>
+    <string name="rot13_output_result">Resultat</string>
+    <string name="rot13_all_shifts">Tots els desplaçaments, primer els més semblants a l\'anglès</string>
+    <string name="rot13_shifts_shortened">Primers %1$,d caràcters. En copiar una fila es copia el text sencer.</string>
+</resources>

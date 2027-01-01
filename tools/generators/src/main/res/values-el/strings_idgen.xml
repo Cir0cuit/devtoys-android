@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idgen_title">Γεννήτρια ID και token</string>
+    <string name="idgen_description">ULID, NanoID, Snowflake, KSUID, token</string>
+    <string name="idgen_keywords">objectid, secret, api key, κλειδί api, αναγνωριστικό, τυχαίο, εξέταση, inspect, αποκωδικοποίηση, decode</string>
+    <string name="idgen_tab_inspect">Εξέταση</string>
+    <string name="idgen_field_id">ID</string>
+    <string name="idgen_type">Τύπος</string>
+    <string name="idgen_kind_token">Τυχαίο token</string>
+    <string name="idgen_alphabet">Αλφάβητο</string>
+    <string name="idgen_alphabet_url">Ασφαλές για URL</string>
+    <string name="idgen_alphabet_alphanumeric">Αλφαριθμητικό</string>
+    <string name="idgen_hex">Hex</string>
+    <string name="idgen_alphabet_numbers">Αριθμοί</string>
+    <string name="idgen_alphabet_custom">Προσαρμοσμένο</string>
+    <string name="idgen_custom_alphabet">Προσαρμοσμένο αλφάβητο</string>
+    <string name="idgen_error_alphabet">Το προσαρμοσμένο αλφάβητο χρειάζεται τουλάχιστον 2 διαφορετικούς χαρακτήρες. Τα κενά και τα emoji δεν μετρούν.</string>
+    <string name="idgen_size">Μήκος</string>
+    <string name="idgen_epoch">Αρχή χρόνου (epoch)</string>
+    <string name="idgen_machine_id">ID μηχανήματος (0–1023)</string>
+    <string name="idgen_error_machine">Το ID μηχανήματος πρέπει να είναι ακέραιος αριθμός από 0 έως 1023.</string>
+    <string name="idgen_bytes">Byte</string>
+    <string name="idgen_encoding">Κωδικοποίηση</string>
+    <string name="idgen_prefix">Πρόθεμα, π.χ. sk_live_</string>
+    <plurals name="idgen_entropy">
+        <item quantity="one">%1$d bit εντροπίας.</item>
+        <item quantity="other">%1$d bit εντροπίας.</item>
+    </plurals>
+    <plurals name="idgen_collision">
+        <item quantity="one">Πιθανότητα σύγκρουσης 1%% μετά από περίπου %1$s ID.</item>
+        <item quantity="other">Πιθανότητα σύγκρουσης 1%% μετά από περίπου %1$s ID.</item>
+    </plurals>
+    <string name="idgen_million">%1$.1f εκατ.</string>
+    <string name="idgen_billion">%1$.1f δισ.</string>
+    <string name="idgen_trillion">%1$.1f τρισ.</string>
+</resources>

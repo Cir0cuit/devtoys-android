@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="data_json_input">JSON 輸入</string>
+    <plurals name="data_indent_spaces">
+        <item quantity="other">%1$d 個空格</item>
+    </plurals>
+    <string name="data_minify">壓縮</string>
+    <string name="data_error_parse">無法解析輸入內容。%1$s</string>
+    <string name="data_error_position">第 %1$d 行第 %2$d 欄：%3$s</string>
+    <string name="data_error_too_deep">文件的巢狀層級太深。</string>
+    <string name="data_error_out_of_memory">結果太大，此裝置的記憶體不足。</string>
+</resources>

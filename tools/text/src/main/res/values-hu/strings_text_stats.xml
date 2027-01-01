@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_stats_title">Szövegstatisztika</string>
+    <string name="text_stats_description">Karakterek, szavak, sorok, bájtok száma</string>
+    <string name="text_stats_keywords">count, statistics, analyzer, length, words, characters, bytes, graphemes, lines, számlálás, hossz, szavak, karakterek, sorok</string>
+    <string name="text_stats_chars">Karakterek (UTF-16-egységek)</string>
+    <string name="text_stats_code_points">Kódpontok</string>
+    <string name="text_stats_graphemes">Grafémák (látható karakterek)</string>
+    <string name="text_stats_words">Szavak</string>
+    <string name="text_stats_sentences">Mondatok</string>
+    <string name="text_stats_lines">Sorok</string>
+    <plurals name="text_stats_lines_value">
+        <item quantity="one">%1$d (%2$d nem üres)</item>
+        <item quantity="other">%1$d (%2$d nem üres)</item>
+    </plurals>
+    <string name="text_stats_longest_line">Leghosszabb sor</string>
+    <plurals name="text_stats_longest_line_value">
+        <item quantity="one">%1$d karakter</item>
+        <item quantity="other">%1$d karakter</item>
+    </plurals>
+    <string name="text_stats_line_endings">Sorvégek</string>
+    <string name="text_stats_line_endings_none">Nincs</string>
+    <string name="text_stats_line_endings_mixed">Vegyes (%1$s)</string>
+    <string name="text_stats_bytes">Bájtok</string>
+    <string name="text_stats_latin1_not_encodable">Latin-1-ben nem kódolható</string>
+    <string name="text_stats_reading_time">Olvasási idő</string>
+    <string name="text_stats_under_one_minute">kevesebb mint 1 perc</string>
+    <plurals name="text_stats_minutes">
+        <item quantity="one">%1$d perc</item>
+        <item quantity="other">%1$d perc</item>
+    </plurals>
+    <string name="text_stats_top_words">Leggyakoribb szavak</string>
+</resources>

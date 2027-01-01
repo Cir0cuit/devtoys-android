@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idgen_title">ID- og tokengenerator</string>
+    <string name="idgen_description">ULID, NanoID, Snowflake, KSUID, tokener</string>
+    <string name="idgen_keywords">ulid, nanoid, snowflake, ksuid, objectid, token, hemmelighet, secret, api-nøkkel, api key, id, inspisere, dekode</string>
+    <string name="idgen_tab_inspect">Inspiser</string>
+    <string name="idgen_field_id">ID</string>
+    <string name="idgen_type">Type</string>
+    <string name="idgen_kind_token">Tilfeldig token</string>
+    <string name="idgen_alphabet">Alfabet</string>
+    <string name="idgen_alphabet_url">URL-sikkert</string>
+    <string name="idgen_alphabet_alphanumeric">Alfanumerisk</string>
+    <string name="idgen_hex">Hex</string>
+    <string name="idgen_alphabet_numbers">Tall</string>
+    <string name="idgen_alphabet_custom">Egendefinert</string>
+    <string name="idgen_custom_alphabet">Egendefinert alfabet</string>
+    <string name="idgen_error_alphabet">Det egendefinerte alfabetet må ha minst 2 forskjellige tegn. Mellomrom og emojier teller ikke.</string>
+    <string name="idgen_size">Lengde</string>
+    <string name="idgen_epoch">Epoke</string>
+    <string name="idgen_machine_id">Maskin-ID (0–1023)</string>
+    <string name="idgen_error_machine">Maskin-ID-en må være et heltall fra 0 til 1023.</string>
+    <string name="idgen_bytes">Byte</string>
+    <string name="idgen_encoding">Koding</string>
+    <string name="idgen_prefix">Prefiks, f.eks. sk_live_</string>
+    <plurals name="idgen_entropy">
+        <item quantity="one">%1$d bit entropi.</item>
+        <item quantity="other">%1$d bit entropi.</item>
+    </plurals>
+    <plurals name="idgen_collision">
+        <item quantity="one">1 %% sjanse for kollisjon etter omtrent %1$s ID.</item>
+        <item quantity="other">1 %% sjanse for kollisjon etter omtrent %1$s ID-er.</item>
+    </plurals>
+    <string name="idgen_million">%1$.1f mill.</string>
+    <string name="idgen_billion">%1$.1f mrd.</string>
+    <string name="idgen_trillion">%1$.1f bill.</string>
+</resources>

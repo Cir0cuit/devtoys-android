@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="contrast_title">Kiểm tra độ tương phản</string>
+    <string name="contrast_description">Kiểm tra độ tương phản WCAG giữa hai màu</string>
+    <string name="contrast_keywords">contrast, wcag, accessibility, a11y, color, color blindness, màu, mù màu, hỗ trợ tiếp cận</string>
+    <string name="contrast_text_color">Màu chữ</string>
+    <string name="contrast_background">Nền</string>
+    <string name="contrast_swap">Hoán đổi màu chữ và màu nền</string>
+    <string name="contrast_fix_aa">Chỉnh đạt AA</string>
+    <string name="contrast_fix_aaa">Chỉnh đạt AAA</string>
+    <string name="contrast_soften">Làm dịu</string>
+    <string name="contrast_fix_impossible">Không có sắc độ nào của màu chữ này đạt %1$s ở đây. Chọn nền sáng hơn hoặc tối hơn.</string>
+    <string name="contrast_sample_large">Chữ cỡ lớn, 24 px hoặc 19 px in đậm</string>
+    <string name="contrast_sample_normal">Chữ nội dung thông thường trông như thế này.</string>
+    <string name="contrast_check_aa_normal">AA, chữ cỡ thường</string>
+    <string name="contrast_check_aa_large">AA, chữ cỡ lớn</string>
+    <string name="contrast_check_aaa_normal">AAA, chữ cỡ thường</string>
+    <string name="contrast_check_aaa_large">AAA, chữ cỡ lớn</string>
+    <string name="contrast_check_ui">Thành phần giao diện và đồ họa</string>
+    <string name="contrast_check_comfort">Đọc dễ chịu</string>
+    <string name="contrast_needs">cần %1$s</string>
+    <string name="contrast_comfort_limit">%1$s trở xuống</string>
+    <string name="contrast_comfort_glare">Độ tương phản rất cao gây chói; nhấn “Làm dịu”</string>
+    <string name="contrast_pass">Đạt</string>
+    <string name="contrast_fail">Không đạt</string>
+    <string name="contrast_too_high">Quá cao</string>
+    <string name="contrast_vision_simulation">Mô phỏng mù màu</string>
+    <string name="contrast_vision_protanopia">Mù màu đỏ (protanopia)</string>
+    <string name="contrast_vision_deuteranopia">Mù màu lục (deuteranopia)</string>
+    <string name="contrast_vision_tritanopia">Mù màu lam (tritanopia)</string>
+</resources>

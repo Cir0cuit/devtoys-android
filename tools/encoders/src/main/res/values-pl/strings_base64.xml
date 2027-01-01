@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="base64_title">Koder / dekoder Base64</string>
+    <string name="base64_description">Kodowanie i dekodowanie tekstu Base64</string>
+    <string name="base64_keywords">base64, kodowanie, dekodowanie, koduj, dekoduj, zakoduj, odkoduj, url-safe, mime</string>
+    <string name="base64_alphabet_standard">Standardowy</string>
+    <string name="base64_alphabet_url_safe">URL-safe</string>
+    <string name="base64_option_padding">Dopełnienie =</string>
+    <string name="base64_option_wrap">Zawijaj co 76</string>
+    <string name="base64_error_length">Ten tekst Base64 jest o jeden znak za długi lub za krótki. Sprawdź, czy skopiowano go w całości.</string>
+    <string name="base64_error_invalid">To nie jest prawidłowy Base64. Użyj tylko znaków A-Z, a-z, 0-9, + / (lub - _) i dopełnienia =.</string>
+</resources>

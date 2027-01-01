@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ip_label_class">類別</string>
+    <string name="ip_label_type">位址類型</string>
+    <string name="ip_class_d">D（群播）</string>
+    <string name="ip_class_e">E（保留）</string>
+    <string name="ip_type_this_network">「本」網路</string>
+    <string name="ip_type_private">私人 (RFC 1918)</string>
+    <string name="ip_type_cgnat">共用位址空間，CGNAT (RFC 6598)</string>
+    <string name="ip_type_loopback">回送</string>
+    <string name="ip_type_link_local">連結本機</string>
+    <string name="ip_type_ietf">IETF 通訊協定指派</string>
+    <string name="ip_type_documentation">文件範例</string>
+    <string name="ip_type_test_net_1">文件範例 (TEST-NET-1)</string>
+    <string name="ip_type_test_net_2">文件範例 (TEST-NET-2)</string>
+    <string name="ip_type_test_net_3">文件範例 (TEST-NET-3)</string>
+    <string name="ip_type_6to4_relay">6to4 中繼任播，已淘汰 (RFC 7526)</string>
+    <string name="ip_type_benchmarking">效能測試 (RFC 2544)</string>
+    <string name="ip_type_multicast">群播</string>
+    <string name="ip_type_limited_broadcast">有限廣播</string>
+    <string name="ip_type_reserved">保留</string>
+    <string name="ip_type_unspecified">未指定</string>
+    <string name="ip_type_ipv4_mapped">IPv4 對應</string>
+    <string name="ip_type_nat64_local">本機用 NAT64 (RFC 8215)</string>
+    <string name="ip_type_discard">僅供捨棄 (RFC 6666)</string>
+    <string name="ip_type_ula">唯一本機 (ULA)</string>
+    <string name="ip_type_global_unicast">全域單播</string>
+    <string name="ip_type_public">公用</string>
+</resources>

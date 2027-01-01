@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="generators_generate">생성</string>
+    <string name="generators_how_many">개수</string>
+    <string name="generators_batch">%2$s %1$d개</string>
+    <string name="generators_no_lookalikes">비슷한 문자 제외</string>
+</resources>

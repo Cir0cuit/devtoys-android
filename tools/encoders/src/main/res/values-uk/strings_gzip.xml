@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gzip_description">Стиснення й розпакування GZip, Zlib, Deflate</string>
+    <string name="gzip_keywords">gzip, zlib, deflate, inflate, стиснути, розпакувати, компресія, архів, gz, compress</string>
+    <string name="gzip_mode_compress">Стиснути</string>
+    <string name="gzip_mode_decompress">Розпакувати</string>
+    <string name="gzip_encoding_hex">Hex</string>
+    <string name="gzip_input_compress">Текст для стиснення</string>
+    <string name="gzip_input_decompress">Base64 або hex для розпакування</string>
+    <string name="gzip_close_file">Закрити файл</string>
+    <string name="gzip_summary">%1$s · %2$s → %3$s</string>
+    <string name="gzip_summary_ratio">%1$s · %2$s → %3$s (%4$d%%)</string>
+    <string name="gzip_output_decompressed">Розпаковано</string>
+    <string name="gzip_output_hex">Стиснуто (hex)</string>
+    <string name="gzip_output_base64">Стиснуто (Base64)</string>
+    <string name="gzip_too_large_to_show">Завеликий обсяг, щоб показати тут. Натомість збережіть як файл.</string>
+    <string name="gzip_error_invalid">Це неправильні або неповні дані %1$s. Перевірте, чи скопійовано всі вхідні дані.</string>
+    <string name="gzip_error_output_too_large">Розпаковані дані більші за %1$s.</string>
+    <string name="gzip_error_file_too_large">Цей файл більший за %1$s.</string>
+    <string name="gzip_error_file_open">Не вдалося відкрити файл.</string>
+</resources>

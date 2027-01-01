@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="basen_description">Tekst coderen als Base32, Base58, Base85 of Base36</string>
+    <string name="basen_keywords">base32, base58, base85, ascii85, z85, base36, totp, bitcoin, encode, decode, coderen, decoderen</string>
+    <string name="basen_encoding">Codering</string>
+    <string name="basen_error_base32_character">“%1$s” is geen Base32-teken. Gebruik A-Z en 2-7.</string>
+    <string name="basen_error_base32hex_character">“%1$s” is geen Base32-teken. Gebruik 0-9 en A-V.</string>
+    <string name="basen_error_base32_length">Deze Base32 heeft de verkeerde lengte. Controleer of alles is gekopieerd.</string>
+    <string name="basen_error_too_long">%1$s is bedoeld voor korte gegevens, zoals sleutels en hashes. Gebruik hoogstens 16 KB.</string>
+    <string name="basen_error_alphabet">“%1$s” komt niet voor in het %2$s-alfabet.</string>
+    <string name="basen_error_z85_bytes">Voor Z85 moet het aantal bytes een veelvoud van 4 zijn. Deze invoer heeft er %1$d. Gebruik Ascii85, dat werkt met elke lengte.</string>
+    <string name="basen_error_z85_length">Het aantal tekens van Z85-tekst moet een veelvoud van 5 zijn. Controleer of alles is gekopieerd.</string>
+    <string name="basen_error_ascii85_length">Deze Ascii85 heeft één teken te veel of te weinig. Controleer of alles is gekopieerd.</string>
+    <string name="basen_error_base85_character">“%1$s” is geen geldig %2$s-teken.</string>
+    <string name="basen_error_base85_range">Deze %1$s-groep valt buiten het bereik. Controleer de invoer.</string>
+</resources>

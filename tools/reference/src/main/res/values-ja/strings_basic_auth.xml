@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="basic_auth_title">Basic 認証ヘッダー</string>
+    <string name="basic_auth_description">HTTP Basic 認証ヘッダーを作成・デコード</string>
+    <string name="basic_auth_keywords">basic, auth, authorization, header, http, base64, credentials, curl, ベーシック認証, 認証情報, ユーザー名, パスワード</string>
+    <string name="basic_auth_input">Authorization ヘッダーまたはトークン</string>
+    <string name="basic_auth_username">ユーザー名</string>
+    <string name="basic_auth_password">パスワード</string>
+    <string name="basic_auth_password_show">パスワードを表示</string>
+    <string name="basic_auth_password_hide">パスワードを非表示</string>
+    <string name="basic_auth_header">ヘッダー</string>
+    <string name="basic_auth_value">値</string>
+    <string name="basic_auth_error_user_colon">ユーザー名にコロン (:) は使用できません。コロンを削除してください。コロンを使用できるのはパスワードだけです。</string>
+    <string name="basic_auth_error_not_base64">有効な Base64 ではありません。ヘッダー全体、または「Basic」の後の値を貼り付けてください。</string>
+    <string name="basic_auth_error_no_colon">デコード結果にコロンがないため、「ユーザー名:パスワード」の形式ではありません。Basic 認証の値を貼り付けたか確認してください。</string>
+</resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_tools">Ferramentas</string>
+    <string name="tab_favorites">Favoritos</string>
+    <string name="tab_settings">Definições</string>
+    <string name="tools_search">Pesquisar em %1$d ferramentas</string>
+    <string name="tools_search_clear">Limpar pesquisa</string>
+    <string name="tools_search_empty">Nenhuma ferramenta corresponde a «%1$s». Experimente uma palavra mais curta.</string>
+    <string name="tools_recent">Recentes</string>
+    <string name="tools_favorite">Favorita</string>
+    <string name="favorites_empty">Ainda não há favoritos</string>
+    <string name="favorites_empty_note">Abra uma ferramenta e toque na estrela, ou toque sem soltar numa ferramenta da lista.</string>
+    <string name="share_no_tool">Nenhuma ferramenta consegue abrir isto</string>
+    <string name="share_open_failed">Não foi possível abrir o ficheiro: %1$s</string>
+    <string name="share_open_image">Abrir imagem com</string>
+    <string name="share_open_text">Abrir texto com</string>
+    <string name="share_open_file">Abrir «%1$s» com</string>
+    <string name="settings_language">Idioma</string>
+    <string name="settings_language_system">Predefinição do sistema</string>
+    <string name="settings_appearance">Aspeto</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_theme_system">Sistema</string>
+    <string name="settings_theme_light">Claro</string>
+    <string name="settings_theme_dark">Escuro</string>
+    <string name="settings_accent">Cor de destaque</string>
+    <string name="settings_amoled">Preto AMOLED</string>
+    <string name="settings_amoled_note">Fundo totalmente preto no tema escuro</string>
+    <string name="settings_amoled_unavailable">Disponível no tema escuro</string>
+    <string name="settings_display">Ecrã</string>
+    <string name="settings_hide_status_bar">Ocultar barra de estado</string>
+    <string name="settings_accessibility">Acessibilidade</string>
+    <string name="settings_high_contrast">Alto contraste</string>
+    <string name="settings_high_contrast_note">Maior contraste do texto e dos contornos</string>
+    <string name="settings_about">Acerca de</string>
+    <string name="settings_report">Comunicar um erro ou pedir uma funcionalidade</string>
+    <string name="settings_source">Código-fonte</string>
+    <string name="settings_libraries">Licenças de código aberto</string>
+    <string name="settings_license">Licença (Apache 2.0)</string>
+    <string name="settings_privacy">Política de privacidade</string>
+    <string name="settings_version">Versão %1$s</string>
+</resources>

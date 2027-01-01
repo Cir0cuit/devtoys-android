@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="math_title">Avaluador matemàtic</string>
+    <string name="math_description">Calcula amb hex, binari i operadors de bits</string>
+    <string name="math_keywords">matemàtiques, calculadora, expressió, programador, hex, binari, bit a bit, bitwise, avaluar</string>
+    <string name="math_expression">Expressió</string>
+    <string name="math_help">Operadors: %1$s (potència), %2$s. Funcions: %3$s.</string>
+    <string name="math_decimal">Decimal</string>
+    <string name="math_hex">Hex</string>
+    <string name="math_binary">Binari</string>
+    <string name="math_octal">Octal</string>
+    <string name="math_hex_64">Hex (64 bits)</string>
+    <string name="math_binary_64">Binari (64 bits)</string>
+    <string name="math_octal_64">Octal (64 bits)</string>
+    <string name="math_error_too_long">L\'expressió és massa llarga. El límit és de %1$d caràcters.</string>
+    <string name="math_error_too_large">Aquesta expressió és massa gran per calcular-la. Usa nombres més petits.</string>
+    <string name="math_error_no_certain_digit">Amb l\'arrodoniment, no queda cap dígit segur en aquest resultat. Usa nombres més petits o enters.</string>
+    <string name="math_error_number_range">Hi ha un nombre massa gran o massa petit. El límit és %1$s.</string>
+    <string name="math_error_divisor_near_zero">Amb l\'arrodoniment, el divisor no es pot distingir de zero. Canvia\'l per un valor més gran.</string>
+    <string name="math_error_division_by_zero">Divisió per zero. Canvia el divisor per un valor diferent de zero.</string>
+    <string name="math_error_ends_early">L\'expressió acaba massa aviat. Afegeix el nombre o el parèntesi de tancament que falta.</string>
+    <string name="math_error_unexpected">«%1$s» inesperat a la posició %2$d. Comprova si falta un operador o un parèntesi.</string>
+    <string name="math_error_unclosed">Hi ha un «(» sense tancar. Afegeix el «)» que falta.</string>
+    <string name="math_error_unclosed_call">La crida a %1$s( no es tanca. Afegeix el «)» que falta.</string>
+    <string name="math_error_unknown_name">Nom desconegut: «%1$s». Usa pi, e o una funció com ara sqrt(2).</string>
+    <string name="math_error_unknown_function">Funció desconeguda: «%1$s». Prova sqrt, ln, log, log2, sin, abs, round, min o max.</string>
+    <string name="math_error_invalid_radix">«%1$s» no és un nombre vàlid en base %2$d.</string>
+    <string name="math_error_invalid_number">«%1$s» no és un nombre vàlid.</string>
+    <string name="math_error_undefined">%1$s(%2$s) no està definit. Comprova l\'interval de l\'argument.</string>
+    <string name="math_error_power">%1$s ^ %2$s no està definit o és massa gran.</string>
+    <plurals name="math_error_arguments">
+        <item quantity="one">%1$s admet %2$d argument, no %3$d.</item>
+        <item quantity="many">%1$s admet %2$d d\'arguments, no %3$d.</item>
+        <item quantity="other">%1$s admet %2$d arguments, no %3$d.</item>
+    </plurals>
+    <string name="math_operation_shift">desplaçament</string>
+    <string name="math_error_shift_amount">No s\'admeten desplaçaments de més de 4096.</string>
+    <string name="math_error_operand_size">«%1$s» admet nombres de fins a uns 4000 bits. Usa operands més petits.</string>
+    <string name="math_error_not_whole">«%1$s» necessita nombres enters, però ha rebut %2$s. Posa\'l dins de round().</string>
+    <string name="math_error_needs_more_digits">«%1$s» necessita més dígits dels que aquí són segurs. Usa nombres més petits o enters.</string>
+    <plurals name="math_error_uncertain_digits">
+        <item quantity="one">«%1$s» necessita tots els dígits, però a %3$s només n\'hi ha %2$d de segur. Usa nombres més petits o enters.</item>
+        <item quantity="many">«%1$s» necessita tots els dígits, però a %3$s només n\'hi ha %2$d de segurs. Usa nombres més petits o enters.</item>
+        <item quantity="other">«%1$s» necessita tots els dígits, però a %3$s només n\'hi ha %2$d de segurs. Usa nombres més petits o enters.</item>
+    </plurals>
+</resources>

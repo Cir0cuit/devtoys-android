@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_types_title">JSON σε τύπους</string>
+    <string name="json_types_description">Δημιουργία μοντέλων με τύπους από JSON</string>
+    <string name="json_types_keywords">types, kotlin, typescript, swift, go, java, python, csharp, dart, rust, κλάση, class, μοντέλο, model, τύπος</string>
+    <string name="json_types_language">Γλώσσα</string>
+    <string name="json_types_library">Βιβλιοθήκη</string>
+    <string name="json_types_library_none">Καμία</string>
+    <string name="json_types_all_nullable">Όλα nullable</string>
+    <string name="json_types_mutable">Mutable πεδία</string>
+    <string name="json_types_camel_case">Κλειδιά camelCase</string>
+    <plurals name="json_types_error_depth">
+        <item quantity="one">Το JSON έχει υπερβολικά βαθιά ένθεση. Κρατήστε την κάτω από %1$d επίπεδο.</item>
+        <item quantity="other">Το JSON έχει υπερβολικά βαθιά ένθεση. Κρατήστε την κάτω από %1$d επίπεδα.</item>
+    </plurals>
+    <string name="json_types_error_stack">Το JSON έχει υπερβολικά βαθιά ένθεση και δεν μπορεί να μετατραπεί.</string>
+    <string name="json_types_error_invalid">Μη έγκυρο JSON: %1$s</string>
+    <string name="json_types_error_at">γραμμή %1$d, στήλη %2$d: %3$s.</string>
+    <string name="json_types_error_check">ελέγξτε αγκύλες, άγκιστρα, εισαγωγικά και κόμματα.</string>
+    <string name="json_types_error_root">το ανώτατο επίπεδο πρέπει να είναι αντικείμενο ή πίνακας.</string>
+    <string name="json_types_problem_end">Μη αναμενόμενο τέλος του JSON</string>
+    <string name="json_types_problem_key">Το κλειδί πρέπει να είναι συμβολοσειρά</string>
+    <string name="json_types_problem_colon">Αναμενόταν \':\' μετά από κλειδί</string>
+    <string name="json_types_problem_comma">Αναμενόταν \',\' ή \'}\'</string>
+    <string name="json_types_problem_rest">Μη αναμενόμενο κείμενο μετά το τέλος του JSON</string>
+</resources>

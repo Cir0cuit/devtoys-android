@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hash_title">Hash / Checksum</string>
+    <string name="hash_description">Calcola l\'hash di testo o file con MD5, SHA e CRC</string>
+    <string name="hash_keywords">md5, sha, somma di controllo, impronta, digest, file, crc32, sha256sum, verifica, integrità</string>
+    <string name="hash_mode_text">Testo</string>
+    <string name="hash_mode_files">File</string>
+    <string name="hash_text_label">Testo</string>
+    <string name="hash_input_encoding">Input</string>
+    <string name="hash_output_format">Output</string>
+    <string name="hash_choose_files">Scegli file</string>
+    <plurals name="hash_file_count">
+        <item quantity="one">%1$d file</item>
+        <item quantity="many">%1$d di file</item>
+        <item quantity="other">%1$d file</item>
+    </plurals>
+    <string name="hash_files_read_failed">Impossibile leggere i file. Sceglili di nuovo.</string>
+    <string name="hash_compare_label">Confronta con un checksum (facoltativo)</string>
+    <string name="hash_compare_paste">Incolla checksum</string>
+    <string name="hash_compare_match">Corrisponde a %1$s</string>
+    <string name="hash_compare_no_match">Nessuna corrispondenza. Controlla che il checksum sia completo e che il suo algoritmo sia selezionato.</string>
+    <string name="hash_verify_open">Verifica con un file di checksum</string>
+    <string name="hash_verify_against">Confronto con %1$s</string>
+    <string name="hash_verify_stop">Interrompi la verifica</string>
+    <string name="hash_verify_no_lines">Nessuna riga di checksum trovata in %1$s. Usa il formato sha256sum o BSD.</string>
+    <string name="hash_status_ok">OK</string>
+    <string name="hash_status_failed">Errato</string>
+    <string name="hash_status_pending">In verifica</string>
+    <string name="hash_status_missing">Mancante</string>
+    <plurals name="hash_verify_rest_pending">
+        <item quantity="one">%1$,d file dell\'elenco è in corso di verifica</item>
+        <item quantity="many">%1$,d di file dell\'elenco sono in corso di verifica</item>
+        <item quantity="other">%1$,d file dell\'elenco sono in corso di verifica</item>
+    </plurals>
+    <plurals name="hash_verify_rest_missing">
+        <item quantity="one">%1$,d file dell\'elenco non è stato scelto</item>
+        <item quantity="many">%1$,d di file dell\'elenco non sono stati scelti</item>
+        <item quantity="other">%1$,d file dell\'elenco non sono stati scelti</item>
+    </plurals>
+    <string name="hash_copy_all">Copia tutto</string>
+</resources>

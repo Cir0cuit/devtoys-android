@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_types_title">JSON tyypeiksi</string>
+    <string name="json_types_description">Luo tyypitettyjä malleja JSONista</string>
+    <string name="json_types_keywords">json, tyypit, types, kotlin, typescript, swift, go, java, python, csharp, dart, rust, luokka, class, malli</string>
+    <string name="json_types_language">Kieli</string>
+    <string name="json_types_library">Kirjasto</string>
+    <string name="json_types_library_none">Ei mitään</string>
+    <string name="json_types_all_nullable">Salli null kaikille</string>
+    <string name="json_types_mutable">Muutettavat</string>
+    <string name="json_types_camel_case">camelCase-avaimet</string>
+    <plurals name="json_types_error_depth">
+        <item quantity="one">JSONissa on liian monta sisäkkäistä tasoa. Tasoja saa olla alle %1$d.</item>
+        <item quantity="other">JSONissa on liian monta sisäkkäistä tasoa. Tasoja saa olla alle %1$d.</item>
+    </plurals>
+    <string name="json_types_error_stack">JSONissa on liian monta sisäkkäistä tasoa muunnettavaksi.</string>
+    <string name="json_types_error_invalid">Virheellinen JSON: %1$s</string>
+    <string name="json_types_error_at">rivi %1$d, sarake %2$d: %3$s.</string>
+    <string name="json_types_error_check">tarkista sulkeet, lainausmerkit ja pilkut.</string>
+    <string name="json_types_error_root">ylimmällä tasolla on oltava objekti tai taulukko.</string>
+    <string name="json_types_problem_end">JSON päättyy odottamatta</string>
+    <string name="json_types_problem_key">avaimen on oltava merkkijono</string>
+    <string name="json_types_problem_colon">avaimen jälkeen on oltava ”:”</string>
+    <string name="json_types_problem_comma">tässä on oltava ”,” tai ”}”</string>
+    <string name="json_types_problem_rest">JSONin lopun jälkeen on ylimääräistä tekstiä</string>
+</resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hash_title">Hash / checksum</string>
+    <string name="hash_description">Hitung hash teks atau file: MD5, SHA, dan CRC</string>
+    <string name="hash_keywords">md5, sha, file, crc32, sha256sum, verify, verifikasi, integritas, sidik jari, digest</string>
+    <string name="hash_mode_text">Teks</string>
+    <string name="hash_mode_files">File</string>
+    <string name="hash_text_label">Teks</string>
+    <string name="hash_input_encoding">Input</string>
+    <string name="hash_output_format">Output</string>
+    <string name="hash_choose_files">Pilih file</string>
+    <plurals name="hash_file_count">
+        <item quantity="other">%1$d file</item>
+    </plurals>
+    <string name="hash_files_read_failed">Tidak dapat membaca file. Pilih lagi filenya.</string>
+    <string name="hash_compare_label">Bandingkan dengan checksum (opsional)</string>
+    <string name="hash_compare_paste">Tempel checksum</string>
+    <string name="hash_compare_match">Cocok dengan %1$s</string>
+    <string name="hash_compare_no_match">Tidak cocok. Pastikan checksum lengkap dan algoritmanya sudah dipilih.</string>
+    <string name="hash_verify_open">Verifikasi dengan file checksum</string>
+    <string name="hash_verify_against">Memeriksa dengan %1$s</string>
+    <string name="hash_verify_stop">Hentikan verifikasi</string>
+    <string name="hash_verify_no_lines">Tidak ada baris checksum di %1$s. Gunakan format sha256sum atau BSD.</string>
+    <string name="hash_status_ok">OK</string>
+    <string name="hash_status_failed">Gagal</string>
+    <string name="hash_status_pending">Memeriksa</string>
+    <string name="hash_status_missing">Tidak ada</string>
+    <plurals name="hash_verify_rest_pending">
+        <item quantity="other">%1$,d file dalam daftar sedang diperiksa</item>
+    </plurals>
+    <plurals name="hash_verify_rest_missing">
+        <item quantity="other">%1$,d file dalam daftar tidak dipilih</item>
+    </plurals>
+    <string name="hash_copy_all">Salin semua</string>
+</resources>

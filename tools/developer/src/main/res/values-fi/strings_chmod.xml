@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chmod_title">Chmod-laskin</string>
+    <string name="chmod_description">Muunna tiedosto-oikeudet chmod-arvoiksi</string>
+    <string name="chmod_keywords">chmod, käyttöoikeudet, oikeudet, permissions, linux, oktaali, umask, setuid, sticky</string>
+    <string name="chmod_tab_permissions">Oikeudet</string>
+    <string name="chmod_input">Oktaali, symbolinen tai lauseke</string>
+    <string name="chmod_error_input">Anna oikeudet oktaalina, esim. 755 tai 4755, symbolisina, esim. rwxr-xr-x tai -rw-r--r--, tai lausekkeena, esim. u+x,go-w.</string>
+    <string name="chmod_applied_to">Lähtöoikeudet: %1$s (%2$s)</string>
+    <string name="chmod_read">Luku</string>
+    <string name="chmod_write">Kirjoitus</string>
+    <string name="chmod_execute">Suoritus</string>
+    <string name="chmod_owner">Omistaja</string>
+    <string name="chmod_group">Ryhmä</string>
+    <string name="chmod_public">Muut</string>
+    <string name="chmod_checkbox">%1$s, %2$s</string>
+    <string name="chmod_checkbox_read">luku</string>
+    <string name="chmod_checkbox_write">kirjoitus</string>
+    <string name="chmod_checkbox_execute">suoritus</string>
+    <string name="chmod_sticky">sticky</string>
+    <string name="chmod_result_octal">Oktaali</string>
+    <string name="chmod_result_symbolic">Symbolinen</string>
+    <string name="chmod_result_file_type">Tiedostotyyppi</string>
+    <string name="chmod_result_command">Komento</string>
+    <string name="chmod_type_regular">Tavallinen tiedosto</string>
+    <string name="chmod_type_directory">Hakemisto</string>
+    <string name="chmod_type_symlink">Symbolinen linkki</string>
+    <string name="chmod_type_character_device">Merkkilaite</string>
+    <string name="chmod_type_block_device">Lohkolaite</string>
+    <string name="chmod_type_pipe">Nimetty putki</string>
+    <string name="chmod_type_socket">Soketti</string>
+    <string name="chmod_umask_error">Anna umask oktaalinumeroina, esim. 022 tai 077.</string>
+    <string name="chmod_umask_new_files">Uudet tiedostot</string>
+    <string name="chmod_umask_new_directories">Uudet hakemistot</string>
+    <string name="chmod_umask_desired">Halutut oikeudet, esim. 644 tai rwxr-x---</string>
+    <string name="chmod_umask_desired_error">Anna halutut oikeudet oktaalina, esim. 644, tai symbolisina, esim. rw-r--r--.</string>
+    <string name="chmod_umask_for_files">umask tiedostoille</string>
+    <string name="chmod_umask_for_directories">umask hakemistoille</string>
+    <string name="chmod_umask_no_execute">Ei ole: uudet tiedostot eivät koskaan saa suoritusoikeutta</string>
+</resources>

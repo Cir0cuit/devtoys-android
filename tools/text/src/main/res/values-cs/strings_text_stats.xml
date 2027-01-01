@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_stats_title">Statistika textu</string>
+    <string name="text_stats_description">Počet znaků, slov, řádků a bajtů</string>
+    <string name="text_stats_keywords">počet, spočítat, statistika, analýza, délka, slova, znaky, bajty, grafémy, řádky</string>
+    <string name="text_stats_chars">Znaky (jednotky UTF-16)</string>
+    <string name="text_stats_code_points">Kódové body</string>
+    <string name="text_stats_graphemes">Grafémy (viditelné znaky)</string>
+    <string name="text_stats_words">Slova</string>
+    <string name="text_stats_sentences">Věty</string>
+    <string name="text_stats_lines">Řádky</string>
+    <plurals name="text_stats_lines_value">
+        <item quantity="one">%1$d (%2$d neprázdný)</item>
+        <item quantity="few">%1$d (%2$d neprázdné)</item>
+        <item quantity="many">%1$d (%2$d neprázdného)</item>
+        <item quantity="other">%1$d (%2$d neprázdných)</item>
+    </plurals>
+    <string name="text_stats_longest_line">Nejdelší řádek</string>
+    <plurals name="text_stats_longest_line_value">
+        <item quantity="one">%1$d znak</item>
+        <item quantity="few">%1$d znaky</item>
+        <item quantity="many">%1$d znaku</item>
+        <item quantity="other">%1$d znaků</item>
+    </plurals>
+    <string name="text_stats_line_endings">Konce řádků</string>
+    <string name="text_stats_line_endings_none">Žádné</string>
+    <string name="text_stats_line_endings_mixed">Smíšené (%1$s)</string>
+    <string name="text_stats_bytes">Bajty</string>
+    <string name="text_stats_latin1_not_encodable">Latin-1: nelze zakódovat</string>
+    <string name="text_stats_reading_time">Doba čtení</string>
+    <string name="text_stats_under_one_minute">méně než 1 min</string>
+    <plurals name="text_stats_minutes">
+        <item quantity="one">%1$d min</item>
+        <item quantity="few">%1$d min</item>
+        <item quantity="many">%1$d min</item>
+        <item quantity="other">%1$d min</item>
+    </plurals>
+    <string name="text_stats_top_words">Nejčastější slova</string>
+</resources>

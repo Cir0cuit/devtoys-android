@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_formatter_title">Форматирование XML</string>
+    <string name="xml_formatter_description">Форматирование XML, минификация и запросы XPath</string>
+    <string name="xml_formatter_keywords">format, minify, xpath, форматтер, минификация, запрос</string>
+    <string name="xml_formatter_input">Ввод XML</string>
+    <string name="xml_formatter_xpath">Запрос XPath (необязательно)</string>
+    <string name="xml_formatter_xpath_hint">Для пространства имён по умолчанию используйте d:</string>
+    <string name="xml_formatter_formatted">Отформатированный XML</string>
+    <string name="xml_formatter_minified">Минифицированный XML</string>
+    <string name="xml_formatter_xpath_result">Результат</string>
+    <string name="xml_formatter_no_matches">Совпадений нет</string>
+    <plurals name="xml_formatter_matches">
+        <item quantity="one">%1$d совпадение</item>
+        <item quantity="few">%1$d совпадения</item>
+        <item quantity="many">%1$d совпадений</item>
+        <item quantity="other">%1$d совпадения</item>
+    </plurals>
+    <plurals name="xml_formatter_matches_limited">
+        <item quantity="one">%1$d совпадение, показаны первые %2$d</item>
+        <item quantity="few">%1$d совпадения, показаны первые %2$d</item>
+        <item quantity="many">%1$d совпадений, показаны первые %2$d</item>
+        <item quantity="other">%1$d совпадения, показаны первые %2$d</item>
+    </plurals>
+    <string name="xml_formatter_error_dtd">Внутренние подмножества DTD не поддерживаются</string>
+    <string name="xml_formatter_error_end_tag">ожидается %1$s, но найдено %2$s</string>
+    <string name="xml_formatter_error_query">Не удалось выполнить запрос. %1$s</string>
+    <string name="xml_formatter_error_xpath">Некорректное выражение XPath. Проверьте синтаксис, например %1$s.</string>
+    <string name="xml_formatter_error_xpath_reason">Некорректное выражение XPath. %1$s. Проверьте синтаксис, например %2$s.</string>
+</resources>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cidr_title">CIDR-kalkulátor</string>
+    <string name="cidr_description">Alhálózat címtartományának kiszámítása</string>
+    <string name="cidr_keywords">cidr, ip, subnet, network, netmask, vlsm, split, range, aggregate, merge, wildcard, alhálózat, hálózati maszk, tartomány, felosztás, összevonás</string>
+    <string name="cidr_mode_subnet">Alhálózat</string>
+    <string name="cidr_mode_split">Felosztás</string>
+    <string name="cidr_mode_range">Tartomány</string>
+    <string name="cidr_mode_merge">Összevonás</string>
+    <string name="cidr_input">Cím és prefix vagy hálózati maszk</string>
+    <string name="cidr_network">Hálózat</string>
+    <string name="cidr_netmask">Hálózati maszk</string>
+    <string name="cidr_wildcard">Wildcard maszk</string>
+    <string name="cidr_netmask_hex">Hálózati maszk (hex)</string>
+    <string name="cidr_netmask_binary">Hálózati maszk (bináris)</string>
+    <string name="cidr_broadcast">Broadcast cím</string>
+    <string name="cidr_no_broadcast_link">Nincs (pont-pont kapcsolat)</string>
+    <string name="cidr_no_broadcast_host">Nincs (egyetlen host)</string>
+    <string name="cidr_first_host">Első host</string>
+    <string name="cidr_last_host">Utolsó host</string>
+    <string name="cidr_usable_hosts">Használható hostok</string>
+    <string name="cidr_first_address">Első cím</string>
+    <string name="cidr_last_address">Utolsó cím</string>
+    <string name="cidr_total_addresses">Összes cím száma</string>
+    <string name="cidr_subnets_64">/64-es alhálózatok</string>
+    <string name="cidr_reverse_zone">Fordított DNS-zóna</string>
+    <string name="cidr_all_addresses">Minden cím</string>
+    <string name="cidr_tests">Ellenőrizendő címek, soronként egy</string>
+    <string name="cidr_membership">Hovatartozás</string>
+    <string name="cidr_member_in">%1$s: benne van ebben: %2$s</string>
+    <string name="cidr_member_none">%1$s: egyik tartományban sincs benne</string>
+    <string name="cidr_member_invalid">%1$s: nem IP-cím</string>
+    <string name="cidr_split_input">Felosztandó hálózat</string>
+    <string name="cidr_split_by_prefix">Prefix szerint</string>
+    <string name="cidr_split_by_hosts">Hostszám szerint</string>
+    <string name="cidr_split_prefix">Új prefixhossz</string>
+    <string name="cidr_split_hosts">Hostok alhálózatonként, pl. 50, 20, 10</string>
+    <string name="cidr_subnets_label">Alhálózatok</string>
+    <plurals name="cidr_subnets">
+        <item quantity="one">%1$d alhálózat</item>
+        <item quantity="other">%1$d alhálózat</item>
+    </plurals>
+    <plurals name="cidr_subnets_shown">
+        <item quantity="one">Az első %1$d alhálózat látható, összesen %2$d van.</item>
+        <item quantity="other">Az első %1$d alhálózat látható, összesen %2$d van.</item>
+    </plurals>
+    <string name="cidr_subnet_usable">használható: %1$d</string>
+    <string name="cidr_subnet_needs_usable">kell: %1$d, használható: %2$d</string>
+    <string name="cidr_share_csv">Megosztás CSV-ként</string>
+    <string name="cidr_range_start">Kezdőcím</string>
+    <string name="cidr_range_end">Végcím</string>
+    <string name="cidr_range_result">CIDR-blokkok</string>
+    <string name="cidr_merge_input">CIDR-lista, soronként egy</string>
+    <string name="cidr_merge_result">Összevonva (be: %1$d, ki: %2$d)</string>
+    <string name="cidr_error_empty">Adjon meg egy címet és egy prefixet, például 192.168.1.0/24.</string>
+    <string name="cidr_error_address">„%1$s” nem IPv4- vagy IPv6-cím. Használjon ilyen alakot: 192.168.1.0/24 vagy 2001:db8::/32.</string>
+    <string name="cidr_error_parts">Egy címet és egy prefixet adjon meg, például 192.168.1.0/24.</string>
+    <string name="cidr_error_prefix">„%1$s” nem prefixhossz, és nem is összefüggő hálózati maszk, mint például 255.255.255.0.</string>
+    <string name="cidr_error_prefix_range">A prefixhossz 0 és %1$d között legyen.</string>
+    <string name="cidr_error_invalid">Érvénytelen CIDR-tartomány.</string>
+    <string name="cidr_error_line">%1$d. sor: %2$s</string>
+    <string name="cidr_error_list">A lista nem olvasható.</string>
+    <string name="cidr_error_new_prefix">Adja meg az új prefixhosszt számként, például 26.</string>
+    <string name="cidr_error_new_prefix_range">Az új prefix %1$d és %2$d között legyen.</string>
+    <string name="cidr_error_no_counts">Adja meg a hostok számát vesszővel elválasztva, például 50, 20, 10.</string>
+    <string name="cidr_error_host_count">„%1$s” nem megfelelő hostszám. 0-nál nagyobb egész számokat adjon meg.</string>
+    <plurals name="cidr_error_too_many_counts">
+        <item quantity="one">Legfeljebb %1$d hostszámot adjon meg.</item>
+        <item quantity="other">Legfeljebb %1$d hostszámot adjon meg.</item>
+    </plurals>
+    <plurals name="cidr_error_hosts_do_not_fit">
+        <item quantity="one">%1$d host nem fér el ekkora hálózatban: /%2$s. Használjon rövidebb prefixet.</item>
+        <item quantity="other">%1$d host nem fér el ekkora hálózatban: /%2$s. Használjon rövidebb prefixet.</item>
+    </plurals>
+    <plurals name="cidr_error_no_room">
+        <item quantity="one">Nincs elég hely: %1$d host nem fér el a hálózat fennmaradó részében (%2$s).</item>
+        <item quantity="other">Nincs elég hely: %1$d host nem fér el a hálózat fennmaradó részében (%2$s).</item>
+    </plurals>
+    <string name="cidr_error_split">Ez a hálózat nem osztható fel.</string>
+    <string name="cidr_error_start">A kezdőcím nem IPv4- vagy IPv6-cím.</string>
+    <string name="cidr_error_end">A végcím nem IPv4- vagy IPv6-cím.</string>
+    <string name="cidr_error_mixed_range">A kezdőcím és a végcím azonos típusú legyen: mindkettő IPv4 vagy mindkettő IPv6.</string>
+    <string name="cidr_error_reversed_range">A kezdőcím a végcím után van. Cserélje fel őket.</string>
+    <string name="cidr_error_convert">Ez a tartomány nem alakítható át.</string>
+</resources>

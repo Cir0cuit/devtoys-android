@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_field">Боја</string>
+    <string name="color_paste">Налепи у поље: %1$s</string>
+    <string name="color_paste_none">У привременој меморији нема боје. Копирајте хекс код, rgb(), hsl() или назив боје.</string>
+    <string name="color_error_invalid">Ово није боја. Користите #RRGGBB, rgb(), hsl(), hsv(), lab(), oklch() или CSS назив боје.</string>
+    <string name="color_red">Црвена</string>
+    <string name="color_green">Зелена</string>
+    <string name="color_blue">Плава</string>
+    <string name="color_alpha">Алфа</string>
+    <string name="color_channel_value">%1$s, вредност</string>
+    <string name="color_image_remove">Уклони слику</string>
+    <string name="color_image_open_failed">Није могуће отворити слику. Изаберите JPEG, PNG или WebP слику.</string>
+    <string name="color_swatch_light_vibrant">Светла живописна</string>
+    <string name="color_swatch_vibrant">Живописна</string>
+    <string name="color_swatch_dark_vibrant">Тамна живописна</string>
+    <string name="color_swatch_light_muted">Светла пригушена</string>
+    <string name="color_swatch_muted">Пригушена</string>
+    <string name="color_swatch_dark_muted">Тамна пригушена</string>
+</resources>

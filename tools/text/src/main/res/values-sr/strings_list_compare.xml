@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="list_compare_title">Поређење листа</string>
+    <string name="list_compare_description">Проналажење редова из обе листе или само из једне</string>
+    <string name="list_compare_keywords">compare, упоређивање, скуп, пресек, унија, разлика, недостаје, редови, списак</string>
+    <string name="list_compare_list_a">Листа А</string>
+    <string name="list_compare_list_b">Листа Б</string>
+    <string name="list_compare_result">Резултат</string>
+    <string name="list_compare_list_a_header">Листа А, једна ставка по реду</string>
+    <string name="list_compare_list_b_header">Листа Б, једна ставка по реду</string>
+    <string name="list_compare_trim">Уклони размаке с крајева</string>
+    <string name="list_compare_skip_empty">Прескочи празне</string>
+    <string name="list_compare_show">Прикажи</string>
+    <string name="list_compare_set_both">У обе</string>
+    <string name="list_compare_set_only_a">Само у А</string>
+    <string name="list_compare_set_only_b">Само у Б</string>
+    <string name="list_compare_set_union">У било којој (унија)</string>
+    <string name="list_compare_set_either_not_both">У једној, али не у обе</string>
+    <string name="list_compare_set_with_count">%1$s (%2$d)</string>
+    <plurals name="list_compare_items">
+        <item quantity="one">%1$d ставка</item>
+        <item quantity="few">%1$d ставке</item>
+        <item quantity="other">%1$d ставки</item>
+    </plurals>
+</resources>

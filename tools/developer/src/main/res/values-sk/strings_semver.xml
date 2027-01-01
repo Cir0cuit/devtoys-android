@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="semver_title">Porovnanie semver</string>
+    <string name="semver_description">Porovnanie, zoradenie a kontrola rozsahu verzií</string>
+    <string name="semver_keywords">semver, verzia, version, compare, porovnať, zoradiť, rozsah, npm, cargo, caret, tilde, závislosť</string>
+    <string name="semver_mode_compare">Porovnať</string>
+    <string name="semver_mode_sort">Zoradiť</string>
+    <string name="semver_mode_range">Rozsah</string>
+    <string name="semver_version_a">Verzia A</string>
+    <string name="semver_version_b">Verzia B</string>
+    <string name="semver_error_a">Verzia A nie je SemVer. Použite MAJOR.MINOR.PATCH, napr. 1.2.3 alebo 1.2.3-rc.1.</string>
+    <string name="semver_error_b">Verzia B nie je SemVer. Použite MAJOR.MINOR.PATCH, napr. 1.2.3 alebo 1.2.3-rc.1.</string>
+    <string name="semver_result">Výsledok</string>
+    <string name="semver_decided_by">Rozhodlo</string>
+    <string name="semver_why_major">Major: %1$s</string>
+    <string name="semver_why_minor">Minor: %1$s</string>
+    <string name="semver_why_patch">Patch: %1$s</string>
+    <string name="semver_why_pre_release">Predbežná verzia sa radí pred svoje vydanie</string>
+    <string name="semver_why_longer">Ak sú spoločné identifikátory rovnaké, vyššia je dlhšia predbežná verzia</string>
+    <string name="semver_why_identifier">Identifikátor predbežnej verzie č. %1$d: %2$s</string>
+    <string name="semver_why_identifier_mixed">Identifikátor predbežnej verzie č. %1$d: %2$s (čísla sa radia pred text)</string>
+    <string name="semver_why_build">Rovnaká priorita; metadáta zostavenia sa ignorujú</string>
+    <string name="semver_why_identical">Verzie sú totožné</string>
+    <string name="semver_list">Verzie, každá na novom riadku</string>
+    <string name="semver_ascending">Vzostupne</string>
+    <string name="semver_descending">Zostupne</string>
+    <string name="semver_sorted">Zoradené</string>
+    <plurals name="semver_skipped">
+        <item quantity="one">Vynechaný %1$d riadok, ktorý nie je SemVer: %2$s</item>
+        <item quantity="few">Vynechané %1$d riadky, ktoré nie sú SemVer: %2$s</item>
+        <item quantity="many">Vynechaných %1$d riadka, ktoré nie sú SemVer: %2$s</item>
+        <item quantity="other">Vynechaných %1$d riadkov, ktoré nie sú SemVer: %2$s</item>
+    </plurals>
+    <string name="semver_range">Rozsah, napr. ^1.2.3 || &gt;=2.0 &lt;3</string>
+    <string name="semver_requirement">Požiadavka, napr. &gt;=1.2, &lt;1.5</string>
+    <string name="semver_range_means">Význam rozsahu</string>
+    <string name="semver_highest">Najvyššia vyhovujúca</string>
+    <string name="semver_none">Žiadna</string>
+    <plurals name="semver_shown">
+        <item quantity="one">Zobrazené: prvých %1$d z %2$d verzie. Najvyššia vyhovujúca sa vyberá zo všetkých.</item>
+        <item quantity="few">Zobrazené: prvých %1$d z %2$d verzií. Najvyššia vyhovujúca sa vyberá zo všetkých.</item>
+        <item quantity="many">Zobrazené: prvých %1$d z %2$d verzie. Najvyššia vyhovujúca sa vyberá zo všetkých.</item>
+        <item quantity="other">Zobrazené: prvých %1$d z %2$d verzií. Najvyššia vyhovujúca sa vyberá zo všetkých.</item>
+    </plurals>
+    <string name="semver_satisfies">Vyhovuje</string>
+    <string name="semver_fails">Nespĺňa %1$s</string>
+    <string name="semver_fails_range">Nespĺňa rozsah</string>
+    <string name="semver_fails_pre_release">Predbežná verzia je vylúčená: rozsah neuvádza žiadnu predbežnú verziu %1$s</string>
+    <string name="semver_invalid">Toto nie je SemVer. Použite MAJOR.MINOR.PATCH.</string>
+    <string name="semver_error_version">„%1$s“ sa nedá prečítať ako verzia.</string>
+    <string name="semver_error_number">Číslo %1$s je príliš veľké.</string>
+    <string name="semver_error_range">Tento rozsah sa nedá prečítať.</string>
+    <string name="semver_range_forms">Použite zápis ako ^1.2.3, ~1.2, 1.x alebo &gt;=1.0 &lt;2.0.</string>
+</resources>

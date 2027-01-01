@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hash_title">Hash / kontrolní součet</string>
+    <string name="hash_description">Hashe textu nebo souborů: MD5, SHA a CRC</string>
+    <string name="hash_keywords">hash, hashovat, otisk, md5, sha, checksum, suma, soubor, crc32, sha256sum, ověřit, integrita</string>
+    <string name="hash_mode_text">Text</string>
+    <string name="hash_mode_files">Soubory</string>
+    <string name="hash_text_label">Text</string>
+    <string name="hash_input_encoding">Vstup</string>
+    <string name="hash_output_format">Výstup</string>
+    <string name="hash_choose_files">Vybrat soubory</string>
+    <plurals name="hash_file_count">
+        <item quantity="one">%1$d soubor</item>
+        <item quantity="few">%1$d soubory</item>
+        <item quantity="many">%1$d souboru</item>
+        <item quantity="other">%1$d souborů</item>
+    </plurals>
+    <string name="hash_files_read_failed">Soubory se nepodařilo přečíst. Vyberte je znovu.</string>
+    <string name="hash_compare_label">Porovnat s kontrolním součtem (volitelné)</string>
+    <string name="hash_compare_paste">Vložit kontrolní součet</string>
+    <string name="hash_compare_match">Shoda: %1$s</string>
+    <string name="hash_compare_no_match">Žádná shoda. Zkontrolujte, zda je kontrolní součet úplný a zda je vybrán jeho algoritmus.</string>
+    <string name="hash_verify_open">Ověřit podle souboru s kontrolními součty</string>
+    <string name="hash_verify_against">Ověřuje se podle souboru %1$s</string>
+    <string name="hash_verify_stop">Ukončit ověřování</string>
+    <string name="hash_verify_no_lines">V souboru %1$s nejsou žádné řádky s kontrolními součty. Použijte formát sha256sum nebo BSD.</string>
+    <string name="hash_status_ok">OK</string>
+    <string name="hash_status_failed">Neshoda</string>
+    <string name="hash_status_pending">Ověřuje se</string>
+    <string name="hash_status_missing">Chybí</string>
+    <plurals name="hash_verify_rest_pending">
+        <item quantity="one">Ověřuje se %1$,d soubor ze seznamu</item>
+        <item quantity="few">Ověřují se %1$,d soubory ze seznamu</item>
+        <item quantity="many">Ověřuje se %1$,d souboru ze seznamu</item>
+        <item quantity="other">Ověřuje se %1$,d souborů ze seznamu</item>
+    </plurals>
+    <plurals name="hash_verify_rest_missing">
+        <item quantity="one">%1$,d soubor ze seznamu nebyl vybrán</item>
+        <item quantity="few">%1$,d soubory ze seznamu nebyly vybrány</item>
+        <item quantity="many">%1$,d souboru ze seznamu nebylo vybráno</item>
+        <item quantity="other">%1$,d souborů ze seznamu nebylo vybráno</item>
+    </plurals>
+    <string name="hash_copy_all">Kopírovat vše</string>
+</resources>

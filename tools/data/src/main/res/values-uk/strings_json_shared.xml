@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_save_as">Зберегти як</string>
+    <string name="json_use_result">Використати результат як вхідні дані</string>
+    <string name="json_indentation">Відступ</string>
+    <string name="json_indent_tab">Табуляція</string>
+    <string name="json_sort_keys">Сортувати ключі</string>
+    <string name="json_tree_copy_value">Копіювати значення</string>
+    <string name="json_tree_copy_path">Копіювати шлях</string>
+    <string name="json_tree_collapse">Згорнути</string>
+    <string name="json_tree_expand">Розгорнути</string>
+    <string name="json_tree_show_more">Показати ще %1$d</string>
+    <string name="json_tree_hint">Натисніть, щоб розгорнути або скопіювати значення. Утримуйте, щоб скопіювати шлях до нього.</string>
+    <string name="json_error_position">Рядок %1$d, стовпець %2$d: %3$s.</string>
+    <string name="json_reason_malformed">некоректно сформований JSON</string>
+    <string name="json_reason_invalid">неправильний JSON</string>
+    <string name="json_reason_trailing">зайвий вміст після значення JSON</string>
+    <string name="json_reason_end_of_input">кінець вхідних даних</string>
+    <string name="json_reason_expected_name">очікувався ключ</string>
+    <string name="json_reason_expected_colon">очікувалася двокрапка \':\'</string>
+    <string name="json_reason_expected_value">очікувалося значення</string>
+    <string name="json_reason_unexpected_value">неочікуване значення</string>
+    <string name="json_reason_unterminated_array">незакритий масив</string>
+    <string name="json_reason_unterminated_object">незакритий об\'єкт</string>
+    <string name="json_reason_unterminated_string">незакритий текстовий рядок</string>
+    <string name="json_reason_unterminated_comment">незакритий коментар</string>
+    <string name="json_reason_unterminated_escape">незавершена escape-послідовність</string>
+    <string name="json_reason_invalid_escape">неправильна escape-послідовність</string>
+    <string name="json_reason_bad_unicode_escape">некоректно сформована escape-послідовність Unicode %1$s</string>
+    <string name="json_reason_escaped_apostrophe">у строгому режимі не можна екранувати символ \"\'\"</string>
+    <string name="json_reason_escaped_newline">у строгому режимі не можна екранувати символ нового рядка</string>
+    <string name="json_reason_control_characters">у строгому режимі не дозволено неекрановані керівні символи (\\u0000-\\u001F)</string>
+    <string name="json_reason_invalid_yaml">неправильний YAML</string>
+    <string name="json_error_invalid">Неправильний JSON.</string>
+    <string name="json_error_invalid_yaml">Неправильний YAML</string>
+    <string name="json_error_yaml_too_large">Після розгортання якорів документ стає завеликим.</string>
+    <string name="json_notice_duplicate_key">Ключ «%1$s» повторюється в рядку %2$d. Збережено лише останнє значення.</string>
+    <string name="json_notice_foreign_numbers">Значення без лапок, які не є числами JSON, як-от 0xFF, .5 або NaN, стали текстовими рядками.</string>
+</resources>

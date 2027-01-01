@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hash_title">Хеш / контролна сума</string>
+    <string name="hash_description">Хеширане на текст или файлове с MD5, SHA и CRC</string>
+    <string name="hash_keywords">hash, md5, sha, checksum, crc32, sha256sum, verify, хеширане, файл, проверка, чексума</string>
+    <string name="hash_mode_text">Текст</string>
+    <string name="hash_mode_files">Файлове</string>
+    <string name="hash_text_label">Текст</string>
+    <string name="hash_input_encoding">Данни</string>
+    <string name="hash_output_format">Резултат</string>
+    <string name="hash_choose_files">Избор на файлове</string>
+    <plurals name="hash_file_count">
+        <item quantity="one">%1$d файл</item>
+        <item quantity="other">%1$d файла</item>
+    </plurals>
+    <string name="hash_files_read_failed">Файловете не могат да се прочетат. Изберете ги отново.</string>
+    <string name="hash_compare_label">Сравняване с контролна сума (по избор)</string>
+    <string name="hash_compare_paste">Поставяне на контролна сума</string>
+    <string name="hash_compare_match">Съвпадение: %1$s</string>
+    <string name="hash_compare_no_match">Няма съвпадение. Проверете дали контролната сума е пълна и дали нейният алгоритъм е избран.</string>
+    <string name="hash_verify_open">Проверка чрез файл с контролни суми</string>
+    <string name="hash_verify_against">Проверка по „%1$s“</string>
+    <string name="hash_verify_stop">Спиране на проверката</string>
+    <string name="hash_verify_no_lines">В „%1$s“ няма редове с контролни суми. Използвайте формата на sha256sum или BSD.</string>
+    <string name="hash_status_ok">OK</string>
+    <string name="hash_status_failed">Не съвпада</string>
+    <string name="hash_status_pending">Проверява се</string>
+    <string name="hash_status_missing">Липсва</string>
+    <plurals name="hash_verify_rest_pending">
+        <item quantity="one">Проверява се %1$,d файл от списъка</item>
+        <item quantity="other">Проверяват се %1$,d файла от списъка</item>
+    </plurals>
+    <plurals name="hash_verify_rest_missing">
+        <item quantity="one">%1$,d файл от списъка не е избран</item>
+        <item quantity="other">%1$,d файла от списъка не са избрани</item>
+    </plurals>
+    <string name="hash_copy_all">Копиране на всичко</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="list_compare_title">Lista-összehasonlító</string>
+    <string name="list_compare_description">Mindkét vagy csak az egyik listában lévő sorok</string>
+    <string name="list_compare_keywords">list, compare, set, intersection, union, difference, missing, lines, összehasonlítás, metszet, unió, különbség, hiányzó, sorok</string>
+    <string name="list_compare_list_a">Lista (A)</string>
+    <string name="list_compare_list_b">Lista (B)</string>
+    <string name="list_compare_result">Eredmény</string>
+    <string name="list_compare_list_a_header">Lista (A), soronként egy elem</string>
+    <string name="list_compare_list_b_header">Lista (B), soronként egy elem</string>
+    <string name="list_compare_trim">Szélek levágása</string>
+    <string name="list_compare_skip_empty">Üresek kihagyása</string>
+    <string name="list_compare_show">Megjelenítés</string>
+    <string name="list_compare_set_both">Mindkettőben</string>
+    <string name="list_compare_set_only_a">Csak A-ban</string>
+    <string name="list_compare_set_only_b">Csak B-ben</string>
+    <string name="list_compare_set_union">Bármelyikben (unió)</string>
+    <string name="list_compare_set_either_not_both">Csak az egyikben</string>
+    <string name="list_compare_set_with_count">%1$s (%2$d)</string>
+    <plurals name="list_compare_items">
+        <item quantity="one">%1$d elem</item>
+        <item quantity="other">%1$d elem</item>
+    </plurals>
+</resources>

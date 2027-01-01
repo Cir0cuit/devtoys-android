@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="basen_description">Szöveg kódolása: Base32, Base58, Base85, Base36</string>
+    <string name="basen_keywords">base32, base58, base85, ascii85, z85, base36, totp, bitcoin, encode, decode, kódolás, dekódolás</string>
+    <string name="basen_encoding">Kódolás</string>
+    <string name="basen_error_base32_character">„%1$s” nem Base32-karakter. Használható: A-Z és 2-7.</string>
+    <string name="basen_error_base32hex_character">„%1$s” nem Base32-karakter. Használható: 0-9 és A-V.</string>
+    <string name="basen_error_base32_length">Ennek a Base32-nek hibás a hossza. Ellenőrizze, hogy teljes egészében lett-e átmásolva.</string>
+    <string name="basen_error_too_long">%1$s csak rövid adatokhoz való, például kulcsokhoz és hashekhez. Legfeljebb 16 KB adható meg.</string>
+    <string name="basen_error_alphabet">„%1$s” nem szerepel a karakterkészletben (%2$s).</string>
+    <string name="basen_error_z85_bytes">A Z85-höz a bájtok számának 4-gyel oszthatónak kell lennie. Ez a bemenet %1$d bájtos; tetszőleges hosszhoz az Ascii85 használható.</string>
+    <string name="basen_error_z85_length">A Z85-szöveg hosszának 5-tel oszthatónak kell lennie. Ellenőrizze, hogy teljes egészében lett-e átmásolva.</string>
+    <string name="basen_error_ascii85_length">Ebben az Ascii85-ben eggyel több vagy kevesebb karakter van a kelleténél. Ellenőrizze, hogy teljes egészében lett-e átmásolva.</string>
+    <string name="basen_error_base85_character">„%1$s” nem érvényes %2$s karakter.</string>
+    <string name="basen_error_base85_range">Ez a %1$s csoport kívül esik a tartományon. Ellenőrizze a bemenetet.</string>
+</resources>

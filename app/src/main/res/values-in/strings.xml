@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_tools">Alat</string>
+    <string name="tab_favorites">Favorit</string>
+    <string name="tab_settings">Setelan</string>
+    <string name="tools_search">Cari di %1$d alat</string>
+    <string name="tools_search_clear">Bersihkan pencarian</string>
+    <string name="tools_search_empty">Tidak ada alat yang cocok dengan “%1$s”. Coba kata yang lebih pendek.</string>
+    <string name="tools_recent">Terbaru</string>
+    <string name="tools_favorite">Favorit</string>
+    <string name="favorites_empty">Belum ada favorit</string>
+    <string name="favorites_empty_note">Buka alat lalu ketuk bintangnya, atau tekan lama alat di daftar.</string>
+    <string name="share_no_tool">Tidak ada alat yang dapat membuka ini</string>
+    <string name="share_open_failed">Tidak dapat membuka file: %1$s</string>
+    <string name="share_open_image">Buka gambar dengan</string>
+    <string name="share_open_text">Buka teks dengan</string>
+    <string name="share_open_file">Buka %1$s dengan</string>
+    <string name="settings_language">Bahasa</string>
+    <string name="settings_language_system">Default sistem</string>
+    <string name="settings_appearance">Tampilan</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_theme_system">Sistem</string>
+    <string name="settings_theme_light">Terang</string>
+    <string name="settings_theme_dark">Gelap</string>
+    <string name="settings_accent">Aksen</string>
+    <string name="settings_amoled">Hitam AMOLED</string>
+    <string name="settings_amoled_note">Latar belakang hitam pekat di tema gelap</string>
+    <string name="settings_amoled_unavailable">Tersedia di tema gelap</string>
+    <string name="settings_display">Layar</string>
+    <string name="settings_hide_status_bar">Sembunyikan status bar</string>
+    <string name="settings_accessibility">Aksesibilitas</string>
+    <string name="settings_high_contrast">Kontras tinggi</string>
+    <string name="settings_high_contrast_note">Kontras teks dan garis tepi lebih kuat</string>
+    <string name="settings_about">Tentang</string>
+    <string name="settings_report">Laporkan bug atau minta fitur</string>
+    <string name="settings_source">Kode sumber</string>
+    <string name="settings_libraries">Lisensi open source</string>
+    <string name="settings_license">Lisensi (Apache 2.0)</string>
+    <string name="settings_privacy">Kebijakan privasi</string>
+    <string name="settings_version">Versi %1$s</string>
+</resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_tools">Công cụ</string>
+    <string name="tab_favorites">Yêu thích</string>
+    <string name="tab_settings">Cài đặt</string>
+    <string name="tools_search">Tìm trong %1$d công cụ</string>
+    <string name="tools_search_clear">Xóa nội dung tìm kiếm</string>
+    <string name="tools_search_empty">Không có công cụ nào khớp với “%1$s”. Thử một từ ngắn hơn.</string>
+    <string name="tools_recent">Gần đây</string>
+    <string name="tools_favorite">Yêu thích</string>
+    <string name="favorites_empty">Chưa có công cụ yêu thích</string>
+    <string name="favorites_empty_note">Mở một công cụ rồi nhấn vào ngôi sao, hoặc nhấn giữ công cụ trong danh sách.</string>
+    <string name="share_no_tool">Không có công cụ nào mở được nội dung này</string>
+    <string name="share_open_failed">Không thể mở tệp: %1$s</string>
+    <string name="share_open_image">Mở ảnh bằng</string>
+    <string name="share_open_text">Mở văn bản bằng</string>
+    <string name="share_open_file">Mở “%1$s” bằng</string>
+    <string name="settings_language">Ngôn ngữ</string>
+    <string name="settings_language_system">Mặc định của hệ thống</string>
+    <string name="settings_appearance">Giao diện</string>
+    <string name="settings_theme">Chủ đề</string>
+    <string name="settings_theme_system">Hệ thống</string>
+    <string name="settings_theme_light">Sáng</string>
+    <string name="settings_theme_dark">Tối</string>
+    <string name="settings_accent">Màu nhấn</string>
+    <string name="settings_amoled">Đen AMOLED</string>
+    <string name="settings_amoled_note">Nền đen tuyền trong chủ đề tối</string>
+    <string name="settings_amoled_unavailable">Dùng được trong chủ đề tối</string>
+    <string name="settings_display">Hiển thị</string>
+    <string name="settings_hide_status_bar">Ẩn thanh trạng thái</string>
+    <string name="settings_accessibility">Hỗ trợ tiếp cận</string>
+    <string name="settings_high_contrast">Độ tương phản cao</string>
+    <string name="settings_high_contrast_note">Văn bản và đường viền tương phản rõ hơn</string>
+    <string name="settings_about">Giới thiệu</string>
+    <string name="settings_report">Báo lỗi hoặc đề xuất tính năng</string>
+    <string name="settings_source">Mã nguồn</string>
+    <string name="settings_libraries">Giấy phép nguồn mở</string>
+    <string name="settings_license">Giấy phép (Apache 2.0)</string>
+    <string name="settings_privacy">Chính sách quyền riêng tư</string>
+    <string name="settings_version">Phiên bản %1$s</string>
+</resources>

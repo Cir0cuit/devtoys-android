@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="basen_description">Koodaa tekstiä: Base32, Base58, Base85 tai Base36</string>
+    <string name="basen_keywords">base32, base58, base85, ascii85, z85, base36, totp, bitcoin, koodaa, dekoodaa, encode, decode</string>
+    <string name="basen_encoding">Koodaus</string>
+    <string name="basen_error_base32_character">”%1$s” ei ole Base32-merkki. Käytä merkkejä A-Z ja 2-7.</string>
+    <string name="basen_error_base32hex_character">”%1$s” ei ole Base32-merkki. Käytä merkkejä 0-9 ja A-V.</string>
+    <string name="basen_error_base32_length">Tämän Base32-tekstin pituus on väärä. Tarkista, että se kopioitiin kokonaan.</string>
+    <string name="basen_error_too_long">%1$s on tarkoitettu lyhyelle datalle, kuten avaimille ja tiivisteille. Käytä enintään 16 KB:n syötettä.</string>
+    <string name="basen_error_alphabet">”%1$s” ei kuulu %2$s-aakkostoon.</string>
+    <string name="basen_error_z85_bytes">Z85 vaatii tavumäärän, joka on jaollinen neljällä. Tämän syötteen tavumäärä on %1$d. Ascii85 sopii kaikille pituuksille.</string>
+    <string name="basen_error_z85_length">Z85-tekstin merkkimäärän on oltava jaollinen viidellä. Tarkista, että teksti kopioitiin kokonaan.</string>
+    <string name="basen_error_ascii85_length">Tässä Ascii85-tekstissä on yksi merkki liikaa tai liian vähän. Tarkista, että se kopioitiin kokonaan.</string>
+    <string name="basen_error_base85_character">”%1$s” ei ole kelvollinen %2$s-merkki.</string>
+    <string name="basen_error_base85_range">Tämä %1$s-ryhmä on sallitun alueen ulkopuolella. Tarkista syöte.</string>
+</resources>

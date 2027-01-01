@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unicode_inspector_title">Unicode इंस्पेक्टर</string>
+    <string name="unicode_inspector_description">कोड पॉइंट जांचें और छिपे हुए कैरेक्टर ढूंढें</string>
+    <string name="unicode_inspector_keywords">unicode, ascii, table, code point, invisible, zero width, bidi, homoglyph, normalize, nfc, utf-8, character, यूनिकोड, कैरेक्टर, वर्ण, अदृश्य, कोड पॉइंट</string>
+    <string name="unicode_inspector_tab_inspect">जांचें</string>
+    <string name="unicode_inspector_tab_normalize">नॉर्मलाइज़</string>
+    <string name="unicode_inspector_tab_ascii">ASCII टेबल</string>
+    <plurals name="unicode_inspector_code_points">
+        <item quantity="one">%1$d कोड पॉइंट</item>
+        <item quantity="other">%1$d कोड पॉइंट</item>
+    </plurals>
+    <plurals name="unicode_inspector_suspicious">
+        <item quantity="one">%1$d अदृश्य या दिशा बदलने वाला कैरेक्टर, नीचे हाइलाइट किया गया है।</item>
+        <item quantity="other">%1$d अदृश्य या दिशा बदलने वाले कैरेक्टर, नीचे हाइलाइट किए गए हैं।</item>
+    </plurals>
+    <string name="unicode_inspector_remove">हटाएं</string>
+    <string name="unicode_inspector_scripts">लिपियां: %1$s</string>
+    <string name="unicode_inspector_mixed_scripts">एक ही शब्द में अलग-अलग लिपियां: %1$s। एक जैसे दिखने वाले अक्षर अलग हो सकते हैं।</string>
+    <string name="unicode_inspector_unassigned">असाइन नहीं किया गया</string>
+    <string name="unicode_inspector_unknown_category">अज्ञात कैटगरी</string>
+    <string name="unicode_inspector_no_block">कोई ब्लॉक नहीं</string>
+    <plurals name="unicode_inspector_form_same">
+        <item quantity="one">%1$s, %2$d कोड पॉइंट, इनपुट जैसा ही</item>
+        <item quantity="other">%1$s, %2$d कोड पॉइंट, इनपुट जैसा ही</item>
+    </plurals>
+    <plurals name="unicode_inspector_form_differs">
+        <item quantity="one">%1$s, %2$d कोड पॉइंट, इनपुट से अलग</item>
+        <item quantity="other">%1$s, %2$d कोड पॉइंट, इनपुट से अलग</item>
+    </plurals>
+    <string name="unicode_inspector_ascii_dec">Dec</string>
+    <string name="unicode_inspector_ascii_hex">Hex</string>
+    <string name="unicode_inspector_ascii_oct">Oct</string>
+    <string name="unicode_inspector_ascii_binary">Bin</string>
+    <string name="unicode_inspector_ascii_char">कैरेक्टर</string>
+</resources>

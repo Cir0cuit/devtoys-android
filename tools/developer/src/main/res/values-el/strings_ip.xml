@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ip_label_class">Κλάση</string>
+    <string name="ip_label_type">Τύπος διεύθυνσης</string>
+    <string name="ip_class_d">D (multicast)</string>
+    <string name="ip_class_e">E (δεσμευμένη)</string>
+    <string name="ip_type_this_network">«Αυτό το δίκτυο»</string>
+    <string name="ip_type_private">Ιδιωτική (RFC 1918)</string>
+    <string name="ip_type_cgnat">Κοινόχρηστος χώρος διευθύνσεων, CGNAT (RFC 6598)</string>
+    <string name="ip_type_loopback">Loopback</string>
+    <string name="ip_type_link_local">Link-local</string>
+    <string name="ip_type_ietf">Εκχωρήσεις πρωτοκόλλων IETF</string>
+    <string name="ip_type_documentation">Τεκμηρίωση</string>
+    <string name="ip_type_test_net_1">Τεκμηρίωση (TEST-NET-1)</string>
+    <string name="ip_type_test_net_2">Τεκμηρίωση (TEST-NET-2)</string>
+    <string name="ip_type_test_net_3">Τεκμηρίωση (TEST-NET-3)</string>
+    <string name="ip_type_6to4_relay">Anycast αναμετάδοσης 6to4, παρωχημένη (RFC 7526)</string>
+    <string name="ip_type_benchmarking">Δοκιμές επιδόσεων (RFC 2544)</string>
+    <string name="ip_type_multicast">Multicast</string>
+    <string name="ip_type_limited_broadcast">Περιορισμένο broadcast</string>
+    <string name="ip_type_reserved">Δεσμευμένη</string>
+    <string name="ip_type_unspecified">Μη καθορισμένη</string>
+    <string name="ip_type_ipv4_mapped">IPv4-mapped</string>
+    <string name="ip_type_nat64_local">NAT64 τοπικής χρήσης (RFC 8215)</string>
+    <string name="ip_type_discard">Μόνο για απόρριψη (RFC 6666)</string>
+    <string name="ip_type_ula">Μοναδική τοπική (ULA)</string>
+    <string name="ip_type_global_unicast">Καθολική unicast</string>
+    <string name="ip_type_public">Δημόσια</string>
+</resources>

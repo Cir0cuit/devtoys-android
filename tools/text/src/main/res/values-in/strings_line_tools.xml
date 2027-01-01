@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="line_tools_title">Alat baris</string>
+    <string name="line_tools_description">Urutkan, filter, gabungkan, rapikan baris, hapus duplikat</string>
+    <string name="line_tools_keywords">line, sort, dedupe, count, hitung, grep, filter, join, split, pisahkan, crlf, uniq, shuffle, acak</string>
+    <string name="line_tools_operation">Operasi</string>
+    <string name="line_tools_op_sort">Urutkan A–Z</string>
+    <string name="line_tools_op_sort_desc">Urutkan Z–A</string>
+    <string name="line_tools_op_natural">Urutkan secara alami</string>
+    <string name="line_tools_op_sort_ignore_case">Urutkan, abaikan besar/kecil huruf</string>
+    <string name="line_tools_op_sort_length">Urutkan menurut panjang</string>
+    <string name="line_tools_op_reverse">Balik urutan</string>
+    <string name="line_tools_op_shuffle">Acak</string>
+    <string name="line_tools_op_dedupe">Hapus duplikat</string>
+    <string name="line_tools_op_dedupe_ignore_case">Hapus duplikat, abaikan besar/kecil huruf</string>
+    <string name="line_tools_op_duplicates">Sisakan hanya duplikat</string>
+    <string name="line_tools_op_count_each">Hitung kemunculan</string>
+    <string name="line_tools_op_filter">Filter baris (grep)</string>
+    <string name="line_tools_op_join">Gabungkan baris menjadi daftar</string>
+    <string name="line_tools_op_split">Pisahkan menjadi baris</string>
+    <string name="line_tools_op_remove_blank">Hapus baris kosong</string>
+    <string name="line_tools_op_trim">Pangkas baris</string>
+    <string name="line_tools_op_trim_end">Hapus whitespace di akhir</string>
+    <string name="line_tools_op_number">Beri nomor baris</string>
+    <string name="line_tools_op_unnumber">Hapus nomor baris</string>
+    <string name="line_tools_op_tabs_to_spaces">Tab ke spasi</string>
+    <string name="line_tools_op_spaces_to_tabs">Spasi di awal ke tab</string>
+    <string name="line_tools_op_to_lf">Akhir baris ke LF</string>
+    <string name="line_tools_op_to_crlf">Akhir baris ke CRLF</string>
+    <string name="line_tools_op_remove_bom">Hapus BOM</string>
+    <string name="line_tools_pattern_regex">Ekspresi reguler</string>
+    <string name="line_tools_pattern_text">Teks yang dicari</string>
+    <string name="line_tools_invert">Balikkan filter</string>
+    <string name="line_tools_shuffle_again">Acak lagi</string>
+    <string name="line_tools_separator">Pemisah</string>
+    <string name="line_tools_wrap">Kurung</string>
+    <string name="line_tools_wrap_none">Tidak ada</string>
+    <string name="line_tools_quote">Tanda kutip</string>
+    <string name="line_tools_quote_none">Tidak ada</string>
+    <string name="line_tools_quote_single">\'a\' (\' di dalamnya digandakan)</string>
+    <string name="line_tools_quote_double">\"a\" (\\\" di dalamnya)</string>
+    <string name="line_tools_delimiter">Pemisah</string>
+    <string name="line_tools_delimiter_hint">Kosongkan untuk memisahkan pada whitespace</string>
+    <string name="line_tools_tab_width">Lebar tab</string>
+    <string name="line_tools_output_title">Output, %1$s</string>
+    <string name="line_tools_output_title_ending">Output, %1$s, %2$s</string>
+    <plurals name="line_tools_lines">
+        <item quantity="other">%1$d baris</item>
+    </plurals>
+    <plurals name="line_tools_lines_of">
+        <item quantity="other">%1$d dari %2$d baris</item>
+    </plurals>
+    <string name="line_tools_mixed_endings">Akhir baris campuran</string>
+    <string name="line_tools_ending_and_bom">%1$s, BOM</string>
+    <string name="line_tools_error_regex">Regex tidak valid: %1$s. Escape karakter khusus seperti ( [ . * dengan \\.</string>
+    <string name="line_tools_error_unclosed_class">tidak ada ] untuk menutup kelas karakter</string>
+    <string name="line_tools_error_too_large">Hasilnya terlalu besar untuk memori perangkat ini.</string>
+</resources>

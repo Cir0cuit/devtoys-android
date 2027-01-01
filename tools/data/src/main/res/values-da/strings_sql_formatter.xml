@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sql_formatter_title">SQL-formatering</string>
+    <string name="sql_formatter_description">Formatér eller minificér SQL-forespørgsler</string>
+    <string name="sql_formatter_keywords">sql, format, formatter, minify, query, formatere, minificere, forespørgsel, database</string>
+    <string name="sql_formatter_input">SQL-input</string>
+    <string name="sql_formatter_case_upper">Versaler</string>
+    <string name="sql_formatter_case_lower">Minuskler</string>
+    <string name="sql_formatter_case_keep">Uændret</string>
+    <string name="sql_formatter_output_minified">Minificeret SQL</string>
+    <string name="sql_formatter_output_formatted">Formateret SQL</string>
+    <string name="sql_formatter_error">Inputtet kunne ikke formateres. %1$s</string>
+    <string name="sql_formatter_not_closed">En streng, et navn i anførselstegn eller en kommentar er ikke lukket, så alt fra dens start er bevaret uændret.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_formatter_title">Pemformat JSON</string>
+    <string name="json_formatter_description">Format, validasi, dan escape JSON</string>
+    <string name="json_formatter_keywords">formatter, format, minify, validate, validasi, escape, stringify, tree, pohon, sort, urutkan, rapikan, beautify</string>
+    <string name="json_formatter_mode_format">Format</string>
+    <string name="json_formatter_mode_escape">Escape</string>
+    <string name="json_formatter_mode_unescape">Unescape</string>
+    <string name="json_formatter_text_input">Input teks</string>
+    <string name="json_formatter_lenient">Longgar</string>
+    <string name="json_formatter_tree_view">Tampilan pohon</string>
+    <string name="json_formatter_error_string">Bukan string JSON yang valid. %1$s</string>
+    <string name="json_formatter_error_try_lenient">%1$s Perbaiki di sana, atau aktifkan “Longgar” untuk menerima komentar, tanda kutip tunggal, key tanpa tanda kutip, dan koma di akhir.</string>
+</resources>

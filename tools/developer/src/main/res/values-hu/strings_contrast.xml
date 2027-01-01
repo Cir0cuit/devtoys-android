@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="contrast_title">Kontrasztellenőrző</string>
+    <string name="contrast_description">Két szín WCAG-kontrasztjának ellenőrzése</string>
+    <string name="contrast_keywords">contrast, wcag, accessibility, a11y, color, kontraszt, akadálymentesség, szín, színvakság, színtévesztés</string>
+    <string name="contrast_text_color">Szövegszín</string>
+    <string name="contrast_background">Háttér</string>
+    <string name="contrast_swap">A szöveg és a háttér színének felcserélése</string>
+    <string name="contrast_fix_aa">Javítás: AA</string>
+    <string name="contrast_fix_aaa">Javítás: AAA</string>
+    <string name="contrast_soften">Lágyítás</string>
+    <string name="contrast_fix_impossible">Ennek a szövegszínnek egyik árnyalata sem éri el itt a szükséges kontrasztot (%1$s). Válasszon világosabb vagy sötétebb hátteret.</string>
+    <string name="contrast_sample_large">Nagy szöveg, 24 px vagy félkövér 19 px</string>
+    <string name="contrast_sample_normal">Így néz ki a normál folyó szöveg.</string>
+    <string name="contrast_check_aa_normal">AA, normál szöveg</string>
+    <string name="contrast_check_aa_large">AA, nagy szöveg</string>
+    <string name="contrast_check_aaa_normal">AAA, normál szöveg</string>
+    <string name="contrast_check_aaa_large">AAA, nagy szöveg</string>
+    <string name="contrast_check_ui">Kezelőfelületi elemek és grafikák</string>
+    <string name="contrast_check_comfort">Kényelmes olvasás</string>
+    <string name="contrast_needs">legalább %1$s kell</string>
+    <string name="contrast_comfort_limit">legfeljebb %1$s</string>
+    <string name="contrast_comfort_glare">A túl erős kontraszt vakít; koppintson a Lágyítás gombra</string>
+    <string name="contrast_pass">Megfelel</string>
+    <string name="contrast_fail">Nem felel meg</string>
+    <string name="contrast_too_high">Túl nagy</string>
+    <string name="contrast_vision_simulation">Színtévesztés szimulációja</string>
+    <string name="contrast_vision_protanopia">Protanópia</string>
+    <string name="contrast_vision_deuteranopia">Deuteranópia</string>
+    <string name="contrast_vision_tritanopia">Tritanópia</string>
+</resources>

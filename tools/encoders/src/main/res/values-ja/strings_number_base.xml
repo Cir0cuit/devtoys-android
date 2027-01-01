@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="number_base_title">基数変換</string>
+    <string name="number_base_description">2・8・10・16 進数を相互に変換</string>
+    <string name="number_base_keywords">base, converter, binary, hex, two\'s complement, signed, endian, radix, 進数変換, 2 進数, 16 進数, 2 の補数, 符号付き, エンディアン</string>
+    <string name="number_base_number">数値</string>
+    <string name="number_base_input_base">入力の基数</string>
+    <string name="number_base_tab_dec">DEC</string>
+    <string name="number_base_tab_hex">HEX</string>
+    <string name="number_base_tab_bin">BIN</string>
+    <string name="number_base_tab_oct">OCT</string>
+    <string name="number_base_width">ビット幅</string>
+    <string name="number_base_width_any">任意</string>
+    <string name="number_base_width_bits">%1$d ビット</string>
+    <string name="number_base_other_base">その他の基数</string>
+    <string name="number_base_group_digits">桁区切り</string>
+    <string name="number_base_prefix">プレフィックス</string>
+    <string name="number_base_decimal">10 進数</string>
+    <string name="number_base_unsigned">符号なし</string>
+    <string name="number_base_signed">符号付き</string>
+    <string name="number_base_hexadecimal">16 進数</string>
+    <string name="number_base_binary">2 進数</string>
+    <string name="number_base_octal">8 進数</string>
+    <string name="number_base_base_n">%1$d 進数</string>
+    <string name="number_base_bytes_big_endian">バイト列 (ビッグエンディアン)</string>
+    <string name="number_base_bytes_little_endian">バイト列 (リトルエンディアン)</string>
+    <string name="number_base_error_decimal">有効な 10 進数ではありません。0-9 の数字を使用してください。</string>
+    <string name="number_base_error_hexadecimal">有効な 16 進数ではありません。0-9 と A-F を使用してください。</string>
+    <string name="number_base_error_binary">有効な 2 進数ではありません。0 と 1 だけを使用してください。</string>
+    <string name="number_base_error_octal">有効な 8 進数ではありません。0-7 の数字を使用してください。</string>
+    <plurals name="number_base_error_too_wide">
+        <item quantity="other">この数値は %1$d ビットに収まりません。より大きいビット幅または「任意」を選択してください。</item>
+    </plurals>
+</resources>

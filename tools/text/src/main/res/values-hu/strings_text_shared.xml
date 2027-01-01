@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_shared_text">Szöveg</string>
+    <string name="text_shared_regex">Regex</string>
+    <string name="text_shared_ignore_case">Kis-/nagybetű mindegy</string>
+    <string name="text_shared_use_result">Eredmény legyen a bemenet</string>
+    <string name="text_shared_regex_slow">A keresés több mint 2 s ideig tartott. Használjon pontosabb mintát vagy rövidebb szöveget.</string>
+    <string name="text_shared_regex_too_deep">A mintának túl sok memória kell ennél a szövegnél. Egyszerűsítse az ismételt csoportokat, vagy rövidítse a szöveget.</string>
+    <string name="text_shared_regex_stuck">Korábbi minták még futnak. A regex használatához zárja be teljesen az alkalmazást, majd nyissa meg újra.</string>
+</resources>

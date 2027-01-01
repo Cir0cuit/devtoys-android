@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="image_base64_title">Slika ↔ Base64</string>
+    <string name="image_base64_description">Pretvorba slika u Base64 i natrag</string>
+    <string name="image_base64_keywords">slika, fotografija, base64, kodiraj, dekodiraj, image, data uri</string>
+    <string name="image_base64_mode_encode">U Base64</string>
+    <string name="image_base64_mode_decode">U sliku</string>
+    <string name="image_base64_pick_image">Odaberi sliku</string>
+    <string name="image_base64_take_photo">Snimi fotografiju</string>
+    <string name="image_base64_no_camera">Nema dostupne aplikacije za kameru</string>
+    <string name="image_base64_add_prefix">Dodaj prefiks data URI</string>
+    <string name="image_base64_selected_image">Odabrana slika</string>
+    <string name="image_base64_save_txt">Spremi kao .txt</string>
+    <string name="image_base64_copy_all">Kopiraj sve</string>
+    <string name="image_base64_copy_all_unavailable">Kopiraj sve, nije dostupno: predugo za međuspremnik</string>
+    <string name="image_base64_clipboard_too_long">Predugo za Androidov međuspremnik. Spremite kao tekstnu datoteku.</string>
+    <string name="image_base64_shortened">Prikazan je početak, broj znakova: %1$d od %2$,d.</string>
+    <string name="image_base64_warning_not_image">Ovu datoteku nije moguće pročitati kao sliku, pa izlaz sadrži njezine izvorne bajtove u kodiranom obliku.</string>
+    <string name="image_base64_error_too_large">Ova je slika prevelika za učitavanje. Pokušajte s manjom.</string>
+    <string name="image_base64_error_open">Učitavanje slike nije uspjelo: datoteku nije moguće otvoriti. Pokušajte s drugom datotekom.</string>
+    <string name="image_base64_error_load_reason">Učitavanje slike nije uspjelo: %1$s. Pokušajte s drugom datotekom.</string>
+    <string name="image_base64_error_load">Učitavanje slike nije uspjelo. Pokušajte s drugom datotekom.</string>
+    <string name="image_base64_load_txt">Učitaj .txt</string>
+    <string name="image_base64_save_png">Spremi PNG</string>
+    <string name="image_base64_decode_input">Base64 ili data URI</string>
+    <string name="image_base64_preview">Pregled · %1$d × %2$d</string>
+    <string name="image_base64_decoded_image">Dekodirana slika</string>
+    <string name="image_base64_share_chooser">Podijeli sliku</string>
+    <string name="image_base64_error_share">Dijeljenje slike nije uspjelo</string>
+    <string name="image_base64_error_not_image">Ovaj Base64 nije slika koju ovaj uređaj može pročitati. Provjerite je li potpun.</string>
+    <string name="image_base64_error_invalid">Dekodiranje ovog Base64 teksta nije uspjelo. Provjerite je li potpun.</string>
+    <string name="image_base64_error_too_large_device">Ova je slika prevelika za ovaj uređaj. Pokušajte s manjom.</string>
+    <string name="image_base64_error_clipboard_empty">U međuspremniku nema teksta. Najprije kopirajte Base64.</string>
+    <string name="image_base64_error_clipboard">Čitanje međuspremnika nije uspjelo. Umjesto toga pokušajte učitati .txt datoteku.</string>
+    <string name="image_base64_error_text_file_reason">Čitanje tekstne datoteke nije uspjelo: %1$s</string>
+    <string name="image_base64_error_text_file">Čitanje tekstne datoteke nije uspjelo.</string>
+</resources>

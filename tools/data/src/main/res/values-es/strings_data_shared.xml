@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="data_json_input">Entrada JSON</string>
+    <plurals name="data_indent_spaces">
+        <item quantity="one">%1$d espacio</item>
+        <item quantity="many">%1$d de espacios</item>
+        <item quantity="other">%1$d espacios</item>
+    </plurals>
+    <string name="data_minify">Minificar</string>
+    <string name="data_error_parse">No se pudo analizar la entrada. %1$s</string>
+    <string name="data_error_position">Línea %1$d, columna %2$d: %3$s</string>
+    <string name="data_error_too_deep">El documento tiene demasiados niveles de anidamiento.</string>
+    <string name="data_error_out_of_memory">El resultado es demasiado grande para la memoria de este dispositivo.</string>
+</resources>

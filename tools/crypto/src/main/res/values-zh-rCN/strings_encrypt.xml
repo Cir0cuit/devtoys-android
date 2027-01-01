@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encrypt_title">文本加密</string>
+    <string name="encrypt_description">使用 AES 加密和解密文本</string>
+    <string name="encrypt_keywords">aes, gcm, cbc, openssl, pbkdf2, 解密, 对称加密, 密码, 密钥, 加密算法</string>
+    <string name="encrypt_encrypt">加密</string>
+    <string name="encrypt_decrypt">解密</string>
+    <string name="encrypt_plain_text">明文</string>
+    <string name="encrypt_input_encrypted">密文 (Base64)</string>
+    <string name="encrypt_output_encrypted">加密结果 (Base64)</string>
+    <string name="encrypt_password">密码</string>
+    <string name="encrypt_raw_key">原始密钥</string>
+    <string name="encrypt_key">密钥（十六进制或 Base64）</string>
+    <string name="encrypt_key_note">AES-128、192 或 256 密钥：16、24 或 32 字节</string>
+    <string name="encrypt_iterations">PBKDF2 迭代次数</string>
+    <string name="encrypt_iterations_invalid">请输入 1000 到 10000000 之间的迭代次数。</string>
+    <string name="encrypt_format_gcm">AES-256 密钥由 PBKDF2-HMAC-SHA256 派生。输出依次为：盐值、IV、密文和认证标签。</string>
+    <string name="encrypt_format_openssl">OpenSSL 格式：%1$s</string>
+    <string name="encrypt_not_utf8">结果不是有效的 UTF-8 文本。</string>
+    <string name="encrypt_not_utf8_password">密码或迭代次数可能有误。</string>
+    <string name="encrypt_not_utf8_key">密钥可能有误。</string>
+    <string name="encrypt_error_no_password">请输入密码。</string>
+    <string name="encrypt_error_key">密钥必须为 16、24 或 32 字节：32、48 或 64 位十六进制数字，或 Base64。</string>
+    <string name="encrypt_error_base64">输入不是有效的 Base64。请粘贴完整的密文。</string>
+    <string name="encrypt_error_short_iv">输入过短，无法包含 IV 和密文。</string>
+    <string name="encrypt_error_short_salt">输入过短，无法包含盐值、IV 和认证标签。</string>
+    <string name="encrypt_error_no_header">输入中没有 OpenSSL 的 Salted__ 头部。是否是用 AES-GCM 或原始密钥加密的？</string>
+    <string name="encrypt_error_auth_password">认证失败：密码或迭代次数错误，或数据已被改动。</string>
+    <string name="encrypt_error_auth_key">认证失败：密钥错误，或数据已被改动。</string>
+    <string name="encrypt_error_padding_password">解密失败：密码或迭代次数错误，或数据已损坏。</string>
+    <string name="encrypt_error_padding_key">解密失败：密钥错误，或数据已损坏。</string>
+    <string name="encrypt_error_invalid">输入无效。</string>
+    <string name="encrypt_error_cipher">加密算法执行失败 (%1$s)。请检查密钥和输入。</string>
+    <string name="encrypt_error_unknown">出现错误。请检查输入。</string>
+</resources>

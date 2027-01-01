@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accent_dynamic">Δυναμικό</string>
+    <string name="accent_blue">Μπλε</string>
+    <string name="accent_violet">Βιολετί</string>
+    <string name="accent_green">Πράσινο</string>
+    <string name="accent_orange">Πορτοκαλί</string>
+    <string name="accent_red">Κόκκινο</string>
+    <string name="accent_yellow">Κίτρινο</string>
+    <string name="accent_teal">Γαλαζοπράσινο</string>
+    <string name="accent_pink">Ροζ</string>
+    <string name="accent_cyan">Κυανό</string>
+    <string name="accent_indigo">Λουλακί</string>
+</resources>

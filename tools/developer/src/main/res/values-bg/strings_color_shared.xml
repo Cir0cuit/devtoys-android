@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_field">Цвят</string>
+    <string name="color_paste">Поставяне в „%1$s“</string>
+    <string name="color_paste_none">В буферната памет няма цвят. Копирайте hex код, rgb(), hsl() или име на цвят.</string>
+    <string name="color_error_invalid">Това не е цвят. Използвайте #RRGGBB, rgb(), hsl(), hsv(), lab(), oklch() или име на цвят в CSS.</string>
+    <string name="color_red">Червено</string>
+    <string name="color_green">Зелено</string>
+    <string name="color_blue">Синьо</string>
+    <string name="color_alpha">Алфа</string>
+    <string name="color_channel_value">Стойност на „%1$s“</string>
+    <string name="color_image_remove">Премахване на изображението</string>
+    <string name="color_image_open_failed">Изображението не може да се отвори. Изберете JPEG, PNG или WebP файл.</string>
+    <string name="color_swatch_light_vibrant">Светъл наситен</string>
+    <string name="color_swatch_vibrant">Наситен</string>
+    <string name="color_swatch_dark_vibrant">Тъмен наситен</string>
+    <string name="color_swatch_light_muted">Светъл приглушен</string>
+    <string name="color_swatch_muted">Приглушен</string>
+    <string name="color_swatch_dark_muted">Тъмен приглушен</string>
+</resources>

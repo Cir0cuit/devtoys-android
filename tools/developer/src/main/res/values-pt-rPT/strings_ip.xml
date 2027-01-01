@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ip_label_class">Classe</string>
+    <string name="ip_label_type">Tipo de endereço</string>
+    <string name="ip_class_d">D (multicast)</string>
+    <string name="ip_class_e">E (reservada)</string>
+    <string name="ip_type_this_network">«Esta» rede</string>
+    <string name="ip_type_private">Privado (RFC 1918)</string>
+    <string name="ip_type_cgnat">Espaço de endereços partilhado, CGNAT (RFC 6598)</string>
+    <string name="ip_type_loopback">Loopback</string>
+    <string name="ip_type_link_local">Link-local</string>
+    <string name="ip_type_ietf">Atribuições de protocolos do IETF</string>
+    <string name="ip_type_documentation">Documentação</string>
+    <string name="ip_type_test_net_1">Documentação (TEST-NET-1)</string>
+    <string name="ip_type_test_net_2">Documentação (TEST-NET-2)</string>
+    <string name="ip_type_test_net_3">Documentação (TEST-NET-3)</string>
+    <string name="ip_type_6to4_relay">Anycast de relay 6to4, obsoleto (RFC 7526)</string>
+    <string name="ip_type_benchmarking">Testes de desempenho (RFC 2544)</string>
+    <string name="ip_type_multicast">Multicast</string>
+    <string name="ip_type_limited_broadcast">Broadcast limitado</string>
+    <string name="ip_type_reserved">Reservado</string>
+    <string name="ip_type_unspecified">Não especificado</string>
+    <string name="ip_type_ipv4_mapped">Mapeado de IPv4</string>
+    <string name="ip_type_nat64_local">NAT64 de uso local (RFC 8215)</string>
+    <string name="ip_type_discard">Apenas descarte (RFC 6666)</string>
+    <string name="ip_type_ula">Local único (ULA)</string>
+    <string name="ip_type_global_unicast">Unicast global</string>
+    <string name="ip_type_public">Público</string>
+</resources>

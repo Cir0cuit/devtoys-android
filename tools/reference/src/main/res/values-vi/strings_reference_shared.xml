@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reference_search_clear">Xóa nội dung tìm kiếm</string>
+    <string name="reference_collapse">Thu lại “%1$s”</string>
+    <string name="reference_expand">Mở rộng “%1$s”</string>
+</resources>

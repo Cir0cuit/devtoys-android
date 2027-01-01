@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cidr_title">Kalkulator CIDR</string>
+    <string name="cidr_description">Hitung rentang alamat suatu subnet</string>
+    <string name="cidr_keywords">ip, subnet, network, jaringan, netmask, vlsm, split, bagi, range, rentang, aggregate, merge, gabung, wildcard</string>
+    <string name="cidr_mode_subnet">Subnet</string>
+    <string name="cidr_mode_split">Bagi</string>
+    <string name="cidr_mode_range">Rentang</string>
+    <string name="cidr_mode_merge">Gabungkan</string>
+    <string name="cidr_input">Alamat dan prefiks atau netmask</string>
+    <string name="cidr_network">Jaringan</string>
+    <string name="cidr_netmask">Netmask</string>
+    <string name="cidr_wildcard">Wildcard mask</string>
+    <string name="cidr_netmask_hex">Netmask hex</string>
+    <string name="cidr_netmask_binary">Netmask biner</string>
+    <string name="cidr_broadcast">Broadcast</string>
+    <string name="cidr_no_broadcast_link">Tidak ada (link point-to-point)</string>
+    <string name="cidr_no_broadcast_host">Tidak ada (host tunggal)</string>
+    <string name="cidr_first_host">Host pertama</string>
+    <string name="cidr_last_host">Host terakhir</string>
+    <string name="cidr_usable_hosts">Host yang dapat digunakan</string>
+    <string name="cidr_first_address">Alamat pertama</string>
+    <string name="cidr_last_address">Alamat terakhir</string>
+    <string name="cidr_total_addresses">Total alamat</string>
+    <string name="cidr_subnets_64">Subnet /64</string>
+    <string name="cidr_reverse_zone">Zona reverse DNS</string>
+    <string name="cidr_all_addresses">Semua alamat</string>
+    <string name="cidr_tests">Alamat yang diuji, satu per baris</string>
+    <string name="cidr_membership">Keanggotaan</string>
+    <string name="cidr_member_in">%1$s: termasuk dalam %2$s</string>
+    <string name="cidr_member_none">%1$s: tidak termasuk dalam rentang mana pun</string>
+    <string name="cidr_member_invalid">%1$s: bukan alamat IP</string>
+    <string name="cidr_split_input">Jaringan yang akan dibagi</string>
+    <string name="cidr_split_by_prefix">Per prefiks</string>
+    <string name="cidr_split_by_hosts">Per jumlah host</string>
+    <string name="cidr_split_prefix">Panjang prefiks baru</string>
+    <string name="cidr_split_hosts">Host per subnet, seperti 50, 20, 10</string>
+    <string name="cidr_subnets_label">Subnet</string>
+    <plurals name="cidr_subnets">
+        <item quantity="other">%1$d subnet</item>
+    </plurals>
+    <plurals name="cidr_subnets_shown">
+        <item quantity="other">Menampilkan %1$d subnet pertama dari %2$d.</item>
+    </plurals>
+    <string name="cidr_subnet_usable">%1$d dapat digunakan</string>
+    <string name="cidr_subnet_needs_usable">butuh %1$d, %2$d dapat digunakan</string>
+    <string name="cidr_share_csv">Bagikan sebagai CSV</string>
+    <string name="cidr_range_start">Alamat awal</string>
+    <string name="cidr_range_end">Alamat akhir</string>
+    <string name="cidr_range_result">Blok CIDR</string>
+    <string name="cidr_merge_input">Daftar CIDR, satu per baris</string>
+    <string name="cidr_merge_result">Hasil gabungan (%1$d masuk, %2$d keluar)</string>
+    <string name="cidr_error_empty">Masukkan alamat dan prefiks, seperti 192.168.1.0/24.</string>
+    <string name="cidr_error_address">“%1$s” bukan alamat IPv4 atau IPv6. Gunakan bentuk seperti 192.168.1.0/24 atau 2001:db8::/32.</string>
+    <string name="cidr_error_parts">Masukkan satu alamat dan satu prefiks, seperti 192.168.1.0/24.</string>
+    <string name="cidr_error_prefix">“%1$s” bukan panjang prefiks atau netmask dengan bit berurutan seperti 255.255.255.0.</string>
+    <string name="cidr_error_prefix_range">Panjang prefiks harus dari 0 sampai %1$d.</string>
+    <string name="cidr_error_invalid">Bukan rentang CIDR yang valid.</string>
+    <string name="cidr_error_line">Baris %1$d: %2$s</string>
+    <string name="cidr_error_list">Tidak dapat membaca daftar.</string>
+    <string name="cidr_error_new_prefix">Masukkan panjang prefiks baru berupa angka, seperti 26.</string>
+    <string name="cidr_error_new_prefix_range">Prefiks baru harus dari %1$d sampai %2$d.</string>
+    <string name="cidr_error_no_counts">Masukkan jumlah host dipisahkan koma, seperti 50, 20, 10.</string>
+    <string name="cidr_error_host_count">“%1$s” bukan jumlah host. Masukkan bilangan bulat di atas 0.</string>
+    <plurals name="cidr_error_too_many_counts">
+        <item quantity="other">Masukkan paling banyak %1$d nilai jumlah host.</item>
+    </plurals>
+    <plurals name="cidr_error_hosts_do_not_fit">
+        <item quantity="other">%1$d host tidak muat dalam /%2$s. Gunakan prefiks yang lebih pendek.</item>
+    </plurals>
+    <plurals name="cidr_error_no_room">
+        <item quantity="other">Ruang tidak cukup: %1$d host tidak muat dalam sisa %2$s.</item>
+    </plurals>
+    <string name="cidr_error_split">Tidak dapat membagi jaringan ini.</string>
+    <string name="cidr_error_start">Alamat awal bukan alamat IPv4 atau IPv6.</string>
+    <string name="cidr_error_end">Alamat akhir bukan alamat IPv4 atau IPv6.</string>
+    <string name="cidr_error_mixed_range">Alamat awal dan akhir harus sama-sama IPv4 atau sama-sama IPv6.</string>
+    <string name="cidr_error_reversed_range">Alamat awal berada setelah alamat akhir. Tukar keduanya.</string>
+    <string name="cidr_error_convert">Tidak dapat mengonversi rentang ini.</string>
+</resources>

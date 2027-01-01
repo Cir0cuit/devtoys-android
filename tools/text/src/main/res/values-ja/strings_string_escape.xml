@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="string_escape_title">文字列エスケープ</string>
+    <string name="string_escape_description">コード、SQL、シェル、CSV 用に文字列をエスケープ</string>
+    <string name="string_escape_keywords">escape, unescape, string, json, java, kotlin, sql, shell, csv, regex, unicode, quote, アンエスケープ, 引用符, 正規表現</string>
+    <string name="string_escape_format">形式</string>
+    <string name="string_escape_format_sql">SQL 文字列</string>
+    <string name="string_escape_format_csv">CSV フィールド</string>
+    <string name="string_escape_format_regex">正規表現リテラル</string>
+    <string name="string_escape_escape">エスケープ</string>
+    <string name="string_escape_unescape">アンエスケープ</string>
+    <string name="string_escape_escaped">エスケープ結果</string>
+    <string name="string_escape_unescaped">アンエスケープ結果</string>
+    <string name="string_escape_error_unknown">テキストをアンエスケープできませんでした。</string>
+    <string name="string_escape_error_code_point">位置 %1$d のコードポイントが U+10FFFF を超えています。10FFFF までの 16 進数を 6 桁以内で指定してください。</string>
+    <plurals name="string_escape_error_hex_digits">
+        <item quantity="other">位置 %1$d のエスケープが無効です: %2$d 桁の 16 進数字が必要です。文字としてのバックスラッシュは %3$s と入力してください。</item>
+    </plurals>
+    <string name="string_escape_error_lone_backslash">位置 %1$d に単独のバックスラッシュがあります。文字としてのバックスラッシュは %2$s と入力してください。</string>
+    <string name="string_escape_error_unknown_escape">位置 %2$d に不明なエスケープ %1$s があります。文字としてのバックスラッシュは %3$s と入力してください。</string>
+    <string name="string_escape_error_braces">位置 %2$d の %1$s エスケープが無効です。波かっこの中には 1〜6 桁の 16 進数字を使用してください。</string>
+    <string name="string_escape_error_single_quote">位置 %1$d の単一引用符が閉じられていません。閉じる \' を追加してください。</string>
+    <string name="string_escape_error_double_quote">二重引用符が閉じられていません。閉じる \" を追加してください。</string>
+    <string name="string_escape_error_csv_end">フィールドが引用符で始まっていますが、引用符で終わっていません。閉じる \" を追加してください。</string>
+    <string name="string_escape_error_csv_unpaired">フィールド内に対になっていない引用符があります。引用符で囲んだフィールド内の引用符は、すべて 2 つ重ねてください (\"\")。</string>
+</resources>

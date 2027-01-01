@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idgen_title">Generator ID i tokenów</string>
+    <string name="idgen_description">ULID, NanoID, Snowflake, KSUID, tokeny</string>
+    <string name="idgen_keywords">ulid, nanoid, snowflake, ksuid, objectid, token, sekret, klucz api, identyfikator, sprawdź, dekoduj, api key</string>
+    <string name="idgen_tab_inspect">Sprawdź</string>
+    <string name="idgen_field_id">ID</string>
+    <string name="idgen_type">Typ</string>
+    <string name="idgen_kind_token">Losowy token</string>
+    <string name="idgen_alphabet">Alfabet</string>
+    <string name="idgen_alphabet_url">Bezpieczny dla URL</string>
+    <string name="idgen_alphabet_alphanumeric">Litery i cyfry</string>
+    <string name="idgen_hex">Hex</string>
+    <string name="idgen_alphabet_numbers">Cyfry</string>
+    <string name="idgen_alphabet_custom">Własny</string>
+    <string name="idgen_custom_alphabet">Własny alfabet</string>
+    <string name="idgen_error_alphabet">Własny alfabet musi mieć co najmniej 2 różne znaki. Spacje i emoji się nie liczą.</string>
+    <string name="idgen_size">Długość</string>
+    <string name="idgen_epoch">Epoka</string>
+    <string name="idgen_machine_id">ID maszyny (0–1023)</string>
+    <string name="idgen_error_machine">ID maszyny musi być liczbą całkowitą od 0 do 1023.</string>
+    <string name="idgen_bytes">Liczba bajtów</string>
+    <string name="idgen_encoding">Kodowanie</string>
+    <string name="idgen_prefix">Prefiks, np. sk_live_</string>
+    <plurals name="idgen_entropy">
+        <item quantity="one">%1$d bit entropii.</item>
+        <item quantity="few">%1$d bity entropii.</item>
+        <item quantity="many">%1$d bitów entropii.</item>
+        <item quantity="other">%1$d bitu entropii.</item>
+    </plurals>
+    <plurals name="idgen_collision">
+        <item quantity="one">1%% szans na kolizję po około %1$s ID.</item>
+        <item quantity="few">1%% szans na kolizję po około %1$s ID.</item>
+        <item quantity="many">1%% szans na kolizję po około %1$s ID.</item>
+        <item quantity="other">1%% szans na kolizję po około %1$s ID.</item>
+    </plurals>
+    <string name="idgen_million">%1$.1f mln</string>
+    <string name="idgen_billion">%1$.1f mld</string>
+    <string name="idgen_trillion">%1$.1f bln</string>
+</resources>

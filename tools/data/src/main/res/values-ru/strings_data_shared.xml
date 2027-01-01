@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="data_json_input">Ввод JSON</string>
+    <plurals name="data_indent_spaces">
+        <item quantity="one">%1$d пробел</item>
+        <item quantity="few">%1$d пробела</item>
+        <item quantity="many">%1$d пробелов</item>
+        <item quantity="other">%1$d пробела</item>
+    </plurals>
+    <string name="data_minify">Минифицировать</string>
+    <string name="data_error_parse">Не удалось разобрать ввод. %1$s</string>
+    <string name="data_error_position">Строка %1$d, столбец %2$d: %3$s</string>
+    <string name="data_error_too_deep">Слишком глубокая вложенность документа.</string>
+    <string name="data_error_out_of_memory">Результат слишком большой для памяти этого устройства.</string>
+</resources>

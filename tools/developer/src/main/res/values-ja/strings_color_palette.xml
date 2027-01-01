@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_palette_title">カラーパレット生成</string>
+    <string name="color_palette_description">1 つの色から調和する配色を作成</string>
+    <string name="color_palette_keywords">color, palette, hex, rgb, scheme, tailwind, shades, tints, image, 色, 配色, 画像, 補色</string>
+    <string name="color_palette_pick_image">画像からパレット</string>
+    <string name="color_palette_hint">色をタップするとコピー、長押しするとベースカラーに設定します。</string>
+    <string name="color_palette_use_as_base">%1$s をベースカラーに設定</string>
+    <string name="color_palette_from_image">画像の色</string>
+    <string name="color_palette_complementary">補色</string>
+    <string name="color_palette_analogous">類似色</string>
+    <string name="color_palette_triadic">トライアド (3 色配色)</string>
+    <string name="color_palette_monochromatic">モノクロマティック (単色配色)</string>
+    <string name="color_palette_tints_and_shades">明るい段階と暗い段階</string>
+    <string name="color_palette_export_as">エクスポート形式</string>
+    <string name="color_palette_share_scale">スケールを共有</string>
+    <string name="color_palette_scale">スケール</string>
+    <string name="color_palette_export_css">CSS 変数</string>
+    <string name="color_palette_export_tailwind">Tailwind の設定</string>
+    <string name="color_palette_export_json">デザイントークン (JSON)</string>
+</resources>

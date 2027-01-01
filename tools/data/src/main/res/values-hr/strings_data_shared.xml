@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="data_json_input">Ulazni JSON</string>
+    <plurals name="data_indent_spaces">
+        <item quantity="one">%1$d razmak</item>
+        <item quantity="few">%1$d razmaka</item>
+        <item quantity="other">%1$d razmaka</item>
+    </plurals>
+    <string name="data_minify">Minificiraj</string>
+    <string name="data_error_parse">Unos nije moguće pročitati. %1$s</string>
+    <string name="data_error_position">Redak %1$d, stupac %2$d: %3$s</string>
+    <string name="data_error_too_deep">Dokument ima previše razina ugnježđivanja.</string>
+    <string name="data_error_out_of_memory">Rezultat je prevelik za memoriju ovog uređaja.</string>
+</resources>

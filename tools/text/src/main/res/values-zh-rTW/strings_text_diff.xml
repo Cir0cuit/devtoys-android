@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_diff_title">文字比較</string>
+    <string name="text_diff_description">逐行比較兩段文字</string>
+    <string name="text_diff_keywords">diff, 比對, 差異, 對照, 修補檔, patch, unified</string>
+    <string name="text_diff_old_text">舊文字</string>
+    <string name="text_diff_new_text">新文字</string>
+    <string name="text_diff_differences">差異</string>
+    <string name="text_diff_open_old">開啟檔案作為舊文字</string>
+    <string name="text_diff_open_new">開啟檔案作為新文字</string>
+    <string name="text_diff_swap">交換新舊文字</string>
+    <string name="text_diff_copy_differences">複製差異</string>
+    <string name="text_diff_share_patch">分享修補檔</string>
+    <string name="text_diff_save_patch">儲存修補檔</string>
+    <string name="text_diff_mode_words">單字</string>
+    <string name="text_diff_mode_chars">字元</string>
+    <string name="text_diff_mode_patch">修補檔</string>
+    <string name="text_diff_trim_lines">忽略首尾空白</string>
+    <string name="text_diff_ignore_spaces">忽略空格</string>
+    <string name="text_diff_ignore_blank_lines">忽略空白行</string>
+    <string name="text_diff_summary">%1$s，%2$s</string>
+    <plurals name="text_diff_summary_lines">
+        <item quantity="other">+%1$d −%2$d 行</item>
+    </plurals>
+    <plurals name="text_diff_summary_changes">
+        <item quantity="other">%1$d 處變更</item>
+    </plurals>
+    <string name="text_diff_computing">正在計算…</string>
+    <string name="text_diff_empty">請輸入要比較的文字。</string>
+    <string name="text_diff_identical">兩段文字相同。</string>
+    <string name="text_diff_only_line_endings">所有行都相符，只有行尾字元不同。</string>
+    <string name="text_diff_none_with_options">依目前的忽略選項，沒有差異。</string>
+    <string name="text_diff_too_many_differences">兩段文字的差異太多，無法比較。請比較較短的部分。</string>
+    <string name="text_diff_too_large">文字太大，無法比較。請比較較短的部分。</string>
+    <string name="text_diff_binary_file">這看起來是二進位檔。請改為開啟文字檔。</string>
+</resources>

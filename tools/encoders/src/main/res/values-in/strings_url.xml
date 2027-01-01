@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="url_title">Enkoder / dekoder URL</string>
+    <string name="url_description">Percent-encode, dekode, dan parse URL</string>
+    <string name="url_keywords">encode, decode, parse, urai, query, parameter, utm, percent, link, tautan</string>
+    <string name="url_mode_parse">Parse</string>
+    <string name="url_mode_component">Komponen</string>
+    <string name="url_mode_full">URL lengkap</string>
+    <string name="url_mode_form">Form</string>
+    <string name="url_decode_repeatedly">Dekode berulang kali</string>
+    <string name="url_warning_lone_percent">Beberapa tanda “%” tidak diikuti dua digit hex dan dibiarkan apa adanya.</string>
+    <string name="url_warning_invalid_utf8">Urutan escape bukan UTF-8 yang valid; byte yang tidak valid ditampilkan sebagai �.</string>
+    <string name="url_parse_input">URL untuk di-parse</string>
+    <string name="url_part_scheme">Skema</string>
+    <string name="url_part_user_info">Info pengguna</string>
+    <string name="url_part_host">Host</string>
+    <string name="url_part_port">Port</string>
+    <string name="url_part_path">Path</string>
+    <string name="url_part_fragment">Fragmen</string>
+    <string name="url_query_parameters">Parameter query</string>
+    <string name="url_without_tracking">Tanpa parameter pelacakan</string>
+</resources>

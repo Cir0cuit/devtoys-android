@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mac_title">MAC-osoitehaku</string>
+    <string name="mac_description">Muotoile MAC-osoite ja etsi sen valmistaja</string>
+    <string name="mac_keywords">mac, osoite, muotoile, oui, valmistaja, vendor, eui-64, arp</string>
+    <string name="mac_input">MAC-osoite, EUI-64-IPv6 tai liitetty teksti</string>
+    <string name="mac_hint">Anna 12 heksamerkkiä, esim. 00:1A:2B:3C:4D:5E, tai EUI-64-muotoinen IPv6-osoite, tai liitä komennon arp -a tai ip neigh tuloste.</string>
+    <plurals name="mac_found">
+        <item quantity="one">Löytyi %1$d osoite</item>
+        <item quantity="other">Löytyi %1$d osoitetta</item>
+    </plurals>
+    <plurals name="mac_found_capped">
+        <item quantity="one">Löytyi %1$d osoite, näytetään %2$d ensimmäistä.</item>
+        <item quantity="other">Löytyi %1$d osoitetta, näytetään %2$d ensimmäistä.</item>
+    </plurals>
+    <string name="mac_share_title">MAC-osoitteet</string>
+    <string name="mac_share_csv">Jaa CSV:nä</string>
+    <string name="mac_address">MAC-osoite</string>
+    <string name="mac_vendor">Valmistaja</string>
+    <string name="mac_type">Tyyppi</string>
+    <string name="mac_administration">Hallinta</string>
+    <string name="mac_administration_local">Paikallinen (U/L-bitti asetettu)</string>
+    <string name="mac_administration_universal">Yleinen (valmistajan antama)</string>
+    <string name="mac_format_colon">Kaksoispistein erotettu</string>
+    <string name="mac_format_hyphen">Yhdysmerkein erotettu</string>
+    <string name="mac_format_cisco">Ciscon pistemuoto</string>
+    <string name="mac_eui64">EUI-64-liitäntätunniste</string>
+    <string name="mac_link_local">IPv6 link-local (SLAAC)</string>
+    <string name="mac_type_unicast">Unicast</string>
+    <string name="mac_type_multicast">Multicast</string>
+    <string name="mac_type_broadcast">Broadcast</string>
+    <string name="mac_type_unicast_in_list">unicast</string>
+    <string name="mac_type_multicast_in_list">multicast</string>
+    <string name="mac_type_broadcast_in_list">broadcast</string>
+    <string name="mac_vendor_broadcast">Ei ole: yleislähetysosoite</string>
+    <string name="mac_vendor_multicast">Ei ole: multicast-osoite</string>
+    <string name="mac_vendor_local">Ei ole: paikallisesti hallittu</string>
+    <string name="mac_vendor_loading">Haetaan…</string>
+    <string name="mac_vendor_no_list">Valmistajalistaa ei ole tuotu</string>
+    <string name="mac_vendor_unknown">Ei tuodussa listassa</string>
+    <string name="mac_local_note">Osoitteen paikallisen hallinnan bitti on asetettu. Kyseessä on yleensä satunnaistettu, yksityisyyttä suojaava MAC-osoite (Androidin, iOS:n ja Windowsin Wi-Fi), joten valmistajaa ei ole.</string>
+    <string name="mac_vendor_list">Valmistajalista</string>
+    <string name="mac_vendor_list_loading">Avataan valmistajalistaa…</string>
+    <plurals name="mac_vendor_list_imported">
+        <item quantity="one">%1$,d valmistajan etuliite, tuotu %2$s.</item>
+        <item quantity="other">%1$,d valmistajan etuliitettä, tuotu %2$s.</item>
+    </plurals>
+    <string name="mac_vendor_list_none">Valmistajien nimet ovat peräisin IEEE:n julkisesta OUI-luettelosta, jota DevToys ei sisällä. Avaa oui.txt selaimessa napauttamalla ”Lataa”, tallenna se selaimen lataustoiminnolla ja tuo se sitten tänne. Tiedosto pysyy tällä laitteella.</string>
+    <string name="mac_replace">Korvaa</string>
+    <string name="mac_remove">Poista</string>
+    <string name="mac_download">Lataa</string>
+    <string name="mac_import">Tuo</string>
+    <string name="mac_error_not_oui">Tämä ei näytä IEEE:n oui.txt-tiedostolta. Lataa oui.txt IEEE:n sivustolta ja tuo se.</string>
+    <string name="mac_error_read">Tiedostoa ei voitu lukea.</string>
+</resources>

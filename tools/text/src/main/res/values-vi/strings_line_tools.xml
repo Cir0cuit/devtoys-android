@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="line_tools_title">Xử lý dòng</string>
+    <string name="line_tools_description">Sắp xếp, lọc, xóa trùng lặp, nối hoặc sửa dòng</string>
+    <string name="line_tools_keywords">line, sort, dedupe, count, grep, filter, join, split, crlf, uniq, shuffle, tách dòng, đếm, xáo trộn, lọc trùng</string>
+    <string name="line_tools_operation">Thao tác</string>
+    <string name="line_tools_op_sort">Sắp xếp A–Z</string>
+    <string name="line_tools_op_sort_desc">Sắp xếp Z–A</string>
+    <string name="line_tools_op_natural">Sắp xếp tự nhiên</string>
+    <string name="line_tools_op_sort_ignore_case">Sắp xếp, không phân biệt hoa/thường</string>
+    <string name="line_tools_op_sort_length">Sắp xếp theo độ dài</string>
+    <string name="line_tools_op_reverse">Đảo ngược thứ tự</string>
+    <string name="line_tools_op_shuffle">Xáo trộn</string>
+    <string name="line_tools_op_dedupe">Xóa trùng lặp</string>
+    <string name="line_tools_op_dedupe_ignore_case">Xóa trùng lặp, không phân biệt hoa/thường</string>
+    <string name="line_tools_op_duplicates">Chỉ giữ dòng trùng lặp</string>
+    <string name="line_tools_op_count_each">Đếm số lần xuất hiện</string>
+    <string name="line_tools_op_filter">Lọc dòng (grep)</string>
+    <string name="line_tools_op_join">Nối các dòng thành danh sách</string>
+    <string name="line_tools_op_split">Tách thành các dòng</string>
+    <string name="line_tools_op_remove_blank">Xóa dòng trống</string>
+    <string name="line_tools_op_trim">Cắt khoảng trắng hai đầu dòng</string>
+    <string name="line_tools_op_trim_end">Xóa khoảng trắng cuối dòng</string>
+    <string name="line_tools_op_number">Đánh số dòng</string>
+    <string name="line_tools_op_unnumber">Xóa số dòng</string>
+    <string name="line_tools_op_tabs_to_spaces">Đổi tab thành dấu cách</string>
+    <string name="line_tools_op_spaces_to_tabs">Đổi dấu cách đầu dòng thành tab</string>
+    <string name="line_tools_op_to_lf">Đổi kết thúc dòng thành LF</string>
+    <string name="line_tools_op_to_crlf">Đổi kết thúc dòng thành CRLF</string>
+    <string name="line_tools_op_remove_bom">Xóa BOM</string>
+    <string name="line_tools_pattern_regex">Biểu thức chính quy</string>
+    <string name="line_tools_pattern_text">Văn bản cần tìm</string>
+    <string name="line_tools_invert">Lọc ngược</string>
+    <string name="line_tools_shuffle_again">Xáo trộn lại</string>
+    <string name="line_tools_separator">Ký tự phân cách</string>
+    <string name="line_tools_wrap">Ngoặc bao</string>
+    <string name="line_tools_wrap_none">Không</string>
+    <string name="line_tools_quote">Dấu nháy</string>
+    <string name="line_tools_quote_none">Không</string>
+    <string name="line_tools_quote_single">\'a\' (viết đôi \' bên trong)</string>
+    <string name="line_tools_quote_double">\"a\" (\\\" bên trong)</string>
+    <string name="line_tools_delimiter">Ký tự phân cách</string>
+    <string name="line_tools_delimiter_hint">Để trống để tách theo khoảng trắng</string>
+    <string name="line_tools_tab_width">Độ rộng tab</string>
+    <string name="line_tools_output_title">Đầu ra, %1$s</string>
+    <string name="line_tools_output_title_ending">Đầu ra, %1$s, %2$s</string>
+    <plurals name="line_tools_lines">
+        <item quantity="other">%1$d dòng</item>
+    </plurals>
+    <plurals name="line_tools_lines_of">
+        <item quantity="other">%1$d trên %2$d dòng</item>
+    </plurals>
+    <string name="line_tools_mixed_endings">Kết thúc dòng hỗn hợp</string>
+    <string name="line_tools_ending_and_bom">%1$s, BOM</string>
+    <string name="line_tools_error_regex">Regex không hợp lệ: %1$s. Escape các ký tự đặc biệt như ( [ . * bằng \\.</string>
+    <string name="line_tools_error_unclosed_class">Thiếu ] để đóng lớp ký tự</string>
+    <string name="line_tools_error_too_large">Kết quả quá lớn so với bộ nhớ của thiết bị này.</string>
+</resources>

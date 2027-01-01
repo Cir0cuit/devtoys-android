@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_replace_title">Suchen &amp; Ersetzen</string>
+    <string name="find_replace_description">Text oder Regex-Treffer ersetzen</string>
+    <string name="find_replace_keywords">finden, find, replace, suche, regex, austauschen, sed</string>
+    <string name="find_replace_find">Suchen</string>
+    <string name="find_replace_with">Ersetzen durch</string>
+    <string name="find_replace_with_syntax">Ersetzen durch (%1$s)</string>
+    <string name="find_replace_whole_word">Ganzes Wort</string>
+    <string name="find_replace_multiline">^$ je Zeile</string>
+    <string name="find_replace_dot_all">. auch für Zeilenumbruch</string>
+    <string name="find_replace_result">Ergebnis</string>
+    <plurals name="find_replace_count">
+        <item quantity="one">%1$d Treffer ersetzt</item>
+        <item quantity="other">%1$d Treffer ersetzt</item>
+    </plurals>
+    <string name="find_replace_share_result">Ergebnis teilen</string>
+    <string name="find_replace_copy_result">Ergebnis kopieren</string>
+    <string name="find_replace_error_pattern">Ungültiges Muster: %1$s. Sonderzeichen mit \\ escapen oder „Regex“ ausschalten.</string>
+    <string name="find_replace_error_pattern_at">Ungültiges Muster: %1$s nahe Position %2$d. Sonderzeichen mit \\ escapen oder „Regex“ ausschalten.</string>
+    <string name="find_replace_error_replacement">Ungültige Ersetzung: %1$s. Für das Zeichen $ selbst %2$s schreiben, für \\ selbst %3$s.</string>
+    <string name="find_replace_error_group">Ungültige Ersetzung: %1$s. Eine Gruppennummer verwenden, die im Muster vorkommt.</string>
+</resources>

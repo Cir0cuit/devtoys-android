@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cidr_title">Calculateur CIDR</string>
+    <string name="cidr_description">Calculer la plage d\'adresses d\'un sous-réseau</string>
+    <string name="cidr_keywords">cidr, ip, sous-réseau, subnet, réseau, masque, netmask, vlsm, découper, plage, agréger, fusionner, wildcard</string>
+    <string name="cidr_mode_subnet">Sous-réseau</string>
+    <string name="cidr_mode_split">Découper</string>
+    <string name="cidr_mode_range">Plage</string>
+    <string name="cidr_mode_merge">Fusionner</string>
+    <string name="cidr_input">Adresse et préfixe ou masque de réseau</string>
+    <string name="cidr_network">Réseau</string>
+    <string name="cidr_netmask">Masque de réseau</string>
+    <string name="cidr_wildcard">Masque générique (wildcard)</string>
+    <string name="cidr_netmask_hex">Masque de réseau en hexa</string>
+    <string name="cidr_netmask_binary">Masque de réseau en binaire</string>
+    <string name="cidr_broadcast">Broadcast</string>
+    <string name="cidr_no_broadcast_link">Aucun (liaison point à point)</string>
+    <string name="cidr_no_broadcast_host">Aucun (hôte unique)</string>
+    <string name="cidr_first_host">Premier hôte</string>
+    <string name="cidr_last_host">Dernier hôte</string>
+    <string name="cidr_usable_hosts">Hôtes utilisables</string>
+    <string name="cidr_first_address">Première adresse</string>
+    <string name="cidr_last_address">Dernière adresse</string>
+    <string name="cidr_total_addresses">Nombre total d\'adresses</string>
+    <string name="cidr_subnets_64">Sous-réseaux /64</string>
+    <string name="cidr_reverse_zone">Zone DNS inverse</string>
+    <string name="cidr_all_addresses">Toutes les adresses</string>
+    <string name="cidr_tests">Adresses à tester, une par ligne</string>
+    <string name="cidr_membership">Appartenance</string>
+    <string name="cidr_member_in">%1$s : dans %2$s</string>
+    <string name="cidr_member_none">%1$s : dans aucune plage</string>
+    <string name="cidr_member_invalid">%1$s : ce n\'est pas une adresse IP</string>
+    <string name="cidr_split_input">Réseau à découper</string>
+    <string name="cidr_split_by_prefix">Par préfixe</string>
+    <string name="cidr_split_by_hosts">Par nombre d\'hôtes</string>
+    <string name="cidr_split_prefix">Nouvelle longueur de préfixe</string>
+    <string name="cidr_split_hosts">Hôtes par sous-réseau, p. ex. 50, 20, 10</string>
+    <string name="cidr_subnets_label">Sous-réseaux</string>
+    <plurals name="cidr_subnets">
+        <item quantity="one">%1$d sous-réseau</item>
+        <item quantity="many">%1$d de sous-réseaux</item>
+        <item quantity="other">%1$d sous-réseaux</item>
+    </plurals>
+    <plurals name="cidr_subnets_shown">
+        <item quantity="one">Affichage de %1$d sous-réseau sur %2$d.</item>
+        <item quantity="many">Affichage des %1$d premiers sous-réseaux sur %2$d.</item>
+        <item quantity="other">Affichage des %1$d premiers sous-réseaux sur %2$d.</item>
+    </plurals>
+    <string name="cidr_subnet_usable">utilisables : %1$d</string>
+    <string name="cidr_subnet_needs_usable">requis : %1$d, utilisables : %2$d</string>
+    <string name="cidr_share_csv">Partager en CSV</string>
+    <string name="cidr_range_start">Adresse de début</string>
+    <string name="cidr_range_end">Adresse de fin</string>
+    <string name="cidr_range_result">Blocs CIDR</string>
+    <string name="cidr_merge_input">Liste de CIDR, un par ligne</string>
+    <string name="cidr_merge_result">Fusion (%1$d en entrée, %2$d en sortie)</string>
+    <string name="cidr_error_empty">Saisissez une adresse et un préfixe, par exemple 192.168.1.0/24.</string>
+    <string name="cidr_error_address">« %1$s » n\'est pas une adresse IPv4 ou IPv6. Utilisez une forme comme 192.168.1.0/24 ou 2001:db8::/32.</string>
+    <string name="cidr_error_parts">Saisissez une seule adresse et un seul préfixe, par exemple 192.168.1.0/24.</string>
+    <string name="cidr_error_prefix">« %1$s » n\'est ni une longueur de préfixe, ni un masque de réseau contigu comme 255.255.255.0.</string>
+    <string name="cidr_error_prefix_range">La longueur de préfixe doit être comprise entre 0 et %1$d.</string>
+    <string name="cidr_error_invalid">Plage CIDR non valide.</string>
+    <string name="cidr_error_line">Ligne %1$d : %2$s</string>
+    <string name="cidr_error_list">Impossible de lire la liste.</string>
+    <string name="cidr_error_new_prefix">Saisissez la nouvelle longueur de préfixe sous forme de nombre, par exemple 26.</string>
+    <string name="cidr_error_new_prefix_range">Le nouveau préfixe doit être compris entre %1$d et %2$d.</string>
+    <string name="cidr_error_no_counts">Saisissez des nombres d\'hôtes séparés par des virgules, par exemple 50, 20, 10.</string>
+    <string name="cidr_error_host_count">« %1$s » n\'est pas un nombre d\'hôtes. Saisissez des nombres entiers supérieurs à 0.</string>
+    <plurals name="cidr_error_too_many_counts">
+        <item quantity="one">Saisissez au maximum %1$d nombre d\'hôtes.</item>
+        <item quantity="many">Saisissez au maximum %1$d de nombres d\'hôtes.</item>
+        <item quantity="other">Saisissez au maximum %1$d nombres d\'hôtes.</item>
+    </plurals>
+    <plurals name="cidr_error_hosts_do_not_fit">
+        <item quantity="one">%1$d hôte ne tient pas dans un /%2$s. Utilisez un préfixe plus court.</item>
+        <item quantity="many">%1$d d\'hôtes ne tiennent pas dans un /%2$s. Utilisez un préfixe plus court.</item>
+        <item quantity="other">%1$d hôtes ne tiennent pas dans un /%2$s. Utilisez un préfixe plus court.</item>
+    </plurals>
+    <plurals name="cidr_error_no_room">
+        <item quantity="one">Pas assez de place : %1$d hôte ne tient pas dans ce qui reste de %2$s.</item>
+        <item quantity="many">Pas assez de place : %1$d d\'hôtes ne tiennent pas dans ce qui reste de %2$s.</item>
+        <item quantity="other">Pas assez de place : %1$d hôtes ne tiennent pas dans ce qui reste de %2$s.</item>
+    </plurals>
+    <string name="cidr_error_split">Impossible de découper ce réseau.</string>
+    <string name="cidr_error_start">Le début n\'est pas une adresse IPv4 ou IPv6.</string>
+    <string name="cidr_error_end">La fin n\'est pas une adresse IPv4 ou IPv6.</string>
+    <string name="cidr_error_mixed_range">Le début et la fin doivent être tous les deux en IPv4 ou tous les deux en IPv6.</string>
+    <string name="cidr_error_reversed_range">L\'adresse de début se trouve après l\'adresse de fin. Permutez-les.</string>
+    <string name="cidr_error_convert">Impossible de convertir cette plage.</string>
+</resources>

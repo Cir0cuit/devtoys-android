@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="line_tools_title">Regeltools</string>
+    <string name="line_tools_description">Regels sorteren, filteren, ontdubbelen, samenvoegen of herstellen</string>
+    <string name="line_tools_keywords">regel, line, sort, dedupe, duplicaten, tellen, grep, filter, join, splitsen, crlf, uniq, shuffle, husselen</string>
+    <string name="line_tools_operation">Bewerking</string>
+    <string name="line_tools_op_sort">Sorteren A–Z</string>
+    <string name="line_tools_op_sort_desc">Sorteren Z–A</string>
+    <string name="line_tools_op_natural">Natuurlijk sorteren</string>
+    <string name="line_tools_op_sort_ignore_case">Sorteren, hoofdletterongevoelig</string>
+    <string name="line_tools_op_sort_length">Sorteren op lengte</string>
+    <string name="line_tools_op_reverse">Volgorde omkeren</string>
+    <string name="line_tools_op_shuffle">Husselen</string>
+    <string name="line_tools_op_dedupe">Duplicaten verwijderen</string>
+    <string name="line_tools_op_dedupe_ignore_case">Duplicaten verwijderen, hoofdletterongevoelig</string>
+    <string name="line_tools_op_duplicates">Alleen duplicaten behouden</string>
+    <string name="line_tools_op_count_each">Aantal keren tellen</string>
+    <string name="line_tools_op_filter">Regels filteren (grep)</string>
+    <string name="line_tools_op_join">Regels samenvoegen tot een lijst</string>
+    <string name="line_tools_op_split">Splitsen in regels</string>
+    <string name="line_tools_op_remove_blank">Lege regels verwijderen</string>
+    <string name="line_tools_op_trim">Regels trimmen</string>
+    <string name="line_tools_op_trim_end">Witruimte achteraan verwijderen</string>
+    <string name="line_tools_op_number">Regels nummeren</string>
+    <string name="line_tools_op_unnumber">Regelnummers verwijderen</string>
+    <string name="line_tools_op_tabs_to_spaces">Tabs omzetten in spaties</string>
+    <string name="line_tools_op_spaces_to_tabs">Spaties vooraan omzetten in tabs</string>
+    <string name="line_tools_op_to_lf">Regeleinden omzetten in LF</string>
+    <string name="line_tools_op_to_crlf">Regeleinden omzetten in CRLF</string>
+    <string name="line_tools_op_remove_bom">BOM verwijderen</string>
+    <string name="line_tools_pattern_regex">Reguliere expressie</string>
+    <string name="line_tools_pattern_text">Te zoeken tekst</string>
+    <string name="line_tools_invert">Omkeren</string>
+    <string name="line_tools_shuffle_again">Opnieuw husselen</string>
+    <string name="line_tools_separator">Scheidingsteken</string>
+    <string name="line_tools_wrap">Haken</string>
+    <string name="line_tools_wrap_none">Geen</string>
+    <string name="line_tools_quote">Aanhalingstekens</string>
+    <string name="line_tools_quote_none">Geen</string>
+    <string name="line_tools_quote_single">\'a\' (verdubbelt \' binnenin)</string>
+    <string name="line_tools_quote_double">\"a\" (\\\" binnenin)</string>
+    <string name="line_tools_delimiter">Scheidingsteken</string>
+    <string name="line_tools_delimiter_hint">Laat leeg om op witruimte te splitsen</string>
+    <string name="line_tools_tab_width">Tabbreedte</string>
+    <string name="line_tools_output_title">Uitvoer, %1$s</string>
+    <string name="line_tools_output_title_ending">Uitvoer, %1$s, %2$s</string>
+    <plurals name="line_tools_lines">
+        <item quantity="one">%1$d regel</item>
+        <item quantity="other">%1$d regels</item>
+    </plurals>
+    <plurals name="line_tools_lines_of">
+        <item quantity="one">%1$d van %2$d regel</item>
+        <item quantity="other">%1$d van %2$d regels</item>
+    </plurals>
+    <string name="line_tools_mixed_endings">Gemengde regeleinden</string>
+    <string name="line_tools_ending_and_bom">%1$s, BOM</string>
+    <string name="line_tools_error_regex">Ongeldige regex: %1$s. Escape speciale tekens zoals ( [ . * met \\.</string>
+    <string name="line_tools_error_unclosed_class">] ontbreekt om de tekenklasse af te sluiten</string>
+    <string name="line_tools_error_too_large">Het resultaat is te groot voor het geheugen van dit apparaat.</string>
+</resources>

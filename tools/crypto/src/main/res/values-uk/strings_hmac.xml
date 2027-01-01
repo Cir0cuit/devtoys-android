@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hmac_title">Калькулятор HMAC</string>
+    <string name="hmac_description">Підписання або перевірка тексту ключем HMAC</string>
+    <string name="hmac_keywords">hash, хеш, геш, сигнатура, підписати, webhook, вебхук, перевірити, signature</string>
+    <string name="hmac_message_label">Повідомлення</string>
+    <string name="hmac_key_label">Секретний ключ</string>
+    <string name="hmac_message_encoding">Дані</string>
+    <string name="hmac_key_encoding">Ключ</string>
+    <string name="hmac_expected_label">Очікуваний підпис (необов\'язково)</string>
+    <string name="hmac_expected_paste">Вставити підпис</string>
+    <string name="hmac_signature_valid">Підпис дійсний</string>
+    <string name="hmac_signature_invalid">Підпис недійсний. Перевірте ключ, його кодування й алгоритм.</string>
+    <string name="hmac_error_empty_key">Після декодування ключ порожній. Введіть принаймні один байт.</string>
+    <string name="hmac_error_failed">Не вдалося обчислити %1$s. Виберіть інший алгоритм.</string>
+</resources>

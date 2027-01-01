@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_picker_title">Конвертер кольорів</string>
+    <string name="color_picker_description">Конвертація кольорів між HEX, RGB, HSL і HSV</string>
+    <string name="color_picker_keywords">колір, hex, rgb, hsl, hsv, oklch, lab, cmyk, піпетка, color</string>
+    <string name="color_picker_from_image">Із зображення</string>
+    <string name="color_picker_dominant_colors">Домінантні кольори</string>
+    <string name="color_picker_use_swatch">Використати: %1$s, %2$s</string>
+    <string name="color_picker_format_name">Назва</string>
+</resources>

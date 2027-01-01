@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encrypt_title">Szövegtitkosítás</string>
+    <string name="encrypt_description">Szöveg titkosítása és visszafejtése AES-sel</string>
+    <string name="encrypt_keywords">aes, gcm, cbc, encrypt, decrypt, cipher, openssl, pbkdf2, titkosítás, visszafejtés, kódolás, jelszó</string>
+    <string name="encrypt_encrypt">Titkosítás</string>
+    <string name="encrypt_decrypt">Visszafejtés</string>
+    <string name="encrypt_plain_text">Nyílt szöveg</string>
+    <string name="encrypt_input_encrypted">Titkosított szöveg (Base64)</string>
+    <string name="encrypt_output_encrypted">Titkosított (Base64)</string>
+    <string name="encrypt_password">Jelszó</string>
+    <string name="encrypt_raw_key">Nyers kulcs</string>
+    <string name="encrypt_key">Kulcs (hex vagy Base64)</string>
+    <string name="encrypt_key_note">AES-128-, AES-192- vagy AES-256-kulcs: 16, 24 vagy 32 bájt</string>
+    <string name="encrypt_iterations">PBKDF2-iterációk</string>
+    <string name="encrypt_iterations_invalid">Az iterációk száma 1000 és 10000000 között lehet.</string>
+    <string name="encrypt_format_gcm">AES-256-kulcs PBKDF2-HMAC-SHA256 alapján. Kimenet: salt, IV, titkosított szöveg és hitelesítő címke.</string>
+    <string name="encrypt_format_openssl">OpenSSL-formátum: %1$s</string>
+    <string name="encrypt_not_utf8">Az eredmény nem érvényes UTF-8-szöveg.</string>
+    <string name="encrypt_not_utf8_password">Lehet, hogy hibás a jelszó vagy az iterációk száma.</string>
+    <string name="encrypt_not_utf8_key">Lehet, hogy hibás a kulcs.</string>
+    <string name="encrypt_error_no_password">Adjon meg egy jelszót.</string>
+    <string name="encrypt_error_key">A kulcs 16, 24 vagy 32 bájt lehet: 32, 48 vagy 64 hexadecimális számjegy, vagy Base64.</string>
+    <string name="encrypt_error_base64">A bemenet nem érvényes Base64. Illessze be a teljes titkosított szöveget.</string>
+    <string name="encrypt_error_short_iv">A bemenet túl rövid, nem fér bele az IV és a titkosított szöveg.</string>
+    <string name="encrypt_error_short_salt">A bemenet túl rövid, nem fér bele a salt, az IV és a hitelesítő címke.</string>
+    <string name="encrypt_error_no_header">A bemenetből hiányzik az OpenSSL Salted__ fejléce. Nem AES-GCM-mel vagy nyers kulccsal titkosították?</string>
+    <string name="encrypt_error_auth_password">A hitelesítés sikertelen: hibás a jelszó vagy az iterációk száma, vagy az adatok módosultak.</string>
+    <string name="encrypt_error_auth_key">A hitelesítés sikertelen: hibás a kulcs, vagy az adatok módosultak.</string>
+    <string name="encrypt_error_padding_password">A visszafejtés sikertelen: hibás a jelszó vagy az iterációk száma, vagy az adatok sérültek.</string>
+    <string name="encrypt_error_padding_key">A visszafejtés sikertelen: hibás a kulcs, vagy az adatok sérültek.</string>
+    <string name="encrypt_error_invalid">Érvénytelen bemenet.</string>
+    <string name="encrypt_error_cipher">Hiba az AES-művelet közben (%1$s). Ellenőrizze a kulcsot és a bemenetet.</string>
+    <string name="encrypt_error_unknown">Hiba történt. Ellenőrizze a bemenetet.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_formatter_title">JSON-formázó</string>
+    <string name="json_formatter_description">JSON formázása, ellenőrzése és escape-elése</string>
+    <string name="json_formatter_keywords">json, format, minify, validate, escape, stringify, tree, sort, formázás, minimalizálás, ellenőrzés, fa, rendezés</string>
+    <string name="json_formatter_mode_format">Formázás</string>
+    <string name="json_formatter_mode_escape">Escape</string>
+    <string name="json_formatter_mode_unescape">Unescape</string>
+    <string name="json_formatter_text_input">Bemeneti szöveg</string>
+    <string name="json_formatter_lenient">Megengedő</string>
+    <string name="json_formatter_tree_view">Fanézet</string>
+    <string name="json_formatter_error_string">Nem érvényes JSON-string. %1$s</string>
+    <string name="json_formatter_error_try_lenient">%1$s Javítsa ki ott, vagy kapcsolja be a Megengedő módot, amely elfogadja a megjegyzéseket, az aposztrófokat idézőjelként, az idézőjel nélküli kulcsokat és a záró vesszőket.</string>
+</resources>

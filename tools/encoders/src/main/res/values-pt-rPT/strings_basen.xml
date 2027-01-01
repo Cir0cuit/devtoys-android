@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="basen_description">Codificar texto em Base32, Base58, Base85 ou Base36</string>
+    <string name="basen_keywords">base32, base58, base85, ascii85, z85, base36, totp, bitcoin, codificar, descodificar</string>
+    <string name="basen_encoding">Codificação</string>
+    <string name="basen_error_base32_character">«%1$s» não é um carácter Base32. Use A-Z e 2-7.</string>
+    <string name="basen_error_base32hex_character">«%1$s» não é um carácter Base32. Use 0-9 e A-V.</string>
+    <string name="basen_error_base32_length">Este Base32 tem um comprimento errado. Verifique se foi copiado por completo.</string>
+    <string name="basen_error_too_long">%1$s destina-se a dados curtos, como chaves e hashes. Use até 16 KB.</string>
+    <string name="basen_error_alphabet">«%1$s» não faz parte do alfabeto %2$s.</string>
+    <string name="basen_error_z85_bytes">Z85 precisa de um múltiplo de 4 bytes. Bytes nesta entrada: %1$d. Use Ascii85 para qualquer comprimento.</string>
+    <string name="basen_error_z85_length">O número de caracteres de um texto Z85 tem de ser múltiplo de 5. Verifique se foi copiado por completo.</string>
+    <string name="basen_error_ascii85_length">Este Ascii85 tem um carácter a mais ou a menos. Verifique se foi copiado por completo.</string>
+    <string name="basen_error_base85_character">«%1$s» não é um carácter %2$s válido.</string>
+    <string name="basen_error_base85_range">Este grupo %1$s está fora do intervalo. Verifique a entrada.</string>
+</resources>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="regex_title">Δοκιμή regex</string>
+    <string name="regex_description">Δοκιμή, αντικατάσταση και διαίρεση κειμένου με regex</string>
+    <string name="regex_keywords">κανονική έκφραση, κανονικές εκφράσεις, regular expression, tester, αντικατάσταση, replace, διαίρεση, split, μοτίβο, pattern</string>
+    <string name="regex_pattern">Μοτίβο</string>
+    <string name="regex_engine_note">Μηχανή regex της Java. Τα lookbehind και οι possessive ποσοδείκτες διαφέρουν από JS και PCRE.</string>
+    <string name="regex_copy_as">Αντιγραφή ως</string>
+    <string name="regex_sample_text">Δείγμα κειμένου</string>
+    <string name="regex_replacement">Αντικατάσταση με ($1, ${name}, \\$)</string>
+    <string name="regex_flag_ignore_case">Αγνόηση πεζών/κεφ.</string>
+    <string name="regex_flag_multiline">Πολλές γραμμές</string>
+    <string name="regex_flag_dot_all">Τελεία για όλα</string>
+    <string name="regex_flag_comments">Σχόλια</string>
+    <string name="regex_flag_literal">Κυριολεκτικά</string>
+    <string name="regex_flag_unix_lines">Γραμμές Unix</string>
+    <string name="regex_mode_match">Εύρεση</string>
+    <string name="regex_mode_replace">Αντικατάσταση</string>
+    <string name="regex_mode_split">Διαίρεση</string>
+    <string name="regex_matches">Αντιστοιχίες</string>
+    <string name="regex_result">Αποτέλεσμα</string>
+    <string name="regex_parts">Τμήματα</string>
+    <string name="regex_highlighted">Με επισήμανση</string>
+    <string name="regex_no_matches">Καμία αντιστοιχία</string>
+    <string name="regex_match_line">Αντιστοιχία %1$d (%2$d–%3$d): %4$s</string>
+    <string name="regex_group_line">Ομάδα %1$s (%2$d–%3$d): %4$s</string>
+    <string name="regex_group_line_null">Ομάδα %1$s: null</string>
+    <plurals name="regex_matches_truncated">
+        <item quantity="one">… (περικοπή μετά από %1$d αντιστοιχία)</item>
+        <item quantity="other">… (περικοπή μετά από %1$d αντιστοιχίες)</item>
+    </plurals>
+    <plurals name="regex_parts_truncated">
+        <item quantity="one">… (περικοπή μετά από %1$d τμήμα)</item>
+        <item quantity="other">… (περικοπή μετά από %1$d τμήματα)</item>
+    </plurals>
+    <string name="regex_error">Σφάλμα: %1$s</string>
+    <string name="regex_error_group">Σφάλμα: %1$s. Χρησιμοποιήστε $1 έως $n για τις ομάδες του μοτίβου ή \\$ για το ίδιο το σύμβολο του δολαρίου.</string>
+    <string name="regex_slow">Η αναζήτηση συνεχίζεται. Το μοτίβο ίσως προκαλεί εκτεταμένο backtracking. Απλοποιήστε τις ένθετες επαναλήψεις όπως (a+)+.</string>
+    <plurals name="regex_too_many_running">
+        <item quantity="one">%1$d προηγούμενο μοτίβο εκτελείται ακόμη και δεν μπορεί να διακοπεί. Κλείστε την εφαρμογή από τη λίστα πρόσφατων εφαρμογών και ανοίξτε την ξανά.</item>
+        <item quantity="other">%1$d προηγούμενα μοτίβα εκτελούνται ακόμη και δεν μπορούν να διακοπούν. Κλείστε την εφαρμογή από τη λίστα πρόσφατων εφαρμογών και ανοίξτε την ξανά.</item>
+    </plurals>
+</resources>

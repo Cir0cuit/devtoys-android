@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_diff_title">Confronto testi</string>
+    <string name="text_diff_description">Confronta due testi riga per riga</string>
+    <string name="text_diff_keywords">diff, confrontare, differenze, compare, patch, unified</string>
+    <string name="text_diff_old_text">Testo vecchio</string>
+    <string name="text_diff_new_text">Testo nuovo</string>
+    <string name="text_diff_differences">Differenze</string>
+    <string name="text_diff_open_old">Apri file come testo vecchio</string>
+    <string name="text_diff_open_new">Apri file come testo nuovo</string>
+    <string name="text_diff_swap">Scambia testo vecchio e nuovo</string>
+    <string name="text_diff_copy_differences">Copia differenze</string>
+    <string name="text_diff_share_patch">Condividi patch</string>
+    <string name="text_diff_save_patch">Salva patch</string>
+    <string name="text_diff_mode_words">Parole</string>
+    <string name="text_diff_mode_chars">Caratteri</string>
+    <string name="text_diff_mode_patch">Patch</string>
+    <string name="text_diff_trim_lines">Ignora spazi iniziali e finali</string>
+    <string name="text_diff_ignore_spaces">Ignora spazi</string>
+    <string name="text_diff_ignore_blank_lines">Ignora righe vuote</string>
+    <string name="text_diff_summary">%1$s, %2$s</string>
+    <plurals name="text_diff_summary_lines">
+        <item quantity="one">+%1$d −%2$d riga</item>
+        <item quantity="many">+%1$d −%2$d di righe</item>
+        <item quantity="other">+%1$d −%2$d righe</item>
+    </plurals>
+    <plurals name="text_diff_summary_changes">
+        <item quantity="one">%1$d modifica</item>
+        <item quantity="many">%1$d di modifiche</item>
+        <item quantity="other">%1$d modifiche</item>
+    </plurals>
+    <string name="text_diff_computing">Calcolo in corso…</string>
+    <string name="text_diff_empty">Inserisci il testo da confrontare.</string>
+    <string name="text_diff_identical">I testi sono identici.</string>
+    <string name="text_diff_only_line_endings">Tutte le righe corrispondono. Cambiano solo i fine riga.</string>
+    <string name="text_diff_none_with_options">Nessuna differenza con le opzioni “Ignora” attuali.</string>
+    <string name="text_diff_too_many_differences">I testi differiscono in troppi punti per essere confrontati. Confronta parti più brevi.</string>
+    <string name="text_diff_too_large">I testi sono troppo grandi per essere confrontati. Confronta parti più brevi.</string>
+    <string name="text_diff_binary_file">Questo sembra un file binario. Apri invece un file di testo.</string>
+</resources>

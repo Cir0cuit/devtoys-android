@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chmod_title">Kalkulačka chmod</string>
+    <string name="chmod_description">Převod oprávnění souborů na hodnoty chmod</string>
+    <string name="chmod_keywords">chmod, oprávnění, práva, linux, osmičkový, umask, setuid, sticky</string>
+    <string name="chmod_tab_permissions">Oprávnění</string>
+    <string name="chmod_input">Osmičkový nebo symbolický zápis či výraz</string>
+    <string name="chmod_error_input">Zadejte osmičkový zápis, např. 755 nebo 4755, symbolický zápis, např. rwxr-xr-x nebo -rw-r--r--, nebo výraz, např. u+x,go-w.</string>
+    <string name="chmod_applied_to">Použito na %1$s (%2$s)</string>
+    <string name="chmod_read">Čtení</string>
+    <string name="chmod_write">Zápis</string>
+    <string name="chmod_execute">Spuštění</string>
+    <string name="chmod_owner">Vlastník</string>
+    <string name="chmod_group">Skupina</string>
+    <string name="chmod_public">Ostatní</string>
+    <string name="chmod_checkbox">%1$s, %2$s</string>
+    <string name="chmod_checkbox_read">čtení</string>
+    <string name="chmod_checkbox_write">zápis</string>
+    <string name="chmod_checkbox_execute">spuštění</string>
+    <string name="chmod_sticky">sticky</string>
+    <string name="chmod_result_octal">Osmičkově</string>
+    <string name="chmod_result_symbolic">Symbolicky</string>
+    <string name="chmod_result_file_type">Typ souboru</string>
+    <string name="chmod_result_command">Příkaz</string>
+    <string name="chmod_type_regular">Běžný soubor</string>
+    <string name="chmod_type_directory">Adresář</string>
+    <string name="chmod_type_symlink">Symbolický odkaz</string>
+    <string name="chmod_type_character_device">Znakové zařízení</string>
+    <string name="chmod_type_block_device">Blokové zařízení</string>
+    <string name="chmod_type_pipe">Pojmenovaná roura</string>
+    <string name="chmod_type_socket">Socket</string>
+    <string name="chmod_umask_error">Zadejte umask osmičkovými číslicemi, např. 022 nebo 077.</string>
+    <string name="chmod_umask_new_files">Nové soubory</string>
+    <string name="chmod_umask_new_directories">Nové adresáře</string>
+    <string name="chmod_umask_desired">Požadovaná oprávnění, např. 644 nebo rwxr-x---</string>
+    <string name="chmod_umask_desired_error">Zadejte požadovaná oprávnění osmičkově, např. 644, nebo symbolicky, např. rw-r--r--.</string>
+    <string name="chmod_umask_for_files">umask pro soubory</string>
+    <string name="chmod_umask_for_directories">umask pro adresáře</string>
+    <string name="chmod_umask_no_execute">Neexistuje: nové soubory nikdy nedostanou bity pro spuštění</string>
+</resources>

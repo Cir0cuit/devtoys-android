@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cidr_title">CIDR 計算</string>
+    <string name="cidr_description">サブネットのアドレス範囲を計算</string>
+    <string name="cidr_keywords">cidr, ip, subnet, network, netmask, vlsm, split, range, aggregate, merge, wildcard, サブネットマスク, ネットワーク, 分割, 統合</string>
+    <string name="cidr_mode_subnet">サブネット</string>
+    <string name="cidr_mode_split">分割</string>
+    <string name="cidr_mode_range">範囲</string>
+    <string name="cidr_mode_merge">統合</string>
+    <string name="cidr_input">アドレスとプレフィックスまたはネットマスク</string>
+    <string name="cidr_network">ネットワーク</string>
+    <string name="cidr_netmask">ネットマスク</string>
+    <string name="cidr_wildcard">ワイルドカードマスク</string>
+    <string name="cidr_netmask_hex">ネットマスク (16 進)</string>
+    <string name="cidr_netmask_binary">ネットマスク (2 進)</string>
+    <string name="cidr_broadcast">ブロードキャスト</string>
+    <string name="cidr_no_broadcast_link">なし (ポイントツーポイントリンク)</string>
+    <string name="cidr_no_broadcast_host">なし (単一ホスト)</string>
+    <string name="cidr_first_host">最初のホスト</string>
+    <string name="cidr_last_host">最後のホスト</string>
+    <string name="cidr_usable_hosts">使用可能なホスト数</string>
+    <string name="cidr_first_address">最初のアドレス</string>
+    <string name="cidr_last_address">最後のアドレス</string>
+    <string name="cidr_total_addresses">アドレス総数</string>
+    <string name="cidr_subnets_64">/64 サブネット数</string>
+    <string name="cidr_reverse_zone">逆引き DNS ゾーン</string>
+    <string name="cidr_all_addresses">すべてのアドレス</string>
+    <string name="cidr_tests">確認するアドレス (1 行に 1 つ)</string>
+    <string name="cidr_membership">範囲への所属</string>
+    <string name="cidr_member_in">%1$s: %2$s に含まれます</string>
+    <string name="cidr_member_none">%1$s: どの範囲にも含まれません</string>
+    <string name="cidr_member_invalid">%1$s: IP アドレスではありません</string>
+    <string name="cidr_split_input">分割するネットワーク</string>
+    <string name="cidr_split_by_prefix">プレフィックス指定</string>
+    <string name="cidr_split_by_hosts">ホスト数指定</string>
+    <string name="cidr_split_prefix">新しいプレフィックス長</string>
+    <string name="cidr_split_hosts">サブネットごとのホスト数 (例: 50, 20, 10)</string>
+    <string name="cidr_subnets_label">サブネット</string>
+    <plurals name="cidr_subnets">
+        <item quantity="other">%1$d 個のサブネット</item>
+    </plurals>
+    <plurals name="cidr_subnets_shown">
+        <item quantity="other">%2$d 個のサブネットのうち、最初の %1$d 個を表示しています。</item>
+    </plurals>
+    <string name="cidr_subnet_usable">使用可能 %1$d</string>
+    <string name="cidr_subnet_needs_usable">必要 %1$d、使用可能 %2$d</string>
+    <string name="cidr_share_csv">CSV として共有</string>
+    <string name="cidr_range_start">開始アドレス</string>
+    <string name="cidr_range_end">終了アドレス</string>
+    <string name="cidr_range_result">CIDR ブロック</string>
+    <string name="cidr_merge_input">CIDR のリスト (1 行に 1 つ)</string>
+    <string name="cidr_merge_result">統合結果 (入力 %1$d 件、出力 %2$d 件)</string>
+    <string name="cidr_error_empty">アドレスとプレフィックスを入力してください (例: 192.168.1.0/24)。</string>
+    <string name="cidr_error_address">「%1$s」は IPv4 アドレスでも IPv6 アドレスでもありません。192.168.1.0/24 や 2001:db8::/32 のような形式で入力してください。</string>
+    <string name="cidr_error_parts">アドレスとプレフィックスを 1 つずつ入力してください (例: 192.168.1.0/24)。</string>
+    <string name="cidr_error_prefix">「%1$s」はプレフィックス長でも、255.255.255.0 のような連続したネットマスクでもありません。</string>
+    <string name="cidr_error_prefix_range">プレフィックス長は 0〜%1$d で指定してください。</string>
+    <string name="cidr_error_invalid">有効な CIDR 範囲ではありません。</string>
+    <string name="cidr_error_line">行 %1$d: %2$s</string>
+    <string name="cidr_error_list">リストを読み取れませんでした。</string>
+    <string name="cidr_error_new_prefix">新しいプレフィックス長を数字で入力してください (例: 26)。</string>
+    <string name="cidr_error_new_prefix_range">新しいプレフィックスは %1$d〜%2$d で指定してください。</string>
+    <string name="cidr_error_no_counts">ホスト数をカンマ区切りで入力してください (例: 50, 20, 10)。</string>
+    <string name="cidr_error_host_count">「%1$s」はホスト数ではありません。1 以上の整数を入力してください。</string>
+    <plurals name="cidr_error_too_many_counts">
+        <item quantity="other">入力できるホスト数は %1$d 個までです。</item>
+    </plurals>
+    <plurals name="cidr_error_hosts_do_not_fit">
+        <item quantity="other">%1$d 台のホストは /%2$s に収まりません。より短いプレフィックスを使用してください。</item>
+    </plurals>
+    <plurals name="cidr_error_no_room">
+        <item quantity="other">空きが足りません。%1$d 台のホストは %2$s の残りに収まりません。</item>
+    </plurals>
+    <string name="cidr_error_split">このネットワークを分割できませんでした。</string>
+    <string name="cidr_error_start">開始アドレスが IPv4 アドレスでも IPv6 アドレスでもありません。</string>
+    <string name="cidr_error_end">終了アドレスが IPv4 アドレスでも IPv6 アドレスでもありません。</string>
+    <string name="cidr_error_mixed_range">開始アドレスと終了アドレスは、両方とも IPv4 か両方とも IPv6 にしてください。</string>
+    <string name="cidr_error_reversed_range">開始アドレスが終了アドレスより後ろにあります。入れ替えてください。</string>
+    <string name="cidr_error_convert">この範囲を変換できませんでした。</string>
+</resources>

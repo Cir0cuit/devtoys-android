@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hex_title">Кодер / декодер hex</string>
+    <string name="hex_description">Перетворення тексту на байти hex і назад</string>
+    <string name="hex_keywords">шістнадцяткове, кодувати, декодувати, hexdump, дамп, байти, масив c, encode</string>
+    <string name="hex_format">Формат</string>
+    <string name="hex_format_plain">Без роздільників</string>
+    <string name="hex_format_spaced">Через пробіл</string>
+    <string name="hex_format_colons">Через двокрапку</string>
+    <string name="hex_format_escaped">Послідовності \\x</string>
+    <string name="hex_format_list">Список 0x</string>
+    <string name="hex_format_c_array">Масив C</string>
+    <string name="hex_format_kotlin">Байти Kotlin</string>
+    <string name="hex_format_python">Байти Python</string>
+    <string name="hex_format_dump">Hex-дамп</string>
+    <string name="hex_uppercase">Верхній регістр</string>
+    <string name="hex_error_not_hex">Вхідні дані містять символи, які не є шістнадцятковими цифрами (0-9, a-f).</string>
+    <string name="hex_error_odd_length">Кількість цифр hex має бути парною. Додайте 0 на початку або вилучіть одну цифру.</string>
+    <string name="hex_error_byte_value">«%1$s» — не значення байта.</string>
+    <string name="hex_error_dump_repeated">У цьому дампі пропущено повторювані рядки (*). Створіть його знову за допомогою hexdump -Cv.</string>
+    <string name="hex_error_dump_line">Цей рядок не є частиною hex-дампу: %1$s</string>
+</resources>

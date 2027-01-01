@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lorem_title">Lorem Ipsum 生成</string>
+    <string name="lorem_description">ダミーテキストを生成</string>
+    <string name="lorem_keywords">lorem, ipsum, text, placeholder, dummy, ダミー文章, サンプルテキスト, プレースホルダー</string>
+    <string name="lorem_unit">単位</string>
+    <string name="lorem_unit_words">単語</string>
+    <string name="lorem_unit_sentences">文</string>
+    <string name="lorem_unit_paragraphs">段落</string>
+    <string name="lorem_unit_characters">文字</string>
+    <string name="lorem_format_plain">プレーン</string>
+    <string name="lorem_start_classic">「Lorem ipsum」で始める</string>
+    <string name="lorem_regenerate">再生成</string>
+    <string name="lorem_error_count">1〜%1$d の整数を入力してください。</string>
+    <string name="lorem_result">テキスト · %1$s · %2$s</string>
+    <plurals name="lorem_words">
+        <item quantity="other">%1$,d 語</item>
+    </plurals>
+    <plurals name="lorem_chars">
+        <item quantity="other">%1$,d 文字</item>
+    </plurals>
+</resources>

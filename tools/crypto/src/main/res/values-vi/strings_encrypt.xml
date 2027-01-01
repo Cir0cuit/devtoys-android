@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encrypt_title">Mã hóa văn bản</string>
+    <string name="encrypt_description">Mã hóa và giải mã văn bản bằng AES</string>
+    <string name="encrypt_keywords">aes, gcm, cbc, encrypt, decrypt, cipher, openssl, pbkdf2, giải mã, mật khẩu, password, mật mã, bảo mật</string>
+    <string name="encrypt_encrypt">Mã hóa</string>
+    <string name="encrypt_decrypt">Giải mã</string>
+    <string name="encrypt_plain_text">Văn bản gốc</string>
+    <string name="encrypt_input_encrypted">Văn bản mã hóa (Base64)</string>
+    <string name="encrypt_output_encrypted">Đã mã hóa (Base64)</string>
+    <string name="encrypt_password">Mật khẩu</string>
+    <string name="encrypt_raw_key">Khóa thô</string>
+    <string name="encrypt_key">Khóa (hex hoặc Base64)</string>
+    <string name="encrypt_key_note">Khóa AES-128, 192 hoặc 256: 16, 24 hoặc 32 byte</string>
+    <string name="encrypt_iterations">Số vòng lặp PBKDF2</string>
+    <string name="encrypt_iterations_invalid">Nhập số vòng lặp từ 1000 đến 10000000.</string>
+    <string name="encrypt_format_gcm">Khóa AES-256 tạo bằng PBKDF2-HMAC-SHA256. Đầu ra: salt, IV, bản mã và tag.</string>
+    <string name="encrypt_format_openssl">Định dạng OpenSSL: %1$s</string>
+    <string name="encrypt_not_utf8">Kết quả không phải văn bản UTF-8 hợp lệ.</string>
+    <string name="encrypt_not_utf8_password">Có thể sai mật khẩu hoặc số vòng lặp.</string>
+    <string name="encrypt_not_utf8_key">Có thể sai khóa.</string>
+    <string name="encrypt_error_no_password">Nhập mật khẩu.</string>
+    <string name="encrypt_error_key">Khóa phải dài 16, 24 hoặc 32 byte: 32, 48 hoặc 64 chữ số hex, hoặc Base64.</string>
+    <string name="encrypt_error_base64">Đầu vào không phải Base64 hợp lệ. Dán toàn bộ văn bản mã hóa.</string>
+    <string name="encrypt_error_short_iv">Đầu vào quá ngắn, không đủ chứa IV và bản mã.</string>
+    <string name="encrypt_error_short_salt">Đầu vào quá ngắn, không đủ chứa salt, IV và tag.</string>
+    <string name="encrypt_error_no_header">Đầu vào không có header Salted__ của OpenSSL. Có phải nó được mã hóa bằng AES-GCM hoặc khóa thô không?</string>
+    <string name="encrypt_error_auth_password">Xác thực không thành công: sai mật khẩu hoặc số vòng lặp, hoặc dữ liệu đã bị thay đổi.</string>
+    <string name="encrypt_error_auth_key">Xác thực không thành công: sai khóa, hoặc dữ liệu đã bị thay đổi.</string>
+    <string name="encrypt_error_padding_password">Giải mã không thành công: sai mật khẩu hoặc số vòng lặp, hoặc dữ liệu bị hỏng.</string>
+    <string name="encrypt_error_padding_key">Giải mã không thành công: sai khóa, hoặc dữ liệu bị hỏng.</string>
+    <string name="encrypt_error_invalid">Đầu vào không hợp lệ.</string>
+    <string name="encrypt_error_cipher">Thuật toán mã hóa gặp lỗi (%1$s). Kiểm tra khóa và đầu vào.</string>
+    <string name="encrypt_error_unknown">Đã xảy ra lỗi. Kiểm tra đầu vào.</string>
+</resources>

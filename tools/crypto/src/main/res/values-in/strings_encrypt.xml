@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encrypt_title">Enkripsi teks</string>
+    <string name="encrypt_description">Enkripsi dan dekripsi teks dengan AES</string>
+    <string name="encrypt_keywords">aes, gcm, cbc, encrypt, decrypt, dekripsi, cipher, sandi, openssl, pbkdf2, password, kata sandi, rahasia</string>
+    <string name="encrypt_encrypt">Enkripsi</string>
+    <string name="encrypt_decrypt">Dekripsi</string>
+    <string name="encrypt_plain_text">Teks asli</string>
+    <string name="encrypt_input_encrypted">Teks terenkripsi (Base64)</string>
+    <string name="encrypt_output_encrypted">Hasil enkripsi (Base64)</string>
+    <string name="encrypt_password">Kata sandi</string>
+    <string name="encrypt_raw_key">Kunci mentah</string>
+    <string name="encrypt_key">Kunci (hex atau Base64)</string>
+    <string name="encrypt_key_note">Kunci AES-128, 192, atau 256: 16, 24, atau 32 byte</string>
+    <string name="encrypt_iterations">Iterasi PBKDF2</string>
+    <string name="encrypt_iterations_invalid">Masukkan 1000 sampai 10000000 iterasi.</string>
+    <string name="encrypt_format_gcm">Kunci AES-256 dari PBKDF2-HMAC-SHA256. Output: salt, IV, ciphertext, dan tag.</string>
+    <string name="encrypt_format_openssl">Format OpenSSL: %1$s</string>
+    <string name="encrypt_not_utf8">Hasilnya bukan teks UTF-8 yang valid.</string>
+    <string name="encrypt_not_utf8_password">Kata sandi atau jumlah iterasi mungkin salah.</string>
+    <string name="encrypt_not_utf8_key">Kunci mungkin salah.</string>
+    <string name="encrypt_error_no_password">Masukkan kata sandi.</string>
+    <string name="encrypt_error_key">Kunci harus 16, 24, atau 32 byte: 32, 48, atau 64 digit hex, atau Base64.</string>
+    <string name="encrypt_error_base64">Input bukan Base64 yang valid. Tempel seluruh teks terenkripsi.</string>
+    <string name="encrypt_error_short_iv">Input terlalu pendek untuk memuat IV dan ciphertext.</string>
+    <string name="encrypt_error_short_salt">Input terlalu pendek untuk memuat salt, IV, dan tag.</string>
+    <string name="encrypt_error_no_header">Input tidak memiliki header OpenSSL Salted__. Apakah dienkripsi dengan AES-GCM atau kunci mentah?</string>
+    <string name="encrypt_error_auth_password">Autentikasi gagal: kata sandi atau jumlah iterasi salah, atau data telah diubah.</string>
+    <string name="encrypt_error_auth_key">Autentikasi gagal: kunci salah, atau data telah diubah.</string>
+    <string name="encrypt_error_padding_password">Dekripsi gagal: kata sandi atau jumlah iterasi salah, atau data rusak.</string>
+    <string name="encrypt_error_padding_key">Dekripsi gagal: kunci salah, atau data rusak.</string>
+    <string name="encrypt_error_invalid">Input tidak valid.</string>
+    <string name="encrypt_error_cipher">Cipher gagal dijalankan (%1$s). Periksa kunci dan input.</string>
+    <string name="encrypt_error_unknown">Terjadi kesalahan. Periksa input.</string>
+</resources>

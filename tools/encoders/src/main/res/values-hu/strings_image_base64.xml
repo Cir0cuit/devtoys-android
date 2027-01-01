@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="image_base64_title">Kép ↔ Base64</string>
+    <string name="image_base64_description">Képek átalakítása Base64-gyé és vissza</string>
+    <string name="image_base64_keywords">image, base64, encode, decode, picture, kép, fotó, kódolás, dekódolás</string>
+    <string name="image_base64_mode_encode">Base64-gyé</string>
+    <string name="image_base64_mode_decode">Képpé</string>
+    <string name="image_base64_pick_image">Kép kiválasztása</string>
+    <string name="image_base64_take_photo">Fénykép készítése</string>
+    <string name="image_base64_no_camera">Nincs elérhető kameraalkalmazás</string>
+    <string name="image_base64_add_prefix">Data URI előtag hozzáadása</string>
+    <string name="image_base64_selected_image">Kiválasztott kép</string>
+    <string name="image_base64_save_txt">Mentés .txt-ként</string>
+    <string name="image_base64_copy_all">Összes másolása</string>
+    <string name="image_base64_copy_all_unavailable">Összes másolása, nem érhető el: túl hosszú a vágólaphoz</string>
+    <string name="image_base64_clipboard_too_long">Túl hosszú az Android vágólapjához. Mentse szövegfájlba.</string>
+    <string name="image_base64_shortened">Az első %1$d karakter látható, összesen %2$,d van.</string>
+    <string name="image_base64_warning_not_image">Ez a fájl nem olvasható be képként, ezért a kimenet a nyers bájtjait kódolja.</string>
+    <string name="image_base64_error_too_large">Ez a kép túl nagy a betöltéshez. Próbálkozzon kisebbel.</string>
+    <string name="image_base64_error_open">A kép nem tölthető be: a fájl nem nyitható meg. Próbálkozzon másik fájllal.</string>
+    <string name="image_base64_error_load_reason">A kép nem tölthető be: %1$s. Próbálkozzon másik fájllal.</string>
+    <string name="image_base64_error_load">A kép nem tölthető be. Próbálkozzon másik fájllal.</string>
+    <string name="image_base64_load_txt">.txt betöltése</string>
+    <string name="image_base64_save_png">PNG mentése</string>
+    <string name="image_base64_decode_input">Base64 vagy data URI</string>
+    <string name="image_base64_preview">Előnézet · %1$d × %2$d</string>
+    <string name="image_base64_decoded_image">Dekódolt kép</string>
+    <string name="image_base64_share_chooser">Kép megosztása</string>
+    <string name="image_base64_error_share">A kép nem osztható meg</string>
+    <string name="image_base64_error_not_image">Ez a Base64 nem olyan kép, amelyet ez a készülék be tud olvasni. Ellenőrizze, hogy teljes-e.</string>
+    <string name="image_base64_error_invalid">Ez a Base64 nem dekódolható. Ellenőrizze, hogy teljes-e.</string>
+    <string name="image_base64_error_too_large_device">Ez a kép túl nagy ehhez a készülékhez. Próbálkozzon kisebbel.</string>
+    <string name="image_base64_error_clipboard_empty">A vágólapon nincs szöveg. Előbb másolja ki a Base64-szöveget.</string>
+    <string name="image_base64_error_clipboard">A vágólap nem olvasható. Próbáljon inkább .txt fájlt betölteni.</string>
+    <string name="image_base64_error_text_file_reason">A szövegfájl nem olvasható: %1$s</string>
+    <string name="image_base64_error_text_file">A szövegfájl nem olvasható.</string>
+</resources>

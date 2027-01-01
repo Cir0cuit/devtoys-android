@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_title">DEVTOYS 隐私政策</string>
+    <string name="privacy_updated">最后更新：2026 年 12 月</string>
+    <string name="privacy_intro">DevToys 是由 Bartłomiej Aleksander Smolnik (Cir0cuit)（“我”或“我的”）维护的开源应用。本页面向你说明在你使用该应用（“本应用”）时，我在个人数据的收集、使用和披露方面的政策。</string>
+    <string name="privacy_zero_data_title">1. 严格的“零数据”立场</string>
+    <string name="privacy_zero_data">本应用建立在对隐私保护和数据最小化的根本承诺之上。我不会收集、处理、记录或传输任何个人数据、使用情况分析数据、遥测数据或崩溃报告。</string>
+    <string name="privacy_local_title">2. 仅在本地处理</string>
+    <string name="privacy_local">本应用提供的所有操作和工具都严格且仅在你的本地设备上处理数据。你的输入数据、配置和生成的输出绝不会离开你的设备，也绝不会经过我的服务器或任何第三方基础设施。本应用已从 Android 云备份中排除。如果你使用 Android 的直接传输功能迁移到新设备，你的设置、收藏和已导入的厂商列表会复制到新设备。</string>
+    <string name="privacy_no_sharing_title">3. 不收集也不共享数据</string>
+    <string name="privacy_no_sharing">由于本应用不收集任何数据，因此绝不存在向任何第三方、广告商或分析服务提供商共享、出售或分发数据的情况。我不会跟踪你的行为，也不会根据你对本应用的使用情况建立用户画像。</string>
+    <string name="privacy_permissions_title">4. 设备权限</string>
+    <string name="privacy_permissions">本应用不请求任何设备权限，也没有网络访问权限。拍照、选择图片以及打开或保存文件均通过 Android 自带的界面完成，本应用只会收到你选择的项目。本应用仅在你点按“粘贴”按钮时读取剪贴板，仅在你复制结果时写入剪贴板。如果你导入 MAC 厂商列表，该列表仅存储在本应用的私有存储空间中，绝不会离开你的设备。</string>
+    <string name="privacy_shared_content_title">5. 从其他应用分享的内容</string>
+    <string name="privacy_shared_content">你可以通过 Android 分享菜单将文本、图片或文件发送到本应用，也可以从文件管理器中用本应用打开文件。分享或打开的内容只会传递给你选择的工具（或处理该文件类型的唯一工具），在你的设备上处理，保留时间不超过该工具保留其输入的时间。长文本可能会在本应用的私有缓存中保留约一天。这些内容绝不会存储到其他位置，也绝不会被传输。本应用只会收到你明确分享或打开的内容。</string>
+    <string name="privacy_children_title">6. 儿童隐私</string>
+    <string name="privacy_children">我的严格零数据政策普遍适用。我不会收集任何人的任何个人身份信息，包括未满 13 周岁的儿童。</string>
+    <string name="privacy_changes_title">7. 本隐私政策的变更</string>
+    <string name="privacy_changes">本隐私政策的变更会在本应用内和公开的源代码仓库中发布。变更自发布之时起生效。</string>
+    <string name="privacy_contact_title">8. 联系方式</string>
+    <string name="privacy_contact">如果你对本隐私政策有任何疑问，请在以下地址提交 issue：\n%1$s</string>
+    <string name="privacy_translation_note">本文为译文。如与英文版本有出入，以英文版本为准。</string>
+</resources>

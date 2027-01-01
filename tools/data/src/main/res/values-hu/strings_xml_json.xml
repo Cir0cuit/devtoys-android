@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_json_description">Átalakítás XML és JSON között</string>
+    <string name="xml_json_keywords">xml, json, converter, soap, rss, átalakítás, konverter</string>
+    <string name="xml_json_to_json">XML-ből JSON</string>
+    <string name="xml_json_to_xml">JSON-ból XML</string>
+    <string name="xml_json_root_element">Gyökérelem (nem kötelező)</string>
+    <string name="xml_json_root_element_hint">Üresen: az egyetlen felső szintű kulcs</string>
+    <string name="xml_json_error_convert">A JSON nem alakítható át.</string>
+    <string name="xml_json_error_one_key">A JSON-ban pontosan egy felső szintű kulcsnak kell lennie, amely a gyökérelem nevét adja. A becsomagolásához adja meg a gyökérelem nevét.</string>
+    <string name="xml_json_error_root_array">„%1$s” értéke tömb, amelyből több gyökérelem lenne. A becsomagolásához adja meg a gyökérelem nevét.</string>
+    <string name="xml_json_error_attribute_name">„%1$s” nem érvényes XML-attribútumnév. Nevezze át a kulcsot.</string>
+    <string name="xml_json_error_element_name">„%1$s” nem érvényes XML-elemnév. Nevezze át a kulcsot úgy, hogy betűvel vagy aláhúzásjellel kezdődjön, és ne legyen benne szóköz.</string>
+</resources>

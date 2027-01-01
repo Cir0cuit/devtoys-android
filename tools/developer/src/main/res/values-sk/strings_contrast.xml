@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="contrast_title">Kontrola kontrastu</string>
+    <string name="contrast_description">Kontrola kontrastu WCAG medzi dvoma farbami</string>
+    <string name="contrast_keywords">contrast, wcag, dostupnosť, prístupnosť, a11y, farba, farbosleposť, čitateľnosť</string>
+    <string name="contrast_text_color">Farba textu</string>
+    <string name="contrast_background">Pozadie</string>
+    <string name="contrast_swap">Vymeniť farbu textu a pozadia</string>
+    <string name="contrast_fix_aa">Upraviť na AA</string>
+    <string name="contrast_fix_aaa">Upraviť na AAA</string>
+    <string name="contrast_soften">Zmierniť</string>
+    <string name="contrast_fix_impossible">Žiadny odtieň tejto farby textu tu nedosiahne %1$s. Vyberte svetlejšie alebo tmavšie pozadie.</string>
+    <string name="contrast_sample_large">Veľký text, 24 px alebo tučný 19 px</string>
+    <string name="contrast_sample_normal">Takto vyzerá bežný text.</string>
+    <string name="contrast_check_aa_normal">AA, bežný text</string>
+    <string name="contrast_check_aa_large">AA, veľký text</string>
+    <string name="contrast_check_aaa_normal">AAA, bežný text</string>
+    <string name="contrast_check_aaa_large">AAA, veľký text</string>
+    <string name="contrast_check_ui">Prvky rozhrania a grafika</string>
+    <string name="contrast_check_comfort">Pohodlné čítanie</string>
+    <string name="contrast_needs">vyžaduje aspoň %1$s</string>
+    <string name="contrast_comfort_limit">%1$s alebo menej</string>
+    <string name="contrast_comfort_glare">Veľmi vysoký kontrast oslňuje, klepnite na „Zmierniť“</string>
+    <string name="contrast_pass">Vyhovuje</string>
+    <string name="contrast_fail">Nevyhovuje</string>
+    <string name="contrast_too_high">Príliš vysoký</string>
+    <string name="contrast_vision_simulation">Simulácia farbosleposti</string>
+    <string name="contrast_vision_protanopia">Protanopia</string>
+    <string name="contrast_vision_deuteranopia">Deuteranopia</string>
+    <string name="contrast_vision_tritanopia">Tritanopia</string>
+</resources>

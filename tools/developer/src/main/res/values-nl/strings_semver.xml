@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="semver_title">Semver vergelijken</string>
+    <string name="semver_description">Versies vergelijken, sorteren en bereik controleren</string>
+    <string name="semver_keywords">versie, version, compare, sorteren, bereik, range, npm, cargo, caret, tilde, dependency</string>
+    <string name="semver_mode_compare">Vergelijken</string>
+    <string name="semver_mode_sort">Sorteren</string>
+    <string name="semver_mode_range">Bereik</string>
+    <string name="semver_version_a">Versie A</string>
+    <string name="semver_version_b">Versie B</string>
+    <string name="semver_error_a">Versie A is geen SemVer. Gebruik MAJOR.MINOR.PATCH, zoals 1.2.3 of 1.2.3-rc.1.</string>
+    <string name="semver_error_b">Versie B is geen SemVer. Gebruik MAJOR.MINOR.PATCH, zoals 1.2.3 of 1.2.3-rc.1.</string>
+    <string name="semver_result">Resultaat</string>
+    <string name="semver_decided_by">Doorslaggevend</string>
+    <string name="semver_why_major">Major %1$s</string>
+    <string name="semver_why_minor">Minor %1$s</string>
+    <string name="semver_why_patch">Patch %1$s</string>
+    <string name="semver_why_pre_release">Een prerelease komt vóór de bijbehorende release</string>
+    <string name="semver_why_longer">De langere prerelease wint als de gedeelde identifiers gelijk zijn</string>
+    <string name="semver_why_identifier">Prerelease-identifier %1$d: %2$s</string>
+    <string name="semver_why_identifier_mixed">Prerelease-identifier %1$d: %2$s (getallen komen vóór tekst)</string>
+    <string name="semver_why_build">Zelfde rangorde; buildmetadata wordt genegeerd</string>
+    <string name="semver_why_identical">Identiek</string>
+    <string name="semver_list">Versies, één per regel</string>
+    <string name="semver_ascending">Oplopend</string>
+    <string name="semver_descending">Aflopend</string>
+    <string name="semver_sorted">Gesorteerd</string>
+    <plurals name="semver_skipped">
+        <item quantity="one">%1$d regel overgeslagen die geen SemVer is: %2$s</item>
+        <item quantity="other">%1$d regels overgeslagen die geen SemVer zijn: %2$s</item>
+    </plurals>
+    <string name="semver_range">Bereik, zoals ^1.2.3 || &gt;=2.0 &lt;3</string>
+    <string name="semver_requirement">Vereiste, zoals &gt;=1.2, &lt;1.5</string>
+    <string name="semver_range_means">Bereik betekent</string>
+    <string name="semver_highest">Hoogste match</string>
+    <string name="semver_none">Geen</string>
+    <plurals name="semver_shown">
+        <item quantity="one">De eerste %1$d van %2$d versie wordt getoond. De hoogste match is bepaald over alle versies.</item>
+        <item quantity="other">De eerste %1$d van %2$d versies worden getoond. De hoogste match is bepaald over alle versies.</item>
+    </plurals>
+    <string name="semver_satisfies">Voldoet</string>
+    <string name="semver_fails">Voldoet niet aan %1$s</string>
+    <string name="semver_fails_range">Voldoet niet aan het bereik</string>
+    <string name="semver_fails_pre_release">Prerelease uitgesloten: het bereik noemt geen prerelease van %1$s</string>
+    <string name="semver_invalid">Geen SemVer. Gebruik MAJOR.MINOR.PATCH.</string>
+    <string name="semver_error_version">Kan “%1$s” niet lezen als versie.</string>
+    <string name="semver_error_number">Het getal %1$s is te groot.</string>
+    <string name="semver_error_range">Kan dit bereik niet lezen.</string>
+    <string name="semver_range_forms">Gebruik vormen zoals ^1.2.3, ~1.2, 1.x of &gt;=1.0 &lt;2.0.</string>
+</resources>

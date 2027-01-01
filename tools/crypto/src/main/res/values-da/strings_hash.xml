@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hash_title">Hash/kontrolsum</string>
+    <string name="hash_description">Hash tekst eller filer med MD5, SHA og CRC</string>
+    <string name="hash_keywords">md5, sha, checksum, crc32, sha256sum, verify, hashværdi, tjeksum, fil, verificere</string>
+    <string name="hash_mode_text">Tekst</string>
+    <string name="hash_mode_files">Filer</string>
+    <string name="hash_text_label">Tekst</string>
+    <string name="hash_input_encoding">Input</string>
+    <string name="hash_output_format">Output</string>
+    <string name="hash_choose_files">Vælg filer</string>
+    <plurals name="hash_file_count">
+        <item quantity="one">%1$d fil</item>
+        <item quantity="other">%1$d filer</item>
+    </plurals>
+    <string name="hash_files_read_failed">Filerne kunne ikke læses. Vælg dem igen.</string>
+    <string name="hash_compare_label">Sammenlign med en kontrolsum (valgfrit)</string>
+    <string name="hash_compare_paste">Indsæt kontrolsum</string>
+    <string name="hash_compare_match">Matcher %1$s</string>
+    <string name="hash_compare_no_match">Stemmer ikke overens. Kontrollér, at kontrolsummen er komplet, og at dens algoritme er valgt.</string>
+    <string name="hash_verify_open">Verificér med en kontrolsumfil</string>
+    <string name="hash_verify_against">Kontrolleres mod %1$s</string>
+    <string name="hash_verify_stop">Stop verificeringen</string>
+    <string name="hash_verify_no_lines">Der blev ikke fundet nogen linjer med kontrolsummer i %1$s. Brug sha256sum- eller BSD-formatet.</string>
+    <string name="hash_status_ok">OK</string>
+    <string name="hash_status_failed">Afviger</string>
+    <string name="hash_status_pending">Kontrolleres</string>
+    <string name="hash_status_missing">Mangler</string>
+    <plurals name="hash_verify_rest_pending">
+        <item quantity="one">%1$,d fil på listen kontrolleres</item>
+        <item quantity="other">%1$,d filer på listen kontrolleres</item>
+    </plurals>
+    <plurals name="hash_verify_rest_missing">
+        <item quantity="one">%1$,d fil på listen blev ikke valgt</item>
+        <item quantity="other">%1$,d filer på listen blev ikke valgt</item>
+    </plurals>
+    <string name="hash_copy_all">Kopiér alt</string>
+</resources>

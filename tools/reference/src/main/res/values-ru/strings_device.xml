@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_title">Сведения об устройстве</string>
+    <string name="device_description">ОС, экран, ABI, память и региональные настройки</string>
+    <string name="device_keywords">device, телефон, android, api, sdk, screen, dpi, abi, memory, оперативная память, локаль, locale, user agent, сборка</string>
+    <string name="device_copy_markdown">Копировать Markdown</string>
+    <string name="device_section_device">Устройство</string>
+    <string name="device_section_screen">Экран</string>
+    <string name="device_section_memory">Память</string>
+    <string name="device_section_locale">Язык, регион и время</string>
+    <string name="device_manufacturer">Производитель</string>
+    <string name="device_model">Модель</string>
+    <string name="device_brand">Бренд</string>
+    <string name="device_codename">Кодовое имя</string>
+    <string name="device_product">Продукт</string>
+    <string name="device_hardware">Аппаратная платформа</string>
+    <string name="device_soc">SoC</string>
+    <string name="device_abis">Поддерживаемые ABI</string>
+    <string name="device_android_version">Версия Android</string>
+    <string name="device_api_level">Уровень API</string>
+    <string name="device_security_patch">Обновление системы безопасности</string>
+    <string name="device_build">Номер сборки</string>
+    <string name="device_fingerprint">Отпечаток сборки</string>
+    <string name="device_kernel">Ядро</string>
+    <string name="device_unknown">Неизвестно</string>
+    <string name="device_resolution">Разрешение</string>
+    <string name="device_app_window">Окно приложения</string>
+    <string name="device_density">Плотность пикселей</string>
+    <string name="device_refresh_rate">Частота обновления</string>
+    <string name="device_font_scale">Масштаб шрифта</string>
+    <string name="device_refresh_rate_value">%1$s Hz (макс. %2$s Hz)</string>
+    <string name="device_ram_total">Всего оперативной памяти</string>
+    <string name="device_ram_available">Доступно оперативной памяти</string>
+    <string name="device_heap_limit">Лимит кучи приложения</string>
+    <string name="device_locale">Локаль</string>
+    <string name="device_languages">Предпочитаемые языки</string>
+    <string name="device_time_zone">Часовой пояс</string>
+    <string name="device_user_agent">User agent</string>
+    <string name="device_loading">Загрузка…</string>
+    <string name="device_not_available">Недоступно</string>
+</resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_title">设备信息</string>
+    <string name="device_description">查看系统、屏幕、ABI、内存和语言区域</string>
+    <string name="device_keywords">android, api, sdk, dpi, abi, user agent, 手机, 屏幕, 分辨率, 内存, 语言区域, 版本号, 用户代理</string>
+    <string name="device_copy_markdown">复制 Markdown</string>
+    <string name="device_section_device">设备</string>
+    <string name="device_section_screen">屏幕</string>
+    <string name="device_section_memory">内存</string>
+    <string name="device_section_locale">语言区域和时间</string>
+    <string name="device_manufacturer">制造商</string>
+    <string name="device_model">型号</string>
+    <string name="device_brand">品牌</string>
+    <string name="device_codename">设备代号</string>
+    <string name="device_product">产品代号</string>
+    <string name="device_hardware">硬件</string>
+    <string name="device_soc">SoC</string>
+    <string name="device_abis">支持的 ABI</string>
+    <string name="device_android_version">Android 版本</string>
+    <string name="device_api_level">API 级别</string>
+    <string name="device_security_patch">安全补丁</string>
+    <string name="device_build">版本号</string>
+    <string name="device_fingerprint">构建指纹</string>
+    <string name="device_kernel">内核</string>
+    <string name="device_unknown">未知</string>
+    <string name="device_resolution">分辨率</string>
+    <string name="device_app_window">应用窗口</string>
+    <string name="device_density">像素密度</string>
+    <string name="device_refresh_rate">刷新率</string>
+    <string name="device_font_scale">字体缩放</string>
+    <string name="device_refresh_rate_value">%1$s Hz（最高 %2$s Hz）</string>
+    <string name="device_ram_total">总内存</string>
+    <string name="device_ram_available">可用内存</string>
+    <string name="device_heap_limit">应用堆内存上限</string>
+    <string name="device_locale">语言区域</string>
+    <string name="device_languages">首选语言</string>
+    <string name="device_time_zone">时区</string>
+    <string name="device_user_agent">用户代理</string>
+    <string name="device_loading">正在加载…</string>
+    <string name="device_not_available">不可用</string>
+</resources>

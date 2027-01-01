@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="base64_title">Base64-encoder / -decoder</string>
+    <string name="base64_description">Base64-tekst coderen en decoderen</string>
+    <string name="base64_keywords">encode, decode, coderen, decoderen, url-safe, mime</string>
+    <string name="base64_alphabet_standard">Standaard</string>
+    <string name="base64_alphabet_url_safe">URL-safe</string>
+    <string name="base64_option_padding">= als padding</string>
+    <string name="base64_option_wrap">Afbreken na 76</string>
+    <string name="base64_error_length">Deze Base64 is één teken te lang of te kort. Controleer of alles is gekopieerd.</string>
+    <string name="base64_error_invalid">Dit is geen geldige Base64. Gebruik alleen A-Z, a-z, 0-9, + / (of - _) en = als padding.</string>
+</resources>

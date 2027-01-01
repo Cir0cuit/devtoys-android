@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reference_search_clear">Limpar pesquisa</string>
+    <string name="reference_collapse">Recolher «%1$s»</string>
+    <string name="reference_expand">Expandir «%1$s»</string>
+</resources>

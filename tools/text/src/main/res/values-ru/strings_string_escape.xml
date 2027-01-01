@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="string_escape_title">Экранирование строк</string>
+    <string name="string_escape_description">Экранирование для кода, SQL, shell и CSV</string>
+    <string name="string_escape_keywords">escape, unescape, экранировать, string, json, java, kotlin, sql, shell, csv, regex, unicode, кавычки</string>
+    <string name="string_escape_format">Формат</string>
+    <string name="string_escape_format_sql">Строка SQL</string>
+    <string name="string_escape_format_csv">Поле CSV</string>
+    <string name="string_escape_format_regex">Литерал regex</string>
+    <string name="string_escape_escape">Экранировать</string>
+    <string name="string_escape_unescape">Разэкранировать</string>
+    <string name="string_escape_escaped">Экранировано</string>
+    <string name="string_escape_unescaped">Разэкранировано</string>
+    <string name="string_escape_error_unknown">Не удалось разэкранировать текст.</string>
+    <string name="string_escape_error_code_point">Кодовая точка в позиции %1$d больше U+10FFFF. Используйте не более 6 шестнадцатеричных цифр, до 10FFFF.</string>
+    <plurals name="string_escape_error_hex_digits">
+        <item quantity="one">Некорректная escape-последовательность в позиции %1$d: ожидается %2$d шестнадцатеричная цифра. Сам обратный слеш записывайте как %3$s.</item>
+        <item quantity="few">Некорректная escape-последовательность в позиции %1$d: ожидаются %2$d шестнадцатеричные цифры. Сам обратный слеш записывайте как %3$s.</item>
+        <item quantity="many">Некорректная escape-последовательность в позиции %1$d: ожидается %2$d шестнадцатеричных цифр. Сам обратный слеш записывайте как %3$s.</item>
+        <item quantity="other">Некорректная escape-последовательность в позиции %1$d: ожидается %2$d шестнадцатеричной цифры. Сам обратный слеш записывайте как %3$s.</item>
+    </plurals>
+    <string name="string_escape_error_lone_backslash">Одиночный обратный слеш в позиции %1$d. Сам обратный слеш записывайте как %2$s.</string>
+    <string name="string_escape_error_unknown_escape">Неизвестная escape-последовательность %1$s в позиции %2$d. Сам обратный слеш записывайте как %3$s.</string>
+    <string name="string_escape_error_braces">Некорректная escape-последовательность %1$s в позиции %2$d. Укажите в фигурных скобках от 1 до 6 шестнадцатеричных цифр.</string>
+    <string name="string_escape_error_single_quote">Незакрытая одинарная кавычка в позиции %1$d. Добавьте закрывающую \'.</string>
+    <string name="string_escape_error_double_quote">Незакрытая двойная кавычка. Добавьте закрывающую \".</string>
+    <string name="string_escape_error_csv_end">Поле начинается с кавычки, но не заканчивается ею. Добавьте закрывающую \".</string>
+    <string name="string_escape_error_csv_unpaired">Непарная кавычка внутри поля. В поле, заключённом в кавычки, удваивайте каждую внутреннюю кавычку (\"\").</string>
+</resources>

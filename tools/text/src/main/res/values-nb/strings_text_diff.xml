@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_diff_title">Tekstsammenligning</string>
+    <string name="text_diff_description">Sammenlign to tekster linje for linje</string>
+    <string name="text_diff_keywords">diff, sammenligne, compare, forskjell, patch, unified</string>
+    <string name="text_diff_old_text">Gammel tekst</string>
+    <string name="text_diff_new_text">Ny tekst</string>
+    <string name="text_diff_differences">Forskjeller</string>
+    <string name="text_diff_open_old">Åpne fil som gammel tekst</string>
+    <string name="text_diff_open_new">Åpne fil som ny tekst</string>
+    <string name="text_diff_swap">Bytt om gammel og ny tekst</string>
+    <string name="text_diff_copy_differences">Kopier forskjellene</string>
+    <string name="text_diff_share_patch">Del patch</string>
+    <string name="text_diff_save_patch">Lagre patch</string>
+    <string name="text_diff_mode_words">Ord</string>
+    <string name="text_diff_mode_chars">Tegn</string>
+    <string name="text_diff_mode_patch">Patch</string>
+    <string name="text_diff_trim_lines">Trim linjer</string>
+    <string name="text_diff_ignore_spaces">Ignorer mellomrom</string>
+    <string name="text_diff_ignore_blank_lines">Ignorer tomme linjer</string>
+    <string name="text_diff_summary">%1$s, %2$s</string>
+    <plurals name="text_diff_summary_lines">
+        <item quantity="one">+%1$d −%2$d linjer</item>
+        <item quantity="other">+%1$d −%2$d linjer</item>
+    </plurals>
+    <plurals name="text_diff_summary_changes">
+        <item quantity="one">%1$d endring</item>
+        <item quantity="other">%1$d endringer</item>
+    </plurals>
+    <string name="text_diff_computing">Beregner …</string>
+    <string name="text_diff_empty">Skriv inn tekst for å sammenligne.</string>
+    <string name="text_diff_identical">Tekstene er identiske.</string>
+    <string name="text_diff_only_line_endings">Alle linjene er like. Bare linjeslutten er forskjellig.</string>
+    <string name="text_diff_none_with_options">Ingen forskjeller med de gjeldende «Ignorer»-valgene.</string>
+    <string name="text_diff_too_many_differences">Tekstene er forskjellige på for mange steder til å sammenlignes. Sammenlign kortere deler.</string>
+    <string name="text_diff_too_large">Tekstene er for store til å sammenlignes. Sammenlign kortere deler.</string>
+    <string name="text_diff_binary_file">Dette ser ut til å være en binærfil. Åpne en tekstfil i stedet.</string>
+</resources>

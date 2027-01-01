@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_stats_title">Tekststatistik</string>
+    <string name="text_stats_description">Tæl tegn, ord, linjer og bytes</string>
+    <string name="text_stats_keywords">count, statistics, analyzer, length, words, characters, bytes, graphemes, lines, tælle, ordtælling, tegn, længde, linjer</string>
+    <string name="text_stats_chars">Tegn (UTF-16-enheder)</string>
+    <string name="text_stats_code_points">Kodepunkter</string>
+    <string name="text_stats_graphemes">Grafemer (synlige tegn)</string>
+    <string name="text_stats_words">Ord</string>
+    <string name="text_stats_sentences">Sætninger</string>
+    <string name="text_stats_lines">Linjer</string>
+    <plurals name="text_stats_lines_value">
+        <item quantity="one">%1$d (%2$d ikke tom)</item>
+        <item quantity="other">%1$d (%2$d ikke tomme)</item>
+    </plurals>
+    <string name="text_stats_longest_line">Længste linje</string>
+    <plurals name="text_stats_longest_line_value">
+        <item quantity="one">%1$d tegn</item>
+        <item quantity="other">%1$d tegn</item>
+    </plurals>
+    <string name="text_stats_line_endings">Linjeafslutninger</string>
+    <string name="text_stats_line_endings_none">Ingen</string>
+    <string name="text_stats_line_endings_mixed">Blandede (%1$s)</string>
+    <string name="text_stats_bytes">Bytes</string>
+    <string name="text_stats_latin1_not_encodable">Kan ikke indkodes i Latin-1</string>
+    <string name="text_stats_reading_time">Læsetid</string>
+    <string name="text_stats_under_one_minute">under 1 min</string>
+    <plurals name="text_stats_minutes">
+        <item quantity="one">%1$d min</item>
+        <item quantity="other">%1$d min</item>
+    </plurals>
+    <string name="text_stats_top_words">Hyppigste ord</string>
+</resources>

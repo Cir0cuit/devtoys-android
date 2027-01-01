@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="timestamp_title">Tijdstempelconverter</string>
+    <string name="timestamp_description">Tijdstempels omzetten en datums berekenen</string>
+    <string name="timestamp_keywords">timestamp, tijd, datum, unix, epoch, iso, tijdzone, excel, filetime, ldap, webkit, cocoa, gps, duur, verschil, rekenen</string>
+    <string name="timestamp_mode_convert">Omzetten</string>
+    <string name="timestamp_mode_calculate">Berekenen</string>
+    <string name="timestamp_input">Tijdstempels of datums, één per regel</string>
+    <string name="timestamp_read_as">Invoer lezen als</string>
+    <string name="timestamp_auto_detect">Automatisch herkennen</string>
+    <string name="timestamp_now">Nu</string>
+    <string name="timestamp_a_is_now">A = nu</string>
+    <string name="timestamp_date_a">Datum A</string>
+    <string name="timestamp_date_b">Datum B</string>
+    <string name="timestamp_a_plus_duration">A + duur</string>
+    <string name="timestamp_duration_input">Duur, zoals PT90M of -P1DT2H</string>
+    <string name="timestamp_quick_plus_hours">+%1$du</string>
+    <string name="timestamp_quick_plus_days">+%1$dd</string>
+    <string name="timestamp_quick_minus_days">-%1$dd</string>
+    <string name="timestamp_duration">Duur</string>
+    <string name="timestamp_result">Resultaat</string>
+    <string name="timestamp_epoch_unix_seconds">Unix-seconden</string>
+    <string name="timestamp_epoch_unix_milliseconds">Unix-milliseconden</string>
+    <string name="timestamp_epoch_unix_microseconds">Unix-microseconden</string>
+    <string name="timestamp_epoch_unix_nanoseconds">Unix-nanoseconden</string>
+    <string name="timestamp_epoch_dotnet">.NET-ticks</string>
+    <string name="timestamp_epoch_gps">GPS (18 schrikkelseconden)</string>
+    <string name="timestamp_epoch_excel_1900">Excel-datumgetal, 1900</string>
+    <string name="timestamp_epoch_excel_1904">Excel-datumgetal, 1904</string>
+    <string name="timestamp_epoch_dos">FAT / DOS (packed)</string>
+    <string name="timestamp_kind_iso_local">ISO 8601 zonder offset, gelezen als tijd in %1$s</string>
+    <string name="timestamp_kind_date">Datum, begin van de dag in %1$s</string>
+    <string name="timestamp_read_as_kind">Gelezen als: %1$s</string>
+    <string name="timestamp_row_local">Lokaal, %1$s</string>
+    <string name="timestamp_row_day_and_week">Dag en ISO-week</string>
+    <string name="timestamp_row_relative">Relatief</string>
+    <string name="timestamp_row_duration">Duur (ISO 8601)</string>
+    <string name="timestamp_row_calendar_difference">Kalenderverschil</string>
+    <string name="timestamp_row_total_seconds">Totaal in seconden</string>
+    <string name="timestamp_row_total_hours">Totaal in uren</string>
+    <string name="timestamp_row_total_days">Totaal in dagen</string>
+    <string name="timestamp_row_business_days">Werkdagen (ma-vr)</string>
+    <string name="timestamp_out_of_range">Buiten bereik</string>
+    <plurals name="timestamp_first_values">
+        <item quantity="one">De eerste %1$d van %2$d waarde wordt getoond.</item>
+        <item quantity="other">De eerste %1$d van %2$d waarden worden getoond.</item>
+    </plurals>
+    <string name="timestamp_diff_years">%1$d j</string>
+    <string name="timestamp_diff_months">%1$d mnd</string>
+    <string name="timestamp_diff_days">%1$d d</string>
+    <string name="timestamp_diff_hours">%1$d u</string>
+    <string name="timestamp_diff_minutes">%1$d min</string>
+    <string name="timestamp_diff_seconds">%1$d s</string>
+    <string name="timestamp_relative_now">nu</string>
+    <plurals name="timestamp_in_years">
+        <item quantity="one">over %1$d jaar</item>
+        <item quantity="other">over %1$d jaar</item>
+    </plurals>
+    <plurals name="timestamp_years_ago">
+        <item quantity="one">%1$d jaar geleden</item>
+        <item quantity="other">%1$d jaar geleden</item>
+    </plurals>
+    <plurals name="timestamp_in_months">
+        <item quantity="one">over %1$d maand</item>
+        <item quantity="other">over %1$d maanden</item>
+    </plurals>
+    <plurals name="timestamp_months_ago">
+        <item quantity="one">%1$d maand geleden</item>
+        <item quantity="other">%1$d maanden geleden</item>
+    </plurals>
+    <plurals name="timestamp_in_weeks">
+        <item quantity="one">over %1$d week</item>
+        <item quantity="other">over %1$d weken</item>
+    </plurals>
+    <plurals name="timestamp_weeks_ago">
+        <item quantity="one">%1$d week geleden</item>
+        <item quantity="other">%1$d weken geleden</item>
+    </plurals>
+    <plurals name="timestamp_in_days">
+        <item quantity="one">over %1$d dag</item>
+        <item quantity="other">over %1$d dagen</item>
+    </plurals>
+    <plurals name="timestamp_days_ago">
+        <item quantity="one">%1$d dag geleden</item>
+        <item quantity="other">%1$d dagen geleden</item>
+    </plurals>
+    <plurals name="timestamp_in_hours">
+        <item quantity="one">over %1$d uur</item>
+        <item quantity="other">over %1$d uur</item>
+    </plurals>
+    <plurals name="timestamp_hours_ago">
+        <item quantity="one">%1$d uur geleden</item>
+        <item quantity="other">%1$d uur geleden</item>
+    </plurals>
+    <plurals name="timestamp_in_minutes">
+        <item quantity="one">over %1$d minuut</item>
+        <item quantity="other">over %1$d minuten</item>
+    </plurals>
+    <plurals name="timestamp_minutes_ago">
+        <item quantity="one">%1$d minuut geleden</item>
+        <item quantity="other">%1$d minuten geleden</item>
+    </plurals>
+    <plurals name="timestamp_in_seconds">
+        <item quantity="one">over %1$d seconde</item>
+        <item quantity="other">over %1$d seconden</item>
+    </plurals>
+    <plurals name="timestamp_seconds_ago">
+        <item quantity="one">%1$d seconde geleden</item>
+        <item quantity="other">%1$d seconden geleden</item>
+    </plurals>
+    <string name="timestamp_enter_both_dates">Voer datum A en datum B in.</string>
+    <string name="timestamp_enter_date_a">Voer datum A in.</string>
+    <string name="timestamp_enter_date_b">Voer datum B in.</string>
+    <string name="timestamp_error_unreadable">Kan dit niet lezen. Voer een Unix-tijdstempel in zoals 1792186953, of een datum zoals 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_epoch">Kan dit niet lezen als %1$s. Voer een getal in.</string>
+    <string name="timestamp_error_epoch_or_hex">Kan dit niet lezen als %1$s. Voer een getal of een hex-waarde met 0x in.</string>
+    <string name="timestamp_error_date_a">Kan datum A niet lezen. Voer een Unix-tijdstempel in of een datum zoals 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_date_b">Kan datum B niet lezen. Voer een Unix-tijdstempel in of een datum zoals 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_duration">Kan deze duur niet lezen. Gebruik ISO 8601, zoals PT90M, P1DT2H of -P1W.</string>
+    <string name="timestamp_error_result_range">Het resultaat valt buiten het bereik. Gebruik een kortere duur.</string>
+    <string name="timestamp_zone_title">Tijdzone</string>
+    <string name="timestamp_zone_search">Plaats of regio zoeken</string>
+    <string name="timestamp_zone_no_match">Geen tijdzone gevonden voor “%1$s”. Probeer een plaatsnaam zoals Amsterdam.</string>
+    <string name="timestamp_zone_selected">Geselecteerd</string>
+</resources>

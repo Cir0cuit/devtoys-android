@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="csv_viewer_title">CSV-visning og -konvertering</string>
+    <string name="csv_viewer_description">Vis CSV eller JSON som tabell og konverter</string>
+    <string name="csv_viewer_keywords">csv, tsv, tabell, visning, regneark, html, markdown, json, sql</string>
+    <string name="csv_viewer_input">CSV-, TSV- eller JSON-inndata</string>
+    <string name="csv_viewer_delimiter">Skilletegn</string>
+    <string name="csv_viewer_delimiter_auto">Auto</string>
+    <string name="csv_viewer_delimiter_comma">Komma</string>
+    <string name="csv_viewer_delimiter_semicolon">Semikolon</string>
+    <string name="csv_viewer_delimiter_tab">Tabulator</string>
+    <string name="csv_viewer_delimiter_pipe">Loddrett strek</string>
+    <string name="csv_viewer_delimiter_auto_comma">Auto: komma</string>
+    <string name="csv_viewer_delimiter_auto_semicolon">Auto: semikolon</string>
+    <string name="csv_viewer_delimiter_auto_tab">Auto: tabulator</string>
+    <string name="csv_viewer_delimiter_auto_pipe">Auto: loddrett strek</string>
+    <string name="csv_viewer_delimiter_auto_other">Auto: %1$s</string>
+    <string name="csv_viewer_header">Overskriftsrad</string>
+    <string name="csv_viewer_export_as">Eksporter som</string>
+    <string name="csv_viewer_infer_types">Gjenkjenn tall, boolske verdier og null</string>
+    <string name="csv_viewer_table_name">Tabellnavn</string>
+    <string name="csv_viewer_empty_as_null">Tomme celler blir NULL</string>
+    <string name="csv_viewer_save_file">Lagre %1$s-fil</string>
+    <string name="csv_viewer_export_failed">Kunne ikke lage %1$s-eksporten.</string>
+    <plurals name="csv_viewer_data_rows">
+        <item quantity="one">%1$,d datarad</item>
+        <item quantity="other">%1$,d datarader</item>
+    </plurals>
+    <plurals name="csv_viewer_columns">
+        <item quantity="one">%1$,d kolonne</item>
+        <item quantity="other">%1$,d kolonner</item>
+    </plurals>
+    <string name="csv_viewer_size">%1$s, %2$s.</string>
+    <string name="csv_viewer_size_json">%1$s, %2$s, lest som JSON.</string>
+    <string name="csv_viewer_size_first_rows">%1$s, %2$s, viser de %3$,d første radene.</string>
+    <string name="csv_viewer_size_first_rows_json">%1$s, %2$s, viser de %3$,d første radene, lest som JSON.</string>
+    <string name="csv_viewer_size_first_columns">%1$s, %2$s, viser de %3$d første kolonnene.</string>
+    <string name="csv_viewer_size_first_columns_json">%1$s, %2$s, viser de %3$d første kolonnene, lest som JSON.</string>
+    <string name="csv_viewer_size_first_both">%1$s, %2$s, viser de %3$,d første radene og de %4$d første kolonnene.</string>
+    <string name="csv_viewer_size_first_both_json">%1$s, %2$s, viser de %3$,d første radene og de %4$d første kolonnene, lest som JSON.</string>
+    <string name="csv_viewer_tap_hint">Trykk på en celle for å se hele innholdet.</string>
+    <string name="csv_viewer_empty">Skriv inn CSV eller en JSON-array med objekter for å se dataene som tabell.</string>
+    <string name="csv_viewer_column">Kolonne %1$d</string>
+    <string name="csv_viewer_open_cell">Vis hele cellen</string>
+    <string name="csv_viewer_cell_empty">(tom)</string>
+    <string name="csv_viewer_notice_unclosed_quote">Anførselstegnet på linje %1$d blir aldri lukket, så alt etter det er én celle.</string>
+    <string name="csv_viewer_error_json">Kunne ikke lese inndataene som JSON. %1$s Bruk en array med objekter, eller CSV-tekst.</string>
+    <string name="csv_viewer_error_too_many_cells">Disse JSON-dataene krever en tabell med %1$s og %2$s, og det er for stort. Kanskje bruker hvert objekt forskjellige nøkler.</string>
+    <plurals name="csv_viewer_needed_rows">
+        <item quantity="one">%1$,d rad</item>
+        <item quantity="other">%1$,d rader</item>
+    </plurals>
+    <plurals name="csv_viewer_needed_columns">
+        <item quantity="one">%1$,d kolonne</item>
+        <item quantity="other">%1$,d kolonner</item>
+    </plurals>
+</resources>

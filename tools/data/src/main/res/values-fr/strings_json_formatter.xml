@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_formatter_title">Formateur JSON</string>
+    <string name="json_formatter_description">Formater, valider et échapper du JSON</string>
+    <string name="json_formatter_keywords">json, formater, formatage, minifier, valider, échapper, stringify, arbre, trier, format, minify, indenter</string>
+    <string name="json_formatter_mode_format">Formater</string>
+    <string name="json_formatter_mode_escape">Échapper</string>
+    <string name="json_formatter_mode_unescape">Déséchapper</string>
+    <string name="json_formatter_text_input">Texte en entrée</string>
+    <string name="json_formatter_lenient">Tolérant</string>
+    <string name="json_formatter_tree_view">Vue en arbre</string>
+    <string name="json_formatter_error_string">Ce n\'est pas une chaîne JSON valide. %1$s</string>
+    <string name="json_formatter_error_try_lenient">%1$s Corrigez l\'erreur à cet endroit ou activez « Tolérant » pour accepter les commentaires, les guillemets simples, les clés sans guillemets et les virgules finales.</string>
+</resources>

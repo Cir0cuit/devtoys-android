@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hash_title">雜湊 / 總和檢查碼</string>
+    <string name="hash_description">計算文字或檔案的 MD5、SHA 和 CRC 雜湊值</string>
+    <string name="hash_keywords">hash, md5, sha, checksum, 雜湊值, 哈希, 校驗碼, 檢查碼, 檔案, 驗證, crc32, sha256sum</string>
+    <string name="hash_mode_text">文字</string>
+    <string name="hash_mode_files">檔案</string>
+    <string name="hash_text_label">文字</string>
+    <string name="hash_input_encoding">輸入</string>
+    <string name="hash_output_format">輸出</string>
+    <string name="hash_choose_files">選擇檔案</string>
+    <plurals name="hash_file_count">
+        <item quantity="other">%1$d 個檔案</item>
+    </plurals>
+    <string name="hash_files_read_failed">無法讀取檔案。請重新選擇。</string>
+    <string name="hash_compare_label">與總和檢查碼比較（選填）</string>
+    <string name="hash_compare_paste">貼上總和檢查碼</string>
+    <string name="hash_compare_match">與 %1$s 相符</string>
+    <string name="hash_compare_no_match">不相符。請確認總和檢查碼完整，且已選取對應的演算法。</string>
+    <string name="hash_verify_open">使用總和檢查碼檔案驗證</string>
+    <string name="hash_verify_against">正在依「%1$s」驗證</string>
+    <string name="hash_verify_stop">停止驗證</string>
+    <string name="hash_verify_no_lines">在「%1$s」中找不到總和檢查碼。請使用 sha256sum 或 BSD 格式。</string>
+    <string name="hash_status_ok">相符</string>
+    <string name="hash_status_failed">不符</string>
+    <string name="hash_status_pending">檢查中</string>
+    <string name="hash_status_missing">缺少</string>
+    <plurals name="hash_verify_rest_pending">
+        <item quantity="other">正在檢查清單中的 %1$,d 個檔案</item>
+    </plurals>
+    <plurals name="hash_verify_rest_missing">
+        <item quantity="other">清單中有 %1$,d 個檔案未選擇</item>
+    </plurals>
+    <string name="hash_copy_all">全部複製</string>
+</resources>

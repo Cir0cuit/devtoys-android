@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gzip_description">Pakkaa ja pura GZip, Zlib ja Deflate</string>
+    <string name="gzip_keywords">gzip, zlib, deflate, inflate, pakkaa, pura, pakkaus, compress, decompress, gz</string>
+    <string name="gzip_mode_compress">Pakkaa</string>
+    <string name="gzip_mode_decompress">Pura</string>
+    <string name="gzip_encoding_hex">Heksa</string>
+    <string name="gzip_input_compress">Pakattava teksti</string>
+    <string name="gzip_input_decompress">Purettava Base64 tai heksa</string>
+    <string name="gzip_close_file">Sulje tiedosto</string>
+    <string name="gzip_summary">%1$s · %2$s → %3$s</string>
+    <string name="gzip_summary_ratio">%1$s · %2$s → %3$s (%4$d %%)</string>
+    <string name="gzip_output_decompressed">Purettu</string>
+    <string name="gzip_output_hex">Pakattu (heksa)</string>
+    <string name="gzip_output_base64">Pakattu (Base64)</string>
+    <string name="gzip_too_large_to_show">Liian suuri näytettäväksi tässä. Tallenna se sen sijaan tiedostona.</string>
+    <string name="gzip_error_invalid">Tämä ei ole kelvollista %1$s-dataa, tai se on vajaa. Tarkista, että koko syöte kopioitiin.</string>
+    <string name="gzip_error_output_too_large">Purettu data on suurempi kuin %1$s.</string>
+    <string name="gzip_error_file_too_large">Tämä tiedosto on suurempi kuin %1$s.</string>
+    <string name="gzip_error_file_open">Tiedostoa ei voitu avata.</string>
+</resources>

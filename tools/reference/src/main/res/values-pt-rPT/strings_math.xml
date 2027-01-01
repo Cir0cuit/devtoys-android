@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="math_title">Calculadora de expressões</string>
+    <string name="math_description">Calcular com hexadecimal, binário e operações bit a bit</string>
+    <string name="math_keywords">matemática, cálculo, expressão, programador, hex, binário, bitwise, avaliar</string>
+    <string name="math_expression">Expressão</string>
+    <string name="math_help">Operadores: %1$s (potência), %2$s. Funções: %3$s.</string>
+    <string name="math_decimal">Decimal</string>
+    <string name="math_hex">Hex</string>
+    <string name="math_binary">Binário</string>
+    <string name="math_octal">Octal</string>
+    <string name="math_hex_64">Hex (64 bits)</string>
+    <string name="math_binary_64">Binário (64 bits)</string>
+    <string name="math_octal_64">Octal (64 bits)</string>
+    <string name="math_error_too_long">A expressão é demasiado longa. O limite é de %1$d caracteres.</string>
+    <string name="math_error_too_large">A expressão é demasiado grande para ser calculada. Use números mais pequenos.</string>
+    <string name="math_error_no_certain_digit">Devido ao arredondamento, nenhum dígito deste resultado é fiável. Use números mais pequenos ou inteiros.</string>
+    <string name="math_error_number_range">Um dos números é demasiado grande ou demasiado pequeno. O limite é %1$s.</string>
+    <string name="math_error_divisor_near_zero">Após o arredondamento, o divisor não se distingue de zero. Use um valor maior.</string>
+    <string name="math_error_division_by_zero">Divisão por zero. Use um divisor diferente de zero.</string>
+    <string name="math_error_ends_early">A expressão termina demasiado cedo. Acrescente o número ou o parêntese de fecho em falta.</string>
+    <string name="math_error_unexpected">«%1$s» inesperado na posição %2$d. Verifique se falta um operador ou um parêntese.</string>
+    <string name="math_error_unclosed">Há um «(» que não é fechado. Acrescente o «)» em falta.</string>
+    <string name="math_error_unclosed_call">A chamada %1$s( não é fechada. Acrescente o «)» em falta.</string>
+    <string name="math_error_unknown_name">Nome desconhecido: «%1$s». Use pi, e ou uma função como sqrt(2).</string>
+    <string name="math_error_unknown_function">Função desconhecida: «%1$s». Experimente sqrt, ln, log, log2, sin, abs, round, min ou max.</string>
+    <string name="math_error_invalid_radix">«%1$s» não é um número válido na base %2$d.</string>
+    <string name="math_error_invalid_number">«%1$s» não é um número válido.</string>
+    <string name="math_error_undefined">%1$s(%2$s) não está definido. Verifique o intervalo do argumento.</string>
+    <string name="math_error_power">%1$s ^ %2$s não está definido ou é demasiado grande.</string>
+    <plurals name="math_error_arguments">
+        <item quantity="one">%1$s recebe %2$d argumento, não %3$d.</item>
+        <item quantity="many">%1$s recebe %2$d de argumentos, não %3$d.</item>
+        <item quantity="other">%1$s recebe %2$d argumentos, não %3$d.</item>
+    </plurals>
+    <string name="math_operation_shift">deslocamento</string>
+    <string name="math_error_shift_amount">Não são suportados deslocamentos superiores a 4096.</string>
+    <string name="math_error_operand_size">«%1$s» suporta números até cerca de 4000 bits. Use operandos mais pequenos.</string>
+    <string name="math_error_not_whole">«%1$s» requer números inteiros, mas recebeu %2$s. Coloque o valor dentro de round().</string>
+    <string name="math_error_needs_more_digits">«%1$s» requer mais dígitos do que os que são fiáveis aqui. Use números mais pequenos ou inteiros.</string>
+    <plurals name="math_error_uncertain_digits">
+        <item quantity="one">«%1$s» requer todos os dígitos, mas só %2$d dígito de %3$s é fiável. Use números mais pequenos ou inteiros.</item>
+        <item quantity="many">«%1$s» requer todos os dígitos, mas só %2$d de dígitos de %3$s são fiáveis. Use números mais pequenos ou inteiros.</item>
+        <item quantity="other">«%1$s» requer todos os dígitos, mas só %2$d dígitos de %3$s são fiáveis. Use números mais pequenos ou inteiros.</item>
+    </plurals>
+</resources>

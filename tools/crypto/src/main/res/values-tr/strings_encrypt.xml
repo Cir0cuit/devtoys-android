@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encrypt_title">Metin şifreleme</string>
+    <string name="encrypt_description">AES ile metin şifreleyin ve şifresini çözün</string>
+    <string name="encrypt_keywords">aes, gcm, cbc, şifrele, şifre çöz, şifreyi çöz, kripto, encrypt, decrypt, openssl, pbkdf2, parola</string>
+    <string name="encrypt_encrypt">Şifrele</string>
+    <string name="encrypt_decrypt">Şifreyi çöz</string>
+    <string name="encrypt_plain_text">Düz metin</string>
+    <string name="encrypt_input_encrypted">Şifrelenmiş metin (Base64)</string>
+    <string name="encrypt_output_encrypted">Şifrelenmiş (Base64)</string>
+    <string name="encrypt_password">Parola</string>
+    <string name="encrypt_raw_key">Ham anahtar</string>
+    <string name="encrypt_key">Anahtar (hex veya Base64)</string>
+    <string name="encrypt_key_note">AES-128, 192 veya 256 anahtarı: 16, 24 veya 32 bayt</string>
+    <string name="encrypt_iterations">PBKDF2 yineleme sayısı</string>
+    <string name="encrypt_iterations_invalid">Yineleme sayısı için 1000 ile 10000000 arasında bir değer girin.</string>
+    <string name="encrypt_format_gcm">PBKDF2-HMAC-SHA256 ile türetilen AES-256 anahtarı. Çıktı: tuz, IV, şifreli metin ve doğrulama etiketi.</string>
+    <string name="encrypt_format_openssl">OpenSSL biçimi: %1$s</string>
+    <string name="encrypt_not_utf8">Sonuç geçerli bir UTF-8 metni değil.</string>
+    <string name="encrypt_not_utf8_password">Parola veya yineleme sayısı yanlış olabilir.</string>
+    <string name="encrypt_not_utf8_key">Anahtar yanlış olabilir.</string>
+    <string name="encrypt_error_no_password">Bir parola girin.</string>
+    <string name="encrypt_error_key">Anahtar 16, 24 veya 32 bayt olmalıdır: 32, 48 veya 64 hex rakamı ya da Base64.</string>
+    <string name="encrypt_error_base64">Girdi geçerli bir Base64 metni değil. Şifrelenmiş metnin tamamını yapıştırın.</string>
+    <string name="encrypt_error_short_iv">Girdi, IV ve şifreli metin içeremeyecek kadar kısa.</string>
+    <string name="encrypt_error_short_salt">Girdi; tuz, IV ve doğrulama etiketi içeremeyecek kadar kısa.</string>
+    <string name="encrypt_error_no_header">Girdide OpenSSL Salted__ başlığı yok. AES-GCM veya ham anahtar ile mi şifrelendi?</string>
+    <string name="encrypt_error_auth_password">Doğrulama başarısız: parola veya yineleme sayısı yanlış ya da veri değiştirilmiş.</string>
+    <string name="encrypt_error_auth_key">Doğrulama başarısız: anahtar yanlış ya da veri değiştirilmiş.</string>
+    <string name="encrypt_error_padding_password">Şifre çözülemedi: parola veya yineleme sayısı yanlış ya da veri bozuk.</string>
+    <string name="encrypt_error_padding_key">Şifre çözülemedi: anahtar yanlış ya da veri bozuk.</string>
+    <string name="encrypt_error_invalid">Geçersiz girdi.</string>
+    <string name="encrypt_error_cipher">Şifreleme algoritması hata verdi (%1$s). Anahtarı ve girdiyi kontrol edin.</string>
+    <string name="encrypt_error_unknown">Bir sorun oluştu. Girdiyi kontrol edin.</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_formatter_title">XML फ़ॉर्मैटर</string>
+    <string name="xml_formatter_description">XML फ़ॉर्मैट और मिनिफ़ाई करें, XPath क्वेरी चलाएं</string>
+    <string name="xml_formatter_keywords">xml, format, minify, xpath, फ़ॉर्मैट, मिनिफ़ाई, क्वेरी</string>
+    <string name="xml_formatter_input">XML इनपुट</string>
+    <string name="xml_formatter_xpath">XPath क्वेरी (वैकल्पिक)</string>
+    <string name="xml_formatter_xpath_hint">डिफ़ॉल्ट नेमस्पेस के लिए d: लगाएं</string>
+    <string name="xml_formatter_formatted">फ़ॉर्मैट किया गया XML</string>
+    <string name="xml_formatter_minified">मिनिफ़ाई किया गया XML</string>
+    <string name="xml_formatter_xpath_result">नतीजा</string>
+    <string name="xml_formatter_no_matches">कोई मैच नहीं</string>
+    <plurals name="xml_formatter_matches">
+        <item quantity="one">%1$d मैच</item>
+        <item quantity="other">%1$d मैच</item>
+    </plurals>
+    <plurals name="xml_formatter_matches_limited">
+        <item quantity="one">%1$d मैच, पहले %2$d दिखाए गए हैं</item>
+        <item quantity="other">%1$d मैच, पहले %2$d दिखाए गए हैं</item>
+    </plurals>
+    <string name="xml_formatter_error_dtd">DTD के इंटरनल सबसेट समर्थित नहीं हैं</string>
+    <string name="xml_formatter_error_end_tag">%1$s होना चाहिए, लेकिन %2$s मिला</string>
+    <string name="xml_formatter_error_query">क्वेरी नहीं चलाई जा सकी। %1$s</string>
+    <string name="xml_formatter_error_xpath">अमान्य XPath एक्सप्रेशन। सिंटैक्स जांचें, उदाहरण: %1$s।</string>
+    <string name="xml_formatter_error_xpath_reason">अमान्य XPath एक्सप्रेशन। %1$s। सिंटैक्स जांचें, उदाहरण: %2$s।</string>
+</resources>

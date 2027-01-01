@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="image_base64_title">Imatge ↔ Base64</string>
+    <string name="image_base64_description">Converteix imatges en Base64 i a l\'inrevés</string>
+    <string name="image_base64_keywords">imatge, base64, codificar, descodificar, foto, data uri</string>
+    <string name="image_base64_mode_encode">A Base64</string>
+    <string name="image_base64_mode_decode">A imatge</string>
+    <string name="image_base64_pick_image">Tria una imatge</string>
+    <string name="image_base64_take_photo">Fes una foto</string>
+    <string name="image_base64_no_camera">No hi ha cap aplicació de càmera disponible</string>
+    <string name="image_base64_add_prefix">Afegeix el prefix de data URI</string>
+    <string name="image_base64_selected_image">Imatge seleccionada</string>
+    <string name="image_base64_save_txt">Desa com a .txt</string>
+    <string name="image_base64_copy_all">Copia-ho tot</string>
+    <string name="image_base64_copy_all_unavailable">Copia-ho tot, no disponible: massa llarg per al porta-retalls</string>
+    <string name="image_base64_clipboard_too_long">Massa llarg per al porta-retalls d\'Android. Desa-ho com a fitxer de text.</string>
+    <string name="image_base64_shortened">Es mostren els primers %1$d de %2$,d caràcters.</string>
+    <string name="image_base64_warning_not_image">Aquest fitxer no s\'ha pogut llegir com a imatge; la sortida en codifica els bytes tal com són.</string>
+    <string name="image_base64_error_too_large">Aquesta imatge és massa gran per carregar-la. Prova\'n una de més petita.</string>
+    <string name="image_base64_error_open">No s\'ha pogut carregar la imatge: no s\'ha pogut obrir el fitxer. Prova un altre fitxer.</string>
+    <string name="image_base64_error_load_reason">No s\'ha pogut carregar la imatge: %1$s. Prova un altre fitxer.</string>
+    <string name="image_base64_error_load">No s\'ha pogut carregar la imatge. Prova un altre fitxer.</string>
+    <string name="image_base64_load_txt">Carrega un .txt</string>
+    <string name="image_base64_save_png">Desa el PNG</string>
+    <string name="image_base64_decode_input">Base64 o data URI</string>
+    <string name="image_base64_preview">Previsualització · %1$d × %2$d</string>
+    <string name="image_base64_decoded_image">Imatge descodificada</string>
+    <string name="image_base64_share_chooser">Comparteix la imatge</string>
+    <string name="image_base64_error_share">No s\'ha pogut compartir la imatge</string>
+    <string name="image_base64_error_not_image">Aquest Base64 no és una imatge que aquest dispositiu pugui llegir. Comprova que sigui complet.</string>
+    <string name="image_base64_error_invalid">No s\'ha pogut descodificar aquest Base64. Comprova que sigui complet.</string>
+    <string name="image_base64_error_too_large_device">Aquesta imatge és massa gran per a aquest dispositiu. Prova\'n una de més petita.</string>
+    <string name="image_base64_error_clipboard_empty">El porta-retalls no té text. Primer copia el Base64.</string>
+    <string name="image_base64_error_clipboard">No s\'ha pogut llegir el porta-retalls. Prova de carregar un fitxer .txt.</string>
+    <string name="image_base64_error_text_file_reason">No s\'ha pogut llegir el fitxer de text: %1$s</string>
+    <string name="image_base64_error_text_file">No s\'ha pogut llegir el fitxer de text.</string>
+</resources>

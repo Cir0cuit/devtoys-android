@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_save_as">另存为</string>
+    <string name="json_use_result">将结果用作输入</string>
+    <string name="json_indentation">缩进</string>
+    <string name="json_indent_tab">制表符</string>
+    <string name="json_sort_keys">对键排序</string>
+    <string name="json_tree_copy_value">复制值</string>
+    <string name="json_tree_copy_path">复制路径</string>
+    <string name="json_tree_collapse">收起</string>
+    <string name="json_tree_expand">展开</string>
+    <string name="json_tree_show_more">再显示 %1$d 项</string>
+    <string name="json_tree_hint">点按可展开或复制值，长按可复制路径。</string>
+    <string name="json_error_position">第 %1$d 行，第 %2$d 列：%3$s。</string>
+    <string name="json_reason_malformed">JSON 格式错误</string>
+    <string name="json_reason_invalid">JSON 无效</string>
+    <string name="json_reason_trailing">JSON 值之后有意外的内容</string>
+    <string name="json_reason_end_of_input">输入意外结束</string>
+    <string name="json_reason_expected_name">应为键名</string>
+    <string name="json_reason_expected_colon">应为 \':\'</string>
+    <string name="json_reason_expected_value">应为值</string>
+    <string name="json_reason_unexpected_value">意外的值</string>
+    <string name="json_reason_unterminated_array">数组未闭合</string>
+    <string name="json_reason_unterminated_object">对象未闭合</string>
+    <string name="json_reason_unterminated_string">字符串未闭合</string>
+    <string name="json_reason_unterminated_comment">注释未闭合</string>
+    <string name="json_reason_unterminated_escape">转义序列不完整</string>
+    <string name="json_reason_invalid_escape">转义序列无效</string>
+    <string name="json_reason_bad_unicode_escape">Unicode 转义 %1$s 格式错误</string>
+    <string name="json_reason_escaped_apostrophe">严格模式下不能转义字符 \"\'\"</string>
+    <string name="json_reason_escaped_newline">严格模式下不能转义换行符</string>
+    <string name="json_reason_control_characters">严格模式下不允许使用未转义的控制字符 (\\u0000-\\u001F)</string>
+    <string name="json_reason_invalid_yaml">YAML 无效</string>
+    <string name="json_error_invalid">JSON 无效。</string>
+    <string name="json_error_invalid_yaml">YAML 无效</string>
+    <string name="json_error_yaml_too_large">锚点展开后，文档过大。</string>
+    <string name="json_notice_duplicate_key">第 %2$d 行的键“%1$s”重复。仅保留最后一个值。</string>
+    <string name="json_notice_foreign_numbers">0xFF、.5 或 NaN 等不带引号且不是 JSON 数字的值已转为字符串。</string>
+</resources>

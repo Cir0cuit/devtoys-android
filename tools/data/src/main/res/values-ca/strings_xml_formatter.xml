@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_formatter_title">Formatador d\'XML</string>
+    <string name="xml_formatter_description">Formata, minifica i consulta XML amb XPath</string>
+    <string name="xml_formatter_keywords">xml, formatar, minificar, xpath, consulta, sagnat</string>
+    <string name="xml_formatter_input">XML d\'entrada</string>
+    <string name="xml_formatter_xpath">Consulta XPath (opcional)</string>
+    <string name="xml_formatter_xpath_hint">Usa d: per a l\'espai de noms predeterminat</string>
+    <string name="xml_formatter_formatted">XML formatat</string>
+    <string name="xml_formatter_minified">XML minificat</string>
+    <string name="xml_formatter_xpath_result">Resultat</string>
+    <string name="xml_formatter_no_matches">Cap coincidència</string>
+    <plurals name="xml_formatter_matches">
+        <item quantity="one">%1$d coincidència</item>
+        <item quantity="many">%1$d de coincidències</item>
+        <item quantity="other">%1$d coincidències</item>
+    </plurals>
+    <plurals name="xml_formatter_matches_limited">
+        <item quantity="one">%1$d coincidència, es mostren les primeres %2$d</item>
+        <item quantity="many">%1$d de coincidències, es mostren les primeres %2$d</item>
+        <item quantity="other">%1$d coincidències, es mostren les primeres %2$d</item>
+    </plurals>
+    <string name="xml_formatter_error_dtd">No s\'admeten els subconjunts interns de DTD</string>
+    <string name="xml_formatter_error_end_tag">s\'esperava %1$s però s\'ha trobat %2$s</string>
+    <string name="xml_formatter_error_query">No s\'ha pogut executar la consulta. %1$s</string>
+    <string name="xml_formatter_error_xpath">L\'expressió XPath no és vàlida. Comprova\'n la sintaxi, per exemple %1$s.</string>
+    <string name="xml_formatter_error_xpath_reason">L\'expressió XPath no és vàlida. %1$s. Comprova\'n la sintaxi, per exemple %2$s.</string>
+</resources>

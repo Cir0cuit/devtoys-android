@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_shared_text">Tekst</string>
+    <string name="text_shared_regex">Regex</string>
+    <string name="text_shared_ignore_case">Hoofdletterongevoelig</string>
+    <string name="text_shared_use_result">Resultaat als invoer gebruiken</string>
+    <string name="text_shared_regex_slow">Het zoeken duurde langer dan 2 s. Gebruik een specifieker patroon of een kortere tekst.</string>
+    <string name="text_shared_regex_too_deep">Het patroon heeft te veel geheugen nodig voor deze tekst. Vereenvoudig herhaalde groepen of kort de tekst in.</string>
+    <string name="text_shared_regex_stuck">Eerdere patronen worden nog uitgevoerd. Sluit de app volledig af en open deze opnieuw om regex te gebruiken.</string>
+</resources>

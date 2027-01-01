@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chmod_title">Calculateur chmod</string>
+    <string name="chmod_description">Convertir des permissions de fichiers en valeurs chmod</string>
+    <string name="chmod_keywords">chmod, permissions, droits, fichier, linux, octal, umask, setuid, sticky</string>
+    <string name="chmod_tab_permissions">Permissions</string>
+    <string name="chmod_input">Octal, symbolique ou expression</string>
+    <string name="chmod_error_input">Saisissez une valeur octale comme 755 ou 4755, une valeur symbolique comme rwxr-xr-x ou -rw-r--r--, ou une expression comme u+x,go-w.</string>
+    <string name="chmod_applied_to">Appliqué à %1$s (%2$s)</string>
+    <string name="chmod_read">Lecture</string>
+    <string name="chmod_write">Écriture</string>
+    <string name="chmod_execute">Exécution</string>
+    <string name="chmod_owner">Propriétaire</string>
+    <string name="chmod_group">Groupe</string>
+    <string name="chmod_public">Autres</string>
+    <string name="chmod_checkbox">%1$s, %2$s</string>
+    <string name="chmod_checkbox_read">lecture</string>
+    <string name="chmod_checkbox_write">écriture</string>
+    <string name="chmod_checkbox_execute">exécution</string>
+    <string name="chmod_sticky">sticky</string>
+    <string name="chmod_result_octal">Octal</string>
+    <string name="chmod_result_symbolic">Symbolique</string>
+    <string name="chmod_result_file_type">Type de fichier</string>
+    <string name="chmod_result_command">Commande</string>
+    <string name="chmod_type_regular">Fichier ordinaire</string>
+    <string name="chmod_type_directory">Répertoire</string>
+    <string name="chmod_type_symlink">Lien symbolique</string>
+    <string name="chmod_type_character_device">Périphérique caractère</string>
+    <string name="chmod_type_block_device">Périphérique bloc</string>
+    <string name="chmod_type_pipe">Tube nommé</string>
+    <string name="chmod_type_socket">Socket</string>
+    <string name="chmod_umask_error">Saisissez l\'umask en chiffres octaux, par exemple 022 ou 077.</string>
+    <string name="chmod_umask_new_files">Nouveaux fichiers</string>
+    <string name="chmod_umask_new_directories">Nouveaux répertoires</string>
+    <string name="chmod_umask_desired">Mode souhaité, p. ex. 644 ou rwxr-x---</string>
+    <string name="chmod_umask_desired_error">Saisissez le mode souhaité en octal, par exemple 644, ou sous forme symbolique, par exemple rw-r--r--.</string>
+    <string name="chmod_umask_for_files">umask pour les fichiers</string>
+    <string name="chmod_umask_for_directories">umask pour les répertoires</string>
+    <string name="chmod_umask_no_execute">Aucun : les nouveaux fichiers ne reçoivent jamais les bits d\'exécution</string>
+</resources>

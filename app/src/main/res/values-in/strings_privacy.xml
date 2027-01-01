@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_title">KEBIJAKAN PRIVASI DEVTOYS</string>
+    <string name="privacy_updated">Terakhir Diperbarui: Desember 2026</string>
+    <string name="privacy_intro">DevToys adalah aplikasi open source yang dikelola oleh Bartłomiej Aleksander Smolnik (Cir0cuit) (“saya”). Halaman ini memberi tahu Anda tentang kebijakan saya mengenai pengumpulan, penggunaan, dan pengungkapan data pribadi saat Anda menggunakan aplikasi ini (“Aplikasi”).</string>
+    <string name="privacy_zero_data_title">1. PRINSIP KETAT “TANPA DATA”</string>
+    <string name="privacy_zero_data">Aplikasi dibangun di atas komitmen mendasar terhadap privasi dan minimalisasi data. Saya tidak mengumpulkan, memproses, mencatat, atau mengirimkan data pribadi, analitik penggunaan, data telemetri, maupun laporan crash apa pun.</string>
+    <string name="privacy_local_title">2. HANYA PEMROSESAN LOKAL</string>
+    <string name="privacy_local">Semua operasi dan utilitas yang disediakan Aplikasi memproses data semata-mata dan secara eksklusif di perangkat lokal Anda. Data input, konfigurasi, dan output yang dihasilkan tidak pernah meninggalkan perangkat Anda dan tidak pernah dilewatkan melalui server saya atau infrastruktur pihak ketiga mana pun. Aplikasi dikecualikan dari pencadangan cloud Android. Jika Anda pindah ke perangkat baru dengan transfer langsung Android, setelan, favorit, dan daftar vendor yang diimpor akan disalin ke perangkat tersebut.</string>
+    <string name="privacy_no_sharing_title">3. TIDAK ADA PENGUMPULAN ATAU PEMBAGIAN DATA</string>
+    <string name="privacy_no_sharing">Karena Aplikasi tidak mengumpulkan data apa pun, sama sekali tidak ada pembagian, penjualan, atau distribusi data kepada pihak ketiga, pengiklan, atau penyedia analitik mana pun. Saya tidak melacak perilaku Anda dan tidak membuat profil berdasarkan penggunaan Aplikasi oleh Anda.</string>
+    <string name="privacy_permissions_title">4. IZIN PERANGKAT</string>
+    <string name="privacy_permissions">Aplikasi tidak meminta izin perangkat apa pun dan tidak memiliki akses jaringan. Mengambil foto, memilih gambar, serta membuka atau menyimpan file dilakukan melalui layar milik Android sendiri, dan Aplikasi hanya menerima item yang Anda pilih. Aplikasi membaca papan klip hanya saat Anda mengetuk tombol Tempel, dan menulis ke papan klip hanya saat Anda menyalin hasil. Jika Anda mengimpor daftar vendor MAC, daftar tersebut hanya disimpan di penyimpanan pribadi aplikasi dan tidak pernah meninggalkan perangkat Anda.</string>
+    <string name="privacy_shared_content_title">5. KONTEN YANG DIBAGIKAN DARI APLIKASI LAIN</string>
+    <string name="privacy_shared_content">Anda dapat mengirim teks, gambar, atau file ke Aplikasi melalui menu berbagi Android, atau membuka file dengan Aplikasi dari pengelola file. Konten yang dibagikan atau dibuka hanya diteruskan ke alat yang Anda pilih (atau satu-satunya alat yang menangani jenis file tersebut), diproses di perangkat Anda, dan disimpan tidak lebih lama daripada alat tersebut menyimpan inputnya. Teks panjang dapat tetap berada di cache pribadi Aplikasi selama sekitar satu hari. Konten tersebut tidak pernah disimpan di tempat lain atau dikirimkan. Aplikasi hanya menerima apa yang Anda bagikan atau buka secara eksplisit.</string>
+    <string name="privacy_children_title">6. PRIVASI ANAK</string>
+    <string name="privacy_children">Kebijakan tanpa data saya yang ketat berlaku untuk semua orang. Saya tidak mengumpulkan informasi identitas pribadi apa pun dari siapa pun, termasuk anak-anak di bawah usia 13 tahun.</string>
+    <string name="privacy_changes_title">7. PERUBAHAN PADA KEBIJAKAN PRIVASI INI</string>
+    <string name="privacy_changes">Perubahan pada Kebijakan Privasi ini dipublikasikan di Aplikasi dan di repositori sumber publik. Perubahan berlaku pada saat dipublikasikan.</string>
+    <string name="privacy_contact_title">8. KONTAK</string>
+    <string name="privacy_contact">Jika Anda memiliki pertanyaan tentang Kebijakan Privasi ini, silakan buka issue di:\n%1$s</string>
+    <string name="privacy_translation_note">Ini adalah terjemahan. Jika terdapat perbedaan dengan versi bahasa Inggris, versi bahasa Inggris yang berlaku.</string>
+</resources>

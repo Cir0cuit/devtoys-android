@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unicode_inspector_title">Unicode-tarkastelu</string>
+    <string name="unicode_inspector_description">Tarkastele koodipisteitä ja etsi piilomerkkejä</string>
+    <string name="unicode_inspector_keywords">unicode, ascii, taulukko, koodipiste, code point, näkymätön, zero width, bidi, homoglyfi, normalisointi, nfc, utf-8, merkki</string>
+    <string name="unicode_inspector_tab_inspect">Tarkastele</string>
+    <string name="unicode_inspector_tab_normalize">Normalisoi</string>
+    <string name="unicode_inspector_tab_ascii">ASCII-taulukko</string>
+    <plurals name="unicode_inspector_code_points">
+        <item quantity="one">%1$d koodipiste</item>
+        <item quantity="other">%1$d koodipistettä</item>
+    </plurals>
+    <plurals name="unicode_inspector_suspicious">
+        <item quantity="one">%1$d näkymätön tai tekstin suuntaa vaihtava merkki, korostettu alla.</item>
+        <item quantity="other">%1$d näkymätöntä tai tekstin suuntaa vaihtavaa merkkiä, korostettu alla.</item>
+    </plurals>
+    <string name="unicode_inspector_remove">Poista</string>
+    <string name="unicode_inspector_scripts">Kirjoitusjärjestelmät: %1$s</string>
+    <string name="unicode_inspector_mixed_scripts">Samassa sanassa on eri kirjoitusjärjestelmiä: %1$s. Samannäköiset kirjaimet voivat olla eri merkkejä.</string>
+    <string name="unicode_inspector_unassigned">Määrittämätön</string>
+    <string name="unicode_inspector_unknown_category">Tuntematon luokka</string>
+    <string name="unicode_inspector_no_block">Ei lohkoa</string>
+    <plurals name="unicode_inspector_form_same">
+        <item quantity="one">%1$s, %2$d koodipiste, sama kuin syöte</item>
+        <item quantity="other">%1$s, %2$d koodipistettä, sama kuin syöte</item>
+    </plurals>
+    <plurals name="unicode_inspector_form_differs">
+        <item quantity="one">%1$s, %2$d koodipiste, eroaa syötteestä</item>
+        <item quantity="other">%1$s, %2$d koodipistettä, eroaa syötteestä</item>
+    </plurals>
+    <string name="unicode_inspector_ascii_dec">Des</string>
+    <string name="unicode_inspector_ascii_hex">Hex</string>
+    <string name="unicode_inspector_ascii_oct">Okt</string>
+    <string name="unicode_inspector_ascii_binary">Binääri</string>
+    <string name="unicode_inspector_ascii_char">Merkki</string>
+</resources>

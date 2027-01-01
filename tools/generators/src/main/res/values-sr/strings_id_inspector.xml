@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idinspect_hint">Препознаје UUID, ULID, KSUID, ObjectId и Snowflake ID-ове.</string>
+    <string name="idinspect_error_empty">Налепите ID да бисте га анализирали.</string>
+    <string name="idinspect_error_unknown">ID није препознат.</string>
+    <string name="idinspect_error_unrecognized">ID није препознат. Налепите UUID (32 хекс цифре или Base64), ULID (26 знакова), KSUID (27 знакова), ObjectId (24 хекс цифре) или Snowflake (15–19 цифара).</string>
+    <string name="idinspect_error_snowflake_too_large">%1$s је превелик број за 64-битни Snowflake ID.</string>
+    <string name="idinspect_type">Тип</string>
+    <string name="idinspect_time_utc">Време (UTC)</string>
+    <string name="idinspect_time_local">Локално време</string>
+    <string name="idinspect_unix_ms">Unix време (ms)</string>
+    <string name="idinspect_version">Верзија</string>
+    <string name="idinspect_version_none">нема</string>
+    <string name="idinspect_variant">Варијанта</string>
+    <string name="idinspect_variant_ncs">NCS (застарело)</string>
+    <string name="idinspect_variant_microsoft">Microsoft (застарело)</string>
+    <string name="idinspect_variant_reserved">Резервисано</string>
+    <string name="idinspect_clock_sequence">Секвенца сата</string>
+    <string name="idinspect_node">Чвор</string>
+    <string name="idinspect_canonical">Канонски облик</string>
+    <string name="idinspect_braced_uppercase">Витичасте заграде, велика слова</string>
+    <string name="idinspect_as_ulid">Као ULID</string>
+    <string name="idinspect_as_uuid">Као UUID</string>
+    <string name="idinspect_random_process">Насумично / процес</string>
+    <string name="idinspect_counter">Бројач</string>
+    <string name="idinspect_randomness">Насумични део</string>
+    <string name="idinspect_payload">Корисни подаци</string>
+    <string name="idinspect_time_discord">Discord време (UTC)</string>
+    <string name="idinspect_time_twitter">Twitter / X време (UTC)</string>
+    <string name="idinspect_machine">ID машине</string>
+    <string name="idinspect_machine_value">%1$d (виших 5 битова: %2$d, нижих 5 битова: %3$d)</string>
+    <string name="idinspect_sequence">Редни број</string>
+</resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_tools">Nástroje</string>
+    <string name="tab_favorites">Obľúbené</string>
+    <string name="tab_settings">Nastavenia</string>
+    <string name="tools_search">Hľadať v %1$d nástrojoch</string>
+    <string name="tools_search_clear">Vymazať hľadanie</string>
+    <string name="tools_search_empty">Výrazu „%1$s“ nezodpovedá žiadny nástroj. Skúste kratšie slovo.</string>
+    <string name="tools_recent">Nedávne</string>
+    <string name="tools_favorite">Obľúbený nástroj</string>
+    <string name="favorites_empty">Zatiaľ žiadne obľúbené</string>
+    <string name="favorites_empty_note">Otvorte nástroj a klepnite na hviezdičku alebo ho pridržte v zozname.</string>
+    <string name="share_no_tool">Toto nedokáže otvoriť žiadny nástroj</string>
+    <string name="share_open_failed">Súbor sa nepodarilo otvoriť: %1$s</string>
+    <string name="share_open_image">Otvoriť obrázok pomocou</string>
+    <string name="share_open_text">Otvoriť text pomocou</string>
+    <string name="share_open_file">Otvoriť %1$s pomocou</string>
+    <string name="settings_language">Jazyk</string>
+    <string name="settings_language_system">Predvolený jazyk systému</string>
+    <string name="settings_appearance">Vzhľad</string>
+    <string name="settings_theme">Motív</string>
+    <string name="settings_theme_system">Systémový</string>
+    <string name="settings_theme_light">Svetlý</string>
+    <string name="settings_theme_dark">Tmavý</string>
+    <string name="settings_accent">Farba zvýraznenia</string>
+    <string name="settings_amoled">Čierna pre AMOLED</string>
+    <string name="settings_amoled_note">Čisto čierne pozadie v tmavom motíve</string>
+    <string name="settings_amoled_unavailable">Dostupné v tmavom motíve</string>
+    <string name="settings_display">Zobrazenie</string>
+    <string name="settings_hide_status_bar">Skryť stavový riadok</string>
+    <string name="settings_accessibility">Dostupnosť</string>
+    <string name="settings_high_contrast">Vysoký kontrast</string>
+    <string name="settings_high_contrast_note">Výraznejší kontrast textu a obrysov</string>
+    <string name="settings_about">Informácie</string>
+    <string name="settings_report">Nahlásiť chybu alebo navrhnúť funkciu</string>
+    <string name="settings_source">Zdrojový kód</string>
+    <string name="settings_libraries">Licencie open source</string>
+    <string name="settings_license">Licencia (Apache 2.0)</string>
+    <string name="settings_privacy">Pravidlá ochrany súkromia</string>
+    <string name="settings_version">Verzia %1$s</string>
+</resources>

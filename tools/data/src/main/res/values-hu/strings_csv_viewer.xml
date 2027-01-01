@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="csv_viewer_title">CSV-megjelenítő és -konverter</string>
+    <string name="csv_viewer_description">CSV vagy JSON táblázatként, átalakítással</string>
+    <string name="csv_viewer_keywords">csv, tsv, table, viewer, html, markdown, json, sql, táblázat, nézegető, megjelenítés, átalakítás</string>
+    <string name="csv_viewer_input">CSV-, TSV- vagy JSON-bemenet</string>
+    <string name="csv_viewer_delimiter">Elválasztó</string>
+    <string name="csv_viewer_delimiter_auto">Automatikus</string>
+    <string name="csv_viewer_delimiter_comma">Vessző</string>
+    <string name="csv_viewer_delimiter_semicolon">Pontosvessző</string>
+    <string name="csv_viewer_delimiter_tab">Tabulátor</string>
+    <string name="csv_viewer_delimiter_pipe">Függőleges vonal</string>
+    <string name="csv_viewer_delimiter_auto_comma">Auto: vessző</string>
+    <string name="csv_viewer_delimiter_auto_semicolon">Auto: pontosvessző</string>
+    <string name="csv_viewer_delimiter_auto_tab">Auto: tabulátor</string>
+    <string name="csv_viewer_delimiter_auto_pipe">Auto: függőleges vonal</string>
+    <string name="csv_viewer_delimiter_auto_other">Auto: %1$s</string>
+    <string name="csv_viewer_header">Fejléc</string>
+    <string name="csv_viewer_export_as">Exportálási formátum</string>
+    <string name="csv_viewer_infer_types">Számok, logikai értékek és null felismerése</string>
+    <string name="csv_viewer_table_name">Tábla neve</string>
+    <string name="csv_viewer_empty_as_null">Az üres cella NULL</string>
+    <string name="csv_viewer_save_file">%1$s fájl mentése</string>
+    <string name="csv_viewer_export_failed">Nem sikerült az exportálás %1$s formátumban.</string>
+    <plurals name="csv_viewer_data_rows">
+        <item quantity="one">%1$,d adatsor</item>
+        <item quantity="other">%1$,d adatsor</item>
+    </plurals>
+    <plurals name="csv_viewer_columns">
+        <item quantity="one">%1$,d oszlop</item>
+        <item quantity="other">%1$,d oszlop</item>
+    </plurals>
+    <string name="csv_viewer_size">%1$s, %2$s.</string>
+    <string name="csv_viewer_size_json">%1$s, %2$s, JSON-ként beolvasva.</string>
+    <string name="csv_viewer_size_first_rows">%1$s, %2$s, az első %3$,d sor látható.</string>
+    <string name="csv_viewer_size_first_rows_json">%1$s, %2$s, az első %3$,d sor látható, JSON-ként beolvasva.</string>
+    <string name="csv_viewer_size_first_columns">%1$s, %2$s, az első %3$d oszlop látható.</string>
+    <string name="csv_viewer_size_first_columns_json">%1$s, %2$s, az első %3$d oszlop látható, JSON-ként beolvasva.</string>
+    <string name="csv_viewer_size_first_both">%1$s, %2$s, az első %3$,d sor és %4$d oszlop látható.</string>
+    <string name="csv_viewer_size_first_both_json">%1$s, %2$s, az első %3$,d sor és %4$d oszlop látható, JSON-ként beolvasva.</string>
+    <string name="csv_viewer_tap_hint">Koppintson egy cellára a teljes tartalom megjelenítéséhez.</string>
+    <string name="csv_viewer_empty">Adjon meg CSV-t vagy objektumokból álló JSON-tömböt, hogy táblázatként jelenjen meg.</string>
+    <string name="csv_viewer_column">%1$d. oszlop</string>
+    <string name="csv_viewer_open_cell">A teljes cella megjelenítése</string>
+    <string name="csv_viewer_cell_empty">(üres)</string>
+    <string name="csv_viewer_notice_unclosed_quote">Lezáratlan idézőjel (kezdete: %1$d. sor), ezért minden, ami utána áll, egyetlen cella.</string>
+    <string name="csv_viewer_error_json">A bemenet nem olvasható be JSON-ként. %1$s Adjon meg objektumokból álló tömböt vagy CSV-szöveget.</string>
+    <string name="csv_viewer_error_too_many_cells">Ehhez a JSON-hoz túl nagy táblázat kellene: %1$s és %2$s. Lehet, hogy minden objektumában mások a kulcsok.</string>
+    <plurals name="csv_viewer_needed_rows">
+        <item quantity="one">%1$,d sor</item>
+        <item quantity="other">%1$,d sor</item>
+    </plurals>
+    <plurals name="csv_viewer_needed_columns">
+        <item quantity="one">%1$,d oszlop</item>
+        <item quantity="other">%1$,d oszlop</item>
+    </plurals>
+</resources>

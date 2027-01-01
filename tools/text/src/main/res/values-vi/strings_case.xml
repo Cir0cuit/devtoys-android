@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="case_title">Chuyển đổi chữ hoa/thường</string>
+    <string name="case_description">Chuyển văn bản sang chữ hoa, chữ thường, title, camel, snake hoặc kebab case</string>
+    <string name="case_keywords">case, upper, lower, camel, snake, kebab, title, slug, slugify, train, dot, viết hoa, in hoa, viết thường</string>
+    <string name="case_upper">Chữ hoa</string>
+    <string name="case_lower">Chữ thường</string>
+    <string name="case_title_case">Viết hoa mỗi từ</string>
+    <string name="case_sentence">Viết hoa đầu câu</string>
+    <string name="case_slug">Slug</string>
+    <string name="case_ascii_fold">Bỏ dấu (ASCII)</string>
+    <string name="case_swap">Đảo hoa/thường</string>
+    <string name="case_alternating">Xen kẽ hoa/thường</string>
+    <string name="case_detected">Đã nhận dạng: %1$s</string>
+    <string name="case_share_named">Chia sẻ “%1$s”</string>
+    <string name="case_device_locale">Dùng locale của thiết bị cho các kiểu viết hoa/thường của văn bản</string>
+    <string name="case_hint">Nhấn vào một dòng để sao chép, nhấn giữ để chia sẻ.</string>
+</resources>

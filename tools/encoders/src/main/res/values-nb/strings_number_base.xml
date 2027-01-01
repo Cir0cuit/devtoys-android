@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="number_base_title">Tallsystemkonvertering</string>
+    <string name="number_base_description">Konverter tall mellom bin, okt, des og hex</string>
+    <string name="number_base_keywords">tallsystem, base, konvertere, binær, oktal, desimal, hex, heksadesimal, toerkomplement, two\'s complement, fortegn, endian, radix</string>
+    <string name="number_base_number">Tall</string>
+    <string name="number_base_input_base">Tallsystem for inndata</string>
+    <string name="number_base_tab_dec">Des</string>
+    <string name="number_base_tab_hex">Hex</string>
+    <string name="number_base_tab_bin">Bin</string>
+    <string name="number_base_tab_oct">Okt</string>
+    <string name="number_base_width">Bitbredde</string>
+    <string name="number_base_width_any">Valgfri</string>
+    <string name="number_base_width_bits">%1$d bit</string>
+    <string name="number_base_other_base">Annen base</string>
+    <string name="number_base_group_digits">Grupper sifre</string>
+    <string name="number_base_prefix">Prefiks</string>
+    <string name="number_base_decimal">Desimal</string>
+    <string name="number_base_unsigned">Uten fortegn</string>
+    <string name="number_base_signed">Med fortegn</string>
+    <string name="number_base_hexadecimal">Heksadesimal</string>
+    <string name="number_base_binary">Binær</string>
+    <string name="number_base_octal">Oktal</string>
+    <string name="number_base_base_n">Base %1$d</string>
+    <string name="number_base_bytes_big_endian">Byte, big-endian</string>
+    <string name="number_base_bytes_little_endian">Byte, little-endian</string>
+    <string name="number_base_error_decimal">Dette er ikke et gyldig desimalt tall. Bruk sifrene 0-9.</string>
+    <string name="number_base_error_hexadecimal">Dette er ikke et gyldig heksadesimalt tall. Bruk sifrene 0-9 og A-F.</string>
+    <string name="number_base_error_binary">Dette er ikke et gyldig binært tall. Bruk bare 0 og 1.</string>
+    <string name="number_base_error_octal">Dette er ikke et gyldig oktalt tall. Bruk sifrene 0-7.</string>
+    <plurals name="number_base_error_too_wide">
+        <item quantity="one">Dette tallet får ikke plass i %1$d bit. Velg en større bitbredde eller «Valgfri».</item>
+        <item quantity="other">Dette tallet får ikke plass i %1$d bit. Velg en større bitbredde eller «Valgfri».</item>
+    </plurals>
+</resources>

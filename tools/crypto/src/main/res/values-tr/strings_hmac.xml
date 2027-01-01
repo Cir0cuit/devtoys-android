@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hmac_title">HMAC hesaplayıcı</string>
+    <string name="hmac_description">Metni HMAC anahtarıyla imzalayın veya doğrulayın</string>
+    <string name="hmac_keywords">hash, imza, imzala, webhook, doğrula, gizli anahtar, signature</string>
+    <string name="hmac_message_label">Mesaj</string>
+    <string name="hmac_key_label">Gizli anahtar</string>
+    <string name="hmac_message_encoding">Mesaj</string>
+    <string name="hmac_key_encoding">Anahtar</string>
+    <string name="hmac_expected_label">Beklenen imza (isteğe bağlı)</string>
+    <string name="hmac_expected_paste">İmzayı yapıştır</string>
+    <string name="hmac_signature_valid">İmza geçerli</string>
+    <string name="hmac_signature_invalid">İmza geçersiz. Anahtarı, anahtarın kodlamasını ve algoritmayı kontrol edin.</string>
+    <string name="hmac_error_empty_key">Kodu çözülen anahtar boş. En az bir bayt girin.</string>
+    <string name="hmac_error_failed">%1$s hesaplanamadı. Başka bir algoritma seçin.</string>
+</resources>

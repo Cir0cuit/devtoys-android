@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="basic_auth_title">Basic Auth başlığı</string>
+    <string name="basic_auth_description">HTTP Basic auth başlığı oluşturun, kodunu çözün</string>
+    <string name="basic_auth_keywords">authorization, header, http, base64, kimlik bilgileri, kimlik doğrulama, kullanıcı adı, parola, curl</string>
+    <string name="basic_auth_input">Authorization başlığı veya token</string>
+    <string name="basic_auth_username">Kullanıcı adı</string>
+    <string name="basic_auth_password">Parola</string>
+    <string name="basic_auth_password_show">Parolayı göster</string>
+    <string name="basic_auth_password_hide">Parolayı gizle</string>
+    <string name="basic_auth_header">Başlık</string>
+    <string name="basic_auth_value">Değer</string>
+    <string name="basic_auth_error_user_colon">Kullanıcı adında iki nokta (:) bulunamaz. Kaldırın; iki nokta yalnızca parolada olabilir.</string>
+    <string name="basic_auth_error_not_base64">Geçerli bir Base64 değeri değil. Başlığı veya “Basic” sözcüğünden sonraki değeri yapıştırın.</string>
+    <string name="basic_auth_error_no_colon">Kodu çözülen metinde iki nokta yok, yani kullanıcı:parola biçiminde değil. Yapıştırdığınız metnin bir Basic auth değeri olduğunu kontrol edin.</string>
+</resources>

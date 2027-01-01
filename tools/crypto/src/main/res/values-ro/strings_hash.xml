@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hash_title">Hash / sumă de control</string>
+    <string name="hash_description">Calculează MD5, SHA și CRC pentru text sau fișiere</string>
+    <string name="hash_keywords">md5, sha, checksum, fișier, crc32, sha256sum, verificare, verify, integritate, amprentă, hashuri</string>
+    <string name="hash_mode_text">Text</string>
+    <string name="hash_mode_files">Fișiere</string>
+    <string name="hash_text_label">Text</string>
+    <string name="hash_input_encoding">Intrare</string>
+    <string name="hash_output_format">Ieșire</string>
+    <string name="hash_choose_files">Alege fișiere</string>
+    <plurals name="hash_file_count">
+        <item quantity="one">%1$d fișier</item>
+        <item quantity="few">%1$d fișiere</item>
+        <item quantity="other">%1$d de fișiere</item>
+    </plurals>
+    <string name="hash_files_read_failed">Fișierele nu au putut fi citite. Alege-le din nou.</string>
+    <string name="hash_compare_label">Compară cu o sumă de control (opțional)</string>
+    <string name="hash_compare_paste">Inserează suma de control</string>
+    <string name="hash_compare_match">Corespunde cu %1$s</string>
+    <string name="hash_compare_no_match">Nu corespunde. Verifică dacă suma de control este completă și dacă algoritmul ei este selectat.</string>
+    <string name="hash_verify_open">Verifică cu un fișier de sume de control</string>
+    <string name="hash_verify_against">Se verifică cu „%1$s”</string>
+    <string name="hash_verify_stop">Oprește verificarea</string>
+    <string name="hash_verify_no_lines">Nu s-au găsit linii cu sume de control în „%1$s”. Folosește formatul sha256sum sau BSD.</string>
+    <string name="hash_status_ok">OK</string>
+    <string name="hash_status_failed">Diferă</string>
+    <string name="hash_status_pending">Se verifică</string>
+    <string name="hash_status_missing">Lipsește</string>
+    <plurals name="hash_verify_rest_pending">
+        <item quantity="one">Se verifică %1$,d fișier din listă</item>
+        <item quantity="few">Se verifică %1$,d fișiere din listă</item>
+        <item quantity="other">Se verifică %1$,d de fișiere din listă</item>
+    </plurals>
+    <plurals name="hash_verify_rest_missing">
+        <item quantity="one">%1$,d fișier din listă nu a fost ales</item>
+        <item quantity="few">%1$,d fișiere din listă nu au fost alese</item>
+        <item quantity="other">%1$,d de fișiere din listă nu au fost alese</item>
+    </plurals>
+    <string name="hash_copy_all">Copiază tot</string>
+</resources>

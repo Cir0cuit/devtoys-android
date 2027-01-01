@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="x509_title">X.509-certifikatafkoder</string>
+    <string name="x509_description">Undersøg PEM-, DER- og PKCS#7-certifikater</string>
+    <string name="x509_keywords">x509, certificate, pem, der, crt, cer, p7b, ssl, tls, pin, certifikat, fingeraftryk, udsteder</string>
+    <string name="x509_input">PEM- eller Base64-certifikat</string>
+    <string name="x509_empty">Indsæt et certifikat, eller åbn en .pem-, .crt-, .cer- eller .p7b-fil for at se felterne.</string>
+    <string name="x509_error_input">Certifikatet kunne ikke læses. Indsæt en hel PEM-blok eller dens Base64-indhold.</string>
+    <string name="x509_error_file">Der kunne ikke læses et certifikat fra filen. Vælg en .pem-, .crt-, .cer- eller .p7b-fil.</string>
+    <plurals name="x509_unreadable">
+        <item quantity="one">%1$d certifikatblok kunne ikke læses og vises ikke.</item>
+        <item quantity="other">%1$d certifikatblokke kunne ikke læses og vises ikke.</item>
+    </plurals>
+    <string name="x509_certificate">Certifikat</string>
+    <string name="x509_certificate_of">Certifikat %1$d af %2$d</string>
+    <string name="x509_copy_fields">Kopiér alle felter</string>
+    <string name="x509_share_fields">Del felter</string>
+    <string name="x509_more_actions">Flere handlinger</string>
+    <string name="x509_copy_base64">Kopiér Base64-indhold</string>
+    <string name="x509_save_pem">Gem som PEM</string>
+    <string name="x509_save_der">Gem som DER (.crt)</string>
+    <string name="x509_show_more">Vis flere (%1$d tilbage)</string>
+    <string name="x509_field_subject">Emne</string>
+    <string name="x509_field_san">Alternative emnenavne</string>
+    <string name="x509_field_issuer">Udsteder</string>
+    <string name="x509_field_status">Status</string>
+    <string name="x509_field_valid_from">Gyldigt fra</string>
+    <string name="x509_field_valid_to">Gyldigt til</string>
+    <string name="x509_field_public_key">Offentlig nøgle</string>
+    <string name="x509_field_key_usage">Nøglebrug</string>
+    <string name="x509_field_extended_key_usage">Udvidet nøglebrug</string>
+    <string name="x509_field_basic_constraints">Grundlæggende begrænsninger</string>
+    <string name="x509_field_serial">Serienummer</string>
+    <string name="x509_field_signature_algorithm">Signaturalgoritme</string>
+    <string name="x509_field_version">Version</string>
+    <string name="x509_field_sha256">SHA-256-fingeraftryk</string>
+    <string name="x509_field_sha1">SHA-1-fingeraftryk</string>
+    <string name="x509_field_pin">Pin for offentlig nøgle (SHA-256)</string>
+    <string name="x509_field_subject_key_id">Emnets nøgle-ID</string>
+    <string name="x509_field_authority_key_id">Certifikatmyndighedens nøgle-ID</string>
+    <string name="x509_copied_field">%1$s: %2$s</string>
+    <string name="x509_status_expired">Udløbet</string>
+    <string name="x509_status_not_yet">Endnu ikke gyldigt</string>
+    <plurals name="x509_status_valid">
+        <item quantity="one">Gyldigt, udløber om %1$d dag</item>
+        <item quantity="other">Gyldigt, udløber om %1$d dage</item>
+    </plurals>
+    <plurals name="x509_key_bits">
+        <item quantity="one">%1$s %2$d bit</item>
+        <item quantity="other">%1$s %2$d bit</item>
+    </plurals>
+    <string name="x509_san_binary">(binært)</string>
+    <string name="x509_not_ca">Ikke en CA</string>
+    <string name="x509_ca_unlimited">CA, ingen grænse for stilængden</string>
+    <string name="x509_ca_path_length">CA, stilængde %1$d</string>
+</resources>

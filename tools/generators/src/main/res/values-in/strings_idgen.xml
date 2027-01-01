@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idgen_title">Generator ID &amp; token</string>
+    <string name="idgen_description">ULID, NanoID, Snowflake, KSUID, token</string>
+    <string name="idgen_keywords">ulid, nanoid, snowflake, ksuid, objectid, secret, api key, kunci api, inspect, inspeksi, decode, acak</string>
+    <string name="idgen_tab_inspect">Inspeksi</string>
+    <string name="idgen_field_id">ID</string>
+    <string name="idgen_type">Jenis</string>
+    <string name="idgen_kind_token">Token acak</string>
+    <string name="idgen_alphabet">Alfabet</string>
+    <string name="idgen_alphabet_url">URL-safe</string>
+    <string name="idgen_alphabet_alphanumeric">Alfanumerik</string>
+    <string name="idgen_hex">Hex</string>
+    <string name="idgen_alphabet_numbers">Angka</string>
+    <string name="idgen_alphabet_custom">Kustom</string>
+    <string name="idgen_custom_alphabet">Alfabet kustom</string>
+    <string name="idgen_error_alphabet">Alfabet kustom memerlukan minimal 2 karakter berbeda. Spasi dan emoji tidak dihitung.</string>
+    <string name="idgen_size">Panjang</string>
+    <string name="idgen_epoch">Epoch</string>
+    <string name="idgen_machine_id">ID mesin (0–1023)</string>
+    <string name="idgen_error_machine">ID mesin harus berupa bilangan bulat dari 0 sampai 1023.</string>
+    <string name="idgen_bytes">Byte</string>
+    <string name="idgen_encoding">Encoding</string>
+    <string name="idgen_prefix">Prefiks, mis. sk_live_</string>
+    <plurals name="idgen_entropy">
+        <item quantity="other">Entropi %1$d bit.</item>
+    </plurals>
+    <plurals name="idgen_collision">
+        <item quantity="other">Peluang tabrakan 1%% setelah sekitar %1$s ID.</item>
+    </plurals>
+    <string name="idgen_million">%1$.1f juta</string>
+    <string name="idgen_billion">%1$.1f miliar</string>
+    <string name="idgen_trillion">%1$.1f triliun</string>
+</resources>

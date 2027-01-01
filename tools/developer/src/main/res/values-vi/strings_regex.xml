@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="regex_title">Kiểm tra regex</string>
+    <string name="regex_description">Kiểm tra, thay thế và tách văn bản bằng regex</string>
+    <string name="regex_keywords">tester, replace, split, pattern, biểu thức chính quy, thay thế, tách, mẫu</string>
+    <string name="regex_pattern">Mẫu</string>
+    <string name="regex_engine_note">Dùng regex engine của Java. Lookbehind và possessive quantifier khác với JS và PCRE.</string>
+    <string name="regex_copy_as">Sao chép dạng</string>
+    <string name="regex_sample_text">Văn bản mẫu</string>
+    <string name="regex_replacement">Thay bằng ($1, ${name}, \\$)</string>
+    <string name="regex_flag_ignore_case">Bỏ qua hoa/thường</string>
+    <string name="regex_flag_multiline">Nhiều dòng</string>
+    <string name="regex_flag_dot_all">. khớp mọi ký tự</string>
+    <string name="regex_flag_comments">Chú thích</string>
+    <string name="regex_flag_literal">Nguyên văn</string>
+    <string name="regex_flag_unix_lines">Ngắt dòng Unix</string>
+    <string name="regex_mode_match">Khớp</string>
+    <string name="regex_mode_replace">Thay thế</string>
+    <string name="regex_mode_split">Tách</string>
+    <string name="regex_matches">Kết quả khớp</string>
+    <string name="regex_result">Kết quả</string>
+    <string name="regex_parts">Các phần</string>
+    <string name="regex_highlighted">Đã tô sáng</string>
+    <string name="regex_no_matches">Không có kết quả khớp</string>
+    <string name="regex_match_line">Kết quả khớp %1$d (%2$d-%3$d): %4$s</string>
+    <string name="regex_group_line">Nhóm %1$s (%2$d-%3$d): %4$s</string>
+    <string name="regex_group_line_null">Nhóm %1$s: null</string>
+    <plurals name="regex_matches_truncated">
+        <item quantity="other">… (đã cắt bớt sau %1$d kết quả khớp)</item>
+    </plurals>
+    <plurals name="regex_parts_truncated">
+        <item quantity="other">… (đã cắt bớt sau %1$d phần)</item>
+    </plurals>
+    <string name="regex_error">Lỗi: %1$s</string>
+    <string name="regex_error_group">Lỗi: %1$s. Dùng $1 đến $n cho các nhóm trong mẫu, hoặc \\$ cho chính ký tự $.</string>
+    <string name="regex_slow">Vẫn đang tìm kết quả khớp. Mẫu có thể phải backtrack rất nhiều; đơn giản hóa các phép lặp lồng nhau như (a+)+.</string>
+    <plurals name="regex_too_many_running">
+        <item quantity="other">%1$d mẫu trước đó vẫn đang chạy và không thể dừng lại. Đóng ứng dụng trong danh sách ứng dụng gần đây rồi mở lại.</item>
+    </plurals>
+</resources>

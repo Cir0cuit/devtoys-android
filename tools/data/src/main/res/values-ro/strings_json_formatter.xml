@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_formatter_title">Formatare JSON</string>
+    <string name="json_formatter_description">Formatează, validează și escapează JSON</string>
+    <string name="json_formatter_keywords">json, format, formatter, minificare, minify, validare, validate, escapare, escape, stringify, arbore, tree, sortare, indentare</string>
+    <string name="json_formatter_mode_format">Formatează</string>
+    <string name="json_formatter_mode_escape">Escapează</string>
+    <string name="json_formatter_mode_unescape">Dezescapează</string>
+    <string name="json_formatter_text_input">Intrare text</string>
+    <string name="json_formatter_lenient">Mod tolerant</string>
+    <string name="json_formatter_tree_view">Vizualizare ca arbore</string>
+    <string name="json_formatter_error_string">Șirul JSON nu este valid. %1$s</string>
+    <string name="json_formatter_error_try_lenient">%1$s Corectează acolo sau activează „Mod tolerant” pentru a accepta comentarii, apostrofuri, chei fără ghilimele și virgule finale.</string>
+</resources>

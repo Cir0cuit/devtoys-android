@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_picker_title">색상 변환기</string>
+    <string name="color_picker_description">HEX, RGB, HSL, HSV 간 색상 변환</string>
+    <string name="color_picker_keywords">color, hex, rgb, hsl, hsv, oklch, lab, cmyk, eyedropper, 컬러, 색상 코드, 색 추출, 스포이트</string>
+    <string name="color_picker_from_image">이미지에서 추출</string>
+    <string name="color_picker_dominant_colors">주요 색상</string>
+    <string name="color_picker_use_swatch">“%1$s” %2$s 사용</string>
+    <string name="color_picker_format_name">이름</string>
+</resources>

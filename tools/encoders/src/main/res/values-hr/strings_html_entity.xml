@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="html_entity_title">Kodiranje HTML entiteta</string>
+    <string name="html_entity_description">HTML entiteti, traženje i kopiranje simbola</string>
+    <string name="html_entity_keywords">html, entitet, kodiraj, dekodiraj, escape, unescape, simbol, posebni znakovi, strelica, valuta, kopiraj, unicode, emoji</string>
+    <string name="html_entity_mode_symbols">Simboli</string>
+    <string name="html_entity_search">Pretraži po nazivu ili simbolu</string>
+    <string name="html_entity_no_match">Nijedan entitet ne odgovara upitu „%1$s”.</string>
+    <string name="html_entity_copy_symbol">Simbol</string>
+    <string name="html_entity_copy_code">Kôd</string>
+    <string name="html_entity_category_letter">HTML entiteti: %1$s</string>
+    <plurals name="html_entity_count">
+        <item quantity="one">%1$d entitet</item>
+        <item quantity="few">%1$d entiteta</item>
+        <item quantity="other">%1$d entiteta</item>
+    </plurals>
+    <string name="html_entity_emoji_smileys">Emoji: smajlići i emocije</string>
+    <string name="html_entity_emoji_people">Emoji: ljudi i tijelo</string>
+    <string name="html_entity_emoji_animals">Emoji: životinje i priroda</string>
+    <string name="html_entity_emoji_food">Emoji: hrana i piće</string>
+    <string name="html_entity_emoji_travel">Emoji: putovanja i mjesta</string>
+    <string name="html_entity_emoji_activities">Emoji: aktivnosti</string>
+    <string name="html_entity_emoji_objects">Emoji: predmeti</string>
+    <string name="html_entity_emoji_symbols">Emoji: simboli</string>
+    <string name="html_entity_emoji_flags">Emoji: zastave</string>
+</resources>

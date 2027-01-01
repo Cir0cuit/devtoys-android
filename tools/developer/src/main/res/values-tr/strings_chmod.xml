@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chmod_title">Chmod hesaplayıcı</string>
+    <string name="chmod_description">Dosya izinlerini chmod değerlerine dönüştürün</string>
+    <string name="chmod_keywords">izin, izinler, yetki, linux, sekizli, octal, umask, setuid, sticky, permissions</string>
+    <string name="chmod_tab_permissions">İzinler</string>
+    <string name="chmod_input">Sekizli, sembolik veya ifade</string>
+    <string name="chmod_error_input">755 veya 4755 gibi sekizli bir değer, rwxr-xr-x veya -rw-r--r-- gibi sembolik bir değer ya da u+x,go-w gibi bir ifade girin.</string>
+    <string name="chmod_applied_to">Uygulandığı mod: %1$s (%2$s)</string>
+    <string name="chmod_read">Okuma</string>
+    <string name="chmod_write">Yazma</string>
+    <string name="chmod_execute">Çalıştırma</string>
+    <string name="chmod_owner">Sahip</string>
+    <string name="chmod_group">Grup</string>
+    <string name="chmod_public">Diğerleri</string>
+    <string name="chmod_checkbox">%1$s, %2$s</string>
+    <string name="chmod_checkbox_read">okuma</string>
+    <string name="chmod_checkbox_write">yazma</string>
+    <string name="chmod_checkbox_execute">çalıştırma</string>
+    <string name="chmod_sticky">sticky</string>
+    <string name="chmod_result_octal">Sekizli</string>
+    <string name="chmod_result_symbolic">Sembolik</string>
+    <string name="chmod_result_file_type">Dosya türü</string>
+    <string name="chmod_result_command">Komut</string>
+    <string name="chmod_type_regular">Normal dosya</string>
+    <string name="chmod_type_directory">Dizin</string>
+    <string name="chmod_type_symlink">Sembolik bağlantı</string>
+    <string name="chmod_type_character_device">Karakter aygıtı</string>
+    <string name="chmod_type_block_device">Blok aygıtı</string>
+    <string name="chmod_type_pipe">Adlandırılmış pipe</string>
+    <string name="chmod_type_socket">Soket</string>
+    <string name="chmod_umask_error">umask değerini 022 veya 077 gibi sekizli rakamlarla girin.</string>
+    <string name="chmod_umask_new_files">Yeni dosyalar</string>
+    <string name="chmod_umask_new_directories">Yeni dizinler</string>
+    <string name="chmod_umask_desired">İstenen mod, örneğin 644 veya rwxr-x---</string>
+    <string name="chmod_umask_desired_error">İstenen modu 644 gibi sekizli veya rw-r--r-- gibi sembolik olarak girin.</string>
+    <string name="chmod_umask_for_files">Dosyalar için umask</string>
+    <string name="chmod_umask_for_directories">Dizinler için umask</string>
+    <string name="chmod_umask_no_execute">Yok: yeni dosyalar hiçbir zaman çalıştırma biti almaz</string>
+</resources>

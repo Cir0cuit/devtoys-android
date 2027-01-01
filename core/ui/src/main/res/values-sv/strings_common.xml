@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Tillbaka</string>
+    <string name="common_about_tool">Om verktyget</string>
+    <string name="common_favorite_add">Lägg till i favoriter</string>
+    <string name="common_favorite_remove">Ta bort från favoriter</string>
+    <string name="common_cancel">Avbryt</string>
+    <string name="common_close">Stäng</string>
+    <string name="common_done">Klar</string>
+    <string name="common_ok">OK</string>
+    <string name="common_clear">Rensa</string>
+    <string name="common_copy">Kopiera</string>
+    <string name="common_paste">Klistra in</string>
+    <string name="common_save">Spara</string>
+    <string name="common_share">Dela</string>
+    <string name="common_open_file">Öppna fil</string>
+    <string name="common_search">Sök</string>
+    <string name="common_input">Indata</string>
+    <string name="common_output">Utdata</string>
+    <string name="common_encode">Koda</string>
+    <string name="common_decode">Avkoda</string>
+    <string name="common_copy_named">Kopiera ”%1$s”</string>
+    <string name="common_clear_named">Rensa ”%1$s”</string>
+    <string name="common_paste_named">Klistra in i ”%1$s”</string>
+    <string name="common_output_empty">Resultatet visas här.</string>
+    <string name="common_long_text_note">Visar de första %1$,d av %2$,d tecken. Kopiera eller spara för att få allt.</string>
+    <string name="common_long_text_locked">%1$s, %2$s. För långt för att redigera här.</string>
+    <string name="common_long_text_beginning">%1$s, %2$s. Visar början.</string>
+    <plurals name="common_characters">
+        <item quantity="one">%1$,d tecken</item>
+        <item quantity="other">%1$,d tecken</item>
+    </plurals>
+    <plurals name="common_lines">
+        <item quantity="one">%1$,d rad</item>
+        <item quantity="other">%1$,d rader</item>
+    </plurals>
+    <string name="common_copied">Kopierat</string>
+    <string name="common_saved">Sparat</string>
+    <string name="common_clipboard_too_large">För stort för urklipp</string>
+    <string name="common_share_too_large">För stort för att dela som text. Spara det som en fil i stället.</string>
+    <string name="common_no_share_target">Ingen app kan ta emot delad text</string>
+    <string name="common_no_file_manager">Ingen filhanterare hittades</string>
+    <string name="common_file_open_failed">Det gick inte att öppna filen</string>
+    <string name="common_file_save_failed">Det gick inte att spara filen</string>
+    <string name="common_file_too_large">Filen är större än %1$s</string>
+</resources>

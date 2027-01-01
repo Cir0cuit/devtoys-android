@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="csv_viewer_title">CSV 表示・変換</string>
+    <string name="csv_viewer_description">CSV や JSON を表で表示して変換</string>
+    <string name="csv_viewer_keywords">csv, tsv, table, viewer, html, markdown, json, sql, converter, ビューア, テーブル, カンマ区切り</string>
+    <string name="csv_viewer_input">CSV、TSV、JSON 入力</string>
+    <string name="csv_viewer_delimiter">区切り文字</string>
+    <string name="csv_viewer_delimiter_auto">自動</string>
+    <string name="csv_viewer_delimiter_comma">カンマ</string>
+    <string name="csv_viewer_delimiter_semicolon">セミコロン</string>
+    <string name="csv_viewer_delimiter_tab">タブ</string>
+    <string name="csv_viewer_delimiter_pipe">パイプ</string>
+    <string name="csv_viewer_delimiter_auto_comma">自動: カンマ</string>
+    <string name="csv_viewer_delimiter_auto_semicolon">自動: セミコロン</string>
+    <string name="csv_viewer_delimiter_auto_tab">自動: タブ</string>
+    <string name="csv_viewer_delimiter_auto_pipe">自動: パイプ</string>
+    <string name="csv_viewer_delimiter_auto_other">自動: %1$s</string>
+    <string name="csv_viewer_header">ヘッダー</string>
+    <string name="csv_viewer_export_as">エクスポート形式</string>
+    <string name="csv_viewer_infer_types">数値・真偽値・null を検出</string>
+    <string name="csv_viewer_table_name">テーブル名</string>
+    <string name="csv_viewer_empty_as_null">空のセルは NULL</string>
+    <string name="csv_viewer_save_file">%1$s ファイルを保存</string>
+    <string name="csv_viewer_export_failed">%1$s 形式でエクスポートできませんでした。</string>
+    <plurals name="csv_viewer_data_rows">
+        <item quantity="other">データ %1$,d 行</item>
+    </plurals>
+    <plurals name="csv_viewer_columns">
+        <item quantity="other">%1$,d 列</item>
+    </plurals>
+    <string name="csv_viewer_size">%1$s、%2$s。</string>
+    <string name="csv_viewer_size_json">%1$s、%2$s。JSON として読み込みました。</string>
+    <string name="csv_viewer_size_first_rows">%1$s、%2$s。先頭の %3$,d 行を表示しています。</string>
+    <string name="csv_viewer_size_first_rows_json">%1$s、%2$s。JSON として読み込み、先頭の %3$,d 行を表示しています。</string>
+    <string name="csv_viewer_size_first_columns">%1$s、%2$s。先頭の %3$d 列を表示しています。</string>
+    <string name="csv_viewer_size_first_columns_json">%1$s、%2$s。JSON として読み込み、先頭の %3$d 列を表示しています。</string>
+    <string name="csv_viewer_size_first_both">%1$s、%2$s。先頭の %3$,d 行と %4$d 列を表示しています。</string>
+    <string name="csv_viewer_size_first_both_json">%1$s、%2$s。JSON として読み込み、先頭の %3$,d 行と %4$d 列を表示しています。</string>
+    <string name="csv_viewer_tap_hint">セルをタップすると全文を表示します。</string>
+    <string name="csv_viewer_empty">CSV またはオブジェクトの JSON 配列を入力すると、表として表示します。</string>
+    <string name="csv_viewer_column">列 %1$d</string>
+    <string name="csv_viewer_open_cell">セルの全文を表示</string>
+    <string name="csv_viewer_cell_empty">(空)</string>
+    <string name="csv_viewer_notice_unclosed_quote">%1$d 行目で始まる引用符が閉じられていないため、それ以降はすべて 1 つのセルになっています。</string>
+    <string name="csv_viewer_error_json">入力を JSON として読み込めませんでした。%1$sオブジェクトの配列または CSV テキストを使用してください。</string>
+    <string name="csv_viewer_error_too_many_cells">この JSON には %1$s、%2$s の表が必要ですが、大きすぎます。オブジェクトごとにキーが異なっている可能性があります。</string>
+    <plurals name="csv_viewer_needed_rows">
+        <item quantity="other">%1$,d 行</item>
+    </plurals>
+    <plurals name="csv_viewer_needed_columns">
+        <item quantity="other">%1$,d 列</item>
+    </plurals>
+</resources>

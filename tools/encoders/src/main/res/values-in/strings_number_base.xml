@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="number_base_title">Konverter basis bilangan</string>
+    <string name="number_base_description">Konversi bilangan antara bin, oct, dec, dan hex</string>
+    <string name="number_base_keywords">number base, converter, binary, biner, oktal, desimal, heksadesimal, two\'s complement, komplemen dua, signed, endian, radix</string>
+    <string name="number_base_number">Bilangan</string>
+    <string name="number_base_input_base">Basis input</string>
+    <string name="number_base_tab_dec">Dec</string>
+    <string name="number_base_tab_hex">Hex</string>
+    <string name="number_base_tab_bin">Bin</string>
+    <string name="number_base_tab_oct">Oct</string>
+    <string name="number_base_width">Lebar bit</string>
+    <string name="number_base_width_any">Apa saja</string>
+    <string name="number_base_width_bits">%1$d bit</string>
+    <string name="number_base_other_base">Basis lain</string>
+    <string name="number_base_group_digits">Kelompokkan digit</string>
+    <string name="number_base_prefix">Prefiks</string>
+    <string name="number_base_decimal">Desimal</string>
+    <string name="number_base_unsigned">Tak bertanda</string>
+    <string name="number_base_signed">Bertanda</string>
+    <string name="number_base_hexadecimal">Heksadesimal</string>
+    <string name="number_base_binary">Biner</string>
+    <string name="number_base_octal">Oktal</string>
+    <string name="number_base_base_n">Basis %1$d</string>
+    <string name="number_base_bytes_big_endian">Byte, big-endian</string>
+    <string name="number_base_bytes_little_endian">Byte, little-endian</string>
+    <string name="number_base_error_decimal">Ini bukan bilangan desimal yang valid. Gunakan digit 0-9.</string>
+    <string name="number_base_error_hexadecimal">Ini bukan bilangan heksadesimal yang valid. Gunakan digit 0-9 dan A-F.</string>
+    <string name="number_base_error_binary">Ini bukan bilangan biner yang valid. Gunakan hanya 0 dan 1.</string>
+    <string name="number_base_error_octal">Ini bukan bilangan oktal yang valid. Gunakan digit 0-7.</string>
+    <plurals name="number_base_error_too_wide">
+        <item quantity="other">Bilangan ini tidak muat dalam %1$d bit. Pilih lebar bit yang lebih besar atau “Apa saja”.</item>
+    </plurals>
+</resources>

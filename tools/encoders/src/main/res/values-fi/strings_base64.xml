@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="base64_title">Base64-kooderi / -dekooderi</string>
+    <string name="base64_description">Koodaa ja dekoodaa Base64-tekstiä</string>
+    <string name="base64_keywords">base64, koodaa, dekoodaa, encode, decode, url-safe, mime</string>
+    <string name="base64_alphabet_standard">Vakio</string>
+    <string name="base64_alphabet_url_safe">URL-turvallinen</string>
+    <string name="base64_option_padding">=-täyte</string>
+    <string name="base64_option_wrap">Rivitä 76 merkkiin</string>
+    <string name="base64_error_length">Tässä Base64-tekstissä on yksi merkki liikaa tai liian vähän. Tarkista, että se kopioitiin kokonaan.</string>
+    <string name="base64_error_invalid">Tämä ei ole kelvollista Base64-tekstiä. Käytä vain merkkejä A-Z, a-z, 0-9, + / (tai - _) ja täytemerkkiä =.</string>
+</resources>

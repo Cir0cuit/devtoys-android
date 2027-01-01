@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="case_title">Conversor de mayúsculas y minúsculas</string>
+    <string name="case_description">Convierte texto a mayúsculas, minúsculas, tipo título, camel, snake o kebab case</string>
+    <string name="case_keywords">case, upper, lower, camel, snake, kebab, título, slug, slugify, train, dot, capitalizar</string>
+    <string name="case_upper">Mayúsculas</string>
+    <string name="case_lower">Minúsculas</string>
+    <string name="case_title_case">Tipo título</string>
+    <string name="case_sentence">Tipo oración</string>
+    <string name="case_slug">Slug</string>
+    <string name="case_ascii_fold">ASCII sin acentos</string>
+    <string name="case_swap">Invertir mayúsculas</string>
+    <string name="case_alternating">Mayúsculas alternas</string>
+    <string name="case_detected">Detectado: %1$s</string>
+    <string name="case_share_named">Compartir “%1$s”</string>
+    <string name="case_device_locale">Configuración regional del dispositivo para texto normal</string>
+    <string name="case_hint">Toca una fila para copiarla o mantenla presionada para compartirla.</string>
+</resources>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="regex_title">Regex-testare</string>
+    <string name="regex_description">Testa, ersätt och dela upp text med en regex</string>
+    <string name="regex_keywords">regex, reguljärt uttryck, regexp, testa, ersätt, dela upp, mönster</string>
+    <string name="regex_pattern">Mönster</string>
+    <string name="regex_engine_note">Javas regex-motor. Lookbehind och possessiva kvantifierare skiljer sig från JS och PCRE.</string>
+    <string name="regex_copy_as">Kopiera som</string>
+    <string name="regex_sample_text">Exempeltext</string>
+    <string name="regex_replacement">Ersätt med ($1, ${namn}, \\$)</string>
+    <string name="regex_flag_ignore_case">Ignorera skiftläge</string>
+    <string name="regex_flag_multiline">Flerradig</string>
+    <string name="regex_flag_dot_all">Punkt = allt</string>
+    <string name="regex_flag_comments">Kommentarer</string>
+    <string name="regex_flag_literal">Bokstavlig</string>
+    <string name="regex_flag_unix_lines">Unix-rader</string>
+    <string name="regex_mode_match">Matcha</string>
+    <string name="regex_mode_replace">Ersätt</string>
+    <string name="regex_mode_split">Dela upp</string>
+    <string name="regex_matches">Träffar</string>
+    <string name="regex_result">Resultat</string>
+    <string name="regex_parts">Delar</string>
+    <string name="regex_highlighted">Markerat</string>
+    <string name="regex_no_matches">Inga träffar</string>
+    <string name="regex_match_line">Träff %1$d (%2$d–%3$d): %4$s</string>
+    <string name="regex_group_line">Grupp %1$s (%2$d–%3$d): %4$s</string>
+    <string name="regex_group_line_null">Grupp %1$s: null</string>
+    <plurals name="regex_matches_truncated">
+        <item quantity="one">… (avkortat efter %1$d träff)</item>
+        <item quantity="other">… (avkortat efter %1$d träffar)</item>
+    </plurals>
+    <plurals name="regex_parts_truncated">
+        <item quantity="one">… (avkortat efter %1$d del)</item>
+        <item quantity="other">… (avkortat efter %1$d delar)</item>
+    </plurals>
+    <string name="regex_error">Fel: %1$s</string>
+    <string name="regex_error_group">Fel: %1$s. Använd $1 till $n för grupper i mönstret eller \\$ för ett vanligt dollartecken.</string>
+    <string name="regex_slow">Matchningen pågår fortfarande. Mönstret kan orsaka mycket backtracking. Förenkla nästlade upprepningar som (a+)+.</string>
+    <plurals name="regex_too_many_running">
+        <item quantity="one">%1$d tidigare mönster körs fortfarande och kan inte stoppas. Stäng appen i listan över senaste appar och öppna den igen.</item>
+        <item quantity="other">%1$d tidigare mönster körs fortfarande och kan inte stoppas. Stäng appen i listan över senaste appar och öppna den igen.</item>
+    </plurals>
+</resources>

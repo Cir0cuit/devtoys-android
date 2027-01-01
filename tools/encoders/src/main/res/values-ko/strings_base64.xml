@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="base64_title">Base64 인코더 / 디코더</string>
+    <string name="base64_description">Base64 텍스트 인코딩 및 디코딩</string>
+    <string name="base64_keywords">base64, encode, decode, url-safe, mime, 인코딩, 디코딩, 베이스64</string>
+    <string name="base64_alphabet_standard">표준</string>
+    <string name="base64_alphabet_url_safe">URL 안전</string>
+    <string name="base64_option_padding">= 패딩</string>
+    <string name="base64_option_wrap">76자마다 줄바꿈</string>
+    <string name="base64_error_length">이 Base64는 문자가 하나 많거나 모자랍니다. 끝까지 복사했는지 확인하세요.</string>
+    <string name="base64_error_invalid">올바른 Base64 형식이 아닙니다. A-Z, a-z, 0-9, + /(또는 - _)와 = 패딩만 사용하세요.</string>
+</resources>

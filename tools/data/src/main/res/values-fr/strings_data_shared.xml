@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="data_json_input">Entrée JSON</string>
+    <plurals name="data_indent_spaces">
+        <item quantity="one">%1$d espace</item>
+        <item quantity="many">%1$d d\'espaces</item>
+        <item quantity="other">%1$d espaces</item>
+    </plurals>
+    <string name="data_minify">Minifier</string>
+    <string name="data_error_parse">Impossible d\'analyser l\'entrée. %1$s</string>
+    <string name="data_error_position">Ligne %1$d, colonne %2$d : %3$s</string>
+    <string name="data_error_too_deep">Le document comporte trop de niveaux d\'imbrication.</string>
+    <string name="data_error_out_of_memory">Le résultat est trop volumineux pour la mémoire de cet appareil.</string>
+</resources>

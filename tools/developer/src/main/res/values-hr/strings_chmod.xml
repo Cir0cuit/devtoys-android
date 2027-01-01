@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chmod_title">Chmod kalkulator</string>
+    <string name="chmod_description">Dopuštenja datoteka kao chmod vrijednosti</string>
+    <string name="chmod_keywords">dopuštenja, dozvole, prava pristupa, linux, oktalno, umask, setuid, sticky, permissions</string>
+    <string name="chmod_tab_permissions">Dopuštenja</string>
+    <string name="chmod_input">Oktalno, simbolički ili izraz</string>
+    <string name="chmod_error_input">Unesite oktalnu vrijednost, npr. 755 ili 4755, simbolički zapis, npr. rwxr-xr-x ili -rw-r--r--, ili izraz, npr. u+x,go-w.</string>
+    <string name="chmod_applied_to">Primijenjeno na %1$s (%2$s)</string>
+    <string name="chmod_read">Čitanje</string>
+    <string name="chmod_write">Pisanje</string>
+    <string name="chmod_execute">Izvršavanje</string>
+    <string name="chmod_owner">Vlasnik</string>
+    <string name="chmod_group">Grupa</string>
+    <string name="chmod_public">Ostali</string>
+    <string name="chmod_checkbox">%1$s, %2$s</string>
+    <string name="chmod_checkbox_read">čitanje</string>
+    <string name="chmod_checkbox_write">pisanje</string>
+    <string name="chmod_checkbox_execute">izvršavanje</string>
+    <string name="chmod_sticky">sticky</string>
+    <string name="chmod_result_octal">Oktalno</string>
+    <string name="chmod_result_symbolic">Simbolički</string>
+    <string name="chmod_result_file_type">Vrsta datoteke</string>
+    <string name="chmod_result_command">Naredba</string>
+    <string name="chmod_type_regular">Obična datoteka</string>
+    <string name="chmod_type_directory">Direktorij</string>
+    <string name="chmod_type_symlink">Simbolička poveznica</string>
+    <string name="chmod_type_character_device">Znakovni uređaj</string>
+    <string name="chmod_type_block_device">Blokovski uređaj</string>
+    <string name="chmod_type_pipe">Imenovani cjevovod</string>
+    <string name="chmod_type_socket">Socket</string>
+    <string name="chmod_umask_error">Unesite umask kao oktalne znamenke, npr. 022 ili 077.</string>
+    <string name="chmod_umask_new_files">Nove datoteke</string>
+    <string name="chmod_umask_new_directories">Novi direktoriji</string>
+    <string name="chmod_umask_desired">Željena dopuštenja, npr. 644 ili rwxr-x---</string>
+    <string name="chmod_umask_desired_error">Unesite željena dopuštenja oktalno, npr. 644, ili simbolički, npr. rw-r--r--.</string>
+    <string name="chmod_umask_for_files">umask za datoteke</string>
+    <string name="chmod_umask_for_directories">umask za direktorije</string>
+    <string name="chmod_umask_no_execute">Nema: nove datoteke nikad ne dobivaju bitove za izvršavanje</string>
+</resources>

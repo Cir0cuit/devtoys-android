@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_types_title">JSON na typy</string>
+    <string name="json_types_description">Generovanie typovaných modelov z JSON</string>
+    <string name="json_types_keywords">json, types, kotlin, typescript, swift, go, java, python, csharp, dart, rust, trieda, class, model</string>
+    <string name="json_types_language">Jazyk</string>
+    <string name="json_types_library">Knižnica</string>
+    <string name="json_types_library_none">Žiadna</string>
+    <string name="json_types_all_nullable">Všetko nullable</string>
+    <string name="json_types_mutable">Meniteľné polia</string>
+    <string name="json_types_camel_case">Kľúče v camelCase</string>
+    <plurals name="json_types_error_depth">
+        <item quantity="one">JSON je príliš hlboko vnorený. Použite menej ako %1$d úroveň.</item>
+        <item quantity="few">JSON je príliš hlboko vnorený. Použite menej ako %1$d úrovne.</item>
+        <item quantity="many">JSON je príliš hlboko vnorený. Použite menej ako %1$d úrovne.</item>
+        <item quantity="other">JSON je príliš hlboko vnorený. Použite menej ako %1$d úrovní.</item>
+    </plurals>
+    <string name="json_types_error_stack">JSON je na prevod príliš hlboko vnorený.</string>
+    <string name="json_types_error_invalid">Neplatný JSON: %1$s</string>
+    <string name="json_types_error_at">riadok %1$d, stĺpec %2$d: %3$s.</string>
+    <string name="json_types_error_check">skontrolujte zátvorky, úvodzovky a čiarky.</string>
+    <string name="json_types_error_root">na najvyššej úrovni musí byť objekt alebo pole.</string>
+    <string name="json_types_problem_end">neočakávaný koniec JSON</string>
+    <string name="json_types_problem_key">kľúč musí byť reťazec</string>
+    <string name="json_types_problem_colon">za kľúčom sa očakáva \':\'</string>
+    <string name="json_types_problem_comma">očakáva sa \',\' alebo \'}\'</string>
+    <string name="json_types_problem_rest">neočakávaný text za koncom JSON</string>
+</resources>

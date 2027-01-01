@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_types_title">Типи з JSON</string>
+    <string name="json_types_description">Генерування типізованих моделей із JSON</string>
+    <string name="json_types_keywords">типи, kotlin, typescript, swift, go, java, python, csharp, dart, rust, клас, модель, class, model</string>
+    <string name="json_types_language">Мова</string>
+    <string name="json_types_library">Бібліотека</string>
+    <string name="json_types_library_none">Немає</string>
+    <string name="json_types_all_nullable">Усі поля nullable</string>
+    <string name="json_types_mutable">Змінювані поля</string>
+    <string name="json_types_camel_case">Ключі в camelCase</string>
+    <plurals name="json_types_error_depth">
+        <item quantity="one">Завелика вкладеність JSON. Рівнів має бути менше ніж %1$d.</item>
+        <item quantity="few">Завелика вкладеність JSON. Рівнів має бути менше ніж %1$d.</item>
+        <item quantity="many">Завелика вкладеність JSON. Рівнів має бути менше ніж %1$d.</item>
+        <item quantity="other">Завелика вкладеність JSON. Рівнів має бути менше ніж %1$d.</item>
+    </plurals>
+    <string name="json_types_error_stack">Завелика вкладеність JSON, конвертувати не вдасться.</string>
+    <string name="json_types_error_invalid">Неправильний JSON: %1$s</string>
+    <string name="json_types_error_at">рядок %1$d, стовпець %2$d: %3$s.</string>
+    <string name="json_types_error_check">перевірте дужки, лапки й коми.</string>
+    <string name="json_types_error_root">на верхньому рівні має бути об\'єкт або масив.</string>
+    <string name="json_types_problem_end">неочікуваний кінець JSON</string>
+    <string name="json_types_problem_key">ключ має бути текстовим рядком</string>
+    <string name="json_types_problem_colon">після ключа очікується \':\'</string>
+    <string name="json_types_problem_comma">очікується \',\' або \'}\'</string>
+    <string name="json_types_problem_rest">неочікуваний текст після кінця JSON</string>
+</resources>

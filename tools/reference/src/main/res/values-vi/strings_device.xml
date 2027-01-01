@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_title">Thông tin thiết bị</string>
+    <string name="device_description">Xem hệ điều hành, màn hình, ABI, bộ nhớ, locale</string>
+    <string name="device_keywords">device, phone, android, api, sdk, screen, dpi, abi, memory, locale, user agent, build, điện thoại, máy, màn hình, ram</string>
+    <string name="device_copy_markdown">Sao chép Markdown</string>
+    <string name="device_section_device">Thiết bị</string>
+    <string name="device_section_screen">Màn hình</string>
+    <string name="device_section_memory">Bộ nhớ</string>
+    <string name="device_section_locale">Locale và thời gian</string>
+    <string name="device_manufacturer">Nhà sản xuất</string>
+    <string name="device_model">Kiểu máy</string>
+    <string name="device_brand">Thương hiệu</string>
+    <string name="device_codename">Tên mã thiết bị</string>
+    <string name="device_product">Sản phẩm</string>
+    <string name="device_hardware">Phần cứng</string>
+    <string name="device_soc">SoC</string>
+    <string name="device_abis">ABI được hỗ trợ</string>
+    <string name="device_android_version">Phiên bản Android</string>
+    <string name="device_api_level">Cấp API</string>
+    <string name="device_security_patch">Bản vá bảo mật</string>
+    <string name="device_build">Bản build</string>
+    <string name="device_fingerprint">Fingerprint</string>
+    <string name="device_kernel">Kernel</string>
+    <string name="device_unknown">Không xác định</string>
+    <string name="device_resolution">Độ phân giải</string>
+    <string name="device_app_window">Cửa sổ ứng dụng</string>
+    <string name="device_density">Mật độ điểm ảnh</string>
+    <string name="device_refresh_rate">Tốc độ làm mới</string>
+    <string name="device_font_scale">Tỷ lệ cỡ chữ</string>
+    <string name="device_refresh_rate_value">%1$s Hz (tối đa %2$s Hz)</string>
+    <string name="device_ram_total">Tổng RAM</string>
+    <string name="device_ram_available">RAM khả dụng</string>
+    <string name="device_heap_limit">Giới hạn heap của ứng dụng</string>
+    <string name="device_locale">Locale</string>
+    <string name="device_languages">Ngôn ngữ ưu tiên</string>
+    <string name="device_time_zone">Múi giờ</string>
+    <string name="device_user_agent">User agent</string>
+    <string name="device_loading">Đang tải…</string>
+    <string name="device_not_available">Không có sẵn</string>
+</resources>

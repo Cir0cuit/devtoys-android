@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_formatter_title">XML 포매터</string>
+    <string name="xml_formatter_description">XML 포맷, 최소화 및 XPath 쿼리</string>
+    <string name="xml_formatter_keywords">xml, format, minify, xpath, 포맷, 정리, 최소화, 쿼리, 들여쓰기</string>
+    <string name="xml_formatter_input">XML 입력</string>
+    <string name="xml_formatter_xpath">XPath 쿼리(선택 사항)</string>
+    <string name="xml_formatter_xpath_hint">기본 네임스페이스에는 d: 사용</string>
+    <string name="xml_formatter_formatted">포맷된 XML</string>
+    <string name="xml_formatter_minified">최소화된 XML</string>
+    <string name="xml_formatter_xpath_result">결과</string>
+    <string name="xml_formatter_no_matches">일치 항목 없음</string>
+    <plurals name="xml_formatter_matches">
+        <item quantity="other">일치 항목 %1$d개</item>
+    </plurals>
+    <plurals name="xml_formatter_matches_limited">
+        <item quantity="other">일치 항목 %1$d개, 처음 %2$d개 표시</item>
+    </plurals>
+    <string name="xml_formatter_error_dtd">DTD 내부 서브셋은 지원되지 않습니다</string>
+    <string name="xml_formatter_error_end_tag">%1$s 태그가 와야 하는데 %2$s 태그가 있습니다</string>
+    <string name="xml_formatter_error_query">쿼리를 실행할 수 없습니다. %1$s</string>
+    <string name="xml_formatter_error_xpath">잘못된 XPath 식입니다. 구문을 확인하세요. 예: %1$s.</string>
+    <string name="xml_formatter_error_xpath_reason">잘못된 XPath 식입니다. %1$s. 구문을 확인하세요. 예: %2$s.</string>
+</resources>

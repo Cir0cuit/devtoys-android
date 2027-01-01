@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cidr_title">CIDR 계산기</string>
+    <string name="cidr_description">서브넷의 주소 범위 계산</string>
+    <string name="cidr_keywords">cidr, ip, subnet, network, netmask, vlsm, split, range, aggregate, merge, wildcard, 서브넷, 네트워크, 넷마스크, 분할, 범위, 병합</string>
+    <string name="cidr_mode_subnet">서브넷</string>
+    <string name="cidr_mode_split">분할</string>
+    <string name="cidr_mode_range">범위</string>
+    <string name="cidr_mode_merge">병합</string>
+    <string name="cidr_input">주소와 프리픽스 또는 넷마스크</string>
+    <string name="cidr_network">네트워크</string>
+    <string name="cidr_netmask">넷마스크</string>
+    <string name="cidr_wildcard">와일드카드 마스크</string>
+    <string name="cidr_netmask_hex">넷마스크(16진수)</string>
+    <string name="cidr_netmask_binary">넷마스크(2진수)</string>
+    <string name="cidr_broadcast">브로드캐스트</string>
+    <string name="cidr_no_broadcast_link">없음(지점 간 링크)</string>
+    <string name="cidr_no_broadcast_host">없음(단일 호스트)</string>
+    <string name="cidr_first_host">첫 번째 호스트</string>
+    <string name="cidr_last_host">마지막 호스트</string>
+    <string name="cidr_usable_hosts">사용 가능한 호스트 수</string>
+    <string name="cidr_first_address">첫 번째 주소</string>
+    <string name="cidr_last_address">마지막 주소</string>
+    <string name="cidr_total_addresses">전체 주소 수</string>
+    <string name="cidr_subnets_64">/64 서브넷 수</string>
+    <string name="cidr_reverse_zone">역방향 DNS 영역</string>
+    <string name="cidr_all_addresses">모든 주소</string>
+    <string name="cidr_tests">확인할 주소, 한 줄에 하나씩</string>
+    <string name="cidr_membership">포함 여부</string>
+    <string name="cidr_member_in">%1$s: %2$s에 포함됨</string>
+    <string name="cidr_member_none">%1$s: 어느 범위에도 없음</string>
+    <string name="cidr_member_invalid">%1$s: IP 주소가 아님</string>
+    <string name="cidr_split_input">분할할 네트워크</string>
+    <string name="cidr_split_by_prefix">프리픽스 기준</string>
+    <string name="cidr_split_by_hosts">호스트 수 기준</string>
+    <string name="cidr_split_prefix">새 프리픽스 길이</string>
+    <string name="cidr_split_hosts">서브넷별 호스트 수(예: 50, 20, 10)</string>
+    <string name="cidr_subnets_label">서브넷</string>
+    <plurals name="cidr_subnets">
+        <item quantity="other">서브넷 %1$d개</item>
+    </plurals>
+    <plurals name="cidr_subnets_shown">
+        <item quantity="other">전체 서브넷 %2$d개 중 처음 %1$d개를 표시합니다.</item>
+    </plurals>
+    <string name="cidr_subnet_usable">사용 가능 %1$d개</string>
+    <string name="cidr_subnet_needs_usable">필요 %1$d개, 사용 가능 %2$d개</string>
+    <string name="cidr_share_csv">CSV로 공유</string>
+    <string name="cidr_range_start">시작 주소</string>
+    <string name="cidr_range_end">끝 주소</string>
+    <string name="cidr_range_result">CIDR 블록</string>
+    <string name="cidr_merge_input">CIDR 목록, 한 줄에 하나씩</string>
+    <string name="cidr_merge_result">병합 결과(입력 %1$d개, 출력 %2$d개)</string>
+    <string name="cidr_error_empty">192.168.1.0/24처럼 주소와 프리픽스를 입력하세요.</string>
+    <string name="cidr_error_address">“%1$s” 값은 IPv4 또는 IPv6 주소가 아닙니다. 192.168.1.0/24 또는 2001:db8::/32 같은 형식을 사용하세요.</string>
+    <string name="cidr_error_parts">192.168.1.0/24처럼 주소 하나와 프리픽스 하나를 입력하세요.</string>
+    <string name="cidr_error_prefix">“%1$s” 값은 프리픽스 길이도, 255.255.255.0 같은 연속된 넷마스크도 아닙니다.</string>
+    <string name="cidr_error_prefix_range">프리픽스 길이는 0부터 %1$d까지여야 합니다.</string>
+    <string name="cidr_error_invalid">올바른 CIDR 범위가 아닙니다.</string>
+    <string name="cidr_error_line">줄 %1$d: %2$s</string>
+    <string name="cidr_error_list">목록을 읽을 수 없습니다.</string>
+    <string name="cidr_error_new_prefix">새 프리픽스 길이를 26 같은 숫자로 입력하세요.</string>
+    <string name="cidr_error_new_prefix_range">새 프리픽스는 %1$d부터 %2$d까지여야 합니다.</string>
+    <string name="cidr_error_no_counts">50, 20, 10처럼 호스트 수를 쉼표로 구분하여 입력하세요.</string>
+    <string name="cidr_error_host_count">“%1$s” 값은 호스트 수가 아닙니다. 0보다 큰 정수를 입력하세요.</string>
+    <plurals name="cidr_error_too_many_counts">
+        <item quantity="other">호스트 수는 최대 %1$d개까지 입력할 수 있습니다.</item>
+    </plurals>
+    <plurals name="cidr_error_hosts_do_not_fit">
+        <item quantity="other">/%2$s 네트워크에는 호스트 %1$d개가 들어갈 수 없습니다. 더 짧은 프리픽스를 사용하세요.</item>
+    </plurals>
+    <plurals name="cidr_error_no_room">
+        <item quantity="other">공간이 부족합니다. %2$s의 남은 공간에 호스트 %1$d개가 들어갈 수 없습니다.</item>
+    </plurals>
+    <string name="cidr_error_split">이 네트워크를 분할할 수 없습니다.</string>
+    <string name="cidr_error_start">시작 주소가 IPv4 또는 IPv6 주소가 아닙니다.</string>
+    <string name="cidr_error_end">끝 주소가 IPv4 또는 IPv6 주소가 아닙니다.</string>
+    <string name="cidr_error_mixed_range">시작 주소와 끝 주소는 모두 IPv4이거나 모두 IPv6여야 합니다.</string>
+    <string name="cidr_error_reversed_range">시작 주소가 끝 주소보다 뒤에 있습니다. 두 주소를 서로 바꾸세요.</string>
+    <string name="cidr_error_convert">이 범위를 변환할 수 없습니다.</string>
+</resources>

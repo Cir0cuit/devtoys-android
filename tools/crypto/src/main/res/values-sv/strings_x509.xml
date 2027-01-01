@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="x509_title">Avkodare för X.509-certifikat</string>
+    <string name="x509_description">Granska PEM-, DER- och PKCS#7-certifikat</string>
+    <string name="x509_keywords">x509, certifikat, cert, pem, der, crt, cer, p7b, ssl, tls, pin, fingeravtryck</string>
+    <string name="x509_input">Certifikat i PEM eller Base64</string>
+    <string name="x509_empty">Klistra in ett certifikat eller öppna en .pem-, .crt-, .cer- eller .p7b-fil för att se fälten.</string>
+    <string name="x509_error_input">Det gick inte att läsa certifikatet. Klistra in ett helt PEM-block eller dess Base64-innehåll.</string>
+    <string name="x509_error_file">Det gick inte att läsa något certifikat från filen. Välj en .pem-, .crt-, .cer- eller .p7b-fil.</string>
+    <plurals name="x509_unreadable">
+        <item quantity="one">%1$d certifikatblock kunde inte läsas och visas inte.</item>
+        <item quantity="other">%1$d certifikatblock kunde inte läsas och visas inte.</item>
+    </plurals>
+    <string name="x509_certificate">Certifikat</string>
+    <string name="x509_certificate_of">Certifikat %1$d av %2$d</string>
+    <string name="x509_copy_fields">Kopiera alla fält</string>
+    <string name="x509_share_fields">Dela fälten</string>
+    <string name="x509_more_actions">Fler åtgärder</string>
+    <string name="x509_copy_base64">Kopiera Base64-innehåll</string>
+    <string name="x509_save_pem">Spara som PEM</string>
+    <string name="x509_save_der">Spara som DER (.crt)</string>
+    <string name="x509_show_more">Visa fler (%1$d kvar)</string>
+    <string name="x509_field_subject">Ämne</string>
+    <string name="x509_field_san">Alternativa ämnesnamn</string>
+    <string name="x509_field_issuer">Utfärdare</string>
+    <string name="x509_field_status">Status</string>
+    <string name="x509_field_valid_from">Giltigt från</string>
+    <string name="x509_field_valid_to">Giltigt till</string>
+    <string name="x509_field_public_key">Publik nyckel</string>
+    <string name="x509_field_key_usage">Nyckelanvändning</string>
+    <string name="x509_field_extended_key_usage">Utökad nyckelanvändning</string>
+    <string name="x509_field_basic_constraints">Grundläggande begränsningar</string>
+    <string name="x509_field_serial">Serienummer</string>
+    <string name="x509_field_signature_algorithm">Signaturalgoritm</string>
+    <string name="x509_field_version">Version</string>
+    <string name="x509_field_sha256">SHA-256-fingeravtryck</string>
+    <string name="x509_field_sha1">SHA-1-fingeravtryck</string>
+    <string name="x509_field_pin">Pin för publik nyckel (SHA-256)</string>
+    <string name="x509_field_subject_key_id">Ämnets nyckelidentifierare</string>
+    <string name="x509_field_authority_key_id">Utfärdarens nyckelidentifierare</string>
+    <string name="x509_copied_field">%1$s: %2$s</string>
+    <string name="x509_status_expired">Har gått ut</string>
+    <string name="x509_status_not_yet">Inte giltigt ännu</string>
+    <plurals name="x509_status_valid">
+        <item quantity="one">Giltigt, går ut om %1$d dag</item>
+        <item quantity="other">Giltigt, går ut om %1$d dagar</item>
+    </plurals>
+    <plurals name="x509_key_bits">
+        <item quantity="one">%1$s %2$d bit</item>
+        <item quantity="other">%1$s %2$d bitar</item>
+    </plurals>
+    <string name="x509_san_binary">(binärt)</string>
+    <string name="x509_not_ca">Inte en CA</string>
+    <string name="x509_ca_unlimited">CA, obegränsad sökvägslängd</string>
+    <string name="x509_ca_path_length">CA, sökvägslängd %1$d</string>
+</resources>

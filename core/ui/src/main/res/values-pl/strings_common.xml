@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Wstecz</string>
+    <string name="common_about_tool">Informacje o narzędziu</string>
+    <string name="common_favorite_add">Dodaj do ulubionych</string>
+    <string name="common_favorite_remove">Usuń z ulubionych</string>
+    <string name="common_cancel">Anuluj</string>
+    <string name="common_close">Zamknij</string>
+    <string name="common_done">Gotowe</string>
+    <string name="common_ok">OK</string>
+    <string name="common_clear">Wyczyść</string>
+    <string name="common_copy">Skopiuj</string>
+    <string name="common_paste">Wklej</string>
+    <string name="common_save">Zapisz</string>
+    <string name="common_share">Udostępnij</string>
+    <string name="common_open_file">Otwórz plik</string>
+    <string name="common_search">Szukaj</string>
+    <string name="common_input">Wejście</string>
+    <string name="common_output">Wynik</string>
+    <string name="common_encode">Koduj</string>
+    <string name="common_decode">Dekoduj</string>
+    <string name="common_copy_named">Skopiuj: %1$s</string>
+    <string name="common_clear_named">Wyczyść: %1$s</string>
+    <string name="common_paste_named">Wklej do pola: %1$s</string>
+    <string name="common_output_empty">Tutaj pojawi się wynik.</string>
+    <string name="common_long_text_note">Widoczne pierwsze znaki: %1$,d z %2$,d. Skopiuj lub zapisz, aby uzyskać całość.</string>
+    <string name="common_long_text_locked">%1$s, %2$s. Tekst jest za długi, aby go tu edytować.</string>
+    <string name="common_long_text_beginning">%1$s, %2$s. Widoczny jest początek.</string>
+    <plurals name="common_characters">
+        <item quantity="one">%1$,d znak</item>
+        <item quantity="few">%1$,d znaki</item>
+        <item quantity="many">%1$,d znaków</item>
+        <item quantity="other">%1$,d znaku</item>
+    </plurals>
+    <plurals name="common_lines">
+        <item quantity="one">%1$,d linia</item>
+        <item quantity="few">%1$,d linie</item>
+        <item quantity="many">%1$,d linii</item>
+        <item quantity="other">%1$,d linii</item>
+    </plurals>
+    <string name="common_copied">Skopiowano</string>
+    <string name="common_saved">Zapisano</string>
+    <string name="common_clipboard_too_large">Za duże, aby umieścić w schowku</string>
+    <string name="common_share_too_large">Za duże, aby udostępnić jako tekst. Zapisz jako plik.</string>
+    <string name="common_no_share_target">Żadna aplikacja nie może odebrać udostępnianego tekstu</string>
+    <string name="common_no_file_manager">Nie znaleziono menedżera plików</string>
+    <string name="common_file_open_failed">Nie udało się otworzyć pliku</string>
+    <string name="common_file_save_failed">Nie udało się zapisać pliku</string>
+    <string name="common_file_too_large">Plik jest większy niż %1$s</string>
+</resources>

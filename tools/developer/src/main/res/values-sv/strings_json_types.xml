@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_types_title">JSON till typer</string>
+    <string name="json_types_description">Generera typade modeller från JSON</string>
+    <string name="json_types_keywords">json, typer, kotlin, typescript, swift, go, java, python, csharp, dart, rust, klass, modell</string>
+    <string name="json_types_language">Språk</string>
+    <string name="json_types_library">Bibliotek</string>
+    <string name="json_types_library_none">Inget</string>
+    <string name="json_types_all_nullable">Alla kan vara null</string>
+    <string name="json_types_mutable">Muterbara</string>
+    <string name="json_types_camel_case">Nycklar i camelCase</string>
+    <plurals name="json_types_error_depth">
+        <item quantity="one">JSON-koden är för djupt nästlad. Håll den under %1$d nivå.</item>
+        <item quantity="other">JSON-koden är för djupt nästlad. Håll den under %1$d nivåer.</item>
+    </plurals>
+    <string name="json_types_error_stack">JSON-koden är för djupt nästlad för att konverteras.</string>
+    <string name="json_types_error_invalid">Ogiltig JSON: %1$s</string>
+    <string name="json_types_error_at">rad %1$d, kolumn %2$d: %3$s.</string>
+    <string name="json_types_error_check">kontrollera parenteser, citattecken och kommatecken.</string>
+    <string name="json_types_error_root">den översta nivån måste vara ett objekt eller en array.</string>
+    <string name="json_types_problem_end">JSON-koden tar slut oväntat</string>
+    <string name="json_types_problem_key">En nyckel måste vara en sträng</string>
+    <string name="json_types_problem_colon">\':\' förväntades efter en nyckel</string>
+    <string name="json_types_problem_comma">\',\' eller \'}\' förväntades</string>
+    <string name="json_types_problem_rest">Oväntad text efter JSON-kodens slut</string>
+</resources>

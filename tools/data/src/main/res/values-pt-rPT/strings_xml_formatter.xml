@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_formatter_title">Formatador de XML</string>
+    <string name="xml_formatter_description">Formatar, minificar e consultar XML com XPath</string>
+    <string name="xml_formatter_keywords">formatar, minificar, xpath, consulta, validar, indentar</string>
+    <string name="xml_formatter_input">Entrada XML</string>
+    <string name="xml_formatter_xpath">Consulta XPath (opcional)</string>
+    <string name="xml_formatter_xpath_hint">Use d: para um namespace predefinido</string>
+    <string name="xml_formatter_formatted">XML formatado</string>
+    <string name="xml_formatter_minified">XML minificado</string>
+    <string name="xml_formatter_xpath_result">Resultado</string>
+    <string name="xml_formatter_no_matches">Sem correspondências</string>
+    <plurals name="xml_formatter_matches">
+        <item quantity="one">%1$d correspondência</item>
+        <item quantity="many">%1$d de correspondências</item>
+        <item quantity="other">%1$d correspondências</item>
+    </plurals>
+    <plurals name="xml_formatter_matches_limited">
+        <item quantity="one">%1$d correspondência, a mostrar as primeiras %2$d</item>
+        <item quantity="many">%1$d de correspondências, a mostrar as primeiras %2$d</item>
+        <item quantity="other">%1$d correspondências, a mostrar as primeiras %2$d</item>
+    </plurals>
+    <string name="xml_formatter_error_dtd">Os subconjuntos internos de DTD não são suportados</string>
+    <string name="xml_formatter_error_end_tag">esperava-se %1$s, mas foi encontrado %2$s</string>
+    <string name="xml_formatter_error_query">Não foi possível executar a consulta. %1$s</string>
+    <string name="xml_formatter_error_xpath">Expressão XPath inválida. Verifique a sintaxe, por exemplo %1$s.</string>
+    <string name="xml_formatter_error_xpath_reason">Expressão XPath inválida. %1$s. Verifique a sintaxe, por exemplo %2$s.</string>
+</resources>

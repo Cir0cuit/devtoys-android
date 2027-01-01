@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_title">Podaci o uređaju</string>
+    <string name="device_description">OS, zaslon, ABI, memorija i regija</string>
+    <string name="device_keywords">telefon, mobitel, android, api, sdk, ekran, dpi, abi, memorija, regionalna shema, locale, user agent, build</string>
+    <string name="device_copy_markdown">Kopiraj Markdown</string>
+    <string name="device_section_device">Uređaj</string>
+    <string name="device_section_screen">Zaslon</string>
+    <string name="device_section_memory">Memorija</string>
+    <string name="device_section_locale">Regionalna shema i vrijeme</string>
+    <string name="device_manufacturer">Proizvođač</string>
+    <string name="device_model">Model</string>
+    <string name="device_brand">Marka</string>
+    <string name="device_codename">Kodni naziv</string>
+    <string name="device_product">Proizvod</string>
+    <string name="device_hardware">Hardver</string>
+    <string name="device_soc">SoC</string>
+    <string name="device_abis">Podržani ABI-ji</string>
+    <string name="device_android_version">Verzija Androida</string>
+    <string name="device_api_level">Razina API-ja</string>
+    <string name="device_security_patch">Sigurnosna zakrpa</string>
+    <string name="device_build">Broj builda</string>
+    <string name="device_fingerprint">Identifikator builda</string>
+    <string name="device_kernel">Jezgra</string>
+    <string name="device_unknown">Nepoznato</string>
+    <string name="device_resolution">Razlučivost</string>
+    <string name="device_app_window">Prozor aplikacije</string>
+    <string name="device_density">Gustoća piksela</string>
+    <string name="device_refresh_rate">Učestalost osvježavanja</string>
+    <string name="device_font_scale">Skaliranje fonta</string>
+    <string name="device_refresh_rate_value">%1$s Hz (najviše %2$s Hz)</string>
+    <string name="device_ram_total">Ukupni RAM</string>
+    <string name="device_ram_available">Dostupni RAM</string>
+    <string name="device_heap_limit">Ograničenje heapa aplikacije</string>
+    <string name="device_locale">Regionalna shema</string>
+    <string name="device_languages">Preferirani jezici</string>
+    <string name="device_time_zone">Vremenska zona</string>
+    <string name="device_user_agent">User agent</string>
+    <string name="device_loading">Učitavanje…</string>
+    <string name="device_not_available">Nije dostupno</string>
+</resources>

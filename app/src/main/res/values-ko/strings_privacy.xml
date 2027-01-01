@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_title">DEVTOYS 개인정보처리방침</string>
+    <string name="privacy_updated">최종 업데이트: 2026년 12월</string>
+    <string name="privacy_intro">DevToys는 Bartłomiej Aleksander Smolnik(Cir0cuit)(이하 “저” 또는 “저의”)이 유지 관리하는 오픈소스 애플리케이션입니다. 이 페이지는 애플리케이션(이하 “애플리케이션”)을 사용할 때의 개인정보 수집, 이용 및 공개에 관한 저의 방침을 안내합니다.</string>
+    <string name="privacy_zero_data_title">1. 엄격한 “데이터 제로” 원칙</string>
+    <string name="privacy_zero_data">애플리케이션은 개인정보 보호와 데이터 최소화에 대한 근본적인 약속을 바탕으로 만들어졌습니다. 저는 어떠한 개인정보, 사용 분석 정보, 원격 측정 데이터, 비정상 종료 보고서도 수집, 처리, 기록 또는 전송하지 않습니다.</string>
+    <string name="privacy_local_title">2. 로컬에서만 처리</string>
+    <string name="privacy_local">애플리케이션이 제공하는 모든 작업과 유틸리티는 오직 사용자의 로컬 기기에서만 데이터를 처리합니다. 입력 데이터, 구성 및 생성된 출력은 기기 외부로 나가지 않으며, 저의 서버나 제3자의 인프라를 거치지 않습니다. 애플리케이션은 Android 클라우드 백업에서 제외됩니다. Android의 직접 전송 기능으로 새 기기로 옮기면 설정, 즐겨찾기 및 가져온 제조사 목록이 새 기기로 복사됩니다.</string>
+    <string name="privacy_no_sharing_title">3. 데이터 수집 및 공유 없음</string>
+    <string name="privacy_no_sharing">애플리케이션은 어떠한 데이터도 수집하지 않으므로 제3자, 광고주 또는 분석 서비스 제공업체에 데이터를 공유, 판매 또는 배포하는 일이 전혀 없습니다. 저는 사용자의 행동을 추적하지 않으며, 애플리케이션 사용을 바탕으로 프로필을 만들지도 않습니다.</string>
+    <string name="privacy_permissions_title">4. 기기 권한</string>
+    <string name="privacy_permissions">애플리케이션은 어떠한 기기 권한도 요청하지 않으며 네트워크에 접근할 수 없습니다. 사진 촬영, 이미지 선택, 파일 열기 및 저장은 Android 자체 화면을 통해 이루어지며, 애플리케이션은 사용자가 선택한 항목만 받습니다. 애플리케이션은 사용자가 붙여넣기 버튼을 탭할 때만 클립보드를 읽고, 결과를 복사할 때만 클립보드에 씁니다. MAC 제조사 목록을 가져오면 해당 목록은 앱의 비공개 저장소에만 저장되며 기기 외부로 나가지 않습니다.</string>
+    <string name="privacy_shared_content_title">5. 다른 앱에서 공유된 콘텐츠</string>
+    <string name="privacy_shared_content">Android 공유 메뉴를 통해 텍스트, 이미지 또는 파일을 애플리케이션으로 보내거나 파일 관리자에서 애플리케이션으로 파일을 열 수 있습니다. 공유하거나 연 콘텐츠는 사용자가 선택한 도구(또는 해당 파일 형식을 처리하는 유일한 도구)에만 전달되고, 기기에서 처리되며, 해당 도구가 입력을 보관하는 기간보다 오래 보관되지 않습니다. 긴 텍스트는 애플리케이션의 비공개 캐시에 약 하루 동안 남아 있을 수 있습니다. 콘텐츠는 다른 곳에 저장되거나 전송되지 않습니다. 애플리케이션은 사용자가 명시적으로 공유하거나 연 콘텐츠만 받습니다.</string>
+    <string name="privacy_children_title">6. 아동의 개인정보 보호</string>
+    <string name="privacy_children">저의 엄격한 데이터 제로 방침은 모든 사람에게 적용됩니다. 저는 만 13세 미만의 아동을 포함하여 누구로부터도 개인을 식별할 수 있는 정보를 수집하지 않습니다.</string>
+    <string name="privacy_changes_title">7. 개인정보처리방침의 변경</string>
+    <string name="privacy_changes">이 개인정보처리방침의 변경 사항은 애플리케이션과 공개 소스 저장소에 게시됩니다. 변경 사항은 게시된 시점부터 효력이 발생합니다.</string>
+    <string name="privacy_contact_title">8. 문의</string>
+    <string name="privacy_contact">이 개인정보처리방침에 관해 궁금한 점이 있으면 다음 주소에서 이슈를 등록해 주세요.\n%1$s</string>
+    <string name="privacy_translation_note">이 문서는 번역본입니다. 영어 버전과 차이가 있는 경우 영어 버전이 적용됩니다.</string>
+</resources>

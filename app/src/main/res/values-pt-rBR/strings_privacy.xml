@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_title">POLÍTICA DE PRIVACIDADE DO DEVTOYS</string>
+    <string name="privacy_updated">Última atualização: dezembro de 2026</string>
+    <string name="privacy_intro">O DevToys é um aplicativo de código aberto mantido por Bartłomiej Aleksander Smolnik (Cir0cuit) (“eu”, “mim” ou “meu”). Esta página informa você sobre as minhas políticas de coleta, uso e divulgação de dados pessoais quando você usa o aplicativo (o “Aplicativo”).</string>
+    <string name="privacy_zero_data_title">1. POSTURA RIGOROSA DE “ZERO DADOS”</string>
+    <string name="privacy_zero_data">O Aplicativo é construído sobre um compromisso fundamental com a privacidade e a minimização de dados. Eu não coleto, processo, registro nem transmito dados pessoais, análises de uso, dados de telemetria ou relatórios de falhas.</string>
+    <string name="privacy_local_title">2. SOMENTE PROCESSAMENTO LOCAL</string>
+    <string name="privacy_local">Todas as operações e utilitários oferecidos pelo Aplicativo processam dados estrita e exclusivamente no seu dispositivo local. Os seus dados de entrada, configurações e resultados gerados nunca saem do seu dispositivo e nunca passam pelos meus servidores nem por qualquer infraestrutura de terceiros. O Aplicativo está excluído do backup em nuvem do Android. Se você mudar para um novo dispositivo com a transferência direta do Android, as suas configurações, os favoritos e uma lista de fabricantes importada serão copiados para ele.</string>
+    <string name="privacy_no_sharing_title">3. NENHUMA COLETA OU COMPARTILHAMENTO DE DADOS</string>
+    <string name="privacy_no_sharing">Como o Aplicativo não coleta nenhum dado, não há absolutamente nenhum compartilhamento, venda ou distribuição de dados a terceiros, anunciantes ou provedores de análise. Eu não rastreio o seu comportamento nem crio perfis com base no seu uso do Aplicativo.</string>
+    <string name="privacy_permissions_title">4. PERMISSÕES DO DISPOSITIVO</string>
+    <string name="privacy_permissions">O Aplicativo não solicita nenhuma permissão do dispositivo e não tem acesso à rede. Tirar uma foto, escolher uma imagem e abrir ou salvar um arquivo são ações feitas nas telas do próprio Android, e o Aplicativo recebe apenas o item que você escolher. O Aplicativo lê a área de transferência somente quando você toca em um botão “Colar” e grava nela somente quando você copia um resultado. Se você importar uma lista de fabricantes de endereços MAC, ela será armazenada apenas no armazenamento privado do aplicativo e nunca sairá do seu dispositivo.</string>
+    <string name="privacy_shared_content_title">5. CONTEÚDO COMPARTILHADO DE OUTROS APLICATIVOS</string>
+    <string name="privacy_shared_content">Você pode enviar textos, imagens ou arquivos ao Aplicativo pelo menu de compartilhamento do Android ou abrir arquivos com ele a partir de um gerenciador de arquivos. O conteúdo compartilhado ou aberto é passado apenas para a ferramenta que você escolher (ou para a única ferramenta que lida com aquele tipo de arquivo), processado no seu dispositivo e não é mantido por mais tempo do que essa ferramenta mantém a própria entrada. Textos longos podem permanecer no cache privado do Aplicativo por cerca de um dia. O conteúdo nunca é armazenado em outro lugar nem transmitido. O Aplicativo recebe apenas o que você compartilha ou abre explicitamente.</string>
+    <string name="privacy_children_title">6. PRIVACIDADE DE CRIANÇAS</string>
+    <string name="privacy_children">A minha política rigorosa de zero dados se aplica a todos. Eu não coleto informações de identificação pessoal de ninguém, incluindo crianças menores de 13 anos.</string>
+    <string name="privacy_changes_title">7. ALTERAÇÕES NESTA POLÍTICA DE PRIVACIDADE</string>
+    <string name="privacy_changes">As alterações nesta Política de Privacidade são publicadas no Aplicativo e no repositório público do código-fonte. As alterações entram em vigor quando são publicadas.</string>
+    <string name="privacy_contact_title">8. CONTATO</string>
+    <string name="privacy_contact">Se você tiver dúvidas sobre esta Política de Privacidade, abra uma issue em:\n%1$s</string>
+    <string name="privacy_translation_note">Esta é uma tradução. Se ela divergir da versão em inglês, vale a versão em inglês.</string>
+</resources>

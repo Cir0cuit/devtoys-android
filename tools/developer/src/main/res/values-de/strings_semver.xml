@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="semver_title">SemVer-Vergleich</string>
+    <string name="semver_description">Versionen vergleichen, sortieren, Bereiche prüfen</string>
+    <string name="semver_keywords">semver, version, vergleichen, compare, sortieren, bereich, range, npm, cargo, caret, tilde, abhängigkeit, dependency</string>
+    <string name="semver_mode_compare">Vergleichen</string>
+    <string name="semver_mode_sort">Sortieren</string>
+    <string name="semver_mode_range">Bereich</string>
+    <string name="semver_version_a">Version A</string>
+    <string name="semver_version_b">Version B</string>
+    <string name="semver_error_a">Version A ist kein SemVer. MAJOR.MINOR.PATCH verwenden, z. B. 1.2.3 oder 1.2.3-rc.1.</string>
+    <string name="semver_error_b">Version B ist kein SemVer. MAJOR.MINOR.PATCH verwenden, z. B. 1.2.3 oder 1.2.3-rc.1.</string>
+    <string name="semver_result">Ergebnis</string>
+    <string name="semver_decided_by">Entscheidend</string>
+    <string name="semver_why_major">Major %1$s</string>
+    <string name="semver_why_minor">Minor %1$s</string>
+    <string name="semver_why_patch">Patch %1$s</string>
+    <string name="semver_why_pre_release">Eine Vorabversion kommt vor der zugehörigen fertigen Version</string>
+    <string name="semver_why_longer">Sind die gemeinsamen Bezeichner gleich, gewinnt die längere Vorabversion</string>
+    <string name="semver_why_identifier">Vorabversion, Bezeichner %1$d: %2$s</string>
+    <string name="semver_why_identifier_mixed">Vorabversion, Bezeichner %1$d: %2$s (Zahlen kommen vor Text)</string>
+    <string name="semver_why_build">Gleicher Rang; Build-Metadaten werden ignoriert</string>
+    <string name="semver_why_identical">Identisch</string>
+    <string name="semver_list">Versionen, eine pro Zeile</string>
+    <string name="semver_ascending">Aufsteigend</string>
+    <string name="semver_descending">Absteigend</string>
+    <string name="semver_sorted">Sortiert</string>
+    <plurals name="semver_skipped">
+        <item quantity="one">%1$d Zeile übersprungen, die kein SemVer ist: %2$s</item>
+        <item quantity="other">%1$d Zeilen übersprungen, die kein SemVer sind: %2$s</item>
+    </plurals>
+    <string name="semver_range">Bereich, z. B. ^1.2.3 || &gt;=2.0 &lt;3</string>
+    <string name="semver_requirement">Anforderung, z. B. &gt;=1.2, &lt;1.5</string>
+    <string name="semver_range_means">Bereich bedeutet</string>
+    <string name="semver_highest">Höchste passende Version</string>
+    <string name="semver_none">Keine</string>
+    <plurals name="semver_shown">
+        <item quantity="one">Die ersten %1$d von %2$d Version werden angezeigt. Die höchste passende Version wird aus allen ermittelt.</item>
+        <item quantity="other">Die ersten %1$d von %2$d Versionen werden angezeigt. Die höchste passende Version wird aus allen ermittelt.</item>
+    </plurals>
+    <string name="semver_satisfies">Passt</string>
+    <string name="semver_fails">Erfüllt %1$s nicht</string>
+    <string name="semver_fails_range">Außerhalb des Bereichs</string>
+    <string name="semver_fails_pre_release">Vorabversion ausgeschlossen: Der Bereich nennt keine Vorabversion von %1$s</string>
+    <string name="semver_invalid">Kein SemVer. MAJOR.MINOR.PATCH verwenden.</string>
+    <string name="semver_error_version">„%1$s“ lässt sich nicht als Version lesen.</string>
+    <string name="semver_error_number">Die Zahl %1$s ist zu groß.</string>
+    <string name="semver_error_range">Dieser Bereich lässt sich nicht lesen.</string>
+    <string name="semver_range_forms">Formen wie ^1.2.3, ~1.2, 1.x oder &gt;=1.0 &lt;2.0 verwenden.</string>
+</resources>

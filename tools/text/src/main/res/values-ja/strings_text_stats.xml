@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_stats_title">テキスト統計</string>
+    <string name="text_stats_description">文字数、単語数、行数、バイト数をカウント</string>
+    <string name="text_stats_keywords">count, statistics, analyzer, length, words, characters, bytes, graphemes, lines, 文字数カウント, 単語数, 行数, 分析, 書記素</string>
+    <string name="text_stats_chars">文字数 (UTF-16 単位)</string>
+    <string name="text_stats_code_points">コードポイント数</string>
+    <string name="text_stats_graphemes">書記素数 (見た目の文字数)</string>
+    <string name="text_stats_words">単語数</string>
+    <string name="text_stats_sentences">文の数</string>
+    <string name="text_stats_lines">行数</string>
+    <plurals name="text_stats_lines_value">
+        <item quantity="other">%1$d (空行以外 %2$d)</item>
+    </plurals>
+    <string name="text_stats_longest_line">最も長い行</string>
+    <plurals name="text_stats_longest_line_value">
+        <item quantity="other">%1$d 文字</item>
+    </plurals>
+    <string name="text_stats_line_endings">改行コード</string>
+    <string name="text_stats_line_endings_none">なし</string>
+    <string name="text_stats_line_endings_mixed">混在 (%1$s)</string>
+    <string name="text_stats_bytes">バイト数</string>
+    <string name="text_stats_latin1_not_encodable">Latin-1 ではエンコード不可</string>
+    <string name="text_stats_reading_time">読了時間</string>
+    <string name="text_stats_under_one_minute">1 分未満</string>
+    <plurals name="text_stats_minutes">
+        <item quantity="other">%1$d 分</item>
+    </plurals>
+    <string name="text_stats_top_words">頻出単語</string>
+</resources>

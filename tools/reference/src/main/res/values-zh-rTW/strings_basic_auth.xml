@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="basic_auth_title">Basic Auth 標頭</string>
+    <string name="basic_auth_description">建立和解碼 HTTP Basic 驗證標頭</string>
+    <string name="basic_auth_keywords">basic, auth, authorization, 驗證, 授權, 標頭, 認證資訊, 帳號密碼, http, base64, curl</string>
+    <string name="basic_auth_input">Authorization 標頭或 Token</string>
+    <string name="basic_auth_username">使用者名稱</string>
+    <string name="basic_auth_password">密碼</string>
+    <string name="basic_auth_password_show">顯示密碼</string>
+    <string name="basic_auth_password_hide">隱藏密碼</string>
+    <string name="basic_auth_header">標頭</string>
+    <string name="basic_auth_value">值</string>
+    <string name="basic_auth_error_user_colon">使用者名稱不能包含冒號 (:)，請將其移除。只有密碼可以包含冒號。</string>
+    <string name="basic_auth_error_not_base64">這不是有效的 Base64。請貼上完整標頭，或「Basic」後面的值。</string>
+    <string name="basic_auth_error_no_colon">解碼後的文字沒有冒號，不符合「使用者名稱:密碼」格式。請確認貼上的是 Basic 驗證的值。</string>
+</resources>

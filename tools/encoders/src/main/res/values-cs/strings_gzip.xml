@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gzip_description">Komprese a dekomprese GZip, Zlib, Deflate</string>
+    <string name="gzip_keywords">gzip, zlib, deflate, inflate, komprimovat, dekomprimovat, komprese, rozbalit, gz</string>
+    <string name="gzip_mode_compress">Komprimovat</string>
+    <string name="gzip_mode_decompress">Dekomprimovat</string>
+    <string name="gzip_encoding_hex">Hex</string>
+    <string name="gzip_input_compress">Text ke kompresi</string>
+    <string name="gzip_input_decompress">Base64 nebo hex k dekompresi</string>
+    <string name="gzip_close_file">Zavřít soubor</string>
+    <string name="gzip_summary">%1$s · %2$s → %3$s</string>
+    <string name="gzip_summary_ratio">%1$s · %2$s → %3$s (%4$d %%)</string>
+    <string name="gzip_output_decompressed">Dekomprimováno</string>
+    <string name="gzip_output_hex">Komprimováno (hex)</string>
+    <string name="gzip_output_base64">Komprimováno (Base64)</string>
+    <string name="gzip_too_large_to_show">Výsledek je příliš velký na zobrazení. Uložte ho jako soubor.</string>
+    <string name="gzip_error_invalid">Toto nejsou platná data %1$s, nebo jsou neúplná. Zkontrolujte, zda byl zkopírován celý vstup.</string>
+    <string name="gzip_error_output_too_large">Dekomprimovaná data jsou větší než %1$s.</string>
+    <string name="gzip_error_file_too_large">Tento soubor je větší než %1$s.</string>
+    <string name="gzip_error_file_open">Soubor se nepodařilo otevřít.</string>
+</resources>

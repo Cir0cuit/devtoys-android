@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hash_title">Хеш / контролна сума</string>
+    <string name="hash_description">Хеширање текста или фајлова: MD5, SHA и CRC</string>
+    <string name="hash_keywords">hash, md5, sha, checksum, crc32, sha256sum, хеширање, контролни збир, фајл, датотека, провера, интегритет</string>
+    <string name="hash_mode_text">Текст</string>
+    <string name="hash_mode_files">Фајлови</string>
+    <string name="hash_text_label">Текст</string>
+    <string name="hash_input_encoding">Улаз</string>
+    <string name="hash_output_format">Излаз</string>
+    <string name="hash_choose_files">Изабери фајлове</string>
+    <plurals name="hash_file_count">
+        <item quantity="one">%1$d фајл</item>
+        <item quantity="few">%1$d фајла</item>
+        <item quantity="other">%1$d фајлова</item>
+    </plurals>
+    <string name="hash_files_read_failed">Није могуће прочитати фајлове. Изаберите их поново.</string>
+    <string name="hash_compare_label">Контролна сума за поређење (опционо)</string>
+    <string name="hash_compare_paste">Налепи контролну суму</string>
+    <string name="hash_compare_match">Подудара се: %1$s</string>
+    <string name="hash_compare_no_match">Нема подударања. Проверите да ли је контролна сума потпуна и да ли је изабран њен алгоритам.</string>
+    <string name="hash_verify_open">Провери помоћу фајла са контролним сумама</string>
+    <string name="hash_verify_against">Провера према фајлу %1$s</string>
+    <string name="hash_verify_stop">Заустави проверу</string>
+    <string name="hash_verify_no_lines">У фајлу %1$s нема редова са контролним сумама. Користите формат sha256sum или BSD.</string>
+    <string name="hash_status_ok">У реду</string>
+    <string name="hash_status_failed">Не одговара</string>
+    <string name="hash_status_pending">Провера</string>
+    <string name="hash_status_missing">Недостаје</string>
+    <plurals name="hash_verify_rest_pending">
+        <item quantity="one">Проверава се %1$,d наведени фајл</item>
+        <item quantity="few">Проверавају се %1$,d наведена фајла</item>
+        <item quantity="other">Проверава се %1$,d наведених фајлова</item>
+    </plurals>
+    <plurals name="hash_verify_rest_missing">
+        <item quantity="one">Није изабран %1$,d наведени фајл</item>
+        <item quantity="few">Нису изабрана %1$,d наведена фајла</item>
+        <item quantity="other">Није изабрано %1$,d наведених фајлова</item>
+    </plurals>
+    <string name="hash_copy_all">Копирај све</string>
+</resources>

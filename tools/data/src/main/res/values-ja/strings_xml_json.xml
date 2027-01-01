@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_json_description">XML と JSON を相互に変換</string>
+    <string name="xml_json_keywords">xml, json, converter, soap, rss, 変換, コンバーター</string>
+    <string name="xml_json_to_json">XML → JSON</string>
+    <string name="xml_json_to_xml">JSON → XML</string>
+    <string name="xml_json_root_element">ルート要素 (省略可)</string>
+    <string name="xml_json_root_element_hint">空欄の場合は唯一の最上位キーを使用</string>
+    <string name="xml_json_error_convert">JSON を変換できませんでした。</string>
+    <string name="xml_json_error_one_key">ルート要素の名前にするため、JSON の最上位のキーは 1 つだけにする必要があります。全体を囲むルート要素の名前を入力してください。</string>
+    <string name="xml_json_error_root_array">「%1$s」の値が配列のため、ルート要素が複数になります。全体を囲むルート要素の名前を入力してください。</string>
+    <string name="xml_json_error_attribute_name">「%1$s」は有効な XML 属性名ではありません。キーの名前を変更してください。</string>
+    <string name="xml_json_error_element_name">「%1$s」は有効な XML 要素名ではありません。文字またはアンダースコアで始まり、スペースを含まないキー名に変更してください。</string>
+</resources>

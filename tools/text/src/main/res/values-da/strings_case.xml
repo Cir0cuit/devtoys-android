@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="case_title">Store og små bogstaver</string>
+    <string name="case_description">Konvertér tekst til store/små bogstaver, title, camel, snake eller kebab case</string>
+    <string name="case_keywords">case, upper, lower, camel, snake, kebab, title, slug, slugify, train, dot, versaler, minuskler, konvertere</string>
+    <string name="case_upper">Store bogstaver</string>
+    <string name="case_lower">Små bogstaver</string>
+    <string name="case_title_case">Title case</string>
+    <string name="case_sentence">Som i en sætning</string>
+    <string name="case_slug">Slug</string>
+    <string name="case_ascii_fold">Uden accenter (ASCII)</string>
+    <string name="case_swap">Byt store og små</string>
+    <string name="case_alternating">Skiftevis små og store</string>
+    <string name="case_detected">Genkendt: %1$s</string>
+    <string name="case_share_named">Del “%1$s”</string>
+    <string name="case_device_locale">Brug enhedens landestandard til almindelig tekst</string>
+    <string name="case_hint">Tryk på en række for at kopiere den, og hold fingeren på den for at dele.</string>
+</resources>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="line_tools_title">Nástroje na riadky</string>
+    <string name="line_tools_description">Zoradenie, filter, deduplikácia, spájanie a opravy riadkov</string>
+    <string name="line_tools_keywords">line, riadok, sort, zoradiť, dedupe, duplikáty, počet, grep, filtrovať, spojiť, rozdeliť, crlf, uniq, zamiešať</string>
+    <string name="line_tools_operation">Operácia</string>
+    <string name="line_tools_op_sort">Zoradiť A–Z</string>
+    <string name="line_tools_op_sort_desc">Zoradiť Z–A</string>
+    <string name="line_tools_op_natural">Zoradiť prirodzene</string>
+    <string name="line_tools_op_sort_ignore_case">Zoradiť bez ohľadu na veľkosť písmen</string>
+    <string name="line_tools_op_sort_length">Zoradiť podľa dĺžky</string>
+    <string name="line_tools_op_reverse">Obrátiť poradie</string>
+    <string name="line_tools_op_shuffle">Zamiešať</string>
+    <string name="line_tools_op_dedupe">Odstrániť duplikáty</string>
+    <string name="line_tools_op_dedupe_ignore_case">Odstrániť duplikáty bez ohľadu na veľkosť písmen</string>
+    <string name="line_tools_op_duplicates">Ponechať iba duplikáty</string>
+    <string name="line_tools_op_count_each">Spočítať výskyty</string>
+    <string name="line_tools_op_filter">Filtrovať riadky (grep)</string>
+    <string name="line_tools_op_join">Spojiť riadky do zoznamu</string>
+    <string name="line_tools_op_split">Rozdeliť na riadky</string>
+    <string name="line_tools_op_remove_blank">Odstrániť prázdne riadky</string>
+    <string name="line_tools_op_trim">Orezať riadky</string>
+    <string name="line_tools_op_trim_end">Odstrániť biele znaky na konci</string>
+    <string name="line_tools_op_number">Očíslovať riadky</string>
+    <string name="line_tools_op_unnumber">Odstrániť čísla riadkov</string>
+    <string name="line_tools_op_tabs_to_spaces">Tabulátory na medzery</string>
+    <string name="line_tools_op_spaces_to_tabs">Úvodné medzery na tabulátory</string>
+    <string name="line_tools_op_to_lf">Konce riadkov na LF</string>
+    <string name="line_tools_op_to_crlf">Konce riadkov na CRLF</string>
+    <string name="line_tools_op_remove_bom">Odstrániť BOM</string>
+    <string name="line_tools_pattern_regex">Regulárny výraz</string>
+    <string name="line_tools_pattern_text">Hľadaný text</string>
+    <string name="line_tools_invert">Invertovať</string>
+    <string name="line_tools_shuffle_again">Zamiešať znova</string>
+    <string name="line_tools_separator">Oddeľovač</string>
+    <string name="line_tools_wrap">Zátvorky</string>
+    <string name="line_tools_wrap_none">Žiadne</string>
+    <string name="line_tools_quote">Úvodzovky</string>
+    <string name="line_tools_quote_none">Žiadne</string>
+    <string name="line_tools_quote_single">\'a\' (vnútri zdvojí \')</string>
+    <string name="line_tools_quote_double">\"a\" (vnútri \\\")</string>
+    <string name="line_tools_delimiter">Oddeľovač</string>
+    <string name="line_tools_delimiter_hint">Prázdne = rozdeliť podľa bielych znakov</string>
+    <string name="line_tools_tab_width">Šírka tabulátora</string>
+    <string name="line_tools_output_title">Výstup, %1$s</string>
+    <string name="line_tools_output_title_ending">Výstup, %1$s, %2$s</string>
+    <plurals name="line_tools_lines">
+        <item quantity="one">%1$d riadok</item>
+        <item quantity="few">%1$d riadky</item>
+        <item quantity="many">%1$d riadka</item>
+        <item quantity="other">%1$d riadkov</item>
+    </plurals>
+    <plurals name="line_tools_lines_of">
+        <item quantity="one">%1$d z %2$d riadka</item>
+        <item quantity="few">%1$d z %2$d riadkov</item>
+        <item quantity="many">%1$d z %2$d riadka</item>
+        <item quantity="other">%1$d z %2$d riadkov</item>
+    </plurals>
+    <string name="line_tools_mixed_endings">zmiešané konce riadkov</string>
+    <string name="line_tools_ending_and_bom">%1$s, BOM</string>
+    <string name="line_tools_error_regex">Neplatný regex: %1$s. Špeciálne znaky ako ( [ . * escapujte pomocou \\.</string>
+    <string name="line_tools_error_unclosed_class">chýba ] na konci triedy znakov</string>
+    <string name="line_tools_error_too_large">Výsledok je príliš veľký pre pamäť tohto zariadenia.</string>
+</resources>

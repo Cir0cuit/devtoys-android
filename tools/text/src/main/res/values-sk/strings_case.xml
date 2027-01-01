@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="case_title">Prevodník veľkosti písmen</string>
+    <string name="case_description">Prevod textu na veľké a malé písmená, title, camel, snake alebo kebab case</string>
+    <string name="case_keywords">case, upper, lower, veľké písmená, malé písmená, camel, snake, kebab, title, slug, slugify, train, dot</string>
+    <string name="case_upper">Veľké písmená</string>
+    <string name="case_lower">Malé písmená</string>
+    <string name="case_title_case">Veľké na začiatku slov</string>
+    <string name="case_sentence">Veľké na začiatku viet</string>
+    <string name="case_slug">Slug</string>
+    <string name="case_ascii_fold">Bez diakritiky (ASCII)</string>
+    <string name="case_swap">Vymeniť veľké a malé</string>
+    <string name="case_alternating">Striedavo malé a veľké</string>
+    <string name="case_detected">Rozpoznané: %1$s</string>
+    <string name="case_share_named">Zdieľať: %1$s</string>
+    <string name="case_device_locale">Pri bežnom texte použiť miestne nastavenia zariadenia</string>
+    <string name="case_hint">Klepnutím riadok skopírujete, pridržaním ho môžete zdieľať.</string>
+</resources>

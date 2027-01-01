@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_palette_title">Генератор на цветови палитри</string>
+    <string name="color_palette_description">Хармонични цветови схеми от един цвят</string>
+    <string name="color_palette_keywords">color, palette, hex, rgb, scheme, tailwind, shades, tints, image, цвят, палитра, нюанси, схема, изображение</string>
+    <string name="color_palette_pick_image">Палитра от изображение</string>
+    <string name="color_palette_hint">Докоснете цвят, за да го копирате. Натиснете и задръжте, за да го направите основен.</string>
+    <string name="color_palette_use_as_base">Задаване на %1$s като основен цвят</string>
+    <string name="color_palette_from_image">От изображението</string>
+    <string name="color_palette_complementary">Допълващи се</string>
+    <string name="color_palette_analogous">Аналогични</string>
+    <string name="color_palette_triadic">Триада</string>
+    <string name="color_palette_monochromatic">Монохромни</string>
+    <string name="color_palette_tints_and_shades">По-светли и по-тъмни нюанси</string>
+    <string name="color_palette_export_as">Експортиране като</string>
+    <string name="color_palette_share_scale">Споделяне на скалата</string>
+    <string name="color_palette_scale">Скала</string>
+    <string name="color_palette_export_css">CSS променливи</string>
+    <string name="color_palette_export_tailwind">Tailwind конфигурация</string>
+    <string name="color_palette_export_json">Design tokens (JSON)</string>
+</resources>

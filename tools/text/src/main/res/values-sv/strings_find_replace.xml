@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_replace_title">Sök och ersätt</string>
+    <string name="find_replace_description">Ersätt text eller regex-träffar</string>
+    <string name="find_replace_keywords">sök, hitta, ersätt, byt ut, regex, find, replace, sed</string>
+    <string name="find_replace_find">Sök</string>
+    <string name="find_replace_with">Ersätt med</string>
+    <string name="find_replace_with_syntax">Ersätt med (%1$s)</string>
+    <string name="find_replace_whole_word">Hela ord</string>
+    <string name="find_replace_multiline">^$ per rad</string>
+    <string name="find_replace_dot_all">. matchar radbrytning</string>
+    <string name="find_replace_result">Resultat</string>
+    <plurals name="find_replace_count">
+        <item quantity="one">%1$d träff ersatt</item>
+        <item quantity="other">%1$d träffar ersatta</item>
+    </plurals>
+    <string name="find_replace_share_result">Dela resultatet</string>
+    <string name="find_replace_copy_result">Kopiera resultatet</string>
+    <string name="find_replace_error_pattern">Ogiltigt mönster: %1$s. Escapa specialtecken med \\ eller inaktivera ”Regex”.</string>
+    <string name="find_replace_error_pattern_at">Ogiltigt mönster: %1$s nära position %2$d. Escapa specialtecken med \\ eller inaktivera ”Regex”.</string>
+    <string name="find_replace_error_replacement">Ogiltig ersättning: %1$s. Skriv ett vanligt $ som %2$s och ett vanligt \\ som %3$s.</string>
+    <string name="find_replace_error_group">Ogiltig ersättning: %1$s. Använd ett gruppnummer som finns i mönstret.</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="number_base_title">Convertisseur de bases</string>
+    <string name="number_base_description">Convertir des nombres entre bin, oct, déc et hex</string>
+    <string name="number_base_keywords">base, base numérique, convertir, nombre, binaire, décimal, octal, hexadécimal, hex, complément à deux, signé, endian, boutisme, radix</string>
+    <string name="number_base_number">Nombre</string>
+    <string name="number_base_input_base">Base d\'entrée</string>
+    <string name="number_base_tab_dec">Déc</string>
+    <string name="number_base_tab_hex">Hex</string>
+    <string name="number_base_tab_bin">Bin</string>
+    <string name="number_base_tab_oct">Oct</string>
+    <string name="number_base_width">Largeur en bits</string>
+    <string name="number_base_width_any">Libre</string>
+    <string name="number_base_width_bits">%1$d bits</string>
+    <string name="number_base_other_base">Autre base</string>
+    <string name="number_base_group_digits">Grouper les chiffres</string>
+    <string name="number_base_prefix">Préfixe</string>
+    <string name="number_base_decimal">Décimal</string>
+    <string name="number_base_unsigned">Non signé</string>
+    <string name="number_base_signed">Signé</string>
+    <string name="number_base_hexadecimal">Hexadécimal</string>
+    <string name="number_base_binary">Binaire</string>
+    <string name="number_base_octal">Octal</string>
+    <string name="number_base_base_n">Base %1$d</string>
+    <string name="number_base_bytes_big_endian">Octets, big-endian</string>
+    <string name="number_base_bytes_little_endian">Octets, little-endian</string>
+    <string name="number_base_error_decimal">Ce n\'est pas un nombre décimal valide. Utilisez les chiffres 0-9.</string>
+    <string name="number_base_error_hexadecimal">Ce n\'est pas un nombre hexadécimal valide. Utilisez les chiffres 0-9 et A-F.</string>
+    <string name="number_base_error_binary">Ce n\'est pas un nombre binaire valide. Utilisez uniquement 0 et 1.</string>
+    <string name="number_base_error_octal">Ce n\'est pas un nombre octal valide. Utilisez les chiffres 0-7.</string>
+    <plurals name="number_base_error_too_wide">
+        <item quantity="one">Ce nombre ne tient pas sur %1$d bit. Choisissez une largeur supérieure ou « Libre ».</item>
+        <item quantity="many">Ce nombre ne tient pas sur %1$d de bits. Choisissez une largeur supérieure ou « Libre ».</item>
+        <item quantity="other">Ce nombre ne tient pas sur %1$d bits. Choisissez une largeur supérieure ou « Libre ».</item>
+    </plurals>
+</resources>

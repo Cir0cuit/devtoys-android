@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cidr_title">CIDR hesaplayıcı</string>
+    <string name="cidr_description">Bir alt ağın adres aralığını hesaplayın</string>
+    <string name="cidr_keywords">ip, subnet, alt ağ, ağ maskesi, netmask, vlsm, böl, aralık, birleştir, merge, aggregate, wildcard</string>
+    <string name="cidr_mode_subnet">Alt ağ</string>
+    <string name="cidr_mode_split">Böl</string>
+    <string name="cidr_mode_range">Aralık</string>
+    <string name="cidr_mode_merge">Birleştir</string>
+    <string name="cidr_input">Adres ve önek veya ağ maskesi</string>
+    <string name="cidr_network">Ağ</string>
+    <string name="cidr_netmask">Ağ maskesi</string>
+    <string name="cidr_wildcard">Wildcard maskesi</string>
+    <string name="cidr_netmask_hex">Ağ maskesi (hex)</string>
+    <string name="cidr_netmask_binary">Ağ maskesi (ikili)</string>
+    <string name="cidr_broadcast">Broadcast</string>
+    <string name="cidr_no_broadcast_link">Yok (noktadan noktaya bağlantı)</string>
+    <string name="cidr_no_broadcast_host">Yok (tek host)</string>
+    <string name="cidr_first_host">İlk host</string>
+    <string name="cidr_last_host">Son host</string>
+    <string name="cidr_usable_hosts">Kullanılabilir host sayısı</string>
+    <string name="cidr_first_address">İlk adres</string>
+    <string name="cidr_last_address">Son adres</string>
+    <string name="cidr_total_addresses">Toplam adres sayısı</string>
+    <string name="cidr_subnets_64">/64 alt ağ sayısı</string>
+    <string name="cidr_reverse_zone">Ters DNS bölgesi</string>
+    <string name="cidr_all_addresses">Tüm adresler</string>
+    <string name="cidr_tests">Sınanacak adresler, her satıra bir tane</string>
+    <string name="cidr_membership">Ait olduğu ağ</string>
+    <string name="cidr_member_in">%1$s: %2$s içinde</string>
+    <string name="cidr_member_none">%1$s: hiçbir aralıkta değil</string>
+    <string name="cidr_member_invalid">%1$s: IP adresi değil</string>
+    <string name="cidr_split_input">Bölünecek ağ</string>
+    <string name="cidr_split_by_prefix">Öneke göre</string>
+    <string name="cidr_split_by_hosts">Host sayısına göre</string>
+    <string name="cidr_split_prefix">Yeni önek uzunluğu</string>
+    <string name="cidr_split_hosts">Alt ağ başına host sayısı, örneğin 50, 20, 10</string>
+    <string name="cidr_subnets_label">Alt ağlar</string>
+    <plurals name="cidr_subnets">
+        <item quantity="one">%1$d alt ağ</item>
+        <item quantity="other">%1$d alt ağ</item>
+    </plurals>
+    <plurals name="cidr_subnets_shown">
+        <item quantity="one">%2$d alt ağın ilk %1$d tanesi gösteriliyor.</item>
+        <item quantity="other">%2$d alt ağın ilk %1$d tanesi gösteriliyor.</item>
+    </plurals>
+    <string name="cidr_subnet_usable">%1$d kullanılabilir</string>
+    <string name="cidr_subnet_needs_usable">%1$d gerekli, %2$d kullanılabilir</string>
+    <string name="cidr_share_csv">CSV olarak paylaş</string>
+    <string name="cidr_range_start">Başlangıç adresi</string>
+    <string name="cidr_range_end">Bitiş adresi</string>
+    <string name="cidr_range_result">CIDR blokları</string>
+    <string name="cidr_merge_input">CIDR listesi, her satıra bir tane</string>
+    <string name="cidr_merge_result">Birleştirilmiş (girdi: %1$d, çıktı: %2$d)</string>
+    <string name="cidr_error_empty">Bir adres ve önek girin, örneğin 192.168.1.0/24.</string>
+    <string name="cidr_error_address">“%1$s” bir IPv4 veya IPv6 adresi değil. 192.168.1.0/24 veya 2001:db8::/32 gibi bir biçim kullanın.</string>
+    <string name="cidr_error_parts">Tek bir adres ve tek bir önek girin, örneğin 192.168.1.0/24.</string>
+    <string name="cidr_error_prefix">“%1$s” bir önek uzunluğu veya 255.255.255.0 gibi kesintisiz bir ağ maskesi değil.</string>
+    <string name="cidr_error_prefix_range">Önek uzunluğu 0 ile %1$d arasında olmalıdır.</string>
+    <string name="cidr_error_invalid">Geçerli bir CIDR aralığı değil.</string>
+    <string name="cidr_error_line">Satır %1$d: %2$s</string>
+    <string name="cidr_error_list">Liste okunamadı.</string>
+    <string name="cidr_error_new_prefix">Yeni önek uzunluğunu sayı olarak girin, örneğin 26.</string>
+    <string name="cidr_error_new_prefix_range">Yeni önek %1$d ile %2$d arasında olmalıdır.</string>
+    <string name="cidr_error_no_counts">Host sayılarını virgülle ayırarak girin, örneğin 50, 20, 10.</string>
+    <string name="cidr_error_host_count">“%1$s” geçerli bir host sayısı değil. 0\'dan büyük tam sayılar girin.</string>
+    <plurals name="cidr_error_too_many_counts">
+        <item quantity="one">En fazla %1$d host sayısı girin.</item>
+        <item quantity="other">En fazla %1$d host sayısı girin.</item>
+    </plurals>
+    <plurals name="cidr_error_hosts_do_not_fit">
+        <item quantity="one">%1$d host, /%2$s ağına sığmıyor. Daha kısa bir önek kullanın.</item>
+        <item quantity="other">%1$d host, /%2$s ağına sığmıyor. Daha kısa bir önek kullanın.</item>
+    </plurals>
+    <plurals name="cidr_error_no_room">
+        <item quantity="one">Yeterli yer yok: %1$d host, %2$s ağının kalan kısmına sığmıyor.</item>
+        <item quantity="other">Yeterli yer yok: %1$d host, %2$s ağının kalan kısmına sığmıyor.</item>
+    </plurals>
+    <string name="cidr_error_split">Bu ağ bölünemedi.</string>
+    <string name="cidr_error_start">Başlangıç, bir IPv4 veya IPv6 adresi değil.</string>
+    <string name="cidr_error_end">Bitiş, bir IPv4 veya IPv6 adresi değil.</string>
+    <string name="cidr_error_mixed_range">Başlangıç ve bitişin ikisi de IPv4 veya ikisi de IPv6 olmalıdır.</string>
+    <string name="cidr_error_reversed_range">Başlangıç adresi bitiş adresinden sonra geliyor. Yerlerini değiştirin.</string>
+    <string name="cidr_error_convert">Bu aralık dönüştürülemedi.</string>
+</resources>

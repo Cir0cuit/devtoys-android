@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gzip_description">Comprimă și decomprimă GZip, Zlib, Deflate</string>
+    <string name="gzip_keywords">zlib, inflate, comprimare, decomprimare, compresie, compress, decompress, gz, arhivă</string>
+    <string name="gzip_mode_compress">Comprimă</string>
+    <string name="gzip_mode_decompress">Decomprimă</string>
+    <string name="gzip_encoding_hex">Hex</string>
+    <string name="gzip_input_compress">Text de comprimat</string>
+    <string name="gzip_input_decompress">Base64 sau hex de decomprimat</string>
+    <string name="gzip_close_file">Închide fișierul</string>
+    <string name="gzip_summary">%1$s · %2$s → %3$s</string>
+    <string name="gzip_summary_ratio">%1$s · %2$s → %3$s (%4$d%%)</string>
+    <string name="gzip_output_decompressed">Decomprimat</string>
+    <string name="gzip_output_hex">Comprimat (hex)</string>
+    <string name="gzip_output_base64">Comprimat (Base64)</string>
+    <string name="gzip_too_large_to_show">Prea mare pentru a fi afișat aici. Salvează-l ca fișier.</string>
+    <string name="gzip_error_invalid">Datele nu sunt %1$s valid sau sunt incomplete. Verifică dacă intrarea a fost copiată complet.</string>
+    <string name="gzip_error_output_too_large">Datele decomprimate depășesc %1$s.</string>
+    <string name="gzip_error_file_too_large">Fișierul depășește %1$s.</string>
+    <string name="gzip_error_file_open">Fișierul nu a putut fi deschis.</string>
+</resources>

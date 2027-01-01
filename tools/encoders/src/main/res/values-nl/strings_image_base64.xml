@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="image_base64_title">Afbeelding ↔ Base64</string>
+    <string name="image_base64_description">Afbeeldingen omzetten in Base64 en terug</string>
+    <string name="image_base64_keywords">image, encode, decode, coderen, decoderen, foto, plaatje, data-uri</string>
+    <string name="image_base64_mode_encode">Naar Base64</string>
+    <string name="image_base64_mode_decode">Naar afbeelding</string>
+    <string name="image_base64_pick_image">Afbeelding kiezen</string>
+    <string name="image_base64_take_photo">Foto maken</string>
+    <string name="image_base64_no_camera">Er is geen camera-app beschikbaar</string>
+    <string name="image_base64_add_prefix">Data-URI-prefix toevoegen</string>
+    <string name="image_base64_selected_image">Gekozen afbeelding</string>
+    <string name="image_base64_save_txt">Opslaan als .txt</string>
+    <string name="image_base64_copy_all">Alles kopiëren</string>
+    <string name="image_base64_copy_all_unavailable">Alles kopiëren, niet beschikbaar: te lang voor het klembord</string>
+    <string name="image_base64_clipboard_too_long">Te lang voor het klembord van Android. Sla het op als tekstbestand.</string>
+    <string name="image_base64_shortened">De eerste %1$d van %2$,d tekens worden getoond.</string>
+    <string name="image_base64_warning_not_image">Dit bestand kan niet als afbeelding worden gelezen. De uitvoer bevat daarom de gecodeerde ruwe bytes.</string>
+    <string name="image_base64_error_too_large">Deze afbeelding is te groot om te laden. Probeer een kleinere.</string>
+    <string name="image_base64_error_open">Kan de afbeelding niet laden: het bestand kan niet worden geopend. Probeer een ander bestand.</string>
+    <string name="image_base64_error_load_reason">Kan de afbeelding niet laden: %1$s. Probeer een ander bestand.</string>
+    <string name="image_base64_error_load">Kan de afbeelding niet laden. Probeer een ander bestand.</string>
+    <string name="image_base64_load_txt">.txt laden</string>
+    <string name="image_base64_save_png">PNG opslaan</string>
+    <string name="image_base64_decode_input">Base64 of data-URI</string>
+    <string name="image_base64_preview">Voorbeeld · %1$d × %2$d</string>
+    <string name="image_base64_decoded_image">Gedecodeerde afbeelding</string>
+    <string name="image_base64_share_chooser">Afbeelding delen</string>
+    <string name="image_base64_error_share">Kan de afbeelding niet delen</string>
+    <string name="image_base64_error_not_image">Deze Base64 is geen afbeelding die dit apparaat kan lezen. Controleer of alles er staat.</string>
+    <string name="image_base64_error_invalid">Kan deze Base64 niet decoderen. Controleer of alles er staat.</string>
+    <string name="image_base64_error_too_large_device">Deze afbeelding is te groot voor dit apparaat. Probeer een kleinere.</string>
+    <string name="image_base64_error_clipboard_empty">Het klembord bevat geen tekst. Kopieer eerst de Base64.</string>
+    <string name="image_base64_error_clipboard">Kan het klembord niet lezen. Probeer een .txt-bestand te laden.</string>
+    <string name="image_base64_error_text_file_reason">Kan het tekstbestand niet lezen: %1$s</string>
+    <string name="image_base64_error_text_file">Kan het tekstbestand niet lezen.</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hex_title">Hex 인코더 / 디코더</string>
+    <string name="hex_description">텍스트와 hex 바이트 간 변환</string>
+    <string name="hex_keywords">hex, encode, hexdump, bytes, c array, 16진수, 헥사, 바이트, 인코딩, 헥스 덤프, C 배열</string>
+    <string name="hex_format">형식</string>
+    <string name="hex_format_plain">구분 없음</string>
+    <string name="hex_format_spaced">공백 구분</string>
+    <string name="hex_format_colons">콜론 구분</string>
+    <string name="hex_format_escaped">\\x 이스케이프</string>
+    <string name="hex_format_list">0x 목록</string>
+    <string name="hex_format_c_array">C 배열</string>
+    <string name="hex_format_kotlin">Kotlin 바이트</string>
+    <string name="hex_format_python">Python 바이트</string>
+    <string name="hex_format_dump">Hex 덤프</string>
+    <string name="hex_uppercase">대문자</string>
+    <string name="hex_error_not_hex">입력에 16진수 숫자(0-9, a-f)가 아닌 문자가 있습니다.</string>
+    <string name="hex_error_odd_length">hex의 자릿수는 짝수여야 합니다. 맨 앞에 0을 추가하거나 숫자 하나를 지우세요.</string>
+    <string name="hex_error_byte_value">“%1$s” 값은 바이트 값이 아닙니다.</string>
+    <string name="hex_error_dump_repeated">이 덤프에는 반복되는 줄이 생략되어 있습니다(*). hexdump -Cv로 다시 만드세요.</string>
+    <string name="hex_error_dump_line">hex 덤프에 속하지 않는 줄입니다: %1$s</string>
+</resources>

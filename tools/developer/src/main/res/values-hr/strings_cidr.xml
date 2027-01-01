@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cidr_title">CIDR kalkulator</string>
+    <string name="cidr_description">Izračun raspona adresa podmreže</string>
+    <string name="cidr_keywords">ip, podmreža, mreža, maska, netmask, subnet, vlsm, razdvoji, raspon, agregacija, spoji, wildcard</string>
+    <string name="cidr_mode_subnet">Podmreža</string>
+    <string name="cidr_mode_split">Razdvoji</string>
+    <string name="cidr_mode_range">Raspon</string>
+    <string name="cidr_mode_merge">Spoji</string>
+    <string name="cidr_input">Adresa i prefiks ili mrežna maska</string>
+    <string name="cidr_network">Mreža</string>
+    <string name="cidr_netmask">Mrežna maska</string>
+    <string name="cidr_wildcard">Wildcard maska</string>
+    <string name="cidr_netmask_hex">Mrežna maska, hex</string>
+    <string name="cidr_netmask_binary">Mrežna maska, binarno</string>
+    <string name="cidr_broadcast">Broadcast adresa</string>
+    <string name="cidr_no_broadcast_link">Nema (veza točka-točka)</string>
+    <string name="cidr_no_broadcast_host">Nema (jedan host)</string>
+    <string name="cidr_first_host">Prvi host</string>
+    <string name="cidr_last_host">Posljednji host</string>
+    <string name="cidr_usable_hosts">Upotrebljivi hostovi</string>
+    <string name="cidr_first_address">Prva adresa</string>
+    <string name="cidr_last_address">Posljednja adresa</string>
+    <string name="cidr_total_addresses">Ukupno adresa</string>
+    <string name="cidr_subnets_64">Podmreže /64</string>
+    <string name="cidr_reverse_zone">Reverzna DNS zona</string>
+    <string name="cidr_all_addresses">Sve adrese</string>
+    <string name="cidr_tests">Adrese za provjeru, jedna po retku</string>
+    <string name="cidr_membership">Pripadnost</string>
+    <string name="cidr_member_in">%1$s: pripada mreži %2$s</string>
+    <string name="cidr_member_none">%1$s: nije ni u jednom rasponu</string>
+    <string name="cidr_member_invalid">%1$s: nije IP adresa</string>
+    <string name="cidr_split_input">Mreža za razdvajanje</string>
+    <string name="cidr_split_by_prefix">Po prefiksu</string>
+    <string name="cidr_split_by_hosts">Po broju hostova</string>
+    <string name="cidr_split_prefix">Nova duljina prefiksa</string>
+    <string name="cidr_split_hosts">Hostovi po podmreži, npr. 50, 20, 10</string>
+    <string name="cidr_subnets_label">Podmreže</string>
+    <plurals name="cidr_subnets">
+        <item quantity="one">%1$d podmreža</item>
+        <item quantity="few">%1$d podmreže</item>
+        <item quantity="other">%1$d podmreža</item>
+    </plurals>
+    <plurals name="cidr_subnets_shown">
+        <item quantity="one">Prikazan je početak popisa, broj podmreža: %1$d od %2$d.</item>
+        <item quantity="few">Prikazan je početak popisa, broj podmreža: %1$d od %2$d.</item>
+        <item quantity="other">Prikazan je početak popisa, broj podmreža: %1$d od %2$d.</item>
+    </plurals>
+    <string name="cidr_subnet_usable">upotrebljivo: %1$d</string>
+    <string name="cidr_subnet_needs_usable">potrebno: %1$d, upotrebljivo: %2$d</string>
+    <string name="cidr_share_csv">Podijeli kao CSV</string>
+    <string name="cidr_range_start">Početna adresa</string>
+    <string name="cidr_range_end">Završna adresa</string>
+    <string name="cidr_range_result">CIDR blokovi</string>
+    <string name="cidr_merge_input">Popis CIDR mreža, jedna po retku</string>
+    <string name="cidr_merge_result">Spojeno (ulaz: %1$d, izlaz: %2$d)</string>
+    <string name="cidr_error_empty">Unesite adresu i prefiks, npr. 192.168.1.0/24.</string>
+    <string name="cidr_error_address">„%1$s” nije IPv4 ni IPv6 adresa. Upotrijebite oblik poput 192.168.1.0/24 ili 2001:db8::/32.</string>
+    <string name="cidr_error_parts">Unesite jednu adresu i jedan prefiks, npr. 192.168.1.0/24.</string>
+    <string name="cidr_error_prefix">„%1$s” nije duljina prefiksa ni neprekinuta mrežna maska poput 255.255.255.0.</string>
+    <string name="cidr_error_prefix_range">Duljina prefiksa mora biti od 0 do %1$d.</string>
+    <string name="cidr_error_invalid">CIDR raspon nije valjan.</string>
+    <string name="cidr_error_line">%1$d. redak: %2$s</string>
+    <string name="cidr_error_list">Čitanje popisa nije uspjelo.</string>
+    <string name="cidr_error_new_prefix">Unesite novu duljinu prefiksa kao broj, npr. 26.</string>
+    <string name="cidr_error_new_prefix_range">Novi prefiks mora biti od %1$d do %2$d.</string>
+    <string name="cidr_error_no_counts">Unesite brojeve hostova odvojene zarezima, npr. 50, 20, 10.</string>
+    <string name="cidr_error_host_count">„%1$s” nije broj hostova. Unesite cijele brojeve veće od 0.</string>
+    <plurals name="cidr_error_too_many_counts">
+        <item quantity="one">Unesite najviše %1$d broj hostova.</item>
+        <item quantity="few">Unesite najviše %1$d broja hostova.</item>
+        <item quantity="other">Unesite najviše %1$d brojeva hostova.</item>
+    </plurals>
+    <plurals name="cidr_error_hosts_do_not_fit">
+        <item quantity="one">%1$d host ne stane u /%2$s. Upotrijebite kraći prefiks.</item>
+        <item quantity="few">%1$d hosta ne stanu u /%2$s. Upotrijebite kraći prefiks.</item>
+        <item quantity="other">%1$d hostova ne stane u /%2$s. Upotrijebite kraći prefiks.</item>
+    </plurals>
+    <plurals name="cidr_error_no_room">
+        <item quantity="one">Nema dovoljno mjesta: %1$d host ne stane u preostali dio mreže %2$s.</item>
+        <item quantity="few">Nema dovoljno mjesta: %1$d hosta ne stanu u preostali dio mreže %2$s.</item>
+        <item quantity="other">Nema dovoljno mjesta: %1$d hostova ne stane u preostali dio mreže %2$s.</item>
+    </plurals>
+    <string name="cidr_error_split">Razdvajanje ove mreže nije uspjelo.</string>
+    <string name="cidr_error_start">Početak nije IPv4 ni IPv6 adresa.</string>
+    <string name="cidr_error_end">Kraj nije IPv4 ni IPv6 adresa.</string>
+    <string name="cidr_error_mixed_range">Početak i kraj moraju biti iste vrste: oba IPv4 ili oba IPv6.</string>
+    <string name="cidr_error_reversed_range">Početna adresa je iza završne. Zamijenite im mjesta.</string>
+    <string name="cidr_error_convert">Pretvorba ovog raspona nije uspjela.</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="basen_description">将文本编码为 Base32、Base58、Base85 或 Base36</string>
+    <string name="basen_keywords">ascii85, z85, base36, totp, bitcoin, 编码, 解码, 比特币</string>
+    <string name="basen_encoding">编码</string>
+    <string name="basen_error_base32_character">“%1$s”不是 Base32 字符。请使用 A-Z 和 2-7。</string>
+    <string name="basen_error_base32hex_character">“%1$s”不是 Base32 字符。请使用 0-9 和 A-V。</string>
+    <string name="basen_error_base32_length">此 Base32 的长度不正确。请检查是否复制完整。</string>
+    <string name="basen_error_too_long">%1$s 适用于密钥和哈希值等短数据。请勿超过 16 KB。</string>
+    <string name="basen_error_alphabet">“%1$s”不在 %2$s 字符表中。</string>
+    <string name="basen_error_z85_bytes">Z85 要求字节数是 4 的倍数。此输入有 %1$d 个字节；任意长度的数据请使用 Ascii85。</string>
+    <string name="basen_error_z85_length">Z85 文本的字符数必须是 5 的倍数。请检查是否复制完整。</string>
+    <string name="basen_error_ascii85_length">此 Ascii85 多了或少了一个字符。请检查是否复制完整。</string>
+    <string name="basen_error_base85_character">“%1$s”不是有效的 %2$s 字符。</string>
+    <string name="basen_error_base85_range">有一组 %1$s 字符超出范围。请检查输入。</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_json_description">Muunna XML JSONiksi ja päinvastoin</string>
+    <string name="xml_json_keywords">xml, json, muunnin, muunna, converter, soap, rss</string>
+    <string name="xml_json_to_json">XML → JSON</string>
+    <string name="xml_json_to_xml">JSON → XML</string>
+    <string name="xml_json_root_element">Juurielementti (valinnainen)</string>
+    <string name="xml_json_root_element_hint">Tyhjä: käytetään ainoaa ylimmän tason avainta</string>
+    <string name="xml_json_error_convert">JSONia ei voitu muuntaa.</string>
+    <string name="xml_json_error_one_key">JSONissa on oltava täsmälleen yksi ylimmän tason avain, josta juurielementti saa nimensä. Anna juurielementille nimi, niin JSON sijoitetaan sen sisään.</string>
+    <string name="xml_json_error_root_array">Avaimen ”%1$s” arvo on taulukko, josta syntyisi useita juurielementtejä. Anna juurielementille nimi, niin JSON sijoitetaan sen sisään.</string>
+    <string name="xml_json_error_attribute_name">”%1$s” ei ole kelvollinen XML-attribuutin nimi. Nimeä avain uudelleen.</string>
+    <string name="xml_json_error_element_name">”%1$s” ei ole kelvollinen XML-elementin nimi. Nimeä avain uudelleen niin, että se alkaa kirjaimella tai alaviivalla eikä sisällä välilyöntejä.</string>
+</resources>

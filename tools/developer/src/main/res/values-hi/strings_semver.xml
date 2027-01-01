@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="semver_title">Semver तुलना</string>
+    <string name="semver_description">वर्शन की तुलना करें, सॉर्ट करें और रेंज जांचें</string>
+    <string name="semver_keywords">semver, version, compare, sort, range, npm, cargo, caret, tilde, dependency, वर्शन, डिपेंडेंसी, रेंज</string>
+    <string name="semver_mode_compare">तुलना</string>
+    <string name="semver_mode_sort">सॉर्ट</string>
+    <string name="semver_mode_range">रेंज</string>
+    <string name="semver_version_a">वर्शन A</string>
+    <string name="semver_version_b">वर्शन B</string>
+    <string name="semver_error_a">वर्शन A SemVer नहीं है। MAJOR.MINOR.PATCH इस्तेमाल करें, जैसे 1.2.3 या 1.2.3-rc.1।</string>
+    <string name="semver_error_b">वर्शन B SemVer नहीं है। MAJOR.MINOR.PATCH इस्तेमाल करें, जैसे 1.2.3 या 1.2.3-rc.1।</string>
+    <string name="semver_result">नतीजा</string>
+    <string name="semver_decided_by">नतीजे की वजह</string>
+    <string name="semver_why_major">मेजर: %1$s</string>
+    <string name="semver_why_minor">माइनर: %1$s</string>
+    <string name="semver_why_patch">पैच: %1$s</string>
+    <string name="semver_why_pre_release">प्री-रिलीज़ अपनी रिलीज़ से पहले आती है</string>
+    <string name="semver_why_longer">साझा आइडेंटिफ़ायर बराबर होने पर ज़्यादा लंबी प्री-रिलीज़ बड़ी मानी जाती है</string>
+    <string name="semver_why_identifier">प्री-रिलीज़ आइडेंटिफ़ायर %1$d: %2$s</string>
+    <string name="semver_why_identifier_mixed">प्री-रिलीज़ आइडेंटिफ़ायर %1$d: %2$s (संख्याएं टेक्स्ट से पहले आती हैं)</string>
+    <string name="semver_why_build">प्राथमिकता बराबर है; बिल्ड मेटाडेटा अनदेखा किया जाता है</string>
+    <string name="semver_why_identical">बिल्कुल एक जैसे</string>
+    <string name="semver_list">वर्शन, हर लाइन में एक</string>
+    <string name="semver_ascending">बढ़ता क्रम</string>
+    <string name="semver_descending">घटता क्रम</string>
+    <string name="semver_sorted">सॉर्ट किए गए</string>
+    <plurals name="semver_skipped">
+        <item quantity="one">%1$d लाइन छोड़ी गई, जो SemVer नहीं है: %2$s</item>
+        <item quantity="other">%1$d लाइनें छोड़ी गईं, जो SemVer नहीं हैं: %2$s</item>
+    </plurals>
+    <string name="semver_range">रेंज, जैसे ^1.2.3 || &gt;=2.0 &lt;3</string>
+    <string name="semver_requirement">Requirement, जैसे &gt;=1.2, &lt;1.5</string>
+    <string name="semver_range_means">रेंज का मतलब</string>
+    <string name="semver_highest">सबसे ऊंचा मैच</string>
+    <string name="semver_none">कोई नहीं</string>
+    <plurals name="semver_shown">
+        <item quantity="one">%2$d में से पहला %1$d वर्शन दिखाया जा रहा है। सबसे ऊंचा मैच सभी वर्शन में से चुना गया है।</item>
+        <item quantity="other">%2$d में से पहले %1$d वर्शन दिखाए जा रहे हैं। सबसे ऊंचा मैच सभी वर्शन में से चुना गया है।</item>
+    </plurals>
+    <string name="semver_satisfies">रेंज में है</string>
+    <string name="semver_fails">शर्त पूरी नहीं: %1$s</string>
+    <string name="semver_fails_range">रेंज में नहीं है</string>
+    <string name="semver_fails_pre_release">प्री-रिलीज़ शामिल नहीं: रेंज में %1$s की कोई प्री-रिलीज़ नहीं दी गई है</string>
+    <string name="semver_invalid">यह SemVer नहीं है। MAJOR.MINOR.PATCH इस्तेमाल करें।</string>
+    <string name="semver_error_version">“%1$s” को वर्शन के रूप में नहीं पढ़ा जा सका।</string>
+    <string name="semver_error_number">संख्या %1$s बहुत बड़ी है।</string>
+    <string name="semver_error_range">यह रेंज नहीं पढ़ी जा सकी।</string>
+    <string name="semver_range_forms">^1.2.3, ~1.2, 1.x या &gt;=1.0 &lt;2.0 जैसे रूप इस्तेमाल करें।</string>
+</resources>

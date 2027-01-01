@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_json_description">Converter entre XML e JSON</string>
+    <string name="xml_json_keywords">xml, json, conversor, converter, soap, rss</string>
+    <string name="xml_json_to_json">XML para JSON</string>
+    <string name="xml_json_to_xml">JSON para XML</string>
+    <string name="xml_json_root_element">Elemento raiz (opcional)</string>
+    <string name="xml_json_root_element_hint">Se vazio, usa a única chave de nível superior</string>
+    <string name="xml_json_error_convert">Não foi possível converter o JSON.</string>
+    <string name="xml_json_error_one_key">O JSON precisa ter exatamente uma chave de nível superior para dar nome ao elemento raiz. Digite um nome de elemento raiz para envolvê-lo.</string>
+    <string name="xml_json_error_root_array">“%1$s” contém um array, o que geraria vários elementos raiz. Digite um nome de elemento raiz para envolvê-lo.</string>
+    <string name="xml_json_error_attribute_name">“%1$s” não é um nome de atributo XML válido. Renomeie a chave.</string>
+    <string name="xml_json_error_element_name">“%1$s” não é um nome de elemento XML válido. Renomeie a chave para que comece com uma letra ou um sublinhado e não tenha espaços.</string>
+</resources>

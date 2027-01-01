@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_tools">Инструменты</string>
+    <string name="tab_favorites">Избранное</string>
+    <string name="tab_settings">Настройки</string>
+    <string name="tools_search">Поиск инструментов (%1$d)</string>
+    <string name="tools_search_clear">Очистить поиск</string>
+    <string name="tools_search_empty">По запросу «%1$s» ничего не найдено. Введите слово короче.</string>
+    <string name="tools_recent">Недавние</string>
+    <string name="tools_favorite">В избранном</string>
+    <string name="favorites_empty">В избранном пока пусто</string>
+    <string name="favorites_empty_note">Откройте инструмент и нажмите на звёздочку или удерживайте его в списке.</string>
+    <string name="share_no_tool">Нет инструмента, который может это открыть</string>
+    <string name="share_open_failed">Не удалось открыть файл: %1$s</string>
+    <string name="share_open_image">Открыть изображение с помощью</string>
+    <string name="share_open_text">Открыть текст с помощью</string>
+    <string name="share_open_file">Открыть «%1$s» с помощью</string>
+    <string name="settings_language">Язык</string>
+    <string name="settings_language_system">Как в системе</string>
+    <string name="settings_appearance">Оформление</string>
+    <string name="settings_theme">Тема</string>
+    <string name="settings_theme_system">Системная</string>
+    <string name="settings_theme_light">Светлая</string>
+    <string name="settings_theme_dark">Тёмная</string>
+    <string name="settings_accent">Акцентный цвет</string>
+    <string name="settings_amoled">Чёрный фон для AMOLED</string>
+    <string name="settings_amoled_note">Полностью чёрный фон в тёмной теме</string>
+    <string name="settings_amoled_unavailable">Доступно в тёмной теме</string>
+    <string name="settings_display">Экран</string>
+    <string name="settings_hide_status_bar">Скрывать строку состояния</string>
+    <string name="settings_accessibility">Специальные возможности</string>
+    <string name="settings_high_contrast">Высокая контрастность</string>
+    <string name="settings_high_contrast_note">Более контрастный текст и контуры</string>
+    <string name="settings_about">О приложении</string>
+    <string name="settings_report">Сообщить об ошибке или предложить функцию</string>
+    <string name="settings_source">Исходный код</string>
+    <string name="settings_libraries">Лицензии открытого ПО</string>
+    <string name="settings_license">Лицензия (Apache 2.0)</string>
+    <string name="settings_privacy">Политика конфиденциальности</string>
+    <string name="settings_version">Версия %1$s</string>
+</resources>

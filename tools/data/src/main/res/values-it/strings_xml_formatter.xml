@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_formatter_title">Formattatore XML</string>
+    <string name="xml_formatter_description">Formatta, minifica e interroga XML con XPath</string>
+    <string name="xml_formatter_keywords">xml, formattare, format, minify, minificare, minimizzare, xpath, query, beautify</string>
+    <string name="xml_formatter_input">Input XML</string>
+    <string name="xml_formatter_xpath">Query XPath (facoltativa)</string>
+    <string name="xml_formatter_xpath_hint">Usa d: per un namespace predefinito</string>
+    <string name="xml_formatter_formatted">XML formattato</string>
+    <string name="xml_formatter_minified">XML minificato</string>
+    <string name="xml_formatter_xpath_result">Risultato</string>
+    <string name="xml_formatter_no_matches">Nessuna corrispondenza</string>
+    <plurals name="xml_formatter_matches">
+        <item quantity="one">%1$d corrispondenza</item>
+        <item quantity="many">%1$d di corrispondenze</item>
+        <item quantity="other">%1$d corrispondenze</item>
+    </plurals>
+    <plurals name="xml_formatter_matches_limited">
+        <item quantity="one">%1$d corrispondenza, mostrate le prime %2$d</item>
+        <item quantity="many">%1$d di corrispondenze, mostrate le prime %2$d</item>
+        <item quantity="other">%1$d corrispondenze, mostrate le prime %2$d</item>
+    </plurals>
+    <string name="xml_formatter_error_dtd">I subset interni DTD non sono supportati</string>
+    <string name="xml_formatter_error_end_tag">atteso %1$s, trovato %2$s</string>
+    <string name="xml_formatter_error_query">Impossibile eseguire la query. %1$s</string>
+    <string name="xml_formatter_error_xpath">Espressione XPath non valida. Controlla la sintassi, ad esempio %1$s.</string>
+    <string name="xml_formatter_error_xpath_reason">Espressione XPath non valida. %1$s. Controlla la sintassi, ad esempio %2$s.</string>
+</resources>

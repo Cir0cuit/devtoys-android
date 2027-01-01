@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_shared_text">Metin</string>
+    <string name="text_shared_regex">Regex</string>
+    <string name="text_shared_ignore_case">Büyük/küçük harfi yok say</string>
+    <string name="text_shared_use_result">Sonucu girdi olarak kullan</string>
+    <string name="text_shared_regex_slow">Eşleştirme 2 saniyeden uzun sürdü. Daha belirgin bir desen veya daha kısa bir metin kullanın.</string>
+    <string name="text_shared_regex_too_deep">Desen bu metinde çok fazla bellek gerektiriyor. Yinelenen grupları sadeleştirin veya metni kısaltın.</string>
+    <string name="text_shared_regex_stuck">Önceki desenler hâlâ çalışıyor. Regex kullanmak için uygulamayı tamamen kapatıp yeniden açın.</string>
+</resources>

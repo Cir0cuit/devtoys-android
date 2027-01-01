@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="line_tools_title">Eines de línies</string>
+    <string name="line_tools_description">Ordena, filtra, desduplica, uneix o corregeix línies</string>
+    <string name="line_tools_keywords">línia, ordenar, duplicats, comptar, grep, filtrar, unir, dividir, crlf, uniq, barrejar</string>
+    <string name="line_tools_operation">Operació</string>
+    <string name="line_tools_op_sort">Ordena A–Z</string>
+    <string name="line_tools_op_sort_desc">Ordena Z–A</string>
+    <string name="line_tools_op_natural">Ordena en ordre natural</string>
+    <string name="line_tools_op_sort_ignore_case">Ordena ignorant majúscules i minúscules</string>
+    <string name="line_tools_op_sort_length">Ordena per longitud</string>
+    <string name="line_tools_op_reverse">Inverteix l\'ordre</string>
+    <string name="line_tools_op_shuffle">Barreja</string>
+    <string name="line_tools_op_dedupe">Elimina els duplicats</string>
+    <string name="line_tools_op_dedupe_ignore_case">Elimina els duplicats ignorant majúscules i minúscules</string>
+    <string name="line_tools_op_duplicates">Conserva només els duplicats</string>
+    <string name="line_tools_op_count_each">Compta les aparicions</string>
+    <string name="line_tools_op_filter">Filtra línies (grep)</string>
+    <string name="line_tools_op_join">Uneix les línies en una llista</string>
+    <string name="line_tools_op_split">Divideix en línies</string>
+    <string name="line_tools_op_remove_blank">Elimina les línies en blanc</string>
+    <string name="line_tools_op_trim">Elimina els espais dels extrems</string>
+    <string name="line_tools_op_trim_end">Elimina els espais en blanc finals</string>
+    <string name="line_tools_op_number">Numera les línies</string>
+    <string name="line_tools_op_unnumber">Elimina els números de línia</string>
+    <string name="line_tools_op_tabs_to_spaces">Converteix tabuladors en espais</string>
+    <string name="line_tools_op_spaces_to_tabs">Converteix espais inicials en tabuladors</string>
+    <string name="line_tools_op_to_lf">Converteix finals de línia a LF</string>
+    <string name="line_tools_op_to_crlf">Converteix finals de línia a CRLF</string>
+    <string name="line_tools_op_remove_bom">Elimina el BOM</string>
+    <string name="line_tools_pattern_regex">Expressió regular</string>
+    <string name="line_tools_pattern_text">Text per cercar</string>
+    <string name="line_tools_invert">Inverteix</string>
+    <string name="line_tools_shuffle_again">Torna a barrejar</string>
+    <string name="line_tools_separator">Separador</string>
+    <string name="line_tools_wrap">Envolta amb</string>
+    <string name="line_tools_wrap_none">Cap</string>
+    <string name="line_tools_quote">Cometes</string>
+    <string name="line_tools_quote_none">Cap</string>
+    <string name="line_tools_quote_single">\'a\' (duplica les \' de dins)</string>
+    <string name="line_tools_quote_double">\"a\" (\\\" a dins)</string>
+    <string name="line_tools_delimiter">Delimitador</string>
+    <string name="line_tools_delimiter_hint">Deixa-ho buit per dividir pels espais en blanc</string>
+    <string name="line_tools_tab_width">Amplada del tabulador</string>
+    <string name="line_tools_output_title">Sortida, %1$s</string>
+    <string name="line_tools_output_title_ending">Sortida, %1$s, %2$s</string>
+    <plurals name="line_tools_lines">
+        <item quantity="one">%1$d línia</item>
+        <item quantity="many">%1$d de línies</item>
+        <item quantity="other">%1$d línies</item>
+    </plurals>
+    <plurals name="line_tools_lines_of">
+        <item quantity="one">%1$d de %2$d línia</item>
+        <item quantity="many">%1$d de %2$d de línies</item>
+        <item quantity="other">%1$d de %2$d línies</item>
+    </plurals>
+    <string name="line_tools_mixed_endings">Finals de línia barrejats</string>
+    <string name="line_tools_ending_and_bom">%1$s, BOM</string>
+    <string name="line_tools_error_regex">La regex no és vàlida: %1$s. Escapa els caràcters especials com ara ( [ . * amb \\.</string>
+    <string name="line_tools_error_unclosed_class">falta ] per tancar la classe de caràcters</string>
+    <string name="line_tools_error_too_large">El resultat és massa gran per a la memòria d\'aquest dispositiu.</string>
+</resources>

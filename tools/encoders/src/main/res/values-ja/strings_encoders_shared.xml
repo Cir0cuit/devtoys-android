@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encoders_input_encode">エンコードするテキスト</string>
+    <string name="encoders_input_decode">デコードするテキスト</string>
+    <string name="encoders_output_encoded">エンコード結果</string>
+    <string name="encoders_output_decoded">デコード結果</string>
+    <string name="encoders_decode_result">結果をデコード</string>
+    <string name="encoders_encode_result">結果をエンコード</string>
+    <string name="encoders_error_not_converted">この入力を変換できませんでした。</string>
+    <string name="encoders_binary_summary">バイナリデータ · %1$s · %2$s</string>
+    <string name="encoders_hex_dump">16 進ダンプ</string>
+    <string name="encoders_hex_dump_beginning">16 進ダンプ (先頭 4 KB)</string>
+    <string name="encoders_type_unknown">不明な形式</string>
+    <string name="encoders_type_png">PNG 画像</string>
+    <string name="encoders_type_jpeg">JPEG 画像</string>
+    <string name="encoders_type_gif">GIF 画像</string>
+    <string name="encoders_type_webp">WebP 画像</string>
+    <string name="encoders_type_pdf">PDF ドキュメント</string>
+    <string name="encoders_type_zip">ZIP アーカイブ</string>
+    <string name="encoders_type_gzip">GZip データ</string>
+    <string name="encoders_type_der">DER (ASN.1) データ</string>
+    <string name="encoders_type_elf">ELF バイナリ</string>
+</resources>

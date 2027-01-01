@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_title">INTEGRITETSPOLICY FÖR DEVTOYS</string>
+    <string name="privacy_updated">Senast uppdaterad: december 2026</string>
+    <string name="privacy_intro">DevToys är ett program med öppen källkod som underhålls av Bartłomiej Aleksander Smolnik (Cir0cuit) (”jag”, ”mig” eller ”min”). På den här sidan informerar jag om mina riktlinjer för insamling, användning och utlämnande av personuppgifter när du använder programmet (”Appen”).</string>
+    <string name="privacy_zero_data_title">1. STRIKT ”NOLLDATA”-PRINCIP</string>
+    <string name="privacy_zero_data">Appen bygger på ett grundläggande åtagande om integritet och dataminimering. Jag samlar inte in, behandlar, loggar eller överför några personuppgifter, användningsanalyser, telemetridata eller kraschrapporter.</string>
+    <string name="privacy_local_title">2. ENDAST LOKAL BEHANDLING</string>
+    <string name="privacy_local">Alla åtgärder och verktyg i Appen behandlar data uteslutande på din lokala enhet. Dina indata, konfigurationer och genererade utdata lämnar aldrig din enhet och skickas aldrig via mina servrar eller någon tredje parts infrastruktur. Appen är undantagen från Androids säkerhetskopiering i molnet. Om du byter till en ny enhet med Androids direktöverföring kopieras dina inställningar, dina favoriter och en importerad tillverkarlista till den.</string>
+    <string name="privacy_no_sharing_title">3. INGEN INSAMLING ELLER DELNING AV DATA</string>
+    <string name="privacy_no_sharing">Eftersom Appen inte samlar in några data förekommer absolut ingen delning, försäljning eller spridning av data till tredje parter, annonsörer eller analysleverantörer. Jag spårar inte ditt beteende och skapar inga profiler utifrån hur du använder Appen.</string>
+    <string name="privacy_permissions_title">4. ENHETSBEHÖRIGHETER</string>
+    <string name="privacy_permissions">Appen begär inga enhetsbehörigheter och har ingen nätverksåtkomst. Att ta ett foto, välja en bild och öppna eller spara en fil sker via Androids egna skärmar, och Appen får bara det objekt du väljer. Appen läser urklipp endast när du trycker på en Klistra in-knapp och skriver till urklipp endast när du kopierar ett resultat. Om du importerar en lista med MAC-tillverkare lagras den endast i appens privata lagring och lämnar aldrig din enhet.</string>
+    <string name="privacy_shared_content_title">5. INNEHÅLL SOM DELAS FRÅN ANDRA APPAR</string>
+    <string name="privacy_shared_content">Du kan skicka text, bilder eller filer till Appen via Androids delningsmeny eller öppna filer med den från en filhanterare. Delat eller öppnat innehåll skickas bara till det verktyg du väljer (eller till det enda verktyg som hanterar filtypen), behandlas på din enhet och sparas inte längre än verktyget behåller sina indata. Långa texter kan ligga kvar i Appens privata cache i ungefär ett dygn. Innehållet lagras aldrig någon annanstans och överförs aldrig. Appen får bara det du uttryckligen delar eller öppnar.</string>
+    <string name="privacy_children_title">6. BARNS INTEGRITET</string>
+    <string name="privacy_children">Min strikta nolldataprincip gäller för alla. Jag samlar inte in någon personligt identifierbar information från någon, inklusive barn under 13 år.</string>
+    <string name="privacy_changes_title">7. ÄNDRINGAR AV DENNA INTEGRITETSPOLICY</string>
+    <string name="privacy_changes">Ändringar av denna integritetspolicy publiceras i Appen och i det offentliga källkodsrepot. Ändringar gäller från det att de publiceras.</string>
+    <string name="privacy_contact_title">8. KONTAKT</string>
+    <string name="privacy_contact">Om du har frågor om denna integritetspolicy kan du öppna ett ärende på:\n%1$s</string>
+    <string name="privacy_translation_note">Detta är en översättning. Om den skiljer sig från den engelska versionen gäller den engelska versionen.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="data_json_input">JSON улаз</string>
+    <plurals name="data_indent_spaces">
+        <item quantity="one">%1$d размак</item>
+        <item quantity="few">%1$d размака</item>
+        <item quantity="other">%1$d размака</item>
+    </plurals>
+    <string name="data_minify">Минификуј</string>
+    <string name="data_error_parse">Није могуће прочитати улаз. %1$s</string>
+    <string name="data_error_position">Ред %1$d, колона %2$d: %3$s</string>
+    <string name="data_error_too_deep">Документ има превише нивоа угнежђавања.</string>
+    <string name="data_error_out_of_memory">Резултат је превелик за меморију овог уређаја.</string>
+</resources>

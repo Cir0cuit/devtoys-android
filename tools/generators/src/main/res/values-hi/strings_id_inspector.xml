@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idinspect_hint">UUID, ULID, KSUID, ObjectId और Snowflake ID की पहचान करता है।</string>
+    <string name="idinspect_error_empty">जांचने के लिए ID पेस्ट करें।</string>
+    <string name="idinspect_error_unknown">ID की पहचान नहीं हो सकी।</string>
+    <string name="idinspect_error_unrecognized">ID की पहचान नहीं हो सकी। UUID (32 hex अंक या Base64), ULID (26 कैरेक्टर), KSUID (27 कैरेक्टर), ObjectId (24 hex अंक) या Snowflake (15–19 अंक) पेस्ट करें।</string>
+    <string name="idinspect_error_snowflake_too_large">64-बिट Snowflake ID के लिए %1$s बहुत बड़ी संख्या है।</string>
+    <string name="idinspect_type">टाइप</string>
+    <string name="idinspect_time_utc">समय (UTC)</string>
+    <string name="idinspect_time_local">स्थानीय समय</string>
+    <string name="idinspect_unix_ms">Unix समय (ms)</string>
+    <string name="idinspect_version">वर्शन</string>
+    <string name="idinspect_version_none">लागू नहीं</string>
+    <string name="idinspect_variant">वेरिएंट</string>
+    <string name="idinspect_variant_ncs">NCS (पुराना)</string>
+    <string name="idinspect_variant_microsoft">Microsoft (पुराना)</string>
+    <string name="idinspect_variant_reserved">आरक्षित</string>
+    <string name="idinspect_clock_sequence">क्लॉक सीक्वेंस</string>
+    <string name="idinspect_node">नोड</string>
+    <string name="idinspect_canonical">मानक रूप</string>
+    <string name="idinspect_braced_uppercase">कर्ली ब्रैकेट में, अपरकेस</string>
+    <string name="idinspect_as_ulid">ULID के रूप में</string>
+    <string name="idinspect_as_uuid">UUID के रूप में</string>
+    <string name="idinspect_random_process">रैंडम / प्रोसेस</string>
+    <string name="idinspect_counter">काउंटर</string>
+    <string name="idinspect_randomness">रैंडम हिस्सा</string>
+    <string name="idinspect_payload">पेलोड</string>
+    <string name="idinspect_time_discord">Discord का समय (UTC)</string>
+    <string name="idinspect_time_twitter">Twitter / X का समय (UTC)</string>
+    <string name="idinspect_machine">मशीन ID</string>
+    <string name="idinspect_machine_value">%1$d (हाई 5 बिट %2$d, लो 5 बिट %3$d)</string>
+    <string name="idinspect_sequence">सीक्वेंस</string>
+</resources>

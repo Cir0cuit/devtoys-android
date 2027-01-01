@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idinspect_hint">Herkent UUID, ULID, KSUID, ObjectId en Snowflake-ID\'s.</string>
+    <string name="idinspect_error_empty">Plak een ID om deze te inspecteren.</string>
+    <string name="idinspect_error_unknown">ID niet herkend.</string>
+    <string name="idinspect_error_unrecognized">ID niet herkend. Plak een UUID (32 hex-cijfers of Base64), ULID (26 tekens), KSUID (27 tekens), ObjectId (24 hex-cijfers) of Snowflake (15-19 cijfers).</string>
+    <string name="idinspect_error_snowflake_too_large">%1$s is te groot voor een 64-bits Snowflake-ID.</string>
+    <string name="idinspect_type">Type</string>
+    <string name="idinspect_time_utc">Tijd (UTC)</string>
+    <string name="idinspect_time_local">Lokale tijd</string>
+    <string name="idinspect_unix_ms">Unix-tijd (ms)</string>
+    <string name="idinspect_version">Versie</string>
+    <string name="idinspect_version_none">n.v.t.</string>
+    <string name="idinspect_variant">Variant</string>
+    <string name="idinspect_variant_ncs">NCS (verouderd)</string>
+    <string name="idinspect_variant_microsoft">Microsoft (verouderd)</string>
+    <string name="idinspect_variant_reserved">Gereserveerd</string>
+    <string name="idinspect_clock_sequence">Klokvolgnummer</string>
+    <string name="idinspect_node">Node</string>
+    <string name="idinspect_canonical">Canoniek</string>
+    <string name="idinspect_braced_uppercase">Accolades, hoofdletters</string>
+    <string name="idinspect_as_ulid">Als ULID</string>
+    <string name="idinspect_as_uuid">Als UUID</string>
+    <string name="idinspect_random_process">Willekeurig / proces</string>
+    <string name="idinspect_counter">Teller</string>
+    <string name="idinspect_randomness">Willekeurig deel</string>
+    <string name="idinspect_payload">Payload</string>
+    <string name="idinspect_time_discord">Discord-tijd (UTC)</string>
+    <string name="idinspect_time_twitter">Twitter / X-tijd (UTC)</string>
+    <string name="idinspect_machine">Machine-ID</string>
+    <string name="idinspect_machine_value">%1$d (hoogste 5 bits %2$d, laagste 5 bits %3$d)</string>
+    <string name="idinspect_sequence">Volgnummer</string>
+</resources>

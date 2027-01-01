@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encoders_input_encode">Tekst som skal kodes</string>
+    <string name="encoders_input_decode">Tekst som skal dekodes</string>
+    <string name="encoders_output_encoded">Kodet</string>
+    <string name="encoders_output_decoded">Dekodet</string>
+    <string name="encoders_decode_result">Dekod dette</string>
+    <string name="encoders_encode_result">Kod dette</string>
+    <string name="encoders_error_not_converted">Kunne ikke konvertere disse inndataene.</string>
+    <string name="encoders_binary_summary">Binærdata · %1$s · %2$s</string>
+    <string name="encoders_hex_dump">Hex-dump</string>
+    <string name="encoders_hex_dump_beginning">Hex-dump (første 4 KB)</string>
+    <string name="encoders_type_unknown">ukjent type</string>
+    <string name="encoders_type_png">PNG-bilde</string>
+    <string name="encoders_type_jpeg">JPEG-bilde</string>
+    <string name="encoders_type_gif">GIF-bilde</string>
+    <string name="encoders_type_webp">WebP-bilde</string>
+    <string name="encoders_type_pdf">PDF-dokument</string>
+    <string name="encoders_type_zip">ZIP-arkiv</string>
+    <string name="encoders_type_gzip">GZip-data</string>
+    <string name="encoders_type_der">DER-data (ASN.1)</string>
+    <string name="encoders_type_elf">ELF-binærfil</string>
+</resources>

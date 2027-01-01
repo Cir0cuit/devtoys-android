@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_replace_title">Trova e sostituisci</string>
+    <string name="find_replace_description">Sostituisci testo o corrispondenze regex</string>
+    <string name="find_replace_keywords">trovare, sostituire, cercare, find, replace, regex, sostituzione, sed</string>
+    <string name="find_replace_find">Trova</string>
+    <string name="find_replace_with">Sostituisci con</string>
+    <string name="find_replace_with_syntax">Sostituisci con (%1$s)</string>
+    <string name="find_replace_whole_word">Parola intera</string>
+    <string name="find_replace_multiline">^$ per riga</string>
+    <string name="find_replace_dot_all">. include a capo</string>
+    <string name="find_replace_result">Risultato</string>
+    <plurals name="find_replace_count">
+        <item quantity="one">%1$d corrispondenza sostituita</item>
+        <item quantity="many">%1$d di corrispondenze sostituite</item>
+        <item quantity="other">%1$d corrispondenze sostituite</item>
+    </plurals>
+    <string name="find_replace_share_result">Condividi risultato</string>
+    <string name="find_replace_copy_result">Copia risultato</string>
+    <string name="find_replace_error_pattern">Pattern non valido: %1$s. Esegui l\'escape dei caratteri speciali con \\ o disattiva “Regex”.</string>
+    <string name="find_replace_error_pattern_at">Pattern non valido: %1$s vicino alla posizione %2$d. Esegui l\'escape dei caratteri speciali con \\ o disattiva “Regex”.</string>
+    <string name="find_replace_error_replacement">Sostituzione non valida: %1$s. Scrivi un $ letterale come %2$s e un \\ letterale come %3$s.</string>
+    <string name="find_replace_error_group">Sostituzione non valida: %1$s. Usa il numero di un gruppo presente nel pattern.</string>
+</resources>

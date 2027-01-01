@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_stats_title">Textstatistik</string>
+    <string name="text_stats_description">Räkna tecken, ord, rader och byte</string>
+    <string name="text_stats_keywords">räkna, statistik, analys, längd, ord, tecken, byte, grafem, rader, ordräknare</string>
+    <string name="text_stats_chars">Tecken (UTF-16-enheter)</string>
+    <string name="text_stats_code_points">Kodpunkter</string>
+    <string name="text_stats_graphemes">Grafem (synliga tecken)</string>
+    <string name="text_stats_words">Ord</string>
+    <string name="text_stats_sentences">Meningar</string>
+    <string name="text_stats_lines">Rader</string>
+    <plurals name="text_stats_lines_value">
+        <item quantity="one">%1$d (%2$d inte tom)</item>
+        <item quantity="other">%1$d (%2$d inte tomma)</item>
+    </plurals>
+    <string name="text_stats_longest_line">Längsta raden</string>
+    <plurals name="text_stats_longest_line_value">
+        <item quantity="one">%1$d tecken</item>
+        <item quantity="other">%1$d tecken</item>
+    </plurals>
+    <string name="text_stats_line_endings">Radslut</string>
+    <string name="text_stats_line_endings_none">Inga</string>
+    <string name="text_stats_line_endings_mixed">Blandade (%1$s)</string>
+    <string name="text_stats_bytes">Byte</string>
+    <string name="text_stats_latin1_not_encodable">kan inte kodas i Latin-1</string>
+    <string name="text_stats_reading_time">Lästid</string>
+    <string name="text_stats_under_one_minute">under 1 min</string>
+    <plurals name="text_stats_minutes">
+        <item quantity="one">%1$d min</item>
+        <item quantity="other">%1$d min</item>
+    </plurals>
+    <string name="text_stats_top_words">Vanligaste orden</string>
+</resources>

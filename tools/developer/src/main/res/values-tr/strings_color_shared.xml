@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_field">Renk</string>
+    <string name="color_paste">Yapıştır: %1$s</string>
+    <string name="color_paste_none">Panoda renk yok. Bir hex kodu, rgb(), hsl() veya renk adı kopyalayın.</string>
+    <string name="color_error_invalid">Bu bir renk değil. #RRGGBB, rgb(), hsl(), hsv(), lab(), oklch() veya bir CSS renk adı kullanın.</string>
+    <string name="color_red">Kırmızı</string>
+    <string name="color_green">Yeşil</string>
+    <string name="color_blue">Mavi</string>
+    <string name="color_alpha">Alfa</string>
+    <string name="color_channel_value">%1$s değeri</string>
+    <string name="color_image_remove">Resmi kaldır</string>
+    <string name="color_image_open_failed">Resim açılamadı. JPEG, PNG veya WebP biçiminde bir resim seçin.</string>
+    <string name="color_swatch_light_vibrant">Açık canlı</string>
+    <string name="color_swatch_vibrant">Canlı</string>
+    <string name="color_swatch_dark_vibrant">Koyu canlı</string>
+    <string name="color_swatch_light_muted">Açık soluk</string>
+    <string name="color_swatch_muted">Soluk</string>
+    <string name="color_swatch_dark_muted">Koyu soluk</string>
+</resources>

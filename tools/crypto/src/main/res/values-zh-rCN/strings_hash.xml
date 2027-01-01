@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hash_title">哈希 / 校验和</string>
+    <string name="hash_description">计算文本或文件的 MD5、SHA 和 CRC</string>
+    <string name="hash_keywords">hash, md5, sha, crc32, sha256sum, 散列, 摘要, 文件校验, 校验码, 验证, 指纹</string>
+    <string name="hash_mode_text">文本</string>
+    <string name="hash_mode_files">文件</string>
+    <string name="hash_text_label">文本</string>
+    <string name="hash_input_encoding">输入</string>
+    <string name="hash_output_format">输出</string>
+    <string name="hash_choose_files">选择文件</string>
+    <plurals name="hash_file_count">
+        <item quantity="other">%1$d 个文件</item>
+    </plurals>
+    <string name="hash_files_read_failed">无法读取文件。请重新选择。</string>
+    <string name="hash_compare_label">与校验和比较（可选）</string>
+    <string name="hash_compare_paste">粘贴校验和</string>
+    <string name="hash_compare_match">与 %1$s 匹配</string>
+    <string name="hash_compare_no_match">不匹配。请检查校验和是否完整，以及是否已选择对应的算法。</string>
+    <string name="hash_verify_open">使用校验和文件校验</string>
+    <string name="hash_verify_against">正在按 %1$s 校验</string>
+    <string name="hash_verify_stop">停止校验</string>
+    <string name="hash_verify_no_lines">在 %1$s 中未找到校验和行。请使用 sha256sum 或 BSD 格式。</string>
+    <string name="hash_status_ok">通过</string>
+    <string name="hash_status_failed">未通过</string>
+    <string name="hash_status_pending">校验中</string>
+    <string name="hash_status_missing">缺少文件</string>
+    <plurals name="hash_verify_rest_pending">
+        <item quantity="other">正在校验列表中的 %1$,d 个文件</item>
+    </plurals>
+    <plurals name="hash_verify_rest_missing">
+        <item quantity="other">列表中有 %1$,d 个文件未选择</item>
+    </plurals>
+    <string name="hash_copy_all">复制全部</string>
+</resources>

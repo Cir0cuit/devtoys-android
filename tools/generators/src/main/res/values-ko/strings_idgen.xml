@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idgen_title">ID 및 토큰 생성기</string>
+    <string name="idgen_description">ULID, NanoID, Snowflake, KSUID, 토큰</string>
+    <string name="idgen_keywords">ulid, nanoid, snowflake, ksuid, objectid, token, secret, api key, inspect, decode, API 키, 비밀 키, 식별자, 고유 ID</string>
+    <string name="idgen_tab_inspect">검사</string>
+    <string name="idgen_field_id">ID</string>
+    <string name="idgen_type">유형</string>
+    <string name="idgen_kind_token">무작위 토큰</string>
+    <string name="idgen_alphabet">문자 집합</string>
+    <string name="idgen_alphabet_url">URL 안전</string>
+    <string name="idgen_alphabet_alphanumeric">영숫자</string>
+    <string name="idgen_hex">Hex</string>
+    <string name="idgen_alphabet_numbers">숫자</string>
+    <string name="idgen_alphabet_custom">사용자 지정</string>
+    <string name="idgen_custom_alphabet">사용자 지정 문자 집합</string>
+    <string name="idgen_error_alphabet">사용자 지정 문자 집합에는 서로 다른 문자가 2개 이상 필요합니다. 공백과 이모지는 개수에 포함되지 않습니다.</string>
+    <string name="idgen_size">길이</string>
+    <string name="idgen_epoch">에포크</string>
+    <string name="idgen_machine_id">머신 ID(0-1023)</string>
+    <string name="idgen_error_machine">머신 ID는 0부터 1023까지의 정수여야 합니다.</string>
+    <string name="idgen_bytes">바이트</string>
+    <string name="idgen_encoding">인코딩</string>
+    <string name="idgen_prefix">접두사(예: sk_live_)</string>
+    <plurals name="idgen_entropy">
+        <item quantity="other">엔트로피 %1$d비트.</item>
+    </plurals>
+    <plurals name="idgen_collision">
+        <item quantity="other">ID를 약 %1$s 개 생성하면 충돌 확률이 1%%가 됩니다.</item>
+    </plurals>
+    <string name="idgen_million">%1$.1f × 10^6</string>
+    <string name="idgen_billion">%1$.1f × 10^9</string>
+    <string name="idgen_trillion">%1$.1f조</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="list_compare_title">Comparare liste</string>
+    <string name="list_compare_description">Găsește linii din ambele liste sau doar din una</string>
+    <string name="list_compare_keywords">listă, compare, mulțime, intersecție, reuniune, union, diferență, lipsă, linii, comune</string>
+    <string name="list_compare_list_a">Lista A</string>
+    <string name="list_compare_list_b">Lista B</string>
+    <string name="list_compare_result">Rezultat</string>
+    <string name="list_compare_list_a_header">Lista A, câte un element pe linie</string>
+    <string name="list_compare_list_b_header">Lista B, câte un element pe linie</string>
+    <string name="list_compare_trim">Fără spații la capete</string>
+    <string name="list_compare_skip_empty">Omite liniile goale</string>
+    <string name="list_compare_show">Afișează</string>
+    <string name="list_compare_set_both">În ambele</string>
+    <string name="list_compare_set_only_a">Doar în A</string>
+    <string name="list_compare_set_only_b">Doar în B</string>
+    <string name="list_compare_set_union">În oricare (reuniune)</string>
+    <string name="list_compare_set_either_not_both">Doar într-una din liste</string>
+    <string name="list_compare_set_with_count">%1$s (%2$d)</string>
+    <plurals name="list_compare_items">
+        <item quantity="one">%1$d element</item>
+        <item quantity="few">%1$d elemente</item>
+        <item quantity="other">%1$d de elemente</item>
+    </plurals>
+</resources>

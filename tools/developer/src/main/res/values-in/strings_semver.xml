@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="semver_title">Pembanding SemVer</string>
+    <string name="semver_description">Bandingkan, urutkan, dan periksa rentang versi</string>
+    <string name="semver_keywords">version, versi, compare, sort, range, npm, cargo, caret, tilde, dependency, dependensi</string>
+    <string name="semver_mode_compare">Bandingkan</string>
+    <string name="semver_mode_sort">Urutkan</string>
+    <string name="semver_mode_range">Rentang</string>
+    <string name="semver_version_a">Versi A</string>
+    <string name="semver_version_b">Versi B</string>
+    <string name="semver_error_a">Versi A bukan SemVer. Gunakan MAJOR.MINOR.PATCH, seperti 1.2.3 atau 1.2.3-rc.1.</string>
+    <string name="semver_error_b">Versi B bukan SemVer. Gunakan MAJOR.MINOR.PATCH, seperti 1.2.3 atau 1.2.3-rc.1.</string>
+    <string name="semver_result">Hasil</string>
+    <string name="semver_decided_by">Ditentukan oleh</string>
+    <string name="semver_why_major">Major %1$s</string>
+    <string name="semver_why_minor">Minor %1$s</string>
+    <string name="semver_why_patch">Patch %1$s</string>
+    <string name="semver_why_pre_release">Pra-rilis diurutkan sebelum rilisnya</string>
+    <string name="semver_why_longer">Pra-rilis yang lebih panjang menang jika semua identifier yang dimiliki keduanya sama</string>
+    <string name="semver_why_identifier">Identifier pra-rilis %1$d: %2$s</string>
+    <string name="semver_why_identifier_mixed">Identifier pra-rilis %1$d: %2$s (angka diurutkan sebelum teks)</string>
+    <string name="semver_why_build">Prioritas sama; metadata build diabaikan</string>
+    <string name="semver_why_identical">Identik</string>
+    <string name="semver_list">Versi, satu per baris</string>
+    <string name="semver_ascending">Menaik</string>
+    <string name="semver_descending">Menurun</string>
+    <string name="semver_sorted">Hasil urutan</string>
+    <plurals name="semver_skipped">
+        <item quantity="other">%1$d baris yang bukan SemVer dilewati: %2$s</item>
+    </plurals>
+    <string name="semver_range">Rentang, seperti ^1.2.3 || &gt;=2.0 &lt;3</string>
+    <string name="semver_requirement">Persyaratan, seperti &gt;=1.2, &lt;1.5</string>
+    <string name="semver_range_means">Arti rentang</string>
+    <string name="semver_highest">Kecocokan tertinggi</string>
+    <string name="semver_none">Tidak ada</string>
+    <plurals name="semver_shown">
+        <item quantity="other">Menampilkan %1$d versi pertama dari %2$d. Kecocokan tertinggi diambil dari semuanya.</item>
+    </plurals>
+    <string name="semver_satisfies">Memenuhi</string>
+    <string name="semver_fails">Tidak memenuhi %1$s</string>
+    <string name="semver_fails_range">Tidak memenuhi rentang</string>
+    <string name="semver_fails_pre_release">Pra-rilis dikecualikan: rentang tidak menyebut pra-rilis dari %1$s</string>
+    <string name="semver_invalid">Bukan SemVer. Gunakan MAJOR.MINOR.PATCH.</string>
+    <string name="semver_error_version">Tidak dapat membaca “%1$s” sebagai versi.</string>
+    <string name="semver_error_number">Bilangan %1$s terlalu besar.</string>
+    <string name="semver_error_range">Tidak dapat membaca rentang ini.</string>
+    <string name="semver_range_forms">Gunakan bentuk seperti ^1.2.3, ~1.2, 1.x, atau &gt;=1.0 &lt;2.0.</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lorem_title">Tạo Lorem Ipsum</string>
+    <string name="lorem_description">Tạo văn bản giữ chỗ</string>
+    <string name="lorem_keywords">text, placeholder, dummy, văn bản mẫu, văn bản giả, đoạn văn</string>
+    <string name="lorem_unit">Đơn vị</string>
+    <string name="lorem_unit_words">Từ</string>
+    <string name="lorem_unit_sentences">Câu</string>
+    <string name="lorem_unit_paragraphs">Đoạn</string>
+    <string name="lorem_unit_characters">Ký tự</string>
+    <string name="lorem_format_plain">Thuần</string>
+    <string name="lorem_start_classic">Bắt đầu bằng “Lorem ipsum”</string>
+    <string name="lorem_regenerate">Tạo lại</string>
+    <string name="lorem_error_count">Nhập số nguyên từ 1 đến %1$d.</string>
+    <string name="lorem_result">Văn bản · %1$s · %2$s</string>
+    <plurals name="lorem_words">
+        <item quantity="other">%1$,d từ</item>
+    </plurals>
+    <plurals name="lorem_chars">
+        <item quantity="other">%1$,d ký tự</item>
+    </plurals>
+</resources>

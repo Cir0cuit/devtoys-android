@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Πίσω</string>
+    <string name="common_about_tool">Σχετικά με το εργαλείο</string>
+    <string name="common_favorite_add">Προσθήκη στα αγαπημένα</string>
+    <string name="common_favorite_remove">Κατάργηση από τα αγαπημένα</string>
+    <string name="common_cancel">Ακύρωση</string>
+    <string name="common_close">Κλείσιμο</string>
+    <string name="common_done">Τέλος</string>
+    <string name="common_ok">OK</string>
+    <string name="common_clear">Καθαρισμός</string>
+    <string name="common_copy">Αντιγραφή</string>
+    <string name="common_paste">Επικόλληση</string>
+    <string name="common_save">Αποθήκευση</string>
+    <string name="common_share">Κοινοποίηση</string>
+    <string name="common_open_file">Άνοιγμα αρχείου</string>
+    <string name="common_search">Αναζήτηση</string>
+    <string name="common_input">Είσοδος</string>
+    <string name="common_output">Έξοδος</string>
+    <string name="common_encode">Κωδικοποίηση</string>
+    <string name="common_decode">Αποκωδικοποίηση</string>
+    <string name="common_copy_named">Αντιγραφή: %1$s</string>
+    <string name="common_clear_named">Καθαρισμός: %1$s</string>
+    <string name="common_paste_named">Επικόλληση στο πεδίο «%1$s»</string>
+    <string name="common_output_empty">Το αποτέλεσμα εμφανίζεται εδώ.</string>
+    <string name="common_long_text_note">Εμφανίζονται οι πρώτοι %1$,d από τους %2$,d χαρακτήρες. Αντιγράψτε ή αποθηκεύστε για να τους πάρετε όλους.</string>
+    <string name="common_long_text_locked">%1$s, %2$s. Πολύ μεγάλο για επεξεργασία εδώ.</string>
+    <string name="common_long_text_beginning">%1$s, %2$s. Εμφανίζεται η αρχή.</string>
+    <plurals name="common_characters">
+        <item quantity="one">%1$,d χαρακτήρας</item>
+        <item quantity="other">%1$,d χαρακτήρες</item>
+    </plurals>
+    <plurals name="common_lines">
+        <item quantity="one">%1$,d γραμμή</item>
+        <item quantity="other">%1$,d γραμμές</item>
+    </plurals>
+    <string name="common_copied">Αντιγράφηκε</string>
+    <string name="common_saved">Αποθηκεύτηκε</string>
+    <string name="common_clipboard_too_large">Πολύ μεγάλο για το πρόχειρο</string>
+    <string name="common_share_too_large">Πολύ μεγάλο για κοινοποίηση ως κείμενο. Αποθηκεύστε το ως αρχείο.</string>
+    <string name="common_no_share_target">Καμία εφαρμογή δεν μπορεί να λάβει κοινοποιημένο κείμενο</string>
+    <string name="common_no_file_manager">Δεν βρέθηκε διαχειριστής αρχείων</string>
+    <string name="common_file_open_failed">Δεν ήταν δυνατό το άνοιγμα του αρχείου</string>
+    <string name="common_file_save_failed">Δεν ήταν δυνατή η αποθήκευση του αρχείου</string>
+    <string name="common_file_too_large">Το αρχείο είναι μεγαλύτερο από %1$s</string>
+</resources>

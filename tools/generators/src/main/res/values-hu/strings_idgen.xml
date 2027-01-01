@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idgen_title">Azonosító- és tokengenerátor</string>
+    <string name="idgen_description">ULID, NanoID, Snowflake, KSUID, tokenek</string>
+    <string name="idgen_keywords">ulid, nanoid, snowflake, ksuid, objectid, token, secret, api key, id, inspect, decode, azonosító, titok, api-kulcs, vizsgálat</string>
+    <string name="idgen_tab_inspect">Vizsgálat</string>
+    <string name="idgen_field_id">Azonosító</string>
+    <string name="idgen_type">Típus</string>
+    <string name="idgen_kind_token">Véletlen token</string>
+    <string name="idgen_alphabet">Karakterkészlet</string>
+    <string name="idgen_alphabet_url">URL-biztos</string>
+    <string name="idgen_alphabet_alphanumeric">Alfanumerikus</string>
+    <string name="idgen_hex">Hex</string>
+    <string name="idgen_alphabet_numbers">Számjegyek</string>
+    <string name="idgen_alphabet_custom">Egyéni</string>
+    <string name="idgen_custom_alphabet">Egyéni karakterkészlet</string>
+    <string name="idgen_error_alphabet">Az egyéni karakterkészlethez legalább 2 különböző karakter kell. A szóközök és az emojik nem számítanak.</string>
+    <string name="idgen_size">Hossz</string>
+    <string name="idgen_epoch">Epoch</string>
+    <string name="idgen_machine_id">Gépazonosító (0–1023)</string>
+    <string name="idgen_error_machine">A gépazonosító 0 és 1023 közötti egész szám lehet.</string>
+    <string name="idgen_bytes">Bájtok</string>
+    <string name="idgen_encoding">Kódolás</string>
+    <string name="idgen_prefix">Előtag, pl. sk_live_</string>
+    <plurals name="idgen_entropy">
+        <item quantity="one">%1$d bit entrópia.</item>
+        <item quantity="other">%1$d bit entrópia.</item>
+    </plurals>
+    <plurals name="idgen_collision">
+        <item quantity="one">1%%-os ütközési esély körülbelül %1$s azonosító után.</item>
+        <item quantity="other">1%%-os ütközési esély körülbelül %1$s azonosító után.</item>
+    </plurals>
+    <string name="idgen_million">%1$.1f millió</string>
+    <string name="idgen_billion">%1$.1f milliárd</string>
+    <string name="idgen_trillion">%1$.1f billió</string>
+</resources>

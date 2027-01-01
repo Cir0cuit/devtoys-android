@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ip_converter_title">Μετατροπέας διευθύνσεων IP</string>
+    <string name="ip_converter_description">Μετατροπή και εξέταση διευθύνσεων IPv4 και IPv6</string>
+    <string name="ip_converter_keywords">ipv4, ipv6, address, δεκαδικό, hex, δυαδικό, binary, ptr, reverse dns, αντίστροφο dns, ula, 6to4, mapped, διεύθυνση ip</string>
+    <string name="ip_converter_input">Διεύθυνση IP, ακέραιος ή hex με 0x</string>
+    <string name="ip_converter_error">Εισαγάγετε διεύθυνση IPv4, π.χ. 192.168.1.1, διεύθυνση IPv6, π.χ. 2001:db8::1, ή αριθμό, π.χ. 3232235777 ή 0xC0A80101.</string>
+    <string name="ip_converter_dotted">Δεκαδικό με τελείες</string>
+    <string name="ip_converter_decimal">Δεκαδικό</string>
+    <string name="ip_converter_hex">Hex</string>
+    <string name="ip_converter_octal">Οκταδικό</string>
+    <string name="ip_converter_binary">Δυαδικό</string>
+    <string name="ip_converter_compressed">Συντομευμένη μορφή</string>
+    <string name="ip_converter_expanded">Πλήρης μορφή</string>
+    <string name="ip_converter_mapped">IPv6 τύπου IPv4-mapped</string>
+    <string name="ip_converter_6to4">Πρόθεμα 6to4</string>
+    <string name="ip_converter_embedded">Ενσωματωμένη IPv4</string>
+    <string name="ip_converter_ptr">Αντίστροφο DNS (PTR)</string>
+    <string name="ip_converter_url">Μορφή για URL</string>
+    <string name="ip_converter_generate_ula">Δημιουργία ULA /48</string>
+    <string name="ip_converter_ula">Τυχαίο μοναδικό τοπικό πρόθεμα (RFC 4193)</string>
+</resources>

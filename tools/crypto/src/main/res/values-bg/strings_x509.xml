@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="x509_title">Декодер на X.509 сертификати</string>
+    <string name="x509_description">Преглед на PEM, DER и PKCS#7 сертификати</string>
+    <string name="x509_keywords">x509, certificate, pem, der, crt, cer, p7b, ssl, tls, pin, сертификат, издател, отпечатък</string>
+    <string name="x509_input">Сертификат в PEM или Base64</string>
+    <string name="x509_empty">Поставете сертификат или отворете файл .pem, .crt, .cer или .p7b, за да видите полетата му.</string>
+    <string name="x509_error_input">Сертификатът не може да се прочете. Поставете целия PEM блок или само неговата Base64 част.</string>
+    <string name="x509_error_file">От този файл не може да се прочете сертификат. Изберете файл .pem, .crt, .cer или .p7b.</string>
+    <plurals name="x509_unreadable">
+        <item quantity="one">%1$d блок със сертификат не може да се прочете и не е показан.</item>
+        <item quantity="other">%1$d блока със сертификати не могат да се прочетат и не са показани.</item>
+    </plurals>
+    <string name="x509_certificate">Сертификат</string>
+    <string name="x509_certificate_of">Сертификат %1$d от %2$d</string>
+    <string name="x509_copy_fields">Копиране на всички полета</string>
+    <string name="x509_share_fields">Споделяне на полетата</string>
+    <string name="x509_more_actions">Още действия</string>
+    <string name="x509_copy_base64">Копиране на Base64 частта</string>
+    <string name="x509_save_pem">Запазване като PEM</string>
+    <string name="x509_save_der">Запазване като DER (.crt)</string>
+    <string name="x509_show_more">Показване на още (остават %1$d)</string>
+    <string name="x509_field_subject">Субект</string>
+    <string name="x509_field_san">Алтернативни имена на субекта</string>
+    <string name="x509_field_issuer">Издател</string>
+    <string name="x509_field_status">Състояние</string>
+    <string name="x509_field_valid_from">Валиден от</string>
+    <string name="x509_field_valid_to">Валиден до</string>
+    <string name="x509_field_public_key">Публичен ключ</string>
+    <string name="x509_field_key_usage">Използване на ключа</string>
+    <string name="x509_field_extended_key_usage">Разширено използване на ключа</string>
+    <string name="x509_field_basic_constraints">Основни ограничения</string>
+    <string name="x509_field_serial">Сериен номер</string>
+    <string name="x509_field_signature_algorithm">Алгоритъм на подписа</string>
+    <string name="x509_field_version">Версия</string>
+    <string name="x509_field_sha256">SHA-256 отпечатък</string>
+    <string name="x509_field_sha1">SHA-1 отпечатък</string>
+    <string name="x509_field_pin">Pin на публичния ключ (SHA-256)</string>
+    <string name="x509_field_subject_key_id">Идентификатор на ключа на субекта</string>
+    <string name="x509_field_authority_key_id">Идентификатор на ключа на издаващия орган</string>
+    <string name="x509_copied_field">%1$s: %2$s</string>
+    <string name="x509_status_expired">Изтекъл</string>
+    <string name="x509_status_not_yet">Още не е валиден</string>
+    <plurals name="x509_status_valid">
+        <item quantity="one">Валиден, изтича след %1$d ден</item>
+        <item quantity="other">Валиден, изтича след %1$d дни</item>
+    </plurals>
+    <plurals name="x509_key_bits">
+        <item quantity="one">%1$s, %2$d бит</item>
+        <item quantity="other">%1$s, %2$d бита</item>
+    </plurals>
+    <string name="x509_san_binary">(двоични данни)</string>
+    <string name="x509_not_ca">Не е CA</string>
+    <string name="x509_ca_unlimited">CA, без ограничение за дължината на пътя</string>
+    <string name="x509_ca_path_length">CA, дължина на пътя %1$d</string>
+</resources>

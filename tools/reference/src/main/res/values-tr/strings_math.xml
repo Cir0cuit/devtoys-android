@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="math_title">Matematik ifadesi hesaplayıcı</string>
+    <string name="math_description">Hex, ikili ve bit işlemli ifadeleri hesaplayın</string>
+    <string name="math_keywords">hesap makinesi, calculator, programcı, hex, binary, bitwise, bit düzeyinde, evaluate, işlem</string>
+    <string name="math_expression">İfade</string>
+    <string name="math_help">Operatörler: %1$s (üs), %2$s. Fonksiyonlar: %3$s.</string>
+    <string name="math_decimal">Onluk</string>
+    <string name="math_hex">Hex</string>
+    <string name="math_binary">İkili</string>
+    <string name="math_octal">Sekizli</string>
+    <string name="math_hex_64">Hex (64 bit)</string>
+    <string name="math_binary_64">İkili (64 bit)</string>
+    <string name="math_octal_64">Sekizli (64 bit)</string>
+    <string name="math_error_too_long">İfade çok uzun. Sınır %1$d karakter.</string>
+    <string name="math_error_too_large">Bu ifade hesaplanamayacak kadar büyük. Daha küçük sayılar kullanın.</string>
+    <string name="math_error_no_certain_digit">Yuvarlama nedeniyle bu sonuçta kesin olan hiçbir basamak kalmıyor. Daha küçük sayılar veya tam sayılar kullanın.</string>
+    <string name="math_error_number_range">İfadedeki bir sayı çok büyük veya çok küçük. Sınır: %1$s.</string>
+    <string name="math_error_divisor_near_zero">Bölen, yuvarlamadan sonra sıfırdan ayırt edilemiyor. Daha büyük bir değer girin.</string>
+    <string name="math_error_division_by_zero">Sıfıra bölme. Böleni sıfırdan farklı bir değerle değiştirin.</string>
+    <string name="math_error_ends_early">İfade yarım kalmış. Eksik sayıyı veya kapatma parantezini ekleyin.</string>
+    <string name="math_error_unexpected">Beklenmeyen “%1$s” (konum: %2$d). Eksik bir operatör veya parantez olup olmadığını kontrol edin.</string>
+    <string name="math_error_unclosed">Bir “(” kapatılmamış. Eksik “)” karakterini ekleyin.</string>
+    <string name="math_error_unclosed_call">%1$s( çağrısı kapatılmamış. Eksik “)” karakterini ekleyin.</string>
+    <string name="math_error_unknown_name">Bilinmeyen ad: “%1$s”. pi, e veya sqrt(2) gibi bir fonksiyon kullanın.</string>
+    <string name="math_error_unknown_function">Bilinmeyen fonksiyon: “%1$s”. sqrt, ln, log, log2, sin, abs, round, min veya max deneyin.</string>
+    <string name="math_error_invalid_radix">“%1$s”, %2$d tabanında geçerli bir sayı değil.</string>
+    <string name="math_error_invalid_number">“%1$s” geçerli bir sayı değil.</string>
+    <string name="math_error_undefined">%1$s(%2$s) tanımsız. Argümanın aralığını kontrol edin.</string>
+    <string name="math_error_power">%1$s ^ %2$s tanımsız veya çok büyük.</string>
+    <plurals name="math_error_arguments">
+        <item quantity="one">%1$s fonksiyonu %2$d argüman alır, %3$d değil.</item>
+        <item quantity="other">%1$s fonksiyonu %2$d argüman alır, %3$d değil.</item>
+    </plurals>
+    <string name="math_operation_shift">kaydırma</string>
+    <string name="math_error_shift_amount">4096 üzerindeki kaydırma miktarları desteklenmiyor.</string>
+    <string name="math_error_operand_size">“%1$s” işlemi yaklaşık 4000 bite kadar olan sayıları destekler. Daha küçük işlenenler kullanın.</string>
+    <string name="math_error_not_whole">“%1$s” işlemi tam sayı gerektirir, ancak verilen değer %2$s. Değeri round() içine alın.</string>
+    <string name="math_error_needs_more_digits">“%1$s” işlemi, buradaki kesin basamaklardan daha fazlasını gerektirir. Daha küçük sayılar veya tam sayılar kullanın.</string>
+    <plurals name="math_error_uncertain_digits">
+        <item quantity="one">“%1$s” işlemi tüm basamakları gerektirir, ancak %3$s sayısının yalnızca %2$d basamağı kesin. Daha küçük sayılar veya tam sayılar kullanın.</item>
+        <item quantity="other">“%1$s” işlemi tüm basamakları gerektirir, ancak %3$s sayısının yalnızca %2$d basamağı kesin. Daha küçük sayılar veya tam sayılar kullanın.</item>
+    </plurals>
+</resources>

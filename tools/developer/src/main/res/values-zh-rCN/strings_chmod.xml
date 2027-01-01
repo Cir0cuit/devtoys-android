@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chmod_title">chmod 计算器</string>
+    <string name="chmod_description">将文件权限转换为 chmod 值</string>
+    <string name="chmod_keywords">linux, umask, setuid, sticky, 文件权限, 八进制, 所有者, 用户组, 读写执行</string>
+    <string name="chmod_tab_permissions">权限</string>
+    <string name="chmod_input">八进制、符号形式或表达式</string>
+    <string name="chmod_error_input">请输入八进制（如 755 或 4755）、符号形式（如 rwxr-xr-x 或 -rw-r--r--）或表达式（如 u+x,go-w）。</string>
+    <string name="chmod_applied_to">应用于 %1$s (%2$s)</string>
+    <string name="chmod_read">读取</string>
+    <string name="chmod_write">写入</string>
+    <string name="chmod_execute">执行</string>
+    <string name="chmod_owner">所有者</string>
+    <string name="chmod_group">用户组</string>
+    <string name="chmod_public">其他用户</string>
+    <string name="chmod_checkbox">%1$s，%2$s</string>
+    <string name="chmod_checkbox_read">读取</string>
+    <string name="chmod_checkbox_write">写入</string>
+    <string name="chmod_checkbox_execute">执行</string>
+    <string name="chmod_sticky">粘滞位</string>
+    <string name="chmod_result_octal">八进制</string>
+    <string name="chmod_result_symbolic">符号形式</string>
+    <string name="chmod_result_file_type">文件类型</string>
+    <string name="chmod_result_command">命令</string>
+    <string name="chmod_type_regular">普通文件</string>
+    <string name="chmod_type_directory">目录</string>
+    <string name="chmod_type_symlink">符号链接</string>
+    <string name="chmod_type_character_device">字符设备</string>
+    <string name="chmod_type_block_device">块设备</string>
+    <string name="chmod_type_pipe">命名管道</string>
+    <string name="chmod_type_socket">套接字</string>
+    <string name="chmod_umask_error">请输入八进制数字形式的 umask，如 022 或 077。</string>
+    <string name="chmod_umask_new_files">新建文件</string>
+    <string name="chmod_umask_new_directories">新建目录</string>
+    <string name="chmod_umask_desired">目标权限，如 644 或 rwxr-x---</string>
+    <string name="chmod_umask_desired_error">请输入目标权限：八进制（如 644）或符号形式（如 rw-r--r--）。</string>
+    <string name="chmod_umask_for_files">文件的 umask</string>
+    <string name="chmod_umask_for_directories">目录的 umask</string>
+    <string name="chmod_umask_no_execute">无：新建文件不会获得执行权限</string>
+</resources>

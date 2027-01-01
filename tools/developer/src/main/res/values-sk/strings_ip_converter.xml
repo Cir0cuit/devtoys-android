@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ip_converter_title">Prevodník IP adries</string>
+    <string name="ip_converter_description">Prevod a rozbor adries IPv4 a IPv6</string>
+    <string name="ip_converter_keywords">ip, ipv4, ipv6, adresa, desiatkový, hex, binárny, ptr, reverzné dns, reverse dns, ula, 6to4, mapped</string>
+    <string name="ip_converter_input">IP adresa, celé číslo alebo hex s 0x</string>
+    <string name="ip_converter_error">Zadajte adresu IPv4, napr. 192.168.1.1, adresu IPv6, napr. 2001:db8::1, alebo číslo, napr. 3232235777 či 0xC0A80101.</string>
+    <string name="ip_converter_dotted">Desiatkovo s bodkami</string>
+    <string name="ip_converter_decimal">Desiatkovo</string>
+    <string name="ip_converter_hex">Hex</string>
+    <string name="ip_converter_octal">Osmičkovo</string>
+    <string name="ip_converter_binary">Binárne</string>
+    <string name="ip_converter_compressed">Skrátený zápis</string>
+    <string name="ip_converter_expanded">Úplný zápis</string>
+    <string name="ip_converter_mapped">IPv6 s mapovanou IPv4</string>
+    <string name="ip_converter_6to4">Prefix 6to4</string>
+    <string name="ip_converter_embedded">Vložená IPv4</string>
+    <string name="ip_converter_ptr">Reverzné DNS (PTR)</string>
+    <string name="ip_converter_url">Zápis v URL</string>
+    <string name="ip_converter_generate_ula">Generovať ULA /48</string>
+    <string name="ip_converter_ula">Náhodný unikátny lokálny prefix (RFC 4193)</string>
+</resources>

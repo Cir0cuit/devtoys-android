@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="url_title">URL エンコード / デコード</string>
+    <string name="url_description">URL をパーセントエンコード・デコード・解析</string>
+    <string name="url_keywords">url, encode, decode, parse, query, utm, percent, パーセントエンコーディング, 解析, クエリパラメータ</string>
+    <string name="url_mode_parse">解析</string>
+    <string name="url_mode_component">コンポーネント</string>
+    <string name="url_mode_full">URL 全体</string>
+    <string name="url_mode_form">フォーム</string>
+    <string name="url_decode_repeatedly">繰り返しデコード</string>
+    <string name="url_warning_lone_percent">後に 2 桁の 16 進数字が続かない \'%\' があります。その \'%\' は元のまま残しました。</string>
+    <string name="url_warning_invalid_utf8">エスケープが有効な UTF-8 ではありません。無効なバイトは � で表示しています。</string>
+    <string name="url_parse_input">解析する URL</string>
+    <string name="url_part_scheme">スキーム</string>
+    <string name="url_part_user_info">ユーザー情報</string>
+    <string name="url_part_host">ホスト</string>
+    <string name="url_part_port">ポート</string>
+    <string name="url_part_path">パス</string>
+    <string name="url_part_fragment">フラグメント</string>
+    <string name="url_query_parameters">クエリパラメータ</string>
+    <string name="url_without_tracking">トラッキングパラメータを除いた URL</string>
+</resources>

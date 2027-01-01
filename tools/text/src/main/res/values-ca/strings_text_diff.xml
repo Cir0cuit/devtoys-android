@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_diff_title">Comparador de textos</string>
+    <string name="text_diff_description">Compara dos textos línia per línia</string>
+    <string name="text_diff_keywords">diff, comparar, diferències, patch, pedaç, unified</string>
+    <string name="text_diff_old_text">Text antic</string>
+    <string name="text_diff_new_text">Text nou</string>
+    <string name="text_diff_differences">Diferències</string>
+    <string name="text_diff_open_old">Obre un fitxer com a text antic</string>
+    <string name="text_diff_open_new">Obre un fitxer com a text nou</string>
+    <string name="text_diff_swap">Intercanvia el text antic i el nou</string>
+    <string name="text_diff_copy_differences">Copia les diferències</string>
+    <string name="text_diff_share_patch">Comparteix el pedaç</string>
+    <string name="text_diff_save_patch">Desa el pedaç</string>
+    <string name="text_diff_mode_words">Paraules</string>
+    <string name="text_diff_mode_chars">Caràcters</string>
+    <string name="text_diff_mode_patch">Pedaç</string>
+    <string name="text_diff_trim_lines">Ignora els espais dels extrems</string>
+    <string name="text_diff_ignore_spaces">Ignora els espais</string>
+    <string name="text_diff_ignore_blank_lines">Ignora les línies en blanc</string>
+    <string name="text_diff_summary">%1$s, %2$s</string>
+    <plurals name="text_diff_summary_lines">
+        <item quantity="one">+%1$d −%2$d línies</item>
+        <item quantity="many">+%1$d −%2$d de línies</item>
+        <item quantity="other">+%1$d −%2$d línies</item>
+    </plurals>
+    <plurals name="text_diff_summary_changes">
+        <item quantity="one">%1$d canvi</item>
+        <item quantity="many">%1$d de canvis</item>
+        <item quantity="other">%1$d canvis</item>
+    </plurals>
+    <string name="text_diff_computing">S\'està calculant…</string>
+    <string name="text_diff_empty">Introdueix text per comparar.</string>
+    <string name="text_diff_identical">Els textos són idèntics.</string>
+    <string name="text_diff_only_line_endings">Totes les línies coincideixen. Només difereixen els finals de línia.</string>
+    <string name="text_diff_none_with_options">No hi ha diferències amb les opcions «Ignora…» actuals.</string>
+    <string name="text_diff_too_many_differences">Els textos difereixen en massa llocs per comparar-los. Compara fragments més curts.</string>
+    <string name="text_diff_too_large">Els textos són massa grans per comparar-los. Compara fragments més curts.</string>
+    <string name="text_diff_binary_file">Sembla que és un fitxer binari. Obre un fitxer de text.</string>
+</resources>

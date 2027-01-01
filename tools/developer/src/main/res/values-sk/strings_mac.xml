@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mac_title">Vyhľadávanie MAC adries</string>
+    <string name="mac_description">Formátovanie MAC adresy a hľadanie výrobcu</string>
+    <string name="mac_keywords">mac, adresa, formát, oui, vendor, výrobca, eui-64, arp</string>
+    <string name="mac_input">MAC adresa, IPv6 s EUI-64 alebo prilepený text</string>
+    <string name="mac_hint">Zadajte 12 šestnástkových číslic, napr. 00:1A:2B:3C:4D:5E, adresu IPv6 s EUI-64 alebo prilepte výstup príkazu arp -a či ip neigh.</string>
+    <plurals name="mac_found">
+        <item quantity="one">Nájdená %1$d adresa</item>
+        <item quantity="few">Nájdené %1$d adresy</item>
+        <item quantity="many">Nájdených %1$d adresy</item>
+        <item quantity="other">Nájdených %1$d adries</item>
+    </plurals>
+    <plurals name="mac_found_capped">
+        <item quantity="one">Nájdená %1$d adresa, zobrazených je prvých %2$d.</item>
+        <item quantity="few">Nájdené %1$d adresy, zobrazených je prvých %2$d.</item>
+        <item quantity="many">Nájdených %1$d adresy, zobrazených je prvých %2$d.</item>
+        <item quantity="other">Nájdených %1$d adries, zobrazených je prvých %2$d.</item>
+    </plurals>
+    <string name="mac_share_title">MAC adresy</string>
+    <string name="mac_share_csv">Zdieľať ako CSV</string>
+    <string name="mac_address">MAC adresa</string>
+    <string name="mac_vendor">Výrobca</string>
+    <string name="mac_type">Typ</string>
+    <string name="mac_administration">Správa</string>
+    <string name="mac_administration_local">Lokálna (nastavený bit U/L)</string>
+    <string name="mac_administration_universal">Univerzálna (pridelil výrobca)</string>
+    <string name="mac_format_colon">S dvojbodkami</string>
+    <string name="mac_format_hyphen">So spojovníkmi</string>
+    <string name="mac_format_cisco">Formát Cisco s bodkami</string>
+    <string name="mac_eui64">ID rozhrania EUI-64</string>
+    <string name="mac_link_local">IPv6 link-local (SLAAC)</string>
+    <string name="mac_type_unicast">Unicast</string>
+    <string name="mac_type_multicast">Multicast</string>
+    <string name="mac_type_broadcast">Broadcast</string>
+    <string name="mac_type_unicast_in_list">unicast</string>
+    <string name="mac_type_multicast_in_list">multicast</string>
+    <string name="mac_type_broadcast_in_list">broadcast</string>
+    <string name="mac_vendor_broadcast">Žiadny: broadcastová adresa</string>
+    <string name="mac_vendor_multicast">Žiadny: multicastová adresa</string>
+    <string name="mac_vendor_local">Žiadny: lokálne spravovaná adresa</string>
+    <string name="mac_vendor_loading">Vyhľadáva sa…</string>
+    <string name="mac_vendor_no_list">Zoznam výrobcov nie je importovaný</string>
+    <string name="mac_vendor_unknown">Nie je v importovanom zozname</string>
+    <string name="mac_local_note">Je nastavený bit lokálnej správy. Zvyčajne ide o náhodnú MAC adresu na ochranu súkromia (Wi-Fi v systémoch Android, iOS a Windows), takže výrobca sa nedá určiť.</string>
+    <string name="mac_vendor_list">Zoznam výrobcov</string>
+    <string name="mac_vendor_list_loading">Načítava sa zoznam výrobcov…</string>
+    <plurals name="mac_vendor_list_imported">
+        <item quantity="one">%1$,d prefix výrobcu, importované %2$s.</item>
+        <item quantity="few">%1$,d prefixy výrobcov, importované %2$s.</item>
+        <item quantity="many">%1$,d prefixu výrobcov, importované %2$s.</item>
+        <item quantity="other">%1$,d prefixov výrobcov, importované %2$s.</item>
+    </plurals>
+    <string name="mac_vendor_list_none">Názvy výrobcov pochádzajú z verejného zoznamu OUI organizácie IEEE, ktorý DevToys neobsahuje. Klepnutím na „Stiahnuť“ otvorte oui.txt v prehliadači, uložte ho voľbou prehliadača na stiahnutie a potom ho sem importujte. Súbor zostane v tomto zariadení.</string>
+    <string name="mac_replace">Nahradiť</string>
+    <string name="mac_remove">Odstrániť</string>
+    <string name="mac_download">Stiahnuť</string>
+    <string name="mac_import">Importovať</string>
+    <string name="mac_error_not_oui">Toto nevyzerá ako súbor oui.txt od IEEE. Stiahnite oui.txt zo stránky IEEE a importujte ho.</string>
+    <string name="mac_error_read">Súbor sa nepodarilo prečítať.</string>
+</resources>

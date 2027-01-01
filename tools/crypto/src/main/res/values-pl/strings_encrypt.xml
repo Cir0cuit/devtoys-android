@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encrypt_title">Szyfrowanie tekstu</string>
+    <string name="encrypt_description">Szyfrowanie i odszyfrowywanie tekstu (AES)</string>
+    <string name="encrypt_keywords">aes, gcm, cbc, szyfruj, odszyfruj, deszyfrowanie, szyfr, openssl, pbkdf2, hasło, encrypt, decrypt</string>
+    <string name="encrypt_encrypt">Szyfruj</string>
+    <string name="encrypt_decrypt">Odszyfruj</string>
+    <string name="encrypt_plain_text">Tekst jawny</string>
+    <string name="encrypt_input_encrypted">Zaszyfrowany tekst (Base64)</string>
+    <string name="encrypt_output_encrypted">Zaszyfrowane (Base64)</string>
+    <string name="encrypt_password">Hasło</string>
+    <string name="encrypt_raw_key">Klucz AES</string>
+    <string name="encrypt_key">Klucz (hex lub Base64)</string>
+    <string name="encrypt_key_note">Klucz AES-128, 192 lub 256: 16, 24 lub 32 bajty</string>
+    <string name="encrypt_iterations">Liczba iteracji PBKDF2</string>
+    <string name="encrypt_iterations_invalid">Wpisz liczbę iteracji od 1000 do 10000000.</string>
+    <string name="encrypt_format_gcm">Klucz AES-256 z PBKDF2-HMAC-SHA256. Wynik: sól, IV, szyfrogram i tag.</string>
+    <string name="encrypt_format_openssl">Format OpenSSL: %1$s</string>
+    <string name="encrypt_not_utf8">Wynik nie jest prawidłowym tekstem UTF-8.</string>
+    <string name="encrypt_not_utf8_password">Hasło lub liczba iteracji mogą być błędne.</string>
+    <string name="encrypt_not_utf8_key">Klucz może być błędny.</string>
+    <string name="encrypt_error_no_password">Wpisz hasło.</string>
+    <string name="encrypt_error_key">Klucz musi mieć 16, 24 lub 32 bajty: 32, 48 lub 64 cyfry szesnastkowe albo Base64.</string>
+    <string name="encrypt_error_base64">Dane wejściowe nie są prawidłowym Base64. Wklej cały zaszyfrowany tekst.</string>
+    <string name="encrypt_error_short_iv">Dane wejściowe są za krótkie, aby zawierać IV i szyfrogram.</string>
+    <string name="encrypt_error_short_salt">Dane wejściowe są za krótkie, aby zawierać sól, IV i tag.</string>
+    <string name="encrypt_error_no_header">Dane wejściowe nie mają nagłówka OpenSSL Salted__. Może zaszyfrowano je za pomocą AES-GCM lub klucza AES zamiast hasła?</string>
+    <string name="encrypt_error_auth_password">Uwierzytelnianie nie powiodło się: hasło lub liczba iteracji są błędne albo dane zostały zmienione.</string>
+    <string name="encrypt_error_auth_key">Uwierzytelnianie nie powiodło się: klucz jest błędny albo dane zostały zmienione.</string>
+    <string name="encrypt_error_padding_password">Nie udało się odszyfrować: hasło lub liczba iteracji są błędne albo dane są uszkodzone.</string>
+    <string name="encrypt_error_padding_key">Nie udało się odszyfrować: klucz jest błędny albo dane są uszkodzone.</string>
+    <string name="encrypt_error_invalid">Nieprawidłowe dane wejściowe.</string>
+    <string name="encrypt_error_cipher">Błąd szyfru (%1$s). Sprawdź klucz i dane wejściowe.</string>
+    <string name="encrypt_error_unknown">Coś poszło nie tak. Sprawdź dane wejściowe.</string>
+</resources>

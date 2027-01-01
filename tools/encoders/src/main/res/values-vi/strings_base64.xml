@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="base64_title">Encode / Decode Base64</string>
+    <string name="base64_description">Encode và decode văn bản Base64</string>
+    <string name="base64_keywords">url-safe, mime, mã hóa, giải mã, văn bản</string>
+    <string name="base64_alphabet_standard">Chuẩn</string>
+    <string name="base64_alphabet_url_safe">URL-safe</string>
+    <string name="base64_option_padding">Padding =</string>
+    <string name="base64_option_wrap">Ngắt dòng ở 76</string>
+    <string name="base64_error_length">Chuỗi Base64 này thừa hoặc thiếu một ký tự. Kiểm tra xem đã sao chép đầy đủ chưa.</string>
+    <string name="base64_error_invalid">Đây không phải Base64 hợp lệ. Chỉ dùng A-Z, a-z, 0-9, + / (hoặc - _) và padding =.</string>
+</resources>

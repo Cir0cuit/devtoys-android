@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="basen_description">Kódování textu: Base32, Base58, Base85, Base36</string>
+    <string name="basen_keywords">base32, base58, base85, ascii85, z85, base36, totp, bitcoin, kódovat, dekódovat</string>
+    <string name="basen_encoding">Kódování</string>
+    <string name="basen_error_base32_character">„%1$s“ není znak Base32. Použijte A-Z a 2-7.</string>
+    <string name="basen_error_base32hex_character">„%1$s“ není znak Base32. Použijte 0-9 a A-V.</string>
+    <string name="basen_error_base32_length">Tento text Base32 má nesprávnou délku. Zkontrolujte, zda byl zkopírován celý.</string>
+    <string name="basen_error_too_long">%1$s je určeno pro krátká data, například klíče a hashe. Použijte nejvýše 16 KB.</string>
+    <string name="basen_error_alphabet">„%1$s“ není v abecedě %2$s.</string>
+    <string name="basen_error_z85_bytes">Z85 vyžaduje počet bajtů dělitelný 4. Tento vstup má %1$d B. Pro libovolnou délku použijte Ascii85.</string>
+    <string name="basen_error_z85_length">Počet znaků textu Z85 musí být dělitelný 5. Zkontrolujte, zda byl zkopírován celý.</string>
+    <string name="basen_error_ascii85_length">Tento text Ascii85 má o jeden znak více nebo méně, než má mít. Zkontrolujte, zda byl zkopírován celý.</string>
+    <string name="basen_error_base85_character">„%1$s“ není platný znak %2$s.</string>
+    <string name="basen_error_base85_range">Tato skupina %1$s je mimo rozsah. Zkontrolujte vstup.</string>
+</resources>

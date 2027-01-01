@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idinspect_hint">Recunoaște ID-uri UUID, ULID, KSUID, ObjectId și Snowflake.</string>
+    <string name="idinspect_error_empty">Inserează un ID pentru a-l inspecta.</string>
+    <string name="idinspect_error_unknown">ID-ul nu este recunoscut.</string>
+    <string name="idinspect_error_unrecognized">ID-ul nu este recunoscut. Inserează un UUID (32 de cifre hex sau Base64), ULID (26 de caractere), KSUID (27 de caractere), ObjectId (24 de cifre hex) sau Snowflake (15–19 cifre).</string>
+    <string name="idinspect_error_snowflake_too_large">%1$s este prea mare pentru un ID Snowflake pe 64 de biți.</string>
+    <string name="idinspect_type">Tip</string>
+    <string name="idinspect_time_utc">Ora (UTC)</string>
+    <string name="idinspect_time_local">Ora locală</string>
+    <string name="idinspect_unix_ms">Timp Unix (ms)</string>
+    <string name="idinspect_version">Versiune</string>
+    <string name="idinspect_version_none">niciuna</string>
+    <string name="idinspect_variant">Variantă</string>
+    <string name="idinspect_variant_ncs">NCS (veche)</string>
+    <string name="idinspect_variant_microsoft">Microsoft (veche)</string>
+    <string name="idinspect_variant_reserved">Rezervată</string>
+    <string name="idinspect_clock_sequence">Secvența ceasului</string>
+    <string name="idinspect_node">Nod</string>
+    <string name="idinspect_canonical">Forma canonică</string>
+    <string name="idinspect_braced_uppercase">Cu acolade și majuscule</string>
+    <string name="idinspect_as_ulid">Ca ULID</string>
+    <string name="idinspect_as_uuid">Ca UUID</string>
+    <string name="idinspect_random_process">Aleatoriu / proces</string>
+    <string name="idinspect_counter">Contor</string>
+    <string name="idinspect_randomness">Partea aleatorie</string>
+    <string name="idinspect_payload">Payload</string>
+    <string name="idinspect_time_discord">Ora Discord (UTC)</string>
+    <string name="idinspect_time_twitter">Ora Twitter / X (UTC)</string>
+    <string name="idinspect_machine">ID-ul mașinii</string>
+    <string name="idinspect_machine_value">%1$d (cei 5 biți superiori: %2$d, cei 5 biți inferiori: %3$d)</string>
+    <string name="idinspect_sequence">Secvență</string>
+</resources>

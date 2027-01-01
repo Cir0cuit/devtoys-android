@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="yaml_json_description">Convierte entre YAML y JSON</string>
+    <string name="yaml_json_keywords">yml, convertir, conversor, converter, yaml a json, json a yaml</string>
+    <string name="yaml_json_to_json">YAML a JSON</string>
+    <string name="yaml_json_to_yaml">JSON a YAML</string>
+    <string name="yaml_json_yaml_input">Entrada YAML</string>
+    <string name="yaml_json_split">Dividir array en documentos</string>
+    <string name="yaml_json_notice_custom_tags">Los tags personalizados se conservan como claves: %1$s se convierte en %2$s.</string>
+    <string name="yaml_json_error_not_integer">“%1$s” no es un número entero.</string>
+    <string name="yaml_json_error_not_number">“%1$s” no es un número que esta herramienta pueda leer.</string>
+    <string name="yaml_json_error_no_content">El YAML no tiene contenido, solo comentarios o directivas.</string>
+</resources>

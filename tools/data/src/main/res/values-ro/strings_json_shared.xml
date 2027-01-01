@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_save_as">Salvează ca</string>
+    <string name="json_use_result">Folosește rezultatul ca intrare</string>
+    <string name="json_indentation">Indentare</string>
+    <string name="json_indent_tab">Tab</string>
+    <string name="json_sort_keys">Sortează cheile</string>
+    <string name="json_tree_copy_value">Copiază valoarea</string>
+    <string name="json_tree_copy_path">Copiază calea</string>
+    <string name="json_tree_collapse">Restrânge</string>
+    <string name="json_tree_expand">Extinde</string>
+    <string name="json_tree_show_more">Afișează încă %1$d</string>
+    <string name="json_tree_hint">Atinge pentru a extinde sau a copia o valoare. Apasă lung pentru a-i copia calea.</string>
+    <string name="json_error_position">Linia %1$d, coloana %2$d: %3$s.</string>
+    <string name="json_reason_malformed">JSON cu format greșit</string>
+    <string name="json_reason_invalid">JSON nevalid</string>
+    <string name="json_reason_trailing">Conținut neașteptat după valoarea JSON</string>
+    <string name="json_reason_end_of_input">Sfârșitul intrării</string>
+    <string name="json_reason_expected_name">Se aștepta un nume</string>
+    <string name="json_reason_expected_colon">Se aștepta \':\'</string>
+    <string name="json_reason_expected_value">Se aștepta o valoare</string>
+    <string name="json_reason_unexpected_value">Valoare neașteptată</string>
+    <string name="json_reason_unterminated_array">Array neînchis</string>
+    <string name="json_reason_unterminated_object">Obiect neînchis</string>
+    <string name="json_reason_unterminated_string">Șir neînchis</string>
+    <string name="json_reason_unterminated_comment">Comentariu neînchis</string>
+    <string name="json_reason_unterminated_escape">Secvență escape incompletă</string>
+    <string name="json_reason_invalid_escape">Secvență escape nevalidă</string>
+    <string name="json_reason_bad_unicode_escape">Secvență escape Unicode cu format greșit: %1$s</string>
+    <string name="json_reason_escaped_apostrophe">Caracterul escapat „\'” nu este valid în modul strict</string>
+    <string name="json_reason_escaped_newline">Caracterul linie nouă nu poate fi escapat în modul strict</string>
+    <string name="json_reason_control_characters">Caracterele de control neescapate (\\u0000-\\u001F) nu sunt permise în modul strict</string>
+    <string name="json_reason_invalid_yaml">YAML nevalid</string>
+    <string name="json_error_invalid">JSON nevalid.</string>
+    <string name="json_error_invalid_yaml">YAML nevalid</string>
+    <string name="json_error_yaml_too_large">Documentul este prea mare după expandarea ancorelor.</string>
+    <string name="json_notice_duplicate_key">Cheie duplicată „%1$s” pe linia %2$d. Se păstrează doar ultima valoare.</string>
+    <string name="json_notice_foreign_numbers">Valorile fără ghilimele care nu sunt numere JSON, de exemplu 0xFF, .5 sau NaN, au devenit șiruri.</string>
+</resources>

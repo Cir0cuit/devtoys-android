@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Retour</string>
+    <string name="common_about_tool">À propos de cet outil</string>
+    <string name="common_favorite_add">Ajouter aux favoris</string>
+    <string name="common_favorite_remove">Retirer des favoris</string>
+    <string name="common_cancel">Annuler</string>
+    <string name="common_close">Fermer</string>
+    <string name="common_done">Terminé</string>
+    <string name="common_ok">OK</string>
+    <string name="common_clear">Effacer</string>
+    <string name="common_copy">Copier</string>
+    <string name="common_paste">Coller</string>
+    <string name="common_save">Enregistrer</string>
+    <string name="common_share">Partager</string>
+    <string name="common_open_file">Ouvrir un fichier</string>
+    <string name="common_search">Rechercher</string>
+    <string name="common_input">Entrée</string>
+    <string name="common_output">Sortie</string>
+    <string name="common_encode">Encoder</string>
+    <string name="common_decode">Décoder</string>
+    <string name="common_copy_named">Copier « %1$s »</string>
+    <string name="common_clear_named">Effacer « %1$s »</string>
+    <string name="common_paste_named">Coller dans « %1$s »</string>
+    <string name="common_output_empty">Le résultat s\'affiche ici.</string>
+    <string name="common_long_text_note">Affichage des %1$,d premiers caractères sur %2$,d. Copiez ou enregistrez pour tout obtenir.</string>
+    <string name="common_long_text_locked">%1$s, %2$s. Trop long pour être modifié ici.</string>
+    <string name="common_long_text_beginning">%1$s, %2$s. Seul le début est affiché.</string>
+    <plurals name="common_characters">
+        <item quantity="one">%1$,d caractère</item>
+        <item quantity="many">%1$,d de caractères</item>
+        <item quantity="other">%1$,d caractères</item>
+    </plurals>
+    <plurals name="common_lines">
+        <item quantity="one">%1$,d ligne</item>
+        <item quantity="many">%1$,d de lignes</item>
+        <item quantity="other">%1$,d lignes</item>
+    </plurals>
+    <string name="common_copied">Copié</string>
+    <string name="common_saved">Enregistré</string>
+    <string name="common_clipboard_too_large">Trop volumineux pour le presse-papiers</string>
+    <string name="common_share_too_large">Trop volumineux pour être partagé sous forme de texte. Enregistrez-le plutôt dans un fichier.</string>
+    <string name="common_no_share_target">Aucune application ne peut recevoir du texte partagé</string>
+    <string name="common_no_file_manager">Aucun gestionnaire de fichiers trouvé</string>
+    <string name="common_file_open_failed">Impossible d\'ouvrir le fichier</string>
+    <string name="common_file_save_failed">Impossible d\'enregistrer le fichier</string>
+    <string name="common_file_too_large">Le fichier dépasse %1$s</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ip_converter_title">Konverter alamat IP</string>
+    <string name="ip_converter_description">Konversi dan inspeksi alamat IPv4 dan IPv6</string>
+    <string name="ip_converter_keywords">ipv4, ipv6, address, decimal, desimal, hex, binary, biner, ptr, reverse dns, ula, 6to4, mapped</string>
+    <string name="ip_converter_input">Alamat IP, bilangan bulat, atau hex 0x</string>
+    <string name="ip_converter_error">Masukkan alamat IPv4 seperti 192.168.1.1, alamat IPv6 seperti 2001:db8::1, atau bilangan seperti 3232235777 atau 0xC0A80101.</string>
+    <string name="ip_converter_dotted">Desimal bertitik</string>
+    <string name="ip_converter_decimal">Desimal</string>
+    <string name="ip_converter_hex">Hex</string>
+    <string name="ip_converter_octal">Oktal</string>
+    <string name="ip_converter_binary">Biner</string>
+    <string name="ip_converter_compressed">Bentuk singkat</string>
+    <string name="ip_converter_expanded">Bentuk lengkap</string>
+    <string name="ip_converter_mapped">IPv4-mapped IPv6</string>
+    <string name="ip_converter_6to4">Prefiks 6to4</string>
+    <string name="ip_converter_embedded">IPv4 tersemat</string>
+    <string name="ip_converter_ptr">Reverse DNS (PTR)</string>
+    <string name="ip_converter_url">Literal URL</string>
+    <string name="ip_converter_generate_ula">Buat ULA /48</string>
+    <string name="ip_converter_ula">Prefiks unique local acak (RFC 4193)</string>
+</resources>

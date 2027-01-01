@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="semver_title">Comparador de SemVer</string>
+    <string name="semver_description">Compara i ordena versions i comprova intervals</string>
+    <string name="semver_keywords">semver, versió, versionatge semàntic, comparar, ordenar, interval, npm, cargo, caret, tilde, dependència</string>
+    <string name="semver_mode_compare">Compara</string>
+    <string name="semver_mode_sort">Ordena</string>
+    <string name="semver_mode_range">Interval</string>
+    <string name="semver_version_a">Versió A</string>
+    <string name="semver_version_b">Versió B</string>
+    <string name="semver_error_a">La versió A no és SemVer. Usa MAJOR.MINOR.PATCH, com ara 1.2.3 o 1.2.3-rc.1.</string>
+    <string name="semver_error_b">La versió B no és SemVer. Usa MAJOR.MINOR.PATCH, com ara 1.2.3 o 1.2.3-rc.1.</string>
+    <string name="semver_result">Resultat</string>
+    <string name="semver_decided_by">Motiu</string>
+    <string name="semver_why_major">Major: %1$s</string>
+    <string name="semver_why_minor">Minor: %1$s</string>
+    <string name="semver_why_patch">Patch: %1$s</string>
+    <string name="semver_why_pre_release">Una versió preliminar va abans de la seva versió definitiva</string>
+    <string name="semver_why_longer">Guanya la versió preliminar més llarga quan els identificadors comuns són iguals</string>
+    <string name="semver_why_identifier">Identificador preliminar %1$d: %2$s</string>
+    <string name="semver_why_identifier_mixed">Identificador preliminar %1$d: %2$s (els números van abans del text)</string>
+    <string name="semver_why_build">Mateixa precedència; les metadades de compilació s\'ignoren</string>
+    <string name="semver_why_identical">Idèntiques</string>
+    <string name="semver_list">Versions, una per línia</string>
+    <string name="semver_ascending">Ascendent</string>
+    <string name="semver_descending">Descendent</string>
+    <string name="semver_sorted">Versions ordenades</string>
+    <plurals name="semver_skipped">
+        <item quantity="one">S\'ha omès %1$d línia que no és SemVer: %2$s</item>
+        <item quantity="many">S\'han omès %1$d de línies que no són SemVer: %2$s</item>
+        <item quantity="other">S\'han omès %1$d línies que no són SemVer: %2$s</item>
+    </plurals>
+    <string name="semver_range">Interval, com ara ^1.2.3 || &gt;=2.0 &lt;3</string>
+    <string name="semver_requirement">Requisit, com ara &gt;=1.2, &lt;1.5</string>
+    <string name="semver_range_means">L\'interval equival a</string>
+    <string name="semver_highest">Versió compatible més alta</string>
+    <string name="semver_none">Cap</string>
+    <plurals name="semver_shown">
+        <item quantity="one">Es mostra la primera versió (%1$d de %2$d). La més alta es tria entre totes.</item>
+        <item quantity="many">Es mostren les primeres %1$d versions d\'un total de %2$d. La més alta es tria entre totes.</item>
+        <item quantity="other">Es mostren les primeres %1$d versions d\'un total de %2$d. La més alta es tria entre totes.</item>
+    </plurals>
+    <string name="semver_satisfies">Compleix</string>
+    <string name="semver_fails">No compleix %1$s</string>
+    <string name="semver_fails_range">No compleix l\'interval</string>
+    <string name="semver_fails_pre_release">Versió preliminar exclosa: l\'interval no indica cap versió preliminar de %1$s</string>
+    <string name="semver_invalid">No és SemVer. Usa MAJOR.MINOR.PATCH.</string>
+    <string name="semver_error_version">No es pot llegir «%1$s» com a versió.</string>
+    <string name="semver_error_number">El número %1$s és massa gran.</string>
+    <string name="semver_error_range">No es pot llegir aquest interval.</string>
+    <string name="semver_range_forms">Usa formes com ^1.2.3, ~1.2, 1.x o &gt;=1.0 &lt;2.0.</string>
+</resources>

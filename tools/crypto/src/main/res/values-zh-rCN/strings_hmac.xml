@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hmac_title">HMAC 计算器</string>
+    <string name="hmac_description">使用 HMAC 密钥对文本签名或验证</string>
+    <string name="hmac_keywords">hash, webhook, 哈希, 签名, 验签, 验证, 消息认证码, 密钥</string>
+    <string name="hmac_message_label">消息</string>
+    <string name="hmac_key_label">密钥</string>
+    <string name="hmac_message_encoding">消息</string>
+    <string name="hmac_key_encoding">密钥</string>
+    <string name="hmac_expected_label">预期签名（可选）</string>
+    <string name="hmac_expected_paste">粘贴签名</string>
+    <string name="hmac_signature_valid">签名有效</string>
+    <string name="hmac_signature_invalid">签名无效。请检查密钥、密钥编码和算法。</string>
+    <string name="hmac_error_empty_key">密钥解码后为空。请至少输入一个字节。</string>
+    <string name="hmac_error_failed">无法计算 %1$s。请选择其他算法。</string>
+</resources>

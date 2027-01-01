@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="line_tools_title">Satır araçları</string>
+    <string name="line_tools_description">Sıralama, filtre, tekilleştirme, birleştirme, düzeltme</string>
+    <string name="line_tools_keywords">sırala, yinelenen, tekrar, dedupe, say, grep, filtrele, birleştir, böl, crlf, uniq, karıştır, lines</string>
+    <string name="line_tools_operation">İşlem</string>
+    <string name="line_tools_op_sort">A\'dan Z\'ye sırala</string>
+    <string name="line_tools_op_sort_desc">Z\'den A\'ya sırala</string>
+    <string name="line_tools_op_natural">Doğal sırala</string>
+    <string name="line_tools_op_sort_ignore_case">Sırala, büyük/küçük harfi yok say</string>
+    <string name="line_tools_op_sort_length">Uzunluğa göre sırala</string>
+    <string name="line_tools_op_reverse">Ters çevir</string>
+    <string name="line_tools_op_shuffle">Karıştır</string>
+    <string name="line_tools_op_dedupe">Yinelenenleri kaldır</string>
+    <string name="line_tools_op_dedupe_ignore_case">Yinelenenleri kaldır, büyük/küçük harfi yok say</string>
+    <string name="line_tools_op_duplicates">Yalnızca yinelenenleri tut</string>
+    <string name="line_tools_op_count_each">Her satırın tekrarını say</string>
+    <string name="line_tools_op_filter">Satırları filtrele (grep)</string>
+    <string name="line_tools_op_join">Satırları liste hâlinde birleştir</string>
+    <string name="line_tools_op_split">Satırlara böl</string>
+    <string name="line_tools_op_remove_blank">Boş satırları kaldır</string>
+    <string name="line_tools_op_trim">Satır başı ve sonundaki boşlukları sil</string>
+    <string name="line_tools_op_trim_end">Satır sonundaki boşlukları sil</string>
+    <string name="line_tools_op_number">Satırları numaralandır</string>
+    <string name="line_tools_op_unnumber">Satır numaralarını kaldır</string>
+    <string name="line_tools_op_tabs_to_spaces">Sekmeleri boşluğa çevir</string>
+    <string name="line_tools_op_spaces_to_tabs">Baştaki boşlukları sekmeye çevir</string>
+    <string name="line_tools_op_to_lf">Satır sonlarını LF yap</string>
+    <string name="line_tools_op_to_crlf">Satır sonlarını CRLF yap</string>
+    <string name="line_tools_op_remove_bom">BOM\'u kaldır</string>
+    <string name="line_tools_pattern_regex">Düzenli ifade</string>
+    <string name="line_tools_pattern_text">Aranacak metin</string>
+    <string name="line_tools_invert">Eşleşmeyenler</string>
+    <string name="line_tools_shuffle_again">Yeniden karıştır</string>
+    <string name="line_tools_separator">Ayırıcı</string>
+    <string name="line_tools_wrap">Parantez</string>
+    <string name="line_tools_wrap_none">Yok</string>
+    <string name="line_tools_quote">Tırnak</string>
+    <string name="line_tools_quote_none">Yok</string>
+    <string name="line_tools_quote_single">\'a\' (içteki: \'\')</string>
+    <string name="line_tools_quote_double">\"a\" (içteki: \\\")</string>
+    <string name="line_tools_delimiter">Ayırıcı</string>
+    <string name="line_tools_delimiter_hint">Boşluk karakterlerinden bölmek için boş bırakın</string>
+    <string name="line_tools_tab_width">Sekme genişliği</string>
+    <string name="line_tools_output_title">Çıktı, %1$s</string>
+    <string name="line_tools_output_title_ending">Çıktı, %1$s, %2$s</string>
+    <plurals name="line_tools_lines">
+        <item quantity="one">%1$d satır</item>
+        <item quantity="other">%1$d satır</item>
+    </plurals>
+    <plurals name="line_tools_lines_of">
+        <item quantity="one">%1$d / %2$d satır</item>
+        <item quantity="other">%1$d / %2$d satır</item>
+    </plurals>
+    <string name="line_tools_mixed_endings">Karışık satır sonları</string>
+    <string name="line_tools_ending_and_bom">%1$s, BOM</string>
+    <string name="line_tools_error_regex">Geçersiz regex: %1$s. ( [ . * gibi özel karakterleri \\ ile escape edin.</string>
+    <string name="line_tools_error_unclosed_class">Karakter sınıfını kapatan ] eksik</string>
+    <string name="line_tools_error_too_large">Sonuç, bu cihazın belleği için çok büyük.</string>
+</resources>

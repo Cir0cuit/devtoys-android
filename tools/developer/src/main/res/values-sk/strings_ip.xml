@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ip_label_class">Trieda</string>
+    <string name="ip_label_type">Typ adresy</string>
+    <string name="ip_class_d">D (multicast)</string>
+    <string name="ip_class_e">E (rezervovaná)</string>
+    <string name="ip_type_this_network">„Táto“ sieť</string>
+    <string name="ip_type_private">Súkromná (RFC 1918)</string>
+    <string name="ip_type_cgnat">Zdieľaný adresný priestor, CGNAT (RFC 6598)</string>
+    <string name="ip_type_loopback">Loopback</string>
+    <string name="ip_type_link_local">Link-local</string>
+    <string name="ip_type_ietf">Vyhradené pre protokoly IETF</string>
+    <string name="ip_type_documentation">Dokumentácia</string>
+    <string name="ip_type_test_net_1">Dokumentácia (TEST-NET-1)</string>
+    <string name="ip_type_test_net_2">Dokumentácia (TEST-NET-2)</string>
+    <string name="ip_type_test_net_3">Dokumentácia (TEST-NET-3)</string>
+    <string name="ip_type_6to4_relay">Anycast pre 6to4 relay, zastarané (RFC 7526)</string>
+    <string name="ip_type_benchmarking">Testovanie výkonu (RFC 2544)</string>
+    <string name="ip_type_multicast">Multicast</string>
+    <string name="ip_type_limited_broadcast">Obmedzený broadcast</string>
+    <string name="ip_type_reserved">Rezervovaná</string>
+    <string name="ip_type_unspecified">Nešpecifikovaná</string>
+    <string name="ip_type_ipv4_mapped">Mapovaná IPv4</string>
+    <string name="ip_type_nat64_local">NAT64 na lokálne použitie (RFC 8215)</string>
+    <string name="ip_type_discard">Iba na zahodenie (RFC 6666)</string>
+    <string name="ip_type_ula">Unikátna lokálna (ULA)</string>
+    <string name="ip_type_global_unicast">Globálny unicast</string>
+    <string name="ip_type_public">Verejná</string>
+</resources>

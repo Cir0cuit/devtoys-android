@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="regex_title">Tester regexov</string>
+    <string name="regex_description">Test, nahradenie a rozdelenie textu regexom</string>
+    <string name="regex_keywords">regex, regulárny výraz, regexp, nahradiť, rozdeliť, vzor, pattern, zhoda</string>
+    <string name="regex_pattern">Vzor</string>
+    <string name="regex_engine_note">Regexový engine Javy. Lookbehind a posesívne kvantifikátory sa líšia od JS a PCRE.</string>
+    <string name="regex_copy_as">Kopírovať ako</string>
+    <string name="regex_sample_text">Skúšobný text</string>
+    <string name="regex_replacement">Nahradiť textom ($1, ${name}, \\$)</string>
+    <string name="regex_flag_ignore_case">Ignorovať veľkosť písmen</string>
+    <string name="regex_flag_multiline">Viacriadkovo</string>
+    <string name="regex_flag_dot_all">Bodka = všetko</string>
+    <string name="regex_flag_comments">Komentáre</string>
+    <string name="regex_flag_literal">Doslovne</string>
+    <string name="regex_flag_unix_lines">Unixové riadky</string>
+    <string name="regex_mode_match">Hľadať</string>
+    <string name="regex_mode_replace">Nahradiť</string>
+    <string name="regex_mode_split">Rozdeliť</string>
+    <string name="regex_matches">Zhody</string>
+    <string name="regex_result">Výsledok</string>
+    <string name="regex_parts">Časti</string>
+    <string name="regex_highlighted">Zvýraznené</string>
+    <string name="regex_no_matches">Žiadne zhody</string>
+    <string name="regex_match_line">Zhoda %1$d (%2$d–%3$d): %4$s</string>
+    <string name="regex_group_line">Skupina %1$s (%2$d–%3$d): %4$s</string>
+    <string name="regex_group_line_null">Skupina %1$s: null</string>
+    <plurals name="regex_matches_truncated">
+        <item quantity="one">… (skrátené po %1$d zhode)</item>
+        <item quantity="few">… (skrátené po %1$d zhodách)</item>
+        <item quantity="many">… (skrátené po %1$d zhody)</item>
+        <item quantity="other">… (skrátené po %1$d zhodách)</item>
+    </plurals>
+    <plurals name="regex_parts_truncated">
+        <item quantity="one">… (skrátené po %1$d časti)</item>
+        <item quantity="few">… (skrátené po %1$d častiach)</item>
+        <item quantity="many">… (skrátené po %1$d časti)</item>
+        <item quantity="other">… (skrátené po %1$d častiach)</item>
+    </plurals>
+    <string name="regex_error">Chyba: %1$s</string>
+    <string name="regex_error_group">Chyba: %1$s. Na skupiny vo vzore použite $1 až $n, na samotný znak dolára \\$.</string>
+    <string name="regex_slow">Zhody sa stále hľadajú. Vzor možno vyvoláva nadmerný backtracking; zjednodušte vnorené opakovania ako (a+)+.</string>
+    <plurals name="regex_too_many_running">
+        <item quantity="one">%1$d predchádzajúci vzor stále beží a nedá sa zastaviť. Zavrite aplikáciu v zozname nedávnych aplikácií a znova ju otvorte.</item>
+        <item quantity="few">%1$d predchádzajúce vzory stále bežia a nedajú sa zastaviť. Zavrite aplikáciu v zozname nedávnych aplikácií a znova ju otvorte.</item>
+        <item quantity="many">%1$d predchádzajúceho vzoru stále beží a nedá sa zastaviť. Zavrite aplikáciu v zozname nedávnych aplikácií a znova ju otvorte.</item>
+        <item quantity="other">%1$d predchádzajúcich vzorov stále beží a nedá sa zastaviť. Zavrite aplikáciu v zozname nedávnych aplikácií a znova ju otvorte.</item>
+    </plurals>
+</resources>

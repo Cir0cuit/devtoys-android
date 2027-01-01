@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hmac_title">HMAC-laskin</string>
+    <string name="hmac_description">Allekirjoita tai tarkista teksti HMAC-avaimella</string>
+    <string name="hmac_keywords">hmac, hash, tiiviste, allekirjoitus, signature, webhook, tarkista, avain</string>
+    <string name="hmac_message_label">Viesti</string>
+    <string name="hmac_key_label">Salainen avain</string>
+    <string name="hmac_message_encoding">Viesti</string>
+    <string name="hmac_key_encoding">Avain</string>
+    <string name="hmac_expected_label">Odotettu allekirjoitus (valinnainen)</string>
+    <string name="hmac_expected_paste">Liitä allekirjoitus</string>
+    <string name="hmac_signature_valid">Kelvollinen allekirjoitus</string>
+    <string name="hmac_signature_invalid">Virheellinen. Tarkista avain, sen koodaus ja algoritmi.</string>
+    <string name="hmac_error_empty_key">Avain on tyhjä dekoodauksen jälkeen. Anna vähintään yksi tavu.</string>
+    <string name="hmac_error_failed">Algoritmin %1$s laskenta epäonnistui. Valitse toinen algoritmi.</string>
+</resources>

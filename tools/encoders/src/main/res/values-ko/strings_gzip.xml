@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gzip_description">GZip, Zlib, Deflate 압축 및 압축 해제</string>
+    <string name="gzip_keywords">gzip, zlib, deflate, inflate, compress, decompress, gz, 압축, 압축 해제, 압축 풀기</string>
+    <string name="gzip_mode_compress">압축</string>
+    <string name="gzip_mode_decompress">압축 해제</string>
+    <string name="gzip_encoding_hex">Hex</string>
+    <string name="gzip_input_compress">압축할 텍스트</string>
+    <string name="gzip_input_decompress">압축 해제할 Base64 또는 hex</string>
+    <string name="gzip_close_file">파일 닫기</string>
+    <string name="gzip_summary">%1$s · %2$s → %3$s</string>
+    <string name="gzip_summary_ratio">%1$s · %2$s → %3$s (%4$d%%)</string>
+    <string name="gzip_output_decompressed">압축 해제 결과</string>
+    <string name="gzip_output_hex">압축 결과(hex)</string>
+    <string name="gzip_output_base64">압축 결과(Base64)</string>
+    <string name="gzip_too_large_to_show">너무 커서 여기에 표시할 수 없습니다. 대신 파일로 저장하세요.</string>
+    <string name="gzip_error_invalid">올바른 %1$s 데이터가 아니거나 데이터가 불완전합니다. 입력 전체를 복사했는지 확인하세요.</string>
+    <string name="gzip_error_output_too_large">압축 해제한 데이터가 %1$s보다 큽니다.</string>
+    <string name="gzip_error_file_too_large">이 파일은 %1$s보다 큽니다.</string>
+    <string name="gzip_error_file_open">파일을 열 수 없습니다.</string>
+</resources>

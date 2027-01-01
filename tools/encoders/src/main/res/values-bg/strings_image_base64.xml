@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="image_base64_title">Изображение ↔ Base64</string>
+    <string name="image_base64_description">Конвертиране на изображения в Base64 и обратно</string>
+    <string name="image_base64_keywords">image, base64, encode, decode, picture, data uri, снимка, картинка, кодиране, декодиране</string>
+    <string name="image_base64_mode_encode">Към Base64</string>
+    <string name="image_base64_mode_decode">Към изображение</string>
+    <string name="image_base64_pick_image">Избор на изображение</string>
+    <string name="image_base64_take_photo">Снимане</string>
+    <string name="image_base64_no_camera">Няма налично приложение за камера</string>
+    <string name="image_base64_add_prefix">Добавяне на data URI префикс</string>
+    <string name="image_base64_selected_image">Избрано изображение</string>
+    <string name="image_base64_save_txt">Запазване като .txt</string>
+    <string name="image_base64_copy_all">Копиране на всичко</string>
+    <string name="image_base64_copy_all_unavailable">Копирането на всичко не е налично: твърде дълго за буферната памет</string>
+    <string name="image_base64_clipboard_too_long">Твърде дълго за буферната памет на Android. Запазете го като текстов файл.</string>
+    <string name="image_base64_shortened">Показани са първите %1$d от %2$,d знака.</string>
+    <string name="image_base64_warning_not_image">Този файл не може да се прочете като изображение, затова резултатът кодира необработените му байтове.</string>
+    <string name="image_base64_error_too_large">Това изображение е твърде голямо за зареждане. Опитайте с по-малко.</string>
+    <string name="image_base64_error_open">Изображението не може да се зареди: файлът не може да се отвори. Опитайте с друг файл.</string>
+    <string name="image_base64_error_load_reason">Изображението не може да се зареди: %1$s. Опитайте с друг файл.</string>
+    <string name="image_base64_error_load">Изображението не може да се зареди. Опитайте с друг файл.</string>
+    <string name="image_base64_load_txt">Зареждане на .txt</string>
+    <string name="image_base64_save_png">Запазване на PNG</string>
+    <string name="image_base64_decode_input">Base64 или data URI</string>
+    <string name="image_base64_preview">Преглед · %1$d × %2$d</string>
+    <string name="image_base64_decoded_image">Декодирано изображение</string>
+    <string name="image_base64_share_chooser">Споделяне на изображението</string>
+    <string name="image_base64_error_share">Изображението не може да се сподели</string>
+    <string name="image_base64_error_not_image">Този Base64 не е изображение, което устройството може да прочете. Проверете дали е пълен.</string>
+    <string name="image_base64_error_invalid">Този Base64 не може да се декодира. Проверете дали е пълен.</string>
+    <string name="image_base64_error_too_large_device">Това изображение е твърде голямо за това устройство. Опитайте с по-малко.</string>
+    <string name="image_base64_error_clipboard_empty">В буферната памет няма текст. Първо копирайте Base64 текста.</string>
+    <string name="image_base64_error_clipboard">Буферната памет не може да се прочете. Опитайте да заредите .txt файл.</string>
+    <string name="image_base64_error_text_file_reason">Текстовият файл не може да се прочете: %1$s</string>
+    <string name="image_base64_error_text_file">Текстовият файл не може да се прочете.</string>
+</resources>

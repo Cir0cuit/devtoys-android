@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hash_title">Hash / kontrolný súčet</string>
+    <string name="hash_description">Hash textu alebo súborov: MD5, SHA a CRC</string>
+    <string name="hash_keywords">hash, md5, sha, checksum, súbor, crc32, sha256sum, overiť, odtlačok, integrita</string>
+    <string name="hash_mode_text">Text</string>
+    <string name="hash_mode_files">Súbory</string>
+    <string name="hash_text_label">Text</string>
+    <string name="hash_input_encoding">Vstup</string>
+    <string name="hash_output_format">Výstup</string>
+    <string name="hash_choose_files">Vybrať súbory</string>
+    <plurals name="hash_file_count">
+        <item quantity="one">%1$d súbor</item>
+        <item quantity="few">%1$d súbory</item>
+        <item quantity="many">%1$d súboru</item>
+        <item quantity="other">%1$d súborov</item>
+    </plurals>
+    <string name="hash_files_read_failed">Súbory sa nepodarilo prečítať. Vyberte ich znova.</string>
+    <string name="hash_compare_label">Porovnať s kontrolným súčtom (voliteľné)</string>
+    <string name="hash_compare_paste">Prilepiť kontrolný súčet</string>
+    <string name="hash_compare_match">Zhoda: %1$s</string>
+    <string name="hash_compare_no_match">Žiadna zhoda. Skontrolujte, či je kontrolný súčet úplný a či je vybraný jeho algoritmus.</string>
+    <string name="hash_verify_open">Overiť podľa súboru so súčtami</string>
+    <string name="hash_verify_against">Overuje sa podľa: %1$s</string>
+    <string name="hash_verify_stop">Ukončiť overovanie</string>
+    <string name="hash_verify_no_lines">V súbore %1$s sa nenašli žiadne riadky s kontrolnými súčtami. Použite formát sha256sum alebo BSD.</string>
+    <string name="hash_status_ok">OK</string>
+    <string name="hash_status_failed">Nesedí</string>
+    <string name="hash_status_pending">Overuje sa</string>
+    <string name="hash_status_missing">Chýba</string>
+    <plurals name="hash_verify_rest_pending">
+        <item quantity="one">Overuje sa %1$,d súbor zo zoznamu</item>
+        <item quantity="few">Overujú sa %1$,d súbory zo zoznamu</item>
+        <item quantity="many">Overuje sa %1$,d súboru zo zoznamu</item>
+        <item quantity="other">Overuje sa %1$,d súborov zo zoznamu</item>
+    </plurals>
+    <plurals name="hash_verify_rest_missing">
+        <item quantity="one">%1$,d súbor zo zoznamu nebol vybraný</item>
+        <item quantity="few">%1$,d súbory zo zoznamu neboli vybrané</item>
+        <item quantity="many">%1$,d súboru zo zoznamu nebolo vybraného</item>
+        <item quantity="other">%1$,d súborov zo zoznamu nebolo vybraných</item>
+    </plurals>
+    <string name="hash_copy_all">Kopírovať všetko</string>
+</resources>

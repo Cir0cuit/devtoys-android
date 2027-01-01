@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mac_title">MAC-Adressen-Suche</string>
+    <string name="mac_description">MAC-Adresse formatieren und Hersteller finden</string>
+    <string name="mac_keywords">mac, adresse, formatieren, oui, hersteller, vendor, eui-64, arp, netzwerkkarte</string>
+    <string name="mac_input">MAC-Adresse, EUI-64-IPv6 oder eingefügter Text</string>
+    <string name="mac_hint">12 Hex-Ziffern wie 00:1A:2B:3C:4D:5E oder eine EUI-64-IPv6-Adresse eingeben oder die Ausgabe von arp -a oder ip neigh einfügen.</string>
+    <plurals name="mac_found">
+        <item quantity="one">%1$d Adresse gefunden</item>
+        <item quantity="other">%1$d Adressen gefunden</item>
+    </plurals>
+    <plurals name="mac_found_capped">
+        <item quantity="one">%1$d Adresse gefunden, die ersten %2$d werden angezeigt.</item>
+        <item quantity="other">%1$d Adressen gefunden, die ersten %2$d werden angezeigt.</item>
+    </plurals>
+    <string name="mac_share_title">MAC-Adressen</string>
+    <string name="mac_share_csv">Als CSV teilen</string>
+    <string name="mac_address">MAC-Adresse</string>
+    <string name="mac_vendor">Hersteller</string>
+    <string name="mac_type">Typ</string>
+    <string name="mac_administration">Vergabe</string>
+    <string name="mac_administration_local">Lokal (U/L-Bit gesetzt)</string>
+    <string name="mac_administration_universal">Universell (vom Hersteller vergeben)</string>
+    <string name="mac_format_colon">Mit Doppelpunkten</string>
+    <string name="mac_format_hyphen">Mit Bindestrichen</string>
+    <string name="mac_format_cisco">Cisco-Format mit Punkten</string>
+    <string name="mac_eui64">EUI-64-Interface-ID</string>
+    <string name="mac_link_local">IPv6-Link-Local (SLAAC)</string>
+    <string name="mac_type_unicast">Unicast</string>
+    <string name="mac_type_multicast">Multicast</string>
+    <string name="mac_type_broadcast">Broadcast</string>
+    <string name="mac_type_unicast_in_list">Unicast</string>
+    <string name="mac_type_multicast_in_list">Multicast</string>
+    <string name="mac_type_broadcast_in_list">Broadcast</string>
+    <string name="mac_vendor_broadcast">Keiner: Broadcast-Adresse</string>
+    <string name="mac_vendor_multicast">Keiner: Multicast-Adresse</string>
+    <string name="mac_vendor_local">Keiner: lokal vergeben</string>
+    <string name="mac_vendor_loading">Wird gesucht …</string>
+    <string name="mac_vendor_no_list">Keine Herstellerliste importiert</string>
+    <string name="mac_vendor_unknown">Nicht in der importierten Liste</string>
+    <string name="mac_local_note">Das Bit für lokal vergebene Adressen ist gesetzt. Meist handelt es sich um eine zufällige MAC-Adresse zum Schutz der Privatsphäre (WLAN unter Android, iOS und Windows), daher gibt es keinen Hersteller.</string>
+    <string name="mac_vendor_list">Herstellerliste</string>
+    <string name="mac_vendor_list_loading">Herstellerliste wird geladen …</string>
+    <plurals name="mac_vendor_list_imported">
+        <item quantity="one">%1$,d Herstellerpräfix, importiert: %2$s.</item>
+        <item quantity="other">%1$,d Herstellerpräfixe, importiert: %2$s.</item>
+    </plurals>
+    <string name="mac_vendor_list_none">Die Herstellernamen stammen aus der öffentlichen OUI-Liste der IEEE, die in DevToys nicht enthalten ist. Auf „Herunterladen“ tippen, um oui.txt im Browser zu öffnen, die Datei über die Download-Option des Browsers speichern und dann hier importieren. Die Datei bleibt auf diesem Gerät.</string>
+    <string name="mac_replace">Ersetzen</string>
+    <string name="mac_remove">Entfernen</string>
+    <string name="mac_download">Herunterladen</string>
+    <string name="mac_import">Importieren</string>
+    <string name="mac_error_not_oui">Dies scheint nicht die oui.txt der IEEE zu sein. oui.txt von der IEEE herunterladen und diese Datei importieren.</string>
+    <string name="mac_error_read">Datei konnte nicht gelesen werden.</string>
+</resources>

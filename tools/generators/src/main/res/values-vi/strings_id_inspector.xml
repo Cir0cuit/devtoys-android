@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idinspect_hint">Nhận dạng UUID, ULID, KSUID, ObjectId và ID Snowflake.</string>
+    <string name="idinspect_error_empty">Dán một ID để phân tích.</string>
+    <string name="idinspect_error_unknown">Không nhận dạng được ID.</string>
+    <string name="idinspect_error_unrecognized">Không nhận dạng được ID. Dán UUID (32 chữ số hex hoặc Base64), ULID (26 ký tự), KSUID (27 ký tự), ObjectId (24 chữ số hex) hoặc Snowflake (15–19 chữ số).</string>
+    <string name="idinspect_error_snowflake_too_large">%1$s quá lớn đối với ID Snowflake 64 bit.</string>
+    <string name="idinspect_type">Loại</string>
+    <string name="idinspect_time_utc">Thời gian (UTC)</string>
+    <string name="idinspect_time_local">Giờ địa phương</string>
+    <string name="idinspect_unix_ms">Unix (ms)</string>
+    <string name="idinspect_version">Phiên bản</string>
+    <string name="idinspect_version_none">Không có</string>
+    <string name="idinspect_variant">Biến thể</string>
+    <string name="idinspect_variant_ncs">NCS (cũ)</string>
+    <string name="idinspect_variant_microsoft">Microsoft (cũ)</string>
+    <string name="idinspect_variant_reserved">Dành riêng</string>
+    <string name="idinspect_clock_sequence">Clock sequence</string>
+    <string name="idinspect_node">Node</string>
+    <string name="idinspect_canonical">Dạng chuẩn</string>
+    <string name="idinspect_braced_uppercase">Ngoặc nhọn, chữ hoa</string>
+    <string name="idinspect_as_ulid">Dạng ULID</string>
+    <string name="idinspect_as_uuid">Dạng UUID</string>
+    <string name="idinspect_random_process">Ngẫu nhiên / tiến trình</string>
+    <string name="idinspect_counter">Bộ đếm</string>
+    <string name="idinspect_randomness">Phần ngẫu nhiên</string>
+    <string name="idinspect_payload">Payload</string>
+    <string name="idinspect_time_discord">Thời gian Discord (UTC)</string>
+    <string name="idinspect_time_twitter">Thời gian Twitter / X (UTC)</string>
+    <string name="idinspect_machine">ID máy</string>
+    <string name="idinspect_machine_value">%1$d (5 bit cao: %2$d, 5 bit thấp: %3$d)</string>
+    <string name="idinspect_sequence">Số thứ tự</string>
+</resources>

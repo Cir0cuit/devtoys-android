@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_save_as">Сохранить как</string>
+    <string name="json_use_result">Использовать результат как ввод</string>
+    <string name="json_indentation">Отступ</string>
+    <string name="json_indent_tab">Табуляция</string>
+    <string name="json_sort_keys">Сортировать ключи</string>
+    <string name="json_tree_copy_value">Копировать значение</string>
+    <string name="json_tree_copy_path">Копировать путь</string>
+    <string name="json_tree_collapse">Свернуть</string>
+    <string name="json_tree_expand">Развернуть</string>
+    <string name="json_tree_show_more">Показать ещё %1$d</string>
+    <string name="json_tree_hint">Нажмите, чтобы развернуть узел или скопировать значение. Удерживайте, чтобы скопировать путь.</string>
+    <string name="json_error_position">Строка %1$d, столбец %2$d: %3$s.</string>
+    <string name="json_reason_malformed">неверный формат JSON</string>
+    <string name="json_reason_invalid">некорректный JSON</string>
+    <string name="json_reason_trailing">лишние данные после значения JSON</string>
+    <string name="json_reason_end_of_input">неожиданный конец ввода</string>
+    <string name="json_reason_expected_name">ожидается имя</string>
+    <string name="json_reason_expected_colon">ожидается \':\'</string>
+    <string name="json_reason_expected_value">ожидается значение</string>
+    <string name="json_reason_unexpected_value">неожиданное значение</string>
+    <string name="json_reason_unterminated_array">массив не закрыт</string>
+    <string name="json_reason_unterminated_object">объект не закрыт</string>
+    <string name="json_reason_unterminated_string">строковое значение не закрыто</string>
+    <string name="json_reason_unterminated_comment">комментарий не закрыт</string>
+    <string name="json_reason_unterminated_escape">незавершённая escape-последовательность</string>
+    <string name="json_reason_invalid_escape">некорректная escape-последовательность</string>
+    <string name="json_reason_bad_unicode_escape">неверный формат escape-последовательности Unicode %1$s</string>
+    <string name="json_reason_escaped_apostrophe">экранированный символ \"\'\" недопустим в строгом режиме</string>
+    <string name="json_reason_escaped_newline">в строгом режиме нельзя экранировать перевод строки</string>
+    <string name="json_reason_control_characters">неэкранированные управляющие символы (\\u0000-\\u001F) недопустимы в строгом режиме</string>
+    <string name="json_reason_invalid_yaml">некорректный YAML</string>
+    <string name="json_error_invalid">Некорректный JSON.</string>
+    <string name="json_error_invalid_yaml">Некорректный YAML</string>
+    <string name="json_error_yaml_too_large">После раскрытия якорей документ становится слишком большим.</string>
+    <string name="json_notice_duplicate_key">Повторяющийся ключ «%1$s» в строке %2$d. Оставлено только последнее значение.</string>
+    <string name="json_notice_foreign_numbers">Значения без кавычек, которые не являются числами JSON, например 0xFF, .5 или NaN, стали строками.</string>
+</resources>

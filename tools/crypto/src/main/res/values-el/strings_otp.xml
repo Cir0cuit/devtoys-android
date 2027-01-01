@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="otp_title">Γεννήτρια OTP</string>
+    <string name="otp_description">Δημιουργία και έλεγχος κωδικών TOTP και HOTP</string>
+    <string name="otp_keywords">totp, hotp, 2fa, mfa, otpauth, authenticator, κωδικός μίας χρήσης, επαλήθευση σε δύο βήματα, έλεγχος ταυτότητας</string>
+    <string name="otp_secret">Secret (Base32) ή URI otpauth</string>
+    <string name="otp_generate_secret">Δημιουργία secret</string>
+    <string name="otp_issuer">Εκδότης</string>
+    <string name="otp_account">Λογαριασμός</string>
+    <string name="otp_type_totp">TOTP (χρόνος)</string>
+    <string name="otp_type_hotp">HOTP (μετρητής)</string>
+    <plurals name="otp_digits">
+        <item quantity="one">%1$d ψηφίο</item>
+        <item quantity="other">%1$d ψηφία</item>
+    </plurals>
+    <string name="otp_counter">Μετρητής</string>
+    <string name="otp_counter_invalid">Εισαγάγετε έναν ακέραιο αριθμό, 0 ή μεγαλύτερο.</string>
+    <string name="otp_period">Περίοδος (δευτερόλεπτα)</string>
+    <string name="otp_period_invalid">Εισαγάγετε περίοδο από 1 έως 86400 δευτερόλεπτα. Η συνηθισμένη τιμή είναι 30.</string>
+    <string name="otp_empty">Εισαγάγετε ένα secret σε Base32, επικολλήστε ένα URI otpauth ή δημιουργήστε ένα secret.</string>
+    <string name="otp_next_in">Επόμενος κωδικός σε %1$d s</string>
+    <string name="otp_code_current">Τρέχων κωδικός</string>
+    <string name="otp_code_previous">Προηγούμενος κωδικός</string>
+    <string name="otp_code_next">Επόμενος κωδικός</string>
+    <string name="otp_code_counter">Κωδικός (μετρητής %1$d)</string>
+    <string name="otp_code_counter_next">Επόμενος κωδικός (μετρητής %1$d)</string>
+    <string name="otp_uri">URI otpauth</string>
+    <string name="otp_check">Έλεγχος κωδικού</string>
+    <string name="otp_check_current">Έγκυρος για το τρέχον βήμα.</string>
+    <string name="otp_check_previous">Έγκυρος για το προηγούμενο βήμα. Το ρολόι ή ο μετρητής της άλλης πλευράς είναι ένα βήμα πίσω.</string>
+    <string name="otp_check_next">Έγκυρος για το επόμενο βήμα. Το ρολόι ή ο μετρητής της άλλης πλευράς είναι ένα βήμα μπροστά.</string>
+    <string name="otp_check_invalid">Μη έγκυρος, ακόμη και με απόκλιση ενός βήματος. Ελέγξτε το secret, τον αλγόριθμο, τα ψηφία και το ρολόι της συσκευής.</string>
+    <string name="otp_error_base32">Ο χαρακτήρας «%1$s» δεν ανήκει στο Base32. Χρησιμοποιήστε μόνο τα γράμματα A-Z και τα ψηφία 2-7.</string>
+    <string name="otp_error_secret_short">Το secret είναι πολύ μικρό. Εισαγάγετε τουλάχιστον 2 χαρακτήρες Base32.</string>
+    <string name="otp_error_uri_malformed" formatted="false">Το URI otpauth είναι εσφαλμένης μορφής. Γράψτε τα κενά της ετικέτας ως %20.</string>
+    <string name="otp_error_uri_scheme">Το URI πρέπει να αρχίζει με otpauth://.</string>
+    <string name="otp_error_uri_type">Ο τύπος του URI πρέπει να είναι totp ή hotp, όπως στο otpauth://totp/...</string>
+    <string name="otp_error_uri_no_secret">Το URI δεν έχει παράμετρο secret.</string>
+    <string name="otp_error_algorithm">Ο αλγόριθμος %1$s δεν υποστηρίζεται. Χρησιμοποιήστε SHA1, SHA256 ή SHA512.</string>
+    <string name="otp_error_digits">Το πλήθος των ψηφίων πρέπει να είναι 6, 7 ή 8.</string>
+    <string name="otp_error_uri_period">Η περίοδος πρέπει να είναι θετικός αριθμός δευτερολέπτων.</string>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ip_label_class">Clasă</string>
+    <string name="ip_label_type">Tip de adresă</string>
+    <string name="ip_class_d">D (multicast)</string>
+    <string name="ip_class_e">E (rezervată)</string>
+    <string name="ip_type_this_network">Rețeaua „aceasta”</string>
+    <string name="ip_type_private">Privată (RFC 1918)</string>
+    <string name="ip_type_cgnat">Spațiu de adrese partajat, CGNAT (RFC 6598)</string>
+    <string name="ip_type_loopback">Loopback</string>
+    <string name="ip_type_link_local">Link-local</string>
+    <string name="ip_type_ietf">Alocări pentru protocoale IETF</string>
+    <string name="ip_type_documentation">Documentație</string>
+    <string name="ip_type_test_net_1">Documentație (TEST-NET-1)</string>
+    <string name="ip_type_test_net_2">Documentație (TEST-NET-2)</string>
+    <string name="ip_type_test_net_3">Documentație (TEST-NET-3)</string>
+    <string name="ip_type_6to4_relay">Anycast pentru relee 6to4, învechită (RFC 7526)</string>
+    <string name="ip_type_benchmarking">Teste de performanță (RFC 2544)</string>
+    <string name="ip_type_multicast">Multicast</string>
+    <string name="ip_type_limited_broadcast">Broadcast limitat</string>
+    <string name="ip_type_reserved">Rezervată</string>
+    <string name="ip_type_unspecified">Nespecificată</string>
+    <string name="ip_type_ipv4_mapped">IPv4 mapată</string>
+    <string name="ip_type_nat64_local">NAT64 de uz local (RFC 8215)</string>
+    <string name="ip_type_discard">Trafic eliminat, discard-only (RFC 6666)</string>
+    <string name="ip_type_ula">Unică locală (ULA)</string>
+    <string name="ip_type_global_unicast">Unicast globală</string>
+    <string name="ip_type_public">Publică</string>
+</resources>

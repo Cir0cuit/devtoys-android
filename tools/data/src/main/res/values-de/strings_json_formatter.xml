@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_formatter_title">JSON-Formatierer</string>
+    <string name="json_formatter_description">JSON formatieren, validieren und escapen</string>
+    <string name="json_formatter_keywords">json, formatter, formatieren, minimieren, minify, validieren, prüfen, escape, stringify, baum, sortieren, pretty print</string>
+    <string name="json_formatter_mode_format">Formatieren</string>
+    <string name="json_formatter_mode_escape">Escapen</string>
+    <string name="json_formatter_mode_unescape">Unescapen</string>
+    <string name="json_formatter_text_input">Texteingabe</string>
+    <string name="json_formatter_lenient">Tolerant</string>
+    <string name="json_formatter_tree_view">Baumansicht</string>
+    <string name="json_formatter_error_string">Kein gültiger JSON-String. %1$s</string>
+    <string name="json_formatter_error_try_lenient">%1$s Dort korrigieren oder „Tolerant“ einschalten, um Kommentare, einfache Anführungszeichen, Schlüssel ohne Anführungszeichen und Kommas am Ende zuzulassen.</string>
+</resources>

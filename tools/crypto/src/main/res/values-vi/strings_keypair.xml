@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keypair_title">Tạo cặp khóa</string>
+    <string name="keypair_description">Tạo khóa RSA và EC dạng PEM, SSH hoặc JWK</string>
+    <string name="keypair_keywords">rsa, ec, ecdsa, ssh, pem, jwk, public key, private key, openssh, key pair, khóa công khai, khóa riêng tư, sinh khóa</string>
+    <string name="keypair_type">Loại khóa</string>
+    <string name="keypair_ssh_comment">Ghi chú SSH (tùy chọn)</string>
+    <string name="keypair_generate">Tạo</string>
+    <string name="keypair_generating">Đang tạo… RSA 4096 có thể mất vài giây.</string>
+    <string name="keypair_error">Không thể tạo khóa (%1$s). Thử loại khóa khác.</string>
+    <string name="keypair_ssh_public">Khóa công khai OpenSSH</string>
+    <string name="keypair_ssh_fingerprint">Fingerprint SSH</string>
+    <string name="keypair_public_pem">Khóa công khai (SPKI PEM)</string>
+    <string name="keypair_private_pem">Khóa riêng tư (PKCS#8 PEM)</string>
+    <string name="keypair_public_jwk">JWK công khai</string>
+    <string name="keypair_private_jwk">JWK riêng tư</string>
+    <string name="keypair_save_public">Lưu khóa công khai</string>
+    <string name="keypair_save_private">Lưu khóa riêng tư</string>
+</resources>

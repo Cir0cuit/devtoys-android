@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="html_entity_title">HTML-entiteettikooderi</string>
+    <string name="html_entity_description">Koodaa HTML-entiteettejä, etsi ja kopioi symboleja</string>
+    <string name="html_entity_keywords">html, entity, entiteetti, koodaa, dekoodaa, escape, unescape, symboli, erikoismerkki, nuoli, valuutta, kopioi, unicode, emoji</string>
+    <string name="html_entity_mode_symbols">Symbolit</string>
+    <string name="html_entity_search">Hae nimellä tai symbolilla</string>
+    <string name="html_entity_no_match">Mikään entiteetti ei vastaa hakua ”%1$s”.</string>
+    <string name="html_entity_copy_symbol">Symboli</string>
+    <string name="html_entity_copy_code">Koodi</string>
+    <string name="html_entity_category_letter">HTML-entiteetit: %1$s</string>
+    <plurals name="html_entity_count">
+        <item quantity="one">%1$d entiteetti</item>
+        <item quantity="other">%1$d entiteettiä</item>
+    </plurals>
+    <string name="html_entity_emoji_smileys">Emojit: hymiöt ja tunteet</string>
+    <string name="html_entity_emoji_people">Emojit: ihmiset ja keho</string>
+    <string name="html_entity_emoji_animals">Emojit: eläimet ja luonto</string>
+    <string name="html_entity_emoji_food">Emojit: ruoka ja juoma</string>
+    <string name="html_entity_emoji_travel">Emojit: matkailu ja paikat</string>
+    <string name="html_entity_emoji_activities">Emojit: aktiviteetit</string>
+    <string name="html_entity_emoji_objects">Emojit: esineet</string>
+    <string name="html_entity_emoji_symbols">Emojit: symbolit</string>
+    <string name="html_entity_emoji_flags">Emojit: liput</string>
+</resources>

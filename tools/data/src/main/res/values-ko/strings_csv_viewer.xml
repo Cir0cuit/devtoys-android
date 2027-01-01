@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="csv_viewer_title">CSV 뷰어 및 변환기</string>
+    <string name="csv_viewer_description">CSV 또는 JSON을 표로 보고 변환</string>
+    <string name="csv_viewer_keywords">csv, tsv, table, viewer, html, markdown, json, sql, 표, 테이블, 스프레드시트, 엑셀</string>
+    <string name="csv_viewer_input">CSV, TSV 또는 JSON 입력</string>
+    <string name="csv_viewer_delimiter">구분자</string>
+    <string name="csv_viewer_delimiter_auto">자동</string>
+    <string name="csv_viewer_delimiter_comma">쉼표</string>
+    <string name="csv_viewer_delimiter_semicolon">세미콜론</string>
+    <string name="csv_viewer_delimiter_tab">탭</string>
+    <string name="csv_viewer_delimiter_pipe">파이프</string>
+    <string name="csv_viewer_delimiter_auto_comma">자동: 쉼표</string>
+    <string name="csv_viewer_delimiter_auto_semicolon">자동: 세미콜론</string>
+    <string name="csv_viewer_delimiter_auto_tab">자동: 탭</string>
+    <string name="csv_viewer_delimiter_auto_pipe">자동: 파이프</string>
+    <string name="csv_viewer_delimiter_auto_other">자동: %1$s</string>
+    <string name="csv_viewer_header">헤더 행</string>
+    <string name="csv_viewer_export_as">내보내기 형식</string>
+    <string name="csv_viewer_infer_types">숫자, 불리언, null 감지</string>
+    <string name="csv_viewer_table_name">테이블 이름</string>
+    <string name="csv_viewer_empty_as_null">빈 셀을 NULL로</string>
+    <string name="csv_viewer_save_file">%1$s 파일 저장</string>
+    <string name="csv_viewer_export_failed">%1$s 형식으로 내보낼 수 없습니다.</string>
+    <plurals name="csv_viewer_data_rows">
+        <item quantity="other">데이터 %1$,d행</item>
+    </plurals>
+    <plurals name="csv_viewer_columns">
+        <item quantity="other">%1$,d열</item>
+    </plurals>
+    <string name="csv_viewer_size">%1$s, %2$s.</string>
+    <string name="csv_viewer_size_json">%1$s, %2$s, JSON으로 읽음.</string>
+    <string name="csv_viewer_size_first_rows">%1$s, %2$s, 처음 %3$,d행 표시.</string>
+    <string name="csv_viewer_size_first_rows_json">%1$s, %2$s, 처음 %3$,d행 표시, JSON으로 읽음.</string>
+    <string name="csv_viewer_size_first_columns">%1$s, %2$s, 처음 %3$d열 표시.</string>
+    <string name="csv_viewer_size_first_columns_json">%1$s, %2$s, 처음 %3$d열 표시, JSON으로 읽음.</string>
+    <string name="csv_viewer_size_first_both">%1$s, %2$s, 처음 %3$,d행과 %4$d열 표시.</string>
+    <string name="csv_viewer_size_first_both_json">%1$s, %2$s, 처음 %3$,d행과 %4$d열 표시, JSON으로 읽음.</string>
+    <string name="csv_viewer_tap_hint">셀을 탭하면 전체 내용을 볼 수 있습니다.</string>
+    <string name="csv_viewer_empty">CSV 또는 JSON 객체 배열을 입력하면 표로 표시됩니다.</string>
+    <string name="csv_viewer_column">열 %1$d</string>
+    <string name="csv_viewer_open_cell">셀 전체 내용 보기</string>
+    <string name="csv_viewer_cell_empty">(비어 있음)</string>
+    <string name="csv_viewer_notice_unclosed_quote">%1$d번째 줄에서 연 따옴표가 닫히지 않아 그 뒤의 내용이 모두 한 셀로 처리됩니다.</string>
+    <string name="csv_viewer_error_json">입력을 JSON으로 읽을 수 없습니다. %1$s 객체 배열 또는 CSV 텍스트를 사용하세요.</string>
+    <string name="csv_viewer_error_too_many_cells">이 JSON을 표시하려면 %1$s, %2$s의 표가 필요한데, 너무 큽니다. 객체마다 서로 다른 키를 사용하고 있을 수 있습니다.</string>
+    <plurals name="csv_viewer_needed_rows">
+        <item quantity="other">%1$,d행</item>
+    </plurals>
+    <plurals name="csv_viewer_needed_columns">
+        <item quantity="other">%1$,d열</item>
+    </plurals>
+</resources>

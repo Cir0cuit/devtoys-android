@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encoders_input_encode">Văn bản cần encode</string>
+    <string name="encoders_input_decode">Văn bản cần decode</string>
+    <string name="encoders_output_encoded">Đã encode</string>
+    <string name="encoders_output_decoded">Đã decode</string>
+    <string name="encoders_decode_result">Decode kết quả</string>
+    <string name="encoders_encode_result">Encode kết quả</string>
+    <string name="encoders_error_not_converted">Không thể chuyển đổi đầu vào này.</string>
+    <string name="encoders_binary_summary">Dữ liệu nhị phân · %1$s · %2$s</string>
+    <string name="encoders_hex_dump">Hex dump</string>
+    <string name="encoders_hex_dump_beginning">Hex dump (4 KB đầu tiên)</string>
+    <string name="encoders_type_unknown">loại không xác định</string>
+    <string name="encoders_type_png">ảnh PNG</string>
+    <string name="encoders_type_jpeg">ảnh JPEG</string>
+    <string name="encoders_type_gif">ảnh GIF</string>
+    <string name="encoders_type_webp">ảnh WebP</string>
+    <string name="encoders_type_pdf">tài liệu PDF</string>
+    <string name="encoders_type_zip">tệp nén ZIP</string>
+    <string name="encoders_type_gzip">dữ liệu GZip</string>
+    <string name="encoders_type_der">dữ liệu DER (ASN.1)</string>
+    <string name="encoders_type_elf">tệp nhị phân ELF</string>
+</resources>

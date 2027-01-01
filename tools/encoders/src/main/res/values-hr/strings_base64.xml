@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="base64_title">Base64 koder / dekoder</string>
+    <string name="base64_description">Kodiranje i dekodiranje Base64 teksta</string>
+    <string name="base64_keywords">base64, kodiraj, dekodiraj, url-safe, mime, encode, decode</string>
+    <string name="base64_alphabet_standard">Standardna</string>
+    <string name="base64_alphabet_url_safe">Za URL</string>
+    <string name="base64_option_padding">Dopuna znakom =</string>
+    <string name="base64_option_wrap">Prijelom na 76</string>
+    <string name="base64_error_length">Ovaj Base64 ima jedan znak previše ili premalo. Provjerite je li kopiran u cijelosti.</string>
+    <string name="base64_error_invalid">Ovo nije valjan Base64. Upotrijebite samo A-Z, a-z, 0-9, + / (ili - _) i dopunu =.</string>
+</resources>

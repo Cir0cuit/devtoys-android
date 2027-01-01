@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hmac_title">Tính HMAC</string>
+    <string name="hmac_description">Ký hoặc xác minh văn bản bằng khóa HMAC</string>
+    <string name="hmac_keywords">hash, signature, webhook, verify, chữ ký, xác minh, khóa bí mật, băm</string>
+    <string name="hmac_message_label">Thông điệp</string>
+    <string name="hmac_key_label">Khóa bí mật</string>
+    <string name="hmac_message_encoding">Thông điệp</string>
+    <string name="hmac_key_encoding">Khóa</string>
+    <string name="hmac_expected_label">Chữ ký cần đối chiếu (tùy chọn)</string>
+    <string name="hmac_expected_paste">Dán chữ ký</string>
+    <string name="hmac_signature_valid">Chữ ký hợp lệ</string>
+    <string name="hmac_signature_invalid">Không hợp lệ. Kiểm tra khóa, encoding của khóa và thuật toán.</string>
+    <string name="hmac_error_empty_key">Khóa trống sau khi decode. Nhập ít nhất một byte.</string>
+    <string name="hmac_error_failed">Không thể tính %1$s. Chọn thuật toán khác.</string>
+</resources>

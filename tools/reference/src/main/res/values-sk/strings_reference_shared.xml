@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reference_search_clear">Vymazať hľadanie</string>
+    <string name="reference_collapse">Zbaliť: %1$s</string>
+    <string name="reference_expand">Rozbaliť: %1$s</string>
+</resources>

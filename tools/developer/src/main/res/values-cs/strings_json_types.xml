@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_types_title">JSON na typy</string>
+    <string name="json_types_description">Generování typovaných modelů z JSON</string>
+    <string name="json_types_keywords">json, typy, kotlin, typescript, swift, go, java, python, csharp, dart, rust, třída, model</string>
+    <string name="json_types_language">Jazyk</string>
+    <string name="json_types_library">Knihovna</string>
+    <string name="json_types_library_none">Žádná</string>
+    <string name="json_types_all_nullable">Vše nullable</string>
+    <string name="json_types_mutable">Měnitelné</string>
+    <string name="json_types_camel_case">Klíče v camelCase</string>
+    <plurals name="json_types_error_depth">
+        <item quantity="one">JSON má příliš hluboké vnoření. Počet úrovní musí být menší než %1$d.</item>
+        <item quantity="few">JSON má příliš hluboké vnoření. Počet úrovní musí být menší než %1$d.</item>
+        <item quantity="many">JSON má příliš hluboké vnoření. Počet úrovní musí být menší než %1$d.</item>
+        <item quantity="other">JSON má příliš hluboké vnoření. Počet úrovní musí být menší než %1$d.</item>
+    </plurals>
+    <string name="json_types_error_stack">JSON má příliš hluboké vnoření a nelze ho převést.</string>
+    <string name="json_types_error_invalid">Toto není platný JSON: %1$s</string>
+    <string name="json_types_error_at">řádek %1$d, sloupec %2$d: %3$s.</string>
+    <string name="json_types_error_check">zkontrolujte závorky, uvozovky a čárky.</string>
+    <string name="json_types_error_root">nejvyšší úroveň musí být objekt nebo pole.</string>
+    <string name="json_types_problem_end">neočekávaný konec JSON</string>
+    <string name="json_types_problem_key">klíč musí být řetězec</string>
+    <string name="json_types_problem_colon">za klíčem se očekává „:“</string>
+    <string name="json_types_problem_comma">očekává se „,“ nebo „}“</string>
+    <string name="json_types_problem_rest">neočekávaný text za koncem JSON</string>
+</resources>

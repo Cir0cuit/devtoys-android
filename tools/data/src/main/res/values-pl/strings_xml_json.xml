@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_json_description">Konwersja między XML a JSON</string>
+    <string name="xml_json_keywords">xml, json, konwerter, konwertuj, soap, rss</string>
+    <string name="xml_json_to_json">XML na JSON</string>
+    <string name="xml_json_to_xml">JSON na XML</string>
+    <string name="xml_json_root_element">Element główny (opcjonalnie)</string>
+    <string name="xml_json_root_element_hint">Puste: jedyny klucz najwyższego poziomu</string>
+    <string name="xml_json_error_convert">Nie udało się przekonwertować JSON.</string>
+    <string name="xml_json_error_one_key">JSON musi mieć dokładnie jeden klucz najwyższego poziomu, który da nazwę elementowi głównemu. Wpisz nazwę elementu głównego, aby objąć nim całość.</string>
+    <string name="xml_json_error_root_array">„%1$s” zawiera tablicę, co dałoby kilka elementów głównych. Wpisz nazwę elementu głównego, aby objąć nim całość.</string>
+    <string name="xml_json_error_attribute_name">„%1$s” nie jest prawidłową nazwą atrybutu XML. Zmień nazwę klucza.</string>
+    <string name="xml_json_error_element_name">„%1$s” nie jest prawidłową nazwą elementu XML. Zmień nazwę klucza tak, aby zaczynała się od litery lub podkreślenia i nie zawierała spacji.</string>
+</resources>

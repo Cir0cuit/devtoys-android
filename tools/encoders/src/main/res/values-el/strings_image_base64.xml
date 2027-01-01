@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="image_base64_title">Εικόνα ↔ Base64</string>
+    <string name="image_base64_description">Μετατροπή εικόνων σε Base64 και αντίστροφα</string>
+    <string name="image_base64_keywords">image, κωδικοποίηση, αποκωδικοποίηση, encode, decode, φωτογραφία, data uri</string>
+    <string name="image_base64_mode_encode">Σε Base64</string>
+    <string name="image_base64_mode_decode">Σε εικόνα</string>
+    <string name="image_base64_pick_image">Επιλογή εικόνας</string>
+    <string name="image_base64_take_photo">Λήψη φωτογραφίας</string>
+    <string name="image_base64_no_camera">Δεν υπάρχει διαθέσιμη εφαρμογή κάμερας</string>
+    <string name="image_base64_add_prefix">Προσθήκη προθέματος data URI</string>
+    <string name="image_base64_selected_image">Επιλεγμένη εικόνα</string>
+    <string name="image_base64_save_txt">Αποθήκευση ως .txt</string>
+    <string name="image_base64_copy_all">Αντιγραφή όλων</string>
+    <string name="image_base64_copy_all_unavailable">Αντιγραφή όλων, μη διαθέσιμη: πολύ μεγάλο για το πρόχειρο</string>
+    <string name="image_base64_clipboard_too_long">Πολύ μεγάλο για το πρόχειρο του Android. Αποθηκεύστε το ως αρχείο κειμένου.</string>
+    <string name="image_base64_shortened">Εμφανίζονται οι πρώτοι %1$d από τους %2$,d χαρακτήρες.</string>
+    <string name="image_base64_warning_not_image">Δεν ήταν δυνατή η ανάγνωση του αρχείου ως εικόνας, οπότε η έξοδος κωδικοποιεί τα ακατέργαστα byte του.</string>
+    <string name="image_base64_error_too_large">Η εικόνα είναι πολύ μεγάλη για φόρτωση. Δοκιμάστε μια μικρότερη.</string>
+    <string name="image_base64_error_open">Δεν ήταν δυνατή η φόρτωση της εικόνας, επειδή το αρχείο δεν άνοιξε. Δοκιμάστε άλλο αρχείο.</string>
+    <string name="image_base64_error_load_reason">Δεν ήταν δυνατή η φόρτωση της εικόνας: %1$s. Δοκιμάστε άλλο αρχείο.</string>
+    <string name="image_base64_error_load">Δεν ήταν δυνατή η φόρτωση της εικόνας. Δοκιμάστε άλλο αρχείο.</string>
+    <string name="image_base64_load_txt">Φόρτωση .txt</string>
+    <string name="image_base64_save_png">Αποθήκευση PNG</string>
+    <string name="image_base64_decode_input">Base64 ή data URI</string>
+    <string name="image_base64_preview">Προεπισκόπηση · %1$d × %2$d</string>
+    <string name="image_base64_decoded_image">Αποκωδικοποιημένη εικόνα</string>
+    <string name="image_base64_share_chooser">Κοινοποίηση εικόνας</string>
+    <string name="image_base64_error_share">Δεν ήταν δυνατή η κοινοποίηση της εικόνας</string>
+    <string name="image_base64_error_not_image">Αυτό το Base64 δεν είναι εικόνα που μπορεί να διαβάσει η συσκευή. Ελέγξτε ότι είναι πλήρες.</string>
+    <string name="image_base64_error_invalid">Δεν ήταν δυνατή η αποκωδικοποίηση αυτού του Base64. Ελέγξτε ότι είναι πλήρες.</string>
+    <string name="image_base64_error_too_large_device">Η εικόνα είναι πολύ μεγάλη για αυτή τη συσκευή. Δοκιμάστε μια μικρότερη.</string>
+    <string name="image_base64_error_clipboard_empty">Το πρόχειρο δεν περιέχει κείμενο. Αντιγράψτε πρώτα το Base64.</string>
+    <string name="image_base64_error_clipboard">Δεν ήταν δυνατή η ανάγνωση του προχείρου. Δοκιμάστε να φορτώσετε ένα αρχείο .txt.</string>
+    <string name="image_base64_error_text_file_reason">Δεν ήταν δυνατή η ανάγνωση του αρχείου κειμένου: %1$s</string>
+    <string name="image_base64_error_text_file">Δεν ήταν δυνατή η ανάγνωση του αρχείου κειμένου.</string>
+</resources>

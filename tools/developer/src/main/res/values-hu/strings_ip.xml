@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ip_label_class">Osztály</string>
+    <string name="ip_label_type">Címtípus</string>
+    <string name="ip_class_d">D (multicast)</string>
+    <string name="ip_class_e">E (fenntartott)</string>
+    <string name="ip_type_this_network">„Ez a” hálózat</string>
+    <string name="ip_type_private">Privát (RFC 1918)</string>
+    <string name="ip_type_cgnat">Megosztott címtér, CGNAT (RFC 6598)</string>
+    <string name="ip_type_loopback">Loopback</string>
+    <string name="ip_type_link_local">Link-local</string>
+    <string name="ip_type_ietf">IETF-protokollokhoz kiosztott</string>
+    <string name="ip_type_documentation">Dokumentációs</string>
+    <string name="ip_type_test_net_1">Dokumentációs (TEST-NET-1)</string>
+    <string name="ip_type_test_net_2">Dokumentációs (TEST-NET-2)</string>
+    <string name="ip_type_test_net_3">Dokumentációs (TEST-NET-3)</string>
+    <string name="ip_type_6to4_relay">6to4 relay anycast, elavult (RFC 7526)</string>
+    <string name="ip_type_benchmarking">Teljesítménymérés (RFC 2544)</string>
+    <string name="ip_type_multicast">Multicast</string>
+    <string name="ip_type_limited_broadcast">Korlátozott broadcast</string>
+    <string name="ip_type_reserved">Fenntartott</string>
+    <string name="ip_type_unspecified">Meghatározatlan</string>
+    <string name="ip_type_ipv4_mapped">IPv4-leképezett</string>
+    <string name="ip_type_nat64_local">Helyi használatú NAT64 (RFC 8215)</string>
+    <string name="ip_type_discard">Csak eldobásra (RFC 6666)</string>
+    <string name="ip_type_ula">Egyedi helyi (ULA)</string>
+    <string name="ip_type_global_unicast">Globális unicast</string>
+    <string name="ip_type_public">Nyilvános</string>
+</resources>

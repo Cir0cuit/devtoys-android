@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encrypt_title">Chiffrement de texte</string>
+    <string name="encrypt_description">Chiffrer et déchiffrer du texte avec AES</string>
+    <string name="encrypt_keywords">aes, gcm, cbc, chiffrer, déchiffrer, crypter, décrypter, cryptage, encrypt, decrypt, cipher, openssl, pbkdf2, mot de passe</string>
+    <string name="encrypt_encrypt">Chiffrer</string>
+    <string name="encrypt_decrypt">Déchiffrer</string>
+    <string name="encrypt_plain_text">Texte en clair</string>
+    <string name="encrypt_input_encrypted">Texte chiffré (Base64)</string>
+    <string name="encrypt_output_encrypted">Chiffré (Base64)</string>
+    <string name="encrypt_password">Mot de passe</string>
+    <string name="encrypt_raw_key">Clé brute</string>
+    <string name="encrypt_key">Clé (hexa ou Base64)</string>
+    <string name="encrypt_key_note">Clé AES-128, 192 ou 256 : 16, 24 ou 32 octets</string>
+    <string name="encrypt_iterations">Itérations PBKDF2</string>
+    <string name="encrypt_iterations_invalid">Saisissez un nombre d\'itérations de 1000 à 10000000.</string>
+    <string name="encrypt_format_gcm">Clé AES-256 dérivée avec PBKDF2-HMAC-SHA256. Sortie : sel, IV, texte chiffré et tag.</string>
+    <string name="encrypt_format_openssl">Format OpenSSL : %1$s</string>
+    <string name="encrypt_not_utf8">Le résultat n\'est pas du texte UTF-8 valide.</string>
+    <string name="encrypt_not_utf8_password">Le mot de passe ou le nombre d\'itérations est peut-être incorrect.</string>
+    <string name="encrypt_not_utf8_key">La clé est peut-être incorrecte.</string>
+    <string name="encrypt_error_no_password">Saisissez un mot de passe.</string>
+    <string name="encrypt_error_key">La clé doit faire 16, 24 ou 32 octets : 32, 48 ou 64 chiffres hexadécimaux, ou du Base64.</string>
+    <string name="encrypt_error_base64">L\'entrée n\'est pas du Base64 valide. Collez le texte chiffré en entier.</string>
+    <string name="encrypt_error_short_iv">L\'entrée est trop courte pour contenir un IV et un texte chiffré.</string>
+    <string name="encrypt_error_short_salt">L\'entrée est trop courte pour contenir un sel, un IV et un tag.</string>
+    <string name="encrypt_error_no_header">L\'entrée ne contient pas l\'en-tête OpenSSL Salted__. A-t-elle été chiffrée avec AES-GCM ou une clé brute ?</string>
+    <string name="encrypt_error_auth_password">Échec de l\'authentification : mot de passe ou nombre d\'itérations incorrect, ou données modifiées.</string>
+    <string name="encrypt_error_auth_key">Échec de l\'authentification : clé incorrecte ou données modifiées.</string>
+    <string name="encrypt_error_padding_password">Échec du déchiffrement : mot de passe ou nombre d\'itérations incorrect, ou données corrompues.</string>
+    <string name="encrypt_error_padding_key">Échec du déchiffrement : clé incorrecte ou données corrompues.</string>
+    <string name="encrypt_error_invalid">Entrée non valide.</string>
+    <string name="encrypt_error_cipher">L\'opération AES a échoué (%1$s). Vérifiez la clé et l\'entrée.</string>
+    <string name="encrypt_error_unknown">Une erreur s\'est produite. Vérifiez l\'entrée.</string>
+</resources>

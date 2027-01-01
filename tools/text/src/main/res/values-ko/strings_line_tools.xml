@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="line_tools_title">줄 편집 도구</string>
+    <string name="line_tools_description">줄 정렬, 필터링, 중복 제거, 합치기 및 정리</string>
+    <string name="line_tools_keywords">line, sort, dedupe, count, grep, filter, join, split, crlf, uniq, shuffle, 정렬, 중복 제거, 필터, 합치기, 분할, 줄바꿈, 섞기</string>
+    <string name="line_tools_operation">작업</string>
+    <string name="line_tools_op_sort">A–Z 정렬</string>
+    <string name="line_tools_op_sort_desc">Z–A 정렬</string>
+    <string name="line_tools_op_natural">자연 정렬</string>
+    <string name="line_tools_op_sort_ignore_case">정렬(대소문자 무시)</string>
+    <string name="line_tools_op_sort_length">길이순 정렬</string>
+    <string name="line_tools_op_reverse">순서 뒤집기</string>
+    <string name="line_tools_op_shuffle">섞기</string>
+    <string name="line_tools_op_dedupe">중복 제거</string>
+    <string name="line_tools_op_dedupe_ignore_case">중복 제거(대소문자 무시)</string>
+    <string name="line_tools_op_duplicates">중복된 줄만 남기기</string>
+    <string name="line_tools_op_count_each">출현 횟수 세기</string>
+    <string name="line_tools_op_filter">줄 필터링(grep)</string>
+    <string name="line_tools_op_join">줄을 목록으로 합치기</string>
+    <string name="line_tools_op_split">여러 줄로 분할</string>
+    <string name="line_tools_op_remove_blank">빈 줄 제거</string>
+    <string name="line_tools_op_trim">줄 앞뒤 공백 제거</string>
+    <string name="line_tools_op_trim_end">줄 끝 공백 문자 제거</string>
+    <string name="line_tools_op_number">줄 번호 추가</string>
+    <string name="line_tools_op_unnumber">줄 번호 제거</string>
+    <string name="line_tools_op_tabs_to_spaces">탭을 공백으로</string>
+    <string name="line_tools_op_spaces_to_tabs">줄 앞 공백을 탭으로</string>
+    <string name="line_tools_op_to_lf">줄바꿈 문자를 LF로</string>
+    <string name="line_tools_op_to_crlf">줄바꿈 문자를 CRLF로</string>
+    <string name="line_tools_op_remove_bom">BOM 제거</string>
+    <string name="line_tools_pattern_regex">정규식</string>
+    <string name="line_tools_pattern_text">찾을 텍스트</string>
+    <string name="line_tools_invert">일치하지 않는 줄</string>
+    <string name="line_tools_shuffle_again">다시 섞기</string>
+    <string name="line_tools_separator">구분자</string>
+    <string name="line_tools_wrap">전체 괄호</string>
+    <string name="line_tools_wrap_none">없음</string>
+    <string name="line_tools_quote">따옴표</string>
+    <string name="line_tools_quote_none">없음</string>
+    <string name="line_tools_quote_single">\'a\' (안의 \'는 두 번 표기)</string>
+    <string name="line_tools_quote_double">\"a\" (안에서는 \\\")</string>
+    <string name="line_tools_delimiter">구분자</string>
+    <string name="line_tools_delimiter_hint">비워 두면 공백 문자로 분할</string>
+    <string name="line_tools_tab_width">탭 너비</string>
+    <string name="line_tools_output_title">출력, %1$s</string>
+    <string name="line_tools_output_title_ending">출력, %1$s, %2$s</string>
+    <plurals name="line_tools_lines">
+        <item quantity="other">%1$d줄</item>
+    </plurals>
+    <plurals name="line_tools_lines_of">
+        <item quantity="other">%2$d줄 중 %1$d줄</item>
+    </plurals>
+    <string name="line_tools_mixed_endings">줄바꿈 문자 혼합</string>
+    <string name="line_tools_ending_and_bom">%1$s, BOM</string>
+    <string name="line_tools_error_regex">잘못된 정규식: %1$s. ( [ . * 같은 특수 문자는 \\로 이스케이프하세요.</string>
+    <string name="line_tools_error_unclosed_class">문자 클래스를 닫는 ] 누락</string>
+    <string name="line_tools_error_too_large">결과가 너무 커서 이 기기의 메모리로 처리할 수 없습니다.</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hmac_title">Calculadora HMAC</string>
+    <string name="hmac_description">Signa o verifica text amb una clau HMAC</string>
+    <string name="hmac_keywords">hash, signatura, signar, webhook, verificar, clau secreta, autenticació</string>
+    <string name="hmac_message_label">Missatge</string>
+    <string name="hmac_key_label">Clau secreta</string>
+    <string name="hmac_message_encoding">Missatge</string>
+    <string name="hmac_key_encoding">Clau</string>
+    <string name="hmac_expected_label">Signatura esperada (opcional)</string>
+    <string name="hmac_expected_paste">Enganxa la signatura</string>
+    <string name="hmac_signature_valid">Signatura vàlida</string>
+    <string name="hmac_signature_invalid">No és vàlida. Comprova la clau, la seva codificació i l\'algorisme.</string>
+    <string name="hmac_error_empty_key">La clau queda buida després de descodificar-la. Introdueix almenys un byte.</string>
+    <string name="hmac_error_failed">No s\'ha pogut calcular %1$s. Tria un altre algorisme.</string>
+</resources>

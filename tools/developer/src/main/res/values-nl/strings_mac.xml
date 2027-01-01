@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mac_title">MAC-adres opzoeken</string>
+    <string name="mac_description">MAC-adres opmaken en de fabrikant vinden</string>
+    <string name="mac_keywords">mac, address, formaat, oui, fabrikant, leverancier, vendor, eui-64, arp</string>
+    <string name="mac_input">MAC-adres, EUI-64-IPv6-adres of geplakte tekst</string>
+    <string name="mac_hint">Voer 12 hex-cijfers in zoals 00:1A:2B:3C:4D:5E of een EUI-64-IPv6-adres, of plak de uitvoer van arp -a of ip neigh.</string>
+    <plurals name="mac_found">
+        <item quantity="one">%1$d adres gevonden</item>
+        <item quantity="other">%1$d adressen gevonden</item>
+    </plurals>
+    <plurals name="mac_found_capped">
+        <item quantity="one">%1$d adres gevonden, de eerste %2$d getoond.</item>
+        <item quantity="other">%1$d adressen gevonden, de eerste %2$d getoond.</item>
+    </plurals>
+    <string name="mac_share_title">MAC-adressen</string>
+    <string name="mac_share_csv">Delen als CSV</string>
+    <string name="mac_address">MAC-adres</string>
+    <string name="mac_vendor">Fabrikant</string>
+    <string name="mac_type">Type</string>
+    <string name="mac_administration">Beheer</string>
+    <string name="mac_administration_local">Lokaal (U/L-bit is 1)</string>
+    <string name="mac_administration_universal">Universeel (toegewezen door fabrikant)</string>
+    <string name="mac_format_colon">Met dubbele punten</string>
+    <string name="mac_format_hyphen">Met koppeltekens</string>
+    <string name="mac_format_cisco">Cisco-notatie met punten</string>
+    <string name="mac_eui64">EUI-64-interface-ID</string>
+    <string name="mac_link_local">IPv6 link-local (SLAAC)</string>
+    <string name="mac_type_unicast">Unicast</string>
+    <string name="mac_type_multicast">Multicast</string>
+    <string name="mac_type_broadcast">Broadcast</string>
+    <string name="mac_type_unicast_in_list">unicast</string>
+    <string name="mac_type_multicast_in_list">multicast</string>
+    <string name="mac_type_broadcast_in_list">broadcast</string>
+    <string name="mac_vendor_broadcast">Geen: broadcastadres</string>
+    <string name="mac_vendor_multicast">Geen: multicastadres</string>
+    <string name="mac_vendor_local">Geen: lokaal beheerd</string>
+    <string name="mac_vendor_loading">Opzoeken…</string>
+    <string name="mac_vendor_no_list">Geen fabrikantenlijst geïmporteerd</string>
+    <string name="mac_vendor_unknown">Niet in de geïmporteerde lijst</string>
+    <string name="mac_local_note">De bit voor lokaal beheer is 1. Meestal is dit een willekeurig privacy-MAC-adres (wifi op Android, iOS en Windows), dus er hoort geen fabrikant bij.</string>
+    <string name="mac_vendor_list">Fabrikantenlijst</string>
+    <string name="mac_vendor_list_loading">Fabrikantenlijst laden…</string>
+    <plurals name="mac_vendor_list_imported">
+        <item quantity="one">%1$,d fabrikantprefix, geïmporteerd op %2$s.</item>
+        <item quantity="other">%1$,d fabrikantprefixen, geïmporteerd op %2$s.</item>
+    </plurals>
+    <string name="mac_vendor_list_none">De namen van fabrikanten komen uit de openbare OUI-lijst van de IEEE, die niet in DevToys zit. Tik op “Downloaden” om oui.txt in je browser te openen, sla het bestand op met de downloadoptie van de browser en importeer het daarna hier. Het bestand blijft op dit apparaat.</string>
+    <string name="mac_replace">Vervangen</string>
+    <string name="mac_remove">Verwijderen</string>
+    <string name="mac_download">Downloaden</string>
+    <string name="mac_import">Importeren</string>
+    <string name="mac_error_not_oui">Dit lijkt niet op de oui.txt van de IEEE. Download oui.txt bij de IEEE en importeer dat bestand.</string>
+    <string name="mac_error_read">Kan het bestand niet lezen.</string>
+</resources>

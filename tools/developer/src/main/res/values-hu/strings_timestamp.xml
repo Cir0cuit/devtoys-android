@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="timestamp_title">Időbélyeg-konverter</string>
+    <string name="timestamp_description">Időbélyegek átalakítása és dátumszámítás</string>
+    <string name="timestamp_keywords">time, stamp, date, unix, epoch, iso, zone, excel, filetime, ldap, webkit, cocoa, gps, duration, difference, calculator, idő, dátum, időzóna, időtartam, különbség</string>
+    <string name="timestamp_mode_convert">Átalakítás</string>
+    <string name="timestamp_mode_calculate">Számítás</string>
+    <string name="timestamp_input">Időbélyegek vagy dátumok, soronként egy</string>
+    <string name="timestamp_read_as">Bemenet értelmezése</string>
+    <string name="timestamp_auto_detect">Automatikus felismerés</string>
+    <string name="timestamp_now">Most</string>
+    <string name="timestamp_a_is_now">A = most</string>
+    <string name="timestamp_date_a">Dátum (A)</string>
+    <string name="timestamp_date_b">Dátum (B)</string>
+    <string name="timestamp_a_plus_duration">A + időtartam</string>
+    <string name="timestamp_duration_input">Időtartam, pl. PT90M vagy -P1DT2H</string>
+    <string name="timestamp_quick_plus_hours">+%1$d óra</string>
+    <string name="timestamp_quick_plus_days">+%1$d nap</string>
+    <string name="timestamp_quick_minus_days">-%1$d nap</string>
+    <string name="timestamp_duration">Időtartam</string>
+    <string name="timestamp_result">Eredmény</string>
+    <string name="timestamp_epoch_unix_seconds">Unix-másodperc</string>
+    <string name="timestamp_epoch_unix_milliseconds">Unix-ezredmásodperc</string>
+    <string name="timestamp_epoch_unix_microseconds">Unix-mikroszekundum</string>
+    <string name="timestamp_epoch_unix_nanoseconds">Unix-nanoszekundum</string>
+    <string name="timestamp_epoch_dotnet">.NET-tick</string>
+    <string name="timestamp_epoch_gps">GPS (18 s szökőmásodperc-eltolás)</string>
+    <string name="timestamp_epoch_excel_1900">Excel-dátumszám, 1900</string>
+    <string name="timestamp_epoch_excel_1904">Excel-dátumszám, 1904</string>
+    <string name="timestamp_epoch_dos">FAT / DOS csomagolt</string>
+    <string name="timestamp_kind_iso_local">ISO 8601 eltolás nélkül, helyi idő: %1$s</string>
+    <string name="timestamp_kind_date">Dátum, a nap kezdete, helyi idő: %1$s</string>
+    <string name="timestamp_read_as_kind">Értelmezés: %1$s</string>
+    <string name="timestamp_row_local">Helyi idő, %1$s</string>
+    <string name="timestamp_row_day_and_week">Nap és ISO-hét</string>
+    <string name="timestamp_row_relative">Relatív</string>
+    <string name="timestamp_row_duration">Időtartam (ISO 8601)</string>
+    <string name="timestamp_row_calendar_difference">Naptári különbség</string>
+    <string name="timestamp_row_total_seconds">Összesen másodpercben</string>
+    <string name="timestamp_row_total_hours">Összesen órában</string>
+    <string name="timestamp_row_total_days">Összesen napban</string>
+    <string name="timestamp_row_business_days">Munkanapok (hétfő–péntek)</string>
+    <string name="timestamp_out_of_range">Tartományon kívül</string>
+    <plurals name="timestamp_first_values">
+        <item quantity="one">Az első %1$d érték látható, összesen %2$d van.</item>
+        <item quantity="other">Az első %1$d érték látható, összesen %2$d van.</item>
+    </plurals>
+    <string name="timestamp_diff_years">%1$d év</string>
+    <string name="timestamp_diff_months">%1$d hó</string>
+    <string name="timestamp_diff_days">%1$d nap</string>
+    <string name="timestamp_diff_hours">%1$d óra</string>
+    <string name="timestamp_diff_minutes">%1$d perc</string>
+    <string name="timestamp_diff_seconds">%1$d mp</string>
+    <string name="timestamp_relative_now">most</string>
+    <plurals name="timestamp_in_years">
+        <item quantity="one">%1$d év múlva</item>
+        <item quantity="other">%1$d év múlva</item>
+    </plurals>
+    <plurals name="timestamp_years_ago">
+        <item quantity="one">%1$d évvel ezelőtt</item>
+        <item quantity="other">%1$d évvel ezelőtt</item>
+    </plurals>
+    <plurals name="timestamp_in_months">
+        <item quantity="one">%1$d hónap múlva</item>
+        <item quantity="other">%1$d hónap múlva</item>
+    </plurals>
+    <plurals name="timestamp_months_ago">
+        <item quantity="one">%1$d hónappal ezelőtt</item>
+        <item quantity="other">%1$d hónappal ezelőtt</item>
+    </plurals>
+    <plurals name="timestamp_in_weeks">
+        <item quantity="one">%1$d hét múlva</item>
+        <item quantity="other">%1$d hét múlva</item>
+    </plurals>
+    <plurals name="timestamp_weeks_ago">
+        <item quantity="one">%1$d héttel ezelőtt</item>
+        <item quantity="other">%1$d héttel ezelőtt</item>
+    </plurals>
+    <plurals name="timestamp_in_days">
+        <item quantity="one">%1$d nap múlva</item>
+        <item quantity="other">%1$d nap múlva</item>
+    </plurals>
+    <plurals name="timestamp_days_ago">
+        <item quantity="one">%1$d nappal ezelőtt</item>
+        <item quantity="other">%1$d nappal ezelőtt</item>
+    </plurals>
+    <plurals name="timestamp_in_hours">
+        <item quantity="one">%1$d óra múlva</item>
+        <item quantity="other">%1$d óra múlva</item>
+    </plurals>
+    <plurals name="timestamp_hours_ago">
+        <item quantity="one">%1$d órával ezelőtt</item>
+        <item quantity="other">%1$d órával ezelőtt</item>
+    </plurals>
+    <plurals name="timestamp_in_minutes">
+        <item quantity="one">%1$d perc múlva</item>
+        <item quantity="other">%1$d perc múlva</item>
+    </plurals>
+    <plurals name="timestamp_minutes_ago">
+        <item quantity="one">%1$d perccel ezelőtt</item>
+        <item quantity="other">%1$d perccel ezelőtt</item>
+    </plurals>
+    <plurals name="timestamp_in_seconds">
+        <item quantity="one">%1$d másodperc múlva</item>
+        <item quantity="other">%1$d másodperc múlva</item>
+    </plurals>
+    <plurals name="timestamp_seconds_ago">
+        <item quantity="one">%1$d másodperccel ezelőtt</item>
+        <item quantity="other">%1$d másodperccel ezelőtt</item>
+    </plurals>
+    <string name="timestamp_enter_both_dates">Adja meg az A és a B dátumot.</string>
+    <string name="timestamp_enter_date_a">Adja meg az A dátumot.</string>
+    <string name="timestamp_enter_date_b">Adja meg a B dátumot.</string>
+    <string name="timestamp_error_unreadable">Ez nem értelmezhető. Adjon meg egy Unix-időbélyeget (például 1792186953) vagy egy dátumot (például 2026-10-16T21:42:33Z).</string>
+    <string name="timestamp_error_epoch">Nem értelmezhető így: %1$s. Adjon meg egy számot.</string>
+    <string name="timestamp_error_epoch_or_hex">Nem értelmezhető így: %1$s. Adjon meg egy számot vagy egy 0x kezdetű hexadecimális értéket.</string>
+    <string name="timestamp_error_date_a">Az A dátum nem értelmezhető. Adjon meg egy Unix-időbélyeget vagy egy dátumot, például 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_date_b">A B dátum nem értelmezhető. Adjon meg egy Unix-időbélyeget vagy egy dátumot, például 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_duration">Ez az időtartam nem értelmezhető. Használja az ISO 8601 formátumot, például PT90M, P1DT2H vagy -P1W.</string>
+    <string name="timestamp_error_result_range">Az eredmény a tartományon kívül esik. Használjon rövidebb időtartamot.</string>
+    <string name="timestamp_zone_title">Időzóna</string>
+    <string name="timestamp_zone_search">Város vagy régió keresése</string>
+    <string name="timestamp_zone_no_match">Nincs ilyen időzóna: „%1$s”. Próbálkozzon egy városnévvel, például: Tokyo.</string>
+    <string name="timestamp_zone_selected">Kiválasztva</string>
+</resources>

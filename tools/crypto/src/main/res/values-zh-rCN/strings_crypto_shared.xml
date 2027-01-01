@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crypto_encoding_text">文本</string>
+    <string name="crypto_show_named">显示“%1$s”</string>
+    <string name="crypto_hide_named">隐藏“%1$s”</string>
+    <string name="crypto_matches">匹配</string>
+    <string name="crypto_error_input_hex">输入不是有效的十六进制数据。请使用成对的 0-9 和 a-f 字符。</string>
+    <string name="crypto_error_key_hex">密钥不是有效的十六进制数据。请使用成对的 0-9 和 a-f 字符。</string>
+    <string name="crypto_error_message_hex">消息不是有效的十六进制数据。请使用成对的 0-9 和 a-f 字符。</string>
+    <string name="crypto_error_input_base64">输入不是有效的 Base64。请检查是否有缺失或多余的字符。</string>
+    <string name="crypto_error_key_base64">密钥不是有效的 Base64。请检查是否有缺失或多余的字符。</string>
+    <string name="crypto_error_message_base64">消息不是有效的 Base64。请检查是否有缺失或多余的字符。</string>
+</resources>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Geri</string>
+    <string name="common_about_tool">Bu araç hakkında</string>
+    <string name="common_favorite_add">Favorilere ekle</string>
+    <string name="common_favorite_remove">Favorilerden kaldır</string>
+    <string name="common_cancel">İptal</string>
+    <string name="common_close">Kapat</string>
+    <string name="common_done">Bitti</string>
+    <string name="common_ok">Tamam</string>
+    <string name="common_clear">Temizle</string>
+    <string name="common_copy">Kopyala</string>
+    <string name="common_paste">Yapıştır</string>
+    <string name="common_save">Kaydet</string>
+    <string name="common_share">Paylaş</string>
+    <string name="common_open_file">Dosya aç</string>
+    <string name="common_search">Ara</string>
+    <string name="common_input">Girdi</string>
+    <string name="common_output">Çıktı</string>
+    <string name="common_encode">Kodla</string>
+    <string name="common_decode">Kodu çöz</string>
+    <string name="common_copy_named">Kopyala: %1$s</string>
+    <string name="common_clear_named">Temizle: %1$s</string>
+    <string name="common_paste_named">Şuraya yapıştır: %1$s</string>
+    <string name="common_output_empty">Sonuç burada görünür.</string>
+    <string name="common_long_text_note">%2$,d karakterin ilk %1$,d karakteri gösteriliyor. Tamamını almak için kopyalayın veya kaydedin.</string>
+    <string name="common_long_text_locked">%1$s, %2$s. Burada düzenlenemeyecek kadar uzun.</string>
+    <string name="common_long_text_beginning">%1$s, %2$s. Baş kısmı gösteriliyor.</string>
+    <plurals name="common_characters">
+        <item quantity="one">%1$,d karakter</item>
+        <item quantity="other">%1$,d karakter</item>
+    </plurals>
+    <plurals name="common_lines">
+        <item quantity="one">%1$,d satır</item>
+        <item quantity="other">%1$,d satır</item>
+    </plurals>
+    <string name="common_copied">Kopyalandı</string>
+    <string name="common_saved">Kaydedildi</string>
+    <string name="common_clipboard_too_large">Pano için çok büyük</string>
+    <string name="common_share_too_large">Metin olarak paylaşılamayacak kadar büyük. Bunun yerine dosya olarak kaydedin.</string>
+    <string name="common_no_share_target">Paylaşılan metni alabilecek bir uygulama yok</string>
+    <string name="common_no_file_manager">Dosya yöneticisi bulunamadı</string>
+    <string name="common_file_open_failed">Dosya açılamadı</string>
+    <string name="common_file_save_failed">Dosya kaydedilemedi</string>
+    <string name="common_file_too_large">Dosya, %1$s sınırından büyük</string>
+</resources>

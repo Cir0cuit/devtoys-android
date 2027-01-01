@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="data_json_input">JSON d\'entrada</string>
+    <plurals name="data_indent_spaces">
+        <item quantity="one">%1$d espai</item>
+        <item quantity="many">%1$d d\'espais</item>
+        <item quantity="other">%1$d espais</item>
+    </plurals>
+    <string name="data_minify">Minifica</string>
+    <string name="data_error_parse">No s\'ha pogut analitzar l\'entrada. %1$s</string>
+    <string name="data_error_position">Línia %1$d, columna %2$d: %3$s</string>
+    <string name="data_error_too_deep">El document té massa nivells imbricats.</string>
+    <string name="data_error_out_of_memory">El resultat és massa gran per a la memòria d\'aquest dispositiu.</string>
+</resources>

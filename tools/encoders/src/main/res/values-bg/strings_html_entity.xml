@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="html_entity_title">Кодер за HTML същности</string>
+    <string name="html_entity_description">Кодиране на HTML, търсене и копиране на символи</string>
+    <string name="html_entity_keywords">html, entity, entities, encode, decode, escape, unescape, symbol, unicode, emoji, символ, специален знак, стрелка, валута, копиране, екраниране, емоджи</string>
+    <string name="html_entity_mode_symbols">Символи</string>
+    <string name="html_entity_search">Търсене по име или символ</string>
+    <string name="html_entity_no_match">Няма същност, която съответства на „%1$s“.</string>
+    <string name="html_entity_copy_symbol">Символ</string>
+    <string name="html_entity_copy_code">Код</string>
+    <string name="html_entity_category_letter">HTML същности: %1$s</string>
+    <plurals name="html_entity_count">
+        <item quantity="one">%1$d същност</item>
+        <item quantity="other">%1$d същности</item>
+    </plurals>
+    <string name="html_entity_emoji_smileys">Емоджи: усмивки и емоции</string>
+    <string name="html_entity_emoji_people">Емоджи: хора и тяло</string>
+    <string name="html_entity_emoji_animals">Емоджи: животни и природа</string>
+    <string name="html_entity_emoji_food">Емоджи: храни и напитки</string>
+    <string name="html_entity_emoji_travel">Емоджи: пътуване и места</string>
+    <string name="html_entity_emoji_activities">Емоджи: дейности</string>
+    <string name="html_entity_emoji_objects">Емоджи: предмети</string>
+    <string name="html_entity_emoji_symbols">Емоджи: символи</string>
+    <string name="html_entity_emoji_flags">Емоджи: знамена</string>
+</resources>

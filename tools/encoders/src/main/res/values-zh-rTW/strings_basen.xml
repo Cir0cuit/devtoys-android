@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="basen_description">將文字編碼為 Base32、Base58、Base85 或 Base36</string>
+    <string name="basen_keywords">base32, base58, base85, ascii85, z85, base36, 編碼, 解碼, totp, 比特幣, bitcoin</string>
+    <string name="basen_encoding">編碼</string>
+    <string name="basen_error_base32_character">「%1$s」不是 Base32 字元。請使用 A-Z 和 2-7。</string>
+    <string name="basen_error_base32hex_character">「%1$s」不是 Base32 字元。請使用 0-9 和 A-V。</string>
+    <string name="basen_error_base32_length">這段 Base32 的長度不正確。請檢查是否已完整複製。</string>
+    <string name="basen_error_too_long">%1$s 適用於金鑰和雜湊值等短資料。長度上限為 16 KB。</string>
+    <string name="basen_error_alphabet">「%1$s」不在 %2$s 字元集中。</string>
+    <string name="basen_error_z85_bytes">Z85 的位元組數必須是 4 的倍數。這段輸入有 %1$d 個位元組；Ascii85 則適用於任意長度。</string>
+    <string name="basen_error_z85_length">Z85 文字的字元數必須是 5 的倍數。請檢查是否已完整複製。</string>
+    <string name="basen_error_ascii85_length">這段 Ascii85 多了或少了一個字元。請檢查是否已完整複製。</string>
+    <string name="basen_error_base85_character">「%1$s」不是有效的 %2$s 字元。</string>
+    <string name="basen_error_base85_range">這個 %1$s 群組超出範圍。請檢查輸入內容。</string>
+</resources>

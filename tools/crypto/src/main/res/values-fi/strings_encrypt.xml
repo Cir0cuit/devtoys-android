@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encrypt_title">Tekstin salaus</string>
+    <string name="encrypt_description">Salaa tekstiä ja pura salaus AES:llä</string>
+    <string name="encrypt_keywords">aes, gcm, cbc, encrypt, decrypt, salaa, pura salaus, salakirjoitus, cipher, openssl, pbkdf2, salasana, kryptaus</string>
+    <string name="encrypt_encrypt">Salaa</string>
+    <string name="encrypt_decrypt">Pura salaus</string>
+    <string name="encrypt_plain_text">Selväteksti</string>
+    <string name="encrypt_input_encrypted">Salattu teksti (Base64)</string>
+    <string name="encrypt_output_encrypted">Salattu (Base64)</string>
+    <string name="encrypt_password">Salasana</string>
+    <string name="encrypt_raw_key">Raaka-avain</string>
+    <string name="encrypt_key">Avain (heksa tai Base64)</string>
+    <string name="encrypt_key_note">AES-128-, AES-192- tai AES-256-avain: 16, 24 tai 32 tavua</string>
+    <string name="encrypt_iterations">PBKDF2-iteraatiot</string>
+    <string name="encrypt_iterations_invalid">Anna iteraatioiden määrä väliltä 1000–10000000.</string>
+    <string name="encrypt_format_gcm">AES-256-avain johdetaan PBKDF2-HMAC-SHA256-algoritmilla. Tuloste: suola, IV, salattu teksti ja tagi.</string>
+    <string name="encrypt_format_openssl">OpenSSL-muoto: %1$s</string>
+    <string name="encrypt_not_utf8">Tulos ei ole kelvollista UTF-8-tekstiä.</string>
+    <string name="encrypt_not_utf8_password">Salasana tai iteraatioiden määrä voi olla väärä.</string>
+    <string name="encrypt_not_utf8_key">Avain voi olla väärä.</string>
+    <string name="encrypt_error_no_password">Anna salasana.</string>
+    <string name="encrypt_error_key">Avaimen on oltava 16, 24 tai 32 tavua: 32, 48 tai 64 heksamerkkiä tai Base64.</string>
+    <string name="encrypt_error_base64">Syöte ei ole kelvollista Base64-dataa. Liitä salattu teksti kokonaan.</string>
+    <string name="encrypt_error_short_iv">Syöte on liian lyhyt sisältämään IV:n ja salatun tekstin.</string>
+    <string name="encrypt_error_short_salt">Syöte on liian lyhyt sisältämään suolan, IV:n ja tagin.</string>
+    <string name="encrypt_error_no_header">Syötteessä ei ole OpenSSL:n Salted__-otsaketta. Onko se salattu AES-GCM:llä tai raaka-avaimella?</string>
+    <string name="encrypt_error_auth_password">Todennus epäonnistui: salasana tai iteraatioiden määrä on väärä tai dataa on muutettu.</string>
+    <string name="encrypt_error_auth_key">Todennus epäonnistui: avain on väärä tai dataa on muutettu.</string>
+    <string name="encrypt_error_padding_password">Salauksen purku epäonnistui: salasana tai iteraatioiden määrä on väärä tai data on vioittunut.</string>
+    <string name="encrypt_error_padding_key">Salauksen purku epäonnistui: avain on väärä tai data on vioittunut.</string>
+    <string name="encrypt_error_invalid">Virheellinen syöte.</string>
+    <string name="encrypt_error_cipher">Salausmenetelmä antoi virheen (%1$s). Tarkista avain ja syöte.</string>
+    <string name="encrypt_error_unknown">Jokin meni vikaan. Tarkista syöte.</string>
+</resources>

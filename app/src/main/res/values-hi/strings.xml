@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_tools">टूल</string>
+    <string name="tab_favorites">पसंदीदा</string>
+    <string name="tab_settings">सेटिंग</string>
+    <string name="tools_search">%1$d टूल में खोजें</string>
+    <string name="tools_search_clear">खोज साफ़ करें</string>
+    <string name="tools_search_empty">“%1$s” से मेल खाने वाला कोई टूल नहीं मिला। कोई छोटा शब्द आज़माएं।</string>
+    <string name="tools_recent">हाल ही के</string>
+    <string name="tools_favorite">पसंदीदा</string>
+    <string name="favorites_empty">अभी कोई पसंदीदा टूल नहीं है</string>
+    <string name="favorites_empty_note">कोई टूल खोलकर स्टार पर टैप करें या सूची में टूल को दबाकर रखें।</string>
+    <string name="share_no_tool">कोई टूल इसे नहीं खोल सकता</string>
+    <string name="share_open_failed">फ़ाइल नहीं खोली जा सकी: %1$s</string>
+    <string name="share_open_image">इमेज इससे खोलें</string>
+    <string name="share_open_text">टेक्स्ट इससे खोलें</string>
+    <string name="share_open_file">“%1$s” को इससे खोलें</string>
+    <string name="settings_language">भाषा</string>
+    <string name="settings_language_system">सिस्टम डिफ़ॉल्ट</string>
+    <string name="settings_appearance">दिखावट</string>
+    <string name="settings_theme">थीम</string>
+    <string name="settings_theme_system">सिस्टम</string>
+    <string name="settings_theme_light">लाइट</string>
+    <string name="settings_theme_dark">डार्क</string>
+    <string name="settings_accent">एक्सेंट रंग</string>
+    <string name="settings_amoled">AMOLED काला</string>
+    <string name="settings_amoled_note">डार्क थीम में पूरी तरह काला बैकग्राउंड</string>
+    <string name="settings_amoled_unavailable">डार्क थीम में उपलब्ध</string>
+    <string name="settings_display">डिसप्ले</string>
+    <string name="settings_hide_status_bar">स्टेटस बार छिपाएं</string>
+    <string name="settings_accessibility">सुलभता</string>
+    <string name="settings_high_contrast">ज़्यादा कंट्रास्ट</string>
+    <string name="settings_high_contrast_note">टेक्स्ट और आउटलाइन का कंट्रास्ट बढ़ाता है</string>
+    <string name="settings_about">ऐप के बारे में</string>
+    <string name="settings_report">बग की रिपोर्ट करें या सुविधा का अनुरोध करें</string>
+    <string name="settings_source">सोर्स कोड</string>
+    <string name="settings_libraries">ओपन सोर्स लाइसेंस</string>
+    <string name="settings_license">लाइसेंस (Apache 2.0)</string>
+    <string name="settings_privacy">निजता नीति</string>
+    <string name="settings_version">वर्शन %1$s</string>
+</resources>

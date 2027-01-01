@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="base64_title">Codificador / descodificador Base64</string>
+    <string name="base64_description">Codifica i descodifica text en Base64</string>
+    <string name="base64_keywords">base64, codificar, descodificar, encode, decode, url-safe, mime</string>
+    <string name="base64_alphabet_standard">Estàndard</string>
+    <string name="base64_alphabet_url_safe">URL-safe</string>
+    <string name="base64_option_padding">Farciment amb =</string>
+    <string name="base64_option_wrap">Línies de 76</string>
+    <string name="base64_error_length">A aquest Base64 li falta o li sobra un caràcter. Comprova que s\'hagi copiat sencer.</string>
+    <string name="base64_error_invalid">Aquest Base64 no és vàlid. Usa només A-Z, a-z, 0-9, + / (o - _) i = de farciment.</string>
+</resources>

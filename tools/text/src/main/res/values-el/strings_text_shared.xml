@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_shared_text">Κείμενο</string>
+    <string name="text_shared_regex">Regex</string>
+    <string name="text_shared_ignore_case">Αγνόηση πεζών/κεφ.</string>
+    <string name="text_shared_use_result">Χρήση του αποτελέσματος ως εισόδου</string>
+    <string name="text_shared_regex_slow">Η αναζήτηση αντιστοιχιών ξεπέρασε τα 2 s. Χρησιμοποιήστε πιο συγκεκριμένο μοτίβο ή μικρότερο κείμενο.</string>
+    <string name="text_shared_regex_too_deep">Το μοτίβο χρειάζεται υπερβολικά πολλή μνήμη για αυτό το κείμενο. Απλοποιήστε τις επαναλαμβανόμενες ομάδες ή μικρύνετε το κείμενο.</string>
+    <string name="text_shared_regex_stuck">Προηγούμενα μοτίβα εκτελούνται ακόμη. Κλείστε εντελώς την εφαρμογή και ανοίξτε την ξανά για να χρησιμοποιήσετε regex.</string>
+</resources>

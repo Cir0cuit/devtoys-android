@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Atrás</string>
+    <string name="common_about_tool">Acerca de esta herramienta</string>
+    <string name="common_favorite_add">Añadir a favoritos</string>
+    <string name="common_favorite_remove">Quitar de favoritos</string>
+    <string name="common_cancel">Cancelar</string>
+    <string name="common_close">Cerrar</string>
+    <string name="common_done">Listo</string>
+    <string name="common_ok">Aceptar</string>
+    <string name="common_clear">Borrar</string>
+    <string name="common_copy">Copiar</string>
+    <string name="common_paste">Pegar</string>
+    <string name="common_save">Guardar</string>
+    <string name="common_share">Compartir</string>
+    <string name="common_open_file">Abrir archivo</string>
+    <string name="common_search">Buscar</string>
+    <string name="common_input">Entrada</string>
+    <string name="common_output">Salida</string>
+    <string name="common_encode">Codificar</string>
+    <string name="common_decode">Decodificar</string>
+    <string name="common_copy_named">Copiar “%1$s”</string>
+    <string name="common_clear_named">Borrar “%1$s”</string>
+    <string name="common_paste_named">Pegar en “%1$s”</string>
+    <string name="common_output_empty">El resultado aparece aquí.</string>
+    <string name="common_long_text_note">Se muestran los primeros %1$,d de %2$,d caracteres. Copia o guarda para obtenerlo todo.</string>
+    <string name="common_long_text_locked">%1$s, %2$s. Demasiado largo para editarlo aquí.</string>
+    <string name="common_long_text_beginning">%1$s, %2$s. Se muestra el principio.</string>
+    <plurals name="common_characters">
+        <item quantity="one">%1$,d carácter</item>
+        <item quantity="many">%1$,d de caracteres</item>
+        <item quantity="other">%1$,d caracteres</item>
+    </plurals>
+    <plurals name="common_lines">
+        <item quantity="one">%1$,d línea</item>
+        <item quantity="many">%1$,d de líneas</item>
+        <item quantity="other">%1$,d líneas</item>
+    </plurals>
+    <string name="common_copied">Copiado</string>
+    <string name="common_saved">Guardado</string>
+    <string name="common_clipboard_too_large">Demasiado grande para el portapapeles</string>
+    <string name="common_share_too_large">Demasiado grande para compartirlo como texto. Guárdalo como archivo.</string>
+    <string name="common_no_share_target">Ninguna app puede recibir texto compartido</string>
+    <string name="common_no_file_manager">No se encontró ningún administrador de archivos</string>
+    <string name="common_file_open_failed">No se pudo abrir el archivo</string>
+    <string name="common_file_save_failed">No se pudo guardar el archivo</string>
+    <string name="common_file_too_large">El archivo ocupa más de %1$s</string>
+</resources>

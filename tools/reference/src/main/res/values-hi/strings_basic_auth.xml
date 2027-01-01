@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="basic_auth_title">Basic Auth हेडर</string>
+    <string name="basic_auth_description">HTTP Basic Auth हेडर बनाएं और डिकोड करें</string>
+    <string name="basic_auth_keywords">basic, auth, authorization, header, http, base64, credentials, curl, ऑथराइज़ेशन, क्रेडेंशियल, लॉगिन</string>
+    <string name="basic_auth_input">Authorization हेडर या टोकन</string>
+    <string name="basic_auth_username">यूज़रनेम</string>
+    <string name="basic_auth_password">पासवर्ड</string>
+    <string name="basic_auth_password_show">पासवर्ड दिखाएं</string>
+    <string name="basic_auth_password_hide">पासवर्ड छिपाएं</string>
+    <string name="basic_auth_header">हेडर</string>
+    <string name="basic_auth_value">वैल्यू</string>
+    <string name="basic_auth_error_user_colon">यूज़रनेम में कोलन (:) नहीं हो सकता। इसे हटाएं; कोलन केवल पासवर्ड में हो सकता है।</string>
+    <string name="basic_auth_error_not_base64">यह मान्य Base64 नहीं है। पूरा हेडर या “Basic” के बाद की वैल्यू पेस्ट करें।</string>
+    <string name="basic_auth_error_no_colon">डिकोड किए गए टेक्स्ट में कोलन नहीं है, इसलिए यह यूज़रनेम:पासवर्ड नहीं है। देखें कि पेस्ट की गई वैल्यू Basic Auth की है या नहीं।</string>
+</resources>

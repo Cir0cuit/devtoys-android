@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hex_title">Codificare / decodificare hex</string>
+    <string name="hex_description">Convertește text în byți hex și invers</string>
+    <string name="hex_keywords">hexazecimal, encode, decode, codare, hexdump, byți, bytes, c array</string>
+    <string name="hex_format">Format</string>
+    <string name="hex_format_plain">Simplu</string>
+    <string name="hex_format_spaced">Cu spații</string>
+    <string name="hex_format_colons">Cu două puncte</string>
+    <string name="hex_format_escaped">Secvențe \\x</string>
+    <string name="hex_format_list">Listă 0x</string>
+    <string name="hex_format_c_array">Array C</string>
+    <string name="hex_format_kotlin">Byți Kotlin</string>
+    <string name="hex_format_python">Byți Python</string>
+    <string name="hex_format_dump">Dump hex</string>
+    <string name="hex_uppercase">Majuscule</string>
+    <string name="hex_error_not_hex">Intrarea conține caractere care nu sunt cifre hex (0-9, a-f).</string>
+    <string name="hex_error_odd_length">Hex necesită un număr par de cifre. Adaugă un 0 la început sau elimină o cifră.</string>
+    <string name="hex_error_byte_value">„%1$s” nu este o valoare de un byte.</string>
+    <string name="hex_error_dump_repeated">Din acest dump lipsesc liniile repetate (*). Generează-l din nou cu hexdump -Cv.</string>
+    <string name="hex_error_dump_line">Această linie nu face parte dintr-un dump hex: %1$s</string>
+</resources>

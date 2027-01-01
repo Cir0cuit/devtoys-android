@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="line_tools_title">Εργαλεία γραμμών</string>
+    <string name="line_tools_description">Ταξινόμηση, φιλτράρισμα, κατάργηση διπλοτύπων, ένωση ή διόρθωση γραμμών</string>
+    <string name="line_tools_keywords">line, γραμμή, sort, dedupe, κατάργηση διπλοτύπων, μέτρηση, count, grep, filter, join, διαίρεση, split, crlf, uniq, ανακάτεμα, shuffle</string>
+    <string name="line_tools_operation">Ενέργεια</string>
+    <string name="line_tools_op_sort">Ταξινόμηση Α–Ω</string>
+    <string name="line_tools_op_sort_desc">Ταξινόμηση Ω–Α</string>
+    <string name="line_tools_op_natural">Φυσική ταξινόμηση</string>
+    <string name="line_tools_op_sort_ignore_case">Ταξινόμηση χωρίς διάκριση πεζών-κεφαλαίων</string>
+    <string name="line_tools_op_sort_length">Ταξινόμηση κατά μήκος</string>
+    <string name="line_tools_op_reverse">Αντιστροφή σειράς</string>
+    <string name="line_tools_op_shuffle">Ανακάτεμα</string>
+    <string name="line_tools_op_dedupe">Κατάργηση διπλοτύπων</string>
+    <string name="line_tools_op_dedupe_ignore_case">Κατάργηση διπλοτύπων χωρίς διάκριση πεζών-κεφαλαίων</string>
+    <string name="line_tools_op_duplicates">Διατήρηση μόνο των διπλοτύπων</string>
+    <string name="line_tools_op_count_each">Μέτρηση εμφανίσεων</string>
+    <string name="line_tools_op_filter">Φιλτράρισμα γραμμών (grep)</string>
+    <string name="line_tools_op_join">Ένωση γραμμών σε λίστα</string>
+    <string name="line_tools_op_split">Διαίρεση σε γραμμές</string>
+    <string name="line_tools_op_remove_blank">Κατάργηση κενών γραμμών</string>
+    <string name="line_tools_op_trim">Περικοπή κενών σε κάθε γραμμή</string>
+    <string name="line_tools_op_trim_end">Κατάργηση κενών χαρακτήρων στο τέλος</string>
+    <string name="line_tools_op_number">Αρίθμηση γραμμών</string>
+    <string name="line_tools_op_unnumber">Κατάργηση αρίθμησης γραμμών</string>
+    <string name="line_tools_op_tabs_to_spaces">Tab σε κενά</string>
+    <string name="line_tools_op_spaces_to_tabs">Αρχικά κενά σε Tab</string>
+    <string name="line_tools_op_to_lf">Τέλη γραμμών σε LF</string>
+    <string name="line_tools_op_to_crlf">Τέλη γραμμών σε CRLF</string>
+    <string name="line_tools_op_remove_bom">Κατάργηση BOM</string>
+    <string name="line_tools_pattern_regex">Κανονική έκφραση</string>
+    <string name="line_tools_pattern_text">Κείμενο για εύρεση</string>
+    <string name="line_tools_invert">Αντιστροφή φίλτρου</string>
+    <string name="line_tools_shuffle_again">Νέο ανακάτεμα</string>
+    <string name="line_tools_separator">Διαχωριστικό</string>
+    <string name="line_tools_wrap">Περίκλειση</string>
+    <string name="line_tools_wrap_none">Καμία</string>
+    <string name="line_tools_quote">Εισαγωγικά</string>
+    <string name="line_tools_quote_none">Κανένα</string>
+    <string name="line_tools_quote_single">\'a\' (διπλασιάζει τα εσωτερικά \')</string>
+    <string name="line_tools_quote_double">\"a\" (\\\" στο εσωτερικό)</string>
+    <string name="line_tools_delimiter">Διαχωριστικό</string>
+    <string name="line_tools_delimiter_hint">Αν είναι κενό: διαίρεση στους κενούς χαρακτήρες</string>
+    <string name="line_tools_tab_width">Πλάτος Tab</string>
+    <string name="line_tools_output_title">Έξοδος, %1$s</string>
+    <string name="line_tools_output_title_ending">Έξοδος, %1$s, %2$s</string>
+    <plurals name="line_tools_lines">
+        <item quantity="one">%1$d γραμμή</item>
+        <item quantity="other">%1$d γραμμές</item>
+    </plurals>
+    <plurals name="line_tools_lines_of">
+        <item quantity="one">%1$d από %2$d γραμμή</item>
+        <item quantity="other">%1$d από %2$d γραμμές</item>
+    </plurals>
+    <string name="line_tools_mixed_endings">Μικτά τέλη γραμμών</string>
+    <string name="line_tools_ending_and_bom">%1$s, BOM</string>
+    <string name="line_tools_error_regex">Μη έγκυρο regex: %1$s. Οι ειδικοί χαρακτήρες, όπως ( [ . *, χρειάζονται \\ μπροστά τους.</string>
+    <string name="line_tools_error_unclosed_class">λείπει το ] που κλείνει την κλάση χαρακτήρων</string>
+    <string name="line_tools_error_too_large">Το αποτέλεσμα είναι υπερβολικά μεγάλο για τη μνήμη αυτής της συσκευής.</string>
+</resources>

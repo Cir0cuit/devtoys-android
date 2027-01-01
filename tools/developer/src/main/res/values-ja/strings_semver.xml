@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="semver_title">SemVer 比較</string>
+    <string name="semver_description">バージョンの比較・並べ替え・範囲確認</string>
+    <string name="semver_keywords">semver, version, compare, sort, range, npm, cargo, caret, tilde, dependency, セマンティックバージョニング, バージョン, 依存関係</string>
+    <string name="semver_mode_compare">比較</string>
+    <string name="semver_mode_sort">並べ替え</string>
+    <string name="semver_mode_range">範囲</string>
+    <string name="semver_version_a">バージョン A</string>
+    <string name="semver_version_b">バージョン B</string>
+    <string name="semver_error_a">バージョン A が SemVer ではありません。MAJOR.MINOR.PATCH の形式を使用してください (例: 1.2.3、1.2.3-rc.1)。</string>
+    <string name="semver_error_b">バージョン B が SemVer ではありません。MAJOR.MINOR.PATCH の形式を使用してください (例: 1.2.3、1.2.3-rc.1)。</string>
+    <string name="semver_result">結果</string>
+    <string name="semver_decided_by">判定の理由</string>
+    <string name="semver_why_major">メジャー %1$s</string>
+    <string name="semver_why_minor">マイナー %1$s</string>
+    <string name="semver_why_patch">パッチ %1$s</string>
+    <string name="semver_why_pre_release">プレリリースは正式リリースより前になります</string>
+    <string name="semver_why_longer">共通の識別子が等しい場合は、長いプレリリースのほうが上位です</string>
+    <string name="semver_why_identifier">プレリリース識別子 %1$d: %2$s</string>
+    <string name="semver_why_identifier_mixed">プレリリース識別子 %1$d: %2$s (数値は文字列より前)</string>
+    <string name="semver_why_build">優先順位は同じです。ビルドメタデータは無視されます</string>
+    <string name="semver_why_identical">同一</string>
+    <string name="semver_list">バージョン (1 行に 1 つ)</string>
+    <string name="semver_ascending">昇順</string>
+    <string name="semver_descending">降順</string>
+    <string name="semver_sorted">並べ替え結果</string>
+    <plurals name="semver_skipped">
+        <item quantity="other">SemVer ではない %1$d 行をスキップしました: %2$s</item>
+    </plurals>
+    <string name="semver_range">範囲 (例: ^1.2.3 || &gt;=2.0 &lt;3)</string>
+    <string name="semver_requirement">バージョン要件 (例: &gt;=1.2, &lt;1.5)</string>
+    <string name="semver_range_means">範囲の意味</string>
+    <string name="semver_highest">範囲内の最大バージョン</string>
+    <string name="semver_none">なし</string>
+    <plurals name="semver_shown">
+        <item quantity="other">%2$d 件のバージョンのうち、最初の %1$d 件を表示しています。範囲内の最大バージョンは全件から選んでいます。</item>
+    </plurals>
+    <string name="semver_satisfies">範囲を満たします</string>
+    <string name="semver_fails">%1$s を満たしません</string>
+    <string name="semver_fails_range">範囲を満たしません</string>
+    <string name="semver_fails_pre_release">プレリリースのため対象外: 範囲に %1$s のプレリリースの指定がありません</string>
+    <string name="semver_invalid">SemVer ではありません。MAJOR.MINOR.PATCH の形式を使用してください。</string>
+    <string name="semver_error_version">「%1$s」をバージョンとして読み取れません。</string>
+    <string name="semver_error_number">数値 %1$s は大きすぎます。</string>
+    <string name="semver_error_range">この範囲を読み取れません。</string>
+    <string name="semver_range_forms">^1.2.3、~1.2、1.x、&gt;=1.0 &lt;2.0 のような形式を使用してください。</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_field">Farge</string>
+    <string name="color_paste">Lim inn i «%1$s»</string>
+    <string name="color_paste_none">Det er ingen farge på utklippstavlen. Kopier en hex-kode, rgb(), hsl() eller et fargenavn.</string>
+    <string name="color_error_invalid">Ikke en farge. Bruk #RRGGBB, rgb(), hsl(), hsv(), lab(), oklch() eller et CSS-fargenavn.</string>
+    <string name="color_red">Rød</string>
+    <string name="color_green">Grønn</string>
+    <string name="color_blue">Blå</string>
+    <string name="color_alpha">Alfa</string>
+    <string name="color_channel_value">%1$s, verdi</string>
+    <string name="color_image_remove">Fjern bildet</string>
+    <string name="color_image_open_failed">Kunne ikke åpne bildet. Velg et bilde i formatet JPEG, PNG eller WebP.</string>
+    <string name="color_swatch_light_vibrant">Lys livlig</string>
+    <string name="color_swatch_vibrant">Livlig</string>
+    <string name="color_swatch_dark_vibrant">Mørk livlig</string>
+    <string name="color_swatch_light_muted">Lys dempet</string>
+    <string name="color_swatch_muted">Dempet</string>
+    <string name="color_swatch_dark_muted">Mørk dempet</string>
+</resources>

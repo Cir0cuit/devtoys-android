@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="string_escape_title">Strings escapen</string>
+    <string name="string_escape_description">Strings escapen voor code, SQL, shell of CSV</string>
+    <string name="string_escape_keywords">escape, unescape, string, json, java, kotlin, sql, shell, csv, regex, unicode, aanhalingsteken, quote</string>
+    <string name="string_escape_format">Formaat</string>
+    <string name="string_escape_format_sql">SQL-string</string>
+    <string name="string_escape_format_csv">CSV-veld</string>
+    <string name="string_escape_format_regex">Letterlijke regex</string>
+    <string name="string_escape_escape">Escapen</string>
+    <string name="string_escape_unescape">Unescapen</string>
+    <string name="string_escape_escaped">Met escapes</string>
+    <string name="string_escape_unescaped">Zonder escapes</string>
+    <string name="string_escape_error_unknown">Kan de tekst niet unescapen.</string>
+    <string name="string_escape_error_code_point">Het codepunt op positie %1$d is hoger dan U+10FFFF. Gebruik hoogstens 6 hex-cijfers, tot en met 10FFFF.</string>
+    <plurals name="string_escape_error_hex_digits">
+        <item quantity="one">Ongeldige escape op positie %1$d: %2$d hex-cijfer verwacht. Schrijf een letterlijke backslash als %3$s.</item>
+        <item quantity="other">Ongeldige escape op positie %1$d: %2$d hex-cijfers verwacht. Schrijf een letterlijke backslash als %3$s.</item>
+    </plurals>
+    <string name="string_escape_error_lone_backslash">Losstaande backslash op positie %1$d. Schrijf een letterlijke backslash als %2$s.</string>
+    <string name="string_escape_error_unknown_escape">Onbekende escape %1$s op positie %2$d. Schrijf een letterlijke backslash als %3$s.</string>
+    <string name="string_escape_error_braces">Ongeldige escape %1$s op positie %2$d. Gebruik 1 tot en met 6 hex-cijfers tussen de accolades.</string>
+    <string name="string_escape_error_single_quote">Niet-afgesloten enkel aanhalingsteken op positie %1$d. Voeg de afsluitende \' toe.</string>
+    <string name="string_escape_error_double_quote">Niet-afgesloten dubbel aanhalingsteken. Voeg de afsluitende \" toe.</string>
+    <string name="string_escape_error_csv_end">Het veld begint met een aanhalingsteken, maar eindigt er niet mee. Voeg de afsluitende \" toe.</string>
+    <string name="string_escape_error_csv_unpaired">Losstaand aanhalingsteken in het veld. Verdubbel elk aanhalingsteken in een veld tussen aanhalingstekens (\"\").</string>
+</resources>

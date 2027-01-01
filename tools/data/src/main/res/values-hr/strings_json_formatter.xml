@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_formatter_title">Formatiranje JSON-a</string>
+    <string name="json_formatter_description">Formatiranje, provjera i escape JSON-a</string>
+    <string name="json_formatter_keywords">json, format, formatiraj, minify, minificiraj, validacija, provjeri, escape, stringify, stablo, sortiraj, uljepšaj</string>
+    <string name="json_formatter_mode_format">Formatiraj</string>
+    <string name="json_formatter_mode_escape">Escape</string>
+    <string name="json_formatter_mode_unescape">Unescape</string>
+    <string name="json_formatter_text_input">Ulazni tekst</string>
+    <string name="json_formatter_lenient">Tolerantno</string>
+    <string name="json_formatter_tree_view">Prikaz stabla</string>
+    <string name="json_formatter_error_string">Ovo nije valjan JSON niz znakova. %1$s</string>
+    <string name="json_formatter_error_try_lenient">%1$s Ispravite to mjesto ili uključite „Tolerantno” da bi se prihvatili komentari, jednostruki navodnici, ključevi bez navodnika i završni zarezi.</string>
+</resources>

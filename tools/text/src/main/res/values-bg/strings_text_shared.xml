@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_shared_text">Текст</string>
+    <string name="text_shared_regex">Regex</string>
+    <string name="text_shared_ignore_case">Игнориране на регистъра</string>
+    <string name="text_shared_use_result">Използване на резултата като вход</string>
+    <string name="text_shared_regex_slow">Търсенето на съвпадения отне повече от 2 s. Използвайте по-конкретен шаблон или по-кратък текст.</string>
+    <string name="text_shared_regex_too_deep">Шаблонът изисква твърде много памет за този текст. Опростете повтарящите се групи или скъсете текста.</string>
+    <string name="text_shared_regex_stuck">Предишни шаблони все още се изпълняват. Затворете приложението напълно и го отворете отново, за да използвате regex.</string>
+</resources>

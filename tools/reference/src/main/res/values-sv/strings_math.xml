@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="math_title">Uttryckskalkylator</string>
+    <string name="math_description">Beräkna uttryck: hex, binärt, bitvisa operationer</string>
+    <string name="math_keywords">matematik, matte, kalkylator, miniräknare, uttryck, programmerare, hex, binär, bitvis, beräkna</string>
+    <string name="math_expression">Uttryck</string>
+    <string name="math_help">Operatorer: %1$s (upphöjt till), %2$s. Funktioner: %3$s.</string>
+    <string name="math_decimal">Decimal</string>
+    <string name="math_hex">Hex</string>
+    <string name="math_binary">Binär</string>
+    <string name="math_octal">Oktal</string>
+    <string name="math_hex_64">Hex (64-bitars)</string>
+    <string name="math_binary_64">Binär (64-bitars)</string>
+    <string name="math_octal_64">Oktal (64-bitars)</string>
+    <string name="math_error_too_long">Uttrycket är för långt. Gränsen är %1$d tecken.</string>
+    <string name="math_error_too_large">Uttrycket är för stort för att beräknas. Använd mindre tal.</string>
+    <string name="math_error_no_certain_digit">Efter avrundning är ingen siffra i resultatet säker. Använd mindre tal eller heltal.</string>
+    <string name="math_error_number_range">Ett tal här är för stort eller för litet. Gränsen är %1$s.</string>
+    <string name="math_error_divisor_near_zero">Divisorn går inte att skilja från noll efter avrundning. Ändra den till ett större värde.</string>
+    <string name="math_error_division_by_zero">Division med noll. Ändra divisorn till ett annat värde än noll.</string>
+    <string name="math_error_ends_early">Uttrycket slutar för tidigt. Lägg till talet eller högerparentesen som saknas.</string>
+    <string name="math_error_unexpected">Oväntat ”%1$s” på position %2$d. Kontrollera om en operator eller parentes saknas.</string>
+    <string name="math_error_unclosed">En ”(” avslutas aldrig. Lägg till den ”)” som saknas.</string>
+    <string name="math_error_unclosed_call">Anropet %1$s( avslutas aldrig. Lägg till den ”)” som saknas.</string>
+    <string name="math_error_unknown_name">Okänt namn: ”%1$s”. Använd pi, e eller en funktion som sqrt(2).</string>
+    <string name="math_error_unknown_function">Okänd funktion: ”%1$s”. Prova sqrt, ln, log, log2, sin, abs, round, min eller max.</string>
+    <string name="math_error_invalid_radix">”%1$s” är inte ett giltigt tal i bas %2$d.</string>
+    <string name="math_error_invalid_number">”%1$s” är inte ett giltigt tal.</string>
+    <string name="math_error_undefined">%1$s(%2$s) är inte definierat. Kontrollera vilka värden argumentet får ha.</string>
+    <string name="math_error_power">%1$s ^ %2$s är inte definierat eller för stort.</string>
+    <plurals name="math_error_arguments">
+        <item quantity="one">%1$s tar %2$d argument, inte %3$d.</item>
+        <item quantity="other">%1$s tar %2$d argument, inte %3$d.</item>
+    </plurals>
+    <string name="math_operation_shift">skift</string>
+    <string name="math_error_shift_amount">Skift med mer än 4096 steg stöds inte.</string>
+    <string name="math_error_operand_size">”%1$s” stöder tal på upp till cirka 4000 bitar. Använd mindre operander.</string>
+    <string name="math_error_not_whole">”%1$s” kräver heltal, men fick %2$s. Sätt talet inom round().</string>
+    <string name="math_error_needs_more_digits">”%1$s” kräver fler siffror än de som är säkra här. Använd mindre tal eller heltal.</string>
+    <plurals name="math_error_uncertain_digits">
+        <item quantity="one">”%1$s” kräver alla siffror, men bara %2$d siffra i %3$s är säker. Använd mindre tal eller heltal.</item>
+        <item quantity="other">”%1$s” kräver alla siffror, men bara %2$d siffror i %3$s är säkra. Använd mindre tal eller heltal.</item>
+    </plurals>
+</resources>

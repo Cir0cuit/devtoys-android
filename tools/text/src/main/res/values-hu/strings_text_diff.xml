@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_diff_title">Szöveg-összehasonlító</string>
+    <string name="text_diff_description">Két szöveg összehasonlítása soronként</string>
+    <string name="text_diff_keywords">diff, compare, patch, unified, összehasonlítás, eltérés, különbség</string>
+    <string name="text_diff_old_text">Régi szöveg</string>
+    <string name="text_diff_new_text">Új szöveg</string>
+    <string name="text_diff_differences">Eltérések</string>
+    <string name="text_diff_open_old">Fájl megnyitása régi szövegként</string>
+    <string name="text_diff_open_new">Fájl megnyitása új szövegként</string>
+    <string name="text_diff_swap">Régi és új szöveg felcserélése</string>
+    <string name="text_diff_copy_differences">Eltérések másolása</string>
+    <string name="text_diff_share_patch">Patch megosztása</string>
+    <string name="text_diff_save_patch">Patch mentése</string>
+    <string name="text_diff_mode_words">Szavak</string>
+    <string name="text_diff_mode_chars">Karakterek</string>
+    <string name="text_diff_mode_patch">Patch</string>
+    <string name="text_diff_trim_lines">Sorok szélének levágása</string>
+    <string name="text_diff_ignore_spaces">Szóközök mellőzése</string>
+    <string name="text_diff_ignore_blank_lines">Üres sorok mellőzése</string>
+    <string name="text_diff_summary">%1$s, %2$s</string>
+    <plurals name="text_diff_summary_lines">
+        <item quantity="one">+%1$d −%2$d sor</item>
+        <item quantity="other">+%1$d −%2$d sor</item>
+    </plurals>
+    <plurals name="text_diff_summary_changes">
+        <item quantity="one">%1$d módosítás</item>
+        <item quantity="other">%1$d módosítás</item>
+    </plurals>
+    <string name="text_diff_computing">Számítás…</string>
+    <string name="text_diff_empty">Adja meg az összehasonlítandó szövegeket.</string>
+    <string name="text_diff_identical">A szövegek azonosak.</string>
+    <string name="text_diff_only_line_endings">Minden sor egyezik. Csak a sorvégek térnek el.</string>
+    <string name="text_diff_none_with_options">Nincs eltérés a jelenlegi mellőzési beállításokkal.</string>
+    <string name="text_diff_too_many_differences">A szövegek túl sok helyen térnek el az összehasonlításhoz. Hasonlítson össze rövidebb részeket.</string>
+    <string name="text_diff_too_large">A szövegek túl nagyok az összehasonlításhoz. Hasonlítson össze rövidebb részeket.</string>
+    <string name="text_diff_binary_file">Ez bináris fájlnak tűnik. Nyisson meg inkább szövegfájlt.</string>
+</resources>

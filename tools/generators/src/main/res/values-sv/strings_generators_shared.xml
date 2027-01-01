@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="generators_generate">Generera</string>
+    <string name="generators_how_many">Antal</string>
+    <string name="generators_batch">%1$d × %2$s</string>
+    <string name="generators_no_lookalikes">Inga snarlika tecken</string>
+</resources>

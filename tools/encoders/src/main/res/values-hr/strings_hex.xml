@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hex_title">Hex koder / dekoder</string>
+    <string name="hex_description">Pretvorba teksta u hex bajtove i natrag</string>
+    <string name="hex_keywords">hex, heksadecimalno, kodiraj, dekodiraj, hexdump, bajtovi, c array, encode</string>
+    <string name="hex_format">Format</string>
+    <string name="hex_format_plain">Bez razmaka</string>
+    <string name="hex_format_spaced">S razmacima</string>
+    <string name="hex_format_colons">S dvotočkama</string>
+    <string name="hex_format_escaped">\\x sekvence</string>
+    <string name="hex_format_list">0x popis</string>
+    <string name="hex_format_c_array">C niz</string>
+    <string name="hex_format_kotlin">Kotlin bajtovi</string>
+    <string name="hex_format_python">Python bajtovi</string>
+    <string name="hex_format_dump">Hex dump</string>
+    <string name="hex_uppercase">Velika slova</string>
+    <string name="hex_error_not_hex">Unos sadrži znakove koji nisu hex znamenke (0-9, a-f).</string>
+    <string name="hex_error_odd_length">Broj hex znamenki mora biti paran. Dodajte početnu 0 ili uklonite jednu znamenku.</string>
+    <string name="hex_error_byte_value">„%1$s” nije vrijednost bajta.</string>
+    <string name="hex_error_dump_repeated">U ovom su dumpu izostavljeni ponovljeni redci (*). Izradite ga ponovno naredbom hexdump -Cv.</string>
+    <string name="hex_error_dump_line">Ovaj redak nije dio hex dumpa: %1$s</string>
+</resources>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idgen_title">ID 与令牌生成器</string>
+    <string name="idgen_description">ULID、NanoID、Snowflake、KSUID、令牌</string>
+    <string name="idgen_keywords">ulid, nanoid, snowflake, ksuid, objectid, token, api key, 雪花 id, 密钥, 唯一标识符, 随机, 解析, 解码</string>
+    <string name="idgen_tab_inspect">查看</string>
+    <string name="idgen_field_id">ID</string>
+    <string name="idgen_type">类型</string>
+    <string name="idgen_kind_token">随机令牌</string>
+    <string name="idgen_alphabet">字符集</string>
+    <string name="idgen_alphabet_url">URL 安全</string>
+    <string name="idgen_alphabet_alphanumeric">字母和数字</string>
+    <string name="idgen_hex">十六进制</string>
+    <string name="idgen_alphabet_numbers">数字</string>
+    <string name="idgen_alphabet_custom">自定义</string>
+    <string name="idgen_custom_alphabet">自定义字符集</string>
+    <string name="idgen_error_alphabet">自定义字符集至少需要 2 个不同的字符。空格和表情符号不计入。</string>
+    <string name="idgen_size">长度</string>
+    <string name="idgen_epoch">纪元</string>
+    <string name="idgen_machine_id">机器 ID (0–1023)</string>
+    <string name="idgen_error_machine">机器 ID 必须为 0 到 1023 的整数。</string>
+    <string name="idgen_bytes">字节数</string>
+    <string name="idgen_encoding">编码</string>
+    <string name="idgen_prefix">前缀，例如 sk_live_</string>
+    <plurals name="idgen_entropy">
+        <item quantity="other">熵为 %1$d 位。</item>
+    </plurals>
+    <plurals name="idgen_collision">
+        <item quantity="other">生成约 %1$s 个 ID 后，碰撞概率达到 1%%。</item>
+    </plurals>
+    <string name="idgen_million">%1$.1f × 10^6</string>
+    <string name="idgen_billion">%1$.1f × 10^9</string>
+    <string name="idgen_trillion">%1$.1f × 10^12</string>
+</resources>

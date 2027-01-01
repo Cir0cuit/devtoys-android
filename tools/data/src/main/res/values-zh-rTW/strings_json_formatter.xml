@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_formatter_title">JSON 格式化</string>
+    <string name="json_formatter_description">格式化、驗證和跳脫 JSON</string>
+    <string name="json_formatter_keywords">json, 美化, 排版, 壓縮, 驗證, 跳脫, 樹狀, 排序, 縮排, stringify, format, minify</string>
+    <string name="json_formatter_mode_format">格式化</string>
+    <string name="json_formatter_mode_escape">跳脫</string>
+    <string name="json_formatter_mode_unescape">取消跳脫</string>
+    <string name="json_formatter_text_input">文字輸入</string>
+    <string name="json_formatter_lenient">寬鬆模式</string>
+    <string name="json_formatter_tree_view">樹狀檢視</string>
+    <string name="json_formatter_error_string">不是有效的 JSON 字串。%1$s</string>
+    <string name="json_formatter_error_try_lenient">%1$s請修正該處，或開啟「寬鬆模式」以接受註解、單引號、未加引號的鍵和結尾多餘的逗號。</string>
+</resources>

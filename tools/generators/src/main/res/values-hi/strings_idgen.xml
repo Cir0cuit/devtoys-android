@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idgen_title">ID और टोकन जनरेटर</string>
+    <string name="idgen_description">ULID, NanoID, Snowflake, KSUID, टोकन</string>
+    <string name="idgen_keywords">ulid, nanoid, snowflake, ksuid, objectid, token, secret, api key, id, inspect, decode, सीक्रेट, आईडी, एपीआई कुंजी</string>
+    <string name="idgen_tab_inspect">जांचें</string>
+    <string name="idgen_field_id">ID</string>
+    <string name="idgen_type">टाइप</string>
+    <string name="idgen_kind_token">रैंडम टोकन</string>
+    <string name="idgen_alphabet">कैरेक्टर सेट</string>
+    <string name="idgen_alphabet_url">URL-सेफ़</string>
+    <string name="idgen_alphabet_alphanumeric">अक्षर और अंक</string>
+    <string name="idgen_hex">Hex</string>
+    <string name="idgen_alphabet_numbers">अंक</string>
+    <string name="idgen_alphabet_custom">कस्टम</string>
+    <string name="idgen_custom_alphabet">कस्टम कैरेक्टर सेट</string>
+    <string name="idgen_error_alphabet">कस्टम कैरेक्टर सेट में कम से कम 2 अलग-अलग कैरेक्टर होने चाहिए। स्पेस और इमोजी नहीं गिने जाते।</string>
+    <string name="idgen_size">साइज़</string>
+    <string name="idgen_epoch">एपॉक</string>
+    <string name="idgen_machine_id">मशीन ID (0–1023)</string>
+    <string name="idgen_error_machine">मशीन ID 0 से 1023 तक की पूर्ण संख्या होनी चाहिए।</string>
+    <string name="idgen_bytes">बाइट</string>
+    <string name="idgen_encoding">एन्कोडिंग</string>
+    <string name="idgen_prefix">प्रीफ़िक्स, जैसे sk_live_</string>
+    <plurals name="idgen_entropy">
+        <item quantity="one">%1$d बिट एंट्रॉपी।</item>
+        <item quantity="other">%1$d बिट एंट्रॉपी।</item>
+    </plurals>
+    <plurals name="idgen_collision">
+        <item quantity="one">लगभग %1$s ID के बाद कोलिज़न की संभावना 1%% होती है।</item>
+        <item quantity="other">लगभग %1$s ID के बाद कोलिज़न की संभावना 1%% होती है।</item>
+    </plurals>
+    <string name="idgen_million">%1$.1f मिलियन</string>
+    <string name="idgen_billion">%1$.1f बिलियन</string>
+    <string name="idgen_trillion">%1$.1f ट्रिलियन</string>
+</resources>

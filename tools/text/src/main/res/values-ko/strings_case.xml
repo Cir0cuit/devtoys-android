@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="case_title">대소문자 변환기</string>
+    <string name="case_description">텍스트를 대문자, 소문자, 타이틀, 카멜, 스네이크, 케밥 표기로 변환</string>
+    <string name="case_keywords">case, upper, lower, camel, snake, kebab, title, slug, slugify, train, dot, 대문자, 소문자, 카멜 케이스, 스네이크 케이스, 케밥 케이스, 슬러그, 표기법</string>
+    <string name="case_upper">대문자</string>
+    <string name="case_lower">소문자</string>
+    <string name="case_title_case">단어 첫 글자 대문자</string>
+    <string name="case_sentence">문장 첫 글자 대문자</string>
+    <string name="case_slug">슬러그</string>
+    <string name="case_ascii_fold">ASCII 문자로 변환</string>
+    <string name="case_swap">대소문자 반전</string>
+    <string name="case_alternating">대소문자 번갈아 쓰기</string>
+    <string name="case_detected">감지됨: %1$s</string>
+    <string name="case_share_named">“%1$s” 공유</string>
+    <string name="case_device_locale">일반 문장용 표기에 기기 로캘 사용</string>
+    <string name="case_hint">행을 탭하면 복사하고, 길게 누르면 공유합니다.</string>
+</resources>

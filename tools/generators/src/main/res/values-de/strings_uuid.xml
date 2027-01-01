@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="uuid_title">UUID-Generator</string>
+    <string name="uuid_description">UUIDs v1–v7 generieren und decodieren</string>
+    <string name="uuid_keywords">uuid, guid, generieren, v7, v5, v4, decodieren, decode, eindeutige id</string>
+    <string name="uuid_version">Version</string>
+    <string name="uuid_version_v4">v4 zufällig</string>
+    <string name="uuid_version_v7">v7 zeitlich sortiert</string>
+    <string name="uuid_version_v1">v1 Zeit + Node</string>
+    <string name="uuid_version_v5">v5 Name, SHA-1</string>
+    <string name="uuid_version_v3">v3 Name, MD5</string>
+    <string name="uuid_version_nil">Nil</string>
+    <string name="uuid_version_max">Max</string>
+    <string name="uuid_namespace">Namespace</string>
+    <string name="uuid_namespace_custom">Eigener</string>
+    <string name="uuid_namespace_uuid">Namespace-UUID</string>
+    <string name="uuid_name">Name</string>
+    <string name="uuid_namespace_missing">Namespace-UUID eingeben.</string>
+    <string name="uuid_error_namespace">Der eigene Namespace ist keine gültige UUID. 32 Hex-Ziffern mit oder ohne Bindestriche eingeben.</string>
+    <string name="uuid_format">Format</string>
+    <string name="uuid_format_plain">Einfach</string>
+    <string name="uuid_format_braces">Klammern</string>
+    <string name="uuid_uppercase">Großbuchstaben</string>
+    <string name="uuid_hyphens">Bindestriche</string>
+    <string name="uuid_json_array">JSON-Array</string>
+    <plurals name="uuid_count">
+        <item quantity="one">%1$d UUID</item>
+        <item quantity="other">%1$d UUIDs</item>
+    </plurals>
+</resources>

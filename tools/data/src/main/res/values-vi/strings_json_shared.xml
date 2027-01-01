@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_save_as">Lưu thành</string>
+    <string name="json_use_result">Dùng kết quả làm đầu vào</string>
+    <string name="json_indentation">Thụt lề</string>
+    <string name="json_indent_tab">Tab</string>
+    <string name="json_sort_keys">Sắp xếp key</string>
+    <string name="json_tree_copy_value">Sao chép giá trị</string>
+    <string name="json_tree_copy_path">Sao chép đường dẫn</string>
+    <string name="json_tree_collapse">Thu lại</string>
+    <string name="json_tree_expand">Mở rộng</string>
+    <string name="json_tree_show_more">Hiện thêm %1$d mục</string>
+    <string name="json_tree_hint">Nhấn để mở rộng hoặc sao chép giá trị. Nhấn giữ để sao chép đường dẫn.</string>
+    <string name="json_error_position">Dòng %1$d, cột %2$d: %3$s.</string>
+    <string name="json_reason_malformed">JSON sai định dạng</string>
+    <string name="json_reason_invalid">JSON không hợp lệ</string>
+    <string name="json_reason_trailing">có nội dung thừa sau giá trị JSON</string>
+    <string name="json_reason_end_of_input">đầu vào kết thúc giữa chừng</string>
+    <string name="json_reason_expected_name">cần có tên</string>
+    <string name="json_reason_expected_colon">cần có \':\'</string>
+    <string name="json_reason_expected_value">cần có giá trị</string>
+    <string name="json_reason_unexpected_value">giá trị không mong đợi</string>
+    <string name="json_reason_unterminated_array">mảng chưa được đóng</string>
+    <string name="json_reason_unterminated_object">đối tượng chưa được đóng</string>
+    <string name="json_reason_unterminated_string">chuỗi chưa được đóng</string>
+    <string name="json_reason_unterminated_comment">chú thích chưa được đóng</string>
+    <string name="json_reason_unterminated_escape">chuỗi escape chưa hoàn chỉnh</string>
+    <string name="json_reason_invalid_escape">chuỗi escape không hợp lệ</string>
+    <string name="json_reason_bad_unicode_escape">escape Unicode %1$s sai định dạng</string>
+    <string name="json_reason_escaped_apostrophe">không được escape ký tự \"\'\" ở chế độ nghiêm ngặt</string>
+    <string name="json_reason_escaped_newline">không thể escape ký tự xuống dòng ở chế độ nghiêm ngặt</string>
+    <string name="json_reason_control_characters">chế độ nghiêm ngặt không cho phép ký tự điều khiển chưa escape (\\u0000-\\u001F)</string>
+    <string name="json_reason_invalid_yaml">YAML không hợp lệ</string>
+    <string name="json_error_invalid">JSON không hợp lệ.</string>
+    <string name="json_error_invalid_yaml">YAML không hợp lệ</string>
+    <string name="json_error_yaml_too_large">Tài liệu quá lớn sau khi khai triển các anchor.</string>
+    <string name="json_notice_duplicate_key">Key “%1$s” bị trùng ở dòng %2$d. Chỉ giữ lại giá trị cuối cùng.</string>
+    <string name="json_notice_foreign_numbers">Các giá trị không có dấu nháy và không phải số JSON, chẳng hạn 0xFF, .5 hoặc NaN, đã được chuyển thành chuỗi.</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hmac_title">Kalkulačka HMAC</string>
+    <string name="hmac_description">Podpísanie a overenie textu kľúčom HMAC</string>
+    <string name="hmac_keywords">hmac, hash, podpis, signature, webhook, overiť, kľúč</string>
+    <string name="hmac_message_label">Správa</string>
+    <string name="hmac_key_label">Tajný kľúč</string>
+    <string name="hmac_message_encoding">Správa</string>
+    <string name="hmac_key_encoding">Kľúč</string>
+    <string name="hmac_expected_label">Očakávaný podpis (voliteľné)</string>
+    <string name="hmac_expected_paste">Prilepiť podpis</string>
+    <string name="hmac_signature_valid">Platný podpis</string>
+    <string name="hmac_signature_invalid">Neplatný podpis. Skontrolujte kľúč, jeho kódovanie a algoritmus.</string>
+    <string name="hmac_error_empty_key">Kľúč je po dekódovaní prázdny. Zadajte aspoň jeden bajt.</string>
+    <string name="hmac_error_failed">Nepodarilo sa vypočítať %1$s. Vyberte iný algoritmus.</string>
+</resources>

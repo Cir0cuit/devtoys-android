@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_field">Colore</string>
+    <string name="color_paste">Incolla in “%1$s”</string>
+    <string name="color_paste_none">Negli appunti non c\'è un colore. Copia un codice hex, rgb(), hsl() o il nome di un colore.</string>
+    <string name="color_error_invalid">Non è un colore. Usa #RRGGBB, rgb(), hsl(), hsv(), lab(), oklch() o il nome CSS di un colore.</string>
+    <string name="color_red">Rosso</string>
+    <string name="color_green">Verde</string>
+    <string name="color_blue">Blu</string>
+    <string name="color_alpha">Alfa</string>
+    <string name="color_channel_value">%1$s, valore</string>
+    <string name="color_image_remove">Rimuovi immagine</string>
+    <string name="color_image_open_failed">Impossibile aprire l\'immagine. Scegli un\'immagine JPEG, PNG o WebP.</string>
+    <string name="color_swatch_light_vibrant">Vivace chiaro</string>
+    <string name="color_swatch_vibrant">Vivace</string>
+    <string name="color_swatch_dark_vibrant">Vivace scuro</string>
+    <string name="color_swatch_light_muted">Tenue chiaro</string>
+    <string name="color_swatch_muted">Tenue</string>
+    <string name="color_swatch_dark_muted">Tenue scuro</string>
+</resources>

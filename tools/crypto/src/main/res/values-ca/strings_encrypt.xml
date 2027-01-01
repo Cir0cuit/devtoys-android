@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encrypt_title">Xifratge de text</string>
+    <string name="encrypt_description">Xifra i desxifra text amb AES</string>
+    <string name="encrypt_keywords">aes, gcm, cbc, xifrar, desxifrar, encriptar, desencriptar, xifra, criptografia, openssl, pbkdf2, contrasenya, encrypt, decrypt</string>
+    <string name="encrypt_encrypt">Xifra</string>
+    <string name="encrypt_decrypt">Desxifra</string>
+    <string name="encrypt_plain_text">Text sense xifrar</string>
+    <string name="encrypt_input_encrypted">Text xifrat (Base64)</string>
+    <string name="encrypt_output_encrypted">Xifrat (Base64)</string>
+    <string name="encrypt_password">Contrasenya</string>
+    <string name="encrypt_raw_key">Clau directa</string>
+    <string name="encrypt_key">Clau (hex o Base64)</string>
+    <string name="encrypt_key_note">Clau AES-128, 192 o 256: 16, 24 o 32 bytes</string>
+    <string name="encrypt_iterations">Iteracions de PBKDF2</string>
+    <string name="encrypt_iterations_invalid">Introdueix entre 1000 i 10000000 iteracions.</string>
+    <string name="encrypt_format_gcm">Clau AES-256 derivada amb PBKDF2-HMAC-SHA256. Sortida: sal, IV, text xifrat i etiqueta d\'autenticació.</string>
+    <string name="encrypt_format_openssl">Format d\'OpenSSL: %1$s</string>
+    <string name="encrypt_not_utf8">El resultat no és text UTF-8 vàlid.</string>
+    <string name="encrypt_not_utf8_password">Potser la contrasenya o el nombre d\'iteracions no són correctes.</string>
+    <string name="encrypt_not_utf8_key">Potser la clau no és correcta.</string>
+    <string name="encrypt_error_no_password">Introdueix una contrasenya.</string>
+    <string name="encrypt_error_key">La clau ha de tenir 16, 24 o 32 bytes: 32, 48 o 64 dígits hexadecimals, o bé Base64.</string>
+    <string name="encrypt_error_base64">L\'entrada no és Base64 vàlid. Enganxa tot el text xifrat.</string>
+    <string name="encrypt_error_short_iv">L\'entrada és massa curta per contenir un IV i text xifrat.</string>
+    <string name="encrypt_error_short_salt">L\'entrada és massa curta per contenir la sal, l\'IV i l\'etiqueta d\'autenticació.</string>
+    <string name="encrypt_error_no_header">L\'entrada no té la capçalera Salted__ d\'OpenSSL. Es va xifrar amb AES-GCM o amb una clau directa?</string>
+    <string name="encrypt_error_auth_password">L\'autenticació ha fallat: la contrasenya o el nombre d\'iteracions no són correctes, o les dades s\'han modificat.</string>
+    <string name="encrypt_error_auth_key">L\'autenticació ha fallat: la clau no és correcta o les dades s\'han modificat.</string>
+    <string name="encrypt_error_padding_password">El desxiframent ha fallat: la contrasenya o el nombre d\'iteracions no són correctes, o les dades estan malmeses.</string>
+    <string name="encrypt_error_padding_key">El desxiframent ha fallat: la clau no és correcta o les dades estan malmeses.</string>
+    <string name="encrypt_error_invalid">L\'entrada no és vàlida.</string>
+    <string name="encrypt_error_cipher">L\'algorisme de xifratge ha fallat (%1$s). Comprova la clau i l\'entrada.</string>
+    <string name="encrypt_error_unknown">Alguna cosa ha fallat. Comprova l\'entrada.</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="case_title">Převodník velikosti písmen</string>
+    <string name="case_description">Převod na velká či malá písmena, title, camel, snake nebo kebab case</string>
+    <string name="case_keywords">case, velká písmena, malá písmena, camel, snake, kebab, title, slug, slugify, train, dot</string>
+    <string name="case_upper">Velká písmena</string>
+    <string name="case_lower">Malá písmena</string>
+    <string name="case_title_case">Velká na začátku slov</string>
+    <string name="case_sentence">Velká na začátku vět</string>
+    <string name="case_slug">Slug</string>
+    <string name="case_ascii_fold">Bez diakritiky (ASCII)</string>
+    <string name="case_swap">Prohodit velikost písmen</string>
+    <string name="case_alternating">Střídavě malá a velká</string>
+    <string name="case_detected">Rozpoznáno: %1$s</string>
+    <string name="case_share_named">Sdílet: %1$s</string>
+    <string name="case_device_locale">U běžného textu použít národní prostředí zařízení</string>
+    <string name="case_hint">Klepnutím řádek zkopírujete, podržením ho můžete sdílet.</string>
+</resources>

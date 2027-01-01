@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crypto_encoding_text">Κείμενο</string>
+    <string name="crypto_show_named">Εμφάνιση: %1$s</string>
+    <string name="crypto_hide_named">Απόκρυψη: %1$s</string>
+    <string name="crypto_matches">Ταιριάζει</string>
+    <string name="crypto_error_input_hex">Η είσοδος δεν είναι έγκυρο hex. Χρησιμοποιήστε ζεύγη από 0-9 και a-f.</string>
+    <string name="crypto_error_key_hex">Το κλειδί δεν είναι έγκυρο hex. Χρησιμοποιήστε ζεύγη από 0-9 και a-f.</string>
+    <string name="crypto_error_message_hex">Το μήνυμα δεν είναι έγκυρο hex. Χρησιμοποιήστε ζεύγη από 0-9 και a-f.</string>
+    <string name="crypto_error_input_base64">Η είσοδος δεν είναι έγκυρο Base64. Ελέγξτε για χαρακτήρες που λείπουν ή περισσεύουν.</string>
+    <string name="crypto_error_key_base64">Το κλειδί δεν είναι έγκυρο Base64. Ελέγξτε για χαρακτήρες που λείπουν ή περισσεύουν.</string>
+    <string name="crypto_error_message_base64">Το μήνυμα δεν είναι έγκυρο Base64. Ελέγξτε για χαρακτήρες που λείπουν ή περισσεύουν.</string>
+</resources>

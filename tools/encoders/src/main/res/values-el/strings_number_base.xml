@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="number_base_title">Μετατροπέας αριθμητικών βάσεων</string>
+    <string name="number_base_description">Μετατροπή αριθμών μεταξύ bin, oct, dec και hex</string>
+    <string name="number_base_keywords">βάση, δυαδικό, binary, οκταδικό, δεκαδικό, δεκαεξαδικό, hex, συμπλήρωμα ως προς δύο, two\'s complement, signed, πρόσημο, endian, radix</string>
+    <string name="number_base_number">Αριθμός</string>
+    <string name="number_base_input_base">Βάση εισόδου</string>
+    <string name="number_base_tab_dec">Dec</string>
+    <string name="number_base_tab_hex">Hex</string>
+    <string name="number_base_tab_bin">Bin</string>
+    <string name="number_base_tab_oct">Oct</string>
+    <string name="number_base_width">Πλάτος σε bit</string>
+    <string name="number_base_width_any">Οποιοδήποτε</string>
+    <string name="number_base_width_bits">%1$d bit</string>
+    <string name="number_base_other_base">Άλλη βάση</string>
+    <string name="number_base_group_digits">Ομαδοποίηση ψηφίων</string>
+    <string name="number_base_prefix">Πρόθεμα</string>
+    <string name="number_base_decimal">Δεκαδικό</string>
+    <string name="number_base_unsigned">Χωρίς πρόσημο</string>
+    <string name="number_base_signed">Με πρόσημο</string>
+    <string name="number_base_hexadecimal">Δεκαεξαδικό</string>
+    <string name="number_base_binary">Δυαδικό</string>
+    <string name="number_base_octal">Οκταδικό</string>
+    <string name="number_base_base_n">Βάση %1$d</string>
+    <string name="number_base_bytes_big_endian">Byte, big-endian</string>
+    <string name="number_base_bytes_little_endian">Byte, little-endian</string>
+    <string name="number_base_error_decimal">Δεν είναι έγκυρος δεκαδικός αριθμός. Χρησιμοποιήστε τα ψηφία 0-9.</string>
+    <string name="number_base_error_hexadecimal">Δεν είναι έγκυρος δεκαεξαδικός αριθμός. Χρησιμοποιήστε τα ψηφία 0-9 και A-F.</string>
+    <string name="number_base_error_binary">Δεν είναι έγκυρος δυαδικός αριθμός. Χρησιμοποιήστε μόνο 0 και 1.</string>
+    <string name="number_base_error_octal">Δεν είναι έγκυρος οκταδικός αριθμός. Χρησιμοποιήστε τα ψηφία 0-7.</string>
+    <plurals name="number_base_error_too_wide">
+        <item quantity="one">Ο αριθμός δεν χωράει σε %1$d bit. Επιλέξτε μεγαλύτερο πλάτος ή «Οποιοδήποτε».</item>
+        <item quantity="other">Ο αριθμός δεν χωράει σε %1$d bit. Επιλέξτε μεγαλύτερο πλάτος ή «Οποιοδήποτε».</item>
+    </plurals>
+</resources>

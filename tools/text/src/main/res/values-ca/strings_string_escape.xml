@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="string_escape_title">Escapament de cadenes</string>
+    <string name="string_escape_description">Escapa cadenes per a codi, SQL, shell o CSV</string>
+    <string name="string_escape_keywords">escapar, desescapar, escape, cadena, string, json, java, kotlin, sql, shell, csv, regex, unicode, cometes</string>
+    <string name="string_escape_format">Format</string>
+    <string name="string_escape_format_sql">Cadena SQL</string>
+    <string name="string_escape_format_csv">Camp CSV</string>
+    <string name="string_escape_format_regex">Regex literal</string>
+    <string name="string_escape_escape">Escapa</string>
+    <string name="string_escape_unescape">Desescapa</string>
+    <string name="string_escape_escaped">Escapat</string>
+    <string name="string_escape_unescaped">Desescapat</string>
+    <string name="string_escape_error_unknown">No s\'ha pogut desescapar el text.</string>
+    <string name="string_escape_error_code_point">El punt de codi de la posició %1$d és superior a U+10FFFF. Usa com a màxim 6 dígits hex, fins a 10FFFF.</string>
+    <plurals name="string_escape_error_hex_digits">
+        <item quantity="one">Escapament no vàlid a la posició %1$d: s\'esperava %2$d dígit hex. Escriu una barra inversa literal com a %3$s.</item>
+        <item quantity="many">Escapament no vàlid a la posició %1$d: s\'esperaven %2$d de dígits hex. Escriu una barra inversa literal com a %3$s.</item>
+        <item quantity="other">Escapament no vàlid a la posició %1$d: s\'esperaven %2$d dígits hex. Escriu una barra inversa literal com a %3$s.</item>
+    </plurals>
+    <string name="string_escape_error_lone_backslash">Barra inversa solta a la posició %1$d. Escriu una barra inversa literal com a %2$s.</string>
+    <string name="string_escape_error_unknown_escape">Escapament desconegut %1$s a la posició %2$d. Escriu una barra inversa literal com a %3$s.</string>
+    <string name="string_escape_error_braces">Escapament %1$s no vàlid a la posició %2$d. Usa d\'1 a 6 dígits hex entre les claus {}.</string>
+    <string name="string_escape_error_single_quote">Cometa simple sense tancar a la posició %1$d. Afegeix la \' de tancament.</string>
+    <string name="string_escape_error_double_quote">Cometes dobles sense tancar. Afegeix les \" de tancament.</string>
+    <string name="string_escape_error_csv_end">El camp comença amb cometes però no acaba amb cometes. Afegeix les \" de tancament.</string>
+    <string name="string_escape_error_csv_unpaired">Cometes desaparellades dins del camp. Duplica totes les cometes que hi hagi dins d\'un camp entre cometes (\"\").</string>
+</resources>

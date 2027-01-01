@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="url_title">URL-kódoló / -dekódoló</string>
+    <string name="url_description">URL-ek százalékkódolása, dekódolása, elemzése</string>
+    <string name="url_keywords">url, encode, parse, query, utm, percent, link, kódolás, dekódolás, elemzés, lekérdezés, százalék</string>
+    <string name="url_mode_parse">Elemzés</string>
+    <string name="url_mode_component">Komponens</string>
+    <string name="url_mode_full">Teljes URL</string>
+    <string name="url_mode_form">Űrlap</string>
+    <string name="url_decode_repeatedly">Ismételt dekódolás</string>
+    <string name="url_warning_lone_percent">Néhány „%” jelet nem két hexadecimális számjegy követ; ezek változatlanul maradtak.</string>
+    <string name="url_warning_invalid_utf8">A százalékkódok nem érvényes UTF-8-at adnak; az érvénytelen bájtok helyén � látható.</string>
+    <string name="url_parse_input">Elemzendő URL</string>
+    <string name="url_part_scheme">Séma</string>
+    <string name="url_part_user_info">Felhasználói adatok</string>
+    <string name="url_part_host">Host</string>
+    <string name="url_part_port">Port</string>
+    <string name="url_part_path">Útvonal</string>
+    <string name="url_part_fragment">Fragmens</string>
+    <string name="url_query_parameters">Lekérdezési paraméterek</string>
+    <string name="url_without_tracking">Követési paraméterek nélkül</string>
+</resources>

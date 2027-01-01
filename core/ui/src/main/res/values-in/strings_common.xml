@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Kembali</string>
+    <string name="common_about_tool">Tentang alat ini</string>
+    <string name="common_favorite_add">Tambahkan ke favorit</string>
+    <string name="common_favorite_remove">Hapus dari favorit</string>
+    <string name="common_cancel">Batal</string>
+    <string name="common_close">Tutup</string>
+    <string name="common_done">Selesai</string>
+    <string name="common_ok">Oke</string>
+    <string name="common_clear">Bersihkan</string>
+    <string name="common_copy">Salin</string>
+    <string name="common_paste">Tempel</string>
+    <string name="common_save">Simpan</string>
+    <string name="common_share">Bagikan</string>
+    <string name="common_open_file">Buka file</string>
+    <string name="common_search">Cari</string>
+    <string name="common_input">Input</string>
+    <string name="common_output">Output</string>
+    <string name="common_encode">Enkode</string>
+    <string name="common_decode">Dekode</string>
+    <string name="common_copy_named">Salin “%1$s”</string>
+    <string name="common_clear_named">Bersihkan “%1$s”</string>
+    <string name="common_paste_named">Tempel ke “%1$s”</string>
+    <string name="common_output_empty">Hasilnya muncul di sini.</string>
+    <string name="common_long_text_note">Menampilkan %1$,d karakter pertama dari %2$,d. Salin atau simpan untuk mendapatkan semuanya.</string>
+    <string name="common_long_text_locked">%1$s, %2$s. Terlalu panjang untuk diedit di sini.</string>
+    <string name="common_long_text_beginning">%1$s, %2$s. Menampilkan bagian awal.</string>
+    <plurals name="common_characters">
+        <item quantity="other">%1$,d karakter</item>
+    </plurals>
+    <plurals name="common_lines">
+        <item quantity="other">%1$,d baris</item>
+    </plurals>
+    <string name="common_copied">Disalin</string>
+    <string name="common_saved">Disimpan</string>
+    <string name="common_clipboard_too_large">Terlalu besar untuk papan klip</string>
+    <string name="common_share_too_large">Terlalu besar untuk dibagikan sebagai teks. Simpan sebagai file.</string>
+    <string name="common_no_share_target">Tidak ada aplikasi yang dapat menerima teks yang dibagikan</string>
+    <string name="common_no_file_manager">Pengelola file tidak ditemukan</string>
+    <string name="common_file_open_failed">Tidak dapat membuka file</string>
+    <string name="common_file_save_failed">Tidak dapat menyimpan file</string>
+    <string name="common_file_too_large">File lebih besar dari %1$s</string>
+</resources>

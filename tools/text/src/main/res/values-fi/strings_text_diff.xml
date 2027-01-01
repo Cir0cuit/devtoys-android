@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_diff_title">Tekstivertailu</string>
+    <string name="text_diff_description">Vertaa kahta tekstiä rivi riviltä</string>
+    <string name="text_diff_keywords">diff, vertaa, erot, compare, patch, unified</string>
+    <string name="text_diff_old_text">Vanha teksti</string>
+    <string name="text_diff_new_text">Uusi teksti</string>
+    <string name="text_diff_differences">Erot</string>
+    <string name="text_diff_open_old">Avaa tiedosto vanhaksi tekstiksi</string>
+    <string name="text_diff_open_new">Avaa tiedosto uudeksi tekstiksi</string>
+    <string name="text_diff_swap">Vaihda vanha ja uusi teksti keskenään</string>
+    <string name="text_diff_copy_differences">Kopioi erot</string>
+    <string name="text_diff_share_patch">Jaa patch</string>
+    <string name="text_diff_save_patch">Tallenna patch</string>
+    <string name="text_diff_mode_words">Sanat</string>
+    <string name="text_diff_mode_chars">Merkit</string>
+    <string name="text_diff_mode_patch">Patch</string>
+    <string name="text_diff_trim_lines">Poista rivien reunatyhjät</string>
+    <string name="text_diff_ignore_spaces">Ohita välilyönnit</string>
+    <string name="text_diff_ignore_blank_lines">Ohita tyhjät rivit</string>
+    <string name="text_diff_summary">%1$s, %2$s</string>
+    <plurals name="text_diff_summary_lines">
+        <item quantity="one">+%1$d −%2$d riviä</item>
+        <item quantity="other">+%1$d −%2$d riviä</item>
+    </plurals>
+    <plurals name="text_diff_summary_changes">
+        <item quantity="one">%1$d muutos</item>
+        <item quantity="other">%1$d muutosta</item>
+    </plurals>
+    <string name="text_diff_computing">Lasketaan…</string>
+    <string name="text_diff_empty">Anna vertailtavat tekstit.</string>
+    <string name="text_diff_identical">Tekstit ovat samat.</string>
+    <string name="text_diff_only_line_endings">Kaikki rivit täsmäävät. Vain rivinloput eroavat.</string>
+    <string name="text_diff_none_with_options">Ei eroja nykyisillä ohitusvalinnoilla.</string>
+    <string name="text_diff_too_many_differences">Teksteissä on liian monta eroa vertailuun. Vertaa lyhyempiä osia.</string>
+    <string name="text_diff_too_large">Tekstit ovat liian suuria vertailtaviksi. Vertaa lyhyempiä osia.</string>
+    <string name="text_diff_binary_file">Tämä vaikuttaa binääritiedostolta. Avaa sen sijaan tekstitiedosto.</string>
+</resources>

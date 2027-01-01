@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ip_label_class">क्लास</string>
+    <string name="ip_label_type">एड्रेस का प्रकार</string>
+    <string name="ip_class_d">D (मल्टीकास्ट)</string>
+    <string name="ip_class_e">E (आरक्षित)</string>
+    <string name="ip_type_this_network">“यह” नेटवर्क</string>
+    <string name="ip_type_private">प्राइवेट (RFC 1918)</string>
+    <string name="ip_type_cgnat">शेयर्ड एड्रेस स्पेस, CGNAT (RFC 6598)</string>
+    <string name="ip_type_loopback">लूपबैक</string>
+    <string name="ip_type_link_local">लिंक-लोकल</string>
+    <string name="ip_type_ietf">IETF प्रोटोकॉल असाइनमेंट</string>
+    <string name="ip_type_documentation">डॉक्यूमेंटेशन</string>
+    <string name="ip_type_test_net_1">डॉक्यूमेंटेशन (TEST-NET-1)</string>
+    <string name="ip_type_test_net_2">डॉक्यूमेंटेशन (TEST-NET-2)</string>
+    <string name="ip_type_test_net_3">डॉक्यूमेंटेशन (TEST-NET-3)</string>
+    <string name="ip_type_6to4_relay">6to4 रिले एनीकास्ट, अब अप्रचलित (RFC 7526)</string>
+    <string name="ip_type_benchmarking">बेंचमार्किंग (RFC 2544)</string>
+    <string name="ip_type_multicast">मल्टीकास्ट</string>
+    <string name="ip_type_limited_broadcast">लिमिटेड ब्रॉडकास्ट</string>
+    <string name="ip_type_reserved">आरक्षित</string>
+    <string name="ip_type_unspecified">अनिर्दिष्ट</string>
+    <string name="ip_type_ipv4_mapped">IPv4-मैप्ड</string>
+    <string name="ip_type_nat64_local">लोकल इस्तेमाल वाला NAT64 (RFC 8215)</string>
+    <string name="ip_type_discard">सिर्फ़ डिस्कार्ड (RFC 6666)</string>
+    <string name="ip_type_ula">यूनीक लोकल (ULA)</string>
+    <string name="ip_type_global_unicast">ग्लोबल यूनिकास्ट</string>
+    <string name="ip_type_public">पब्लिक</string>
+</resources>

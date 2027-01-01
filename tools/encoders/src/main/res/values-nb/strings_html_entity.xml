@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="html_entity_title">HTML-entitetskoder</string>
+    <string name="html_entity_description">Kod HTML-entiteter, finn og kopier symboler</string>
+    <string name="html_entity_keywords">html, entitet, entity, kode, dekode, escape, unescape, symbol, spesialtegn, pil, valuta, kopiere, unicode, emoji</string>
+    <string name="html_entity_mode_symbols">Symboler</string>
+    <string name="html_entity_search">Søk etter navn eller symbol</string>
+    <string name="html_entity_no_match">Ingen entitet samsvarer med «%1$s».</string>
+    <string name="html_entity_copy_symbol">Symbol</string>
+    <string name="html_entity_copy_code">Kode</string>
+    <string name="html_entity_category_letter">HTML-entiteter: %1$s</string>
+    <plurals name="html_entity_count">
+        <item quantity="one">%1$d entitet</item>
+        <item quantity="other">%1$d entiteter</item>
+    </plurals>
+    <string name="html_entity_emoji_smileys">Emoji: smilefjes og følelser</string>
+    <string name="html_entity_emoji_people">Emoji: mennesker og kropp</string>
+    <string name="html_entity_emoji_animals">Emoji: dyr og natur</string>
+    <string name="html_entity_emoji_food">Emoji: mat og drikke</string>
+    <string name="html_entity_emoji_travel">Emoji: reiser og steder</string>
+    <string name="html_entity_emoji_activities">Emoji: aktiviteter</string>
+    <string name="html_entity_emoji_objects">Emoji: gjenstander</string>
+    <string name="html_entity_emoji_symbols">Emoji: symboler</string>
+    <string name="html_entity_emoji_flags">Emoji: flagg</string>
+</resources>

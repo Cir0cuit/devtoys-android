@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="image_base64_title">इमेज ↔ Base64</string>
+    <string name="image_base64_description">इमेज को Base64 में और वापस बदलें</string>
+    <string name="image_base64_keywords">image, base64, encode, decode, picture, चित्र, तस्वीर, फ़ोटो</string>
+    <string name="image_base64_mode_encode">Base64 में</string>
+    <string name="image_base64_mode_decode">इमेज में</string>
+    <string name="image_base64_pick_image">इमेज चुनें</string>
+    <string name="image_base64_take_photo">फ़ोटो लें</string>
+    <string name="image_base64_no_camera">कोई कैमरा ऐप उपलब्ध नहीं है</string>
+    <string name="image_base64_add_prefix">डेटा URI प्रीफ़िक्स जोड़ें</string>
+    <string name="image_base64_selected_image">चुनी गई इमेज</string>
+    <string name="image_base64_save_txt">.txt के रूप में सेव करें</string>
+    <string name="image_base64_copy_all">सभी कॉपी करें</string>
+    <string name="image_base64_copy_all_unavailable">सभी कॉपी करें, उपलब्ध नहीं: क्लिपबोर्ड के लिए बहुत लंबा है</string>
+    <string name="image_base64_clipboard_too_long">Android के क्लिपबोर्ड के लिए बहुत लंबा है। इसे टेक्स्ट फ़ाइल के रूप में सेव करें।</string>
+    <string name="image_base64_shortened">%2$,d में से पहले %1$d कैरेक्टर दिखाए जा रहे हैं।</string>
+    <string name="image_base64_warning_not_image">इस फ़ाइल को इमेज के रूप में नहीं पढ़ा जा सका, इसलिए आउटपुट में इसके रॉ बाइट एन्कोड किए गए हैं।</string>
+    <string name="image_base64_error_too_large">यह इमेज लोड करने के लिए बहुत बड़ी है। कोई छोटी इमेज आज़माएं।</string>
+    <string name="image_base64_error_open">इमेज लोड नहीं की जा सकी: फ़ाइल नहीं खुली। कोई दूसरी फ़ाइल आज़माएं।</string>
+    <string name="image_base64_error_load_reason">इमेज लोड नहीं की जा सकी: %1$s। कोई दूसरी फ़ाइल आज़माएं।</string>
+    <string name="image_base64_error_load">इमेज लोड नहीं की जा सकी। कोई दूसरी फ़ाइल आज़माएं।</string>
+    <string name="image_base64_load_txt">.txt लोड करें</string>
+    <string name="image_base64_save_png">PNG सेव करें</string>
+    <string name="image_base64_decode_input">Base64 या डेटा URI</string>
+    <string name="image_base64_preview">प्रीव्यू · %1$d × %2$d</string>
+    <string name="image_base64_decoded_image">डिकोड की गई इमेज</string>
+    <string name="image_base64_share_chooser">इमेज शेयर करें</string>
+    <string name="image_base64_error_share">इमेज शेयर नहीं की जा सकी</string>
+    <string name="image_base64_error_not_image">इस Base64 में ऐसी इमेज नहीं है जिसे यह डिवाइस पढ़ सके। देखें कि यह पूरा है या नहीं।</string>
+    <string name="image_base64_error_invalid">इस Base64 को डिकोड नहीं किया जा सका। देखें कि यह पूरा है या नहीं।</string>
+    <string name="image_base64_error_too_large_device">यह इमेज इस डिवाइस के लिए बहुत बड़ी है। कोई छोटी इमेज आज़माएं।</string>
+    <string name="image_base64_error_clipboard_empty">क्लिपबोर्ड में कोई टेक्स्ट नहीं है। पहले Base64 कॉपी करें।</string>
+    <string name="image_base64_error_clipboard">क्लिपबोर्ड नहीं पढ़ा जा सका। इसके बजाय .txt फ़ाइल लोड करके देखें।</string>
+    <string name="image_base64_error_text_file_reason">टेक्स्ट फ़ाइल नहीं पढ़ी जा सकी: %1$s</string>
+    <string name="image_base64_error_text_file">टेक्स्ट फ़ाइल नहीं पढ़ी जा सकी।</string>
+</resources>

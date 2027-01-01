@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_replace_title">Bul ve değiştir</string>
+    <string name="find_replace_description">Metni veya regex eşleşmelerini değiştirin</string>
+    <string name="find_replace_keywords">ara, arama, find, replace, düzenli ifade, substitute, sed</string>
+    <string name="find_replace_find">Bul</string>
+    <string name="find_replace_with">Yeni metin</string>
+    <string name="find_replace_with_syntax">Yeni metin (%1$s)</string>
+    <string name="find_replace_whole_word">Tam kelime</string>
+    <string name="find_replace_multiline">^$ her satırda</string>
+    <string name="find_replace_dot_all">. satır sonu dahil</string>
+    <string name="find_replace_result">Sonuç</string>
+    <plurals name="find_replace_count">
+        <item quantity="one">%1$d eşleşme değiştirildi</item>
+        <item quantity="other">%1$d eşleşme değiştirildi</item>
+    </plurals>
+    <string name="find_replace_share_result">Sonucu paylaş</string>
+    <string name="find_replace_copy_result">Sonucu kopyala</string>
+    <string name="find_replace_error_pattern">Geçersiz desen: %1$s. Özel karakterleri \\ ile escape edin veya “Regex” seçeneğini kapatın.</string>
+    <string name="find_replace_error_pattern_at">Geçersiz desen: %1$s (%2$d. konum civarında). Özel karakterleri \\ ile escape edin veya “Regex” seçeneğini kapatın.</string>
+    <string name="find_replace_error_replacement">Yeni metin geçersiz: %1$s. $ karakterinin kendisi için %2$s, \\ karakterinin kendisi için %3$s yazın.</string>
+    <string name="find_replace_error_group">Yeni metin geçersiz: %1$s. Desende bulunan bir grup numarası kullanın.</string>
+</resources>

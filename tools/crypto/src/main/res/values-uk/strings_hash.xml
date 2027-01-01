@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hash_title">Хеш / контрольна сума</string>
+    <string name="hash_description">Хешування тексту або файлів: MD5, SHA і CRC</string>
+    <string name="hash_keywords">hash, геш, md5, sha, checksum, файл, crc32, sha256sum, перевірка, перевірити, цілісність</string>
+    <string name="hash_mode_text">Текст</string>
+    <string name="hash_mode_files">Файли</string>
+    <string name="hash_text_label">Текст</string>
+    <string name="hash_input_encoding">Дані</string>
+    <string name="hash_output_format">Результат</string>
+    <string name="hash_choose_files">Вибрати файли</string>
+    <plurals name="hash_file_count">
+        <item quantity="one">%1$d файл</item>
+        <item quantity="few">%1$d файли</item>
+        <item quantity="many">%1$d файлів</item>
+        <item quantity="other">%1$d файлу</item>
+    </plurals>
+    <string name="hash_files_read_failed">Не вдалося прочитати файли. Виберіть їх знову.</string>
+    <string name="hash_compare_label">Порівняти з контрольною сумою (необов\'язково)</string>
+    <string name="hash_compare_paste">Вставити контрольну суму</string>
+    <string name="hash_compare_match">Збігається: %1$s</string>
+    <string name="hash_compare_no_match">Не збігається. Перевірте, чи контрольна сума повна й чи вибрано її алгоритм.</string>
+    <string name="hash_verify_open">Перевірити за файлом контрольних сум</string>
+    <string name="hash_verify_against">Перевірка за файлом %1$s</string>
+    <string name="hash_verify_stop">Зупинити перевірку</string>
+    <string name="hash_verify_no_lines">У файлі %1$s не знайдено рядків із контрольними сумами. Використовуйте формат sha256sum або BSD.</string>
+    <string name="hash_status_ok">OK</string>
+    <string name="hash_status_failed">Не збігається</string>
+    <string name="hash_status_pending">Перевірка</string>
+    <string name="hash_status_missing">Немає</string>
+    <plurals name="hash_verify_rest_pending">
+        <item quantity="one">Перевіряється %1$,d файл зі списку</item>
+        <item quantity="few">Перевіряються %1$,d файли зі списку</item>
+        <item quantity="many">Перевіряється %1$,d файлів зі списку</item>
+        <item quantity="other">Перевіряється %1$,d файлу зі списку</item>
+    </plurals>
+    <plurals name="hash_verify_rest_missing">
+        <item quantity="one">Не вибрано %1$,d файл зі списку</item>
+        <item quantity="few">Не вибрано %1$,d файли зі списку</item>
+        <item quantity="many">Не вибрано %1$,d файлів зі списку</item>
+        <item quantity="other">Не вибрано %1$,d файлу зі списку</item>
+    </plurals>
+    <string name="hash_copy_all">Копіювати все</string>
+</resources>

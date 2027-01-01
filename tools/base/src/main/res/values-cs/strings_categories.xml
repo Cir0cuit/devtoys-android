@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_converters">Převodníky</string>
+    <string name="category_encoders_decoders">Kodéry a dekodéry</string>
+    <string name="category_formatters">Formátovače</string>
+    <string name="category_generators">Generátory</string>
+    <string name="category_cryptography">Kryptografie</string>
+    <string name="category_text">Text</string>
+    <string name="category_network_system">Síť a systém</string>
+    <string name="category_graphics">Grafika</string>
+</resources>

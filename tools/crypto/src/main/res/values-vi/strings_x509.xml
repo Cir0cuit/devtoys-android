@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="x509_title">Đọc chứng chỉ X.509</string>
+    <string name="x509_description">Xem chứng chỉ PEM, DER và PKCS#7</string>
+    <string name="x509_keywords">x509, certificate, pem, der, crt, cer, p7b, ssl, tls, pin, decode, giải mã chứng chỉ, chứng thư số</string>
+    <string name="x509_input">Chứng chỉ PEM hoặc Base64</string>
+    <string name="x509_empty">Dán chứng chỉ hoặc mở tệp .pem, .crt, .cer hay .p7b để xem các trường.</string>
+    <string name="x509_error_input">Không thể đọc chứng chỉ. Dán toàn bộ khối PEM hoặc phần thân Base64 của khối.</string>
+    <string name="x509_error_file">Không thể đọc chứng chỉ từ tệp này. Chọn tệp .pem, .crt, .cer hoặc .p7b.</string>
+    <plurals name="x509_unreadable">
+        <item quantity="other">Có %1$d khối chứng chỉ không đọc được nên không hiển thị.</item>
+    </plurals>
+    <string name="x509_certificate">Chứng chỉ</string>
+    <string name="x509_certificate_of">Chứng chỉ %1$d/%2$d</string>
+    <string name="x509_copy_fields">Sao chép mọi trường</string>
+    <string name="x509_share_fields">Chia sẻ các trường</string>
+    <string name="x509_more_actions">Thao tác khác</string>
+    <string name="x509_copy_base64">Sao chép phần thân Base64</string>
+    <string name="x509_save_pem">Lưu thành PEM</string>
+    <string name="x509_save_der">Lưu thành DER (.crt)</string>
+    <string name="x509_show_more">Hiện thêm (còn %1$d)</string>
+    <string name="x509_field_subject">Chủ thể</string>
+    <string name="x509_field_san">Tên thay thế của chủ thể (SAN)</string>
+    <string name="x509_field_issuer">Bên phát hành</string>
+    <string name="x509_field_status">Trạng thái</string>
+    <string name="x509_field_valid_from">Hiệu lực từ</string>
+    <string name="x509_field_valid_to">Hiệu lực đến</string>
+    <string name="x509_field_public_key">Khóa công khai</string>
+    <string name="x509_field_key_usage">Mục đích dùng khóa</string>
+    <string name="x509_field_extended_key_usage">Mục đích dùng khóa mở rộng</string>
+    <string name="x509_field_basic_constraints">Ràng buộc cơ bản</string>
+    <string name="x509_field_serial">Số sê-ri</string>
+    <string name="x509_field_signature_algorithm">Thuật toán chữ ký</string>
+    <string name="x509_field_version">Phiên bản</string>
+    <string name="x509_field_sha256">Fingerprint SHA-256</string>
+    <string name="x509_field_sha1">Fingerprint SHA-1</string>
+    <string name="x509_field_pin">Pin khóa công khai (SHA-256)</string>
+    <string name="x509_field_subject_key_id">Mã định danh khóa của chủ thể</string>
+    <string name="x509_field_authority_key_id">Mã định danh khóa của CA</string>
+    <string name="x509_copied_field">%1$s: %2$s</string>
+    <string name="x509_status_expired">Đã hết hạn</string>
+    <string name="x509_status_not_yet">Chưa có hiệu lực</string>
+    <plurals name="x509_status_valid">
+        <item quantity="other">Còn hiệu lực, hết hạn sau %1$d ngày</item>
+    </plurals>
+    <plurals name="x509_key_bits">
+        <item quantity="other">%1$s %2$d bit</item>
+    </plurals>
+    <string name="x509_san_binary">(nhị phân)</string>
+    <string name="x509_not_ca">Không phải CA</string>
+    <string name="x509_ca_unlimited">CA, không giới hạn độ dài đường dẫn</string>
+    <string name="x509_ca_path_length">CA, độ dài đường dẫn %1$d</string>
+</resources>

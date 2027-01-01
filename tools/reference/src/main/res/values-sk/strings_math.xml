@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="math_title">Kalkulačka výrazov</string>
+    <string name="math_description">Výpočet výrazov s hex, bin a bitovými operáciami</string>
+    <string name="math_keywords">math, matematika, calculator, výraz, výpočet, programátorská kalkulačka, hex, binárny, bitový, bitwise, vyhodnotiť</string>
+    <string name="math_expression">Výraz</string>
+    <string name="math_help">Operátory: %1$s (mocnina), %2$s. Funkcie: %3$s.</string>
+    <string name="math_decimal">Desiatkovo</string>
+    <string name="math_hex">Hex</string>
+    <string name="math_binary">Binárne</string>
+    <string name="math_octal">Osmičkovo</string>
+    <string name="math_hex_64">Hex (64 bitov)</string>
+    <string name="math_binary_64">Binárne (64 bitov)</string>
+    <string name="math_octal_64">Osmičkovo (64 bitov)</string>
+    <string name="math_error_too_long">Výraz je príliš dlhý. Limit počtu znakov: %1$d.</string>
+    <string name="math_error_too_large">Tento výraz je na výpočet príliš veľký. Použite menšie čísla.</string>
+    <string name="math_error_no_certain_digit">Po zaokrúhlení nezostala vo výsledku žiadna istá číslica. Použite menšie alebo celé čísla.</string>
+    <string name="math_error_number_range">Niektoré číslo je príliš veľké alebo príliš malé. Limit je %1$s.</string>
+    <string name="math_error_divisor_near_zero">Deliteľa po zaokrúhlení nemožno odlíšiť od nuly. Zmeňte ho na väčšiu hodnotu.</string>
+    <string name="math_error_division_by_zero">Delenie nulou. Zmeňte deliteľa na nenulovú hodnotu.</string>
+    <string name="math_error_ends_early">Výraz sa končí predčasne. Doplňte chýbajúce číslo alebo pravú zátvorku.</string>
+    <string name="math_error_unexpected">Neočakávaný znak „%1$s“ na pozícii %2$d. Skontrolujte, či nechýba operátor alebo zátvorka.</string>
+    <string name="math_error_unclosed">Zátvorka „(“ nie je uzavretá. Doplňte chýbajúcu „)“.</string>
+    <string name="math_error_unclosed_call">Volanie %1$s( nie je uzavreté. Doplňte chýbajúcu „)“.</string>
+    <string name="math_error_unknown_name">Neznámy názov „%1$s“. Použite pi, e alebo funkciu, napr. sqrt(2).</string>
+    <string name="math_error_unknown_function">Neznáma funkcia „%1$s“. Skúste sqrt, ln, log, log2, sin, abs, round, min alebo max.</string>
+    <string name="math_error_invalid_radix">„%1$s“ nie je platné číslo v sústave so základom %2$d.</string>
+    <string name="math_error_invalid_number">„%1$s“ nie je platné číslo.</string>
+    <string name="math_error_undefined">%1$s(%2$s) nie je definované. Skontrolujte rozsah argumentu.</string>
+    <string name="math_error_power">%1$s ^ %2$s nie je definované alebo je príliš veľké.</string>
+    <plurals name="math_error_arguments">
+        <item quantity="one">Funkcia %1$s očakáva %2$d argument, zadané: %3$d.</item>
+        <item quantity="few">Funkcia %1$s očakáva %2$d argumenty, zadané: %3$d.</item>
+        <item quantity="many">Funkcia %1$s očakáva %2$d argumentu, zadané: %3$d.</item>
+        <item quantity="other">Funkcia %1$s očakáva %2$d argumentov, zadané: %3$d.</item>
+    </plurals>
+    <string name="math_operation_shift">posun</string>
+    <string name="math_error_shift_amount">Posun o viac ako 4096 nie je podporovaný.</string>
+    <string name="math_error_operand_size">Operácia „%1$s“ podporuje čísla s dĺžkou približne do 4000 bitov. Použite menšie operandy.</string>
+    <string name="math_error_not_whole">Operácia „%1$s“ vyžaduje celé čísla, ale dostala %2$s. Použite round().</string>
+    <string name="math_error_needs_more_digits">Operácia „%1$s“ vyžaduje viac číslic, než je tu istých. Použite menšie alebo celé čísla.</string>
+    <plurals name="math_error_uncertain_digits">
+        <item quantity="one">Operácia „%1$s“ vyžaduje všetky číslice, ale v čísle %3$s je istá iba %2$d číslica. Použite menšie alebo celé čísla.</item>
+        <item quantity="few">Operácia „%1$s“ vyžaduje všetky číslice, ale v čísle %3$s sú isté iba %2$d číslice. Použite menšie alebo celé čísla.</item>
+        <item quantity="many">Operácia „%1$s“ vyžaduje všetky číslice, ale v čísle %3$s je istých iba %2$d číslice. Použite menšie alebo celé čísla.</item>
+        <item quantity="other">Operácia „%1$s“ vyžaduje všetky číslice, ale v čísle %3$s je istých iba %2$d číslic. Použite menšie alebo celé čísla.</item>
+    </plurals>
+</resources>

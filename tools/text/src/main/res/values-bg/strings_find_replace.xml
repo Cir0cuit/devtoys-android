@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_replace_title">Търсене и замяна</string>
+    <string name="find_replace_description">Замяна на текст или regex съвпадения</string>
+    <string name="find_replace_keywords">find, replace, search, regex, substitute, sed, намиране, заместване, регулярен израз</string>
+    <string name="find_replace_find">Търсене</string>
+    <string name="find_replace_with">Замяна с</string>
+    <string name="find_replace_with_syntax">Замяна с (%1$s)</string>
+    <string name="find_replace_whole_word">Цяла дума</string>
+    <string name="find_replace_multiline">^$ за всеки ред</string>
+    <string name="find_replace_dot_all">. включва нов ред</string>
+    <string name="find_replace_result">Резултат</string>
+    <plurals name="find_replace_count">
+        <item quantity="one">%1$d заменено съвпадение</item>
+        <item quantity="other">%1$d заменени съвпадения</item>
+    </plurals>
+    <string name="find_replace_share_result">Споделяне на резултата</string>
+    <string name="find_replace_copy_result">Копиране на резултата</string>
+    <string name="find_replace_error_pattern">Невалиден шаблон: %1$s. Екранирайте специалните знаци с \\ или изключете „Regex“.</string>
+    <string name="find_replace_error_pattern_at">Невалиден шаблон: %1$s близо до позиция %2$d. Екранирайте специалните знаци с \\ или изключете „Regex“.</string>
+    <string name="find_replace_error_replacement">Невалидна замяна: %1$s. За самия знак $ въведете %2$s, а за самия знак \\ – %3$s.</string>
+    <string name="find_replace_error_group">Невалидна замяна: %1$s. Използвайте номер на група, която съществува в шаблона.</string>
+</resources>

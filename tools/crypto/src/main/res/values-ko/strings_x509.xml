@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="x509_title">X.509 인증서 디코더</string>
+    <string name="x509_description">PEM, DER, PKCS#7 인증서 검사</string>
+    <string name="x509_keywords">x509, certificate, pem, der, crt, cer, p7b, ssl, tls, pin, 인증서, 발급자, 만료일, 지문</string>
+    <string name="x509_input">PEM 또는 Base64 인증서</string>
+    <string name="x509_empty">인증서를 붙여넣거나 .pem, .crt, .cer 또는 .p7b 파일을 열면 필드가 표시됩니다.</string>
+    <string name="x509_error_input">인증서를 읽을 수 없습니다. PEM 블록 전체 또는 Base64 본문을 붙여넣으세요.</string>
+    <string name="x509_error_file">이 파일에서 인증서를 읽을 수 없습니다. .pem, .crt, .cer 또는 .p7b 파일을 선택하세요.</string>
+    <plurals name="x509_unreadable">
+        <item quantity="other">인증서 블록 %1$d개를 읽을 수 없어 표시하지 않습니다.</item>
+    </plurals>
+    <string name="x509_certificate">인증서</string>
+    <string name="x509_certificate_of">인증서 %1$d/%2$d</string>
+    <string name="x509_copy_fields">모든 필드 복사</string>
+    <string name="x509_share_fields">필드 공유</string>
+    <string name="x509_more_actions">추가 작업</string>
+    <string name="x509_copy_base64">Base64 본문 복사</string>
+    <string name="x509_save_pem">PEM으로 저장</string>
+    <string name="x509_save_der">DER로 저장(.crt)</string>
+    <string name="x509_show_more">더보기(%1$d개 남음)</string>
+    <string name="x509_field_subject">주체</string>
+    <string name="x509_field_san">주체 대체 이름</string>
+    <string name="x509_field_issuer">발급자</string>
+    <string name="x509_field_status">상태</string>
+    <string name="x509_field_valid_from">유효 기간 시작</string>
+    <string name="x509_field_valid_to">유효 기간 끝</string>
+    <string name="x509_field_public_key">공개 키</string>
+    <string name="x509_field_key_usage">키 용도</string>
+    <string name="x509_field_extended_key_usage">확장 키 용도</string>
+    <string name="x509_field_basic_constraints">기본 제약 조건</string>
+    <string name="x509_field_serial">일련번호</string>
+    <string name="x509_field_signature_algorithm">서명 알고리즘</string>
+    <string name="x509_field_version">버전</string>
+    <string name="x509_field_sha256">SHA-256 지문</string>
+    <string name="x509_field_sha1">SHA-1 지문</string>
+    <string name="x509_field_pin">공개 키 핀(SHA-256)</string>
+    <string name="x509_field_subject_key_id">주체 키 식별자</string>
+    <string name="x509_field_authority_key_id">기관 키 식별자</string>
+    <string name="x509_copied_field">%1$s: %2$s</string>
+    <string name="x509_status_expired">만료됨</string>
+    <string name="x509_status_not_yet">아직 유효하지 않음</string>
+    <plurals name="x509_status_valid">
+        <item quantity="other">유효, %1$d일 후 만료</item>
+    </plurals>
+    <plurals name="x509_key_bits">
+        <item quantity="other">%1$s %2$d비트</item>
+    </plurals>
+    <string name="x509_san_binary">(바이너리)</string>
+    <string name="x509_not_ca">CA 아님</string>
+    <string name="x509_ca_unlimited">CA, 경로 길이 제한 없음</string>
+    <string name="x509_ca_path_length">CA, 경로 길이 %1$d</string>
+</resources>

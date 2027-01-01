@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="string_escape_title">Escape de cadenas</string>
+    <string name="string_escape_description">Escapa cadenas para código, SQL, shell o CSV</string>
+    <string name="string_escape_keywords">escapar, desescapar, unescape, string, json, java, kotlin, sql, shell, csv, regex, unicode, comillas</string>
+    <string name="string_escape_format">Formato</string>
+    <string name="string_escape_format_sql">Cadena SQL</string>
+    <string name="string_escape_format_csv">Campo CSV</string>
+    <string name="string_escape_format_regex">Regex literal</string>
+    <string name="string_escape_escape">Escapar</string>
+    <string name="string_escape_unescape">Desescapar</string>
+    <string name="string_escape_escaped">Escapado</string>
+    <string name="string_escape_unescaped">Desescapado</string>
+    <string name="string_escape_error_unknown">No se pudo desescapar el texto.</string>
+    <string name="string_escape_error_code_point">El punto de código de la posición %1$d supera U+10FFFF. Usa como máximo 6 dígitos hexadecimales, hasta 10FFFF.</string>
+    <plurals name="string_escape_error_hex_digits">
+        <item quantity="one">Secuencia de escape no válida en la posición %1$d: se esperaba %2$d dígito hexadecimal. Escribe una barra invertida literal como %3$s.</item>
+        <item quantity="many">Secuencia de escape no válida en la posición %1$d: se esperaban %2$d de dígitos hexadecimales. Escribe una barra invertida literal como %3$s.</item>
+        <item quantity="other">Secuencia de escape no válida en la posición %1$d: se esperaban %2$d dígitos hexadecimales. Escribe una barra invertida literal como %3$s.</item>
+    </plurals>
+    <string name="string_escape_error_lone_backslash">Barra invertida suelta en la posición %1$d. Escribe una barra invertida literal como %2$s.</string>
+    <string name="string_escape_error_unknown_escape">Secuencia de escape desconocida %1$s en la posición %2$d. Escribe una barra invertida literal como %3$s.</string>
+    <string name="string_escape_error_braces">Secuencia de escape %1$s no válida en la posición %2$d. Usa de 1 a 6 dígitos hexadecimales entre las llaves.</string>
+    <string name="string_escape_error_single_quote">Comilla simple sin cerrar en la posición %1$d. Añade la \' de cierre.</string>
+    <string name="string_escape_error_double_quote">Comilla doble sin cerrar. Añade la \" de cierre.</string>
+    <string name="string_escape_error_csv_end">El campo empieza con una comilla, pero no termina con otra. Añade la \" de cierre.</string>
+    <string name="string_escape_error_csv_unpaired">Comilla sin pareja dentro del campo. Duplica cada comilla dentro de un campo entrecomillado (\"\").</string>
+</resources>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idinspect_hint">可辨識 UUID、ULID、KSUID、ObjectId 和 Snowflake ID。</string>
+    <string name="idinspect_error_empty">請貼上要檢視的 ID。</string>
+    <string name="idinspect_error_unknown">無法辨識此 ID。</string>
+    <string name="idinspect_error_unrecognized">無法辨識此 ID。請貼上 UUID（32 位十六進位數字或 Base64）、ULID（26 個字元）、KSUID（27 個字元）、ObjectId（24 位十六進位數字）或 Snowflake（15–19 位數字）。</string>
+    <string name="idinspect_error_snowflake_too_large">%1$s 太大，超出 64 位元 Snowflake ID 的範圍。</string>
+    <string name="idinspect_type">類型</string>
+    <string name="idinspect_time_utc">時間 (UTC)</string>
+    <string name="idinspect_time_local">當地時間</string>
+    <string name="idinspect_unix_ms">Unix 毫秒</string>
+    <string name="idinspect_version">版本</string>
+    <string name="idinspect_version_none">不適用</string>
+    <string name="idinspect_variant">變體</string>
+    <string name="idinspect_variant_ncs">NCS（舊式）</string>
+    <string name="idinspect_variant_microsoft">Microsoft（舊式）</string>
+    <string name="idinspect_variant_reserved">保留</string>
+    <string name="idinspect_clock_sequence">時鐘序列</string>
+    <string name="idinspect_node">節點</string>
+    <string name="idinspect_canonical">標準格式</string>
+    <string name="idinspect_braced_uppercase">大括號、大寫</string>
+    <string name="idinspect_as_ulid">ULID 格式</string>
+    <string name="idinspect_as_uuid">UUID 格式</string>
+    <string name="idinspect_random_process">隨機值 / 處理程序</string>
+    <string name="idinspect_counter">計數器</string>
+    <string name="idinspect_randomness">隨機部分</string>
+    <string name="idinspect_payload">Payload</string>
+    <string name="idinspect_time_discord">Discord 時間 (UTC)</string>
+    <string name="idinspect_time_twitter">Twitter / X 時間 (UTC)</string>
+    <string name="idinspect_machine">機器 ID</string>
+    <string name="idinspect_machine_value">%1$d（高 5 位元：%2$d，低 5 位元：%3$d）</string>
+    <string name="idinspect_sequence">序號</string>
+</resources>

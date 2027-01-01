@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unicode_inspector_title">Инспектор Unicode</string>
+    <string name="unicode_inspector_description">Анализ кодовых точек и поиск скрытых символов</string>
+    <string name="unicode_inspector_keywords">юникод, ascii, таблица, code point, невидимые символы, нулевая ширина, zero width, bidi, гомоглиф, нормализация, nfc, utf-8, символ</string>
+    <string name="unicode_inspector_tab_inspect">Анализ</string>
+    <string name="unicode_inspector_tab_normalize">Нормализовать</string>
+    <string name="unicode_inspector_tab_ascii">Таблица ASCII</string>
+    <plurals name="unicode_inspector_code_points">
+        <item quantity="one">%1$d кодовая точка</item>
+        <item quantity="few">%1$d кодовые точки</item>
+        <item quantity="many">%1$d кодовых точек</item>
+        <item quantity="other">%1$d кодовой точки</item>
+    </plurals>
+    <plurals name="unicode_inspector_suspicious">
+        <item quantity="one">%1$d невидимый или меняющий направление текста символ, выделен ниже.</item>
+        <item quantity="few">%1$d невидимых или меняющих направление текста символа, выделены ниже.</item>
+        <item quantity="many">%1$d невидимых или меняющих направление текста символов, выделены ниже.</item>
+        <item quantity="other">%1$d невидимого или меняющего направление текста символа, выделены ниже.</item>
+    </plurals>
+    <string name="unicode_inspector_remove">Удалить</string>
+    <string name="unicode_inspector_scripts">Письменности: %1$s</string>
+    <string name="unicode_inspector_mixed_scripts">Разные письменности в одном слове: %1$s. Похожие на вид буквы могут быть разными.</string>
+    <string name="unicode_inspector_unassigned">Не назначена</string>
+    <string name="unicode_inspector_unknown_category">Неизвестная категория</string>
+    <string name="unicode_inspector_no_block">Нет блока</string>
+    <plurals name="unicode_inspector_form_same">
+        <item quantity="one">%1$s, %2$d кодовая точка, совпадает с вводом</item>
+        <item quantity="few">%1$s, %2$d кодовые точки, совпадает с вводом</item>
+        <item quantity="many">%1$s, %2$d кодовых точек, совпадает с вводом</item>
+        <item quantity="other">%1$s, %2$d кодовой точки, совпадает с вводом</item>
+    </plurals>
+    <plurals name="unicode_inspector_form_differs">
+        <item quantity="one">%1$s, %2$d кодовая точка, отличается от ввода</item>
+        <item quantity="few">%1$s, %2$d кодовые точки, отличается от ввода</item>
+        <item quantity="many">%1$s, %2$d кодовых точек, отличается от ввода</item>
+        <item quantity="other">%1$s, %2$d кодовой точки, отличается от ввода</item>
+    </plurals>
+    <string name="unicode_inspector_ascii_dec">Dec</string>
+    <string name="unicode_inspector_ascii_hex">Hex</string>
+    <string name="unicode_inspector_ascii_oct">Oct</string>
+    <string name="unicode_inspector_ascii_binary">Bin</string>
+    <string name="unicode_inspector_ascii_char">Символ</string>
+</resources>

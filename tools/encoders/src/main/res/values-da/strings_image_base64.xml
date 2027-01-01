@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="image_base64_title">Billede ↔ Base64</string>
+    <string name="image_base64_description">Konvertér billeder til Base64 og tilbage</string>
+    <string name="image_base64_keywords">image, base64, encode, decode, picture, billede, foto, indkode, afkode, data uri</string>
+    <string name="image_base64_mode_encode">Til Base64</string>
+    <string name="image_base64_mode_decode">Til billede</string>
+    <string name="image_base64_pick_image">Vælg billede</string>
+    <string name="image_base64_take_photo">Tag billede</string>
+    <string name="image_base64_no_camera">Der er ingen kameraapp</string>
+    <string name="image_base64_add_prefix">Tilføj data-URI-præfiks</string>
+    <string name="image_base64_selected_image">Valgt billede</string>
+    <string name="image_base64_save_txt">Gem som .txt</string>
+    <string name="image_base64_copy_all">Kopiér alt</string>
+    <string name="image_base64_copy_all_unavailable">Kopiér alt, ikke tilgængelig: for langt til udklipsholderen</string>
+    <string name="image_base64_clipboard_too_long">For langt til Androids udklipsholder. Gem det som en tekstfil.</string>
+    <string name="image_base64_shortened">Viser de første %1$d af %2$,d tegn.</string>
+    <string name="image_base64_warning_not_image">Filen kunne ikke læses som et billede, så outputtet indeholder dens rå bytes i indkodet form.</string>
+    <string name="image_base64_error_too_large">Billedet er for stort til at indlæse. Prøv et mindre.</string>
+    <string name="image_base64_error_open">Billedet kunne ikke indlæses: Filen kunne ikke åbnes. Prøv en anden fil.</string>
+    <string name="image_base64_error_load_reason">Billedet kunne ikke indlæses: %1$s. Prøv en anden fil.</string>
+    <string name="image_base64_error_load">Billedet kunne ikke indlæses. Prøv en anden fil.</string>
+    <string name="image_base64_load_txt">Indlæs .txt</string>
+    <string name="image_base64_save_png">Gem PNG</string>
+    <string name="image_base64_decode_input">Base64 eller data-URI</string>
+    <string name="image_base64_preview">Forhåndsvisning · %1$d × %2$d</string>
+    <string name="image_base64_decoded_image">Afkodet billede</string>
+    <string name="image_base64_share_chooser">Del billede</string>
+    <string name="image_base64_error_share">Billedet kunne ikke deles</string>
+    <string name="image_base64_error_not_image">Denne Base64 er ikke et billede, som enheden kan læse. Kontrollér, at den er komplet.</string>
+    <string name="image_base64_error_invalid">Denne Base64 kunne ikke afkodes. Kontrollér, at den er komplet.</string>
+    <string name="image_base64_error_too_large_device">Billedet er for stort til denne enhed. Prøv et mindre.</string>
+    <string name="image_base64_error_clipboard_empty">Der er ingen tekst i udklipsholderen. Kopiér først din Base64.</string>
+    <string name="image_base64_error_clipboard">Udklipsholderen kunne ikke læses. Prøv at indlæse en .txt-fil i stedet.</string>
+    <string name="image_base64_error_text_file_reason">Tekstfilen kunne ikke læses: %1$s</string>
+    <string name="image_base64_error_text_file">Tekstfilen kunne ikke læses.</string>
+</resources>

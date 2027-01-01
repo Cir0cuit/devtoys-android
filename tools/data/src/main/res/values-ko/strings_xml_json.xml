@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_json_description">XML과 JSON 간 변환</string>
+    <string name="xml_json_keywords">xml, json, converter, soap, rss, 변환, 변환기</string>
+    <string name="xml_json_to_json">XML → JSON</string>
+    <string name="xml_json_to_xml">JSON → XML</string>
+    <string name="xml_json_root_element">루트 요소(선택 사항)</string>
+    <string name="xml_json_root_element_hint">비워 두면 유일한 최상위 키 사용</string>
+    <string name="xml_json_error_convert">JSON을 변환할 수 없습니다.</string>
+    <string name="xml_json_error_one_key">루트 요소의 이름으로 쓸 최상위 키가 JSON에 정확히 하나 있어야 합니다. 전체를 감쌀 루트 요소 이름을 입력하세요.</string>
+    <string name="xml_json_error_root_array">“%1$s” 값이 배열이어서 루트 요소가 여러 개가 됩니다. 전체를 감쌀 루트 요소 이름을 입력하세요.</string>
+    <string name="xml_json_error_attribute_name">“%1$s” 키는 XML 속성 이름으로 사용할 수 없습니다. 키 이름을 바꾸세요.</string>
+    <string name="xml_json_error_element_name">“%1$s” 키는 XML 요소 이름으로 사용할 수 없습니다. 글자나 밑줄로 시작하고 공백이 없도록 키 이름을 바꾸세요.</string>
+</resources>

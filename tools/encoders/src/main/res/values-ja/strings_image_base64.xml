@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="image_base64_title">画像 ↔ Base64</string>
+    <string name="image_base64_description">画像と Base64 を相互に変換</string>
+    <string name="image_base64_keywords">image, base64, encode, decode, picture, data uri, 写真, エンコード, デコード</string>
+    <string name="image_base64_mode_encode">Base64 に変換</string>
+    <string name="image_base64_mode_decode">画像に変換</string>
+    <string name="image_base64_pick_image">画像を選択</string>
+    <string name="image_base64_take_photo">写真を撮影</string>
+    <string name="image_base64_no_camera">利用できるカメラアプリがありません</string>
+    <string name="image_base64_add_prefix">データ URI のプレフィックスを追加</string>
+    <string name="image_base64_selected_image">選択した画像</string>
+    <string name="image_base64_save_txt">.txt として保存</string>
+    <string name="image_base64_copy_all">すべてコピー</string>
+    <string name="image_base64_copy_all_unavailable">すべてコピー、利用不可: クリップボードには長すぎます</string>
+    <string name="image_base64_clipboard_too_long">Android のクリップボードには長すぎます。テキストファイルとして保存してください。</string>
+    <string name="image_base64_shortened">%2$,d 文字のうち先頭の %1$d 文字を表示しています。</string>
+    <string name="image_base64_warning_not_image">このファイルは画像として読み込めなかったため、ファイルのバイト列をそのままエンコードしています。</string>
+    <string name="image_base64_error_too_large">この画像は大きすぎて読み込めません。より小さい画像を試してください。</string>
+    <string name="image_base64_error_open">画像を読み込めませんでした: ファイルを開けませんでした。別のファイルを試してください。</string>
+    <string name="image_base64_error_load_reason">画像を読み込めませんでした: %1$s。別のファイルを試してください。</string>
+    <string name="image_base64_error_load">画像を読み込めませんでした。別のファイルを試してください。</string>
+    <string name="image_base64_load_txt">.txt を読み込み</string>
+    <string name="image_base64_save_png">PNG を保存</string>
+    <string name="image_base64_decode_input">Base64 またはデータ URI</string>
+    <string name="image_base64_preview">プレビュー · %1$d × %2$d</string>
+    <string name="image_base64_decoded_image">デコードした画像</string>
+    <string name="image_base64_share_chooser">画像を共有</string>
+    <string name="image_base64_error_share">画像を共有できませんでした</string>
+    <string name="image_base64_error_not_image">この Base64 は、このデバイスで読み取れる画像ではありません。欠けている部分がないか確認してください。</string>
+    <string name="image_base64_error_invalid">この Base64 をデコードできませんでした。欠けている部分がないか確認してください。</string>
+    <string name="image_base64_error_too_large_device">この画像はこのデバイスには大きすぎます。より小さい画像を試してください。</string>
+    <string name="image_base64_error_clipboard_empty">クリップボードにテキストがありません。先に Base64 をコピーしてください。</string>
+    <string name="image_base64_error_clipboard">クリップボードを読み取れませんでした。代わりに .txt ファイルを読み込んでください。</string>
+    <string name="image_base64_error_text_file_reason">テキストファイルを読み込めませんでした: %1$s</string>
+    <string name="image_base64_error_text_file">テキストファイルを読み込めませんでした。</string>
+</resources>

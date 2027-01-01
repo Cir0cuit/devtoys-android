@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lorem_title">Lorem ipsum-generator</string>
+    <string name="lorem_description">Opvultekst genereren</string>
+    <string name="lorem_keywords">tekst, voorbeeldtekst, vultekst, placeholder, dummy</string>
+    <string name="lorem_unit">Eenheid</string>
+    <string name="lorem_unit_words">Woorden</string>
+    <string name="lorem_unit_sentences">Zinnen</string>
+    <string name="lorem_unit_paragraphs">Alinea\'s</string>
+    <string name="lorem_unit_characters">Tekens</string>
+    <string name="lorem_format_plain">Tekst</string>
+    <string name="lorem_start_classic">Beginnen met “Lorem ipsum”</string>
+    <string name="lorem_regenerate">Opnieuw genereren</string>
+    <string name="lorem_error_count">Voer een geheel getal van 1 tot en met %1$d in.</string>
+    <string name="lorem_result">Tekst · %1$s · %2$s</string>
+    <plurals name="lorem_words">
+        <item quantity="one">%1$,d woord</item>
+        <item quantity="other">%1$,d woorden</item>
+    </plurals>
+    <plurals name="lorem_chars">
+        <item quantity="one">%1$,d teken</item>
+        <item quantity="other">%1$,d tekens</item>
+    </plurals>
+</resources>

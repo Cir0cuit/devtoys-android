@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chmod_title">Chmod-kalkulátor</string>
+    <string name="chmod_description">Fájljogosultságok átalakítása chmod-értékké</string>
+    <string name="chmod_keywords">chmod, permissions, linux, octal, umask, setuid, sticky, jogosultság, engedély, jogok, oktális</string>
+    <string name="chmod_tab_permissions">Jogosultságok</string>
+    <string name="chmod_input">Oktális, szimbolikus vagy kifejezés</string>
+    <string name="chmod_error_input">Adjon meg egy oktális értéket (például 755 vagy 4755), egy szimbolikus alakot (például rwxr-xr-x vagy -rw-r--r--) vagy egy kifejezést (például u+x,go-w).</string>
+    <string name="chmod_applied_to">Erre alkalmazva: %1$s (%2$s)</string>
+    <string name="chmod_read">Olvasás</string>
+    <string name="chmod_write">Írás</string>
+    <string name="chmod_execute">Futtatás</string>
+    <string name="chmod_owner">Tulajdonos</string>
+    <string name="chmod_group">Csoport</string>
+    <string name="chmod_public">Mások</string>
+    <string name="chmod_checkbox">%1$s, %2$s</string>
+    <string name="chmod_checkbox_read">olvasás</string>
+    <string name="chmod_checkbox_write">írás</string>
+    <string name="chmod_checkbox_execute">futtatás</string>
+    <string name="chmod_sticky">sticky</string>
+    <string name="chmod_result_octal">Oktális</string>
+    <string name="chmod_result_symbolic">Szimbolikus</string>
+    <string name="chmod_result_file_type">Fájltípus</string>
+    <string name="chmod_result_command">Parancs</string>
+    <string name="chmod_type_regular">Normál fájl</string>
+    <string name="chmod_type_directory">Könyvtár</string>
+    <string name="chmod_type_symlink">Szimbolikus link</string>
+    <string name="chmod_type_character_device">Karakteres eszközfájl</string>
+    <string name="chmod_type_block_device">Blokkos eszközfájl</string>
+    <string name="chmod_type_pipe">Nevesített csővezeték</string>
+    <string name="chmod_type_socket">Socket</string>
+    <string name="chmod_umask_error">Adja meg az umask értékét oktális számjegyekkel, például 022 vagy 077.</string>
+    <string name="chmod_umask_new_files">Új fájlok</string>
+    <string name="chmod_umask_new_directories">Új könyvtárak</string>
+    <string name="chmod_umask_desired">Kívánt jogosultság, pl. 644 vagy rwxr-x---</string>
+    <string name="chmod_umask_desired_error">Adja meg a kívánt jogosultságot oktálisan (például 644) vagy szimbolikusan (például rw-r--r--).</string>
+    <string name="chmod_umask_for_files">umask fájlokhoz</string>
+    <string name="chmod_umask_for_directories">umask könyvtárakhoz</string>
+    <string name="chmod_umask_no_execute">Nincs: az új fájlok soha nem kapnak futtatási bitet</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_replace_title">Пронађи и замени</string>
+    <string name="find_replace_description">Замена текста или регекс подударања</string>
+    <string name="find_replace_keywords">replace, regex, sed, претрага, тражење, замена, регекс, регуларни израз</string>
+    <string name="find_replace_find">Пронађи</string>
+    <string name="find_replace_with">Замени са</string>
+    <string name="find_replace_with_syntax">Замени са (%1$s)</string>
+    <string name="find_replace_whole_word">Цела реч</string>
+    <string name="find_replace_multiline">^$ за сваки ред</string>
+    <string name="find_replace_dot_all">. и за прелом реда</string>
+    <string name="find_replace_result">Резултат</string>
+    <plurals name="find_replace_count">
+        <item quantity="one">Замењено је %1$d подударање</item>
+        <item quantity="few">Замењена су %1$d подударања</item>
+        <item quantity="other">Замењено је %1$d подударања</item>
+    </plurals>
+    <string name="find_replace_share_result">Дели резултат</string>
+    <string name="find_replace_copy_result">Копирај резултат</string>
+    <string name="find_replace_error_pattern">Неисправан образац: %1$s. Испред специјалних знакова ставите \\ или искључите „Регекс“.</string>
+    <string name="find_replace_error_pattern_at">Неисправан образац: %1$s близу позиције %2$d. Испред специјалних знакова ставите \\ или искључите „Регекс“.</string>
+    <string name="find_replace_error_replacement">Неисправна замена: %1$s. Обичан знак $ пишите као %2$s, а обичан знак \\ као %3$s.</string>
+    <string name="find_replace_error_group">Неисправна замена: %1$s. Користите број групе која постоји у обрасцу.</string>
+</resources>

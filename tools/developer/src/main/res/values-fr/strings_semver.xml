@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="semver_title">Comparateur SemVer</string>
+    <string name="semver_description">Comparer et trier des versions, vérifier des plages</string>
+    <string name="semver_keywords">semver, version, comparer, trier, plage, npm, cargo, caret, tilde, dépendance, versionnage</string>
+    <string name="semver_mode_compare">Comparer</string>
+    <string name="semver_mode_sort">Trier</string>
+    <string name="semver_mode_range">Plage</string>
+    <string name="semver_version_a">Version A</string>
+    <string name="semver_version_b">Version B</string>
+    <string name="semver_error_a">La version A n\'est pas au format SemVer. Utilisez MAJOR.MINOR.PATCH, par exemple 1.2.3 ou 1.2.3-rc.1.</string>
+    <string name="semver_error_b">La version B n\'est pas au format SemVer. Utilisez MAJOR.MINOR.PATCH, par exemple 1.2.3 ou 1.2.3-rc.1.</string>
+    <string name="semver_result">Résultat</string>
+    <string name="semver_decided_by">Critère décisif</string>
+    <string name="semver_why_major">Majeure %1$s</string>
+    <string name="semver_why_minor">Mineure %1$s</string>
+    <string name="semver_why_patch">Patch %1$s</string>
+    <string name="semver_why_pre_release">Une préversion est classée avant sa version finale</string>
+    <string name="semver_why_longer">Si les identifiants communs sont égaux, la préversion la plus longue l\'emporte</string>
+    <string name="semver_why_identifier">Identifiant de préversion %1$d : %2$s</string>
+    <string name="semver_why_identifier_mixed">Identifiant de préversion %1$d : %2$s (les nombres sont classés avant le texte)</string>
+    <string name="semver_why_build">Même priorité ; les métadonnées de build sont ignorées</string>
+    <string name="semver_why_identical">Identiques</string>
+    <string name="semver_list">Versions, une par ligne</string>
+    <string name="semver_ascending">Croissant</string>
+    <string name="semver_descending">Décroissant</string>
+    <string name="semver_sorted">Versions triées</string>
+    <plurals name="semver_skipped">
+        <item quantity="one">%1$d ligne ignorée, car non SemVer : %2$s</item>
+        <item quantity="many">%1$d de lignes ignorées, car non SemVer : %2$s</item>
+        <item quantity="other">%1$d lignes ignorées, car non SemVer : %2$s</item>
+    </plurals>
+    <string name="semver_range">Plage, p. ex. ^1.2.3 || &gt;=2.0 &lt;3</string>
+    <string name="semver_requirement">Contrainte, p. ex. &gt;=1.2, &lt;1.5</string>
+    <string name="semver_range_means">Plage équivalente</string>
+    <string name="semver_highest">Plus haute version compatible</string>
+    <string name="semver_none">Aucune</string>
+    <plurals name="semver_shown">
+        <item quantity="one">Affichage de %1$d version sur %2$d. La plus haute version compatible est choisie parmi toutes.</item>
+        <item quantity="many">Affichage des %1$d premières versions sur %2$d. La plus haute version compatible est choisie parmi toutes.</item>
+        <item quantity="other">Affichage des %1$d premières versions sur %2$d. La plus haute version compatible est choisie parmi toutes.</item>
+    </plurals>
+    <string name="semver_satisfies">Compatible</string>
+    <string name="semver_fails">Ne respecte pas %1$s</string>
+    <string name="semver_fails_range">Ne respecte pas la plage</string>
+    <string name="semver_fails_pre_release">Préversion exclue : la plage ne mentionne aucune préversion de %1$s</string>
+    <string name="semver_invalid">Non SemVer. Utilisez MAJOR.MINOR.PATCH.</string>
+    <string name="semver_error_version">Impossible de lire « %1$s » comme une version.</string>
+    <string name="semver_error_number">Le nombre %1$s est trop grand.</string>
+    <string name="semver_error_range">Impossible de lire cette plage.</string>
+    <string name="semver_range_forms">Utilisez des formes comme ^1.2.3, ~1.2, 1.x ou &gt;=1.0 &lt;2.0.</string>
+</resources>

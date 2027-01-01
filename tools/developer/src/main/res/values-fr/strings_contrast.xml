@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="contrast_title">Vérificateur de contraste</string>
+    <string name="contrast_description">Vérifier le contraste WCAG entre deux couleurs</string>
+    <string name="contrast_keywords">contraste, wcag, rgaa, accessibilité, a11y, couleur, daltonisme, lisibilité, contrast</string>
+    <string name="contrast_text_color">Couleur du texte</string>
+    <string name="contrast_background">Arrière-plan</string>
+    <string name="contrast_swap">Permuter les couleurs du texte et de l\'arrière-plan</string>
+    <string name="contrast_fix_aa">Viser AA</string>
+    <string name="contrast_fix_aaa">Viser AAA</string>
+    <string name="contrast_soften">Adoucir</string>
+    <string name="contrast_fix_impossible">Aucune nuance de cette couleur de texte n\'atteint %1$s ici. Choisissez un arrière-plan plus clair ou plus foncé.</string>
+    <string name="contrast_sample_large">Grand texte, 24 px ou 19 px gras</string>
+    <string name="contrast_sample_normal">Voici à quoi ressemble le texte courant.</string>
+    <string name="contrast_check_aa_normal">AA, texte normal</string>
+    <string name="contrast_check_aa_large">AA, grand texte</string>
+    <string name="contrast_check_aaa_normal">AAA, texte normal</string>
+    <string name="contrast_check_aaa_large">AAA, grand texte</string>
+    <string name="contrast_check_ui">Composants d\'interface et graphismes</string>
+    <string name="contrast_check_comfort">Confort de lecture</string>
+    <string name="contrast_needs">au moins %1$s</string>
+    <string name="contrast_comfort_limit">%1$s ou moins</string>
+    <string name="contrast_comfort_glare">Un contraste très élevé éblouit ; appuyez sur « Adoucir »</string>
+    <string name="contrast_pass">Réussi</string>
+    <string name="contrast_fail">Échec</string>
+    <string name="contrast_too_high">Trop élevé</string>
+    <string name="contrast_vision_simulation">Simulation du daltonisme</string>
+    <string name="contrast_vision_protanopia">Protanopie</string>
+    <string name="contrast_vision_deuteranopia">Deutéranopie</string>
+    <string name="contrast_vision_tritanopia">Tritanopie</string>
+</resources>

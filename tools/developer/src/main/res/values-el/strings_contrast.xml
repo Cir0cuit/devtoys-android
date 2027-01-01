@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="contrast_title">Έλεγχος αντίθεσης</string>
+    <string name="contrast_description">Έλεγχος αντίθεσης WCAG ανάμεσα σε δύο χρώματα</string>
+    <string name="contrast_keywords">contrast, wcag, προσβασιμότητα, accessibility, a11y, χρώμα, αχρωματοψία, δυσχρωματοψία, κοντράστ</string>
+    <string name="contrast_text_color">Χρώμα κειμένου</string>
+    <string name="contrast_background">Φόντο</string>
+    <string name="contrast_swap">Εναλλαγή χρωμάτων κειμένου και φόντου</string>
+    <string name="contrast_fix_aa">Διόρθωση AA</string>
+    <string name="contrast_fix_aaa">Διόρθωση AAA</string>
+    <string name="contrast_soften">Μείωση</string>
+    <string name="contrast_fix_impossible">Καμία απόχρωση αυτού του χρώματος κειμένου δεν φτάνει το %1$s εδώ. Επιλέξτε πιο ανοιχτό ή πιο σκούρο φόντο.</string>
+    <string name="contrast_sample_large">Μεγάλο κείμενο, 24 px ή 19 px έντονο</string>
+    <string name="contrast_sample_normal">Έτσι φαίνεται το κανονικό κείμενο.</string>
+    <string name="contrast_check_aa_normal">AA, κανονικό κείμενο</string>
+    <string name="contrast_check_aa_large">AA, μεγάλο κείμενο</string>
+    <string name="contrast_check_aaa_normal">AAA, κανονικό κείμενο</string>
+    <string name="contrast_check_aaa_large">AAA, μεγάλο κείμενο</string>
+    <string name="contrast_check_ui">Στοιχεία διεπαφής και γραφικά</string>
+    <string name="contrast_check_comfort">Άνετη ανάγνωση</string>
+    <string name="contrast_needs">απαιτείται %1$s</string>
+    <string name="contrast_comfort_limit">%1$s ή λιγότερο</string>
+    <string name="contrast_comfort_glare">Η πολύ υψηλή αντίθεση θαμπώνει. Πατήστε «Μείωση»</string>
+    <string name="contrast_pass">Επιτυχία</string>
+    <string name="contrast_fail">Αποτυχία</string>
+    <string name="contrast_too_high">Πολύ υψηλή</string>
+    <string name="contrast_vision_simulation">Προσομοίωση αχρωματοψίας</string>
+    <string name="contrast_vision_protanopia">Πρωτανωπία</string>
+    <string name="contrast_vision_deuteranopia">Δευτερανωπία</string>
+    <string name="contrast_vision_tritanopia">Τριτανωπία</string>
+</resources>

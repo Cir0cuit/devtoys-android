@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="list_compare_title">Porównywanie list</string>
+    <string name="list_compare_description">Linie wspólne i obecne tylko na jednej liście</string>
+    <string name="list_compare_keywords">lista, porównaj, zbiór, część wspólna, przecięcie, suma, różnica, brakujące, linie, compare</string>
+    <string name="list_compare_list_a">Lista A</string>
+    <string name="list_compare_list_b">Lista B</string>
+    <string name="list_compare_result">Wynik</string>
+    <string name="list_compare_list_a_header">Lista A, jeden element w linii</string>
+    <string name="list_compare_list_b_header">Lista B, jeden element w linii</string>
+    <string name="list_compare_trim">Przycinaj spacje</string>
+    <string name="list_compare_skip_empty">Pomijaj puste</string>
+    <string name="list_compare_show">Pokaż</string>
+    <string name="list_compare_set_both">W obu</string>
+    <string name="list_compare_set_only_a">Tylko w A</string>
+    <string name="list_compare_set_only_b">Tylko w B</string>
+    <string name="list_compare_set_union">W dowolnej (suma)</string>
+    <string name="list_compare_set_either_not_both">W jednej, nie w obu</string>
+    <string name="list_compare_set_with_count">%1$s (%2$d)</string>
+    <plurals name="list_compare_items">
+        <item quantity="one">%1$d element</item>
+        <item quantity="few">%1$d elementy</item>
+        <item quantity="many">%1$d elementów</item>
+        <item quantity="other">%1$d elementu</item>
+    </plurals>
+</resources>

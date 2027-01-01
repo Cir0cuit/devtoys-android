@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_field">Kleur</string>
+    <string name="color_paste">Plakken in “%1$s”</string>
+    <string name="color_paste_none">Er staat geen kleur op het klembord. Kopieer een hex-code, rgb(), hsl() of een kleurnaam.</string>
+    <string name="color_error_invalid">Geen kleur. Gebruik #RRGGBB, rgb(), hsl(), hsv(), lab(), oklch() of een CSS-kleurnaam.</string>
+    <string name="color_red">Rood</string>
+    <string name="color_green">Groen</string>
+    <string name="color_blue">Blauw</string>
+    <string name="color_alpha">Alfa</string>
+    <string name="color_channel_value">Waarde van “%1$s”</string>
+    <string name="color_image_remove">Afbeelding verwijderen</string>
+    <string name="color_image_open_failed">Kan de afbeelding niet openen. Kies een JPEG-, PNG- of WebP-afbeelding.</string>
+    <string name="color_swatch_light_vibrant">Licht levendig</string>
+    <string name="color_swatch_vibrant">Levendig</string>
+    <string name="color_swatch_dark_vibrant">Donker levendig</string>
+    <string name="color_swatch_light_muted">Licht gedempt</string>
+    <string name="color_swatch_muted">Gedempt</string>
+    <string name="color_swatch_dark_muted">Donker gedempt</string>
+</resources>

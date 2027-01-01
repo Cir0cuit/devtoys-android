@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_picker_title">Prevodník farieb</string>
+    <string name="color_picker_description">Prevod farieb medzi HEX, RGB, HSL a HSV</string>
+    <string name="color_picker_keywords">farba, color, hex, rgb, hsl, hsv, oklch, lab, cmyk, kvapkadlo, konvertor</string>
+    <string name="color_picker_from_image">Z obrázka</string>
+    <string name="color_picker_dominant_colors">Dominantné farby</string>
+    <string name="color_picker_use_swatch">Použiť farbu: %1$s %2$s</string>
+    <string name="color_picker_format_name">Názov</string>
+</resources>

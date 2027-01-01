@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="uuid_title">Γεννήτρια UUID</string>
+    <string name="uuid_description">Δημιουργία και αποκωδικοποίηση UUID v1–v7</string>
+    <string name="uuid_keywords">guid, generate, v7, v5, decode, αναγνωριστικό, μοναδικό, τυχαίο</string>
+    <string name="uuid_version">Έκδοση</string>
+    <string name="uuid_version_v4">v4 τυχαίο</string>
+    <string name="uuid_version_v7">v7 χρονολογικό</string>
+    <string name="uuid_version_v1">v1 χρόνος + node</string>
+    <string name="uuid_version_v5">v5 όνομα, SHA-1</string>
+    <string name="uuid_version_v3">v3 όνομα, MD5</string>
+    <string name="uuid_version_nil">Nil</string>
+    <string name="uuid_version_max">Max</string>
+    <string name="uuid_namespace">Namespace</string>
+    <string name="uuid_namespace_custom">Προσαρμοσμένο</string>
+    <string name="uuid_namespace_uuid">UUID του namespace</string>
+    <string name="uuid_name">Όνομα</string>
+    <string name="uuid_namespace_missing">Εισαγάγετε το UUID του namespace.</string>
+    <string name="uuid_error_namespace">Το προσαρμοσμένο namespace δεν είναι έγκυρο UUID. Εισαγάγετε 32 ψηφία hex, με ή χωρίς παύλες.</string>
+    <string name="uuid_format">Μορφή</string>
+    <string name="uuid_format_plain">Απλή</string>
+    <string name="uuid_format_braces">Άγκιστρα</string>
+    <string name="uuid_uppercase">Κεφαλαία</string>
+    <string name="uuid_hyphens">Παύλες</string>
+    <string name="uuid_json_array">Πίνακας JSON</string>
+    <plurals name="uuid_count">
+        <item quantity="one">%1$d UUID</item>
+        <item quantity="other">%1$d UUID</item>
+    </plurals>
+</resources>

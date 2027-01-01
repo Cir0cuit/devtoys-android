@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="number_base_title">Konwerter systemów liczbowych</string>
+    <string name="number_base_description">Konwersja liczb: bin, oct, dec i hex</string>
+    <string name="number_base_keywords">podstawa, dwójkowy, binarny, ósemkowy, dziesiętny, szesnastkowy, hex, uzupełnienie do dwóch, u2, ze znakiem, endian, radix</string>
+    <string name="number_base_number">Liczba</string>
+    <string name="number_base_input_base">Podstawa liczby wejściowej</string>
+    <string name="number_base_tab_dec">Dec</string>
+    <string name="number_base_tab_hex">Hex</string>
+    <string name="number_base_tab_bin">Bin</string>
+    <string name="number_base_tab_oct">Oct</string>
+    <string name="number_base_width">Szerokość bitowa</string>
+    <string name="number_base_width_any">Dowolna</string>
+    <string name="number_base_width_bits">%1$d-bitowa</string>
+    <string name="number_base_other_base">Inna podstawa</string>
+    <string name="number_base_group_digits">Grupuj cyfry</string>
+    <string name="number_base_prefix">Prefiks</string>
+    <string name="number_base_decimal">Dziesiętnie</string>
+    <string name="number_base_unsigned">Bez znaku</string>
+    <string name="number_base_signed">Ze znakiem</string>
+    <string name="number_base_hexadecimal">Szesnastkowo</string>
+    <string name="number_base_binary">Binarnie</string>
+    <string name="number_base_octal">Ósemkowo</string>
+    <string name="number_base_base_n">Podstawa %1$d</string>
+    <string name="number_base_bytes_big_endian">Bajty, big-endian</string>
+    <string name="number_base_bytes_little_endian">Bajty, little-endian</string>
+    <string name="number_base_error_decimal">To nie jest prawidłowa liczba dziesiętna. Użyj cyfr 0-9.</string>
+    <string name="number_base_error_hexadecimal">To nie jest prawidłowa liczba szesnastkowa. Użyj cyfr 0-9 i A-F.</string>
+    <string name="number_base_error_binary">To nie jest prawidłowa liczba binarna. Użyj tylko 0 i 1.</string>
+    <string name="number_base_error_octal">To nie jest prawidłowa liczba ósemkowa. Użyj cyfr 0-7.</string>
+    <plurals name="number_base_error_too_wide">
+        <item quantity="one">Ta liczba nie mieści się na %1$d bicie. Wybierz większą szerokość bitową lub „Dowolna”.</item>
+        <item quantity="few">Ta liczba nie mieści się na %1$d bitach. Wybierz większą szerokość bitową lub „Dowolna”.</item>
+        <item quantity="many">Ta liczba nie mieści się na %1$d bitach. Wybierz większą szerokość bitową lub „Dowolna”.</item>
+        <item quantity="other">Ta liczba nie mieści się na %1$d bitu. Wybierz większą szerokość bitową lub „Dowolna”.</item>
+    </plurals>
+</resources>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_diff_title">Сравнение текстов</string>
+    <string name="text_diff_description">Построчное сравнение двух текстов</string>
+    <string name="text_diff_keywords">diff, compare, сравнить, различия, отличия, patch, патч, unified</string>
+    <string name="text_diff_old_text">Старый текст</string>
+    <string name="text_diff_new_text">Новый текст</string>
+    <string name="text_diff_differences">Различия</string>
+    <string name="text_diff_open_old">Открыть файл как старый текст</string>
+    <string name="text_diff_open_new">Открыть файл как новый текст</string>
+    <string name="text_diff_swap">Поменять местами старый и новый текст</string>
+    <string name="text_diff_copy_differences">Копировать различия</string>
+    <string name="text_diff_share_patch">Поделиться патчем</string>
+    <string name="text_diff_save_patch">Сохранить патч</string>
+    <string name="text_diff_mode_words">Слова</string>
+    <string name="text_diff_mode_chars">Символы</string>
+    <string name="text_diff_mode_patch">Патч</string>
+    <string name="text_diff_trim_lines">Без пробелов по краям</string>
+    <string name="text_diff_ignore_spaces">Без учёта пробелов</string>
+    <string name="text_diff_ignore_blank_lines">Без учёта пустых строк</string>
+    <string name="text_diff_summary">%1$s, %2$s</string>
+    <plurals name="text_diff_summary_lines">
+        <item quantity="one">+%1$d −%2$d строка</item>
+        <item quantity="few">+%1$d −%2$d строки</item>
+        <item quantity="many">+%1$d −%2$d строк</item>
+        <item quantity="other">+%1$d −%2$d строки</item>
+    </plurals>
+    <plurals name="text_diff_summary_changes">
+        <item quantity="one">%1$d изменение</item>
+        <item quantity="few">%1$d изменения</item>
+        <item quantity="many">%1$d изменений</item>
+        <item quantity="other">%1$d изменения</item>
+    </plurals>
+    <string name="text_diff_computing">Вычисление…</string>
+    <string name="text_diff_empty">Введите текст для сравнения.</string>
+    <string name="text_diff_identical">Тексты одинаковы.</string>
+    <string name="text_diff_only_line_endings">Все строки совпадают. Различаются только концы строк.</string>
+    <string name="text_diff_none_with_options">С выбранными параметрами сравнения различий нет.</string>
+    <string name="text_diff_too_many_differences">В текстах слишком много различий для сравнения. Сравните более короткие части.</string>
+    <string name="text_diff_too_large">Тексты слишком большие для сравнения. Сравните более короткие части.</string>
+    <string name="text_diff_binary_file">Похоже, это двоичный файл. Откройте текстовый файл.</string>
+</resources>

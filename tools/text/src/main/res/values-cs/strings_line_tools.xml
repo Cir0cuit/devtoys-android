@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="line_tools_title">Nástroje pro řádky</string>
+    <string name="line_tools_description">Řazení, filtr, duplicity, spojení a oprava řádků</string>
+    <string name="line_tools_keywords">řádek, seřadit, duplicity, počet, grep, filtrovat, spojit, rozdělit, crlf, uniq, zamíchat</string>
+    <string name="line_tools_operation">Operace</string>
+    <string name="line_tools_op_sort">Seřadit A–Z</string>
+    <string name="line_tools_op_sort_desc">Seřadit Z–A</string>
+    <string name="line_tools_op_natural">Seřadit přirozeně</string>
+    <string name="line_tools_op_sort_ignore_case">Seřadit bez ohledu na velikost písmen</string>
+    <string name="line_tools_op_sort_length">Seřadit podle délky</string>
+    <string name="line_tools_op_reverse">Obrátit pořadí</string>
+    <string name="line_tools_op_shuffle">Zamíchat</string>
+    <string name="line_tools_op_dedupe">Odstranit duplicity</string>
+    <string name="line_tools_op_dedupe_ignore_case">Odstranit duplicity bez ohledu na velikost písmen</string>
+    <string name="line_tools_op_duplicates">Ponechat jen duplicity</string>
+    <string name="line_tools_op_count_each">Spočítat výskyty</string>
+    <string name="line_tools_op_filter">Filtrovat řádky (grep)</string>
+    <string name="line_tools_op_join">Spojit řádky do seznamu</string>
+    <string name="line_tools_op_split">Rozdělit na řádky</string>
+    <string name="line_tools_op_remove_blank">Odstranit prázdné řádky</string>
+    <string name="line_tools_op_trim">Oříznout řádky</string>
+    <string name="line_tools_op_trim_end">Odstranit bílé znaky na konci</string>
+    <string name="line_tools_op_number">Očíslovat řádky</string>
+    <string name="line_tools_op_unnumber">Odstranit čísla řádků</string>
+    <string name="line_tools_op_tabs_to_spaces">Tabulátory na mezery</string>
+    <string name="line_tools_op_spaces_to_tabs">Úvodní mezery na tabulátory</string>
+    <string name="line_tools_op_to_lf">Konce řádků na LF</string>
+    <string name="line_tools_op_to_crlf">Konce řádků na CRLF</string>
+    <string name="line_tools_op_remove_bom">Odstranit BOM</string>
+    <string name="line_tools_pattern_regex">Regulární výraz</string>
+    <string name="line_tools_pattern_text">Hledaný text</string>
+    <string name="line_tools_invert">Invertovat</string>
+    <string name="line_tools_shuffle_again">Zamíchat znovu</string>
+    <string name="line_tools_separator">Oddělovač</string>
+    <string name="line_tools_wrap">Závorky</string>
+    <string name="line_tools_wrap_none">Žádné</string>
+    <string name="line_tools_quote">Uvozovky</string>
+    <string name="line_tools_quote_none">Žádné</string>
+    <string name="line_tools_quote_single">\'a\' (uvnitř zdvojí \')</string>
+    <string name="line_tools_quote_double">\"a\" (uvnitř \\\")</string>
+    <string name="line_tools_delimiter">Oddělovač</string>
+    <string name="line_tools_delimiter_hint">Prázdné: rozdělit podle bílých znaků</string>
+    <string name="line_tools_tab_width">Šířka tabulátoru</string>
+    <string name="line_tools_output_title">Výstup, %1$s</string>
+    <string name="line_tools_output_title_ending">Výstup, %1$s, %2$s</string>
+    <plurals name="line_tools_lines">
+        <item quantity="one">%1$d řádek</item>
+        <item quantity="few">%1$d řádky</item>
+        <item quantity="many">%1$d řádku</item>
+        <item quantity="other">%1$d řádků</item>
+    </plurals>
+    <plurals name="line_tools_lines_of">
+        <item quantity="one">%1$d z %2$d řádku</item>
+        <item quantity="few">%1$d ze %2$d řádků</item>
+        <item quantity="many">%1$d z %2$d řádku</item>
+        <item quantity="other">%1$d z %2$d řádků</item>
+    </plurals>
+    <string name="line_tools_mixed_endings">smíšené konce řádků</string>
+    <string name="line_tools_ending_and_bom">%1$s, BOM</string>
+    <string name="line_tools_error_regex">Neplatný regex: %1$s. Speciální znaky, například ( [ . *, escapujte pomocí \\.</string>
+    <string name="line_tools_error_unclosed_class">chybí ] na konci třídy znaků</string>
+    <string name="line_tools_error_too_large">Výsledek je příliš velký pro paměť tohoto zařízení.</string>
+</resources>

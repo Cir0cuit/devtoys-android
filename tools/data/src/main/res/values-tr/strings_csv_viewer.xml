@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="csv_viewer_title">CSV görüntüleyici ve dönüştürücü</string>
+    <string name="csv_viewer_description">CSV veya JSON\'u tablo olarak görün, dönüştürün</string>
+    <string name="csv_viewer_keywords">tsv, tablo, excel, html, markdown, json, sql, sütun, satır, viewer</string>
+    <string name="csv_viewer_input">CSV, TSV veya JSON girdisi</string>
+    <string name="csv_viewer_delimiter">Ayırıcı</string>
+    <string name="csv_viewer_delimiter_auto">Otomatik</string>
+    <string name="csv_viewer_delimiter_comma">Virgül</string>
+    <string name="csv_viewer_delimiter_semicolon">Noktalı virgül</string>
+    <string name="csv_viewer_delimiter_tab">Sekme</string>
+    <string name="csv_viewer_delimiter_pipe">Dikey çizgi</string>
+    <string name="csv_viewer_delimiter_auto_comma">Otomatik: virgül</string>
+    <string name="csv_viewer_delimiter_auto_semicolon">Otomatik: noktalı virgül</string>
+    <string name="csv_viewer_delimiter_auto_tab">Otomatik: sekme</string>
+    <string name="csv_viewer_delimiter_auto_pipe">Otomatik: dikey çizgi</string>
+    <string name="csv_viewer_delimiter_auto_other">Otomatik: %1$s</string>
+    <string name="csv_viewer_header">Başlık satırı</string>
+    <string name="csv_viewer_export_as">Dışa aktarma biçimi</string>
+    <string name="csv_viewer_infer_types">Sayıları, boolean ve null değerlerini algıla</string>
+    <string name="csv_viewer_table_name">Tablo adı</string>
+    <string name="csv_viewer_empty_as_null">Boş hücreler NULL olsun</string>
+    <string name="csv_viewer_save_file">%1$s dosyasını kaydet</string>
+    <string name="csv_viewer_export_failed">%1$s çıktısı oluşturulamadı.</string>
+    <plurals name="csv_viewer_data_rows">
+        <item quantity="one">%1$,d veri satırı</item>
+        <item quantity="other">%1$,d veri satırı</item>
+    </plurals>
+    <plurals name="csv_viewer_columns">
+        <item quantity="one">%1$,d sütun</item>
+        <item quantity="other">%1$,d sütun</item>
+    </plurals>
+    <string name="csv_viewer_size">%1$s, %2$s.</string>
+    <string name="csv_viewer_size_json">%1$s, %2$s, JSON olarak okundu.</string>
+    <string name="csv_viewer_size_first_rows">%1$s, %2$s, ilk %3$,d satır gösteriliyor.</string>
+    <string name="csv_viewer_size_first_rows_json">%1$s, %2$s, JSON olarak okundu, ilk %3$,d satır gösteriliyor.</string>
+    <string name="csv_viewer_size_first_columns">%1$s, %2$s, ilk %3$d sütun gösteriliyor.</string>
+    <string name="csv_viewer_size_first_columns_json">%1$s, %2$s, JSON olarak okundu, ilk %3$d sütun gösteriliyor.</string>
+    <string name="csv_viewer_size_first_both">%1$s, %2$s, ilk %3$,d satır ve %4$d sütun gösteriliyor.</string>
+    <string name="csv_viewer_size_first_both_json">%1$s, %2$s, JSON olarak okundu, ilk %3$,d satır ve %4$d sütun gösteriliyor.</string>
+    <string name="csv_viewer_tap_hint">Tamamını görmek için hücreye dokunun.</string>
+    <string name="csv_viewer_empty">Tablo olarak görmek için CSV metni veya nesnelerden oluşan bir JSON dizisi girin.</string>
+    <string name="csv_viewer_column">Sütun %1$d</string>
+    <string name="csv_viewer_open_cell">Hücrenin tamamını göster</string>
+    <string name="csv_viewer_cell_empty">(boş)</string>
+    <string name="csv_viewer_notice_unclosed_quote">%1$d. satırda açılan tırnak kapatılmamış, bu yüzden sonrasındaki her şey tek bir hücre.</string>
+    <string name="csv_viewer_error_json">Girdi JSON olarak okunamadı. %1$s Nesnelerden oluşan bir dizi veya CSV metni kullanın.</string>
+    <string name="csv_viewer_error_too_many_cells">Bu JSON için %1$s ve %2$s içeren bir tablo gerekiyor, bu da çok büyük. Nesnelerin her biri farklı anahtarlar kullanıyor olabilir.</string>
+    <plurals name="csv_viewer_needed_rows">
+        <item quantity="one">%1$,d satır</item>
+        <item quantity="other">%1$,d satır</item>
+    </plurals>
+    <plurals name="csv_viewer_needed_columns">
+        <item quantity="one">%1$,d sütun</item>
+        <item quantity="other">%1$,d sütun</item>
+    </plurals>
+</resources>

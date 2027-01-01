@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_formatter_title">Formatador de JSON</string>
+    <string name="json_formatter_description">Formatar, validar e escapar JSON</string>
+    <string name="json_formatter_keywords">json, formatar, minificar, validar, escapar, stringify, árvore, ordenar, indentar, beautify</string>
+    <string name="json_formatter_mode_format">Formatar</string>
+    <string name="json_formatter_mode_escape">Escapar</string>
+    <string name="json_formatter_mode_unescape">Remover escape</string>
+    <string name="json_formatter_text_input">Entrada de texto</string>
+    <string name="json_formatter_lenient">Tolerante</string>
+    <string name="json_formatter_tree_view">Ver em árvore</string>
+    <string name="json_formatter_error_string">Não é uma string JSON válida. %1$s</string>
+    <string name="json_formatter_error_try_lenient">%1$s Corrija nesse ponto ou ative “Tolerante” para aceitar comentários, aspas simples, chaves sem aspas e vírgulas finais.</string>
+</resources>

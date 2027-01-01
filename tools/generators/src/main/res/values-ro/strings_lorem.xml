@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lorem_title">Generator Lorem Ipsum</string>
+    <string name="lorem_description">Generează text de umplutură</string>
+    <string name="lorem_keywords">text, text de umplutură, substituent, placeholder, dummy, fals</string>
+    <string name="lorem_unit">Unitate</string>
+    <string name="lorem_unit_words">Cuvinte</string>
+    <string name="lorem_unit_sentences">Propoziții</string>
+    <string name="lorem_unit_paragraphs">Paragrafe</string>
+    <string name="lorem_unit_characters">Caractere</string>
+    <string name="lorem_format_plain">Simplu</string>
+    <string name="lorem_start_classic">Începe cu „Lorem ipsum”</string>
+    <string name="lorem_regenerate">Regenerează</string>
+    <string name="lorem_error_count">Introdu un număr întreg de la 1 la %1$d.</string>
+    <string name="lorem_result">Text · %1$s · %2$s</string>
+    <plurals name="lorem_words">
+        <item quantity="one">%1$,d cuvânt</item>
+        <item quantity="few">%1$,d cuvinte</item>
+        <item quantity="other">%1$,d de cuvinte</item>
+    </plurals>
+    <plurals name="lorem_chars">
+        <item quantity="one">%1$,d caracter</item>
+        <item quantity="few">%1$,d caractere</item>
+        <item quantity="other">%1$,d de caractere</item>
+    </plurals>
+</resources>

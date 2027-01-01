@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="uuid_title">UUID oluşturucu</string>
+    <string name="uuid_description">UUID v1–v7 oluşturun ve kodunu çözün</string>
+    <string name="uuid_keywords">guid, oluştur, generate, v7, v5, v4, kodu çöz, decode, benzersiz kimlik</string>
+    <string name="uuid_version">Sürüm</string>
+    <string name="uuid_version_v4">v4 rastgele</string>
+    <string name="uuid_version_v7">v7 zamana göre sıralı</string>
+    <string name="uuid_version_v1">v1 zaman + node</string>
+    <string name="uuid_version_v5">v5 ad, SHA-1</string>
+    <string name="uuid_version_v3">v3 ad, MD5</string>
+    <string name="uuid_version_nil">Nil</string>
+    <string name="uuid_version_max">Max</string>
+    <string name="uuid_namespace">Ad alanı</string>
+    <string name="uuid_namespace_custom">Özel</string>
+    <string name="uuid_namespace_uuid">Ad alanı UUID\'si</string>
+    <string name="uuid_name">Ad</string>
+    <string name="uuid_namespace_missing">Ad alanı UUID\'sini girin.</string>
+    <string name="uuid_error_namespace">Özel ad alanı geçerli bir UUID değil. Kısa çizgili veya kısa çizgisiz 32 hex rakamı girin.</string>
+    <string name="uuid_format">Biçim</string>
+    <string name="uuid_format_plain">Düz</string>
+    <string name="uuid_format_braces">{ } içinde</string>
+    <string name="uuid_uppercase">Büyük harf</string>
+    <string name="uuid_hyphens">Kısa çizgiler</string>
+    <string name="uuid_json_array">JSON dizisi</string>
+    <plurals name="uuid_count">
+        <item quantity="one">%1$d UUID</item>
+        <item quantity="other">%1$d UUID</item>
+    </plurals>
+</resources>

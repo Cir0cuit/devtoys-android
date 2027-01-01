@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crypto_encoding_text">Текст</string>
+    <string name="crypto_show_named">Показать «%1$s»</string>
+    <string name="crypto_hide_named">Скрыть «%1$s»</string>
+    <string name="crypto_matches">Совпадает</string>
+    <string name="crypto_error_input_hex">Ввод не является корректным hex. Используйте пары символов 0-9 и a-f.</string>
+    <string name="crypto_error_key_hex">Ключ не является корректным hex. Используйте пары символов 0-9 и a-f.</string>
+    <string name="crypto_error_message_hex">Сообщение не является корректным hex. Используйте пары символов 0-9 и a-f.</string>
+    <string name="crypto_error_input_base64">Ввод не является корректным Base64. Проверьте, нет ли пропущенных или лишних символов.</string>
+    <string name="crypto_error_key_base64">Ключ не является корректным Base64. Проверьте, нет ли пропущенных или лишних символов.</string>
+    <string name="crypto_error_message_base64">Сообщение не является корректным Base64. Проверьте, нет ли пропущенных или лишних символов.</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="html_entity_title">Kodér HTML entít</string>
+    <string name="html_entity_description">Kódovanie entít, hľadanie a kopírovanie symbolov</string>
+    <string name="html_entity_keywords">html, entity, encode, decode, kódovať, dekódovať, escape, unescape, symbol, špeciálny znak, šípka, mena, kopírovať, unicode, emoji</string>
+    <string name="html_entity_mode_symbols">Symboly</string>
+    <string name="html_entity_search">Hľadať podľa názvu alebo symbolu</string>
+    <string name="html_entity_no_match">Výrazu „%1$s“ nezodpovedá žiadna entita.</string>
+    <string name="html_entity_copy_symbol">Symbol</string>
+    <string name="html_entity_copy_code">Kód</string>
+    <string name="html_entity_category_letter">HTML entity: %1$s</string>
+    <plurals name="html_entity_count">
+        <item quantity="one">%1$d entita</item>
+        <item quantity="few">%1$d entity</item>
+        <item quantity="many">%1$d entity</item>
+        <item quantity="other">%1$d entít</item>
+    </plurals>
+    <string name="html_entity_emoji_smileys">Emoji: smajlíky a emócie</string>
+    <string name="html_entity_emoji_people">Emoji: ľudia a telo</string>
+    <string name="html_entity_emoji_animals">Emoji: zvieratá a príroda</string>
+    <string name="html_entity_emoji_food">Emoji: jedlo a nápoje</string>
+    <string name="html_entity_emoji_travel">Emoji: cestovanie a miesta</string>
+    <string name="html_entity_emoji_activities">Emoji: aktivity</string>
+    <string name="html_entity_emoji_objects">Emoji: predmety</string>
+    <string name="html_entity_emoji_symbols">Emoji: symboly</string>
+    <string name="html_entity_emoji_flags">Emoji: vlajky</string>
+</resources>

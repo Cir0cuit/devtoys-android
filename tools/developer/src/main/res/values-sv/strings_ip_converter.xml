@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ip_converter_title">IP-adresskonverterare</string>
+    <string name="ip_converter_description">Konvertera och granska IPv4- och IPv6-adresser</string>
+    <string name="ip_converter_keywords">ip, ipv4, ipv6, adress, decimal, hex, binär, ptr, omvänd dns, reverse dns, ula, 6to4, mapped</string>
+    <string name="ip_converter_input">IP-adress, heltal eller 0x-hex</string>
+    <string name="ip_converter_error">Ange en IPv4-adress som 192.168.1.1, en IPv6-adress som 2001:db8::1 eller ett tal som 3232235777 eller 0xC0A80101.</string>
+    <string name="ip_converter_dotted">Decimal med punkter</string>
+    <string name="ip_converter_decimal">Decimal</string>
+    <string name="ip_converter_hex">Hex</string>
+    <string name="ip_converter_octal">Oktal</string>
+    <string name="ip_converter_binary">Binär</string>
+    <string name="ip_converter_compressed">Förkortad</string>
+    <string name="ip_converter_expanded">Fullständig</string>
+    <string name="ip_converter_mapped">IPv4-mappad IPv6</string>
+    <string name="ip_converter_6to4">6to4-prefix</string>
+    <string name="ip_converter_embedded">Inbäddad IPv4</string>
+    <string name="ip_converter_ptr">Omvänd DNS (PTR)</string>
+    <string name="ip_converter_url">Form i URL</string>
+    <string name="ip_converter_generate_ula">Generera ULA /48</string>
+    <string name="ip_converter_ula">Slumpat unikt lokalt prefix (RFC 4193)</string>
+</resources>

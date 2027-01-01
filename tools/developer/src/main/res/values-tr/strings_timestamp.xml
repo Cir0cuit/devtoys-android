@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="timestamp_title">Zaman damgası dönüştürücü</string>
+    <string name="timestamp_description">Zaman damgalarını dönüştürün, tarih hesaplayın</string>
+    <string name="timestamp_keywords">timestamp, tarih, saat, unix, epoch, iso, saat dilimi, excel, filetime, ldap, webkit, cocoa, gps, süre, fark</string>
+    <string name="timestamp_mode_convert">Dönüştür</string>
+    <string name="timestamp_mode_calculate">Hesapla</string>
+    <string name="timestamp_input">Zaman damgaları veya tarihler, her satıra bir tane</string>
+    <string name="timestamp_read_as">Girdinin biçimi</string>
+    <string name="timestamp_auto_detect">Otomatik algıla</string>
+    <string name="timestamp_now">Şimdi</string>
+    <string name="timestamp_a_is_now">A = şimdi</string>
+    <string name="timestamp_date_a">Tarih A</string>
+    <string name="timestamp_date_b">Tarih B</string>
+    <string name="timestamp_a_plus_duration">A + süre</string>
+    <string name="timestamp_duration_input">Süre, örneğin PT90M veya -P1DT2H</string>
+    <string name="timestamp_quick_plus_hours">+%1$d sa</string>
+    <string name="timestamp_quick_plus_days">+%1$d gün</string>
+    <string name="timestamp_quick_minus_days">-%1$d gün</string>
+    <string name="timestamp_duration">Süre</string>
+    <string name="timestamp_result">Sonuç</string>
+    <string name="timestamp_epoch_unix_seconds">Unix saniyesi</string>
+    <string name="timestamp_epoch_unix_milliseconds">Unix milisaniyesi</string>
+    <string name="timestamp_epoch_unix_microseconds">Unix mikrosaniyesi</string>
+    <string name="timestamp_epoch_unix_nanoseconds">Unix nanosaniyesi</string>
+    <string name="timestamp_epoch_dotnet">.NET tick değeri</string>
+    <string name="timestamp_epoch_gps">GPS (18 s artık saniye farkı)</string>
+    <string name="timestamp_epoch_excel_1900">Excel seri numarası, 1900</string>
+    <string name="timestamp_epoch_excel_1904">Excel seri numarası, 1904</string>
+    <string name="timestamp_epoch_dos">Paketlenmiş FAT / DOS</string>
+    <string name="timestamp_kind_iso_local">UTC farkı olmayan ISO 8601, %1$s saatine göre</string>
+    <string name="timestamp_kind_date">Tarih, gün başlangıcı (%1$s)</string>
+    <string name="timestamp_read_as_kind">Okunan biçim: %1$s</string>
+    <string name="timestamp_row_local">Yerel, %1$s</string>
+    <string name="timestamp_row_day_and_week">Gün ve ISO haftası</string>
+    <string name="timestamp_row_relative">Şu ana göre</string>
+    <string name="timestamp_row_duration">Süre (ISO 8601)</string>
+    <string name="timestamp_row_calendar_difference">Takvim farkı</string>
+    <string name="timestamp_row_total_seconds">Toplam saniye</string>
+    <string name="timestamp_row_total_hours">Toplam saat</string>
+    <string name="timestamp_row_total_days">Toplam gün</string>
+    <string name="timestamp_row_business_days">İş günü (pzt–cum)</string>
+    <string name="timestamp_out_of_range">Aralık dışında</string>
+    <plurals name="timestamp_first_values">
+        <item quantity="one">%2$d değerin ilk %1$d tanesi gösteriliyor.</item>
+        <item quantity="other">%2$d değerin ilk %1$d tanesi gösteriliyor.</item>
+    </plurals>
+    <string name="timestamp_diff_years">%1$d yıl</string>
+    <string name="timestamp_diff_months">%1$d ay</string>
+    <string name="timestamp_diff_days">%1$d gün</string>
+    <string name="timestamp_diff_hours">%1$d sa</string>
+    <string name="timestamp_diff_minutes">%1$d dk</string>
+    <string name="timestamp_diff_seconds">%1$d sn</string>
+    <string name="timestamp_relative_now">şimdi</string>
+    <plurals name="timestamp_in_years">
+        <item quantity="one">%1$d yıl sonra</item>
+        <item quantity="other">%1$d yıl sonra</item>
+    </plurals>
+    <plurals name="timestamp_years_ago">
+        <item quantity="one">%1$d yıl önce</item>
+        <item quantity="other">%1$d yıl önce</item>
+    </plurals>
+    <plurals name="timestamp_in_months">
+        <item quantity="one">%1$d ay sonra</item>
+        <item quantity="other">%1$d ay sonra</item>
+    </plurals>
+    <plurals name="timestamp_months_ago">
+        <item quantity="one">%1$d ay önce</item>
+        <item quantity="other">%1$d ay önce</item>
+    </plurals>
+    <plurals name="timestamp_in_weeks">
+        <item quantity="one">%1$d hafta sonra</item>
+        <item quantity="other">%1$d hafta sonra</item>
+    </plurals>
+    <plurals name="timestamp_weeks_ago">
+        <item quantity="one">%1$d hafta önce</item>
+        <item quantity="other">%1$d hafta önce</item>
+    </plurals>
+    <plurals name="timestamp_in_days">
+        <item quantity="one">%1$d gün sonra</item>
+        <item quantity="other">%1$d gün sonra</item>
+    </plurals>
+    <plurals name="timestamp_days_ago">
+        <item quantity="one">%1$d gün önce</item>
+        <item quantity="other">%1$d gün önce</item>
+    </plurals>
+    <plurals name="timestamp_in_hours">
+        <item quantity="one">%1$d saat sonra</item>
+        <item quantity="other">%1$d saat sonra</item>
+    </plurals>
+    <plurals name="timestamp_hours_ago">
+        <item quantity="one">%1$d saat önce</item>
+        <item quantity="other">%1$d saat önce</item>
+    </plurals>
+    <plurals name="timestamp_in_minutes">
+        <item quantity="one">%1$d dakika sonra</item>
+        <item quantity="other">%1$d dakika sonra</item>
+    </plurals>
+    <plurals name="timestamp_minutes_ago">
+        <item quantity="one">%1$d dakika önce</item>
+        <item quantity="other">%1$d dakika önce</item>
+    </plurals>
+    <plurals name="timestamp_in_seconds">
+        <item quantity="one">%1$d saniye sonra</item>
+        <item quantity="other">%1$d saniye sonra</item>
+    </plurals>
+    <plurals name="timestamp_seconds_ago">
+        <item quantity="one">%1$d saniye önce</item>
+        <item quantity="other">%1$d saniye önce</item>
+    </plurals>
+    <string name="timestamp_enter_both_dates">Tarih A\'yı ve tarih B\'yi girin.</string>
+    <string name="timestamp_enter_date_a">Tarih A\'yı girin.</string>
+    <string name="timestamp_enter_date_b">Tarih B\'yi girin.</string>
+    <string name="timestamp_error_unreadable">Bu okunamadı. 1792186953 gibi bir Unix zaman damgası veya 2026-10-16T21:42:33Z gibi bir tarih girin.</string>
+    <string name="timestamp_error_epoch">%1$s olarak okunamadı. Bir sayı girin.</string>
+    <string name="timestamp_error_epoch_or_hex">%1$s olarak okunamadı. Bir sayı veya 0x ile başlayan hex değer girin.</string>
+    <string name="timestamp_error_date_a">Tarih A okunamadı. Bir Unix zaman damgası veya 2026-10-16T21:42:33Z gibi bir tarih girin.</string>
+    <string name="timestamp_error_date_b">Tarih B okunamadı. Bir Unix zaman damgası veya 2026-10-16T21:42:33Z gibi bir tarih girin.</string>
+    <string name="timestamp_error_duration">Bu süre okunamadı. PT90M, P1DT2H veya -P1W gibi ISO 8601 biçimini kullanın.</string>
+    <string name="timestamp_error_result_range">Sonuç aralık dışında. Daha kısa bir süre kullanın.</string>
+    <string name="timestamp_zone_title">Saat dilimi</string>
+    <string name="timestamp_zone_search">Şehir veya bölge ara</string>
+    <string name="timestamp_zone_no_match">“%1$s” ile eşleşen saat dilimi yok. Tokyo gibi bir şehir adı deneyin.</string>
+    <string name="timestamp_zone_selected">Seçili</string>
+</resources>

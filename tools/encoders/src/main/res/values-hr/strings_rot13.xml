@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rot13_title">ROT13 / klasične šifre</string>
+    <string name="rot13_description">ROT13, Cezar, Vigenère, XOR i druge</string>
+    <string name="rot13_keywords">rot13, šifra, cezar, caesar, rot47, atbash, vigenere, xor, ctf, cipher</string>
+    <string name="rot13_cipher">Šifra</string>
+    <string name="rot13_cipher_caesar">Cezar / ROT-N</string>
+    <string name="rot13_cipher_rot18">ROT18 (slova + znamenke)</string>
+    <string name="rot13_cipher_atbash">Atbash</string>
+    <string name="rot13_cipher_vigenere">Vigenère</string>
+    <string name="rot13_cipher_xor">XOR (ponavljajući ključ)</string>
+    <string name="rot13_input_text">Tekst</string>
+    <string name="rot13_input_hex">Hex za dešifriranje</string>
+    <string name="rot13_shift">Pomak</string>
+    <string name="rot13_show_all_shifts">Prikaži sve pomake</string>
+    <string name="rot13_key">Ključ</string>
+    <string name="rot13_encrypt">Šifriraj</string>
+    <string name="rot13_decrypt">Dešifriraj</string>
+    <string name="rot13_error_key_letters">Unesite ključ koji sadrži slova A-Z.</string>
+    <string name="rot13_error_key_empty">Unesite ključ za XOR.</string>
+    <string name="rot13_output_encrypted_hex">Šifrirano (hex)</string>
+    <string name="rot13_output_decrypted">Dešifrirano</string>
+    <string name="rot13_output_result">Rezultat</string>
+    <string name="rot13_all_shifts">Svi pomaci, najsličniji engleskom na vrhu</string>
+    <string name="rot13_shifts_shortened">Prikazan je početak, broj znakova: %1$,d. Kopiranjem retka kopira se cijeli tekst.</string>
+</resources>

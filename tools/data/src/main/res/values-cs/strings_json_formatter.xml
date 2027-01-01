@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_formatter_title">Formátovač JSON</string>
+    <string name="json_formatter_description">Formátování, validace a escapování JSON</string>
+    <string name="json_formatter_keywords">json, formátovat, minifikovat, validovat, ověřit, escapovat, stringify, strom, seřadit, odsazení</string>
+    <string name="json_formatter_mode_format">Formátovat</string>
+    <string name="json_formatter_mode_escape">Escapovat</string>
+    <string name="json_formatter_mode_unescape">Odescapovat</string>
+    <string name="json_formatter_text_input">Vstupní text</string>
+    <string name="json_formatter_lenient">Tolerantní</string>
+    <string name="json_formatter_tree_view">Stromové zobrazení</string>
+    <string name="json_formatter_error_string">Toto není platný řetězec JSON. %1$s</string>
+    <string name="json_formatter_error_try_lenient">%1$s Opravte chybu, nebo zapněte „Tolerantní“ a povolte tím komentáře, apostrofy, klíče bez uvozovek a koncové čárky.</string>
+</resources>

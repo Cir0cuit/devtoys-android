@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lorem_title">Lorem Ipsum जनरेटर</string>
+    <string name="lorem_description">प्लेसहोल्डर टेक्स्ट जनरेट करें</string>
+    <string name="lorem_keywords">lorem, ipsum, text, placeholder, dummy, डमी टेक्स्ट, नमूना टेक्स्ट</string>
+    <string name="lorem_unit">यूनिट</string>
+    <string name="lorem_unit_words">शब्द</string>
+    <string name="lorem_unit_sentences">वाक्य</string>
+    <string name="lorem_unit_paragraphs">पैराग्राफ़</string>
+    <string name="lorem_unit_characters">कैरेक्टर</string>
+    <string name="lorem_format_plain">सादा</string>
+    <string name="lorem_start_classic">“Lorem ipsum” से शुरू करें</string>
+    <string name="lorem_regenerate">फिर से जनरेट करें</string>
+    <string name="lorem_error_count">1 से %1$d तक की पूर्ण संख्या डालें।</string>
+    <string name="lorem_result">टेक्स्ट · %1$s · %2$s</string>
+    <plurals name="lorem_words">
+        <item quantity="one">%1$,d शब्द</item>
+        <item quantity="other">%1$,d शब्द</item>
+    </plurals>
+    <plurals name="lorem_chars">
+        <item quantity="one">%1$,d कैरेक्टर</item>
+        <item quantity="other">%1$,d कैरेक्टर</item>
+    </plurals>
+</resources>

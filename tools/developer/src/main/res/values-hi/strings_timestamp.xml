@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="timestamp_title">टाइमस्टैंप कन्वर्टर</string>
+    <string name="timestamp_description">टाइमस्टैंप बदलें और तारीखों की गणना करें</string>
+    <string name="timestamp_keywords">time, stamp, date, unix, epoch, iso, zone, excel, filetime, ldap, webkit, cocoa, gps, duration, difference, calculator, समय, तारीख, टाइम ज़ोन, अवधि, अंतर</string>
+    <string name="timestamp_mode_convert">बदलें</string>
+    <string name="timestamp_mode_calculate">गणना करें</string>
+    <string name="timestamp_input">टाइमस्टैंप या तारीखें, हर लाइन में एक</string>
+    <string name="timestamp_read_as">इनपुट का फ़ॉर्मैट</string>
+    <string name="timestamp_auto_detect">अपने-आप पहचानें</string>
+    <string name="timestamp_now">अभी</string>
+    <string name="timestamp_a_is_now">A = अभी</string>
+    <string name="timestamp_date_a">तारीख A</string>
+    <string name="timestamp_date_b">तारीख B</string>
+    <string name="timestamp_a_plus_duration">A + अवधि</string>
+    <string name="timestamp_duration_input">अवधि, जैसे PT90M या -P1DT2H</string>
+    <string name="timestamp_quick_plus_hours">+%1$d घं.</string>
+    <string name="timestamp_quick_plus_days">+%1$d दिन</string>
+    <string name="timestamp_quick_minus_days">-%1$d दिन</string>
+    <string name="timestamp_duration">अवधि</string>
+    <string name="timestamp_result">नतीजा</string>
+    <string name="timestamp_epoch_unix_seconds">Unix सेकंड</string>
+    <string name="timestamp_epoch_unix_milliseconds">Unix मिलीसेकंड</string>
+    <string name="timestamp_epoch_unix_microseconds">Unix माइक्रोसेकंड</string>
+    <string name="timestamp_epoch_unix_nanoseconds">Unix नैनोसेकंड</string>
+    <string name="timestamp_epoch_dotnet">.NET टिक</string>
+    <string name="timestamp_epoch_gps">GPS (18 s लीप ऑफ़सेट)</string>
+    <string name="timestamp_epoch_excel_1900">Excel सीरियल, 1900</string>
+    <string name="timestamp_epoch_excel_1904">Excel सीरियल, 1904</string>
+    <string name="timestamp_epoch_dos">FAT / DOS पैक्ड</string>
+    <string name="timestamp_kind_iso_local">बिना ऑफ़सेट वाला ISO 8601, समय %1$s का माना गया</string>
+    <string name="timestamp_kind_date">तारीख, %1$s में दिन की शुरुआत</string>
+    <string name="timestamp_read_as_kind">इस रूप में पढ़ा गया: %1$s</string>
+    <string name="timestamp_row_local">स्थानीय, %1$s</string>
+    <string name="timestamp_row_day_and_week">दिन और ISO सप्ताह</string>
+    <string name="timestamp_row_relative">अभी की तुलना में</string>
+    <string name="timestamp_row_duration">अवधि (ISO 8601)</string>
+    <string name="timestamp_row_calendar_difference">कैलेंडर के हिसाब से अंतर</string>
+    <string name="timestamp_row_total_seconds">कुल सेकंड</string>
+    <string name="timestamp_row_total_hours">कुल घंटे</string>
+    <string name="timestamp_row_total_days">कुल दिन</string>
+    <string name="timestamp_row_business_days">कार्यदिवस (सोम–शुक्र)</string>
+    <string name="timestamp_out_of_range">रेंज से बाहर</string>
+    <plurals name="timestamp_first_values">
+        <item quantity="one">%2$d में से पहली %1$d वैल्यू दिखाई जा रही है।</item>
+        <item quantity="other">%2$d में से पहली %1$d वैल्यू दिखाई जा रही हैं।</item>
+    </plurals>
+    <string name="timestamp_diff_years">%1$d साल</string>
+    <string name="timestamp_diff_months">%1$d माह</string>
+    <string name="timestamp_diff_days">%1$d दिन</string>
+    <string name="timestamp_diff_hours">%1$d घं.</string>
+    <string name="timestamp_diff_minutes">%1$d मि.</string>
+    <string name="timestamp_diff_seconds">%1$d से.</string>
+    <string name="timestamp_relative_now">अभी</string>
+    <plurals name="timestamp_in_years">
+        <item quantity="one">%1$d साल बाद</item>
+        <item quantity="other">%1$d साल बाद</item>
+    </plurals>
+    <plurals name="timestamp_years_ago">
+        <item quantity="one">%1$d साल पहले</item>
+        <item quantity="other">%1$d साल पहले</item>
+    </plurals>
+    <plurals name="timestamp_in_months">
+        <item quantity="one">%1$d महीने बाद</item>
+        <item quantity="other">%1$d महीने बाद</item>
+    </plurals>
+    <plurals name="timestamp_months_ago">
+        <item quantity="one">%1$d महीने पहले</item>
+        <item quantity="other">%1$d महीने पहले</item>
+    </plurals>
+    <plurals name="timestamp_in_weeks">
+        <item quantity="one">%1$d सप्ताह बाद</item>
+        <item quantity="other">%1$d सप्ताह बाद</item>
+    </plurals>
+    <plurals name="timestamp_weeks_ago">
+        <item quantity="one">%1$d सप्ताह पहले</item>
+        <item quantity="other">%1$d सप्ताह पहले</item>
+    </plurals>
+    <plurals name="timestamp_in_days">
+        <item quantity="one">%1$d दिन बाद</item>
+        <item quantity="other">%1$d दिन बाद</item>
+    </plurals>
+    <plurals name="timestamp_days_ago">
+        <item quantity="one">%1$d दिन पहले</item>
+        <item quantity="other">%1$d दिन पहले</item>
+    </plurals>
+    <plurals name="timestamp_in_hours">
+        <item quantity="one">%1$d घंटे बाद</item>
+        <item quantity="other">%1$d घंटे बाद</item>
+    </plurals>
+    <plurals name="timestamp_hours_ago">
+        <item quantity="one">%1$d घंटे पहले</item>
+        <item quantity="other">%1$d घंटे पहले</item>
+    </plurals>
+    <plurals name="timestamp_in_minutes">
+        <item quantity="one">%1$d मिनट बाद</item>
+        <item quantity="other">%1$d मिनट बाद</item>
+    </plurals>
+    <plurals name="timestamp_minutes_ago">
+        <item quantity="one">%1$d मिनट पहले</item>
+        <item quantity="other">%1$d मिनट पहले</item>
+    </plurals>
+    <plurals name="timestamp_in_seconds">
+        <item quantity="one">%1$d सेकंड बाद</item>
+        <item quantity="other">%1$d सेकंड बाद</item>
+    </plurals>
+    <plurals name="timestamp_seconds_ago">
+        <item quantity="one">%1$d सेकंड पहले</item>
+        <item quantity="other">%1$d सेकंड पहले</item>
+    </plurals>
+    <string name="timestamp_enter_both_dates">तारीख A और तारीख B डालें।</string>
+    <string name="timestamp_enter_date_a">तारीख A डालें।</string>
+    <string name="timestamp_enter_date_b">तारीख B डालें।</string>
+    <string name="timestamp_error_unreadable">इसे नहीं पढ़ा जा सका। 1792186953 जैसा Unix टाइमस्टैंप या 2026-10-16T21:42:33Z जैसी तारीख डालें।</string>
+    <string name="timestamp_error_epoch">इसे “%1$s” के रूप में नहीं पढ़ा जा सका। कोई संख्या डालें।</string>
+    <string name="timestamp_error_epoch_or_hex">इसे “%1$s” के रूप में नहीं पढ़ा जा सका। कोई संख्या या 0x वाली hex वैल्यू डालें।</string>
+    <string name="timestamp_error_date_a">तारीख A नहीं पढ़ी जा सकी। Unix टाइमस्टैंप या 2026-10-16T21:42:33Z जैसी तारीख डालें।</string>
+    <string name="timestamp_error_date_b">तारीख B नहीं पढ़ी जा सकी। Unix टाइमस्टैंप या 2026-10-16T21:42:33Z जैसी तारीख डालें।</string>
+    <string name="timestamp_error_duration">यह अवधि नहीं पढ़ी जा सकी। ISO 8601 इस्तेमाल करें, जैसे PT90M, P1DT2H या -P1W।</string>
+    <string name="timestamp_error_result_range">नतीजा रेंज से बाहर है। छोटी अवधि इस्तेमाल करें।</string>
+    <string name="timestamp_zone_title">टाइम ज़ोन</string>
+    <string name="timestamp_zone_search">शहर या क्षेत्र खोजें</string>
+    <string name="timestamp_zone_no_match">“%1$s” से मेल खाने वाला कोई टाइम ज़ोन नहीं है। Tokyo जैसे शहर का नाम आज़माएं।</string>
+    <string name="timestamp_zone_selected">चुना गया</string>
+</resources>

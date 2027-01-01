@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hash_title">Hash och kontrollsumma</string>
+    <string name="hash_description">Hasha text eller filer med MD5, SHA och CRC</string>
+    <string name="hash_keywords">md5, sha, checksum, checksumma, fil, crc32, sha256sum, verifiera, hasha, integritet</string>
+    <string name="hash_mode_text">Text</string>
+    <string name="hash_mode_files">Filer</string>
+    <string name="hash_text_label">Text</string>
+    <string name="hash_input_encoding">Indata</string>
+    <string name="hash_output_format">Utdata</string>
+    <string name="hash_choose_files">Välj filer</string>
+    <plurals name="hash_file_count">
+        <item quantity="one">%1$d fil</item>
+        <item quantity="other">%1$d filer</item>
+    </plurals>
+    <string name="hash_files_read_failed">Det gick inte att läsa filerna. Välj dem igen.</string>
+    <string name="hash_compare_label">Jämför med en kontrollsumma (valfritt)</string>
+    <string name="hash_compare_paste">Klistra in kontrollsumma</string>
+    <string name="hash_compare_match">Stämmer med %1$s</string>
+    <string name="hash_compare_no_match">Stämmer inte. Kontrollera att kontrollsumman är fullständig och att rätt algoritm är vald.</string>
+    <string name="hash_verify_open">Verifiera med en kontrollsummefil</string>
+    <string name="hash_verify_against">Verifierar mot %1$s</string>
+    <string name="hash_verify_stop">Stoppa verifieringen</string>
+    <string name="hash_verify_no_lines">Inga rader med kontrollsummor hittades i %1$s. Använd sha256sum- eller BSD-formatet.</string>
+    <string name="hash_status_ok">OK</string>
+    <string name="hash_status_failed">Stämmer inte</string>
+    <string name="hash_status_pending">Kontrolleras</string>
+    <string name="hash_status_missing">Saknas</string>
+    <plurals name="hash_verify_rest_pending">
+        <item quantity="one">%1$,d fil i listan kontrolleras</item>
+        <item quantity="other">%1$,d filer i listan kontrolleras</item>
+    </plurals>
+    <plurals name="hash_verify_rest_missing">
+        <item quantity="one">%1$,d fil i listan har inte valts</item>
+        <item quantity="other">%1$,d filer i listan har inte valts</item>
+    </plurals>
+    <string name="hash_copy_all">Kopiera allt</string>
+</resources>

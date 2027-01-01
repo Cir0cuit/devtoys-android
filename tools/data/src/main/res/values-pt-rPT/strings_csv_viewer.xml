@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="csv_viewer_title">Visualizador e conversor CSV</string>
+    <string name="csv_viewer_description">Ver CSV ou JSON em tabela e converter</string>
+    <string name="csv_viewer_keywords">tsv, tabela, ver, html, markdown, json, sql, colunas, folha de cálculo</string>
+    <string name="csv_viewer_input">Entrada CSV, TSV ou JSON</string>
+    <string name="csv_viewer_delimiter">Delimitador</string>
+    <string name="csv_viewer_delimiter_auto">Automático</string>
+    <string name="csv_viewer_delimiter_comma">Vírgula</string>
+    <string name="csv_viewer_delimiter_semicolon">Ponto e vírgula</string>
+    <string name="csv_viewer_delimiter_tab">Tabulação</string>
+    <string name="csv_viewer_delimiter_pipe">Barra vertical</string>
+    <string name="csv_viewer_delimiter_auto_comma">Auto: vírgula</string>
+    <string name="csv_viewer_delimiter_auto_semicolon">Auto: ponto e vírgula</string>
+    <string name="csv_viewer_delimiter_auto_tab">Auto: tabulação</string>
+    <string name="csv_viewer_delimiter_auto_pipe">Auto: barra vertical</string>
+    <string name="csv_viewer_delimiter_auto_other">Auto: %1$s</string>
+    <string name="csv_viewer_header">Cabeçalho</string>
+    <string name="csv_viewer_export_as">Exportar como</string>
+    <string name="csv_viewer_infer_types">Detetar números, booleanos e null</string>
+    <string name="csv_viewer_table_name">Nome da tabela</string>
+    <string name="csv_viewer_empty_as_null">Vazio como NULL</string>
+    <string name="csv_viewer_save_file">Guardar ficheiro %1$s</string>
+    <string name="csv_viewer_export_failed">Não foi possível criar a exportação em %1$s.</string>
+    <plurals name="csv_viewer_data_rows">
+        <item quantity="one">%1$,d linha de dados</item>
+        <item quantity="many">%1$,d de linhas de dados</item>
+        <item quantity="other">%1$,d linhas de dados</item>
+    </plurals>
+    <plurals name="csv_viewer_columns">
+        <item quantity="one">%1$,d coluna</item>
+        <item quantity="many">%1$,d de colunas</item>
+        <item quantity="other">%1$,d colunas</item>
+    </plurals>
+    <string name="csv_viewer_size">%1$s, %2$s.</string>
+    <string name="csv_viewer_size_json">%1$s, %2$s. Entrada lida como JSON.</string>
+    <string name="csv_viewer_size_first_rows">%1$s, %2$s. A mostrar as primeiras %3$,d linhas.</string>
+    <string name="csv_viewer_size_first_rows_json">%1$s, %2$s. A mostrar as primeiras %3$,d linhas. Entrada lida como JSON.</string>
+    <string name="csv_viewer_size_first_columns">%1$s, %2$s. A mostrar as primeiras %3$d colunas.</string>
+    <string name="csv_viewer_size_first_columns_json">%1$s, %2$s. A mostrar as primeiras %3$d colunas. Entrada lida como JSON.</string>
+    <string name="csv_viewer_size_first_both">%1$s, %2$s. A mostrar as primeiras %3$,d linhas e %4$d colunas.</string>
+    <string name="csv_viewer_size_first_both_json">%1$s, %2$s. A mostrar as primeiras %3$,d linhas e %4$d colunas. Entrada lida como JSON.</string>
+    <string name="csv_viewer_tap_hint">Toque numa célula para a ver por inteiro.</string>
+    <string name="csv_viewer_empty">Introduza CSV ou um array JSON de objetos para ver uma tabela.</string>
+    <string name="csv_viewer_column">Coluna %1$d</string>
+    <string name="csv_viewer_open_cell">Mostrar a célula inteira</string>
+    <string name="csv_viewer_cell_empty">(vazia)</string>
+    <string name="csv_viewer_notice_unclosed_quote">As aspas abertas na linha %1$d nunca são fechadas, por isso tudo o que se segue é uma única célula.</string>
+    <string name="csv_viewer_error_json">Não foi possível ler a entrada como JSON. %1$s Use um array de objetos ou texto CSV.</string>
+    <string name="csv_viewer_error_too_many_cells">Este JSON precisa de uma tabela de %1$s e %2$s, o que é demasiado grande. É possível que cada objeto use chaves diferentes.</string>
+    <plurals name="csv_viewer_needed_rows">
+        <item quantity="one">%1$,d linha</item>
+        <item quantity="many">%1$,d de linhas</item>
+        <item quantity="other">%1$,d linhas</item>
+    </plurals>
+    <plurals name="csv_viewer_needed_columns">
+        <item quantity="one">%1$,d coluna</item>
+        <item quantity="many">%1$,d de colunas</item>
+        <item quantity="other">%1$,d colunas</item>
+    </plurals>
+</resources>

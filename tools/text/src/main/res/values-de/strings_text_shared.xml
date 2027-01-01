@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_shared_text">Text</string>
+    <string name="text_shared_regex">Regex</string>
+    <string name="text_shared_ignore_case">Groß/klein egal</string>
+    <string name="text_shared_use_result">Ergebnis als Eingabe verwenden</string>
+    <string name="text_shared_regex_slow">Die Suche hat länger als 2 s gedauert. Ein genaueres Muster oder einen kürzeren Text verwenden.</string>
+    <string name="text_shared_regex_too_deep">Das Muster braucht bei diesem Text zu viel Arbeitsspeicher. Wiederholte Gruppen vereinfachen oder den Text kürzen.</string>
+    <string name="text_shared_regex_stuck">Frühere Muster laufen noch. Die App vollständig schließen und wieder öffnen, um Regex zu verwenden.</string>
+</resources>

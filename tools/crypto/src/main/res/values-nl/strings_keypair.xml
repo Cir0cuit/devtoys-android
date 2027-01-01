@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keypair_title">Sleutelpaargenerator</string>
+    <string name="keypair_description">RSA- en EC-sleutels genereren als PEM, SSH of JWK</string>
+    <string name="keypair_keywords">rsa, ec, ecdsa, ssh, pem, jwk, publieke sleutel, openbare sleutel, privésleutel, public key, private key, key pair, openssh</string>
+    <string name="keypair_type">Sleuteltype</string>
+    <string name="keypair_ssh_comment">SSH-opmerking (optioneel)</string>
+    <string name="keypair_generate">Genereren</string>
+    <string name="keypair_generating">Genereren… RSA 4096 kan enkele seconden duren.</string>
+    <string name="keypair_error">Kan de sleutel niet genereren (%1$s). Probeer een ander sleuteltype.</string>
+    <string name="keypair_ssh_public">Publieke OpenSSH-sleutel</string>
+    <string name="keypair_ssh_fingerprint">SSH-vingerafdruk</string>
+    <string name="keypair_public_pem">Publieke sleutel (SPKI PEM)</string>
+    <string name="keypair_private_pem">Privésleutel (PKCS#8 PEM)</string>
+    <string name="keypair_public_jwk">Publieke JWK</string>
+    <string name="keypair_private_jwk">Privé-JWK</string>
+    <string name="keypair_save_public">Publieke sleutel opslaan</string>
+    <string name="keypair_save_private">Privésleutel opslaan</string>
+</resources>

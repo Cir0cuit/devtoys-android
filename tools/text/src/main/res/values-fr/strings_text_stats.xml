@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_stats_title">Statistiques de texte</string>
+    <string name="text_stats_description">Compter les caractères, mots, lignes et octets</string>
+    <string name="text_stats_keywords">compter, compteur, statistiques, analyse, longueur, mots, caractères, octets, graphèmes, lignes, count</string>
+    <string name="text_stats_chars">Caractères (unités UTF-16)</string>
+    <string name="text_stats_code_points">Points de code</string>
+    <string name="text_stats_graphemes">Graphèmes (caractères visibles)</string>
+    <string name="text_stats_words">Mots</string>
+    <string name="text_stats_sentences">Phrases</string>
+    <string name="text_stats_lines">Lignes</string>
+    <plurals name="text_stats_lines_value">
+        <item quantity="one">%1$d (%2$d non vide)</item>
+        <item quantity="many">%1$d (%2$d non vides)</item>
+        <item quantity="other">%1$d (%2$d non vides)</item>
+    </plurals>
+    <string name="text_stats_longest_line">Ligne la plus longue</string>
+    <plurals name="text_stats_longest_line_value">
+        <item quantity="one">%1$d caractère</item>
+        <item quantity="many">%1$d de caractères</item>
+        <item quantity="other">%1$d caractères</item>
+    </plurals>
+    <string name="text_stats_line_endings">Fins de ligne</string>
+    <string name="text_stats_line_endings_none">Aucune</string>
+    <string name="text_stats_line_endings_mixed">Mixtes (%1$s)</string>
+    <string name="text_stats_bytes">Octets</string>
+    <string name="text_stats_latin1_not_encodable">Latin-1 : non encodable</string>
+    <string name="text_stats_reading_time">Temps de lecture</string>
+    <string name="text_stats_under_one_minute">moins de 1 min</string>
+    <plurals name="text_stats_minutes">
+        <item quantity="one">%1$d min</item>
+        <item quantity="many">%1$d min</item>
+        <item quantity="other">%1$d min</item>
+    </plurals>
+    <string name="text_stats_top_words">Mots les plus fréquents</string>
+</resources>

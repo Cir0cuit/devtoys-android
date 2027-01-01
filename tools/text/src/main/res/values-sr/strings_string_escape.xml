@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="string_escape_title">Ескејповање стрингова</string>
+    <string name="string_escape_description">Ескејповање стрингова за код, SQL, шел или CSV</string>
+    <string name="string_escape_keywords">escape, unescape, string, json, java, kotlin, regex, unicode, деескејповање, наводници, специјални знакови, shell</string>
+    <string name="string_escape_format">Формат</string>
+    <string name="string_escape_format_sql">SQL стринг</string>
+    <string name="string_escape_format_csv">CSV поље</string>
+    <string name="string_escape_format_regex">Регекс литерал</string>
+    <string name="string_escape_escape">Ескејпуј</string>
+    <string name="string_escape_unescape">Деескејпуј</string>
+    <string name="string_escape_escaped">Ескејповано</string>
+    <string name="string_escape_unescaped">Деескејповано</string>
+    <string name="string_escape_error_unknown">Није могуће деескејповати текст.</string>
+    <string name="string_escape_error_code_point">Кодна тачка на позицији %1$d је изнад U+10FFFF. Користите највише 6 хекс цифара, до 10FFFF.</string>
+    <plurals name="string_escape_error_hex_digits">
+        <item quantity="one">Неисправна ескејп секвенца на позицији %1$d: очекивана је %2$d хекс цифра. Обичну обрнуту косу црту пишите као %3$s.</item>
+        <item quantity="few">Неисправна ескејп секвенца на позицији %1$d: очекиване су %2$d хекс цифре. Обичну обрнуту косу црту пишите као %3$s.</item>
+        <item quantity="other">Неисправна ескејп секвенца на позицији %1$d: очекивано је %2$d хекс цифара. Обичну обрнуту косу црту пишите као %3$s.</item>
+    </plurals>
+    <string name="string_escape_error_lone_backslash">Неупарена обрнута коса црта на позицији %1$d. Обичну обрнуту косу црту пишите као %2$s.</string>
+    <string name="string_escape_error_unknown_escape">Непозната ескејп секвенца %1$s на позицији %2$d. Обичну обрнуту косу црту пишите као %3$s.</string>
+    <string name="string_escape_error_braces">Неисправна ескејп секвенца %1$s на позицији %2$d. Унесите 1 до 6 хекс цифара између витичастих заграда.</string>
+    <string name="string_escape_error_single_quote">Незатворен апостроф на позицији %1$d. Додајте завршни \'.</string>
+    <string name="string_escape_error_double_quote">Незатворен наводник. Додајте завршни \".</string>
+    <string name="string_escape_error_csv_end">Поље почиње наводником, али се не завршава њиме. Додајте завршни \".</string>
+    <string name="string_escape_error_csv_unpaired">Неупарен наводник у пољу. Удвостручите сваки наводник унутар поља под наводницима (\"\").</string>
+</resources>

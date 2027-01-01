@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idgen_title">Generatore di ID e token</string>
+    <string name="idgen_description">ULID, NanoID, Snowflake, KSUID, token</string>
+    <string name="idgen_keywords">ulid, nanoid, snowflake, ksuid, objectid, token, segreto, secret, chiave api, api key, id, identificatore, ispezionare, decodificare</string>
+    <string name="idgen_tab_inspect">Ispeziona</string>
+    <string name="idgen_field_id">ID</string>
+    <string name="idgen_type">Tipo</string>
+    <string name="idgen_kind_token">Token casuale</string>
+    <string name="idgen_alphabet">Alfabeto</string>
+    <string name="idgen_alphabet_url">URL-safe</string>
+    <string name="idgen_alphabet_alphanumeric">Alfanumerico</string>
+    <string name="idgen_hex">Hex</string>
+    <string name="idgen_alphabet_numbers">Numeri</string>
+    <string name="idgen_alphabet_custom">Personalizzato</string>
+    <string name="idgen_custom_alphabet">Alfabeto personalizzato</string>
+    <string name="idgen_error_alphabet">L\'alfabeto personalizzato deve avere almeno 2 caratteri diversi. Spazi ed emoji non contano.</string>
+    <string name="idgen_size">Lunghezza</string>
+    <string name="idgen_epoch">Epoch</string>
+    <string name="idgen_machine_id">ID macchina (0-1023)</string>
+    <string name="idgen_error_machine">L\'ID macchina deve essere un numero intero da 0 a 1023.</string>
+    <string name="idgen_bytes">Byte</string>
+    <string name="idgen_encoding">Codifica</string>
+    <string name="idgen_prefix">Prefisso, es. sk_live_</string>
+    <plurals name="idgen_entropy">
+        <item quantity="one">%1$d bit di entropia.</item>
+        <item quantity="many">%1$d di bit di entropia.</item>
+        <item quantity="other">%1$d bit di entropia.</item>
+    </plurals>
+    <plurals name="idgen_collision">
+        <item quantity="one">Probabilità di collisione dell\'1%% dopo questo numero di ID: circa %1$s.</item>
+        <item quantity="many">Probabilità di collisione dell\'1%% dopo questo numero di ID: circa %1$s.</item>
+        <item quantity="other">Probabilità di collisione dell\'1%% dopo questo numero di ID: circa %1$s.</item>
+    </plurals>
+    <string name="idgen_million">%1$.1f milioni</string>
+    <string name="idgen_billion">%1$.1f miliardi</string>
+    <string name="idgen_trillion">%1$.1f mila miliardi</string>
+</resources>

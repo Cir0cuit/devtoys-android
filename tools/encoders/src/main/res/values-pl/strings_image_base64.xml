@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="image_base64_title">Obraz ↔ Base64</string>
+    <string name="image_base64_description">Zamiana obrazów na Base64 i odwrotnie</string>
+    <string name="image_base64_keywords">zdjęcie, grafika, obrazek, kodowanie, dekodowanie, data uri, png, jpeg, image</string>
+    <string name="image_base64_mode_encode">Na Base64</string>
+    <string name="image_base64_mode_decode">Na obraz</string>
+    <string name="image_base64_pick_image">Wybierz obraz</string>
+    <string name="image_base64_take_photo">Zrób zdjęcie</string>
+    <string name="image_base64_no_camera">Brak dostępnej aplikacji aparatu</string>
+    <string name="image_base64_add_prefix">Dodaj prefiks data URI</string>
+    <string name="image_base64_selected_image">Wybrany obraz</string>
+    <string name="image_base64_save_txt">Zapisz jako .txt</string>
+    <string name="image_base64_copy_all">Skopiuj wszystko</string>
+    <string name="image_base64_copy_all_unavailable">Skopiuj wszystko, niedostępne: tekst za długi dla schowka</string>
+    <string name="image_base64_clipboard_too_long">Tekst jest za długi dla schowka Androida. Zapisz go jako plik tekstowy.</string>
+    <string name="image_base64_shortened">Widoczne pierwsze znaki: %1$d z %2$,d.</string>
+    <string name="image_base64_warning_not_image">Nie udało się odczytać tego pliku jako obrazu, więc wynik to zakodowane surowe bajty pliku.</string>
+    <string name="image_base64_error_too_large">Ten obraz jest za duży, aby go wczytać. Spróbuj z mniejszym.</string>
+    <string name="image_base64_error_open">Nie udało się wczytać obrazu: nie można otworzyć pliku. Spróbuj z innym plikiem.</string>
+    <string name="image_base64_error_load_reason">Nie udało się wczytać obrazu: %1$s. Spróbuj z innym plikiem.</string>
+    <string name="image_base64_error_load">Nie udało się wczytać obrazu. Spróbuj z innym plikiem.</string>
+    <string name="image_base64_load_txt">Wczytaj .txt</string>
+    <string name="image_base64_save_png">Zapisz PNG</string>
+    <string name="image_base64_decode_input">Base64 lub data URI</string>
+    <string name="image_base64_preview">Podgląd · %1$d × %2$d</string>
+    <string name="image_base64_decoded_image">Zdekodowany obraz</string>
+    <string name="image_base64_share_chooser">Udostępnij obraz</string>
+    <string name="image_base64_error_share">Nie udało się udostępnić obrazu</string>
+    <string name="image_base64_error_not_image">Ten tekst Base64 nie jest obrazem, który to urządzenie potrafi odczytać. Sprawdź, czy jest kompletny.</string>
+    <string name="image_base64_error_invalid">Nie udało się zdekodować tego tekstu Base64. Sprawdź, czy jest kompletny.</string>
+    <string name="image_base64_error_too_large_device">Ten obraz jest za duży dla tego urządzenia. Spróbuj z mniejszym.</string>
+    <string name="image_base64_error_clipboard_empty">W schowku nie ma tekstu. Najpierw skopiuj Base64.</string>
+    <string name="image_base64_error_clipboard">Nie udało się odczytać schowka. Spróbuj wczytać plik .txt.</string>
+    <string name="image_base64_error_text_file_reason">Nie udało się odczytać pliku tekstowego: %1$s</string>
+    <string name="image_base64_error_text_file">Nie udało się odczytać pliku tekstowego.</string>
+</resources>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="number_base_title">Конвертер систем числення</string>
+    <string name="number_base_description">Конвертація чисел між bin, oct, dec і hex</string>
+    <string name="number_base_keywords">основа, двійкова, вісімкова, десяткова, шістнадцяткова, hex, доповняльний код, зі знаком, endian, порядок байтів, radix, base</string>
+    <string name="number_base_number">Число</string>
+    <string name="number_base_input_base">Основа вхідного числа</string>
+    <string name="number_base_tab_dec">Dec</string>
+    <string name="number_base_tab_hex">Hex</string>
+    <string name="number_base_tab_bin">Bin</string>
+    <string name="number_base_tab_oct">Oct</string>
+    <string name="number_base_width">Розрядність</string>
+    <string name="number_base_width_any">Будь-яка</string>
+    <string name="number_base_width_bits">%1$d-бітна</string>
+    <string name="number_base_other_base">Інша основа</string>
+    <string name="number_base_group_digits">Групувати цифри</string>
+    <string name="number_base_prefix">Префікс</string>
+    <string name="number_base_decimal">Десяткове</string>
+    <string name="number_base_unsigned">Без знака</string>
+    <string name="number_base_signed">Зі знаком</string>
+    <string name="number_base_hexadecimal">Шістнадцяткове</string>
+    <string name="number_base_binary">Двійкове</string>
+    <string name="number_base_octal">Вісімкове</string>
+    <string name="number_base_base_n">Основа %1$d</string>
+    <string name="number_base_bytes_big_endian">Байти, big-endian</string>
+    <string name="number_base_bytes_little_endian">Байти, little-endian</string>
+    <string name="number_base_error_decimal">Це не десяткове число. Використовуйте цифри 0-9.</string>
+    <string name="number_base_error_hexadecimal">Це не шістнадцяткове число. Використовуйте цифри 0-9 і A-F.</string>
+    <string name="number_base_error_binary">Це не двійкове число. Використовуйте лише 0 і 1.</string>
+    <string name="number_base_error_octal">Це не вісімкове число. Використовуйте цифри 0-7.</string>
+    <plurals name="number_base_error_too_wide">
+        <item quantity="one">Це число не вміщується у %1$d біт. Виберіть більшу розрядність або «Будь-яка».</item>
+        <item quantity="few">Це число не вміщується у %1$d біти. Виберіть більшу розрядність або «Будь-яка».</item>
+        <item quantity="many">Це число не вміщується у %1$d бітів. Виберіть більшу розрядність або «Будь-яка».</item>
+        <item quantity="other">Це число не вміщується у %1$d біта. Виберіть більшу розрядність або «Будь-яка».</item>
+    </plurals>
+</resources>

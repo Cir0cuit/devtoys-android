@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ip_converter_title">IP एड्रेस कन्वर्टर</string>
+    <string name="ip_converter_description">IPv4 और IPv6 एड्रेस बदलें और जांचें</string>
+    <string name="ip_converter_keywords">ip, ipv4, ipv6, address, decimal, hex, binary, ptr, reverse dns, ula, 6to4, mapped, आईपी, पता, बाइनरी</string>
+    <string name="ip_converter_input">IP एड्रेस, पूर्णांक या 0x hex</string>
+    <string name="ip_converter_error">192.168.1.1 जैसा IPv4 एड्रेस, 2001:db8::1 जैसा IPv6 एड्रेस या 3232235777 या 0xC0A80101 जैसी संख्या डालें।</string>
+    <string name="ip_converter_dotted">डॉटेड दशमलव</string>
+    <string name="ip_converter_decimal">दशमलव</string>
+    <string name="ip_converter_hex">Hex</string>
+    <string name="ip_converter_octal">ऑक्टल</string>
+    <string name="ip_converter_binary">बाइनरी</string>
+    <string name="ip_converter_compressed">संक्षिप्त रूप</string>
+    <string name="ip_converter_expanded">पूरा रूप</string>
+    <string name="ip_converter_mapped">IPv4-मैप्ड IPv6</string>
+    <string name="ip_converter_6to4">6to4 प्रीफ़िक्स</string>
+    <string name="ip_converter_embedded">एम्बेड किया गया IPv4</string>
+    <string name="ip_converter_ptr">रिवर्स DNS (PTR)</string>
+    <string name="ip_converter_url">URL में लिखने का रूप</string>
+    <string name="ip_converter_generate_ula">ULA /48 जनरेट करें</string>
+    <string name="ip_converter_ula">रैंडम यूनीक लोकल प्रीफ़िक्स (RFC 4193)</string>
+</resources>

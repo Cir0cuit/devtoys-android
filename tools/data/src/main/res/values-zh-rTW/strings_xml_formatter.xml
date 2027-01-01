@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_formatter_title">XML 格式化</string>
+    <string name="xml_formatter_description">格式化、壓縮 XML，並以 XPath 查詢</string>
+    <string name="xml_formatter_keywords">xml, 美化, 排版, 壓縮, 查詢, 縮排, xpath, format, minify</string>
+    <string name="xml_formatter_input">XML 輸入</string>
+    <string name="xml_formatter_xpath">XPath 查詢（選填）</string>
+    <string name="xml_formatter_xpath_hint">預設命名空間請使用 d:</string>
+    <string name="xml_formatter_formatted">格式化後的 XML</string>
+    <string name="xml_formatter_minified">壓縮後的 XML</string>
+    <string name="xml_formatter_xpath_result">結果</string>
+    <string name="xml_formatter_no_matches">沒有相符項目</string>
+    <plurals name="xml_formatter_matches">
+        <item quantity="other">%1$d 個相符項目</item>
+    </plurals>
+    <plurals name="xml_formatter_matches_limited">
+        <item quantity="other">%1$d 個相符項目，僅顯示前 %2$d 個</item>
+    </plurals>
+    <string name="xml_formatter_error_dtd">不支援 DTD 內部子集</string>
+    <string name="xml_formatter_error_end_tag">應為 %1$s，但找到 %2$s</string>
+    <string name="xml_formatter_error_query">無法執行查詢。%1$s</string>
+    <string name="xml_formatter_error_xpath">XPath 運算式無效。請檢查語法，例如 %1$s。</string>
+    <string name="xml_formatter_error_xpath_reason">XPath 運算式無效。%1$s。請檢查語法，例如 %2$s。</string>
+</resources>

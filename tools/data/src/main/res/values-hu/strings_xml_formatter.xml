@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_formatter_title">XML-formázó</string>
+    <string name="xml_formatter_description">XML formázása, minimalizálása, XPath-lekérdezés</string>
+    <string name="xml_formatter_keywords">xml, format, minify, xpath, formázás, minimalizálás, lekérdezés</string>
+    <string name="xml_formatter_input">XML-bemenet</string>
+    <string name="xml_formatter_xpath">XPath-lekérdezés (nem kötelező)</string>
+    <string name="xml_formatter_xpath_hint">Alapértelmezett névtérhez: d:</string>
+    <string name="xml_formatter_formatted">Formázott XML</string>
+    <string name="xml_formatter_minified">Minimalizált XML</string>
+    <string name="xml_formatter_xpath_result">Eredmény</string>
+    <string name="xml_formatter_no_matches">Nincs találat</string>
+    <plurals name="xml_formatter_matches">
+        <item quantity="one">%1$d találat</item>
+        <item quantity="other">%1$d találat</item>
+    </plurals>
+    <plurals name="xml_formatter_matches_limited">
+        <item quantity="one">%1$d találat, az első %2$d látható</item>
+        <item quantity="other">%1$d találat, az első %2$d látható</item>
+    </plurals>
+    <string name="xml_formatter_error_dtd">DTD belső részhalmaza (internal subset) nem támogatott</string>
+    <string name="xml_formatter_error_end_tag">várt címke: %1$s, talált címke: %2$s</string>
+    <string name="xml_formatter_error_query">A lekérdezés nem futtatható. %1$s</string>
+    <string name="xml_formatter_error_xpath">Érvénytelen XPath-kifejezés. Ellenőrizze a szintaxist, például: %1$s.</string>
+    <string name="xml_formatter_error_xpath_reason">Érvénytelen XPath-kifejezés. %1$s. Ellenőrizze a szintaxist, például: %2$s.</string>
+</resources>

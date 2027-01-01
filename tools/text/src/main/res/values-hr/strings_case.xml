@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="case_title">Pretvornik velikih i malih slova</string>
+    <string name="case_description">Velika i mala slova, title, camel, snake ili kebab case</string>
+    <string name="case_keywords">velika slova, mala slova, upper, lower, camel, snake, kebab, title, slug, slugify, train, dot</string>
+    <string name="case_upper">Velika slova</string>
+    <string name="case_lower">Mala slova</string>
+    <string name="case_title_case">Velika početna slova</string>
+    <string name="case_sentence">Kao u rečenici</string>
+    <string name="case_slug">Slug</string>
+    <string name="case_ascii_fold">ASCII bez dijakritika</string>
+    <string name="case_swap">Obrnuta veličina slova</string>
+    <string name="case_alternating">Naizmjenična veličina slova</string>
+    <string name="case_detected">Prepoznato: %1$s</string>
+    <string name="case_share_named">Podijeli: %1$s</string>
+    <string name="case_device_locale">Regionalna shema uređaja za običan tekst</string>
+    <string name="case_hint">Dodirnite redak za kopiranje, dugo pritisnite za dijeljenje.</string>
+</resources>

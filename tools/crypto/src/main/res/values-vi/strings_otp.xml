@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="otp_title">Tạo mã OTP</string>
+    <string name="otp_description">Tạo và kiểm tra mã TOTP và HOTP</string>
+    <string name="otp_keywords">totp, hotp, 2fa, mfa, otpauth, authenticator, xác thực hai yếu tố, xác thực 2 bước, mã dùng một lần</string>
+    <string name="otp_secret">Secret (Base32) hoặc URI otpauth</string>
+    <string name="otp_generate_secret">Tạo secret</string>
+    <string name="otp_issuer">Bên phát hành</string>
+    <string name="otp_account">Tài khoản</string>
+    <string name="otp_type_totp">TOTP (thời gian)</string>
+    <string name="otp_type_hotp">HOTP (bộ đếm)</string>
+    <plurals name="otp_digits">
+        <item quantity="other">%1$d chữ số</item>
+    </plurals>
+    <string name="otp_counter">Bộ đếm</string>
+    <string name="otp_counter_invalid">Nhập số nguyên từ 0 trở lên.</string>
+    <string name="otp_period">Chu kỳ (giây)</string>
+    <string name="otp_period_invalid">Nhập chu kỳ từ 1 đến 86400 giây; thông thường là 30.</string>
+    <string name="otp_empty">Nhập secret Base32, dán URI otpauth hoặc tạo secret mới.</string>
+    <string name="otp_next_in">Mã tiếp theo sau %1$d giây</string>
+    <string name="otp_code_current">Mã hiện tại</string>
+    <string name="otp_code_previous">Mã trước đó</string>
+    <string name="otp_code_next">Mã tiếp theo</string>
+    <string name="otp_code_counter">Mã (bộ đếm %1$d)</string>
+    <string name="otp_code_counter_next">Mã tiếp theo (bộ đếm %1$d)</string>
+    <string name="otp_uri">URI otpauth</string>
+    <string name="otp_check">Kiểm tra mã</string>
+    <string name="otp_check_current">Hợp lệ ở bước hiện tại.</string>
+    <string name="otp_check_previous">Hợp lệ ở bước trước. Đồng hồ hoặc bộ đếm bên kia chậm một bước.</string>
+    <string name="otp_check_next">Hợp lệ ở bước tiếp theo. Đồng hồ hoặc bộ đếm bên kia nhanh một bước.</string>
+    <string name="otp_check_invalid">Không hợp lệ trong phạm vi một bước. Kiểm tra secret, thuật toán, số chữ số và đồng hồ của thiết bị.</string>
+    <string name="otp_error_base32">“%1$s” không phải ký tự Base32. Chỉ dùng chữ cái A-Z và chữ số 2-7.</string>
+    <string name="otp_error_secret_short">Secret quá ngắn. Nhập ít nhất 2 ký tự Base32.</string>
+    <string name="otp_error_uri_malformed" formatted="false">URI otpauth sai định dạng. Viết dấu cách trong nhãn thành %20.</string>
+    <string name="otp_error_uri_scheme">URI phải bắt đầu bằng otpauth://.</string>
+    <string name="otp_error_uri_type">Loại trong URI phải là totp hoặc hotp, ví dụ: otpauth://totp/...</string>
+    <string name="otp_error_uri_no_secret">URI không có tham số secret.</string>
+    <string name="otp_error_algorithm">Không hỗ trợ thuật toán %1$s. Dùng SHA1, SHA256 hoặc SHA512.</string>
+    <string name="otp_error_digits">Số chữ số phải là 6, 7 hoặc 8.</string>
+    <string name="otp_error_uri_period">Chu kỳ phải là số giây lớn hơn 0.</string>
+</resources>

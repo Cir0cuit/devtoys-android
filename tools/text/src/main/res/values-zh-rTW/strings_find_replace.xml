@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_replace_title">尋找與取代</string>
+    <string name="find_replace_description">取代文字或正規表示式的相符項目</string>
+    <string name="find_replace_keywords">尋找, 取代, 搜尋, 替換, 正規表示式, regex, sed</string>
+    <string name="find_replace_find">尋找</string>
+    <string name="find_replace_with">取代為</string>
+    <string name="find_replace_with_syntax">取代為 (%1$s)</string>
+    <string name="find_replace_whole_word">全字拼寫須相符</string>
+    <string name="find_replace_multiline">^$ 比對每行</string>
+    <string name="find_replace_dot_all">. 符合換行字元</string>
+    <string name="find_replace_result">結果</string>
+    <plurals name="find_replace_count">
+        <item quantity="other">已取代 %1$d 個相符項目</item>
+    </plurals>
+    <string name="find_replace_share_result">分享結果</string>
+    <string name="find_replace_copy_result">複製結果</string>
+    <string name="find_replace_error_pattern">模式無效：%1$s。請用 \\ 跳脫特殊字元，或關閉「Regex」。</string>
+    <string name="find_replace_error_pattern_at">模式無效：%1$s，位置接近第 %2$d 個字元。請用 \\ 跳脫特殊字元，或關閉「Regex」。</string>
+    <string name="find_replace_error_replacement">取代文字無效：%1$s。若要輸入 $ 本身，請寫成 %2$s；若要輸入 \\ 本身，請寫成 %3$s。</string>
+    <string name="find_replace_error_group">取代文字無效：%1$s。請使用模式中存在的群組編號。</string>
+</resources>

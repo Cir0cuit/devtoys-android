@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_diff_title">文本比较</string>
+    <string name="text_diff_description">逐行比较两段文本</string>
+    <string name="text_diff_keywords">diff, patch, unified, 对比, 差异, 补丁, 找不同</string>
+    <string name="text_diff_old_text">旧文本</string>
+    <string name="text_diff_new_text">新文本</string>
+    <string name="text_diff_differences">差异</string>
+    <string name="text_diff_open_old">打开文件作为旧文本</string>
+    <string name="text_diff_open_new">打开文件作为新文本</string>
+    <string name="text_diff_swap">交换新旧文本</string>
+    <string name="text_diff_copy_differences">复制差异</string>
+    <string name="text_diff_share_patch">分享补丁</string>
+    <string name="text_diff_save_patch">保存补丁</string>
+    <string name="text_diff_mode_words">单词</string>
+    <string name="text_diff_mode_chars">字符</string>
+    <string name="text_diff_mode_patch">补丁</string>
+    <string name="text_diff_trim_lines">忽略行首尾空格</string>
+    <string name="text_diff_ignore_spaces">忽略空格</string>
+    <string name="text_diff_ignore_blank_lines">忽略空行</string>
+    <string name="text_diff_summary">%1$s，%2$s</string>
+    <plurals name="text_diff_summary_lines">
+        <item quantity="other">+%1$d −%2$d 行</item>
+    </plurals>
+    <plurals name="text_diff_summary_changes">
+        <item quantity="other">%1$d 处更改</item>
+    </plurals>
+    <string name="text_diff_computing">正在计算…</string>
+    <string name="text_diff_empty">请输入要比较的文本。</string>
+    <string name="text_diff_identical">两段文本相同。</string>
+    <string name="text_diff_only_line_endings">所有行均一致，仅换行符不同。</string>
+    <string name="text_diff_none_with_options">在当前的忽略选项下没有差异。</string>
+    <string name="text_diff_too_many_differences">两段文本差异过多，无法比较。请分成较短的部分再比较。</string>
+    <string name="text_diff_too_large">文本过大，无法比较。请分成较短的部分再比较。</string>
+    <string name="text_diff_binary_file">这似乎是二进制文件。请改为打开文本文件。</string>
+</resources>

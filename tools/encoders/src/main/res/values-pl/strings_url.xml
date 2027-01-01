@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="url_title">Koder / dekoder URL</string>
+    <string name="url_description">Kodowanie, dekodowanie i analiza adresów URL</string>
+    <string name="url_keywords">koduj, dekoduj, kodowanie, parsowanie, parametry, query, utm, procent, link, percent</string>
+    <string name="url_mode_parse">Parsuj</string>
+    <string name="url_mode_component">Komponent</string>
+    <string name="url_mode_full">Cały URL</string>
+    <string name="url_mode_form">Formularz</string>
+    <string name="url_decode_repeatedly">Dekoduj wielokrotnie</string>
+    <string name="url_warning_lone_percent">Po niektórych znakach „%” nie ma dwóch cyfr szesnastkowych; pozostawiono je bez zmian.</string>
+    <string name="url_warning_invalid_utf8">Kody procentowe nie tworzą prawidłowego UTF-8; nieprawidłowe bajty są pokazane jako �.</string>
+    <string name="url_parse_input">URL do sparsowania</string>
+    <string name="url_part_scheme">Schemat</string>
+    <string name="url_part_user_info">Dane użytkownika</string>
+    <string name="url_part_host">Host</string>
+    <string name="url_part_port">Port</string>
+    <string name="url_part_path">Ścieżka</string>
+    <string name="url_part_fragment">Fragment</string>
+    <string name="url_query_parameters">Parametry zapytania</string>
+    <string name="url_without_tracking">Bez parametrów śledzących</string>
+</resources>

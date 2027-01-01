@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rot13_title">ROT13 / Κλασικοί κρυπταλγόριθμοι</string>
+    <string name="rot13_description">ROT13, Καίσαρας, Vigenère, XOR και άλλα</string>
+    <string name="rot13_keywords">cipher, κρυπτογράφηση, caesar, rot47, atbash, vigenere, ctf, γρίφος, κρυπταλγόριθμος</string>
+    <string name="rot13_cipher">Κρυπταλγόριθμος</string>
+    <string name="rot13_cipher_caesar">Καίσαρας / ROT-N</string>
+    <string name="rot13_cipher_rot18">ROT18 (γράμματα + ψηφία)</string>
+    <string name="rot13_cipher_atbash">Atbash</string>
+    <string name="rot13_cipher_vigenere">Vigenère</string>
+    <string name="rot13_cipher_xor">XOR (επαναλαμβανόμενο κλειδί)</string>
+    <string name="rot13_input_text">Κείμενο</string>
+    <string name="rot13_input_hex">Hex για αποκρυπτογράφηση</string>
+    <string name="rot13_shift">Μετατόπιση</string>
+    <string name="rot13_show_all_shifts">Εμφάνιση όλων των μετατοπίσεων</string>
+    <string name="rot13_key">Κλειδί</string>
+    <string name="rot13_encrypt">Κρυπτογράφηση</string>
+    <string name="rot13_decrypt">Αποκρυπτογράφηση</string>
+    <string name="rot13_error_key_letters">Εισαγάγετε ένα κλειδί που περιέχει γράμματα A-Z.</string>
+    <string name="rot13_error_key_empty">Εισαγάγετε ένα κλειδί για το XOR.</string>
+    <string name="rot13_output_encrypted_hex">Κρυπτογραφημένο (hex)</string>
+    <string name="rot13_output_decrypted">Αποκρυπτογραφημένο</string>
+    <string name="rot13_output_result">Αποτέλεσμα</string>
+    <string name="rot13_all_shifts">Όλες οι μετατοπίσεις, πρώτα όσες μοιάζουν περισσότερο με αγγλικά</string>
+    <string name="rot13_shifts_shortened">Οι πρώτοι %1$,d χαρακτήρες. Η αντιγραφή μιας γραμμής αντιγράφει ολόκληρο το κείμενο.</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_replace_title">Găsește și înlocuiește</string>
+    <string name="find_replace_description">Înlocuiește text sau potriviri regex</string>
+    <string name="find_replace_keywords">find, replace, căutare, caută, înlocuire, regex, substituție, sed</string>
+    <string name="find_replace_find">Găsește</string>
+    <string name="find_replace_with">Înlocuiește cu</string>
+    <string name="find_replace_with_syntax">Înlocuiește cu (%1$s)</string>
+    <string name="find_replace_whole_word">Cuvânt întreg</string>
+    <string name="find_replace_multiline">^$ pe fiecare linie</string>
+    <string name="find_replace_dot_all">. include linia nouă</string>
+    <string name="find_replace_result">Rezultat</string>
+    <plurals name="find_replace_count">
+        <item quantity="one">%1$d potrivire înlocuită</item>
+        <item quantity="few">%1$d potriviri înlocuite</item>
+        <item quantity="other">%1$d de potriviri înlocuite</item>
+    </plurals>
+    <string name="find_replace_share_result">Distribuie rezultatul</string>
+    <string name="find_replace_copy_result">Copiază rezultatul</string>
+    <string name="find_replace_error_pattern">Model nevalid: %1$s. Escapează caracterele speciale cu \\ sau dezactivează „Regex”.</string>
+    <string name="find_replace_error_pattern_at">Model nevalid: %1$s, în jurul poziției %2$d. Escapează caracterele speciale cu \\ sau dezactivează „Regex”.</string>
+    <string name="find_replace_error_replacement">Text de înlocuire nevalid: %1$s. Scrie %2$s pentru un $ literal și %3$s pentru un \\ literal.</string>
+    <string name="find_replace_error_group">Text de înlocuire nevalid: %1$s. Folosește un număr de grup care există în model.</string>
+</resources>

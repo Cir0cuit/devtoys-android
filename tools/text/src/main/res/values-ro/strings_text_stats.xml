@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_stats_title">Statistici text</string>
+    <string name="text_stats_description">Numără caractere, cuvinte, linii și byți</string>
+    <string name="text_stats_keywords">numărare, count, analiză, lungime, cuvinte, caractere, byți, bytes, grafeme, linii, contor de cuvinte</string>
+    <string name="text_stats_chars">Caractere (unități UTF-16)</string>
+    <string name="text_stats_code_points">Puncte de cod</string>
+    <string name="text_stats_graphemes">Grafeme (caractere vizibile)</string>
+    <string name="text_stats_words">Cuvinte</string>
+    <string name="text_stats_sentences">Propoziții</string>
+    <string name="text_stats_lines">Linii</string>
+    <plurals name="text_stats_lines_value">
+        <item quantity="one">%1$d (%2$d nu este goală)</item>
+        <item quantity="few">%1$d (%2$d nu sunt goale)</item>
+        <item quantity="other">%1$d (%2$d nu sunt goale)</item>
+    </plurals>
+    <string name="text_stats_longest_line">Cea mai lungă linie</string>
+    <plurals name="text_stats_longest_line_value">
+        <item quantity="one">%1$d caracter</item>
+        <item quantity="few">%1$d caractere</item>
+        <item quantity="other">%1$d de caractere</item>
+    </plurals>
+    <string name="text_stats_line_endings">Sfârșituri de linie</string>
+    <string name="text_stats_line_endings_none">Niciunul</string>
+    <string name="text_stats_line_endings_mixed">Mixte (%1$s)</string>
+    <string name="text_stats_bytes">Byți</string>
+    <string name="text_stats_latin1_not_encodable">Latin-1: nu poate fi codificat</string>
+    <string name="text_stats_reading_time">Timp de citire</string>
+    <string name="text_stats_under_one_minute">sub 1 min</string>
+    <plurals name="text_stats_minutes">
+        <item quantity="one">%1$d min</item>
+        <item quantity="few">%1$d min</item>
+        <item quantity="other">%1$d min</item>
+    </plurals>
+    <string name="text_stats_top_words">Cele mai frecvente cuvinte</string>
+</resources>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cidr_title">Υπολογισμός CIDR</string>
+    <string name="cidr_description">Υπολογισμός εύρους διευθύνσεων υποδικτύου</string>
+    <string name="cidr_keywords">ip, υποδίκτυο, subnet, δίκτυο, μάσκα δικτύου, netmask, vlsm, διαίρεση, εύρος, range, συγχώνευση, aggregate, wildcard, διεύθυνση ip</string>
+    <string name="cidr_mode_subnet">Υποδίκτυο</string>
+    <string name="cidr_mode_split">Διαίρεση</string>
+    <string name="cidr_mode_range">Εύρος</string>
+    <string name="cidr_mode_merge">Συγχώνευση</string>
+    <string name="cidr_input">Διεύθυνση και πρόθεμα ή μάσκα δικτύου</string>
+    <string name="cidr_network">Δίκτυο</string>
+    <string name="cidr_netmask">Μάσκα δικτύου</string>
+    <string name="cidr_wildcard">Μάσκα wildcard</string>
+    <string name="cidr_netmask_hex">Μάσκα δικτύου, hex</string>
+    <string name="cidr_netmask_binary">Μάσκα δικτύου, δυαδικό</string>
+    <string name="cidr_broadcast">Broadcast</string>
+    <string name="cidr_no_broadcast_link">Καμία (σύνδεση σημείου προς σημείο)</string>
+    <string name="cidr_no_broadcast_host">Καμία (μεμονωμένο host)</string>
+    <string name="cidr_first_host">Πρώτο host</string>
+    <string name="cidr_last_host">Τελευταίο host</string>
+    <string name="cidr_usable_hosts">Χρησιμοποιήσιμα host</string>
+    <string name="cidr_first_address">Πρώτη διεύθυνση</string>
+    <string name="cidr_last_address">Τελευταία διεύθυνση</string>
+    <string name="cidr_total_addresses">Σύνολο διευθύνσεων</string>
+    <string name="cidr_subnets_64">Υποδίκτυα /64</string>
+    <string name="cidr_reverse_zone">Ζώνη αντίστροφου DNS</string>
+    <string name="cidr_all_addresses">Όλες οι διευθύνσεις</string>
+    <string name="cidr_tests">Διευθύνσεις για έλεγχο, μία ανά γραμμή</string>
+    <string name="cidr_membership">Πού ανήκουν οι διευθύνσεις</string>
+    <string name="cidr_member_in">%1$s: ανήκει στο %2$s</string>
+    <string name="cidr_member_none">%1$s: δεν ανήκει σε κανένα εύρος</string>
+    <string name="cidr_member_invalid">%1$s: δεν είναι διεύθυνση IP</string>
+    <string name="cidr_split_input">Δίκτυο προς διαίρεση</string>
+    <string name="cidr_split_by_prefix">Ανά πρόθεμα</string>
+    <string name="cidr_split_by_hosts">Ανά πλήθος host</string>
+    <string name="cidr_split_prefix">Νέο μήκος προθέματος</string>
+    <string name="cidr_split_hosts">Host ανά υποδίκτυο, π.χ. 50, 20, 10</string>
+    <string name="cidr_subnets_label">Υποδίκτυα</string>
+    <plurals name="cidr_subnets">
+        <item quantity="one">%1$d υποδίκτυο</item>
+        <item quantity="other">%1$d υποδίκτυα</item>
+    </plurals>
+    <plurals name="cidr_subnets_shown">
+        <item quantity="one">Εμφανίζεται %1$d από %2$d υποδίκτυο.</item>
+        <item quantity="other">Εμφανίζονται τα πρώτα %1$d από %2$d υποδίκτυα.</item>
+    </plurals>
+    <string name="cidr_subnet_usable">χρησιμοποιήσιμα: %1$d</string>
+    <string name="cidr_subnet_needs_usable">απαιτούμενα: %1$d, χρησιμοποιήσιμα: %2$d</string>
+    <string name="cidr_share_csv">Κοινοποίηση ως CSV</string>
+    <string name="cidr_range_start">Αρχική διεύθυνση</string>
+    <string name="cidr_range_end">Τελική διεύθυνση</string>
+    <string name="cidr_range_result">Μπλοκ CIDR</string>
+    <string name="cidr_merge_input">Λίστα CIDR, ένα ανά γραμμή</string>
+    <string name="cidr_merge_result">Μετά τη συγχώνευση (από %1$d σε %2$d)</string>
+    <string name="cidr_error_empty">Εισαγάγετε διεύθυνση και πρόθεμα, π.χ. 192.168.1.0/24.</string>
+    <string name="cidr_error_address">Το «%1$s» δεν είναι διεύθυνση IPv4 ή IPv6. Χρησιμοποιήστε μορφή όπως 192.168.1.0/24 ή 2001:db8::/32.</string>
+    <string name="cidr_error_parts">Εισαγάγετε μία διεύθυνση και ένα πρόθεμα, π.χ. 192.168.1.0/24.</string>
+    <string name="cidr_error_prefix">Το «%1$s» δεν είναι μήκος προθέματος ούτε συνεχόμενη μάσκα δικτύου όπως 255.255.255.0.</string>
+    <string name="cidr_error_prefix_range">Το μήκος προθέματος πρέπει να είναι από 0 έως %1$d.</string>
+    <string name="cidr_error_invalid">Μη έγκυρο εύρος CIDR.</string>
+    <string name="cidr_error_line">Γραμμή %1$d: %2$s</string>
+    <string name="cidr_error_list">Δεν ήταν δυνατή η ανάγνωση της λίστας.</string>
+    <string name="cidr_error_new_prefix">Εισαγάγετε το νέο μήκος προθέματος ως αριθμό, π.χ. 26.</string>
+    <string name="cidr_error_new_prefix_range">Το νέο πρόθεμα πρέπει να είναι από %1$d έως %2$d.</string>
+    <string name="cidr_error_no_counts">Εισαγάγετε πλήθη host χωρισμένα με κόμμα, π.χ. 50, 20, 10.</string>
+    <string name="cidr_error_host_count">Το «%1$s» δεν είναι πλήθος host. Εισαγάγετε ακέραιους αριθμούς μεγαλύτερους από 0.</string>
+    <plurals name="cidr_error_too_many_counts">
+        <item quantity="one">Εισαγάγετε το πολύ %1$d πλήθος host.</item>
+        <item quantity="other">Εισαγάγετε το πολύ %1$d πλήθη host.</item>
+    </plurals>
+    <plurals name="cidr_error_hosts_do_not_fit">
+        <item quantity="one">%1$d host δεν χωρά σε ένα /%2$s. Χρησιμοποιήστε μικρότερο πρόθεμα.</item>
+        <item quantity="other">%1$d host δεν χωρούν σε ένα /%2$s. Χρησιμοποιήστε μικρότερο πρόθεμα.</item>
+    </plurals>
+    <plurals name="cidr_error_no_room">
+        <item quantity="one">Δεν υπάρχει αρκετός χώρος: %1$d host δεν χωρά σε ό,τι απομένει από το %2$s.</item>
+        <item quantity="other">Δεν υπάρχει αρκετός χώρος: %1$d host δεν χωρούν σε ό,τι απομένει από το %2$s.</item>
+    </plurals>
+    <string name="cidr_error_split">Δεν ήταν δυνατή η διαίρεση αυτού του δικτύου.</string>
+    <string name="cidr_error_start">Η αρχή δεν είναι διεύθυνση IPv4 ή IPv6.</string>
+    <string name="cidr_error_end">Το τέλος δεν είναι διεύθυνση IPv4 ή IPv6.</string>
+    <string name="cidr_error_mixed_range">Η αρχή και το τέλος πρέπει να είναι και τα δύο IPv4 ή και τα δύο IPv6.</string>
+    <string name="cidr_error_reversed_range">Η αρχική διεύθυνση είναι μετά την τελική. Εναλλάξτε τις.</string>
+    <string name="cidr_error_convert">Δεν ήταν δυνατή η μετατροπή αυτού του εύρους.</string>
+</resources>

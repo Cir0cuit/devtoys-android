@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unicode_inspector_title">Inspektor Unicode</string>
+    <string name="unicode_inspector_description">Inspeksi code point dan temukan karakter tersembunyi</string>
+    <string name="unicode_inspector_keywords">ascii, table, tabel, code point, invisible, tak terlihat, zero width, bidi, homoglyph, normalize, normalisasi, nfc, utf-8, character</string>
+    <string name="unicode_inspector_tab_inspect">Inspeksi</string>
+    <string name="unicode_inspector_tab_normalize">Normalisasi</string>
+    <string name="unicode_inspector_tab_ascii">Tabel ASCII</string>
+    <plurals name="unicode_inspector_code_points">
+        <item quantity="other">%1$d code point</item>
+    </plurals>
+    <plurals name="unicode_inspector_suspicious">
+        <item quantity="other">%1$d karakter tak terlihat atau pengubah arah teks, disorot di bawah.</item>
+    </plurals>
+    <string name="unicode_inspector_remove">Hapus</string>
+    <string name="unicode_inspector_scripts">Aksara: %1$s</string>
+    <string name="unicode_inspector_mixed_scripts">Aksara campuran dalam satu kata: %1$s. Huruf yang tampak sama bisa jadi berbeda.</string>
+    <string name="unicode_inspector_unassigned">Belum ditetapkan</string>
+    <string name="unicode_inspector_unknown_category">Kategori tidak dikenal</string>
+    <string name="unicode_inspector_no_block">Tanpa blok</string>
+    <plurals name="unicode_inspector_form_same">
+        <item quantity="other">%1$s, %2$d code point, sama dengan input</item>
+    </plurals>
+    <plurals name="unicode_inspector_form_differs">
+        <item quantity="other">%1$s, %2$d code point, berbeda dari input</item>
+    </plurals>
+    <string name="unicode_inspector_ascii_dec">Dec</string>
+    <string name="unicode_inspector_ascii_hex">Hex</string>
+    <string name="unicode_inspector_ascii_oct">Oct</string>
+    <string name="unicode_inspector_ascii_binary">Biner</string>
+    <string name="unicode_inspector_ascii_char">Char</string>
+</resources>

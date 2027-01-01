@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_tools">Araçlar</string>
+    <string name="tab_favorites">Favoriler</string>
+    <string name="tab_settings">Ayarlar</string>
+    <string name="tools_search">%1$d araçta ara</string>
+    <string name="tools_search_clear">Aramayı temizle</string>
+    <string name="tools_search_empty">“%1$s” ile eşleşen araç yok. Daha kısa bir kelime deneyin.</string>
+    <string name="tools_recent">Son kullanılanlar</string>
+    <string name="tools_favorite">Favori</string>
+    <string name="favorites_empty">Henüz favori yok</string>
+    <string name="favorites_empty_note">Bir araç açıp yıldıza dokunun veya listede araca uzun basın.</string>
+    <string name="share_no_tool">Bunu açabilecek bir araç yok</string>
+    <string name="share_open_failed">Dosya açılamadı: %1$s</string>
+    <string name="share_open_image">Resmi açacak araç</string>
+    <string name="share_open_text">Metni açacak araç</string>
+    <string name="share_open_file">“%1$s” dosyasını açacak araç</string>
+    <string name="settings_language">Dil</string>
+    <string name="settings_language_system">Sistem varsayılanı</string>
+    <string name="settings_appearance">Görünüm</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_theme_system">Sistem</string>
+    <string name="settings_theme_light">Açık</string>
+    <string name="settings_theme_dark">Koyu</string>
+    <string name="settings_accent">Vurgu rengi</string>
+    <string name="settings_amoled">AMOLED siyahı</string>
+    <string name="settings_amoled_note">Koyu temada tam siyah arka plan</string>
+    <string name="settings_amoled_unavailable">Koyu temada kullanılabilir</string>
+    <string name="settings_display">Ekran</string>
+    <string name="settings_hide_status_bar">Durum çubuğunu gizle</string>
+    <string name="settings_accessibility">Erişilebilirlik</string>
+    <string name="settings_high_contrast">Yüksek kontrast</string>
+    <string name="settings_high_contrast_note">Metin ve çerçevelerde daha güçlü kontrast</string>
+    <string name="settings_about">Hakkında</string>
+    <string name="settings_report">Hata bildir veya özellik iste</string>
+    <string name="settings_source">Kaynak kodu</string>
+    <string name="settings_libraries">Açık kaynak lisansları</string>
+    <string name="settings_license">Lisans (Apache 2.0)</string>
+    <string name="settings_privacy">Gizlilik politikası</string>
+    <string name="settings_version">Sürüm %1$s</string>
+</resources>

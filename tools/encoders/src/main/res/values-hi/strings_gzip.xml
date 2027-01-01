@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gzip_description">GZip, Zlib, Deflate कंप्रेस और डीकंप्रेस करें</string>
+    <string name="gzip_keywords">gzip, zlib, deflate, inflate, compress, decompress, gz, कंप्रेस, डीकंप्रेस, संपीड़न</string>
+    <string name="gzip_mode_compress">कंप्रेस करें</string>
+    <string name="gzip_mode_decompress">डीकंप्रेस करें</string>
+    <string name="gzip_encoding_hex">Hex</string>
+    <string name="gzip_input_compress">कंप्रेस करने के लिए टेक्स्ट</string>
+    <string name="gzip_input_decompress">डीकंप्रेस करने के लिए Base64 या hex</string>
+    <string name="gzip_close_file">फ़ाइल बंद करें</string>
+    <string name="gzip_summary">%1$s · %2$s → %3$s</string>
+    <string name="gzip_summary_ratio">%1$s · %2$s → %3$s (%4$d%%)</string>
+    <string name="gzip_output_decompressed">डीकंप्रेस किया गया</string>
+    <string name="gzip_output_hex">कंप्रेस किया गया (hex)</string>
+    <string name="gzip_output_base64">कंप्रेस किया गया (Base64)</string>
+    <string name="gzip_too_large_to_show">यहां दिखाने के लिए बहुत बड़ा है। इसके बजाय फ़ाइल के रूप में सेव करें।</string>
+    <string name="gzip_error_invalid">यह मान्य %1$s डेटा नहीं है या अधूरा है। देखें कि पूरा इनपुट कॉपी किया गया है या नहीं।</string>
+    <string name="gzip_error_output_too_large">डीकंप्रेस किया गया डेटा %1$s से बड़ा है।</string>
+    <string name="gzip_error_file_too_large">यह फ़ाइल %1$s से बड़ी है।</string>
+    <string name="gzip_error_file_open">फ़ाइल नहीं खोली जा सकी।</string>
+</resources>

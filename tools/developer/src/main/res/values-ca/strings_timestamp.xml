@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="timestamp_title">Convertidor de marques de temps</string>
+    <string name="timestamp_description">Converteix marques de temps i calcula dates</string>
+    <string name="timestamp_keywords">timestamp, hora, data, unix, epoch, iso, fus horari, excel, filetime, ldap, webkit, cocoa, gps, durada, diferència, calculadora</string>
+    <string name="timestamp_mode_convert">Converteix</string>
+    <string name="timestamp_mode_calculate">Calcula</string>
+    <string name="timestamp_input">Marques de temps o dates, una per línia</string>
+    <string name="timestamp_read_as">Llegeix l\'entrada com a</string>
+    <string name="timestamp_auto_detect">Detecció automàtica</string>
+    <string name="timestamp_now">Ara</string>
+    <string name="timestamp_a_is_now">A = ara</string>
+    <string name="timestamp_date_a">Data A</string>
+    <string name="timestamp_date_b">Data B</string>
+    <string name="timestamp_a_plus_duration">A + durada</string>
+    <string name="timestamp_duration_input">Durada, com ara PT90M o -P1DT2H</string>
+    <string name="timestamp_quick_plus_hours">+%1$d h</string>
+    <string name="timestamp_quick_plus_days">+%1$d d</string>
+    <string name="timestamp_quick_minus_days">-%1$d d</string>
+    <string name="timestamp_duration">Durada</string>
+    <string name="timestamp_result">Resultat</string>
+    <string name="timestamp_epoch_unix_seconds">Segons Unix</string>
+    <string name="timestamp_epoch_unix_milliseconds">Mil·lisegons Unix</string>
+    <string name="timestamp_epoch_unix_microseconds">Microsegons Unix</string>
+    <string name="timestamp_epoch_unix_nanoseconds">Nanosegons Unix</string>
+    <string name="timestamp_epoch_dotnet">Ticks de .NET</string>
+    <string name="timestamp_epoch_gps">GPS (18 s intercalars de diferència)</string>
+    <string name="timestamp_epoch_excel_1900">Número de sèrie d\'Excel, 1900</string>
+    <string name="timestamp_epoch_excel_1904">Número de sèrie d\'Excel, 1904</string>
+    <string name="timestamp_epoch_dos">FAT / DOS empaquetat</string>
+    <string name="timestamp_kind_iso_local">ISO 8601 sense desplaçament, en hora local (%1$s)</string>
+    <string name="timestamp_kind_date">Data, inici del dia (%1$s)</string>
+    <string name="timestamp_read_as_kind">Llegit com a: %1$s</string>
+    <string name="timestamp_row_local">Local, %1$s</string>
+    <string name="timestamp_row_day_and_week">Dia i setmana ISO</string>
+    <string name="timestamp_row_relative">Relatiu</string>
+    <string name="timestamp_row_duration">Durada (ISO 8601)</string>
+    <string name="timestamp_row_calendar_difference">Diferència de calendari</string>
+    <string name="timestamp_row_total_seconds">Total de segons</string>
+    <string name="timestamp_row_total_hours">Total d\'hores</string>
+    <string name="timestamp_row_total_days">Total de dies</string>
+    <string name="timestamp_row_business_days">Dies feiners (dl.–dv.)</string>
+    <string name="timestamp_out_of_range">Fora de l\'interval</string>
+    <plurals name="timestamp_first_values">
+        <item quantity="one">Es mostra el primer valor (%1$d de %2$d).</item>
+        <item quantity="many">Es mostren els primers %1$d valors d\'un total de %2$d.</item>
+        <item quantity="other">Es mostren els primers %1$d valors d\'un total de %2$d.</item>
+    </plurals>
+    <string name="timestamp_diff_years">%1$d a</string>
+    <string name="timestamp_diff_months">%1$d m</string>
+    <string name="timestamp_diff_days">%1$d d</string>
+    <string name="timestamp_diff_hours">%1$d h</string>
+    <string name="timestamp_diff_minutes">%1$d min</string>
+    <string name="timestamp_diff_seconds">%1$d s</string>
+    <string name="timestamp_relative_now">ara</string>
+    <plurals name="timestamp_in_years">
+        <item quantity="one">d\'aquí a %1$d any</item>
+        <item quantity="many">d\'aquí a %1$d d\'anys</item>
+        <item quantity="other">d\'aquí a %1$d anys</item>
+    </plurals>
+    <plurals name="timestamp_years_ago">
+        <item quantity="one">fa %1$d any</item>
+        <item quantity="many">fa %1$d d\'anys</item>
+        <item quantity="other">fa %1$d anys</item>
+    </plurals>
+    <plurals name="timestamp_in_months">
+        <item quantity="one">d\'aquí a %1$d mes</item>
+        <item quantity="many">d\'aquí a %1$d de mesos</item>
+        <item quantity="other">d\'aquí a %1$d mesos</item>
+    </plurals>
+    <plurals name="timestamp_months_ago">
+        <item quantity="one">fa %1$d mes</item>
+        <item quantity="many">fa %1$d de mesos</item>
+        <item quantity="other">fa %1$d mesos</item>
+    </plurals>
+    <plurals name="timestamp_in_weeks">
+        <item quantity="one">d\'aquí a %1$d setmana</item>
+        <item quantity="many">d\'aquí a %1$d de setmanes</item>
+        <item quantity="other">d\'aquí a %1$d setmanes</item>
+    </plurals>
+    <plurals name="timestamp_weeks_ago">
+        <item quantity="one">fa %1$d setmana</item>
+        <item quantity="many">fa %1$d de setmanes</item>
+        <item quantity="other">fa %1$d setmanes</item>
+    </plurals>
+    <plurals name="timestamp_in_days">
+        <item quantity="one">d\'aquí a %1$d dia</item>
+        <item quantity="many">d\'aquí a %1$d de dies</item>
+        <item quantity="other">d\'aquí a %1$d dies</item>
+    </plurals>
+    <plurals name="timestamp_days_ago">
+        <item quantity="one">fa %1$d dia</item>
+        <item quantity="many">fa %1$d de dies</item>
+        <item quantity="other">fa %1$d dies</item>
+    </plurals>
+    <plurals name="timestamp_in_hours">
+        <item quantity="one">d\'aquí a %1$d hora</item>
+        <item quantity="many">d\'aquí a %1$d d\'hores</item>
+        <item quantity="other">d\'aquí a %1$d hores</item>
+    </plurals>
+    <plurals name="timestamp_hours_ago">
+        <item quantity="one">fa %1$d hora</item>
+        <item quantity="many">fa %1$d d\'hores</item>
+        <item quantity="other">fa %1$d hores</item>
+    </plurals>
+    <plurals name="timestamp_in_minutes">
+        <item quantity="one">d\'aquí a %1$d minut</item>
+        <item quantity="many">d\'aquí a %1$d de minuts</item>
+        <item quantity="other">d\'aquí a %1$d minuts</item>
+    </plurals>
+    <plurals name="timestamp_minutes_ago">
+        <item quantity="one">fa %1$d minut</item>
+        <item quantity="many">fa %1$d de minuts</item>
+        <item quantity="other">fa %1$d minuts</item>
+    </plurals>
+    <plurals name="timestamp_in_seconds">
+        <item quantity="one">d\'aquí a %1$d segon</item>
+        <item quantity="many">d\'aquí a %1$d de segons</item>
+        <item quantity="other">d\'aquí a %1$d segons</item>
+    </plurals>
+    <plurals name="timestamp_seconds_ago">
+        <item quantity="one">fa %1$d segon</item>
+        <item quantity="many">fa %1$d de segons</item>
+        <item quantity="other">fa %1$d segons</item>
+    </plurals>
+    <string name="timestamp_enter_both_dates">Introdueix la data A i la data B.</string>
+    <string name="timestamp_enter_date_a">Introdueix la data A.</string>
+    <string name="timestamp_enter_date_b">Introdueix la data B.</string>
+    <string name="timestamp_error_unreadable">No es pot llegir. Introdueix una marca de temps Unix com 1792186953 o una data com 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_epoch">No es pot llegir com a «%1$s». Introdueix un número.</string>
+    <string name="timestamp_error_epoch_or_hex">No es pot llegir com a «%1$s». Introdueix un número o un valor hex amb 0x.</string>
+    <string name="timestamp_error_date_a">No es pot llegir la data A. Introdueix una marca de temps Unix o una data com 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_date_b">No es pot llegir la data B. Introdueix una marca de temps Unix o una data com 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_duration">No es pot llegir aquesta durada. Usa ISO 8601, com ara PT90M, P1DT2H o -P1W.</string>
+    <string name="timestamp_error_result_range">El resultat és fora de l\'interval admès. Usa una durada més curta.</string>
+    <string name="timestamp_zone_title">Fus horari</string>
+    <string name="timestamp_zone_search">Cerca una ciutat o regió</string>
+    <string name="timestamp_zone_no_match">Cap fus horari coincideix amb «%1$s». Prova el nom d\'una ciutat, com ara Madrid.</string>
+    <string name="timestamp_zone_selected">Seleccionat</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="number_base_title">Convertidor de bases numèriques</string>
+    <string name="number_base_description">Converteix nombres entre bin, oct, dec i hex</string>
+    <string name="number_base_keywords">base, convertidor, binari, octal, decimal, hexadecimal, complement a dos, signe, endian, radix</string>
+    <string name="number_base_number">Nombre</string>
+    <string name="number_base_input_base">Base d\'entrada</string>
+    <string name="number_base_tab_dec">Dec</string>
+    <string name="number_base_tab_hex">Hex</string>
+    <string name="number_base_tab_bin">Bin</string>
+    <string name="number_base_tab_oct">Oct</string>
+    <string name="number_base_width">Amplada de bits</string>
+    <string name="number_base_width_any">Qualsevol</string>
+    <string name="number_base_width_bits">%1$d bits</string>
+    <string name="number_base_other_base">Altra base</string>
+    <string name="number_base_group_digits">Agrupa els dígits</string>
+    <string name="number_base_prefix">Prefix</string>
+    <string name="number_base_decimal">Decimal</string>
+    <string name="number_base_unsigned">Sense signe</string>
+    <string name="number_base_signed">Amb signe</string>
+    <string name="number_base_hexadecimal">Hexadecimal</string>
+    <string name="number_base_binary">Binari</string>
+    <string name="number_base_octal">Octal</string>
+    <string name="number_base_base_n">Base %1$d</string>
+    <string name="number_base_bytes_big_endian">Bytes, big-endian</string>
+    <string name="number_base_bytes_little_endian">Bytes, little-endian</string>
+    <string name="number_base_error_decimal">Aquest nombre decimal no és vàlid. Usa els dígits 0-9.</string>
+    <string name="number_base_error_hexadecimal">Aquest nombre hexadecimal no és vàlid. Usa els dígits 0-9 i A-F.</string>
+    <string name="number_base_error_binary">Aquest nombre binari no és vàlid. Usa només 0 i 1.</string>
+    <string name="number_base_error_octal">Aquest nombre octal no és vàlid. Usa els dígits 0-7.</string>
+    <plurals name="number_base_error_too_wide">
+        <item quantity="one">Aquest nombre no cap en %1$d bit. Tria una amplada de bits més gran o «Qualsevol».</item>
+        <item quantity="many">Aquest nombre no cap en %1$d de bits. Tria una amplada de bits més gran o «Qualsevol».</item>
+        <item quantity="other">Aquest nombre no cap en %1$d bits. Tria una amplada de bits més gran o «Qualsevol».</item>
+    </plurals>
+</resources>

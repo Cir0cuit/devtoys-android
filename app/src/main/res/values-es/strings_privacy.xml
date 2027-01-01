@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_title">POLÍTICA DE PRIVACIDAD DE DEVTOYS</string>
+    <string name="privacy_updated">Última actualización: diciembre de 2026</string>
+    <string name="privacy_intro">DevToys es una aplicación de código abierto mantenida por Bartłomiej Aleksander Smolnik (Cir0cuit) (“yo”, “me” o “mi”). Esta página te informa de mis políticas sobre la recopilación, el uso y la divulgación de datos personales cuando utilizas la aplicación (la “Aplicación”).</string>
+    <string name="privacy_zero_data_title">1. POLÍTICA ESTRICTA DE “CERO DATOS”</string>
+    <string name="privacy_zero_data">La Aplicación se basa en un compromiso fundamental con la privacidad y la minimización de datos. No recopilo, proceso, registro ni transmito datos personales, analíticas de uso, datos de telemetría ni informes de fallos.</string>
+    <string name="privacy_local_title">2. SOLO PROCESAMIENTO LOCAL</string>
+    <string name="privacy_local">Todas las operaciones y utilidades que ofrece la Aplicación procesan los datos estricta y exclusivamente en tu dispositivo local. Los datos que introduces, tus configuraciones y los resultados generados nunca salen de tu dispositivo ni pasan por servidores míos ni por infraestructura de terceros. La Aplicación está excluida de la copia de seguridad en la nube de Android. Si cambias a un dispositivo nuevo con la transferencia directa de Android, se copian en él tus ajustes, tus favoritos y, si la importaste, la lista de fabricantes.</string>
+    <string name="privacy_no_sharing_title">3. SIN RECOPILACIÓN NI CESIÓN DE DATOS</string>
+    <string name="privacy_no_sharing">Como la Aplicación no recopila ningún dato, no se comparten, venden ni distribuyen datos de ningún tipo a terceros, anunciantes ni proveedores de analíticas. No rastreo tu comportamiento ni creo perfiles basados en tu uso de la Aplicación.</string>
+    <string name="privacy_permissions_title">4. PERMISOS DEL DISPOSITIVO</string>
+    <string name="privacy_permissions">La Aplicación no solicita ningún permiso del dispositivo y no tiene acceso a la red. Tomar una foto, elegir una imagen y abrir o guardar un archivo se hace a través de las pantallas propias de Android, y la Aplicación solo recibe el elemento que eliges. La Aplicación lee el portapapeles solo cuando tocas un botón Pegar y escribe en él solo cuando copias un resultado. Si importas una lista de fabricantes de MAC, se guarda únicamente en el almacenamiento privado de la aplicación y nunca sale de tu dispositivo.</string>
+    <string name="privacy_shared_content_title">5. CONTENIDO COMPARTIDO DESDE OTRAS APLICACIONES</string>
+    <string name="privacy_shared_content">Puedes enviar texto, imágenes o archivos a la Aplicación desde el menú Compartir de Android, o abrir archivos con ella desde un administrador de archivos. El contenido compartido o abierto solo se pasa a la herramienta que eliges (o a la única herramienta que admite ese tipo de archivo), se procesa en tu dispositivo y no se conserva más tiempo del que esa herramienta conserva su entrada. Los textos largos pueden permanecer en la caché privada de la Aplicación alrededor de un día. El contenido nunca se guarda en otro lugar ni se transmite. La Aplicación recibe solo lo que compartes o abres de forma explícita.</string>
+    <string name="privacy_children_title">6. PRIVACIDAD DE LOS MENORES</string>
+    <string name="privacy_children">Mi política estricta de cero datos se aplica a todas las personas. No recopilo información de identificación personal de nadie, incluidos los menores de 13 años.</string>
+    <string name="privacy_changes_title">7. CAMBIOS EN ESTA POLÍTICA DE PRIVACIDAD</string>
+    <string name="privacy_changes">Los cambios en esta Política de Privacidad se publican en la Aplicación y en el repositorio público de código fuente. Los cambios entran en vigor cuando se publican.</string>
+    <string name="privacy_contact_title">8. CONTACTO</string>
+    <string name="privacy_contact">Si tienes preguntas sobre esta Política de Privacidad, abre una incidencia en:\n%1$s</string>
+    <string name="privacy_translation_note">Esto es una traducción. Si difiere de la versión en inglés, prevalece la versión en inglés.</string>
+</resources>

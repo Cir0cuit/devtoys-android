@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hash_title">Hash / Prüfsumme</string>
+    <string name="hash_description">Text oder Dateien mit MD5, SHA und CRC hashen</string>
+    <string name="hash_keywords">hashwert, md5, sha, checksum, datei, crc32, sha256sum, prüfen, verify, integrität, fingerabdruck</string>
+    <string name="hash_mode_text">Text</string>
+    <string name="hash_mode_files">Dateien</string>
+    <string name="hash_text_label">Text</string>
+    <string name="hash_input_encoding">Eingabe</string>
+    <string name="hash_output_format">Ausgabe</string>
+    <string name="hash_choose_files">Dateien auswählen</string>
+    <plurals name="hash_file_count">
+        <item quantity="one">%1$d Datei</item>
+        <item quantity="other">%1$d Dateien</item>
+    </plurals>
+    <string name="hash_files_read_failed">Dateien konnten nicht gelesen werden. Erneut auswählen.</string>
+    <string name="hash_compare_label">Mit Prüfsumme vergleichen (optional)</string>
+    <string name="hash_compare_paste">Prüfsumme einfügen</string>
+    <string name="hash_compare_match">Entspricht %1$s</string>
+    <string name="hash_compare_no_match">Keine Übereinstimmung. Prüfen, ob die Prüfsumme vollständig und ihr Algorithmus ausgewählt ist.</string>
+    <string name="hash_verify_open">Mit Prüfsummendatei prüfen</string>
+    <string name="hash_verify_against">Prüfung anhand von %1$s</string>
+    <string name="hash_verify_stop">Prüfung beenden</string>
+    <string name="hash_verify_no_lines">Keine Zeilen mit Prüfsummen in %1$s gefunden. Das sha256sum- oder BSD-Format verwenden.</string>
+    <string name="hash_status_ok">OK</string>
+    <string name="hash_status_failed">Abweichung</string>
+    <string name="hash_status_pending">Wird geprüft</string>
+    <string name="hash_status_missing">Fehlt</string>
+    <plurals name="hash_verify_rest_pending">
+        <item quantity="one">%1$,d aufgeführte Datei wird geprüft</item>
+        <item quantity="other">%1$,d aufgeführte Dateien werden geprüft</item>
+    </plurals>
+    <plurals name="hash_verify_rest_missing">
+        <item quantity="one">%1$,d aufgeführte Datei wurde nicht ausgewählt</item>
+        <item quantity="other">%1$,d aufgeführte Dateien wurden nicht ausgewählt</item>
+    </plurals>
+    <string name="hash_copy_all">Alles kopieren</string>
+</resources>

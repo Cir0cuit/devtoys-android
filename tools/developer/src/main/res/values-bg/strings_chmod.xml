@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chmod_title">Chmod калкулатор</string>
+    <string name="chmod_description">Преобразуване на права за файлове в chmod</string>
+    <string name="chmod_keywords">chmod, permissions, linux, octal, umask, setuid, sticky, права, разрешения, осмичен</string>
+    <string name="chmod_tab_permissions">Права</string>
+    <string name="chmod_input">Осмичен, символен запис или израз</string>
+    <string name="chmod_error_input">Въведете осмична стойност като 755 или 4755, символен запис като rwxr-xr-x или -rw-r--r--, или израз като u+x,go-w.</string>
+    <string name="chmod_applied_to">Приложено към %1$s (%2$s)</string>
+    <string name="chmod_read">Четене</string>
+    <string name="chmod_write">Запис</string>
+    <string name="chmod_execute">Изпълнение</string>
+    <string name="chmod_owner">Собственик</string>
+    <string name="chmod_group">Група</string>
+    <string name="chmod_public">Други</string>
+    <string name="chmod_checkbox">%1$s, %2$s</string>
+    <string name="chmod_checkbox_read">четене</string>
+    <string name="chmod_checkbox_write">запис</string>
+    <string name="chmod_checkbox_execute">изпълнение</string>
+    <string name="chmod_sticky">sticky</string>
+    <string name="chmod_result_octal">Осмичен запис</string>
+    <string name="chmod_result_symbolic">Символен запис</string>
+    <string name="chmod_result_file_type">Тип на файла</string>
+    <string name="chmod_result_command">Команда</string>
+    <string name="chmod_type_regular">Обикновен файл</string>
+    <string name="chmod_type_directory">Директория</string>
+    <string name="chmod_type_symlink">Символна връзка</string>
+    <string name="chmod_type_character_device">Символно устройство</string>
+    <string name="chmod_type_block_device">Блоково устройство</string>
+    <string name="chmod_type_pipe">Именуван канал</string>
+    <string name="chmod_type_socket">Сокет</string>
+    <string name="chmod_umask_error">Въведете umask с осмични цифри, например 022 или 077.</string>
+    <string name="chmod_umask_new_files">Нови файлове</string>
+    <string name="chmod_umask_new_directories">Нови директории</string>
+    <string name="chmod_umask_desired">Желани права, например 644 или rwxr-x---</string>
+    <string name="chmod_umask_desired_error">Въведете желаните права в осмичен запис като 644 или в символен като rw-r--r--.</string>
+    <string name="chmod_umask_for_files">umask за файлове</string>
+    <string name="chmod_umask_for_directories">umask за директории</string>
+    <string name="chmod_umask_no_execute">Няма: новите файлове никога не получават право за изпълнение</string>
+</resources>

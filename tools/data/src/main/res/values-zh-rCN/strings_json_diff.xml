@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_diff_title">JSON 比较</string>
+    <string name="json_diff_description">按结构比较两个 JSON 文档</string>
+    <string name="json_diff_keywords">diff, 对比, 差异, 找不同, 结构比较</string>
+    <string name="json_diff_original">原始 JSON</string>
+    <string name="json_diff_changed">更改后的 JSON</string>
+    <string name="json_diff_ignore_order">忽略数组顺序</string>
+    <string name="json_diff_no_differences">无差异</string>
+    <string name="json_diff_equal">两个文档相同。</string>
+    <plurals name="json_diff_added">
+        <item quantity="other">新增 %1$d 项</item>
+    </plurals>
+    <plurals name="json_diff_removed">
+        <item quantity="other">移除 %1$d 项</item>
+    </plurals>
+    <plurals name="json_diff_modified">
+        <item quantity="other">更改 %1$d 项</item>
+    </plurals>
+    <string name="json_diff_summary_two">%1$s，%2$s</string>
+    <string name="json_diff_summary_three">%1$s，%2$s，%3$s</string>
+    <string name="json_diff_about_original">原始 JSON：%1$s</string>
+    <string name="json_diff_about_changed">更改后的 JSON：%1$s</string>
+    <string name="json_diff_error_original">原始 JSON 第 %1$d 行，第 %2$d 列：%3$s。</string>
+    <string name="json_diff_error_changed">更改后的 JSON 第 %1$d 行，第 %2$d 列：%3$s。</string>
+</resources>

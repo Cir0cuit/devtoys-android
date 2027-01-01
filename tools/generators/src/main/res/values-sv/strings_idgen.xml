@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idgen_title">ID- och tokengenerator</string>
+    <string name="idgen_description">ULID, NanoID, Snowflake, KSUID, tokens</string>
+    <string name="idgen_keywords">ulid, nanoid, snowflake, ksuid, objectid, token, hemlighet, api-nyckel, id, granska, avkoda</string>
+    <string name="idgen_tab_inspect">Granska</string>
+    <string name="idgen_field_id">ID</string>
+    <string name="idgen_type">Typ</string>
+    <string name="idgen_kind_token">Slumptoken</string>
+    <string name="idgen_alphabet">Alfabet</string>
+    <string name="idgen_alphabet_url">URL-säkert</string>
+    <string name="idgen_alphabet_alphanumeric">Alfanumeriskt</string>
+    <string name="idgen_hex">Hex</string>
+    <string name="idgen_alphabet_numbers">Siffror</string>
+    <string name="idgen_alphabet_custom">Anpassat</string>
+    <string name="idgen_custom_alphabet">Anpassat alfabet</string>
+    <string name="idgen_error_alphabet">Det anpassade alfabetet måste ha minst 2 olika tecken. Mellanslag och emojier räknas inte.</string>
+    <string name="idgen_size">Längd</string>
+    <string name="idgen_epoch">Epok</string>
+    <string name="idgen_machine_id">Maskin-ID (0–1023)</string>
+    <string name="idgen_error_machine">Maskin-ID måste vara ett heltal från 0 till 1023.</string>
+    <string name="idgen_bytes">Byte</string>
+    <string name="idgen_encoding">Kodning</string>
+    <string name="idgen_prefix">Prefix, t.ex. sk_live_</string>
+    <plurals name="idgen_entropy">
+        <item quantity="one">%1$d bits entropi.</item>
+        <item quantity="other">%1$d bitars entropi.</item>
+    </plurals>
+    <plurals name="idgen_collision">
+        <item quantity="one">1 %% risk för kollision efter cirka %1$s ID.</item>
+        <item quantity="other">1 %% risk för kollision efter cirka %1$s ID:n.</item>
+    </plurals>
+    <string name="idgen_million">%1$.1f miljoner</string>
+    <string name="idgen_billion">%1$.1f miljarder</string>
+    <string name="idgen_trillion">%1$.1f biljoner</string>
+</resources>

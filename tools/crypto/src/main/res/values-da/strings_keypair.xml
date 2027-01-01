@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keypair_title">Nøglepargenerator</string>
+    <string name="keypair_description">Generér RSA- og EC-nøgler som PEM, SSH eller JWK</string>
+    <string name="keypair_keywords">rsa, ec, ecdsa, ssh, pem, jwk, public key, private key, openssh, offentlig nøgle, privat nøgle, nøgler</string>
+    <string name="keypair_type">Nøgletype</string>
+    <string name="keypair_ssh_comment">SSH-kommentar (valgfri)</string>
+    <string name="keypair_generate">Generér</string>
+    <string name="keypair_generating">Genererer… RSA 4096 kan tage flere sekunder.</string>
+    <string name="keypair_error">Nøglen kunne ikke genereres (%1$s). Prøv en anden nøgletype.</string>
+    <string name="keypair_ssh_public">Offentlig OpenSSH-nøgle</string>
+    <string name="keypair_ssh_fingerprint">SSH-fingeraftryk</string>
+    <string name="keypair_public_pem">Offentlig nøgle (SPKI PEM)</string>
+    <string name="keypair_private_pem">Privat nøgle (PKCS#8 PEM)</string>
+    <string name="keypair_public_jwk">Offentlig JWK</string>
+    <string name="keypair_private_jwk">Privat JWK</string>
+    <string name="keypair_save_public">Gem offentlig nøgle</string>
+    <string name="keypair_save_private">Gem privat nøgle</string>
+</resources>

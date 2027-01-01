@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="data_json_input">JSON-inndata</string>
+    <plurals name="data_indent_spaces">
+        <item quantity="one">%1$d mellomrom</item>
+        <item quantity="other">%1$d mellomrom</item>
+    </plurals>
+    <string name="data_minify">Minifiser</string>
+    <string name="data_error_parse">Kunne ikke parse inndataene. %1$s</string>
+    <string name="data_error_position">Linje %1$d, kolonne %2$d: %3$s</string>
+    <string name="data_error_too_deep">Dokumentet er nøstet for dypt.</string>
+    <string name="data_error_out_of_memory">Resultatet er for stort for minnet på denne enheten.</string>
+</resources>

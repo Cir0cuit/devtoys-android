@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="timestamp_title">Tidsstempelkonvertering</string>
+    <string name="timestamp_description">Konverter tidsstempler og regn med datoer</string>
+    <string name="timestamp_keywords">tid, tidsstempel, dato, timestamp, unix, epoch, epoke, iso, tidssone, excel, filetime, ldap, webkit, cocoa, gps, varighet, differanse, kalkulator</string>
+    <string name="timestamp_mode_convert">Konverter</string>
+    <string name="timestamp_mode_calculate">Beregn</string>
+    <string name="timestamp_input">Tidsstempler eller datoer, én per linje</string>
+    <string name="timestamp_read_as">Les inndataene som</string>
+    <string name="timestamp_auto_detect">Finn automatisk</string>
+    <string name="timestamp_now">Nå</string>
+    <string name="timestamp_a_is_now">A = nå</string>
+    <string name="timestamp_date_a">Dato A</string>
+    <string name="timestamp_date_b">Dato B</string>
+    <string name="timestamp_a_plus_duration">A + varighet</string>
+    <string name="timestamp_duration_input">Varighet, f.eks. PT90M eller -P1DT2H</string>
+    <string name="timestamp_quick_plus_hours">+%1$d t</string>
+    <string name="timestamp_quick_plus_days">+%1$d d</string>
+    <string name="timestamp_quick_minus_days">-%1$d d</string>
+    <string name="timestamp_duration">Varighet</string>
+    <string name="timestamp_result">Resultat</string>
+    <string name="timestamp_epoch_unix_seconds">Unix-sekunder</string>
+    <string name="timestamp_epoch_unix_milliseconds">Unix-millisekunder</string>
+    <string name="timestamp_epoch_unix_microseconds">Unix-mikrosekunder</string>
+    <string name="timestamp_epoch_unix_nanoseconds">Unix-nanosekunder</string>
+    <string name="timestamp_epoch_dotnet">.NET-ticks</string>
+    <string name="timestamp_epoch_gps">GPS (18 s skuddsekunder)</string>
+    <string name="timestamp_epoch_excel_1900">Excel-serienummer, 1900</string>
+    <string name="timestamp_epoch_excel_1904">Excel-serienummer, 1904</string>
+    <string name="timestamp_epoch_dos">FAT / DOS, pakket</string>
+    <string name="timestamp_kind_iso_local">ISO 8601 uten forskyvning, tolket som lokal tid i %1$s</string>
+    <string name="timestamp_kind_date">dato, starten av dagen i %1$s</string>
+    <string name="timestamp_read_as_kind">Lest som %1$s</string>
+    <string name="timestamp_row_local">Lokal tid, %1$s</string>
+    <string name="timestamp_row_day_and_week">Dag og ISO-uke</string>
+    <string name="timestamp_row_relative">Relativ tid</string>
+    <string name="timestamp_row_duration">Varighet (ISO 8601)</string>
+    <string name="timestamp_row_calendar_difference">Kalenderdifferanse</string>
+    <string name="timestamp_row_total_seconds">Sekunder totalt</string>
+    <string name="timestamp_row_total_hours">Timer totalt</string>
+    <string name="timestamp_row_total_days">Dager totalt</string>
+    <string name="timestamp_row_business_days">Virkedager (man.–fre.)</string>
+    <string name="timestamp_out_of_range">Utenfor gyldig område</string>
+    <plurals name="timestamp_first_values">
+        <item quantity="one">Viser de %1$d første av %2$d verdi.</item>
+        <item quantity="other">Viser de %1$d første av %2$d verdier.</item>
+    </plurals>
+    <string name="timestamp_diff_years">%1$d år</string>
+    <string name="timestamp_diff_months">%1$d md.</string>
+    <string name="timestamp_diff_days">%1$d d</string>
+    <string name="timestamp_diff_hours">%1$d t</string>
+    <string name="timestamp_diff_minutes">%1$d min</string>
+    <string name="timestamp_diff_seconds">%1$d s</string>
+    <string name="timestamp_relative_now">nå</string>
+    <plurals name="timestamp_in_years">
+        <item quantity="one">om %1$d år</item>
+        <item quantity="other">om %1$d år</item>
+    </plurals>
+    <plurals name="timestamp_years_ago">
+        <item quantity="one">for %1$d år siden</item>
+        <item quantity="other">for %1$d år siden</item>
+    </plurals>
+    <plurals name="timestamp_in_months">
+        <item quantity="one">om %1$d måned</item>
+        <item quantity="other">om %1$d måneder</item>
+    </plurals>
+    <plurals name="timestamp_months_ago">
+        <item quantity="one">for %1$d måned siden</item>
+        <item quantity="other">for %1$d måneder siden</item>
+    </plurals>
+    <plurals name="timestamp_in_weeks">
+        <item quantity="one">om %1$d uke</item>
+        <item quantity="other">om %1$d uker</item>
+    </plurals>
+    <plurals name="timestamp_weeks_ago">
+        <item quantity="one">for %1$d uke siden</item>
+        <item quantity="other">for %1$d uker siden</item>
+    </plurals>
+    <plurals name="timestamp_in_days">
+        <item quantity="one">om %1$d dag</item>
+        <item quantity="other">om %1$d dager</item>
+    </plurals>
+    <plurals name="timestamp_days_ago">
+        <item quantity="one">for %1$d dag siden</item>
+        <item quantity="other">for %1$d dager siden</item>
+    </plurals>
+    <plurals name="timestamp_in_hours">
+        <item quantity="one">om %1$d time</item>
+        <item quantity="other">om %1$d timer</item>
+    </plurals>
+    <plurals name="timestamp_hours_ago">
+        <item quantity="one">for %1$d time siden</item>
+        <item quantity="other">for %1$d timer siden</item>
+    </plurals>
+    <plurals name="timestamp_in_minutes">
+        <item quantity="one">om %1$d minutt</item>
+        <item quantity="other">om %1$d minutter</item>
+    </plurals>
+    <plurals name="timestamp_minutes_ago">
+        <item quantity="one">for %1$d minutt siden</item>
+        <item quantity="other">for %1$d minutter siden</item>
+    </plurals>
+    <plurals name="timestamp_in_seconds">
+        <item quantity="one">om %1$d sekund</item>
+        <item quantity="other">om %1$d sekunder</item>
+    </plurals>
+    <plurals name="timestamp_seconds_ago">
+        <item quantity="one">for %1$d sekund siden</item>
+        <item quantity="other">for %1$d sekunder siden</item>
+    </plurals>
+    <string name="timestamp_enter_both_dates">Skriv inn dato A og dato B.</string>
+    <string name="timestamp_enter_date_a">Skriv inn dato A.</string>
+    <string name="timestamp_enter_date_b">Skriv inn dato B.</string>
+    <string name="timestamp_error_unreadable">Kan ikke lese dette. Skriv inn et Unix-tidsstempel som 1792186953 eller en dato som 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_epoch">Kan ikke lese dette som %1$s. Skriv inn et tall.</string>
+    <string name="timestamp_error_epoch_or_hex">Kan ikke lese dette som %1$s. Skriv inn et tall eller en hex-verdi med 0x.</string>
+    <string name="timestamp_error_date_a">Kan ikke lese dato A. Skriv inn et Unix-tidsstempel eller en dato som 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_date_b">Kan ikke lese dato B. Skriv inn et Unix-tidsstempel eller en dato som 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_duration">Kan ikke lese denne varigheten. Bruk ISO 8601, for eksempel PT90M, P1DT2H eller -P1W.</string>
+    <string name="timestamp_error_result_range">Resultatet er utenfor det gyldige området. Bruk en kortere varighet.</string>
+    <string name="timestamp_zone_title">Tidssone</string>
+    <string name="timestamp_zone_search">Søk etter by eller region</string>
+    <string name="timestamp_zone_no_match">Ingen tidssone passer til «%1$s». Prøv et bynavn som Tokyo.</string>
+    <string name="timestamp_zone_selected">Valgt</string>
+</resources>

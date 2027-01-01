@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="line_tools_title">Алатке за редове</string>
+    <string name="line_tools_description">Сортирање, филтрирање, спајање и исправљање редова, уклањање дупликата</string>
+    <string name="line_tools_keywords">grep, crlf, uniq, dedupe, ред, сортирај, дупликати, бројање, филтер, споји, подели, измешај</string>
+    <string name="line_tools_operation">Операција</string>
+    <string name="line_tools_op_sort">Сортирај А–Ш</string>
+    <string name="line_tools_op_sort_desc">Сортирај Ш–А</string>
+    <string name="line_tools_op_natural">Сортирај природно</string>
+    <string name="line_tools_op_sort_ignore_case">Сортирај, занемари величину слова</string>
+    <string name="line_tools_op_sort_length">Сортирај по дужини</string>
+    <string name="line_tools_op_reverse">Обрни редослед</string>
+    <string name="line_tools_op_shuffle">Измешај</string>
+    <string name="line_tools_op_dedupe">Уклони дупликате</string>
+    <string name="line_tools_op_dedupe_ignore_case">Уклони дупликате, занемари величину слова</string>
+    <string name="line_tools_op_duplicates">Задржи само дупликате</string>
+    <string name="line_tools_op_count_each">Преброј појављивања</string>
+    <string name="line_tools_op_filter">Филтрирај редове (grep)</string>
+    <string name="line_tools_op_join">Споји редове у листу</string>
+    <string name="line_tools_op_split">Подели на редове</string>
+    <string name="line_tools_op_remove_blank">Уклони празне редове</string>
+    <string name="line_tools_op_trim">Уклони белине с оба краја редова</string>
+    <string name="line_tools_op_trim_end">Уклони белине на крају редова</string>
+    <string name="line_tools_op_number">Нумериши редове</string>
+    <string name="line_tools_op_unnumber">Уклони бројеве редова</string>
+    <string name="line_tools_op_tabs_to_spaces">Табулаторе у размаке</string>
+    <string name="line_tools_op_spaces_to_tabs">Почетне размаке у табулаторе</string>
+    <string name="line_tools_op_to_lf">Крајеве редова у LF</string>
+    <string name="line_tools_op_to_crlf">Крајеве редова у CRLF</string>
+    <string name="line_tools_op_remove_bom">Уклони BOM</string>
+    <string name="line_tools_pattern_regex">Регуларни израз</string>
+    <string name="line_tools_pattern_text">Текст за тражење</string>
+    <string name="line_tools_invert">Обрни избор</string>
+    <string name="line_tools_shuffle_again">Измешај поново</string>
+    <string name="line_tools_separator">Раздвајач</string>
+    <string name="line_tools_wrap">Заграде</string>
+    <string name="line_tools_wrap_none">Нема</string>
+    <string name="line_tools_quote">Наводници</string>
+    <string name="line_tools_quote_none">Нема</string>
+    <string name="line_tools_quote_single">\'a\' (удваја \' унутра)</string>
+    <string name="line_tools_quote_double">\"a\" (\\\" унутра)</string>
+    <string name="line_tools_delimiter">Раздвајач</string>
+    <string name="line_tools_delimiter_hint">Оставите празно за поделу по белинама</string>
+    <string name="line_tools_tab_width">Ширина табулатора</string>
+    <string name="line_tools_output_title">Излаз, %1$s</string>
+    <string name="line_tools_output_title_ending">Излаз, %1$s, %2$s</string>
+    <plurals name="line_tools_lines">
+        <item quantity="one">%1$d ред</item>
+        <item quantity="few">%1$d реда</item>
+        <item quantity="other">%1$d редова</item>
+    </plurals>
+    <plurals name="line_tools_lines_of">
+        <item quantity="one">%1$d од %2$d реда</item>
+        <item quantity="few">%1$d од %2$d реда</item>
+        <item quantity="other">%1$d од %2$d редова</item>
+    </plurals>
+    <string name="line_tools_mixed_endings">мешани крајеви редова</string>
+    <string name="line_tools_ending_and_bom">%1$s, BOM</string>
+    <string name="line_tools_error_regex">Неисправан регекс: %1$s. Испред специјалних знакова као што су ( [ . * ставите \\.</string>
+    <string name="line_tools_error_unclosed_class">недостаје ] на крају класе знакова</string>
+    <string name="line_tools_error_too_large">Резултат је превелик за меморију овог уређаја.</string>
+</resources>

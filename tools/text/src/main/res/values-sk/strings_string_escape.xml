@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="string_escape_title">Escapovanie reťazcov</string>
+    <string name="string_escape_description">Escapovanie pre kód, SQL, shell alebo CSV</string>
+    <string name="string_escape_keywords">escape, unescape, odescapovať, string, json, java, kotlin, sql, shell, csv, regex, unicode, úvodzovky</string>
+    <string name="string_escape_format">Formát</string>
+    <string name="string_escape_format_sql">Reťazec SQL</string>
+    <string name="string_escape_format_csv">Pole CSV</string>
+    <string name="string_escape_format_regex">Doslovný text pre regex</string>
+    <string name="string_escape_escape">Escapovať</string>
+    <string name="string_escape_unescape">Odescapovať</string>
+    <string name="string_escape_escaped">Escapované</string>
+    <string name="string_escape_unescaped">Odescapované</string>
+    <string name="string_escape_error_unknown">Text sa nepodarilo odescapovať.</string>
+    <string name="string_escape_error_code_point">Kódový bod na pozícii %1$d je väčší ako U+10FFFF. Použite najviac 6 šestnástkových číslic do 10FFFF.</string>
+    <plurals name="string_escape_error_hex_digits">
+        <item quantity="one">Neplatná escape sekvencia na pozícii %1$d: očakáva sa %2$d šestnástková číslica. Samotnú spätnú lomku zapíšte ako %3$s.</item>
+        <item quantity="few">Neplatná escape sekvencia na pozícii %1$d: očakávajú sa %2$d šestnástkové číslice. Samotnú spätnú lomku zapíšte ako %3$s.</item>
+        <item quantity="many">Neplatná escape sekvencia na pozícii %1$d: očakáva sa %2$d šestnástkovej číslice. Samotnú spätnú lomku zapíšte ako %3$s.</item>
+        <item quantity="other">Neplatná escape sekvencia na pozícii %1$d: očakáva sa %2$d šestnástkových číslic. Samotnú spätnú lomku zapíšte ako %3$s.</item>
+    </plurals>
+    <string name="string_escape_error_lone_backslash">Osamotená spätná lomka na pozícii %1$d. Samotnú spätnú lomku zapíšte ako %2$s.</string>
+    <string name="string_escape_error_unknown_escape">Neznáma escape sekvencia %1$s na pozícii %2$d. Samotnú spätnú lomku zapíšte ako %3$s.</string>
+    <string name="string_escape_error_braces">Neplatná escape sekvencia %1$s na pozícii %2$d. V zložených zátvorkách použite 1 až 6 šestnástkových číslic.</string>
+    <string name="string_escape_error_single_quote">Neuzavretý apostrof na pozícii %1$d. Doplňte koncový \'.</string>
+    <string name="string_escape_error_double_quote">Neuzavreté úvodzovky. Doplňte koncové \".</string>
+    <string name="string_escape_error_csv_end">Pole sa začína úvodzovkami, ale nekončí sa nimi. Doplňte koncové \".</string>
+    <string name="string_escape_error_csv_unpaired">Nespárovaná úvodzovka vnútri poľa. V poli uzavretom do úvodzoviek každú úvodzovku zdvojte (\"\").</string>
+</resources>

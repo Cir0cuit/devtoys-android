@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_json_description">Konvertera mellan XML och JSON</string>
+    <string name="xml_json_keywords">xml, json, konverterare, konvertera, omvandla, soap, rss</string>
+    <string name="xml_json_to_json">XML till JSON</string>
+    <string name="xml_json_to_xml">JSON till XML</string>
+    <string name="xml_json_root_element">Rotelement (valfritt)</string>
+    <string name="xml_json_root_element_hint">Lämna tomt för att använda den enda nyckeln på översta nivån</string>
+    <string name="xml_json_error_convert">Det gick inte att konvertera JSON-dokumentet.</string>
+    <string name="xml_json_error_one_key">JSON-dokumentet måste ha exakt en nyckel på översta nivån som ger rotelementet dess namn. Ange ett namn på rotelementet för att omsluta innehållet.</string>
+    <string name="xml_json_error_root_array">”%1$s” innehåller en array, vilket skulle ge flera rotelement. Ange ett namn på rotelementet för att omsluta den.</string>
+    <string name="xml_json_error_attribute_name">”%1$s” är inte ett giltigt XML-attributnamn. Byt namn på nyckeln.</string>
+    <string name="xml_json_error_element_name">”%1$s” är inte ett giltigt XML-elementnamn. Byt namn på nyckeln så att den börjar med en bokstav eller ett understreck och inte innehåller mellanslag.</string>
+</resources>

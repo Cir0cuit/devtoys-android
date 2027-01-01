@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_title">PRIVATLIVSPOLITIK FOR DEVTOYS</string>
+    <string name="privacy_updated">Senest opdateret: december 2026</string>
+    <string name="privacy_intro">DevToys er en open source-applikation, der vedligeholdes af Bartłomiej Aleksander Smolnik (Cir0cuit) (“jeg”, “mig” eller “min”). Denne side oplyser dig om mine politikker for indsamling, brug og videregivelse af personoplysninger, når du bruger applikationen (“Applikationen”).</string>
+    <string name="privacy_zero_data_title">1. STRENGT “NULDATA”-PRINCIP</string>
+    <string name="privacy_zero_data">Applikationen bygger på en grundlæggende forpligtelse til privatliv og dataminimering. Jeg indsamler, behandler, logger eller overfører ingen personoplysninger, brugsanalyser, telemetridata eller nedbrudsrapporter.</string>
+    <string name="privacy_local_title">2. KUN LOKAL BEHANDLING</string>
+    <string name="privacy_local">Alle handlinger og værktøjer i Applikationen behandler udelukkende data på din lokale enhed. Dine inputdata, konfigurationer og genererede output forlader aldrig din enhed og sendes aldrig gennem mine servere eller nogen tredjeparts infrastruktur. Applikationen er udelukket fra Androids sikkerhedskopiering i skyen. Hvis du skifter til en ny enhed med Androids direkte overførsel, kopieres dine indstillinger, dine favoritter og en eventuel importeret producentliste til den.</string>
+    <string name="privacy_no_sharing_title">3. INGEN INDSAMLING ELLER DELING AF DATA</string>
+    <string name="privacy_no_sharing">Da Applikationen ikke indsamler nogen data, sker der absolut ingen deling, intet salg og ingen distribution af data til tredjeparter, annoncører eller analyseudbydere. Jeg sporer ikke din adfærd, og jeg opretter ikke profiler ud fra din brug af Applikationen.</string>
+    <string name="privacy_permissions_title">4. ENHEDSTILLADELSER</string>
+    <string name="privacy_permissions">Applikationen anmoder ikke om nogen enhedstilladelser og har ingen netværksadgang. Når du tager et billede, vælger et billede eller åbner eller gemmer en fil, sker det via Androids egne skærme, og Applikationen modtager kun det element, du vælger. Applikationen læser kun udklipsholderen, når du trykker på en Indsæt-knap, og skriver kun til den, når du kopierer et resultat. Hvis du importerer en liste over MAC-producenter, gemmes den kun i appens private lager og forlader aldrig din enhed.</string>
+    <string name="privacy_shared_content_title">5. INDHOLD DELT FRA ANDRE APPS</string>
+    <string name="privacy_shared_content">Du kan sende tekst, billeder eller filer til Applikationen via Androids delingsmenu eller åbne filer med den fra en filhåndteringsapp. Delt eller åbnet indhold gives kun videre til det værktøj, du vælger (eller det ene værktøj, der håndterer den pågældende filtype), behandles på din enhed og opbevares ikke længere, end værktøjet beholder sit input. Lange tekster kan blive liggende i Applikationens private cache i omkring et døgn. Indholdet gemmes aldrig andre steder og overføres aldrig. Applikationen modtager kun det, du udtrykkeligt deler eller åbner.</string>
+    <string name="privacy_children_title">6. BØRNS PRIVATLIV</string>
+    <string name="privacy_children">Min strenge nuldatapolitik gælder for alle. Jeg indsamler ingen personhenførbare oplysninger fra nogen, heller ikke fra børn under 13 år.</string>
+    <string name="privacy_changes_title">7. ÆNDRINGER AF DENNE PRIVATLIVSPOLITIK</string>
+    <string name="privacy_changes">Ændringer af denne privatlivspolitik offentliggøres i Applikationen og i det offentlige kildekoderepository. Ændringer træder i kraft, når de offentliggøres.</string>
+    <string name="privacy_contact_title">8. KONTAKT</string>
+    <string name="privacy_contact">Hvis du har spørgsmål om denne privatlivspolitik, kan du oprette et issue på:\n%1$s</string>
+    <string name="privacy_translation_note">Dette er en oversættelse. Hvis den afviger fra den engelske version, gælder den engelske version.</string>
+</resources>

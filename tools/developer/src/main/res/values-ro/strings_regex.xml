@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="regex_title">Testare regex</string>
+    <string name="regex_description">Testează, înlocuiește și împarte text cu un regex</string>
+    <string name="regex_keywords">regexp, expresie regulată, expresii regulate, tester, înlocuire, replace, împărțire, split, model, pattern</string>
+    <string name="regex_pattern">Model</string>
+    <string name="regex_engine_note">Motorul regex din Java. Lookbehind și cuantificatorii posesivi diferă de JS și PCRE.</string>
+    <string name="regex_copy_as">Copiază ca</string>
+    <string name="regex_sample_text">Text de test</string>
+    <string name="regex_replacement">Înlocuiește cu ($1, ${nume}, \\$)</string>
+    <string name="regex_flag_ignore_case">Ignoră majuscule/minuscule</string>
+    <string name="regex_flag_multiline">Multilinie</string>
+    <string name="regex_flag_dot_all">Punct = orice</string>
+    <string name="regex_flag_comments">Comentarii</string>
+    <string name="regex_flag_literal">Literal</string>
+    <string name="regex_flag_unix_lines">Linii Unix</string>
+    <string name="regex_mode_match">Potrivire</string>
+    <string name="regex_mode_replace">Înlocuiește</string>
+    <string name="regex_mode_split">Împarte</string>
+    <string name="regex_matches">Potriviri</string>
+    <string name="regex_result">Rezultat</string>
+    <string name="regex_parts">Părți</string>
+    <string name="regex_highlighted">Evidențiat</string>
+    <string name="regex_no_matches">Nicio potrivire</string>
+    <string name="regex_match_line">Potrivirea %1$d (%2$d-%3$d): %4$s</string>
+    <string name="regex_group_line">Grupul %1$s (%2$d-%3$d): %4$s</string>
+    <string name="regex_group_line_null">Grupul %1$s: null</string>
+    <plurals name="regex_matches_truncated">
+        <item quantity="one">… (trunchiat după %1$d potrivire)</item>
+        <item quantity="few">… (trunchiat după %1$d potriviri)</item>
+        <item quantity="other">… (trunchiat după %1$d de potriviri)</item>
+    </plurals>
+    <plurals name="regex_parts_truncated">
+        <item quantity="one">… (trunchiat după %1$d parte)</item>
+        <item quantity="few">… (trunchiat după %1$d părți)</item>
+        <item quantity="other">… (trunchiat după %1$d de părți)</item>
+    </plurals>
+    <string name="regex_error">Eroare: %1$s</string>
+    <string name="regex_error_group">Eroare: %1$s. Folosește $1 până la $n pentru grupurile din model sau \\$ pentru caracterul dolar.</string>
+    <string name="regex_slow">Încă se caută potriviri. Este posibil ca modelul să facă backtracking excesiv; simplifică repetițiile imbricate precum (a+)+.</string>
+    <plurals name="regex_too_many_running">
+        <item quantity="one">%1$d model anterior încă rulează și nu poate fi oprit. Închide aplicația din lista de aplicații recente și deschide-o din nou.</item>
+        <item quantity="few">%1$d modele anterioare încă rulează și nu pot fi oprite. Închide aplicația din lista de aplicații recente și deschide-o din nou.</item>
+        <item quantity="other">%1$d de modele anterioare încă rulează și nu pot fi oprite. Închide aplicația din lista de aplicații recente și deschide-o din nou.</item>
+    </plurals>
+</resources>

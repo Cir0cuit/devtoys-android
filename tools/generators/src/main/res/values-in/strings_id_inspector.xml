@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idinspect_hint">Mengenali ID UUID, ULID, KSUID, ObjectId, dan Snowflake.</string>
+    <string name="idinspect_error_empty">Tempel ID untuk diinspeksi.</string>
+    <string name="idinspect_error_unknown">ID tidak dikenali.</string>
+    <string name="idinspect_error_unrecognized">ID tidak dikenali. Tempel UUID (32 digit hex atau Base64), ULID (26 karakter), KSUID (27 karakter), ObjectId (24 digit hex), atau Snowflake (15–19 digit).</string>
+    <string name="idinspect_error_snowflake_too_large">%1$s terlalu besar untuk ID Snowflake 64-bit.</string>
+    <string name="idinspect_type">Jenis</string>
+    <string name="idinspect_time_utc">Waktu (UTC)</string>
+    <string name="idinspect_time_local">Waktu lokal</string>
+    <string name="idinspect_unix_ms">Unix ms</string>
+    <string name="idinspect_version">Versi</string>
+    <string name="idinspect_version_none">tidak ada</string>
+    <string name="idinspect_variant">Varian</string>
+    <string name="idinspect_variant_ncs">NCS (lama)</string>
+    <string name="idinspect_variant_microsoft">Microsoft (lama)</string>
+    <string name="idinspect_variant_reserved">Dicadangkan</string>
+    <string name="idinspect_clock_sequence">Clock sequence</string>
+    <string name="idinspect_node">Node</string>
+    <string name="idinspect_canonical">Kanonis</string>
+    <string name="idinspect_braced_uppercase">Kurung kurawal, huruf besar</string>
+    <string name="idinspect_as_ulid">Sebagai ULID</string>
+    <string name="idinspect_as_uuid">Sebagai UUID</string>
+    <string name="idinspect_random_process">Acak / proses</string>
+    <string name="idinspect_counter">Counter</string>
+    <string name="idinspect_randomness">Bagian acak</string>
+    <string name="idinspect_payload">Payload</string>
+    <string name="idinspect_time_discord">Waktu Discord (UTC)</string>
+    <string name="idinspect_time_twitter">Waktu Twitter / X (UTC)</string>
+    <string name="idinspect_machine">ID mesin</string>
+    <string name="idinspect_machine_value">%1$d (5 bit atas %2$d, 5 bit bawah %3$d)</string>
+    <string name="idinspect_sequence">Nomor urut</string>
+</resources>

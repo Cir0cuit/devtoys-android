@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_json_description">Конвертація між XML і JSON</string>
+    <string name="xml_json_keywords">xml, json, конвертер, конвертувати, перетворити, soap, rss, converter</string>
+    <string name="xml_json_to_json">XML → JSON</string>
+    <string name="xml_json_to_xml">JSON → XML</string>
+    <string name="xml_json_root_element">Кореневий елемент (необов\'язково)</string>
+    <string name="xml_json_root_element_hint">Якщо порожньо — єдиний ключ верхнього рівня</string>
+    <string name="xml_json_error_convert">Не вдалося конвертувати JSON.</string>
+    <string name="xml_json_error_one_key">JSON має містити рівно один ключ верхнього рівня, який стане назвою кореневого елемента. Введіть назву кореневого елемента, щоб загорнути в нього дані.</string>
+    <string name="xml_json_error_root_array">«%1$s» містить масив, тому кореневих елементів було б кілька. Введіть назву кореневого елемента, щоб загорнути в нього дані.</string>
+    <string name="xml_json_error_attribute_name">«%1$s» не може бути назвою атрибута XML. Перейменуйте ключ.</string>
+    <string name="xml_json_error_element_name">«%1$s» не може бути назвою елемента XML. Перейменуйте ключ: назва має починатися з літери або підкреслення й не містити пробілів.</string>
+</resources>

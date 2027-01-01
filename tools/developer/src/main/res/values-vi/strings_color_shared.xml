@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_field">Màu</string>
+    <string name="color_paste">Dán vào “%1$s”</string>
+    <string name="color_paste_none">Bộ nhớ tạm không có màu nào. Sao chép mã hex, rgb(), hsl() hoặc tên màu.</string>
+    <string name="color_error_invalid">Không phải màu. Dùng #RRGGBB, rgb(), hsl(), hsv(), lab(), oklch() hoặc tên màu CSS.</string>
+    <string name="color_red">Đỏ</string>
+    <string name="color_green">Lục</string>
+    <string name="color_blue">Lam</string>
+    <string name="color_alpha">Alpha</string>
+    <string name="color_channel_value">Giá trị của “%1$s”</string>
+    <string name="color_image_remove">Xóa ảnh</string>
+    <string name="color_image_open_failed">Không thể mở ảnh. Chọn ảnh JPEG, PNG hoặc WebP.</string>
+    <string name="color_swatch_light_vibrant">Rực rỡ sáng</string>
+    <string name="color_swatch_vibrant">Rực rỡ</string>
+    <string name="color_swatch_dark_vibrant">Rực rỡ tối</string>
+    <string name="color_swatch_light_muted">Trầm sáng</string>
+    <string name="color_swatch_muted">Trầm</string>
+    <string name="color_swatch_dark_muted">Trầm tối</string>
+</resources>

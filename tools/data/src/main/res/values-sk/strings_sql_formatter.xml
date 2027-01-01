@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sql_formatter_title">Formátovač SQL</string>
+    <string name="sql_formatter_description">Formátovanie alebo minifikácia dopytov SQL</string>
+    <string name="sql_formatter_keywords">sql, format, formátovať, minify, minifikovať, query, dopyt, databáza</string>
+    <string name="sql_formatter_input">Vstup SQL</string>
+    <string name="sql_formatter_case_upper">Veľké písmená</string>
+    <string name="sql_formatter_case_lower">Malé písmená</string>
+    <string name="sql_formatter_case_keep">Nemeniť</string>
+    <string name="sql_formatter_output_minified">Minifikované SQL</string>
+    <string name="sql_formatter_output_formatted">Formátované SQL</string>
+    <string name="sql_formatter_error">Vstup sa nepodarilo naformátovať. %1$s</string>
+    <string name="sql_formatter_not_closed">Reťazec, názov v úvodzovkách alebo komentár nie je ukončený, preto všetko od jeho začiatku zostáva bez zmeny.</string>
+</resources>

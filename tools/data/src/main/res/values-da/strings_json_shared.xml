@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_save_as">Gem som</string>
+    <string name="json_use_result">Brug resultatet som input</string>
+    <string name="json_indentation">Indrykning</string>
+    <string name="json_indent_tab">Tab</string>
+    <string name="json_sort_keys">Sortér nøgler</string>
+    <string name="json_tree_copy_value">Kopiér værdi</string>
+    <string name="json_tree_copy_path">Kopiér sti</string>
+    <string name="json_tree_collapse">Skjul indhold</string>
+    <string name="json_tree_expand">Udvid</string>
+    <string name="json_tree_show_more">Vis %1$d flere</string>
+    <string name="json_tree_hint">Tryk for at udvide eller kopiere en værdi. Hold fingeren på den for at kopiere stien.</string>
+    <string name="json_error_position">Linje %1$d, kolonne %2$d: %3$s.</string>
+    <string name="json_reason_malformed">forkert udformet JSON</string>
+    <string name="json_reason_invalid">ugyldig JSON</string>
+    <string name="json_reason_trailing">uventet indhold efter JSON-værdien</string>
+    <string name="json_reason_end_of_input">inputtet slutter for tidligt</string>
+    <string name="json_reason_expected_name">forventede et navn</string>
+    <string name="json_reason_expected_colon">forventede \':\'</string>
+    <string name="json_reason_expected_value">forventede en værdi</string>
+    <string name="json_reason_unexpected_value">uventet værdi</string>
+    <string name="json_reason_unterminated_array">uafsluttet array</string>
+    <string name="json_reason_unterminated_object">uafsluttet objekt</string>
+    <string name="json_reason_unterminated_string">uafsluttet streng</string>
+    <string name="json_reason_unterminated_comment">uafsluttet kommentar</string>
+    <string name="json_reason_unterminated_escape">uafsluttet escape-sekvens</string>
+    <string name="json_reason_invalid_escape">ugyldig escape-sekvens</string>
+    <string name="json_reason_bad_unicode_escape">forkert udformet Unicode-escape %1$s</string>
+    <string name="json_reason_escaped_apostrophe">tegnet \"\'\" må ikke escapes i streng tilstand</string>
+    <string name="json_reason_escaped_newline">et linjeskift må ikke escapes i streng tilstand</string>
+    <string name="json_reason_control_characters">kontroltegn, der ikke er escapet (\\u0000-\\u001F), er ikke tilladt i streng tilstand</string>
+    <string name="json_reason_invalid_yaml">ugyldig YAML</string>
+    <string name="json_error_invalid">Ugyldig JSON.</string>
+    <string name="json_error_invalid_yaml">Ugyldig YAML</string>
+    <string name="json_error_yaml_too_large">Dokumentet bliver for stort, når dets ankre foldes ud.</string>
+    <string name="json_notice_duplicate_key">Dobbelt nøgle “%1$s” på linje %2$d. Kun den sidste værdi beholdes.</string>
+    <string name="json_notice_foreign_numbers">Værdier uden anførselstegn, der ikke er JSON-tal, f.eks. 0xFF, .5 eller NaN, er blevet til strenge.</string>
+</resources>

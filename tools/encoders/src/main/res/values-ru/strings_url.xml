@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="url_title">Кодер / декодер URL</string>
+    <string name="url_description">Кодирование, декодирование и разбор URL</string>
+    <string name="url_keywords">encode, decode, parse, кодировать, декодировать, ссылка, адрес, query, параметры запроса, utm, percent</string>
+    <string name="url_mode_parse">Разобрать</string>
+    <string name="url_mode_component">Компонент</string>
+    <string name="url_mode_full">Весь URL</string>
+    <string name="url_mode_form">Форма</string>
+    <string name="url_decode_repeatedly">Декодировать многократно</string>
+    <string name="url_warning_lone_percent">После некоторых знаков «%» нет двух шестнадцатеричных цифр; эти знаки оставлены как есть.</string>
+    <string name="url_warning_invalid_utf8">Escape-последовательности не являются корректным UTF-8; недопустимые байты показаны как �.</string>
+    <string name="url_parse_input">URL для разбора</string>
+    <string name="url_part_scheme">Схема</string>
+    <string name="url_part_user_info">Данные пользователя</string>
+    <string name="url_part_host">Хост</string>
+    <string name="url_part_port">Порт</string>
+    <string name="url_part_path">Путь</string>
+    <string name="url_part_fragment">Фрагмент</string>
+    <string name="url_query_parameters">Параметры запроса</string>
+    <string name="url_without_tracking">Без параметров отслеживания</string>
+</resources>

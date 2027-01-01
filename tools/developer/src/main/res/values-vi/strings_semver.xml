@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="semver_title">So sánh SemVer</string>
+    <string name="semver_description">So sánh, sắp xếp phiên bản, kiểm tra theo khoảng</string>
+    <string name="semver_keywords">version, compare, sort, range, npm, cargo, caret, tilde, dependency, phiên bản, sắp xếp</string>
+    <string name="semver_mode_compare">So sánh</string>
+    <string name="semver_mode_sort">Sắp xếp</string>
+    <string name="semver_mode_range">Khoảng</string>
+    <string name="semver_version_a">Phiên bản A</string>
+    <string name="semver_version_b">Phiên bản B</string>
+    <string name="semver_error_a">Phiên bản A không phải SemVer. Dùng MAJOR.MINOR.PATCH, ví dụ: 1.2.3 hoặc 1.2.3-rc.1.</string>
+    <string name="semver_error_b">Phiên bản B không phải SemVer. Dùng MAJOR.MINOR.PATCH, ví dụ: 1.2.3 hoặc 1.2.3-rc.1.</string>
+    <string name="semver_result">Kết quả</string>
+    <string name="semver_decided_by">Yếu tố quyết định</string>
+    <string name="semver_why_major">Major %1$s</string>
+    <string name="semver_why_minor">Minor %1$s</string>
+    <string name="semver_why_patch">Patch %1$s</string>
+    <string name="semver_why_pre_release">Bản tiền phát hành xếp trước bản phát hành của nó</string>
+    <string name="semver_why_longer">Khi các định danh chung bằng nhau, bản tiền phát hành dài hơn được xếp cao hơn</string>
+    <string name="semver_why_identifier">Định danh tiền phát hành %1$d: %2$s</string>
+    <string name="semver_why_identifier_mixed">Định danh tiền phát hành %1$d: %2$s (số xếp trước chữ)</string>
+    <string name="semver_why_build">Cùng thứ tự ưu tiên; build metadata được bỏ qua</string>
+    <string name="semver_why_identical">Giống hệt nhau</string>
+    <string name="semver_list">Các phiên bản, mỗi dòng một phiên bản</string>
+    <string name="semver_ascending">Tăng dần</string>
+    <string name="semver_descending">Giảm dần</string>
+    <string name="semver_sorted">Đã sắp xếp</string>
+    <plurals name="semver_skipped">
+        <item quantity="other">Đã bỏ qua %1$d dòng không phải SemVer: %2$s</item>
+    </plurals>
+    <string name="semver_range">Khoảng, VD: ^1.2.3 || &gt;=2.0 &lt;3</string>
+    <string name="semver_requirement">Yêu cầu, VD: &gt;=1.2, &lt;1.5</string>
+    <string name="semver_range_means">Khoảng này nghĩa là</string>
+    <string name="semver_highest">Phiên bản khớp cao nhất</string>
+    <string name="semver_none">Không có</string>
+    <plurals name="semver_shown">
+        <item quantity="other">Đang hiện %1$d phiên bản đầu tiên trong tổng số %2$d. Phiên bản khớp cao nhất được chọn từ tất cả.</item>
+    </plurals>
+    <string name="semver_satisfies">Thỏa mãn</string>
+    <string name="semver_fails">Không thỏa mãn %1$s</string>
+    <string name="semver_fails_range">Không thỏa mãn khoảng</string>
+    <string name="semver_fails_pre_release">Bản tiền phát hành bị loại: khoảng không nêu bản tiền phát hành nào của %1$s</string>
+    <string name="semver_invalid">Không phải SemVer. Dùng MAJOR.MINOR.PATCH.</string>
+    <string name="semver_error_version">Không thể đọc “%1$s” thành phiên bản.</string>
+    <string name="semver_error_number">Số %1$s quá lớn.</string>
+    <string name="semver_error_range">Không thể đọc khoảng này.</string>
+    <string name="semver_range_forms">Dùng các dạng như ^1.2.3, ~1.2, 1.x hoặc &gt;=1.0 &lt;2.0.</string>
+</resources>

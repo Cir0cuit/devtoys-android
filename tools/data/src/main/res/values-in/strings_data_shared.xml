@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="data_json_input">Input JSON</string>
+    <plurals name="data_indent_spaces">
+        <item quantity="other">%1$d spasi</item>
+    </plurals>
+    <string name="data_minify">Minify</string>
+    <string name="data_error_parse">Tidak dapat mem-parse input. %1$s</string>
+    <string name="data_error_position">Baris %1$d, kolom %2$d: %3$s</string>
+    <string name="data_error_too_deep">Struktur dokumen bersarang terlalu dalam.</string>
+    <string name="data_error_out_of_memory">Hasilnya terlalu besar untuk memori perangkat ini.</string>
+</resources>

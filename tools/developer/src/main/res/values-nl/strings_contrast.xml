@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="contrast_title">Contrastchecker</string>
+    <string name="contrast_description">WCAG-contrast tussen twee kleuren controleren</string>
+    <string name="contrast_keywords">wcag, toegankelijkheid, accessibility, a11y, kleur, kleurenblindheid, leesbaarheid</string>
+    <string name="contrast_text_color">Tekstkleur</string>
+    <string name="contrast_background">Achtergrond</string>
+    <string name="contrast_swap">Tekst- en achtergrondkleur omwisselen</string>
+    <string name="contrast_fix_aa">AA halen</string>
+    <string name="contrast_fix_aaa">AAA halen</string>
+    <string name="contrast_soften">Verzachten</string>
+    <string name="contrast_fix_impossible">Geen enkele tint van deze tekstkleur haalt hier %1$s. Kies een lichtere of donkerdere achtergrond.</string>
+    <string name="contrast_sample_large">Grote tekst, 24 px of 19 px vet</string>
+    <string name="contrast_sample_normal">Zo ziet normale broodtekst eruit.</string>
+    <string name="contrast_check_aa_normal">AA normale tekst</string>
+    <string name="contrast_check_aa_large">AA grote tekst</string>
+    <string name="contrast_check_aaa_normal">AAA normale tekst</string>
+    <string name="contrast_check_aaa_large">AAA grote tekst</string>
+    <string name="contrast_check_ui">UI-componenten en grafische elementen</string>
+    <string name="contrast_check_comfort">Prettig leesbaar</string>
+    <string name="contrast_needs">minstens %1$s</string>
+    <string name="contrast_comfort_limit">%1$s of lager</string>
+    <string name="contrast_comfort_glare">Zeer hoog contrast verblindt; tik op “Verzachten”</string>
+    <string name="contrast_pass">Voldoet</string>
+    <string name="contrast_fail">Voldoet niet</string>
+    <string name="contrast_too_high">Te hoog</string>
+    <string name="contrast_vision_simulation">Simulatie van kleurenblindheid</string>
+    <string name="contrast_vision_protanopia">Protanopie</string>
+    <string name="contrast_vision_deuteranopia">Deuteranopie</string>
+    <string name="contrast_vision_tritanopia">Tritanopie</string>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_diff_title">JSON-összehasonlító</string>
+    <string name="json_diff_description">Két JSON-dokumentum összevetése szerkezet szerint</string>
+    <string name="json_diff_keywords">json, diff, compare, összehasonlítás, eltérés, különbség</string>
+    <string name="json_diff_original">Eredeti JSON</string>
+    <string name="json_diff_changed">Módosított JSON</string>
+    <string name="json_diff_ignore_order">Tömbelemek sorrendjének mellőzése</string>
+    <string name="json_diff_no_differences">Nincs eltérés</string>
+    <string name="json_diff_equal">A két dokumentum egyenlő.</string>
+    <plurals name="json_diff_added">
+        <item quantity="one">%1$d hozzáadva</item>
+        <item quantity="other">%1$d hozzáadva</item>
+    </plurals>
+    <plurals name="json_diff_removed">
+        <item quantity="one">%1$d eltávolítva</item>
+        <item quantity="other">%1$d eltávolítva</item>
+    </plurals>
+    <plurals name="json_diff_modified">
+        <item quantity="one">%1$d módosítva</item>
+        <item quantity="other">%1$d módosítva</item>
+    </plurals>
+    <string name="json_diff_summary_two">%1$s, %2$s</string>
+    <string name="json_diff_summary_three">%1$s, %2$s, %3$s</string>
+    <string name="json_diff_about_original">Eredeti JSON: %1$s</string>
+    <string name="json_diff_about_changed">Módosított JSON: %1$s</string>
+    <string name="json_diff_error_original">Eredeti JSON, %1$d. sor, %2$d. oszlop: %3$s.</string>
+    <string name="json_diff_error_changed">Módosított JSON, %1$d. sor, %2$d. oszlop: %3$s.</string>
+</resources>

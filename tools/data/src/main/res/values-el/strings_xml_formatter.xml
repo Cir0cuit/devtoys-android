@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_formatter_title">Μορφοποίηση XML</string>
+    <string name="xml_formatter_description">Μορφοποίηση, minify και ερωτήματα XPath σε XML</string>
+    <string name="xml_formatter_keywords">format, formatter, minify, xpath, ερώτημα, pretty print</string>
+    <string name="xml_formatter_input">Είσοδος XML</string>
+    <string name="xml_formatter_xpath">Ερώτημα XPath (προαιρετικό)</string>
+    <string name="xml_formatter_xpath_hint">d: για το προεπιλεγμένο namespace</string>
+    <string name="xml_formatter_formatted">Μορφοποιημένο XML</string>
+    <string name="xml_formatter_minified">XML (minified)</string>
+    <string name="xml_formatter_xpath_result">Αποτέλεσμα</string>
+    <string name="xml_formatter_no_matches">Καμία αντιστοιχία</string>
+    <plurals name="xml_formatter_matches">
+        <item quantity="one">%1$d αντιστοιχία</item>
+        <item quantity="other">%1$d αντιστοιχίες</item>
+    </plurals>
+    <plurals name="xml_formatter_matches_limited">
+        <item quantity="one">%1$d αντιστοιχία, εμφανίζονται οι πρώτες %2$d</item>
+        <item quantity="other">%1$d αντιστοιχίες, εμφανίζονται οι πρώτες %2$d</item>
+    </plurals>
+    <string name="xml_formatter_error_dtd">Τα εσωτερικά υποσύνολα DTD δεν υποστηρίζονται</string>
+    <string name="xml_formatter_error_end_tag">αναμενόταν %1$s αλλά βρέθηκε %2$s</string>
+    <string name="xml_formatter_error_query">Δεν ήταν δυνατή η εκτέλεση του ερωτήματος. %1$s</string>
+    <string name="xml_formatter_error_xpath">Μη έγκυρη έκφραση XPath. Ελέγξτε τη σύνταξη, π.χ. %1$s.</string>
+    <string name="xml_formatter_error_xpath_reason">Μη έγκυρη έκφραση XPath. %1$s. Ελέγξτε τη σύνταξη, π.χ. %2$s.</string>
+</resources>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_diff_title">Usporedba JSON-a</string>
+    <string name="json_diff_description">Usporedba dvaju JSON dokumenata po strukturi</string>
+    <string name="json_diff_keywords">json, diff, usporedi, razlike, compare</string>
+    <string name="json_diff_original">Izvorni JSON</string>
+    <string name="json_diff_changed">Izmijenjeni JSON</string>
+    <string name="json_diff_ignore_order">Zanemari redoslijed u nizovima</string>
+    <string name="json_diff_no_differences">Nema razlika</string>
+    <string name="json_diff_equal">Dokumenti su jednaki.</string>
+    <plurals name="json_diff_added">
+        <item quantity="one">%1$d dodano</item>
+        <item quantity="few">%1$d dodano</item>
+        <item quantity="other">%1$d dodano</item>
+    </plurals>
+    <plurals name="json_diff_removed">
+        <item quantity="one">%1$d uklonjeno</item>
+        <item quantity="few">%1$d uklonjeno</item>
+        <item quantity="other">%1$d uklonjeno</item>
+    </plurals>
+    <plurals name="json_diff_modified">
+        <item quantity="one">%1$d izmijenjeno</item>
+        <item quantity="few">%1$d izmijenjeno</item>
+        <item quantity="other">%1$d izmijenjeno</item>
+    </plurals>
+    <string name="json_diff_summary_two">%1$s, %2$s</string>
+    <string name="json_diff_summary_three">%1$s, %2$s, %3$s</string>
+    <string name="json_diff_about_original">Izvorni JSON: %1$s</string>
+    <string name="json_diff_about_changed">Izmijenjeni JSON: %1$s</string>
+    <string name="json_diff_error_original">Izvorni JSON, redak %1$d, stupac %2$d: %3$s.</string>
+    <string name="json_diff_error_changed">Izmijenjeni JSON, redak %1$d, stupac %2$d: %3$s.</string>
+</resources>

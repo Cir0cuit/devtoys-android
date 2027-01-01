@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_shared_text">Teksti</string>
+    <string name="text_shared_regex">Regex</string>
+    <string name="text_shared_ignore_case">Ohita kirjainkoko</string>
+    <string name="text_shared_use_result">Käytä tulosta syötteenä</string>
+    <string name="text_shared_regex_slow">Osumien haku kesti yli 2 s. Käytä tarkempaa lauseketta tai lyhyempää tekstiä.</string>
+    <string name="text_shared_regex_too_deep">Lauseke tarvitsee tällä tekstillä liikaa muistia. Yksinkertaista toistuvia ryhmiä tai lyhennä tekstiä.</string>
+    <string name="text_shared_regex_stuck">Aiempien lausekkeiden käsittely on yhä kesken. Jos haluat käyttää regexiä, sulje sovellus kokonaan ja avaa se uudelleen.</string>
+</resources>

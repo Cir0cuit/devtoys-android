@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="basic_auth_title">Capçalera Basic Auth</string>
+    <string name="basic_auth_description">Crea i descodifica capçaleres HTTP Basic Auth</string>
+    <string name="basic_auth_keywords">basic, auth, autorització, autenticació, authorization, http, base64, credencials, curl</string>
+    <string name="basic_auth_input">Capçalera Authorization o token</string>
+    <string name="basic_auth_username">Nom d\'usuari</string>
+    <string name="basic_auth_password">Contrasenya</string>
+    <string name="basic_auth_password_show">Mostra la contrasenya</string>
+    <string name="basic_auth_password_hide">Amaga la contrasenya</string>
+    <string name="basic_auth_header">Capçalera</string>
+    <string name="basic_auth_value">Valor</string>
+    <string name="basic_auth_error_user_colon">El nom d\'usuari no pot contenir dos punts (:). Elimina\'ls; només en pot contenir la contrasenya.</string>
+    <string name="basic_auth_error_not_base64">Això no és Base64 vàlid. Enganxa la capçalera o el valor que hi ha després de «Basic».</string>
+    <string name="basic_auth_error_no_colon">El text descodificat no conté dos punts, de manera que no és usuari:contrasenya. Comprova que hagis enganxat un valor de Basic Auth.</string>
+</resources>

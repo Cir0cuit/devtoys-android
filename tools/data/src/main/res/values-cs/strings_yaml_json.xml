@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="yaml_json_description">Převod mezi YAML a JSON</string>
+    <string name="yaml_json_keywords">yaml, yml, json, převodník, převod, převést</string>
+    <string name="yaml_json_to_json">YAML na JSON</string>
+    <string name="yaml_json_to_yaml">JSON na YAML</string>
+    <string name="yaml_json_yaml_input">Vstup YAML</string>
+    <string name="yaml_json_split">Pole jako dokumenty</string>
+    <string name="yaml_json_notice_custom_tags">Vlastní tagy se zachovají jako klíče: z %1$s bude %2$s.</string>
+    <string name="yaml_json_error_not_integer">„%1$s“ není celé číslo.</string>
+    <string name="yaml_json_error_not_number">„%1$s“ není číslo, které tento nástroj umí přečíst.</string>
+    <string name="yaml_json_error_no_content">YAML nemá žádný obsah, jen komentáře nebo direktivy.</string>
+</resources>

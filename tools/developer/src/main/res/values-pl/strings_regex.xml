@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="regex_title">Tester regex</string>
+    <string name="regex_description">Testowanie, zamiana i podział tekstu regexem</string>
+    <string name="regex_keywords">wyrażenie regularne, wyrażenia regularne, regexp, zamień, podziel, wzorzec, dopasowanie</string>
+    <string name="regex_pattern">Wzorzec</string>
+    <string name="regex_engine_note">Silnik regex z Javy. Lookbehind i kwantyfikatory possessive działają inaczej niż w JS i PCRE.</string>
+    <string name="regex_copy_as">Skopiuj jako</string>
+    <string name="regex_sample_text">Przykładowy tekst</string>
+    <string name="regex_replacement">Zamień na ($1, ${name}, \\$)</string>
+    <string name="regex_flag_ignore_case">Ignoruj wielkość liter</string>
+    <string name="regex_flag_multiline">Wiele linii</string>
+    <string name="regex_flag_dot_all">Kropka = każdy znak</string>
+    <string name="regex_flag_comments">Komentarze</string>
+    <string name="regex_flag_literal">Dosłownie</string>
+    <string name="regex_flag_unix_lines">Linie Unix</string>
+    <string name="regex_mode_match">Dopasuj</string>
+    <string name="regex_mode_replace">Zamień</string>
+    <string name="regex_mode_split">Podziel</string>
+    <string name="regex_matches">Dopasowania</string>
+    <string name="regex_result">Wynik</string>
+    <string name="regex_parts">Części</string>
+    <string name="regex_highlighted">Podświetlone</string>
+    <string name="regex_no_matches">Brak dopasowań</string>
+    <string name="regex_match_line">Dopasowanie %1$d (%2$d–%3$d): %4$s</string>
+    <string name="regex_group_line">Grupa %1$s (%2$d–%3$d): %4$s</string>
+    <string name="regex_group_line_null">Grupa %1$s: null</string>
+    <plurals name="regex_matches_truncated">
+        <item quantity="one">… (obcięto po %1$d dopasowaniu)</item>
+        <item quantity="few">… (obcięto po %1$d dopasowaniach)</item>
+        <item quantity="many">… (obcięto po %1$d dopasowaniach)</item>
+        <item quantity="other">… (obcięto po %1$d dopasowania)</item>
+    </plurals>
+    <plurals name="regex_parts_truncated">
+        <item quantity="one">… (obcięto po %1$d części)</item>
+        <item quantity="few">… (obcięto po %1$d częściach)</item>
+        <item quantity="many">… (obcięto po %1$d częściach)</item>
+        <item quantity="other">… (obcięto po %1$d części)</item>
+    </plurals>
+    <string name="regex_error">Błąd: %1$s</string>
+    <string name="regex_error_group">Błąd: %1$s. Grupy wzorca zapisuj jako $1–$n, a zwykły znak dolara jako \\$.</string>
+    <string name="regex_slow">Dopasowywanie wciąż trwa. Wzorzec może powodować bardzo dużo nawrotów; uprość zagnieżdżone powtórzenia, takie jak (a+)+.</string>
+    <plurals name="regex_too_many_running">
+        <item quantity="one">%1$d wcześniejszy wzorzec nadal działa i nie można go zatrzymać. Zamknij aplikację na liście ostatnich aplikacji i otwórz ją ponownie.</item>
+        <item quantity="few">%1$d wcześniejsze wzorce nadal działają i nie można ich zatrzymać. Zamknij aplikację na liście ostatnich aplikacji i otwórz ją ponownie.</item>
+        <item quantity="many">%1$d wcześniejszych wzorców nadal działa i nie można ich zatrzymać. Zamknij aplikację na liście ostatnich aplikacji i otwórz ją ponownie.</item>
+        <item quantity="other">%1$d wcześniejszego wzorca nadal działa i nie można go zatrzymać. Zamknij aplikację na liście ostatnich aplikacji i otwórz ją ponownie.</item>
+    </plurals>
+</resources>

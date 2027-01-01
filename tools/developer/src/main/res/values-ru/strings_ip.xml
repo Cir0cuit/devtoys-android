@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ip_label_class">Класс</string>
+    <string name="ip_label_type">Тип адреса</string>
+    <string name="ip_class_d">D (multicast)</string>
+    <string name="ip_class_e">E (зарезервирован)</string>
+    <string name="ip_type_this_network">«Эта» сеть</string>
+    <string name="ip_type_private">Частный (RFC 1918)</string>
+    <string name="ip_type_cgnat">Общее адресное пространство, CGNAT (RFC 6598)</string>
+    <string name="ip_type_loopback">Loopback</string>
+    <string name="ip_type_link_local">Link-local</string>
+    <string name="ip_type_ietf">Для протоколов IETF</string>
+    <string name="ip_type_documentation">Для документации</string>
+    <string name="ip_type_test_net_1">Для документации (TEST-NET-1)</string>
+    <string name="ip_type_test_net_2">Для документации (TEST-NET-2)</string>
+    <string name="ip_type_test_net_3">Для документации (TEST-NET-3)</string>
+    <string name="ip_type_6to4_relay">Anycast 6to4 relay, устарел (RFC 7526)</string>
+    <string name="ip_type_benchmarking">Для тестов производительности (RFC 2544)</string>
+    <string name="ip_type_multicast">Multicast</string>
+    <string name="ip_type_limited_broadcast">Ограниченный широковещательный</string>
+    <string name="ip_type_reserved">Зарезервирован</string>
+    <string name="ip_type_unspecified">Неопределённый</string>
+    <string name="ip_type_ipv4_mapped">IPv4-mapped</string>
+    <string name="ip_type_nat64_local">NAT64 для локального использования (RFC 8215)</string>
+    <string name="ip_type_discard">Только для отбрасывания (RFC 6666)</string>
+    <string name="ip_type_ula">Уникальный локальный (ULA)</string>
+    <string name="ip_type_global_unicast">Глобальный unicast</string>
+    <string name="ip_type_public">Публичный</string>
+</resources>

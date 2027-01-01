@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="uuid_title">UUID генератор</string>
+    <string name="uuid_description">Генерисање и декодирање UUID-ова v1–v7</string>
+    <string name="uuid_keywords">guid, v7, v5, генериши, декодирај, јединствени идентификатор</string>
+    <string name="uuid_version">Верзија</string>
+    <string name="uuid_version_v4">v4 насумичан</string>
+    <string name="uuid_version_v7">v7 поређан по времену</string>
+    <string name="uuid_version_v1">v1 време + чвор</string>
+    <string name="uuid_version_v5">v5 назив, SHA-1</string>
+    <string name="uuid_version_v3">v3 назив, MD5</string>
+    <string name="uuid_version_nil">Nil</string>
+    <string name="uuid_version_max">Max</string>
+    <string name="uuid_namespace">Именски простор</string>
+    <string name="uuid_namespace_custom">Прилагођено</string>
+    <string name="uuid_namespace_uuid">UUID именског простора</string>
+    <string name="uuid_name">Назив</string>
+    <string name="uuid_namespace_missing">Унесите UUID именског простора.</string>
+    <string name="uuid_error_namespace">Прилагођени именски простор није исправан UUID. Унесите 32 хекс цифре, са цртицама или без њих.</string>
+    <string name="uuid_format">Формат</string>
+    <string name="uuid_format_plain">Обичан</string>
+    <string name="uuid_format_braces">Заграде {}</string>
+    <string name="uuid_uppercase">Велика слова</string>
+    <string name="uuid_hyphens">Цртице</string>
+    <string name="uuid_json_array">JSON низ</string>
+    <plurals name="uuid_count">
+        <item quantity="one">%1$d UUID</item>
+        <item quantity="few">%1$d UUID-а</item>
+        <item quantity="other">%1$d UUID-ова</item>
+    </plurals>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_field">Farve</string>
+    <string name="color_paste">Indsæt i “%1$s”</string>
+    <string name="color_paste_none">Der er ingen farve i udklipsholderen. Kopiér en hex-kode, rgb(), hsl() eller et farvenavn.</string>
+    <string name="color_error_invalid">Ikke en farve. Brug #RRGGBB, rgb(), hsl(), hsv(), lab(), oklch() eller et CSS-farvenavn.</string>
+    <string name="color_red">Rød</string>
+    <string name="color_green">Grøn</string>
+    <string name="color_blue">Blå</string>
+    <string name="color_alpha">Alfa</string>
+    <string name="color_channel_value">%1$s, værdi</string>
+    <string name="color_image_remove">Fjern billede</string>
+    <string name="color_image_open_failed">Billedet kunne ikke åbnes. Vælg et billede i JPEG-, PNG- eller WebP-format.</string>
+    <string name="color_swatch_light_vibrant">Lys kraftig</string>
+    <string name="color_swatch_vibrant">Kraftig</string>
+    <string name="color_swatch_dark_vibrant">Mørk kraftig</string>
+    <string name="color_swatch_light_muted">Lys afdæmpet</string>
+    <string name="color_swatch_muted">Afdæmpet</string>
+    <string name="color_swatch_dark_muted">Mørk afdæmpet</string>
+</resources>

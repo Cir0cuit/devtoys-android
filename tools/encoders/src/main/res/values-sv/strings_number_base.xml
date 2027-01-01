@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="number_base_title">Talbaskonverterare</string>
+    <string name="number_base_description">Konvertera tal mellan bin, oct, dec och hex</string>
+    <string name="number_base_keywords">talbas, bas, konverterare, binär, hex, hexadecimal, oktal, decimal, tvåkomplement, signed, endian, radix</string>
+    <string name="number_base_number">Tal</string>
+    <string name="number_base_input_base">Bas för indata</string>
+    <string name="number_base_tab_dec">Dec</string>
+    <string name="number_base_tab_hex">Hex</string>
+    <string name="number_base_tab_bin">Bin</string>
+    <string name="number_base_tab_oct">Oct</string>
+    <string name="number_base_width">Bitbredd</string>
+    <string name="number_base_width_any">Valfri</string>
+    <string name="number_base_width_bits">%1$d bitar</string>
+    <string name="number_base_other_base">Annan bas</string>
+    <string name="number_base_group_digits">Gruppera siffror</string>
+    <string name="number_base_prefix">Prefix</string>
+    <string name="number_base_decimal">Decimal</string>
+    <string name="number_base_unsigned">Utan tecken</string>
+    <string name="number_base_signed">Med tecken</string>
+    <string name="number_base_hexadecimal">Hexadecimal</string>
+    <string name="number_base_binary">Binär</string>
+    <string name="number_base_octal">Oktal</string>
+    <string name="number_base_base_n">Bas %1$d</string>
+    <string name="number_base_bytes_big_endian">Byte, big-endian</string>
+    <string name="number_base_bytes_little_endian">Byte, little-endian</string>
+    <string name="number_base_error_decimal">Detta är inte ett giltigt decimalt tal. Använd siffrorna 0-9.</string>
+    <string name="number_base_error_hexadecimal">Detta är inte ett giltigt hexadecimalt tal. Använd siffrorna 0-9 och A-F.</string>
+    <string name="number_base_error_binary">Detta är inte ett giltigt binärt tal. Använd bara 0 och 1.</string>
+    <string name="number_base_error_octal">Detta är inte ett giltigt oktalt tal. Använd siffrorna 0-7.</string>
+    <plurals name="number_base_error_too_wide">
+        <item quantity="one">Talet får inte plats i %1$d bit. Välj en större bitbredd eller ”Valfri”.</item>
+        <item quantity="other">Talet får inte plats i %1$d bitar. Välj en större bitbredd eller ”Valfri”.</item>
+    </plurals>
+</resources>

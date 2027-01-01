@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="data_json_input">JSON 入力</string>
+    <plurals name="data_indent_spaces">
+        <item quantity="other">スペース %1$d</item>
+    </plurals>
+    <string name="data_minify">ミニファイ</string>
+    <string name="data_error_parse">入力を解析できませんでした。%1$s</string>
+    <string name="data_error_position">行 %1$d、列 %2$d: %3$s</string>
+    <string name="data_error_too_deep">文書のネストが深すぎます。</string>
+    <string name="data_error_out_of_memory">結果が大きすぎて、このデバイスのメモリに収まりません。</string>
+</resources>

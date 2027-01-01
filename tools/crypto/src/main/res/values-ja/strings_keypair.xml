@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keypair_title">鍵ペア生成</string>
+    <string name="keypair_description">RSA・EC 鍵を PEM、SSH、JWK 形式で生成</string>
+    <string name="keypair_keywords">rsa, ec, ecdsa, ssh, pem, jwk, public key, private key, openssh, key pair, 公開鍵, 秘密鍵, キーペア</string>
+    <string name="keypair_type">鍵の種類</string>
+    <string name="keypair_ssh_comment">SSH コメント (省略可)</string>
+    <string name="keypair_generate">生成</string>
+    <string name="keypair_generating">生成中… RSA 4096 では数秒かかることがあります。</string>
+    <string name="keypair_error">鍵を生成できませんでした (%1$s)。別の種類の鍵を試してください。</string>
+    <string name="keypair_ssh_public">OpenSSH 公開鍵</string>
+    <string name="keypair_ssh_fingerprint">SSH フィンガープリント</string>
+    <string name="keypair_public_pem">公開鍵 (SPKI PEM)</string>
+    <string name="keypair_private_pem">秘密鍵 (PKCS#8 PEM)</string>
+    <string name="keypair_public_jwk">公開鍵 (JWK)</string>
+    <string name="keypair_private_jwk">秘密鍵 (JWK)</string>
+    <string name="keypair_save_public">公開鍵を保存</string>
+    <string name="keypair_save_private">秘密鍵を保存</string>
+</resources>

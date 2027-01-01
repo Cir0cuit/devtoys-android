@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_title">Informations sur l\'appareil</string>
+    <string name="device_description">Afficher l\'OS, l\'écran, l\'ABI, la mémoire et la locale</string>
+    <string name="device_keywords">appareil, téléphone, device, android, api, sdk, écran, dpi, abi, mémoire, ram, langue, locale, user agent, build</string>
+    <string name="device_copy_markdown">Copier en Markdown</string>
+    <string name="device_section_device">Appareil</string>
+    <string name="device_section_screen">Écran</string>
+    <string name="device_section_memory">Mémoire</string>
+    <string name="device_section_locale">Locale et heure</string>
+    <string name="device_manufacturer">Fabricant</string>
+    <string name="device_model">Modèle</string>
+    <string name="device_brand">Marque</string>
+    <string name="device_codename">Nom de code</string>
+    <string name="device_product">Produit</string>
+    <string name="device_hardware">Matériel</string>
+    <string name="device_soc">SoC</string>
+    <string name="device_abis">ABI prises en charge</string>
+    <string name="device_android_version">Version d\'Android</string>
+    <string name="device_api_level">Niveau d\'API</string>
+    <string name="device_security_patch">Correctif de sécurité</string>
+    <string name="device_build">Build</string>
+    <string name="device_fingerprint">Empreinte du build</string>
+    <string name="device_kernel">Noyau</string>
+    <string name="device_unknown">Inconnu</string>
+    <string name="device_resolution">Résolution</string>
+    <string name="device_app_window">Fenêtre de l\'application</string>
+    <string name="device_density">Densité</string>
+    <string name="device_refresh_rate">Fréquence d\'actualisation</string>
+    <string name="device_font_scale">Échelle de police</string>
+    <string name="device_refresh_rate_value">%1$s Hz (max. %2$s Hz)</string>
+    <string name="device_ram_total">RAM totale</string>
+    <string name="device_ram_available">RAM disponible</string>
+    <string name="device_heap_limit">Limite du tas (heap) de l\'application</string>
+    <string name="device_locale">Locale</string>
+    <string name="device_languages">Langues préférées</string>
+    <string name="device_time_zone">Fuseau horaire</string>
+    <string name="device_user_agent">User agent</string>
+    <string name="device_loading">Chargement…</string>
+    <string name="device_not_available">Non disponible</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sql_formatter_title">Formatador d\'SQL</string>
+    <string name="sql_formatter_description">Formata o minifica consultes SQL</string>
+    <string name="sql_formatter_keywords">sql, formatar, minificar, consulta, query, base de dades, sagnat</string>
+    <string name="sql_formatter_input">SQL d\'entrada</string>
+    <string name="sql_formatter_case_upper">Majúscules</string>
+    <string name="sql_formatter_case_lower">Minúscules</string>
+    <string name="sql_formatter_case_keep">Sense canvis</string>
+    <string name="sql_formatter_output_minified">SQL minificat</string>
+    <string name="sql_formatter_output_formatted">SQL formatat</string>
+    <string name="sql_formatter_error">No s\'ha pogut formatar l\'entrada. %1$s</string>
+    <string name="sql_formatter_not_closed">Hi ha una cadena, un nom entre cometes o un comentari sense tancar; tot el que ve després del seu inici es deixa tal com és.</string>
+</resources>

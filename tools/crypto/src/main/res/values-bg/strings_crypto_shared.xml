@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="crypto_encoding_text">Текст</string>
+    <string name="crypto_show_named">Показване на „%1$s“</string>
+    <string name="crypto_hide_named">Скриване на „%1$s“</string>
+    <string name="crypto_matches">Съвпада</string>
+    <string name="crypto_error_input_hex">Входните данни не са валиден hex. Използвайте двойки от 0-9 и a-f.</string>
+    <string name="crypto_error_key_hex">Ключът не е валиден hex. Използвайте двойки от 0-9 и a-f.</string>
+    <string name="crypto_error_message_hex">Съобщението не е валиден hex. Използвайте двойки от 0-9 и a-f.</string>
+    <string name="crypto_error_input_base64">Входните данни не са валиден Base64. Проверете за липсващи или излишни знаци.</string>
+    <string name="crypto_error_key_base64">Ключът не е валиден Base64. Проверете за липсващи или излишни знаци.</string>
+    <string name="crypto_error_message_base64">Съобщението не е валиден Base64. Проверете за липсващи или излишни знаци.</string>
+</resources>

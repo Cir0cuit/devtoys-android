@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="url_title">URL 編碼 / 解碼</string>
+    <string name="url_description">百分號編碼、解碼和解析 URL</string>
+    <string name="url_keywords">url, 網址, 連結, 解析, 查詢參數, 百分號編碼, utm, encode, percent</string>
+    <string name="url_mode_parse">解析</string>
+    <string name="url_mode_component">元件</string>
+    <string name="url_mode_full">完整 URL</string>
+    <string name="url_mode_form">表單</string>
+    <string name="url_decode_repeatedly">重複解碼</string>
+    <string name="url_warning_lone_percent">有些「%」符號後面沒有兩位十六進位數字，已維持原樣。</string>
+    <string name="url_warning_invalid_utf8">跳脫序列不是有效的 UTF-8，無效的位元組會顯示為 �。</string>
+    <string name="url_parse_input">要解析的 URL</string>
+    <string name="url_part_scheme">通訊協定</string>
+    <string name="url_part_user_info">使用者資訊</string>
+    <string name="url_part_host">主機</string>
+    <string name="url_part_port">連接埠</string>
+    <string name="url_part_path">路徑</string>
+    <string name="url_part_fragment">片段</string>
+    <string name="url_query_parameters">查詢參數</string>
+    <string name="url_without_tracking">移除追蹤參數後的 URL</string>
+</resources>

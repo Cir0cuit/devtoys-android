@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ip_converter_title">Конвертор на IP адреси</string>
+    <string name="ip_converter_description">Конвертиране и преглед на IPv4 и IPv6 адреси</string>
+    <string name="ip_converter_keywords">ip, ipv4, ipv6, address, decimal, hex, binary, ptr, reverse dns, ula, 6to4, mapped, адрес, двоичен, десетичен</string>
+    <string name="ip_converter_input">IP адрес, цяло число или 0x hex</string>
+    <string name="ip_converter_error">Въведете IPv4 адрес като 192.168.1.1, IPv6 адрес като 2001:db8::1 или число като 3232235777 или 0xC0A80101.</string>
+    <string name="ip_converter_dotted">Десетичен с точки</string>
+    <string name="ip_converter_decimal">Десетичен</string>
+    <string name="ip_converter_hex">Hex</string>
+    <string name="ip_converter_octal">Осмичен</string>
+    <string name="ip_converter_binary">Двоичен</string>
+    <string name="ip_converter_compressed">Съкратен</string>
+    <string name="ip_converter_expanded">Пълен</string>
+    <string name="ip_converter_mapped">IPv4-mapped IPv6</string>
+    <string name="ip_converter_6to4">6to4 префикс</string>
+    <string name="ip_converter_embedded">Вграден IPv4</string>
+    <string name="ip_converter_ptr">Обратен DNS (PTR)</string>
+    <string name="ip_converter_url">Запис в URL</string>
+    <string name="ip_converter_generate_ula">Генериране на ULA /48</string>
+    <string name="ip_converter_ula">Случаен уникален локален префикс (RFC 4193)</string>
+</resources>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="x509_title">X.509 憑證解碼</string>
+    <string name="x509_description">檢視 PEM、DER 和 PKCS#7 憑證</string>
+    <string name="x509_keywords">x509, 憑證, 證書, 數位憑證, 指紋, 簽發者, pem, der, crt, cer, p7b, ssl, tls, pin</string>
+    <string name="x509_input">PEM 或 Base64 憑證</string>
+    <string name="x509_empty">貼上憑證，或開啟 .pem、.crt、.cer 或 .p7b 檔案，即可檢視憑證欄位。</string>
+    <string name="x509_error_input">無法讀取憑證。請貼上完整的 PEM 區塊或其中的 Base64 內容。</string>
+    <string name="x509_error_file">無法從此檔案讀取憑證。請選擇 .pem、.crt、.cer 或 .p7b 檔案。</string>
+    <plurals name="x509_unreadable">
+        <item quantity="other">有 %1$d 個憑證區塊無法讀取，因此未顯示。</item>
+    </plurals>
+    <string name="x509_certificate">憑證</string>
+    <string name="x509_certificate_of">第 %1$d 個憑證，共 %2$d 個</string>
+    <string name="x509_copy_fields">複製所有欄位</string>
+    <string name="x509_share_fields">分享欄位</string>
+    <string name="x509_more_actions">更多動作</string>
+    <string name="x509_copy_base64">複製 Base64 內容</string>
+    <string name="x509_save_pem">另存為 PEM</string>
+    <string name="x509_save_der">另存為 DER (.crt)</string>
+    <string name="x509_show_more">顯示更多（還有 %1$d 個）</string>
+    <string name="x509_field_subject">主體</string>
+    <string name="x509_field_san">主體別名</string>
+    <string name="x509_field_issuer">簽發者</string>
+    <string name="x509_field_status">狀態</string>
+    <string name="x509_field_valid_from">生效時間</string>
+    <string name="x509_field_valid_to">到期時間</string>
+    <string name="x509_field_public_key">公開金鑰</string>
+    <string name="x509_field_key_usage">金鑰用途</string>
+    <string name="x509_field_extended_key_usage">延伸金鑰用途</string>
+    <string name="x509_field_basic_constraints">基本限制</string>
+    <string name="x509_field_serial">序號</string>
+    <string name="x509_field_signature_algorithm">簽章演算法</string>
+    <string name="x509_field_version">版本</string>
+    <string name="x509_field_sha256">SHA-256 指紋</string>
+    <string name="x509_field_sha1">SHA-1 指紋</string>
+    <string name="x509_field_pin">公開金鑰 Pin (SHA-256)</string>
+    <string name="x509_field_subject_key_id">主體金鑰識別碼</string>
+    <string name="x509_field_authority_key_id">授權單位金鑰識別碼</string>
+    <string name="x509_copied_field">%1$s：%2$s</string>
+    <string name="x509_status_expired">已過期</string>
+    <string name="x509_status_not_yet">尚未生效</string>
+    <plurals name="x509_status_valid">
+        <item quantity="other">有效，%1$d 天後到期</item>
+    </plurals>
+    <plurals name="x509_key_bits">
+        <item quantity="other">%1$s %2$d 位元</item>
+    </plurals>
+    <string name="x509_san_binary">（二進位資料）</string>
+    <string name="x509_not_ca">不是 CA</string>
+    <string name="x509_ca_unlimited">CA，不限路徑長度</string>
+    <string name="x509_ca_path_length">CA，路徑長度 %1$d</string>
+</resources>

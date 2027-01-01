@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="math_title">Evaluador matemático</string>
+    <string name="math_description">Calcula con hex, binario y operaciones de bits</string>
+    <string name="math_keywords">matemáticas, calculadora, expresión, programador, hex, binario, bitwise, operaciones de bits, evaluar, fórmula</string>
+    <string name="math_expression">Expresión</string>
+    <string name="math_help">Operadores: %1$s (potencia), %2$s. Funciones: %3$s.</string>
+    <string name="math_decimal">Decimal</string>
+    <string name="math_hex">Hex</string>
+    <string name="math_binary">Binario</string>
+    <string name="math_octal">Octal</string>
+    <string name="math_hex_64">Hex (64 bits)</string>
+    <string name="math_binary_64">Binario (64 bits)</string>
+    <string name="math_octal_64">Octal (64 bits)</string>
+    <string name="math_error_too_long">La expresión es demasiado larga. El límite es de %1$d caracteres.</string>
+    <string name="math_error_too_large">La expresión es demasiado grande para evaluarla. Usa números más pequeños.</string>
+    <string name="math_error_no_certain_digit">Tras el redondeo, ningún dígito de este resultado es fiable. Usa números más pequeños o enteros.</string>
+    <string name="math_error_number_range">Hay un número demasiado grande o demasiado pequeño. El límite es %1$s.</string>
+    <string name="math_error_divisor_near_zero">Tras el redondeo, el divisor no se distingue de cero. Cámbialo por un valor mayor.</string>
+    <string name="math_error_division_by_zero">División por cero. Cambia el divisor por un valor distinto de cero.</string>
+    <string name="math_error_ends_early">La expresión termina antes de tiempo. Añade el número o el paréntesis de cierre que falta.</string>
+    <string name="math_error_unexpected">“%1$s” inesperado en la posición %2$d. Comprueba si falta un operador o un paréntesis.</string>
+    <string name="math_error_unclosed">Hay un “(” sin cerrar. Añade el “)” que falta.</string>
+    <string name="math_error_unclosed_call">La llamada a %1$s( está sin cerrar. Añade el “)” que falta.</string>
+    <string name="math_error_unknown_name">Nombre desconocido: “%1$s”. Usa pi, e o una función como sqrt(2).</string>
+    <string name="math_error_unknown_function">Función desconocida: “%1$s”. Prueba con sqrt, ln, log, log2, sin, abs, round, min o max.</string>
+    <string name="math_error_invalid_radix">“%1$s” no es un número válido en base %2$d.</string>
+    <string name="math_error_invalid_number">“%1$s” no es un número válido.</string>
+    <string name="math_error_undefined">%1$s(%2$s) no está definido. Comprueba el rango del argumento.</string>
+    <string name="math_error_power">%1$s ^ %2$s no está definido o es demasiado grande.</string>
+    <plurals name="math_error_arguments">
+        <item quantity="one">%1$s lleva %2$d argumento, no %3$d.</item>
+        <item quantity="many">%1$s lleva %2$d de argumentos, no %3$d.</item>
+        <item quantity="other">%1$s lleva %2$d argumentos, no %3$d.</item>
+    </plurals>
+    <string name="math_operation_shift">desplazamiento</string>
+    <string name="math_error_shift_amount">No se admiten desplazamientos superiores a 4096.</string>
+    <string name="math_error_operand_size">“%1$s” admite números de hasta unos 4000 bits. Usa operandos más pequeños.</string>
+    <string name="math_error_not_whole">“%1$s” necesita números enteros, pero recibió %2$s. Ponlo dentro de round().</string>
+    <string name="math_error_needs_more_digits">“%1$s” necesita más dígitos de los que aquí son fiables. Usa números más pequeños o enteros.</string>
+    <plurals name="math_error_uncertain_digits">
+        <item quantity="one">“%1$s” necesita todos los dígitos, pero solo %2$d dígito de %3$s es fiable. Usa números más pequeños o enteros.</item>
+        <item quantity="many">“%1$s” necesita todos los dígitos, pero solo %2$d de dígitos de %3$s son fiables. Usa números más pequeños o enteros.</item>
+        <item quantity="other">“%1$s” necesita todos los dígitos, pero solo %2$d dígitos de %3$s son fiables. Usa números más pequeños o enteros.</item>
+    </plurals>
+</resources>

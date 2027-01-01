@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chmod_title">Tính quyền chmod</string>
+    <string name="chmod_description">Chuyển quyền tệp thành giá trị chmod</string>
+    <string name="chmod_keywords">permissions, linux, octal, umask, setuid, sticky, phân quyền, quyền truy cập, bát phân, tệp</string>
+    <string name="chmod_tab_permissions">Quyền</string>
+    <string name="chmod_input">Bát phân, ký hiệu hoặc biểu thức</string>
+    <string name="chmod_error_input">Nhập dạng bát phân như 755 hoặc 4755, dạng ký hiệu như rwxr-xr-x hoặc -rw-r--r--, hoặc biểu thức như u+x,go-w.</string>
+    <string name="chmod_applied_to">Áp dụng cho %1$s (%2$s)</string>
+    <string name="chmod_read">Đọc</string>
+    <string name="chmod_write">Ghi</string>
+    <string name="chmod_execute">Thực thi</string>
+    <string name="chmod_owner">Chủ sở hữu</string>
+    <string name="chmod_group">Nhóm</string>
+    <string name="chmod_public">Khác</string>
+    <string name="chmod_checkbox">%1$s, %2$s</string>
+    <string name="chmod_checkbox_read">đọc</string>
+    <string name="chmod_checkbox_write">ghi</string>
+    <string name="chmod_checkbox_execute">thực thi</string>
+    <string name="chmod_sticky">sticky</string>
+    <string name="chmod_result_octal">Bát phân</string>
+    <string name="chmod_result_symbolic">Ký hiệu</string>
+    <string name="chmod_result_file_type">Loại tệp</string>
+    <string name="chmod_result_command">Lệnh</string>
+    <string name="chmod_type_regular">Tệp thông thường</string>
+    <string name="chmod_type_directory">Thư mục</string>
+    <string name="chmod_type_symlink">Liên kết tượng trưng</string>
+    <string name="chmod_type_character_device">Thiết bị ký tự</string>
+    <string name="chmod_type_block_device">Thiết bị khối</string>
+    <string name="chmod_type_pipe">Pipe có tên</string>
+    <string name="chmod_type_socket">Socket</string>
+    <string name="chmod_umask_error">Nhập umask bằng các chữ số bát phân, ví dụ: 022 hoặc 077.</string>
+    <string name="chmod_umask_new_files">Tệp mới</string>
+    <string name="chmod_umask_new_directories">Thư mục mới</string>
+    <string name="chmod_umask_desired">Quyền mong muốn, VD: 644 hoặc rwxr-x---</string>
+    <string name="chmod_umask_desired_error">Nhập quyền mong muốn ở dạng bát phân như 644 hoặc dạng ký hiệu như rw-r--r--.</string>
+    <string name="chmod_umask_for_files">umask cho tệp</string>
+    <string name="chmod_umask_for_directories">umask cho thư mục</string>
+    <string name="chmod_umask_no_execute">Không có: tệp mới không bao giờ được cấp bit thực thi</string>
+</resources>

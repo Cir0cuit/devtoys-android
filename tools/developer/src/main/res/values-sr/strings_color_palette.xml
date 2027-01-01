@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_palette_title">Генератор палете боја</string>
+    <string name="color_palette_description">Прављење усклађених шема боја од једне боје</string>
+    <string name="color_palette_keywords">hex, rgb, tailwind, боја, шема боја, нијансе, светлије, тамније, слика, комплементарне</string>
+    <string name="color_palette_pick_image">Палета из слике</string>
+    <string name="color_palette_hint">Додирните узорак да бисте га копирали. Додирните и задржите да постане основна боја.</string>
+    <string name="color_palette_use_as_base">Постави као основну боју: %1$s</string>
+    <string name="color_palette_from_image">Из слике</string>
+    <string name="color_palette_complementary">Комплементарна</string>
+    <string name="color_palette_analogous">Аналогна</string>
+    <string name="color_palette_triadic">Тријадна</string>
+    <string name="color_palette_monochromatic">Монохроматска</string>
+    <string name="color_palette_tints_and_shades">Светлије и тамније нијансе</string>
+    <string name="color_palette_export_as">Извези као</string>
+    <string name="color_palette_share_scale">Дели скалу</string>
+    <string name="color_palette_scale">Скала</string>
+    <string name="color_palette_export_css">CSS променљиве</string>
+    <string name="color_palette_export_tailwind">Tailwind конфигурација</string>
+    <string name="color_palette_export_json">Дизајн токени (JSON)</string>
+</resources>

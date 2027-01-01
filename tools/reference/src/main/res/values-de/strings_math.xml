@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="math_title">Formelrechner</string>
+    <string name="math_description">Ausdrücke berechnen: Hex, binär, Bit-Operationen</string>
+    <string name="math_keywords">mathe, mathematik, taschenrechner, ausdruck, rechnen, math, programmierer, hex, binär, bitweise, bitwise, auswerten</string>
+    <string name="math_expression">Ausdruck</string>
+    <string name="math_help">Operatoren: %1$s (Potenz), %2$s. Funktionen: %3$s.</string>
+    <string name="math_decimal">Dezimal</string>
+    <string name="math_hex">Hex</string>
+    <string name="math_binary">Binär</string>
+    <string name="math_octal">Oktal</string>
+    <string name="math_hex_64">Hex (64 Bit)</string>
+    <string name="math_binary_64">Binär (64 Bit)</string>
+    <string name="math_octal_64">Oktal (64 Bit)</string>
+    <string name="math_error_too_long">Der Ausdruck ist zu lang. Das Limit liegt bei %1$d Zeichen.</string>
+    <string name="math_error_too_large">Dieser Ausdruck ist zu groß für die Berechnung. Kleinere Zahlen verwenden.</string>
+    <string name="math_error_no_certain_digit">Durch Rundung ist keine Ziffer dieses Ergebnisses sicher. Kleinere oder ganze Zahlen verwenden.</string>
+    <string name="math_error_number_range">Eine Zahl ist zu groß oder zu klein. Das Limit liegt bei %1$s.</string>
+    <string name="math_error_divisor_near_zero">Der Divisor ist nach der Rundung nicht von null zu unterscheiden. Einen größeren Wert verwenden.</string>
+    <string name="math_error_division_by_zero">Division durch null. Einen Divisor ungleich null verwenden.</string>
+    <string name="math_error_ends_early">Der Ausdruck endet zu früh. Fehlende Zahl oder schließende Klammer ergänzen.</string>
+    <string name="math_error_unexpected">Unerwartetes Zeichen „%1$s“ an Position %2$d. Auf einen fehlenden Operator oder eine fehlende Klammer prüfen.</string>
+    <string name="math_error_unclosed">Eine „(“ wird nicht geschlossen. Die fehlende „)“ ergänzen.</string>
+    <string name="math_error_unclosed_call">Der Aufruf %1$s( wird nicht geschlossen. Die fehlende „)“ ergänzen.</string>
+    <string name="math_error_unknown_name">Unbekannter Name „%1$s“. pi, e oder eine Funktion wie sqrt(2) verwenden.</string>
+    <string name="math_error_unknown_function">Unbekannte Funktion „%1$s“. Möglich sind z. B. sqrt, ln, log, log2, sin, abs, round, min oder max.</string>
+    <string name="math_error_invalid_radix">„%1$s“ ist keine gültige Zahl zur Basis %2$d.</string>
+    <string name="math_error_invalid_number">„%1$s“ ist keine gültige Zahl.</string>
+    <string name="math_error_undefined">%1$s(%2$s) ist nicht definiert. Wertebereich des Arguments prüfen.</string>
+    <string name="math_error_power">%1$s ^ %2$s ist nicht definiert oder zu groß.</string>
+    <plurals name="math_error_arguments">
+        <item quantity="one">%1$s erwartet %2$d Argument, nicht %3$d.</item>
+        <item quantity="other">%1$s erwartet %2$d Argumente, nicht %3$d.</item>
+    </plurals>
+    <string name="math_operation_shift">Bitverschiebung</string>
+    <string name="math_error_shift_amount">Verschiebungen um mehr als 4096 Stellen werden nicht unterstützt.</string>
+    <string name="math_error_operand_size">„%1$s“ unterstützt Zahlen bis etwa 4000 Bit. Kleinere Operanden verwenden.</string>
+    <string name="math_error_not_whole">„%1$s“ benötigt ganze Zahlen, erhielt aber %2$s. Den Wert in round() setzen.</string>
+    <string name="math_error_needs_more_digits">„%1$s“ benötigt mehr Ziffern, als hier sicher sind. Kleinere oder ganze Zahlen verwenden.</string>
+    <plurals name="math_error_uncertain_digits">
+        <item quantity="one">„%1$s“ benötigt jede Ziffer, aber nur %2$d Ziffer von %3$s ist sicher. Kleinere oder ganze Zahlen verwenden.</item>
+        <item quantity="other">„%1$s“ benötigt jede Ziffer, aber nur %2$d Ziffern von %3$s sind sicher. Kleinere oder ganze Zahlen verwenden.</item>
+    </plurals>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_palette_title">Színpaletta-generátor</string>
+    <string name="color_palette_description">Összeillő színsémák készítése egy színből</string>
+    <string name="color_palette_keywords">color, palette, hex, rgb, scheme, tailwind, shades, tints, szín, paletta, színséma, árnyalat, kép</string>
+    <string name="color_palette_pick_image">Paletta képből</string>
+    <string name="color_palette_hint">Koppintson egy színmintára a másoláshoz. Tartsa nyomva, ha alapszínként szeretné használni.</string>
+    <string name="color_palette_use_as_base">Beállítás alapszínként: %1$s</string>
+    <string name="color_palette_from_image">Képből</string>
+    <string name="color_palette_complementary">Komplementer</string>
+    <string name="color_palette_analogous">Analóg</string>
+    <string name="color_palette_triadic">Triád</string>
+    <string name="color_palette_monochromatic">Monokróm</string>
+    <string name="color_palette_tints_and_shades">Világosabb és sötétebb árnyalatok</string>
+    <string name="color_palette_export_as">Exportálási formátum</string>
+    <string name="color_palette_share_scale">Skála megosztása</string>
+    <string name="color_palette_scale">Skála</string>
+    <string name="color_palette_export_css">CSS-változók</string>
+    <string name="color_palette_export_tailwind">Tailwind-konfiguráció</string>
+    <string name="color_palette_export_json">Design tokenek (JSON)</string>
+</resources>

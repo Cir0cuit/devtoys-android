@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hex_title">Hex-kodare och -avkodare</string>
+    <string name="hex_description">Konvertera text till hex-byte och tillbaka</string>
+    <string name="hex_keywords">hex, hexadecimal, koda, avkoda, hexdump, byte, c-array</string>
+    <string name="hex_format">Format</string>
+    <string name="hex_format_plain">Enkel</string>
+    <string name="hex_format_spaced">Med mellanslag</string>
+    <string name="hex_format_colons">Med kolon</string>
+    <string name="hex_format_escaped">\\x-escapning</string>
+    <string name="hex_format_list">0x-lista</string>
+    <string name="hex_format_c_array">C-array</string>
+    <string name="hex_format_kotlin">Kotlin-byte</string>
+    <string name="hex_format_python">Python-byte</string>
+    <string name="hex_format_dump">Hexdump</string>
+    <string name="hex_uppercase">Versaler</string>
+    <string name="hex_error_not_hex">Indata innehåller tecken som inte är hex-siffror (0-9, a-f).</string>
+    <string name="hex_error_odd_length">Hex kräver ett jämnt antal siffror. Lägg till en inledande 0 eller ta bort en siffra.</string>
+    <string name="hex_error_byte_value">”%1$s” är inte ett bytevärde.</string>
+    <string name="hex_error_dump_repeated">Hexdumpen utelämnar upprepade rader (*). Skapa den på nytt med hexdump -Cv.</string>
+    <string name="hex_error_dump_line">Raden hör inte till en hexdump: %1$s</string>
+</resources>

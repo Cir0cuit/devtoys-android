@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_title">Enhetsinformasjon</string>
+    <string name="device_description">Vis OS, skjerm, ABI, minne, språk og region</string>
+    <string name="device_keywords">enhet, telefon, mobil, android, api, sdk, skjerm, dpi, abi, minne, locale, språk, region, user agent, build</string>
+    <string name="device_copy_markdown">Kopier som Markdown</string>
+    <string name="device_section_device">Enhet</string>
+    <string name="device_section_screen">Skjerm</string>
+    <string name="device_section_memory">Minne</string>
+    <string name="device_section_locale">Språk, region og tid</string>
+    <string name="device_manufacturer">Produsent</string>
+    <string name="device_model">Modell</string>
+    <string name="device_brand">Merke</string>
+    <string name="device_codename">Kodenavn</string>
+    <string name="device_product">Produkt</string>
+    <string name="device_hardware">Maskinvare</string>
+    <string name="device_soc">SoC</string>
+    <string name="device_abis">Støttede ABI-er</string>
+    <string name="device_android_version">Android-versjon</string>
+    <string name="device_api_level">API-nivå</string>
+    <string name="device_security_patch">Sikkerhetsoppdatering</string>
+    <string name="device_build">Build</string>
+    <string name="device_fingerprint">Build-fingeravtrykk</string>
+    <string name="device_kernel">Kjerne</string>
+    <string name="device_unknown">Ukjent</string>
+    <string name="device_resolution">Oppløsning</string>
+    <string name="device_app_window">Appvindu</string>
+    <string name="device_density">Pikseltetthet</string>
+    <string name="device_refresh_rate">Oppdateringsfrekvens</string>
+    <string name="device_font_scale">Skriftskalering</string>
+    <string name="device_refresh_rate_value">%1$s Hz (maks. %2$s Hz)</string>
+    <string name="device_ram_total">Totalt RAM</string>
+    <string name="device_ram_available">Tilgjengelig RAM</string>
+    <string name="device_heap_limit">Heap-grense for appen</string>
+    <string name="device_locale">Språk og region</string>
+    <string name="device_languages">Foretrukne språk</string>
+    <string name="device_time_zone">Tidssone</string>
+    <string name="device_user_agent">User agent</string>
+    <string name="device_loading">Laster inn …</string>
+    <string name="device_not_available">Ikke tilgjengelig</string>
+</resources>

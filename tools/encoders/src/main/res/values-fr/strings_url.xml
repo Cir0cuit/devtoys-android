@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="url_title">Encodeur / Décodeur d\'URL</string>
+    <string name="url_description">Encodage-pourcent, décodage et analyse d\'URL</string>
+    <string name="url_keywords">url, encoder, décoder, analyser, query, paramètres, utm, pourcent, pourcentage, percent, encodage, lien</string>
+    <string name="url_mode_parse">Analyser</string>
+    <string name="url_mode_component">Composant</string>
+    <string name="url_mode_full">URL entière</string>
+    <string name="url_mode_form">Formulaire</string>
+    <string name="url_decode_repeatedly">Décoder plusieurs fois</string>
+    <string name="url_warning_lone_percent">Certains signes « % » ne sont pas suivis de deux chiffres hexadécimaux ; ils ont été conservés tels quels.</string>
+    <string name="url_warning_invalid_utf8">Les séquences d\'échappement ne sont pas de l\'UTF-8 valide ; les octets non valides sont affichés sous la forme �.</string>
+    <string name="url_parse_input">URL à analyser</string>
+    <string name="url_part_scheme">Schéma</string>
+    <string name="url_part_user_info">Infos utilisateur</string>
+    <string name="url_part_host">Hôte</string>
+    <string name="url_part_port">Port</string>
+    <string name="url_part_path">Chemin</string>
+    <string name="url_part_fragment">Fragment</string>
+    <string name="url_query_parameters">Paramètres de requête</string>
+    <string name="url_without_tracking">Sans les paramètres de suivi</string>
+</resources>

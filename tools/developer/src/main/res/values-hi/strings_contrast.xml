@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="contrast_title">कंट्रास्ट चेकर</string>
+    <string name="contrast_description">दो रंगों के बीच WCAG कंट्रास्ट जांचें</string>
+    <string name="contrast_keywords">contrast, wcag, accessibility, a11y, color, color blindness, रंग, सुलभता, वर्णांधता, कलर ब्लाइंडनेस</string>
+    <string name="contrast_text_color">टेक्स्ट का रंग</string>
+    <string name="contrast_background">बैकग्राउंड</string>
+    <string name="contrast_swap">टेक्स्ट और बैकग्राउंड के रंग आपस में बदलें</string>
+    <string name="contrast_fix_aa">AA पर लाएं</string>
+    <string name="contrast_fix_aaa">AAA पर लाएं</string>
+    <string name="contrast_soften">सॉफ़्ट करें</string>
+    <string name="contrast_fix_impossible">यहां टेक्स्ट के इस रंग का कोई भी शेड %1$s तक नहीं पहुंचता। ज़्यादा हल्का या ज़्यादा गहरा बैकग्राउंड चुनें।</string>
+    <string name="contrast_sample_large">बड़ा टेक्स्ट, 24 px या 19 px बोल्ड</string>
+    <string name="contrast_sample_normal">सामान्य टेक्स्ट ऐसा दिखता है।</string>
+    <string name="contrast_check_aa_normal">AA सामान्य टेक्स्ट</string>
+    <string name="contrast_check_aa_large">AA बड़ा टेक्स्ट</string>
+    <string name="contrast_check_aaa_normal">AAA सामान्य टेक्स्ट</string>
+    <string name="contrast_check_aaa_large">AAA बड़ा टेक्स्ट</string>
+    <string name="contrast_check_ui">UI कॉम्पोनेंट और ग्राफ़िक</string>
+    <string name="contrast_check_comfort">पढ़ने में आराम</string>
+    <string name="contrast_needs">कम से कम %1$s चाहिए</string>
+    <string name="contrast_comfort_limit">%1$s या उससे कम</string>
+    <string name="contrast_comfort_glare">बहुत ज़्यादा कंट्रास्ट आंखों में चुभता है; “सॉफ़्ट करें” पर टैप करें</string>
+    <string name="contrast_pass">पास</string>
+    <string name="contrast_fail">फ़ेल</string>
+    <string name="contrast_too_high">बहुत ज़्यादा</string>
+    <string name="contrast_vision_simulation">वर्णांधता सिम्युलेशन</string>
+    <string name="contrast_vision_protanopia">प्रोटैनोपिया</string>
+    <string name="contrast_vision_deuteranopia">ड्यूटेरैनोपिया</string>
+    <string name="contrast_vision_tritanopia">ट्राइटैनोपिया</string>
+</resources>

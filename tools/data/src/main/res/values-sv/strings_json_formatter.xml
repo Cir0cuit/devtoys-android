@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_formatter_title">JSON-formaterare</string>
+    <string name="json_formatter_description">Formatera, validera och escapa JSON</string>
+    <string name="json_formatter_keywords">json, formatera, minifiera, validera, escapa, stringify, träd, sortera, indrag, pretty print</string>
+    <string name="json_formatter_mode_format">Formatera</string>
+    <string name="json_formatter_mode_escape">Escapa</string>
+    <string name="json_formatter_mode_unescape">Avescapa</string>
+    <string name="json_formatter_text_input">Textindata</string>
+    <string name="json_formatter_lenient">Tolerant</string>
+    <string name="json_formatter_tree_view">Trädvy</string>
+    <string name="json_formatter_error_string">Inte en giltig JSON-sträng. %1$s</string>
+    <string name="json_formatter_error_try_lenient">%1$s Rätta felet där, eller aktivera ”Tolerant” för att godta kommentarer, enkla citattecken, nycklar utan citattecken och avslutande komman.</string>
+</resources>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="regex_title">Regextesztelő</string>
+    <string name="regex_description">Szöveg tesztelése, cseréje, felosztása regexszel</string>
+    <string name="regex_keywords">regex, regexp, tester, replace, split, pattern, reguláris kifejezés, tesztelés, csere, felosztás, minta</string>
+    <string name="regex_pattern">Minta</string>
+    <string name="regex_engine_note">Java regexmotor. A lookbehind és a possessive kvantorok eltérnek a JS és a PCRE működésétől.</string>
+    <string name="regex_copy_as">Másolás mint</string>
+    <string name="regex_sample_text">Mintaszöveg</string>
+    <string name="regex_replacement">Csere erre ($1, ${name}, \\$)</string>
+    <string name="regex_flag_ignore_case">Kis-/nagybetű mindegy</string>
+    <string name="regex_flag_multiline">Többsoros</string>
+    <string name="regex_flag_dot_all">Pont = minden</string>
+    <string name="regex_flag_comments">Megjegyzések</string>
+    <string name="regex_flag_literal">Szó szerinti</string>
+    <string name="regex_flag_unix_lines">Unix-sorvégek</string>
+    <string name="regex_mode_match">Keresés</string>
+    <string name="regex_mode_replace">Csere</string>
+    <string name="regex_mode_split">Felosztás</string>
+    <string name="regex_matches">Találatok</string>
+    <string name="regex_result">Eredmény</string>
+    <string name="regex_parts">Részek</string>
+    <string name="regex_highlighted">Kiemelve</string>
+    <string name="regex_no_matches">Nincs találat</string>
+    <string name="regex_match_line">%1$d. találat (%2$d–%3$d): %4$s</string>
+    <string name="regex_group_line">Csoport %1$s (%2$d–%3$d): %4$s</string>
+    <string name="regex_group_line_null">Csoport %1$s: null</string>
+    <plurals name="regex_matches_truncated">
+        <item quantity="one">… (%1$d találat után levágva)</item>
+        <item quantity="other">… (%1$d találat után levágva)</item>
+    </plurals>
+    <plurals name="regex_parts_truncated">
+        <item quantity="one">… (%1$d rész után levágva)</item>
+        <item quantity="other">… (%1$d rész után levágva)</item>
+    </plurals>
+    <string name="regex_error">Hiba: %1$s</string>
+    <string name="regex_error_group">Hiba: %1$s. A minta csoportjaihoz használja a következőket: $1–$n, szó szerinti dollárjelhez pedig ezt: \\$.</string>
+    <string name="regex_slow">A keresés még tart. A minta sok visszalépést (backtracking) okozhat; egyszerűsítse az egymásba ágyazott ismétléseket, például (a+)+.</string>
+    <plurals name="regex_too_many_running">
+        <item quantity="one">%1$d korábbi minta még fut, és nem állítható le. Zárja be az alkalmazást a legutóbbi alkalmazások listájában, majd nyissa meg újra.</item>
+        <item quantity="other">%1$d korábbi minta még fut, és nem állítható le. Zárja be az alkalmazást a legutóbbi alkalmazások listájában, majd nyissa meg újra.</item>
+    </plurals>
+</resources>

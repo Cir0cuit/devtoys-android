@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_stats_title">Textstatistik</string>
+    <string name="text_stats_description">Zeichen, Wörter, Zeilen und Bytes zählen</string>
+    <string name="text_stats_keywords">zählen, statistik, analyse, länge, wörter, zeichen, bytes, grapheme, zeilen, wortzähler, count</string>
+    <string name="text_stats_chars">Zeichen (UTF-16-Einheiten)</string>
+    <string name="text_stats_code_points">Codepoints</string>
+    <string name="text_stats_graphemes">Grapheme (sichtbare Zeichen)</string>
+    <string name="text_stats_words">Wörter</string>
+    <string name="text_stats_sentences">Sätze</string>
+    <string name="text_stats_lines">Zeilen</string>
+    <plurals name="text_stats_lines_value">
+        <item quantity="one">%1$d (%2$d nicht leer)</item>
+        <item quantity="other">%1$d (%2$d nicht leer)</item>
+    </plurals>
+    <string name="text_stats_longest_line">Längste Zeile</string>
+    <plurals name="text_stats_longest_line_value">
+        <item quantity="one">%1$d Zeichen</item>
+        <item quantity="other">%1$d Zeichen</item>
+    </plurals>
+    <string name="text_stats_line_endings">Zeilenenden</string>
+    <string name="text_stats_line_endings_none">Keine</string>
+    <string name="text_stats_line_endings_mixed">Gemischt (%1$s)</string>
+    <string name="text_stats_bytes">Bytes</string>
+    <string name="text_stats_latin1_not_encodable">nicht in Latin-1 codierbar</string>
+    <string name="text_stats_reading_time">Lesezeit</string>
+    <string name="text_stats_under_one_minute">unter 1 min</string>
+    <plurals name="text_stats_minutes">
+        <item quantity="one">%1$d min</item>
+        <item quantity="other">%1$d min</item>
+    </plurals>
+    <string name="text_stats_top_words">Häufigste Wörter</string>
+</resources>

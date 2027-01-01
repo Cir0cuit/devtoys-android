@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_palette_title">Γεννήτρια παλέτας χρωμάτων</string>
+    <string name="color_palette_description">Δημιουργία αρμονικών συνδυασμών από ένα χρώμα</string>
+    <string name="color_palette_keywords">χρώμα, color, palette, hex, rgb, συνδυασμός, tailwind, αποχρώσεις, shades, tints, εικόνα, παλέτα</string>
+    <string name="color_palette_pick_image">Παλέτα από εικόνα</string>
+    <string name="color_palette_hint">Πατήστε ένα δείγμα χρώματος για αντιγραφή. Πατήστε παρατεταμένα για να γίνει το βασικό χρώμα.</string>
+    <string name="color_palette_use_as_base">Ορισμός του %1$s ως βασικού χρώματος</string>
+    <string name="color_palette_from_image">Από εικόνα</string>
+    <string name="color_palette_complementary">Συμπληρωματικά</string>
+    <string name="color_palette_analogous">Ανάλογα</string>
+    <string name="color_palette_triadic">Τριαδικά</string>
+    <string name="color_palette_monochromatic">Μονοχρωματικά</string>
+    <string name="color_palette_tints_and_shades">Ανοιχτοί και σκούροι τόνοι</string>
+    <string name="color_palette_export_as">Εξαγωγή ως</string>
+    <string name="color_palette_share_scale">Κοινοποίηση κλίμακας</string>
+    <string name="color_palette_scale">Κλίμακα</string>
+    <string name="color_palette_export_css">Μεταβλητές CSS</string>
+    <string name="color_palette_export_tailwind">Διαμόρφωση Tailwind</string>
+    <string name="color_palette_export_json">Design tokens (JSON)</string>
+</resources>

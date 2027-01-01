@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idgen_title">Generator ID-ova i tokena</string>
+    <string name="idgen_description">ULID, NanoID, Snowflake, KSUID, tokeni</string>
+    <string name="idgen_keywords">ulid, nanoid, snowflake, ksuid, objectid, token, tajna, api ključ, api key, id, identifikator, dekodiraj</string>
+    <string name="idgen_tab_inspect">Pregledaj</string>
+    <string name="idgen_field_id">ID</string>
+    <string name="idgen_type">Vrsta</string>
+    <string name="idgen_kind_token">Nasumični token</string>
+    <string name="idgen_alphabet">Abeceda</string>
+    <string name="idgen_alphabet_url">Za URL</string>
+    <string name="idgen_alphabet_alphanumeric">Alfanumerička</string>
+    <string name="idgen_hex">Hex</string>
+    <string name="idgen_alphabet_numbers">Znamenke</string>
+    <string name="idgen_alphabet_custom">Prilagođena</string>
+    <string name="idgen_custom_alphabet">Prilagođena abeceda</string>
+    <string name="idgen_error_alphabet">Prilagođena abeceda mora imati barem 2 različita znaka. Razmaci i emojiji ne računaju se.</string>
+    <string name="idgen_size">Duljina</string>
+    <string name="idgen_epoch">Epoha</string>
+    <string name="idgen_machine_id">ID stroja (0–1023)</string>
+    <string name="idgen_error_machine">ID stroja mora biti cijeli broj od 0 do 1023.</string>
+    <string name="idgen_bytes">Bajtovi</string>
+    <string name="idgen_encoding">Kodiranje</string>
+    <string name="idgen_prefix">Prefiks, npr. sk_live_</string>
+    <plurals name="idgen_entropy">
+        <item quantity="one">%1$d bit entropije.</item>
+        <item quantity="few">%1$d bita entropije.</item>
+        <item quantity="other">%1$d bitova entropije.</item>
+    </plurals>
+    <plurals name="idgen_collision">
+        <item quantity="one">Vjerojatnost kolizije od 1 %% nakon približno %1$s ID-a.</item>
+        <item quantity="few">Vjerojatnost kolizije od 1 %% nakon približno %1$s ID-a.</item>
+        <item quantity="other">Vjerojatnost kolizije od 1 %% nakon približno %1$s ID-ova.</item>
+    </plurals>
+    <string name="idgen_million">%1$.1f mil.</string>
+    <string name="idgen_billion">%1$.1f mlrd.</string>
+    <string name="idgen_trillion">%1$.1f bil.</string>
+</resources>

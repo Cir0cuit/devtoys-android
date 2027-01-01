@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="contrast_title">Sprawdzanie kontrastu</string>
+    <string name="contrast_description">Kontrast WCAG między dwoma kolorami</string>
+    <string name="contrast_keywords">kontrast, wcag, dostępność, a11y, kolor, daltonizm, ślepota barw, czytelność</string>
+    <string name="contrast_text_color">Kolor tekstu</string>
+    <string name="contrast_background">Tło</string>
+    <string name="contrast_swap">Zamień miejscami kolory tekstu i tła</string>
+    <string name="contrast_fix_aa">Popraw do AA</string>
+    <string name="contrast_fix_aaa">Popraw do AAA</string>
+    <string name="contrast_soften">Złagodź</string>
+    <string name="contrast_fix_impossible">Żaden odcień tego koloru tekstu nie osiąga tu %1$s. Wybierz jaśniejsze lub ciemniejsze tło.</string>
+    <string name="contrast_sample_large">Duży tekst, 24 px lub pogrubiony 19 px</string>
+    <string name="contrast_sample_normal">Tak wygląda zwykły tekst.</string>
+    <string name="contrast_check_aa_normal">AA, zwykły tekst</string>
+    <string name="contrast_check_aa_large">AA, duży tekst</string>
+    <string name="contrast_check_aaa_normal">AAA, zwykły tekst</string>
+    <string name="contrast_check_aaa_large">AAA, duży tekst</string>
+    <string name="contrast_check_ui">Elementy interfejsu i grafika</string>
+    <string name="contrast_check_comfort">Wygodne czytanie</string>
+    <string name="contrast_needs">wymaga %1$s</string>
+    <string name="contrast_comfort_limit">najwyżej %1$s</string>
+    <string name="contrast_comfort_glare">Bardzo wysoki kontrast razi; kliknij Złagodź</string>
+    <string name="contrast_pass">Spełnia</string>
+    <string name="contrast_fail">Nie spełnia</string>
+    <string name="contrast_too_high">Za wysoki</string>
+    <string name="contrast_vision_simulation">Symulacja zaburzeń widzenia barw</string>
+    <string name="contrast_vision_protanopia">Protanopia</string>
+    <string name="contrast_vision_deuteranopia">Deuteranopia</string>
+    <string name="contrast_vision_tritanopia">Tritanopia</string>
+</resources>

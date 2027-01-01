@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="find_replace_title">Localizar e substituir</string>
+    <string name="find_replace_description">Substituir texto ou correspondências de regex</string>
+    <string name="find_replace_keywords">buscar, pesquisar, procurar, trocar, find, replace, regex, sed</string>
+    <string name="find_replace_find">Localizar</string>
+    <string name="find_replace_with">Substituir por</string>
+    <string name="find_replace_with_syntax">Substituir por (%1$s)</string>
+    <string name="find_replace_whole_word">Palavra inteira</string>
+    <string name="find_replace_multiline">^$ por linha</string>
+    <string name="find_replace_dot_all">. inclui quebra de linha</string>
+    <string name="find_replace_result">Resultado</string>
+    <plurals name="find_replace_count">
+        <item quantity="one">%1$d correspondência substituída</item>
+        <item quantity="many">%1$d de correspondências substituídas</item>
+        <item quantity="other">%1$d correspondências substituídas</item>
+    </plurals>
+    <string name="find_replace_share_result">Compartilhar resultado</string>
+    <string name="find_replace_copy_result">Copiar resultado</string>
+    <string name="find_replace_error_pattern">Padrão inválido: %1$s. Escape os caracteres especiais com \\ ou desative “Regex”.</string>
+    <string name="find_replace_error_pattern_at">Padrão inválido: %1$s perto da posição %2$d. Escape os caracteres especiais com \\ ou desative “Regex”.</string>
+    <string name="find_replace_error_replacement">Substituição inválida: %1$s. Escreva um $ literal como %2$s e um \\ literal como %3$s.</string>
+    <string name="find_replace_error_group">Substituição inválida: %1$s. Use um número de grupo que exista no padrão.</string>
+</resources>

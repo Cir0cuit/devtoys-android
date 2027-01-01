@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="uuid_title">UUID-generátor</string>
+    <string name="uuid_description">v1–v7 UUID-k generálása és dekódolása</string>
+    <string name="uuid_keywords">uuid, guid, generate, v7, v5, decode, azonosító, generálás, dekódolás</string>
+    <string name="uuid_version">Verzió</string>
+    <string name="uuid_version_v4">v4, véletlenszerű</string>
+    <string name="uuid_version_v7">v7, időrendi</string>
+    <string name="uuid_version_v1">v1, idő + node</string>
+    <string name="uuid_version_v5">v5, név, SHA-1</string>
+    <string name="uuid_version_v3">v3, név, MD5</string>
+    <string name="uuid_version_nil">Nil</string>
+    <string name="uuid_version_max">Max</string>
+    <string name="uuid_namespace">Névtér</string>
+    <string name="uuid_namespace_custom">Egyéni</string>
+    <string name="uuid_namespace_uuid">Névtér UUID-je</string>
+    <string name="uuid_name">Név</string>
+    <string name="uuid_namespace_missing">Adja meg a névtér UUID-jét.</string>
+    <string name="uuid_error_namespace">Az egyéni névtér nem érvényes UUID. 32 hexadecimális számjegyet adjon meg, kötőjelekkel vagy azok nélkül.</string>
+    <string name="uuid_format">Formátum</string>
+    <string name="uuid_format_plain">Egyszerű</string>
+    <string name="uuid_format_braces">Kapcsos</string>
+    <string name="uuid_uppercase">Nagybetűs</string>
+    <string name="uuid_hyphens">Kötőjelek</string>
+    <string name="uuid_json_array">JSON-tömb</string>
+    <plurals name="uuid_count">
+        <item quantity="one">%1$d UUID</item>
+        <item quantity="other">%1$d UUID</item>
+    </plurals>
+</resources>

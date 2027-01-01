@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_diff_title">Usporedba tekstova</string>
+    <string name="text_diff_description">Usporedba dvaju tekstova redak po redak</string>
+    <string name="text_diff_keywords">diff, usporedi, razlike, patch, unified, compare</string>
+    <string name="text_diff_old_text">Stari tekst</string>
+    <string name="text_diff_new_text">Novi tekst</string>
+    <string name="text_diff_differences">Razlike</string>
+    <string name="text_diff_open_old">Otvori datoteku kao stari tekst</string>
+    <string name="text_diff_open_new">Otvori datoteku kao novi tekst</string>
+    <string name="text_diff_swap">Zamijeni mjesta starog i novog teksta</string>
+    <string name="text_diff_copy_differences">Kopiraj razlike</string>
+    <string name="text_diff_share_patch">Podijeli patch</string>
+    <string name="text_diff_save_patch">Spremi patch</string>
+    <string name="text_diff_mode_words">Riječi</string>
+    <string name="text_diff_mode_chars">Znakovi</string>
+    <string name="text_diff_mode_patch">Patch</string>
+    <string name="text_diff_trim_lines">Zanemari rubne razmake</string>
+    <string name="text_diff_ignore_spaces">Zanemari razmake</string>
+    <string name="text_diff_ignore_blank_lines">Zanemari prazne retke</string>
+    <string name="text_diff_summary">%1$s, %2$s</string>
+    <plurals name="text_diff_summary_lines">
+        <item quantity="one">+%1$d −%2$d redak</item>
+        <item quantity="few">+%1$d −%2$d retka</item>
+        <item quantity="other">+%1$d −%2$d redaka</item>
+    </plurals>
+    <plurals name="text_diff_summary_changes">
+        <item quantity="one">%1$d promjena</item>
+        <item quantity="few">%1$d promjene</item>
+        <item quantity="other">%1$d promjena</item>
+    </plurals>
+    <string name="text_diff_computing">Izračunavanje…</string>
+    <string name="text_diff_empty">Unesite tekst za usporedbu.</string>
+    <string name="text_diff_identical">Tekstovi su jednaki.</string>
+    <string name="text_diff_only_line_endings">Svi se redci podudaraju. Razlikuju se samo završeci redaka.</string>
+    <string name="text_diff_none_with_options">Nema razlika uz trenutačne opcije zanemarivanja.</string>
+    <string name="text_diff_too_many_differences">Tekstovi se razlikuju na previše mjesta za usporedbu. Usporedite kraće dijelove.</string>
+    <string name="text_diff_too_large">Tekstovi su preveliki za usporedbu. Usporedite kraće dijelove.</string>
+    <string name="text_diff_binary_file">Ovo izgleda kao binarna datoteka. Umjesto nje otvorite tekstnu datoteku.</string>
+</resources>

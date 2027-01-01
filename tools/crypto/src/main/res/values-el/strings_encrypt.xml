@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encrypt_title">Κρυπτογράφηση κειμένου</string>
+    <string name="encrypt_description">Κρυπτογράφηση και αποκρυπτογράφηση με AES</string>
+    <string name="encrypt_keywords">aes, gcm, cbc, αποκρυπτογράφηση, κρυπτογραφία, encrypt, decrypt, cipher, openssl, pbkdf2, κωδικός, password</string>
+    <string name="encrypt_encrypt">Κρυπτογράφηση</string>
+    <string name="encrypt_decrypt">Αποκρυπτογράφηση</string>
+    <string name="encrypt_plain_text">Απλό κείμενο</string>
+    <string name="encrypt_input_encrypted">Κρυπτογραφημένο κείμενο (Base64)</string>
+    <string name="encrypt_output_encrypted">Κρυπτογραφημένο (Base64)</string>
+    <string name="encrypt_password">Κωδικός πρόσβασης</string>
+    <string name="encrypt_raw_key">Ακατέργαστο κλειδί</string>
+    <string name="encrypt_key">Κλειδί (hex ή Base64)</string>
+    <string name="encrypt_key_note">Κλειδί AES-128, 192 ή 256: 16, 24 ή 32 byte</string>
+    <string name="encrypt_iterations">Επαναλήψεις PBKDF2</string>
+    <string name="encrypt_iterations_invalid">Εισαγάγετε από 1000 έως 10000000 επαναλήψεις.</string>
+    <string name="encrypt_format_gcm">Κλειδί AES-256 από PBKDF2-HMAC-SHA256. Έξοδος: salt, IV, κρυπτογραφημένο κείμενο και tag.</string>
+    <string name="encrypt_format_openssl">Μορφή OpenSSL: %1$s</string>
+    <string name="encrypt_not_utf8">Το αποτέλεσμα δεν είναι έγκυρο κείμενο UTF-8.</string>
+    <string name="encrypt_not_utf8_password">Ίσως ο κωδικός πρόσβασης ή ο αριθμός επαναλήψεων είναι λάθος.</string>
+    <string name="encrypt_not_utf8_key">Ίσως το κλειδί είναι λάθος.</string>
+    <string name="encrypt_error_no_password">Εισαγάγετε έναν κωδικό πρόσβασης.</string>
+    <string name="encrypt_error_key">Το κλειδί πρέπει να έχει 16, 24 ή 32 byte: 32, 48 ή 64 ψηφία hex, ή Base64.</string>
+    <string name="encrypt_error_base64">Η είσοδος δεν είναι έγκυρο Base64. Επικολλήστε ολόκληρο το κρυπτογραφημένο κείμενο.</string>
+    <string name="encrypt_error_short_iv">Η είσοδος είναι πολύ μικρή για να περιέχει IV και κρυπτογραφημένο κείμενο.</string>
+    <string name="encrypt_error_short_salt">Η είσοδος είναι πολύ μικρή για να περιέχει salt, IV και tag.</string>
+    <string name="encrypt_error_no_header">Η είσοδος δεν έχει την κεφαλίδα Salted__ του OpenSSL. Μήπως κρυπτογραφήθηκε με AES-GCM ή με ακατέργαστο κλειδί;</string>
+    <string name="encrypt_error_auth_password">Ο έλεγχος γνησιότητας απέτυχε: λάθος κωδικός πρόσβασης ή αριθμός επαναλήψεων, ή τα δεδομένα έχουν τροποποιηθεί.</string>
+    <string name="encrypt_error_auth_key">Ο έλεγχος γνησιότητας απέτυχε: λάθος κλειδί, ή τα δεδομένα έχουν τροποποιηθεί.</string>
+    <string name="encrypt_error_padding_password">Η αποκρυπτογράφηση απέτυχε: λάθος κωδικός πρόσβασης ή αριθμός επαναλήψεων, ή τα δεδομένα είναι κατεστραμμένα.</string>
+    <string name="encrypt_error_padding_key">Η αποκρυπτογράφηση απέτυχε: λάθος κλειδί, ή τα δεδομένα είναι κατεστραμμένα.</string>
+    <string name="encrypt_error_invalid">Μη έγκυρη είσοδος.</string>
+    <string name="encrypt_error_cipher">Σφάλμα του κρυπταλγόριθμου (%1$s). Ελέγξτε το κλειδί και την είσοδο.</string>
+    <string name="encrypt_error_unknown">Κάτι πήγε στραβά. Ελέγξτε την είσοδο.</string>
+</resources>

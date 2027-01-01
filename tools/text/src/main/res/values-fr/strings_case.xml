@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="case_title">Convertisseur de casse</string>
+    <string name="case_description">Convertir en majuscules, minuscules, titre, camel, snake ou kebab case</string>
+    <string name="case_keywords">casse, majuscules, minuscules, capitales, camel, snake, kebab, titre, slug, slugify, train, dot, case</string>
+    <string name="case_upper">Majuscules</string>
+    <string name="case_lower">Minuscules</string>
+    <string name="case_title_case">Majuscule à chaque mot</string>
+    <string name="case_sentence">Majuscule en début de phrase</string>
+    <string name="case_slug">Slug</string>
+    <string name="case_ascii_fold">ASCII sans accents</string>
+    <string name="case_swap">Casse inversée</string>
+    <string name="case_alternating">Casse alternée</string>
+    <string name="case_detected">Détecté : %1$s</string>
+    <string name="case_share_named">Partager « %1$s »</string>
+    <string name="case_device_locale">Locale de l\'appareil pour les casses de texte courant</string>
+    <string name="case_hint">Appuyez sur une ligne pour la copier, de manière prolongée pour la partager.</string>
+</resources>

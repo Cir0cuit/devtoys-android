@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idinspect_hint">Распознаёт UUID, ULID, KSUID, ObjectId и Snowflake ID.</string>
+    <string name="idinspect_error_empty">Вставьте ID для анализа.</string>
+    <string name="idinspect_error_unknown">Формат ID не распознан.</string>
+    <string name="idinspect_error_unrecognized">Формат ID не распознан. Вставьте UUID (32 hex-цифры или Base64), ULID (26 символов), KSUID (27 символов), ObjectId (24 hex-цифры) или Snowflake (15–19 цифр).</string>
+    <string name="idinspect_error_snowflake_too_large">Число %1$s слишком велико для 64-битного Snowflake ID.</string>
+    <string name="idinspect_type">Тип</string>
+    <string name="idinspect_time_utc">Время (UTC)</string>
+    <string name="idinspect_time_local">Местное время</string>
+    <string name="idinspect_unix_ms">Unix-время, мс</string>
+    <string name="idinspect_version">Версия</string>
+    <string name="idinspect_version_none">нет</string>
+    <string name="idinspect_variant">Вариант</string>
+    <string name="idinspect_variant_ncs">NCS (устаревший)</string>
+    <string name="idinspect_variant_microsoft">Microsoft (устаревший)</string>
+    <string name="idinspect_variant_reserved">Зарезервирован</string>
+    <string name="idinspect_clock_sequence">Последовательность часов</string>
+    <string name="idinspect_node">Узел</string>
+    <string name="idinspect_canonical">Каноническая запись</string>
+    <string name="idinspect_braced_uppercase">В фигурных скобках, верхний регистр</string>
+    <string name="idinspect_as_ulid">В виде ULID</string>
+    <string name="idinspect_as_uuid">В виде UUID</string>
+    <string name="idinspect_random_process">Случайное значение / процесс</string>
+    <string name="idinspect_counter">Счётчик</string>
+    <string name="idinspect_randomness">Случайная часть</string>
+    <string name="idinspect_payload">Полезная нагрузка</string>
+    <string name="idinspect_time_discord">Время Discord (UTC)</string>
+    <string name="idinspect_time_twitter">Время Twitter / X (UTC)</string>
+    <string name="idinspect_machine">ID машины</string>
+    <string name="idinspect_machine_value">%1$d (старшие 5 бит: %2$d, младшие 5 бит: %3$d)</string>
+    <string name="idinspect_sequence">Порядковый номер</string>
+</resources>

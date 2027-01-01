@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="list_compare_title">So sánh danh sách</string>
+    <string name="list_compare_description">Tìm dòng có trong cả hai danh sách hoặc chỉ một</string>
+    <string name="list_compare_keywords">list, compare, set, intersection, union, difference, missing, lines, tập hợp, giao, hợp, hiệu, thiếu, đối chiếu</string>
+    <string name="list_compare_list_a">Danh sách A</string>
+    <string name="list_compare_list_b">Danh sách B</string>
+    <string name="list_compare_result">Kết quả</string>
+    <string name="list_compare_list_a_header">Danh sách A, mỗi dòng một mục</string>
+    <string name="list_compare_list_b_header">Danh sách B, mỗi dòng một mục</string>
+    <string name="list_compare_trim">Cắt khoảng trắng</string>
+    <string name="list_compare_skip_empty">Bỏ dòng trống</string>
+    <string name="list_compare_show">Hiện</string>
+    <string name="list_compare_set_both">Có trong cả hai</string>
+    <string name="list_compare_set_only_a">Chỉ có trong A</string>
+    <string name="list_compare_set_only_b">Chỉ có trong B</string>
+    <string name="list_compare_set_union">Có trong A hoặc B (hợp)</string>
+    <string name="list_compare_set_either_not_both">Chỉ có trong một danh sách</string>
+    <string name="list_compare_set_with_count">%1$s (%2$d)</string>
+    <plurals name="list_compare_items">
+        <item quantity="other">%1$d mục</item>
+    </plurals>
+</resources>

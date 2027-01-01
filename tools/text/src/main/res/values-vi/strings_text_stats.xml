@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_stats_title">Thống kê văn bản</string>
+    <string name="text_stats_description">Đếm ký tự, từ, dòng và byte</string>
+    <string name="text_stats_keywords">count, statistics, analyzer, length, words, characters, bytes, graphemes, lines, đếm từ, đếm chữ, độ dài, số ký tự</string>
+    <string name="text_stats_chars">Ký tự (đơn vị UTF-16)</string>
+    <string name="text_stats_code_points">Code point</string>
+    <string name="text_stats_graphemes">Grapheme (ký tự nhìn thấy)</string>
+    <string name="text_stats_words">Từ</string>
+    <string name="text_stats_sentences">Câu</string>
+    <string name="text_stats_lines">Dòng</string>
+    <plurals name="text_stats_lines_value">
+        <item quantity="other">%1$d (%2$d không trống)</item>
+    </plurals>
+    <string name="text_stats_longest_line">Dòng dài nhất</string>
+    <plurals name="text_stats_longest_line_value">
+        <item quantity="other">%1$d ký tự</item>
+    </plurals>
+    <string name="text_stats_line_endings">Kiểu kết thúc dòng</string>
+    <string name="text_stats_line_endings_none">Không có</string>
+    <string name="text_stats_line_endings_mixed">Hỗn hợp (%1$s)</string>
+    <string name="text_stats_bytes">Byte</string>
+    <string name="text_stats_latin1_not_encodable">Không biểu diễn được bằng Latin-1</string>
+    <string name="text_stats_reading_time">Thời gian đọc</string>
+    <string name="text_stats_under_one_minute">dưới 1 phút</string>
+    <plurals name="text_stats_minutes">
+        <item quantity="other">%1$d phút</item>
+    </plurals>
+    <string name="text_stats_top_words">Từ xuất hiện nhiều nhất</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sql_formatter_title">SQL-muotoilu</string>
+    <string name="sql_formatter_description">Muotoile tai minifioi SQL-kyselyjä</string>
+    <string name="sql_formatter_keywords">sql, format, muotoile, minifioi, minify, kysely, tietokanta</string>
+    <string name="sql_formatter_input">SQL-syöte</string>
+    <string name="sql_formatter_case_upper">Isot</string>
+    <string name="sql_formatter_case_lower">Pienet</string>
+    <string name="sql_formatter_case_keep">Ennallaan</string>
+    <string name="sql_formatter_output_minified">Minifioitu SQL</string>
+    <string name="sql_formatter_output_formatted">Muotoiltu SQL</string>
+    <string name="sql_formatter_error">Syötettä ei voitu muotoilla. %1$s</string>
+    <string name="sql_formatter_not_closed">Merkkijonoa, lainausmerkeissä olevaa nimeä tai kommenttia ei ole suljettu, joten kaikki sen alusta eteenpäin jätetään ennalleen.</string>
+</resources>

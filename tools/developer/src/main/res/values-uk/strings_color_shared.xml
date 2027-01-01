@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_field">Колір</string>
+    <string name="color_paste">Вставити в поле: %1$s</string>
+    <string name="color_paste_none">У буфері обміну немає кольору. Скопіюйте hex-код, rgb(), hsl() або назву кольору.</string>
+    <string name="color_error_invalid">Це не колір. Введіть #RRGGBB, rgb(), hsl(), hsv(), lab(), oklch() або назву кольору CSS.</string>
+    <string name="color_red">Червоний</string>
+    <string name="color_green">Зелений</string>
+    <string name="color_blue">Синій</string>
+    <string name="color_alpha">Альфа</string>
+    <string name="color_channel_value">%1$s: значення</string>
+    <string name="color_image_remove">Вилучити зображення</string>
+    <string name="color_image_open_failed">Не вдалося відкрити зображення. Виберіть файл JPEG, PNG або WebP.</string>
+    <string name="color_swatch_light_vibrant">Світлий насичений</string>
+    <string name="color_swatch_vibrant">Насичений</string>
+    <string name="color_swatch_dark_vibrant">Темний насичений</string>
+    <string name="color_swatch_light_muted">Світлий приглушений</string>
+    <string name="color_swatch_muted">Приглушений</string>
+    <string name="color_swatch_dark_muted">Темний приглушений</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_field">Färg</string>
+    <string name="color_paste">Klistra in i ”%1$s”</string>
+    <string name="color_paste_none">Det finns ingen färg i urklipp. Kopiera en hex-kod, rgb(), hsl() eller ett färgnamn.</string>
+    <string name="color_error_invalid">Ingen färg. Använd #RRGGBB, rgb(), hsl(), hsv(), lab(), oklch() eller ett CSS-färgnamn.</string>
+    <string name="color_red">Röd</string>
+    <string name="color_green">Grön</string>
+    <string name="color_blue">Blå</string>
+    <string name="color_alpha">Alfa</string>
+    <string name="color_channel_value">Värde för ”%1$s”</string>
+    <string name="color_image_remove">Ta bort bilden</string>
+    <string name="color_image_open_failed">Det gick inte att öppna bilden. Välj en bild i JPEG-, PNG- eller WebP-format.</string>
+    <string name="color_swatch_light_vibrant">Ljus livfull</string>
+    <string name="color_swatch_vibrant">Livfull</string>
+    <string name="color_swatch_dark_vibrant">Mörk livfull</string>
+    <string name="color_swatch_light_muted">Ljus dämpad</string>
+    <string name="color_swatch_muted">Dämpad</string>
+    <string name="color_swatch_dark_muted">Mörk dämpad</string>
+</resources>

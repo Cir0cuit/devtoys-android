@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="category_converters">Dönüştürücüler</string>
+    <string name="category_encoders_decoders">Kodlayıcılar ve çözücüler</string>
+    <string name="category_formatters">Biçimlendiriciler</string>
+    <string name="category_generators">Oluşturucular</string>
+    <string name="category_cryptography">Kriptografi</string>
+    <string name="category_text">Metin</string>
+    <string name="category_network_system">Ağ ve sistem</string>
+    <string name="category_graphics">Grafik</string>
+</resources>

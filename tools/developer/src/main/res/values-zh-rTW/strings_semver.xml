@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="semver_title">SemVer 版本比較</string>
+    <string name="semver_description">比較、排序版本並檢查範圍</string>
+    <string name="semver_keywords">semver, 語意化版本, 版本號碼, 排序, 範圍, 相依套件, npm, cargo, caret, tilde</string>
+    <string name="semver_mode_compare">比較</string>
+    <string name="semver_mode_sort">排序</string>
+    <string name="semver_mode_range">範圍</string>
+    <string name="semver_version_a">版本 A</string>
+    <string name="semver_version_b">版本 B</string>
+    <string name="semver_error_a">版本 A 不是 SemVer。請使用 MAJOR.MINOR.PATCH，例如 1.2.3 或 1.2.3-rc.1。</string>
+    <string name="semver_error_b">版本 B 不是 SemVer。請使用 MAJOR.MINOR.PATCH，例如 1.2.3 或 1.2.3-rc.1。</string>
+    <string name="semver_result">結果</string>
+    <string name="semver_decided_by">判定依據</string>
+    <string name="semver_why_major">主版號 %1$s</string>
+    <string name="semver_why_minor">次版號 %1$s</string>
+    <string name="semver_why_patch">修訂號 %1$s</string>
+    <string name="semver_why_pre_release">預先發行版本排在對應的正式版本之前</string>
+    <string name="semver_why_longer">共有的識別碼都相同時，識別碼較多的預先發行版本較高</string>
+    <string name="semver_why_identifier">第 %1$d 個預先發行識別碼：%2$s</string>
+    <string name="semver_why_identifier_mixed">第 %1$d 個預先發行識別碼：%2$s（數字排在文字之前）</string>
+    <string name="semver_why_build">優先順序相同；建置中繼資料不列入比較</string>
+    <string name="semver_why_identical">完全相同</string>
+    <string name="semver_list">版本，每行一個</string>
+    <string name="semver_ascending">遞增</string>
+    <string name="semver_descending">遞減</string>
+    <string name="semver_sorted">排序結果</string>
+    <plurals name="semver_skipped">
+        <item quantity="other">已略過 %1$d 行不是 SemVer 的內容：%2$s</item>
+    </plurals>
+    <string name="semver_range">範圍，例如 ^1.2.3 || &gt;=2.0 &lt;3</string>
+    <string name="semver_requirement">版本需求，例如 &gt;=1.2, &lt;1.5</string>
+    <string name="semver_range_means">範圍等同於</string>
+    <string name="semver_highest">最高相符版本</string>
+    <string name="semver_none">無</string>
+    <plurals name="semver_shown">
+        <item quantity="other">僅顯示前 %1$d 個版本，共 %2$d 個。最高相符版本是從所有版本中選出的。</item>
+    </plurals>
+    <string name="semver_satisfies">符合</string>
+    <string name="semver_fails">不符合 %1$s</string>
+    <string name="semver_fails_range">不符合範圍</string>
+    <string name="semver_fails_pre_release">已排除預先發行版本：範圍未指定 %1$s 的預先發行版本</string>
+    <string name="semver_invalid">不是 SemVer。請使用 MAJOR.MINOR.PATCH。</string>
+    <string name="semver_error_version">無法將「%1$s」解讀為版本。</string>
+    <string name="semver_error_number">數字 %1$s 太大。</string>
+    <string name="semver_error_range">無法解讀此範圍。</string>
+    <string name="semver_range_forms">請使用 ^1.2.3、~1.2、1.x 或 &gt;=1.0 &lt;2.0 這類格式。</string>
+</resources>

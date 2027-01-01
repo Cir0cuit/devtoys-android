@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_field">Couleur</string>
+    <string name="color_paste">Coller dans « %1$s »</string>
+    <string name="color_paste_none">Le presse-papiers ne contient aucune couleur. Copiez un code hexadécimal, rgb(), hsl() ou un nom de couleur.</string>
+    <string name="color_error_invalid">Ce n\'est pas une couleur. Utilisez #RRGGBB, rgb(), hsl(), hsv(), lab(), oklch() ou un nom de couleur CSS.</string>
+    <string name="color_red">Rouge</string>
+    <string name="color_green">Vert</string>
+    <string name="color_blue">Bleu</string>
+    <string name="color_alpha">Alpha</string>
+    <string name="color_channel_value">%1$s : valeur</string>
+    <string name="color_image_remove">Retirer l\'image</string>
+    <string name="color_image_open_failed">Impossible d\'ouvrir l\'image. Choisissez une image JPEG, PNG ou WebP.</string>
+    <string name="color_swatch_light_vibrant">Vif clair</string>
+    <string name="color_swatch_vibrant">Vif</string>
+    <string name="color_swatch_dark_vibrant">Vif foncé</string>
+    <string name="color_swatch_light_muted">Doux clair</string>
+    <string name="color_swatch_muted">Doux</string>
+    <string name="color_swatch_dark_muted">Doux foncé</string>
+</resources>

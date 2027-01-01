@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sql_formatter_title">Форматирование SQL</string>
+    <string name="sql_formatter_description">Форматирование и минификация SQL-запросов</string>
+    <string name="sql_formatter_keywords">format, minify, query, форматтер, минификация, запрос, база данных</string>
+    <string name="sql_formatter_input">Ввод SQL</string>
+    <string name="sql_formatter_case_upper">Верхний регистр</string>
+    <string name="sql_formatter_case_lower">Нижний регистр</string>
+    <string name="sql_formatter_case_keep">Не менять</string>
+    <string name="sql_formatter_output_minified">Минифицированный SQL</string>
+    <string name="sql_formatter_output_formatted">Отформатированный SQL</string>
+    <string name="sql_formatter_error">Не удалось отформатировать ввод. %1$s</string>
+    <string name="sql_formatter_not_closed">Строковое значение, имя в кавычках или комментарий не закрыты, поэтому всё от их начала оставлено без изменений.</string>
+</resources>

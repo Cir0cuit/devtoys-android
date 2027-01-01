@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="uuid_title">Generador de UUID</string>
+    <string name="uuid_description">Genera y decodifica UUID de v1 a v7</string>
+    <string name="uuid_keywords">guid, generar, v7, v5, decodificar, identificador único</string>
+    <string name="uuid_version">Versión</string>
+    <string name="uuid_version_v4">v4 aleatorio</string>
+    <string name="uuid_version_v7">v7 ordenado por tiempo</string>
+    <string name="uuid_version_v1">v1 tiempo + nodo</string>
+    <string name="uuid_version_v5">v5 nombre, SHA-1</string>
+    <string name="uuid_version_v3">v3 nombre, MD5</string>
+    <string name="uuid_version_nil">Nil</string>
+    <string name="uuid_version_max">Max</string>
+    <string name="uuid_namespace">Namespace</string>
+    <string name="uuid_namespace_custom">Personalizado</string>
+    <string name="uuid_namespace_uuid">UUID del namespace</string>
+    <string name="uuid_name">Nombre</string>
+    <string name="uuid_namespace_missing">Introduce el UUID del namespace.</string>
+    <string name="uuid_error_namespace">El namespace personalizado no es un UUID válido. Introduce 32 dígitos hexadecimales, con o sin guiones.</string>
+    <string name="uuid_format">Formato</string>
+    <string name="uuid_format_plain">Simple</string>
+    <string name="uuid_format_braces">Llaves</string>
+    <string name="uuid_uppercase">Mayúsculas</string>
+    <string name="uuid_hyphens">Guiones</string>
+    <string name="uuid_json_array">Array JSON</string>
+    <plurals name="uuid_count">
+        <item quantity="one">%1$d UUID</item>
+        <item quantity="many">%1$d de UUID</item>
+        <item quantity="other">%1$d UUID</item>
+    </plurals>
+</resources>

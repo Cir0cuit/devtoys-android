@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="otp_title">Generátor OTP</string>
+    <string name="otp_description">Generování a kontrola kódů TOTP a HOTP</string>
+    <string name="otp_keywords">otp, totp, hotp, 2fa, mfa, otpauth, authenticator, jednorázový kód, jednorázové heslo, dvoufázové ověření</string>
+    <string name="otp_secret">Tajný klíč (Base32) nebo URI otpauth</string>
+    <string name="otp_generate_secret">Generovat tajný klíč</string>
+    <string name="otp_issuer">Vydavatel</string>
+    <string name="otp_account">Účet</string>
+    <string name="otp_type_totp">TOTP (čas)</string>
+    <string name="otp_type_hotp">HOTP (čítač)</string>
+    <plurals name="otp_digits">
+        <item quantity="one">%1$d číslice</item>
+        <item quantity="few">%1$d číslice</item>
+        <item quantity="many">%1$d číslice</item>
+        <item quantity="other">%1$d číslic</item>
+    </plurals>
+    <string name="otp_counter">Čítač</string>
+    <string name="otp_counter_invalid">Zadejte celé číslo, 0 nebo větší.</string>
+    <string name="otp_period">Perioda (sekundy)</string>
+    <string name="otp_period_invalid">Zadejte periodu od 1 do 86400 sekund; standardní je 30.</string>
+    <string name="otp_empty">Zadejte tajný klíč v Base32, vložte URI otpauth nebo si nechte tajný klíč vygenerovat.</string>
+    <string name="otp_next_in">Další kód za %1$d s</string>
+    <string name="otp_code_current">Aktuální kód</string>
+    <string name="otp_code_previous">Předchozí kód</string>
+    <string name="otp_code_next">Další kód</string>
+    <string name="otp_code_counter">Kód (čítač %1$d)</string>
+    <string name="otp_code_counter_next">Další kód (čítač %1$d)</string>
+    <string name="otp_uri">URI otpauth</string>
+    <string name="otp_check">Zkontrolovat kód</string>
+    <string name="otp_check_current">Platí pro aktuální krok.</string>
+    <string name="otp_check_previous">Platí pro předchozí krok. Hodiny nebo čítač druhé strany jsou o jeden krok pozadu.</string>
+    <string name="otp_check_next">Platí pro následující krok. Hodiny nebo čítač druhé strany jsou o jeden krok napřed.</string>
+    <string name="otp_check_invalid">Neplatí ani v rozmezí jednoho kroku. Zkontrolujte tajný klíč, algoritmus, počet číslic a hodiny zařízení.</string>
+    <string name="otp_error_base32">„%1$s“ není znak Base32. Použijte pouze písmena A-Z a číslice 2-7.</string>
+    <string name="otp_error_secret_short">Tajný klíč je příliš krátký. Zadejte alespoň 2 znaky Base32.</string>
+    <string name="otp_error_uri_malformed" formatted="false">URI otpauth je chybně utvořené. Mezery v názvu zapisujte jako %20.</string>
+    <string name="otp_error_uri_scheme">URI musí začínat na otpauth://.</string>
+    <string name="otp_error_uri_type">Typ v URI musí být totp nebo hotp, například otpauth://totp/...</string>
+    <string name="otp_error_uri_no_secret">V URI chybí parametr secret.</string>
+    <string name="otp_error_algorithm">Nepodporovaný algoritmus %1$s. Použijte SHA1, SHA256 nebo SHA512.</string>
+    <string name="otp_error_digits">Počet číslic musí být 6, 7 nebo 8.</string>
+    <string name="otp_error_uri_period">Perioda musí být kladný počet sekund.</string>
+</resources>

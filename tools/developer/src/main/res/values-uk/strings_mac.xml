@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mac_title">Пошук за MAC-адресою</string>
+    <string name="mac_description">Форматування MAC-адреси й пошук виробника</string>
+    <string name="mac_keywords">mac, адреса, формат, oui, виробник, vendor, eui-64, arp</string>
+    <string name="mac_input">MAC-адреса, IPv6 з EUI-64 або вставлений текст</string>
+    <string name="mac_hint">Введіть 12 шістнадцяткових цифр, як-от 00:1A:2B:3C:4D:5E, адресу IPv6 з EUI-64 або вставте виведення arp -a чи ip neigh.</string>
+    <plurals name="mac_found">
+        <item quantity="one">Знайдено %1$d адресу</item>
+        <item quantity="few">Знайдено %1$d адреси</item>
+        <item quantity="many">Знайдено %1$d адрес</item>
+        <item quantity="other">Знайдено %1$d адреси</item>
+    </plurals>
+    <plurals name="mac_found_capped">
+        <item quantity="one">Знайдено %1$d адресу, показано перші %2$d.</item>
+        <item quantity="few">Знайдено %1$d адреси, показано перші %2$d.</item>
+        <item quantity="many">Знайдено %1$d адрес, показано перші %2$d.</item>
+        <item quantity="other">Знайдено %1$d адреси, показано перші %2$d.</item>
+    </plurals>
+    <string name="mac_share_title">MAC-адреси</string>
+    <string name="mac_share_csv">Поділитися як CSV</string>
+    <string name="mac_address">MAC-адреса</string>
+    <string name="mac_vendor">Виробник</string>
+    <string name="mac_type">Тип</string>
+    <string name="mac_administration">Адміністрування</string>
+    <string name="mac_administration_local">Локальне (біт U/L встановлено)</string>
+    <string name="mac_administration_universal">Універсальне (призначив виробник)</string>
+    <string name="mac_format_colon">Через двокрапку</string>
+    <string name="mac_format_hyphen">Через дефіс</string>
+    <string name="mac_format_cisco">Формат Cisco з крапками</string>
+    <string name="mac_eui64">ID інтерфейсу EUI-64</string>
+    <string name="mac_link_local">IPv6 link-local (SLAAC)</string>
+    <string name="mac_type_unicast">Одноадресна</string>
+    <string name="mac_type_multicast">Групова</string>
+    <string name="mac_type_broadcast">Широкомовна</string>
+    <string name="mac_type_unicast_in_list">одноадресна</string>
+    <string name="mac_type_multicast_in_list">групова</string>
+    <string name="mac_type_broadcast_in_list">широкомовна</string>
+    <string name="mac_vendor_broadcast">Немає: широкомовна адреса</string>
+    <string name="mac_vendor_multicast">Немає: групова адреса</string>
+    <string name="mac_vendor_local">Немає: локально призначена адреса</string>
+    <string name="mac_vendor_loading">Пошук…</string>
+    <string name="mac_vendor_no_list">Список виробників не імпортовано</string>
+    <string name="mac_vendor_unknown">Немає в імпортованому списку</string>
+    <string name="mac_local_note">Біт локального адміністрування встановлено. Зазвичай це випадкова MAC-адреса для приватності (Wi-Fi в Android, iOS і Windows), тож виробника в неї немає.</string>
+    <string name="mac_vendor_list">Список виробників</string>
+    <string name="mac_vendor_list_loading">Завантаження списку виробників…</string>
+    <plurals name="mac_vendor_list_imported">
+        <item quantity="one">%1$,d префікс виробників, імпортовано %2$s.</item>
+        <item quantity="few">%1$,d префікси виробників, імпортовано %2$s.</item>
+        <item quantity="many">%1$,d префіксів виробників, імпортовано %2$s.</item>
+        <item quantity="other">%1$,d префікса виробників, імпортовано %2$s.</item>
+    </plurals>
+    <string name="mac_vendor_list_none">Назви виробників беруться з публічного переліку OUI від IEEE, якого немає в DevToys. Натисніть «Завантажити», щоб відкрити oui.txt у браузері, збережіть його за допомогою функції завантаження браузера, а потім імпортуйте тут. Файл залишається на цьому пристрої.</string>
+    <string name="mac_replace">Замінити</string>
+    <string name="mac_remove">Вилучити</string>
+    <string name="mac_download">Завантажити</string>
+    <string name="mac_import">Імпортувати</string>
+    <string name="mac_error_not_oui">Це не схоже на oui.txt від IEEE. Завантажте oui.txt із сайту IEEE та імпортуйте цей файл.</string>
+    <string name="mac_error_read">Не вдалося прочитати файл.</string>
+</resources>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_diff_title">Metin karşılaştırma</string>
+    <string name="text_diff_description">İki metni satır satır karşılaştırın</string>
+    <string name="text_diff_keywords">diff, fark, farklar, karşılaştır, compare, patch, yama, unified</string>
+    <string name="text_diff_old_text">Eski metin</string>
+    <string name="text_diff_new_text">Yeni metin</string>
+    <string name="text_diff_differences">Farklar</string>
+    <string name="text_diff_open_old">Dosyayı eski metin olarak aç</string>
+    <string name="text_diff_open_new">Dosyayı yeni metin olarak aç</string>
+    <string name="text_diff_swap">Eski ve yeni metnin yerini değiştir</string>
+    <string name="text_diff_copy_differences">Farkları kopyala</string>
+    <string name="text_diff_share_patch">Patch\'i paylaş</string>
+    <string name="text_diff_save_patch">Patch\'i kaydet</string>
+    <string name="text_diff_mode_words">Kelime</string>
+    <string name="text_diff_mode_chars">Karakter</string>
+    <string name="text_diff_mode_patch">Patch</string>
+    <string name="text_diff_trim_lines">Satırları kırp</string>
+    <string name="text_diff_ignore_spaces">Boşlukları yok say</string>
+    <string name="text_diff_ignore_blank_lines">Boş satırları yok say</string>
+    <string name="text_diff_summary">%1$s, %2$s</string>
+    <plurals name="text_diff_summary_lines">
+        <item quantity="one">+%1$d −%2$d satır</item>
+        <item quantity="other">+%1$d −%2$d satır</item>
+    </plurals>
+    <plurals name="text_diff_summary_changes">
+        <item quantity="one">%1$d değişiklik</item>
+        <item quantity="other">%1$d değişiklik</item>
+    </plurals>
+    <string name="text_diff_computing">Hesaplanıyor…</string>
+    <string name="text_diff_empty">Karşılaştırılacak metni girin.</string>
+    <string name="text_diff_identical">Metinler aynı.</string>
+    <string name="text_diff_only_line_endings">Tüm satırlar eşleşiyor. Yalnızca satır sonları farklı.</string>
+    <string name="text_diff_none_with_options">Seçili yok sayma seçenekleriyle fark yok.</string>
+    <string name="text_diff_too_many_differences">Metinler karşılaştırılamayacak kadar çok yerde farklı. Daha kısa bölümleri karşılaştırın.</string>
+    <string name="text_diff_too_large">Metinler karşılaştırılamayacak kadar büyük. Daha kısa bölümleri karşılaştırın.</string>
+    <string name="text_diff_binary_file">Bu, ikili bir dosyaya benziyor. Bunun yerine bir metin dosyası açın.</string>
+</resources>

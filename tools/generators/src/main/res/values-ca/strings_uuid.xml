@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="uuid_title">Generador d\'UUID</string>
+    <string name="uuid_description">Genera i descodifica UUID v1–v7</string>
+    <string name="uuid_keywords">uuid, guid, generar, identificador únic, v7, v5, descodificar</string>
+    <string name="uuid_version">Versió</string>
+    <string name="uuid_version_v4">v4 aleatori</string>
+    <string name="uuid_version_v7">v7 ordenat per temps</string>
+    <string name="uuid_version_v1">v1 temps + node</string>
+    <string name="uuid_version_v5">v5 nom, SHA-1</string>
+    <string name="uuid_version_v3">v3 nom, MD5</string>
+    <string name="uuid_version_nil">Nil</string>
+    <string name="uuid_version_max">Max</string>
+    <string name="uuid_namespace">Espai de noms</string>
+    <string name="uuid_namespace_custom">Personalitzat</string>
+    <string name="uuid_namespace_uuid">UUID de l\'espai de noms</string>
+    <string name="uuid_name">Nom</string>
+    <string name="uuid_namespace_missing">Introdueix l\'UUID de l\'espai de noms.</string>
+    <string name="uuid_error_namespace">L\'espai de noms personalitzat no és un UUID vàlid. Introdueix 32 dígits hexadecimals, amb guionets o sense.</string>
+    <string name="uuid_format">Format</string>
+    <string name="uuid_format_plain">Simple</string>
+    <string name="uuid_format_braces">Claus {}</string>
+    <string name="uuid_uppercase">Majúscules</string>
+    <string name="uuid_hyphens">Guionets</string>
+    <string name="uuid_json_array">Matriu JSON</string>
+    <plurals name="uuid_count">
+        <item quantity="one">%1$d UUID</item>
+        <item quantity="many">%1$d d\'UUID</item>
+        <item quantity="other">%1$d UUID</item>
+    </plurals>
+</resources>

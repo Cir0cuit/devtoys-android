@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_types_title">JSON से टाइप बनाएं</string>
+    <string name="json_types_description">JSON से टाइप वाले मॉडल जनरेट करें</string>
+    <string name="json_types_keywords">json, types, kotlin, typescript, swift, go, java, python, csharp, dart, rust, class, model, क्लास, मॉडल</string>
+    <string name="json_types_language">भाषा</string>
+    <string name="json_types_library">लाइब्रेरी</string>
+    <string name="json_types_library_none">कोई नहीं</string>
+    <string name="json_types_all_nullable">सभी nullable</string>
+    <string name="json_types_mutable">Mutable</string>
+    <string name="json_types_camel_case">camelCase कुंजियां</string>
+    <plurals name="json_types_error_depth">
+        <item quantity="one">JSON में नेस्टिंग बहुत गहरी है। इसे %1$d लेवल से कम रखें।</item>
+        <item quantity="other">JSON में नेस्टिंग बहुत गहरी है। इसे %1$d लेवल से कम रखें।</item>
+    </plurals>
+    <string name="json_types_error_stack">JSON में नेस्टिंग इतनी गहरी है कि उसे बदला नहीं जा सकता।</string>
+    <string name="json_types_error_invalid">यह मान्य JSON नहीं है: %1$s</string>
+    <string name="json_types_error_at">लाइन %1$d, कॉलम %2$d: %3$s।</string>
+    <string name="json_types_error_check">ब्रैकेट, कोट और कॉमा जांचें।</string>
+    <string name="json_types_error_root">सबसे ऊपरी लेवल पर ऑब्जेक्ट या ऐरे होना चाहिए।</string>
+    <string name="json_types_problem_end">JSON अचानक खत्म हो गया</string>
+    <string name="json_types_problem_key">कुंजी स्ट्रिंग होनी चाहिए</string>
+    <string name="json_types_problem_colon">कुंजी के बाद \':\' होना चाहिए</string>
+    <string name="json_types_problem_comma">यहां \',\' या \'}\' होना चाहिए</string>
+    <string name="json_types_problem_rest">JSON खत्म होने के बाद भी टेक्स्ट मौजूद है</string>
+</resources>

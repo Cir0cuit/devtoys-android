@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mac_title">Tra cứu địa chỉ MAC</string>
+    <string name="mac_description">Định dạng địa chỉ MAC và tìm hãng</string>
+    <string name="mac_keywords">address, format, oui, vendor, eui-64, arp, nhà sản xuất, hãng, card mạng</string>
+    <string name="mac_input">Địa chỉ MAC, IPv6 EUI-64 hoặc văn bản đã dán</string>
+    <string name="mac_hint">Nhập 12 chữ số hex như 00:1A:2B:3C:4D:5E, địa chỉ IPv6 EUI-64, hoặc dán đầu ra của arp -a hay ip neigh.</string>
+    <plurals name="mac_found">
+        <item quantity="other">Tìm thấy %1$d địa chỉ</item>
+    </plurals>
+    <plurals name="mac_found_capped">
+        <item quantity="other">Tìm thấy %1$d địa chỉ, đang hiện %2$d địa chỉ đầu tiên.</item>
+    </plurals>
+    <string name="mac_share_title">Các địa chỉ MAC</string>
+    <string name="mac_share_csv">Chia sẻ dạng CSV</string>
+    <string name="mac_address">Địa chỉ MAC</string>
+    <string name="mac_vendor">Hãng</string>
+    <string name="mac_type">Loại</string>
+    <string name="mac_administration">Quản lý</string>
+    <string name="mac_administration_local">Cục bộ (bit U/L được bật)</string>
+    <string name="mac_administration_universal">Toàn cầu (do hãng cấp)</string>
+    <string name="mac_format_colon">Dạng dấu hai chấm</string>
+    <string name="mac_format_hyphen">Dạng dấu gạch nối</string>
+    <string name="mac_format_cisco">Dạng dấu chấm Cisco</string>
+    <string name="mac_eui64">Interface ID EUI-64</string>
+    <string name="mac_link_local">IPv6 link-local (SLAAC)</string>
+    <string name="mac_type_unicast">Unicast</string>
+    <string name="mac_type_multicast">Multicast</string>
+    <string name="mac_type_broadcast">Broadcast</string>
+    <string name="mac_type_unicast_in_list">unicast</string>
+    <string name="mac_type_multicast_in_list">multicast</string>
+    <string name="mac_type_broadcast_in_list">broadcast</string>
+    <string name="mac_vendor_broadcast">Không có: địa chỉ broadcast</string>
+    <string name="mac_vendor_multicast">Không có: địa chỉ multicast</string>
+    <string name="mac_vendor_local">Không có: được quản lý cục bộ</string>
+    <string name="mac_vendor_loading">Đang tra cứu…</string>
+    <string name="mac_vendor_no_list">Chưa nhập danh sách hãng</string>
+    <string name="mac_vendor_unknown">Không có trong danh sách đã nhập</string>
+    <string name="mac_local_note">Bit quản lý cục bộ được bật. Đây thường là MAC ngẫu nhiên để bảo vệ quyền riêng tư (Wi-Fi trên Android, iOS và Windows) nên không ứng với hãng nào.</string>
+    <string name="mac_vendor_list">Danh sách hãng</string>
+    <string name="mac_vendor_list_loading">Đang tải danh sách hãng…</string>
+    <plurals name="mac_vendor_list_imported">
+        <item quantity="other">%1$,d tiền tố của hãng, nhập ngày %2$s.</item>
+    </plurals>
+    <string name="mac_vendor_list_none">Tên hãng lấy từ danh sách OUI công khai của IEEE, DevToys không kèm sẵn danh sách này. Nhấn “Tải xuống” để mở oui.txt trong trình duyệt, lưu tệp bằng tùy chọn tải xuống của trình duyệt, rồi nhập tệp vào đây. Tệp chỉ nằm trên thiết bị này.</string>
+    <string name="mac_replace">Thay thế</string>
+    <string name="mac_remove">Xóa</string>
+    <string name="mac_download">Tải xuống</string>
+    <string name="mac_import">Nhập tệp</string>
+    <string name="mac_error_not_oui">Tệp này có vẻ không phải oui.txt của IEEE. Tải oui.txt xuống từ IEEE rồi nhập tệp đó.</string>
+    <string name="mac_error_read">Không thể đọc tệp.</string>
+</resources>

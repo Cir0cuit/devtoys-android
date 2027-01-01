@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="idgen_title">Генератор ID-ова и токена</string>
+    <string name="idgen_description">ULID, NanoID, Snowflake, KSUID, токени</string>
+    <string name="idgen_keywords">ulid, nanoid, snowflake, ksuid, objectid, api key, токен, тајна, api кључ, идентификатор, анализа, декодирај</string>
+    <string name="idgen_tab_inspect">Анализирај</string>
+    <string name="idgen_field_id">ID</string>
+    <string name="idgen_type">Тип</string>
+    <string name="idgen_kind_token">Насумичан токен</string>
+    <string name="idgen_alphabet">Скуп знакова</string>
+    <string name="idgen_alphabet_url">За URL</string>
+    <string name="idgen_alphabet_alphanumeric">Слова и цифре</string>
+    <string name="idgen_hex">Хекс</string>
+    <string name="idgen_alphabet_numbers">Цифре</string>
+    <string name="idgen_alphabet_custom">Прилагођено</string>
+    <string name="idgen_custom_alphabet">Прилагођени скуп знакова</string>
+    <string name="idgen_error_alphabet">Прилагођени скуп мора имати најмање 2 различита знака. Размаци и емоџији се не рачунају.</string>
+    <string name="idgen_size">Дужина</string>
+    <string name="idgen_epoch">Епоха</string>
+    <string name="idgen_machine_id">ID машине (0–1023)</string>
+    <string name="idgen_error_machine">ID машине мора бити цео број од 0 до 1023.</string>
+    <string name="idgen_bytes">Бајтови</string>
+    <string name="idgen_encoding">Кодирање</string>
+    <string name="idgen_prefix">Префикс, нпр. sk_live_</string>
+    <plurals name="idgen_entropy">
+        <item quantity="one">%1$d бит ентропије.</item>
+        <item quantity="few">%1$d бита ентропије.</item>
+        <item quantity="other">%1$d битова ентропије.</item>
+    </plurals>
+    <plurals name="idgen_collision">
+        <item quantity="one">Вероватноћа колизије је 1%% након око %1$s ID-а.</item>
+        <item quantity="few">Вероватноћа колизије је 1%% након око %1$s ID-а.</item>
+        <item quantity="other">Вероватноћа колизије је 1%% након око %1$s ID-ова.</item>
+    </plurals>
+    <string name="idgen_million">%1$.1f мил.</string>
+    <string name="idgen_billion">%1$.1f млрд</string>
+    <string name="idgen_trillion">%1$.1f бил.</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_types_title">Da JSON a tipi</string>
+    <string name="json_types_description">Genera modelli tipizzati da JSON</string>
+    <string name="json_types_keywords">json, tipi, kotlin, typescript, swift, go, java, python, csharp, dart, rust, classe, class, modello</string>
+    <string name="json_types_language">Linguaggio</string>
+    <string name="json_types_library">Libreria</string>
+    <string name="json_types_library_none">Nessuna</string>
+    <string name="json_types_all_nullable">Tutti nullable</string>
+    <string name="json_types_mutable">Modificabili</string>
+    <string name="json_types_camel_case">Chiavi in camelCase</string>
+    <plurals name="json_types_error_depth">
+        <item quantity="one">Il JSON ha troppi livelli di annidamento. Resta sotto %1$d livello.</item>
+        <item quantity="many">Il JSON ha troppi livelli di annidamento. Resta sotto %1$d di livelli.</item>
+        <item quantity="other">Il JSON ha troppi livelli di annidamento. Resta sotto i %1$d livelli.</item>
+    </plurals>
+    <string name="json_types_error_stack">Il JSON ha troppi livelli di annidamento per essere convertito.</string>
+    <string name="json_types_error_invalid">JSON non valido: %1$s</string>
+    <string name="json_types_error_at">riga %1$d, colonna %2$d: %3$s.</string>
+    <string name="json_types_error_check">controlla parentesi, virgolette e virgole.</string>
+    <string name="json_types_error_root">il livello più alto deve essere un oggetto o un array.</string>
+    <string name="json_types_problem_end">fine inattesa del JSON</string>
+    <string name="json_types_problem_key">una chiave deve essere una stringa</string>
+    <string name="json_types_problem_colon">atteso \':\' dopo una chiave</string>
+    <string name="json_types_problem_comma">atteso \',\' o \'}\'</string>
+    <string name="json_types_problem_rest">testo inatteso dopo la fine del JSON</string>
+</resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hash_title">해시 / 체크섬</string>
+    <string name="hash_description">MD5, SHA, CRC로 텍스트 또는 파일 해시 계산</string>
+    <string name="hash_keywords">hash, md5, sha, checksum, crc32, sha256sum, verify, 해쉬, 파일, 무결성, 검증, 해시값</string>
+    <string name="hash_mode_text">텍스트</string>
+    <string name="hash_mode_files">파일</string>
+    <string name="hash_text_label">텍스트</string>
+    <string name="hash_input_encoding">입력</string>
+    <string name="hash_output_format">출력</string>
+    <string name="hash_choose_files">파일 선택</string>
+    <plurals name="hash_file_count">
+        <item quantity="other">파일 %1$d개</item>
+    </plurals>
+    <string name="hash_files_read_failed">파일을 읽을 수 없습니다. 다시 선택하세요.</string>
+    <string name="hash_compare_label">비교할 체크섬(선택 사항)</string>
+    <string name="hash_compare_paste">체크섬 붙여넣기</string>
+    <string name="hash_compare_match">일치: %1$s</string>
+    <string name="hash_compare_no_match">일치하는 결과가 없습니다. 체크섬이 빠짐없이 입력되었는지, 해당 알고리즘이 선택되어 있는지 확인하세요.</string>
+    <string name="hash_verify_open">체크섬 파일로 검증</string>
+    <string name="hash_verify_against">검증 기준: %1$s</string>
+    <string name="hash_verify_stop">검증 중지</string>
+    <string name="hash_verify_no_lines">“%1$s”에서 체크섬 줄을 찾을 수 없습니다. sha256sum 또는 BSD 형식을 사용하세요.</string>
+    <string name="hash_status_ok">일치</string>
+    <string name="hash_status_failed">불일치</string>
+    <string name="hash_status_pending">확인 중</string>
+    <string name="hash_status_missing">없음</string>
+    <plurals name="hash_verify_rest_pending">
+        <item quantity="other">목록의 파일 %1$,d개 확인 중</item>
+    </plurals>
+    <plurals name="hash_verify_rest_missing">
+        <item quantity="other">목록의 파일 %1$,d개가 선택되지 않음</item>
+    </plurals>
+    <string name="hash_copy_all">모두 복사</string>
+</resources>

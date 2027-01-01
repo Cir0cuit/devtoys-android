@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_diff_title">Textvergleich</string>
+    <string name="text_diff_description">Zwei Texte Zeile für Zeile vergleichen</string>
+    <string name="text_diff_keywords">diff, vergleichen, compare, unterschied, änderungen, patch, unified</string>
+    <string name="text_diff_old_text">Alter Text</string>
+    <string name="text_diff_new_text">Neuer Text</string>
+    <string name="text_diff_differences">Unterschiede</string>
+    <string name="text_diff_open_old">Datei als alten Text öffnen</string>
+    <string name="text_diff_open_new">Datei als neuen Text öffnen</string>
+    <string name="text_diff_swap">Alten und neuen Text tauschen</string>
+    <string name="text_diff_copy_differences">Unterschiede kopieren</string>
+    <string name="text_diff_share_patch">Patch teilen</string>
+    <string name="text_diff_save_patch">Patch speichern</string>
+    <string name="text_diff_mode_words">Wörter</string>
+    <string name="text_diff_mode_chars">Zeichen</string>
+    <string name="text_diff_mode_patch">Patch</string>
+    <string name="text_diff_trim_lines">Zeilenränder kürzen</string>
+    <string name="text_diff_ignore_spaces">Leerzeichen ignorieren</string>
+    <string name="text_diff_ignore_blank_lines">Leerzeilen ignorieren</string>
+    <string name="text_diff_summary">%1$s, %2$s</string>
+    <plurals name="text_diff_summary_lines">
+        <item quantity="one">+%1$d −%2$d Zeilen</item>
+        <item quantity="other">+%1$d −%2$d Zeilen</item>
+    </plurals>
+    <plurals name="text_diff_summary_changes">
+        <item quantity="one">%1$d Änderung</item>
+        <item quantity="other">%1$d Änderungen</item>
+    </plurals>
+    <string name="text_diff_computing">Wird berechnet …</string>
+    <string name="text_diff_empty">Text zum Vergleichen eingeben.</string>
+    <string name="text_diff_identical">Die Texte sind identisch.</string>
+    <string name="text_diff_only_line_endings">Alle Zeilen stimmen überein. Nur die Zeilenenden unterscheiden sich.</string>
+    <string name="text_diff_none_with_options">Mit den aktuellen Optionen zum Ignorieren gibt es keine Unterschiede.</string>
+    <string name="text_diff_too_many_differences">Die Texte unterscheiden sich an zu vielen Stellen, um sie zu vergleichen. Kürzere Abschnitte vergleichen.</string>
+    <string name="text_diff_too_large">Die Texte sind zu groß, um sie zu vergleichen. Kürzere Abschnitte vergleichen.</string>
+    <string name="text_diff_binary_file">Das scheint eine Binärdatei zu sein. Stattdessen eine Textdatei öffnen.</string>
+</resources>

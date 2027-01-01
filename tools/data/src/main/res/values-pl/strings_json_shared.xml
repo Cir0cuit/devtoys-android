@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="json_save_as">Zapisz jako</string>
+    <string name="json_use_result">Użyj wyniku jako wejścia</string>
+    <string name="json_indentation">Wcięcie</string>
+    <string name="json_indent_tab">Tabulator</string>
+    <string name="json_sort_keys">Sortuj klucze</string>
+    <string name="json_tree_copy_value">Skopiuj wartość</string>
+    <string name="json_tree_copy_path">Skopiuj ścieżkę</string>
+    <string name="json_tree_collapse">Zwiń</string>
+    <string name="json_tree_expand">Rozwiń</string>
+    <string name="json_tree_show_more">Pokaż kolejne (%1$d)</string>
+    <string name="json_tree_hint">Kliknij, aby rozwinąć lub skopiować wartość. Przytrzymaj, aby skopiować jej ścieżkę.</string>
+    <string name="json_error_position">Linia %1$d, kolumna %2$d: %3$s.</string>
+    <string name="json_reason_malformed">błędnie zbudowany JSON</string>
+    <string name="json_reason_invalid">nieprawidłowy JSON</string>
+    <string name="json_reason_trailing">nieoczekiwana treść po wartości JSON</string>
+    <string name="json_reason_end_of_input">nieoczekiwany koniec danych</string>
+    <string name="json_reason_expected_name">oczekiwano nazwy</string>
+    <string name="json_reason_expected_colon">oczekiwano znaku \':\'</string>
+    <string name="json_reason_expected_value">oczekiwano wartości</string>
+    <string name="json_reason_unexpected_value">nieoczekiwana wartość</string>
+    <string name="json_reason_unterminated_array">niezamknięta tablica</string>
+    <string name="json_reason_unterminated_object">niezamknięty obiekt</string>
+    <string name="json_reason_unterminated_string">niezamknięty ciąg znaków</string>
+    <string name="json_reason_unterminated_comment">niezamknięty komentarz</string>
+    <string name="json_reason_unterminated_escape">niedokończona sekwencja ucieczki</string>
+    <string name="json_reason_invalid_escape">nieprawidłowa sekwencja ucieczki</string>
+    <string name="json_reason_bad_unicode_escape">błędnie zbudowana sekwencja Unicode %1$s</string>
+    <string name="json_reason_escaped_apostrophe">znaku \"\'\" nie można escapować w trybie ścisłym</string>
+    <string name="json_reason_escaped_newline">znaku nowej linii nie można escapować w trybie ścisłym</string>
+    <string name="json_reason_control_characters">znaki sterujące (\\u0000-\\u001F) bez escapowania są niedozwolone w trybie ścisłym</string>
+    <string name="json_reason_invalid_yaml">nieprawidłowy YAML</string>
+    <string name="json_error_invalid">Nieprawidłowy JSON.</string>
+    <string name="json_error_invalid_yaml">Nieprawidłowy YAML</string>
+    <string name="json_error_yaml_too_large">Po rozwinięciu kotwic dokument jest za duży.</string>
+    <string name="json_notice_duplicate_key">Zduplikowany klucz „%1$s” w linii %2$d. Zachowana zostaje tylko ostatnia wartość.</string>
+    <string name="json_notice_foreign_numbers">Wartości bez cudzysłowu, które nie są liczbami JSON, na przykład 0xFF, .5 lub NaN, zamieniono na ciągi znaków.</string>
+</resources>

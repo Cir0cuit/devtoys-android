@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_formatter_title">Pemformat XML</string>
+    <string name="xml_formatter_description">Format, minify, dan query XML dengan XPath</string>
+    <string name="xml_formatter_keywords">formatter, format, minify, xpath, query, kueri, rapikan</string>
+    <string name="xml_formatter_input">Input XML</string>
+    <string name="xml_formatter_xpath">Query XPath (opsional)</string>
+    <string name="xml_formatter_xpath_hint">Gunakan d: untuk namespace default</string>
+    <string name="xml_formatter_formatted">XML terformat</string>
+    <string name="xml_formatter_minified">XML hasil minify</string>
+    <string name="xml_formatter_xpath_result">Hasil</string>
+    <string name="xml_formatter_no_matches">Tidak ada kecocokan</string>
+    <plurals name="xml_formatter_matches">
+        <item quantity="other">%1$d kecocokan</item>
+    </plurals>
+    <plurals name="xml_formatter_matches_limited">
+        <item quantity="other">%1$d kecocokan, %2$d pertama ditampilkan</item>
+    </plurals>
+    <string name="xml_formatter_error_dtd">Subset internal DTD tidak didukung</string>
+    <string name="xml_formatter_error_end_tag">seharusnya %1$s, tetapi ditemukan %2$s</string>
+    <string name="xml_formatter_error_query">Tidak dapat menjalankan query. %1$s</string>
+    <string name="xml_formatter_error_xpath">Ekspresi XPath tidak valid. Periksa sintaksnya, misalnya %1$s.</string>
+    <string name="xml_formatter_error_xpath_reason">Ekspresi XPath tidak valid. %1$s. Periksa sintaksnya, misalnya %2$s.</string>
+</resources>

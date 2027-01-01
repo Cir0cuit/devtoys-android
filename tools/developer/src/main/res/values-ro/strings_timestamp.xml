@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="timestamp_title">Convertor de timestampuri</string>
+    <string name="timestamp_description">Convertește timestampuri și calculează date calendaristice</string>
+    <string name="timestamp_keywords">timp, oră, dată, marcaj temporal, unix, epoch, iso, fus orar, excel, filetime, ldap, webkit, cocoa, gps, durată, diferență, calculator</string>
+    <string name="timestamp_mode_convert">Convertește</string>
+    <string name="timestamp_mode_calculate">Calculează</string>
+    <string name="timestamp_input">Timestampuri sau date, câte una pe linie</string>
+    <string name="timestamp_read_as">Citește intrarea ca</string>
+    <string name="timestamp_auto_detect">Detectare automată</string>
+    <string name="timestamp_now">Acum</string>
+    <string name="timestamp_a_is_now">A = acum</string>
+    <string name="timestamp_date_a">Data A</string>
+    <string name="timestamp_date_b">Data B</string>
+    <string name="timestamp_a_plus_duration">A + durată</string>
+    <string name="timestamp_duration_input">Durată, de exemplu PT90M sau -P1DT2H</string>
+    <string name="timestamp_quick_plus_hours">+%1$d h</string>
+    <string name="timestamp_quick_plus_days">+%1$d z</string>
+    <string name="timestamp_quick_minus_days">-%1$d z</string>
+    <string name="timestamp_duration">Durată</string>
+    <string name="timestamp_result">Rezultat</string>
+    <string name="timestamp_epoch_unix_seconds">Secunde Unix</string>
+    <string name="timestamp_epoch_unix_milliseconds">Milisecunde Unix</string>
+    <string name="timestamp_epoch_unix_microseconds">Microsecunde Unix</string>
+    <string name="timestamp_epoch_unix_nanoseconds">Nanosecunde Unix</string>
+    <string name="timestamp_epoch_dotnet">Tick-uri .NET</string>
+    <string name="timestamp_epoch_gps">GPS (decalaj de 18 s din secunde intercalare)</string>
+    <string name="timestamp_epoch_excel_1900">Număr serial Excel, 1900</string>
+    <string name="timestamp_epoch_excel_1904">Număr serial Excel, 1904</string>
+    <string name="timestamp_epoch_dos">FAT / DOS împachetat</string>
+    <string name="timestamp_kind_iso_local">ISO 8601 fără decalaj, interpretat ca oră din %1$s</string>
+    <string name="timestamp_kind_date">Dată, începutul zilei în %1$s</string>
+    <string name="timestamp_read_as_kind">Citit ca: %1$s</string>
+    <string name="timestamp_row_local">Ora locală, %1$s</string>
+    <string name="timestamp_row_day_and_week">Ziua și săptămâna ISO</string>
+    <string name="timestamp_row_relative">Relativ</string>
+    <string name="timestamp_row_duration">Durată (ISO 8601)</string>
+    <string name="timestamp_row_calendar_difference">Diferență calendaristică</string>
+    <string name="timestamp_row_total_seconds">Total secunde</string>
+    <string name="timestamp_row_total_hours">Total ore</string>
+    <string name="timestamp_row_total_days">Total zile</string>
+    <string name="timestamp_row_business_days">Zile lucrătoare (luni–vineri)</string>
+    <string name="timestamp_out_of_range">În afara intervalului</string>
+    <plurals name="timestamp_first_values">
+        <item quantity="one">Se afișează %1$d din %2$d valoare.</item>
+        <item quantity="few">Se afișează primele %1$d din %2$d valori.</item>
+        <item quantity="other">Se afișează primele %1$d din %2$d de valori.</item>
+    </plurals>
+    <string name="timestamp_diff_years">%1$d a</string>
+    <string name="timestamp_diff_months">%1$d l</string>
+    <string name="timestamp_diff_days">%1$d z</string>
+    <string name="timestamp_diff_hours">%1$d h</string>
+    <string name="timestamp_diff_minutes">%1$d min</string>
+    <string name="timestamp_diff_seconds">%1$d s</string>
+    <string name="timestamp_relative_now">acum</string>
+    <plurals name="timestamp_in_years">
+        <item quantity="one">peste %1$d an</item>
+        <item quantity="few">peste %1$d ani</item>
+        <item quantity="other">peste %1$d de ani</item>
+    </plurals>
+    <plurals name="timestamp_years_ago">
+        <item quantity="one">acum %1$d an</item>
+        <item quantity="few">acum %1$d ani</item>
+        <item quantity="other">acum %1$d de ani</item>
+    </plurals>
+    <plurals name="timestamp_in_months">
+        <item quantity="one">peste %1$d lună</item>
+        <item quantity="few">peste %1$d luni</item>
+        <item quantity="other">peste %1$d de luni</item>
+    </plurals>
+    <plurals name="timestamp_months_ago">
+        <item quantity="one">acum %1$d lună</item>
+        <item quantity="few">acum %1$d luni</item>
+        <item quantity="other">acum %1$d de luni</item>
+    </plurals>
+    <plurals name="timestamp_in_weeks">
+        <item quantity="one">peste %1$d săptămână</item>
+        <item quantity="few">peste %1$d săptămâni</item>
+        <item quantity="other">peste %1$d de săptămâni</item>
+    </plurals>
+    <plurals name="timestamp_weeks_ago">
+        <item quantity="one">acum %1$d săptămână</item>
+        <item quantity="few">acum %1$d săptămâni</item>
+        <item quantity="other">acum %1$d de săptămâni</item>
+    </plurals>
+    <plurals name="timestamp_in_days">
+        <item quantity="one">peste %1$d zi</item>
+        <item quantity="few">peste %1$d zile</item>
+        <item quantity="other">peste %1$d de zile</item>
+    </plurals>
+    <plurals name="timestamp_days_ago">
+        <item quantity="one">acum %1$d zi</item>
+        <item quantity="few">acum %1$d zile</item>
+        <item quantity="other">acum %1$d de zile</item>
+    </plurals>
+    <plurals name="timestamp_in_hours">
+        <item quantity="one">peste %1$d oră</item>
+        <item quantity="few">peste %1$d ore</item>
+        <item quantity="other">peste %1$d de ore</item>
+    </plurals>
+    <plurals name="timestamp_hours_ago">
+        <item quantity="one">acum %1$d oră</item>
+        <item quantity="few">acum %1$d ore</item>
+        <item quantity="other">acum %1$d de ore</item>
+    </plurals>
+    <plurals name="timestamp_in_minutes">
+        <item quantity="one">peste %1$d minut</item>
+        <item quantity="few">peste %1$d minute</item>
+        <item quantity="other">peste %1$d de minute</item>
+    </plurals>
+    <plurals name="timestamp_minutes_ago">
+        <item quantity="one">acum %1$d minut</item>
+        <item quantity="few">acum %1$d minute</item>
+        <item quantity="other">acum %1$d de minute</item>
+    </plurals>
+    <plurals name="timestamp_in_seconds">
+        <item quantity="one">peste %1$d secundă</item>
+        <item quantity="few">peste %1$d secunde</item>
+        <item quantity="other">peste %1$d de secunde</item>
+    </plurals>
+    <plurals name="timestamp_seconds_ago">
+        <item quantity="one">acum %1$d secundă</item>
+        <item quantity="few">acum %1$d secunde</item>
+        <item quantity="other">acum %1$d de secunde</item>
+    </plurals>
+    <string name="timestamp_enter_both_dates">Introdu data A și data B.</string>
+    <string name="timestamp_enter_date_a">Introdu data A.</string>
+    <string name="timestamp_enter_date_b">Introdu data B.</string>
+    <string name="timestamp_error_unreadable">Valoarea nu poate fi citită. Introdu un timestamp Unix, de exemplu 1792186953, sau o dată, de exemplu 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_epoch">Valoarea nu poate fi citită ca „%1$s”. Introdu un număr.</string>
+    <string name="timestamp_error_epoch_or_hex">Valoarea nu poate fi citită ca „%1$s”. Introdu un număr sau o valoare hex cu 0x.</string>
+    <string name="timestamp_error_date_a">Data A nu poate fi citită. Introdu un timestamp Unix sau o dată, de exemplu 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_date_b">Data B nu poate fi citită. Introdu un timestamp Unix sau o dată, de exemplu 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_duration">Durata nu poate fi citită. Folosește ISO 8601, de exemplu PT90M, P1DT2H sau -P1W.</string>
+    <string name="timestamp_error_result_range">Rezultatul este în afara intervalului. Folosește o durată mai scurtă.</string>
+    <string name="timestamp_zone_title">Fus orar</string>
+    <string name="timestamp_zone_search">Caută un oraș sau o regiune</string>
+    <string name="timestamp_zone_no_match">Niciun fus orar nu corespunde cu „%1$s”. Încearcă numele unui oraș, de exemplu Tokyo.</string>
+    <string name="timestamp_zone_selected">Selectat</string>
+</resources>

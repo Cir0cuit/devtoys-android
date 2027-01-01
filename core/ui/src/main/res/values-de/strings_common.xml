@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_back">Zurück</string>
+    <string name="common_about_tool">Über dieses Tool</string>
+    <string name="common_favorite_add">Zu Favoriten hinzufügen</string>
+    <string name="common_favorite_remove">Aus Favoriten entfernen</string>
+    <string name="common_cancel">Abbrechen</string>
+    <string name="common_close">Schließen</string>
+    <string name="common_done">Fertig</string>
+    <string name="common_ok">OK</string>
+    <string name="common_clear">Leeren</string>
+    <string name="common_copy">Kopieren</string>
+    <string name="common_paste">Einfügen</string>
+    <string name="common_save">Speichern</string>
+    <string name="common_share">Teilen</string>
+    <string name="common_open_file">Datei öffnen</string>
+    <string name="common_search">Suchen</string>
+    <string name="common_input">Eingabe</string>
+    <string name="common_output">Ausgabe</string>
+    <string name="common_encode">Codieren</string>
+    <string name="common_decode">Decodieren</string>
+    <string name="common_copy_named">„%1$s“ kopieren</string>
+    <string name="common_clear_named">„%1$s“ leeren</string>
+    <string name="common_paste_named">In „%1$s“ einfügen</string>
+    <string name="common_output_empty">Hier erscheint das Ergebnis.</string>
+    <string name="common_long_text_note">Nur die ersten %1$,d von %2$,d Zeichen werden angezeigt. Kopieren oder speichern, um alles zu erhalten.</string>
+    <string name="common_long_text_locked">%1$s, %2$s. Zu lang, um hier bearbeitet zu werden.</string>
+    <string name="common_long_text_beginning">%1$s, %2$s. Nur der Anfang wird angezeigt.</string>
+    <plurals name="common_characters">
+        <item quantity="one">%1$,d Zeichen</item>
+        <item quantity="other">%1$,d Zeichen</item>
+    </plurals>
+    <plurals name="common_lines">
+        <item quantity="one">%1$,d Zeile</item>
+        <item quantity="other">%1$,d Zeilen</item>
+    </plurals>
+    <string name="common_copied">Kopiert</string>
+    <string name="common_saved">Gespeichert</string>
+    <string name="common_clipboard_too_large">Zu groß für die Zwischenablage</string>
+    <string name="common_share_too_large">Zu groß, um als Text geteilt zu werden. Stattdessen als Datei speichern.</string>
+    <string name="common_no_share_target">Keine App kann geteilten Text empfangen</string>
+    <string name="common_no_file_manager">Kein Dateimanager gefunden</string>
+    <string name="common_file_open_failed">Datei konnte nicht geöffnet werden</string>
+    <string name="common_file_save_failed">Datei konnte nicht gespeichert werden</string>
+    <string name="common_file_too_large">Datei ist größer als %1$s</string>
+</resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hash_title">Hash / Somme de contrôle</string>
+    <string name="hash_description">Hacher du texte ou des fichiers en MD5, SHA et CRC</string>
+    <string name="hash_keywords">hash, hachage, empreinte, condensat, md5, sha, checksum, fichier, crc32, sha256sum, vérifier, intégrité</string>
+    <string name="hash_mode_text">Texte</string>
+    <string name="hash_mode_files">Fichiers</string>
+    <string name="hash_text_label">Texte</string>
+    <string name="hash_input_encoding">Entrée</string>
+    <string name="hash_output_format">Sortie</string>
+    <string name="hash_choose_files">Choisir des fichiers</string>
+    <plurals name="hash_file_count">
+        <item quantity="one">%1$d fichier</item>
+        <item quantity="many">%1$d de fichiers</item>
+        <item quantity="other">%1$d fichiers</item>
+    </plurals>
+    <string name="hash_files_read_failed">Impossible de lire les fichiers. Choisissez-les à nouveau.</string>
+    <string name="hash_compare_label">Comparer avec une somme de contrôle (facultatif)</string>
+    <string name="hash_compare_paste">Coller la somme de contrôle</string>
+    <string name="hash_compare_match">Correspond à %1$s</string>
+    <string name="hash_compare_no_match">Aucune correspondance. Vérifiez que la somme de contrôle est complète et que son algorithme est sélectionné.</string>
+    <string name="hash_verify_open">Vérifier avec un fichier de sommes de contrôle</string>
+    <string name="hash_verify_against">Vérification avec %1$s</string>
+    <string name="hash_verify_stop">Arrêter la vérification</string>
+    <string name="hash_verify_no_lines">Aucune ligne de somme de contrôle trouvée dans %1$s. Utilisez le format sha256sum ou BSD.</string>
+    <string name="hash_status_ok">OK</string>
+    <string name="hash_status_failed">Échec</string>
+    <string name="hash_status_pending">En cours</string>
+    <string name="hash_status_missing">Manquant</string>
+    <plurals name="hash_verify_rest_pending">
+        <item quantity="one">%1$,d fichier de la liste est en cours de vérification</item>
+        <item quantity="many">%1$,d de fichiers de la liste sont en cours de vérification</item>
+        <item quantity="other">%1$,d fichiers de la liste sont en cours de vérification</item>
+    </plurals>
+    <plurals name="hash_verify_rest_missing">
+        <item quantity="one">%1$,d fichier de la liste n\'a pas été choisi</item>
+        <item quantity="many">%1$,d de fichiers de la liste n\'ont pas été choisis</item>
+        <item quantity="other">%1$,d fichiers de la liste n\'ont pas été choisis</item>
+    </plurals>
+    <string name="hash_copy_all">Tout copier</string>
+</resources>

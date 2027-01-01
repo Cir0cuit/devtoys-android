@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chmod_title">Chmod-calculator</string>
+    <string name="chmod_description">Bestandsrechten omzetten in chmod-waarden</string>
+    <string name="chmod_keywords">rechten, permissies, permissions, linux, octaal, umask, setuid, sticky</string>
+    <string name="chmod_tab_permissions">Rechten</string>
+    <string name="chmod_input">Octaal, symbolisch of expressie</string>
+    <string name="chmod_error_input">Voer een octale waarde in zoals 755 of 4755, een symbolische zoals rwxr-xr-x of -rw-r--r--, of een expressie zoals u+x,go-w.</string>
+    <string name="chmod_applied_to">Toegepast op %1$s (%2$s)</string>
+    <string name="chmod_read">Lezen</string>
+    <string name="chmod_write">Schrijven</string>
+    <string name="chmod_execute">Uitvoeren</string>
+    <string name="chmod_owner">Eigenaar</string>
+    <string name="chmod_group">Groep</string>
+    <string name="chmod_public">Overigen</string>
+    <string name="chmod_checkbox">%1$s, %2$s</string>
+    <string name="chmod_checkbox_read">lezen</string>
+    <string name="chmod_checkbox_write">schrijven</string>
+    <string name="chmod_checkbox_execute">uitvoeren</string>
+    <string name="chmod_sticky">sticky</string>
+    <string name="chmod_result_octal">Octaal</string>
+    <string name="chmod_result_symbolic">Symbolisch</string>
+    <string name="chmod_result_file_type">Bestandstype</string>
+    <string name="chmod_result_command">Commando</string>
+    <string name="chmod_type_regular">Gewoon bestand</string>
+    <string name="chmod_type_directory">Map</string>
+    <string name="chmod_type_symlink">Symbolische link</string>
+    <string name="chmod_type_character_device">Karakterapparaat</string>
+    <string name="chmod_type_block_device">Blokapparaat</string>
+    <string name="chmod_type_pipe">Named pipe</string>
+    <string name="chmod_type_socket">Socket</string>
+    <string name="chmod_umask_error">Voer de umask in als octale cijfers, bijvoorbeeld 022 of 077.</string>
+    <string name="chmod_umask_new_files">Nieuwe bestanden</string>
+    <string name="chmod_umask_new_directories">Nieuwe mappen</string>
+    <string name="chmod_umask_desired">Gewenste rechten, zoals 644 of rwxr-x---</string>
+    <string name="chmod_umask_desired_error">Voer de gewenste rechten octaal in zoals 644, of symbolisch zoals rw-r--r--.</string>
+    <string name="chmod_umask_for_files">umask voor bestanden</string>
+    <string name="chmod_umask_for_directories">umask voor mappen</string>
+    <string name="chmod_umask_no_execute">Geen: nieuwe bestanden krijgen nooit execute-bits</string>
+</resources>

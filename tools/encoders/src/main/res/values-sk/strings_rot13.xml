@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rot13_title">ROT13 / klasické šifry</string>
+    <string name="rot13_description">ROT13, Caesar, Vigenère, XOR a ďalšie</string>
+    <string name="rot13_keywords">rot13, šifra, cipher, caesar, cézar, rot47, atbash, vigenere, xor, ctf</string>
+    <string name="rot13_cipher">Šifra</string>
+    <string name="rot13_cipher_caesar">Caesarova / ROT-N</string>
+    <string name="rot13_cipher_rot18">ROT18 (písmená + číslice)</string>
+    <string name="rot13_cipher_atbash">Atbaš</string>
+    <string name="rot13_cipher_vigenere">Vigenèrova</string>
+    <string name="rot13_cipher_xor">XOR (opakovaný kľúč)</string>
+    <string name="rot13_input_text">Text</string>
+    <string name="rot13_input_hex">Hex na dešifrovanie</string>
+    <string name="rot13_shift">Posun</string>
+    <string name="rot13_show_all_shifts">Zobraziť všetky posuny</string>
+    <string name="rot13_key">Kľúč</string>
+    <string name="rot13_encrypt">Šifrovať</string>
+    <string name="rot13_decrypt">Dešifrovať</string>
+    <string name="rot13_error_key_letters">Zadajte kľúč, ktorý obsahuje písmená A-Z.</string>
+    <string name="rot13_error_key_empty">Zadajte kľúč pre XOR.</string>
+    <string name="rot13_output_encrypted_hex">Zašifrované (hex)</string>
+    <string name="rot13_output_decrypted">Dešifrované</string>
+    <string name="rot13_output_result">Výsledok</string>
+    <string name="rot13_all_shifts">Všetky posuny, najprv najpodobnejšie angličtine</string>
+    <string name="rot13_shifts_shortened">Prvých %1$,d znakov. Pri kopírovaní riadka sa skopíruje celý text.</string>
+</resources>

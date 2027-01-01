@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="csv_viewer_title">CSV прегледач и конвертор</string>
+    <string name="csv_viewer_description">Приказ CSV-а или JSON-а у табели и претварање</string>
+    <string name="csv_viewer_keywords">tsv, html, markdown, json, sql, табела, приказ, претварање, конверзија, извоз, колоне</string>
+    <string name="csv_viewer_input">CSV, TSV или JSON улаз</string>
+    <string name="csv_viewer_delimiter">Раздвајач</string>
+    <string name="csv_viewer_delimiter_auto">Аутоматски</string>
+    <string name="csv_viewer_delimiter_comma">Зарез</string>
+    <string name="csv_viewer_delimiter_semicolon">Тачка и зарез</string>
+    <string name="csv_viewer_delimiter_tab">Табулатор</string>
+    <string name="csv_viewer_delimiter_pipe">Усправна црта</string>
+    <string name="csv_viewer_delimiter_auto_comma">Ауто: зарез</string>
+    <string name="csv_viewer_delimiter_auto_semicolon">Ауто: тачка и зарез</string>
+    <string name="csv_viewer_delimiter_auto_tab">Ауто: табулатор</string>
+    <string name="csv_viewer_delimiter_auto_pipe">Ауто: усправна црта</string>
+    <string name="csv_viewer_delimiter_auto_other">Ауто: %1$s</string>
+    <string name="csv_viewer_header">Заглавље</string>
+    <string name="csv_viewer_export_as">Извези као</string>
+    <string name="csv_viewer_infer_types">Препознај бројеве, логичке вредности и null</string>
+    <string name="csv_viewer_table_name">Назив табеле</string>
+    <string name="csv_viewer_empty_as_null">Празно је NULL</string>
+    <string name="csv_viewer_save_file">Сачувај %1$s фајл</string>
+    <string name="csv_viewer_export_failed">Извоз у формат %1$s није успео.</string>
+    <plurals name="csv_viewer_data_rows">
+        <item quantity="one">%1$,d ред података</item>
+        <item quantity="few">%1$,d реда података</item>
+        <item quantity="other">%1$,d редова података</item>
+    </plurals>
+    <plurals name="csv_viewer_columns">
+        <item quantity="one">%1$,d колона</item>
+        <item quantity="few">%1$,d колоне</item>
+        <item quantity="other">%1$,d колона</item>
+    </plurals>
+    <string name="csv_viewer_size">%1$s, %2$s.</string>
+    <string name="csv_viewer_size_json">%1$s, %2$s, прочитано као JSON.</string>
+    <string name="csv_viewer_size_first_rows">%1$s, %2$s, приказано је првих %3$,d редова.</string>
+    <string name="csv_viewer_size_first_rows_json">%1$s, %2$s, приказано је првих %3$,d редова, прочитано као JSON.</string>
+    <string name="csv_viewer_size_first_columns">%1$s, %2$s, приказано је првих %3$d колона.</string>
+    <string name="csv_viewer_size_first_columns_json">%1$s, %2$s, приказано је првих %3$d колона, прочитано као JSON.</string>
+    <string name="csv_viewer_size_first_both">%1$s, %2$s, приказано је првих %3$,d редова и %4$d колона.</string>
+    <string name="csv_viewer_size_first_both_json">%1$s, %2$s, приказано је првих %3$,d редова и %4$d колона, прочитано као JSON.</string>
+    <string name="csv_viewer_tap_hint">Додирните ћелију да бисте је видели целу.</string>
+    <string name="csv_viewer_empty">Унесите CSV или JSON низ објеката да бисте га видели као табелу.</string>
+    <string name="csv_viewer_column">Колона %1$d</string>
+    <string name="csv_viewer_open_cell">Прикажи целу ћелију</string>
+    <string name="csv_viewer_cell_empty">(празно)</string>
+    <string name="csv_viewer_notice_unclosed_quote">Наводник отворен у реду %1$d није затворен, па је све после њега једна ћелија.</string>
+    <string name="csv_viewer_error_json">Није могуће прочитати улаз као JSON. %1$s Користите низ објеката или CSV текст.</string>
+    <string name="csv_viewer_error_too_many_cells">За овај JSON је потребна табела од %1$s и %2$s, што је превелико. Његови објекти можда имају различите кључеве.</string>
+    <plurals name="csv_viewer_needed_rows">
+        <item quantity="one">%1$,d реда</item>
+        <item quantity="few">%1$,d реда</item>
+        <item quantity="other">%1$,d редова</item>
+    </plurals>
+    <plurals name="csv_viewer_needed_columns">
+        <item quantity="one">%1$,d колоне</item>
+        <item quantity="few">%1$,d колоне</item>
+        <item quantity="other">%1$,d колона</item>
+    </plurals>
+</resources>

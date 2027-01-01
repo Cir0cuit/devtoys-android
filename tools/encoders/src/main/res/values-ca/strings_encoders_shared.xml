@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encoders_input_encode">Text per codificar</string>
+    <string name="encoders_input_decode">Text per descodificar</string>
+    <string name="encoders_output_encoded">Codificat</string>
+    <string name="encoders_output_decoded">Descodificat</string>
+    <string name="encoders_decode_result">Descodifica-ho</string>
+    <string name="encoders_encode_result">Codifica-ho</string>
+    <string name="encoders_error_not_converted">No s\'ha pogut convertir aquesta entrada.</string>
+    <string name="encoders_binary_summary">Dades binàries · %1$s · %2$s</string>
+    <string name="encoders_hex_dump">Bolcat hex</string>
+    <string name="encoders_hex_dump_beginning">Bolcat hex (primers 4 KB)</string>
+    <string name="encoders_type_unknown">tipus desconegut</string>
+    <string name="encoders_type_png">imatge PNG</string>
+    <string name="encoders_type_jpeg">imatge JPEG</string>
+    <string name="encoders_type_gif">imatge GIF</string>
+    <string name="encoders_type_webp">imatge WebP</string>
+    <string name="encoders_type_pdf">document PDF</string>
+    <string name="encoders_type_zip">arxiu ZIP</string>
+    <string name="encoders_type_gzip">dades GZip</string>
+    <string name="encoders_type_der">dades DER (ASN.1)</string>
+    <string name="encoders_type_elf">binari ELF</string>
+</resources>

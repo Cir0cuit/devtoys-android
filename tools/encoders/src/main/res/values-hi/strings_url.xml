@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="url_title">URL एन्कोडर / डिकोडर</string>
+    <string name="url_description">URL को पर्सेंट-एन्कोड, डिकोड और पार्स करें</string>
+    <string name="url_keywords">url, encode, parse, query, utm, percent, लिंक, यूआरएल, पार्स, क्वेरी</string>
+    <string name="url_mode_parse">पार्स करें</string>
+    <string name="url_mode_component">कॉम्पोनेंट</string>
+    <string name="url_mode_full">पूरा URL</string>
+    <string name="url_mode_form">फ़ॉर्म</string>
+    <string name="url_decode_repeatedly">बार-बार डिकोड करें</string>
+    <string name="url_warning_lone_percent">कुछ “%” चिह्नों के बाद दो hex अंक नहीं हैं। उन्हें वैसा ही रखा गया है।</string>
+    <string name="url_warning_invalid_utf8">एस्केप मान्य UTF-8 नहीं हैं। अमान्य बाइट � के रूप में दिखाए गए हैं।</string>
+    <string name="url_parse_input">पार्स करने के लिए URL</string>
+    <string name="url_part_scheme">स्कीम</string>
+    <string name="url_part_user_info">यूज़र की जानकारी</string>
+    <string name="url_part_host">होस्ट</string>
+    <string name="url_part_port">पोर्ट</string>
+    <string name="url_part_path">पाथ</string>
+    <string name="url_part_fragment">फ़्रैगमेंट</string>
+    <string name="url_query_parameters">क्वेरी पैरामीटर</string>
+    <string name="url_without_tracking">ट्रैकिंग पैरामीटर के बिना</string>
+</resources>

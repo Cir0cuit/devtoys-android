@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accent_dynamic">Dinamik</string>
+    <string name="accent_blue">Mavi</string>
+    <string name="accent_violet">Mor</string>
+    <string name="accent_green">Yeşil</string>
+    <string name="accent_orange">Turuncu</string>
+    <string name="accent_red">Kırmızı</string>
+    <string name="accent_yellow">Sarı</string>
+    <string name="accent_teal">Turkuaz</string>
+    <string name="accent_pink">Pembe</string>
+    <string name="accent_cyan">Camgöbeği</string>
+    <string name="accent_indigo">Çivit mavisi</string>
+</resources>

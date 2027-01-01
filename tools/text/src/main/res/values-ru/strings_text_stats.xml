@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_stats_title">Статистика текста</string>
+    <string name="text_stats_description">Подсчёт символов, слов, строк и байтов</string>
+    <string name="text_stats_keywords">count, счётчик, количество, анализ, длина, слова, символы, байты, графемы, строки, words</string>
+    <string name="text_stats_chars">Символы (единицы UTF-16)</string>
+    <string name="text_stats_code_points">Кодовые точки</string>
+    <string name="text_stats_graphemes">Графемы (видимые символы)</string>
+    <string name="text_stats_words">Слова</string>
+    <string name="text_stats_sentences">Предложения</string>
+    <string name="text_stats_lines">Строки</string>
+    <plurals name="text_stats_lines_value">
+        <item quantity="one">%1$d (непустых: %2$d)</item>
+        <item quantity="few">%1$d (непустых: %2$d)</item>
+        <item quantity="many">%1$d (непустых: %2$d)</item>
+        <item quantity="other">%1$d (непустых: %2$d)</item>
+    </plurals>
+    <string name="text_stats_longest_line">Самая длинная строка</string>
+    <plurals name="text_stats_longest_line_value">
+        <item quantity="one">%1$d символ</item>
+        <item quantity="few">%1$d символа</item>
+        <item quantity="many">%1$d символов</item>
+        <item quantity="other">%1$d символа</item>
+    </plurals>
+    <string name="text_stats_line_endings">Концы строк</string>
+    <string name="text_stats_line_endings_none">Нет</string>
+    <string name="text_stats_line_endings_mixed">Разные (%1$s)</string>
+    <string name="text_stats_bytes">Байты</string>
+    <string name="text_stats_latin1_not_encodable">Нельзя закодировать в Latin-1</string>
+    <string name="text_stats_reading_time">Время чтения</string>
+    <string name="text_stats_under_one_minute">меньше 1 мин</string>
+    <plurals name="text_stats_minutes">
+        <item quantity="one">%1$d мин</item>
+        <item quantity="few">%1$d мин</item>
+        <item quantity="many">%1$d мин</item>
+        <item quantity="other">%1$d мин</item>
+    </plurals>
+    <string name="text_stats_top_words">Самые частые слова</string>
+</resources>

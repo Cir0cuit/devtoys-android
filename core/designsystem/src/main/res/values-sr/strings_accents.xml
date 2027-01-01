@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accent_dynamic">Динамична</string>
+    <string name="accent_blue">Плава</string>
+    <string name="accent_violet">Љубичаста</string>
+    <string name="accent_green">Зелена</string>
+    <string name="accent_orange">Наранџаста</string>
+    <string name="accent_red">Црвена</string>
+    <string name="accent_yellow">Жута</string>
+    <string name="accent_teal">Тиркизна</string>
+    <string name="accent_pink">Розе</string>
+    <string name="accent_cyan">Цијан</string>
+    <string name="accent_indigo">Индиго</string>
+</resources>

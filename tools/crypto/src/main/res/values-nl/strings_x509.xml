@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="x509_title">X.509-certificaatdecoder</string>
+    <string name="x509_description">PEM-, DER- en PKCS#7-certificaten inspecteren</string>
+    <string name="x509_keywords">x509, certificaat, certificate, pem, der, crt, cer, p7b, ssl, tls, pin</string>
+    <string name="x509_input">PEM- of Base64-certificaat</string>
+    <string name="x509_empty">Plak een certificaat of open een .pem-, .crt-, .cer- of .p7b-bestand om de velden te bekijken.</string>
+    <string name="x509_error_input">Kan het certificaat niet lezen. Plak een volledig PEM-blok of de Base64-inhoud ervan.</string>
+    <string name="x509_error_file">Kan geen certificaat uit dit bestand lezen. Kies een .pem-, .crt-, .cer- of .p7b-bestand.</string>
+    <plurals name="x509_unreadable">
+        <item quantity="one">%1$d certificaatblok kon niet worden gelezen en wordt niet getoond.</item>
+        <item quantity="other">%1$d certificaatblokken konden niet worden gelezen en worden niet getoond.</item>
+    </plurals>
+    <string name="x509_certificate">Certificaat</string>
+    <string name="x509_certificate_of">Certificaat %1$d van %2$d</string>
+    <string name="x509_copy_fields">Alle velden kopiëren</string>
+    <string name="x509_share_fields">Velden delen</string>
+    <string name="x509_more_actions">Meer acties</string>
+    <string name="x509_copy_base64">Base64-inhoud kopiëren</string>
+    <string name="x509_save_pem">Opslaan als PEM</string>
+    <string name="x509_save_der">Opslaan als DER (.crt)</string>
+    <string name="x509_show_more">Meer tonen (nog %1$d)</string>
+    <string name="x509_field_subject">Onderwerp</string>
+    <string name="x509_field_san">Alternatieve namen voor onderwerp</string>
+    <string name="x509_field_issuer">Uitgever</string>
+    <string name="x509_field_status">Status</string>
+    <string name="x509_field_valid_from">Geldig vanaf</string>
+    <string name="x509_field_valid_to">Geldig tot</string>
+    <string name="x509_field_public_key">Publieke sleutel</string>
+    <string name="x509_field_key_usage">Sleutelgebruik</string>
+    <string name="x509_field_extended_key_usage">Uitgebreid sleutelgebruik</string>
+    <string name="x509_field_basic_constraints">Basisbeperkingen</string>
+    <string name="x509_field_serial">Serienummer</string>
+    <string name="x509_field_signature_algorithm">Handtekeningalgoritme</string>
+    <string name="x509_field_version">Versie</string>
+    <string name="x509_field_sha256">SHA-256-vingerafdruk</string>
+    <string name="x509_field_sha1">SHA-1-vingerafdruk</string>
+    <string name="x509_field_pin">Pin van publieke sleutel (SHA-256)</string>
+    <string name="x509_field_subject_key_id">Sleutel-ID van onderwerp</string>
+    <string name="x509_field_authority_key_id">Sleutel-ID van certificeringsinstantie</string>
+    <string name="x509_copied_field">%1$s: %2$s</string>
+    <string name="x509_status_expired">Verlopen</string>
+    <string name="x509_status_not_yet">Nog niet geldig</string>
+    <plurals name="x509_status_valid">
+        <item quantity="one">Geldig, verloopt over %1$d dag</item>
+        <item quantity="other">Geldig, verloopt over %1$d dagen</item>
+    </plurals>
+    <plurals name="x509_key_bits">
+        <item quantity="one">%1$s %2$d bit</item>
+        <item quantity="other">%1$s %2$d bits</item>
+    </plurals>
+    <string name="x509_san_binary">(binair)</string>
+    <string name="x509_not_ca">Geen CA</string>
+    <string name="x509_ca_unlimited">CA, geen limiet voor padlengte</string>
+    <string name="x509_ca_path_length">CA, padlengte %1$d</string>
+</resources>

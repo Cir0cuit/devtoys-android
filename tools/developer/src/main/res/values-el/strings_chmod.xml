@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chmod_title">Υπολογισμός chmod</string>
+    <string name="chmod_description">Μετατροπή δικαιωμάτων αρχείων σε τιμές chmod</string>
+    <string name="chmod_keywords">δικαιώματα, permissions, linux, οκταδικό, octal, umask, setuid, sticky, κάτοχος, ομάδα, δικαίωμα</string>
+    <string name="chmod_tab_permissions">Δικαιώματα</string>
+    <string name="chmod_input">Οκταδικό, συμβολικό ή έκφραση</string>
+    <string name="chmod_error_input">Εισαγάγετε οκταδική τιμή, π.χ. 755 ή 4755, συμβολική μορφή, π.χ. rwxr-xr-x ή -rw-r--r--, ή έκφραση, π.χ. u+x,go-w.</string>
+    <string name="chmod_applied_to">Εφαρμογή σε %1$s (%2$s)</string>
+    <string name="chmod_read">Ανάγνωση</string>
+    <string name="chmod_write">Εγγραφή</string>
+    <string name="chmod_execute">Εκτέλεση</string>
+    <string name="chmod_owner">Κάτοχος</string>
+    <string name="chmod_group">Ομάδα</string>
+    <string name="chmod_public">Άλλοι</string>
+    <string name="chmod_checkbox">%1$s, %2$s</string>
+    <string name="chmod_checkbox_read">ανάγνωση</string>
+    <string name="chmod_checkbox_write">εγγραφή</string>
+    <string name="chmod_checkbox_execute">εκτέλεση</string>
+    <string name="chmod_sticky">sticky</string>
+    <string name="chmod_result_octal">Οκταδικό</string>
+    <string name="chmod_result_symbolic">Συμβολικό</string>
+    <string name="chmod_result_file_type">Τύπος αρχείου</string>
+    <string name="chmod_result_command">Εντολή</string>
+    <string name="chmod_type_regular">Κανονικό αρχείο</string>
+    <string name="chmod_type_directory">Κατάλογος</string>
+    <string name="chmod_type_symlink">Συμβολικός σύνδεσμος</string>
+    <string name="chmod_type_character_device">Συσκευή χαρακτήρων</string>
+    <string name="chmod_type_block_device">Συσκευή μπλοκ</string>
+    <string name="chmod_type_pipe">Named pipe</string>
+    <string name="chmod_type_socket">Socket</string>
+    <string name="chmod_umask_error">Εισαγάγετε το umask με οκταδικά ψηφία, π.χ. 022 ή 077.</string>
+    <string name="chmod_umask_new_files">Νέα αρχεία</string>
+    <string name="chmod_umask_new_directories">Νέοι κατάλογοι</string>
+    <string name="chmod_umask_desired">Επιθυμητά δικαιώματα, π.χ. 644 ή rwxr-x---</string>
+    <string name="chmod_umask_desired_error">Εισαγάγετε τα επιθυμητά δικαιώματα σε οκταδική μορφή, π.χ. 644, ή σε συμβολική, π.χ. rw-r--r--.</string>
+    <string name="chmod_umask_for_files">umask για αρχεία</string>
+    <string name="chmod_umask_for_directories">umask για καταλόγους</string>
+    <string name="chmod_umask_no_execute">Κανένα: τα νέα αρχεία δεν παίρνουν ποτέ bit εκτέλεσης</string>
+</resources>

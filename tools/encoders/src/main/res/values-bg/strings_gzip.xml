@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gzip_description">Компресия и декомпресия: GZip, Zlib, Deflate</string>
+    <string name="gzip_keywords">gzip, zlib, deflate, inflate, compress, decompress, gz, компресиране, декомпресиране, архив</string>
+    <string name="gzip_mode_compress">Компресиране</string>
+    <string name="gzip_mode_decompress">Декомпресиране</string>
+    <string name="gzip_encoding_hex">Hex</string>
+    <string name="gzip_input_compress">Текст за компресиране</string>
+    <string name="gzip_input_decompress">Base64 или hex за декомпресиране</string>
+    <string name="gzip_close_file">Затваряне на файла</string>
+    <string name="gzip_summary">%1$s · %2$s → %3$s</string>
+    <string name="gzip_summary_ratio">%1$s · %2$s → %3$s (%4$d%%)</string>
+    <string name="gzip_output_decompressed">Декомпресирано</string>
+    <string name="gzip_output_hex">Компресирано (hex)</string>
+    <string name="gzip_output_base64">Компресирано (Base64)</string>
+    <string name="gzip_too_large_to_show">Твърде голямо, за да се покаже тук. Вместо това го запазете като файл.</string>
+    <string name="gzip_error_invalid">Това не са валидни %1$s данни или са непълни. Проверете дали всичко е копирано.</string>
+    <string name="gzip_error_output_too_large">Декомпресираните данни са по-големи от %1$s.</string>
+    <string name="gzip_error_file_too_large">Този файл е по-голям от %1$s.</string>
+    <string name="gzip_error_file_open">Файлът не може да се отвори.</string>
+</resources>

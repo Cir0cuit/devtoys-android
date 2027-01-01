@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lorem_title">Lorem Ipsum генератор</string>
+    <string name="lorem_description">Генериране на примерен текст</string>
+    <string name="lorem_keywords">lorem, ipsum, text, placeholder, dummy, текст запълнител, пълнеж, думи, абзаци</string>
+    <string name="lorem_unit">Единица</string>
+    <string name="lorem_unit_words">Думи</string>
+    <string name="lorem_unit_sentences">Изречения</string>
+    <string name="lorem_unit_paragraphs">Абзаци</string>
+    <string name="lorem_unit_characters">Знаци</string>
+    <string name="lorem_format_plain">Текст</string>
+    <string name="lorem_start_classic">Започване с „Lorem ipsum“</string>
+    <string name="lorem_regenerate">Ново генериране</string>
+    <string name="lorem_error_count">Въведете цяло число от 1 до %1$d.</string>
+    <string name="lorem_result">Текст · %1$s · %2$s</string>
+    <plurals name="lorem_words">
+        <item quantity="one">%1$,d дума</item>
+        <item quantity="other">%1$,d думи</item>
+    </plurals>
+    <plurals name="lorem_chars">
+        <item quantity="one">%1$,d знак</item>
+        <item quantity="other">%1$,d знака</item>
+    </plurals>
+</resources>

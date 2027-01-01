@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sql_formatter_title">SQL फ़ॉर्मैटर</string>
+    <string name="sql_formatter_description">SQL क्वेरी को फ़ॉर्मैट या मिनिफ़ाई करें</string>
+    <string name="sql_formatter_keywords">sql, format, minify, query, फ़ॉर्मैट, मिनिफ़ाई, क्वेरी</string>
+    <string name="sql_formatter_input">SQL इनपुट</string>
+    <string name="sql_formatter_case_upper">अपरकेस</string>
+    <string name="sql_formatter_case_lower">लोअरकेस</string>
+    <string name="sql_formatter_case_keep">जैसा है</string>
+    <string name="sql_formatter_output_minified">मिनिफ़ाई किया गया SQL</string>
+    <string name="sql_formatter_output_formatted">फ़ॉर्मैट किया गया SQL</string>
+    <string name="sql_formatter_error">इनपुट को फ़ॉर्मैट नहीं किया जा सका। %1$s</string>
+    <string name="sql_formatter_not_closed">कोई स्ट्रिंग, कोट किया गया नाम या कमेंट बंद नहीं किया गया है, इसलिए उसकी शुरुआत के बाद का सब कुछ वैसा ही रखा गया है।</string>
+</resources>

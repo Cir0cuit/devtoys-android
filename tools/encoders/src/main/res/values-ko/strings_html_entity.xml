@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="html_entity_title">HTML 엔티티 인코더</string>
+    <string name="html_entity_description">HTML 엔티티 인코딩, 기호 찾기 및 복사</string>
+    <string name="html_entity_keywords">html, entity, encode, decode, escape, unescape, symbol, special character, arrow, currency, copy, unicode, emoji, 특수문자, 특수 기호, 화살표, 통화 기호, 이모지, 유니코드, 이스케이프</string>
+    <string name="html_entity_mode_symbols">기호</string>
+    <string name="html_entity_search">이름 또는 기호로 검색</string>
+    <string name="html_entity_no_match">“%1$s”에 맞는 엔티티가 없습니다.</string>
+    <string name="html_entity_copy_symbol">기호</string>
+    <string name="html_entity_copy_code">코드</string>
+    <string name="html_entity_category_letter">HTML 엔티티: %1$s</string>
+    <plurals name="html_entity_count">
+        <item quantity="other">엔티티 %1$d개</item>
+    </plurals>
+    <string name="html_entity_emoji_smileys">이모지: 스마일리 및 감정</string>
+    <string name="html_entity_emoji_people">이모지: 사람 및 신체</string>
+    <string name="html_entity_emoji_animals">이모지: 동물 및 자연</string>
+    <string name="html_entity_emoji_food">이모지: 음식 및 음료</string>
+    <string name="html_entity_emoji_travel">이모지: 여행 및 장소</string>
+    <string name="html_entity_emoji_activities">이모지: 활동</string>
+    <string name="html_entity_emoji_objects">이모지: 사물</string>
+    <string name="html_entity_emoji_symbols">이모지: 기호</string>
+    <string name="html_entity_emoji_flags">이모지: 깃발</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="case_title">Skiftlägeskonverterare</string>
+    <string name="case_description">Konvertera text till versaler, gemener, title, camel, snake eller kebab case</string>
+    <string name="case_keywords">skiftläge, case, versaler, gemener, stora bokstäver, små bokstäver, camel, snake, kebab, title, slug, slugify, train, dot</string>
+    <string name="case_upper">Versaler</string>
+    <string name="case_lower">Gemener</string>
+    <string name="case_title_case">Title case</string>
+    <string name="case_sentence">Inledande versal</string>
+    <string name="case_slug">Slug</string>
+    <string name="case_ascii_fold">Till ASCII</string>
+    <string name="case_swap">Omvänt skiftläge</string>
+    <string name="case_alternating">Varannan versal</string>
+    <string name="case_detected">Identifierat: %1$s</string>
+    <string name="case_share_named">Dela ”%1$s”</string>
+    <string name="case_device_locale">Använd enhetens språkinställning för skiftlägen i löptext</string>
+    <string name="case_hint">Tryck på en rad för att kopiera den, tryck länge för att dela.</string>
+</resources>

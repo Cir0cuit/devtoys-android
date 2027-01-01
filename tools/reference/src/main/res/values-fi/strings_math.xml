@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="math_title">Lausekelaskin</string>
+    <string name="math_description">Laske lausekkeita: heksa, binääri ja bittioperaatiot</string>
+    <string name="math_keywords">matematiikka, laskin, laskutoimitus, ohjelmoija, heksa, hex, binääri, bittioperaatio, bitwise, evaluate</string>
+    <string name="math_expression">Lauseke</string>
+    <string name="math_help">Operaattorit: %1$s (potenssi), %2$s. Funktiot: %3$s.</string>
+    <string name="math_decimal">Desimaali</string>
+    <string name="math_hex">Heksa</string>
+    <string name="math_binary">Binääri</string>
+    <string name="math_octal">Oktaali</string>
+    <string name="math_hex_64">Heksa (64-bittinen)</string>
+    <string name="math_binary_64">Binääri (64-bittinen)</string>
+    <string name="math_octal_64">Oktaali (64-bittinen)</string>
+    <string name="math_error_too_long">Lauseke on liian pitkä. Raja on %1$d merkkiä.</string>
+    <string name="math_error_too_large">Lauseke on liian suuri laskettavaksi. Käytä pienempiä lukuja.</string>
+    <string name="math_error_no_certain_digit">Pyöristyksen vuoksi tuloksessa ei ole yhtään varmaa numeroa. Käytä pienempiä lukuja tai kokonaislukuja.</string>
+    <string name="math_error_number_range">Lausekkeessa on liian suuri tai liian pieni luku. Raja on %1$s.</string>
+    <string name="math_error_divisor_near_zero">Jakajaa ei voi erottaa nollasta pyöristyksen jälkeen. Vaihda se suurempaan arvoon.</string>
+    <string name="math_error_division_by_zero">Jako nollalla. Vaihda jakajaksi jokin muu arvo kuin nolla.</string>
+    <string name="math_error_ends_early">Lauseke loppuu kesken. Lisää puuttuva luku tai sulkeva kaarisulje.</string>
+    <string name="math_error_unexpected">Odottamaton merkki ”%1$s” kohdassa %2$d. Tarkista, puuttuuko operaattori tai kaarisulje.</string>
+    <string name="math_error_unclosed">Kaarisuljetta ”(” ei ole suljettu. Lisää puuttuva ”)”.</string>
+    <string name="math_error_unclosed_call">Funktiokutsua %1$s( ei ole suljettu. Lisää puuttuva ”)”.</string>
+    <string name="math_error_unknown_name">Tuntematon nimi ”%1$s”. Käytä vakiota pi tai e tai funktiota, esim. sqrt(2).</string>
+    <string name="math_error_unknown_function">Tuntematon funktio ”%1$s”. Kokeile jotakin näistä: sqrt, ln, log, log2, sin, abs, round, min tai max.</string>
+    <string name="math_error_invalid_radix">”%1$s” ei ole kelvollinen luku, kun kantaluku on %2$d.</string>
+    <string name="math_error_invalid_number">”%1$s” ei ole kelvollinen luku.</string>
+    <string name="math_error_undefined">%1$s(%2$s) ei ole määritelty. Tarkista argumentin sallittu alue.</string>
+    <string name="math_error_power">%1$s ^ %2$s ei ole määritelty tai on liian suuri.</string>
+    <plurals name="math_error_arguments">
+        <item quantity="one">Funktiolle %1$s annetaan %2$d argumentti, ei %3$d.</item>
+        <item quantity="other">Funktiolle %1$s annetaan %2$d argumenttia, ei %3$d.</item>
+    </plurals>
+    <string name="math_operation_shift">bittisiirto</string>
+    <string name="math_error_shift_amount">Yli 4096 bitin siirtoja ei tueta.</string>
+    <string name="math_error_operand_size">”%1$s” tukee enintään noin 4000-bittisiä lukuja. Käytä pienempiä operandeja.</string>
+    <string name="math_error_not_whole">”%1$s” vaatii kokonaislukuja, mutta sai arvon %2$s. Pyöristä se funktiolla round().</string>
+    <string name="math_error_needs_more_digits">”%1$s” vaatii enemmän numeroita kuin tässä on varmoja. Käytä pienempiä lukuja tai kokonaislukuja.</string>
+    <plurals name="math_error_uncertain_digits">
+        <item quantity="one">”%1$s” vaatii kaikki numerot, mutta luvussa %3$s on vain %2$d varma numero. Käytä pienempiä lukuja tai kokonaislukuja.</item>
+        <item quantity="other">”%1$s” vaatii kaikki numerot, mutta luvussa %3$s on vain %2$d varmaa numeroa. Käytä pienempiä lukuja tai kokonaislukuja.</item>
+    </plurals>
+</resources>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="image_base64_title">Imagem ↔ Base64</string>
+    <string name="image_base64_description">Converter imagens em Base64 e vice-versa</string>
+    <string name="image_base64_keywords">imagem, base64, codificar, decodificar, foto, data uri</string>
+    <string name="image_base64_mode_encode">Para Base64</string>
+    <string name="image_base64_mode_decode">Para imagem</string>
+    <string name="image_base64_pick_image">Escolher imagem</string>
+    <string name="image_base64_take_photo">Tirar foto</string>
+    <string name="image_base64_no_camera">Nenhum app de câmera disponível</string>
+    <string name="image_base64_add_prefix">Adicionar prefixo de data URI</string>
+    <string name="image_base64_selected_image">Imagem selecionada</string>
+    <string name="image_base64_save_txt">Salvar como .txt</string>
+    <string name="image_base64_copy_all">Copiar tudo</string>
+    <string name="image_base64_copy_all_unavailable">Copiar tudo, indisponível: longo demais para a área de transferência</string>
+    <string name="image_base64_clipboard_too_long">Longo demais para a área de transferência do Android. Salve como arquivo de texto.</string>
+    <string name="image_base64_shortened">Mostrando os primeiros %1$d de %2$,d caracteres.</string>
+    <string name="image_base64_warning_not_image">Não foi possível ler este arquivo como imagem, então a saída codifica os bytes brutos dele.</string>
+    <string name="image_base64_error_too_large">Esta imagem é grande demais para carregar. Tente uma menor.</string>
+    <string name="image_base64_error_open">Não foi possível carregar a imagem: o arquivo não pôde ser aberto. Tente outro arquivo.</string>
+    <string name="image_base64_error_load_reason">Não foi possível carregar a imagem: %1$s. Tente outro arquivo.</string>
+    <string name="image_base64_error_load">Não foi possível carregar a imagem. Tente outro arquivo.</string>
+    <string name="image_base64_load_txt">Carregar .txt</string>
+    <string name="image_base64_save_png">Salvar PNG</string>
+    <string name="image_base64_decode_input">Base64 ou data URI</string>
+    <string name="image_base64_preview">Prévia · %1$d × %2$d</string>
+    <string name="image_base64_decoded_image">Imagem decodificada</string>
+    <string name="image_base64_share_chooser">Compartilhar imagem</string>
+    <string name="image_base64_error_share">Não foi possível compartilhar a imagem</string>
+    <string name="image_base64_error_not_image">Este Base64 não é uma imagem que este dispositivo consiga ler. Verifique se está completo.</string>
+    <string name="image_base64_error_invalid">Não foi possível decodificar este Base64. Verifique se está completo.</string>
+    <string name="image_base64_error_too_large_device">Esta imagem é grande demais para este dispositivo. Tente uma menor.</string>
+    <string name="image_base64_error_clipboard_empty">A área de transferência não tem texto. Copie o Base64 primeiro.</string>
+    <string name="image_base64_error_clipboard">Não foi possível ler a área de transferência. Em vez disso, tente carregar um arquivo .txt.</string>
+    <string name="image_base64_error_text_file_reason">Não foi possível ler o arquivo de texto: %1$s</string>
+    <string name="image_base64_error_text_file">Não foi possível ler o arquivo de texto.</string>
+</resources>

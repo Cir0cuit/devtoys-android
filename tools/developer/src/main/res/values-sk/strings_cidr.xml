@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cidr_title">Kalkulačka CIDR</string>
+    <string name="cidr_description">Výpočet rozsahu adries podsiete</string>
+    <string name="cidr_keywords">cidr, ip, subnet, podsieť, sieť, maska, netmask, vlsm, rozdeliť, rozsah, agregácia, zlúčiť, wildcard</string>
+    <string name="cidr_mode_subnet">Podsieť</string>
+    <string name="cidr_mode_split">Rozdeliť</string>
+    <string name="cidr_mode_range">Rozsah</string>
+    <string name="cidr_mode_merge">Zlúčiť</string>
+    <string name="cidr_input">Adresa a prefix alebo sieťová maska</string>
+    <string name="cidr_network">Sieť</string>
+    <string name="cidr_netmask">Sieťová maska</string>
+    <string name="cidr_wildcard">Wildcard maska</string>
+    <string name="cidr_netmask_hex">Sieťová maska, hex</string>
+    <string name="cidr_netmask_binary">Sieťová maska, binárne</string>
+    <string name="cidr_broadcast">Broadcast</string>
+    <string name="cidr_no_broadcast_link">Žiadny (dvojbodový spoj)</string>
+    <string name="cidr_no_broadcast_host">Žiadny (jediný host)</string>
+    <string name="cidr_first_host">Prvý host</string>
+    <string name="cidr_last_host">Posledný host</string>
+    <string name="cidr_usable_hosts">Použiteľné adresy</string>
+    <string name="cidr_first_address">Prvá adresa</string>
+    <string name="cidr_last_address">Posledná adresa</string>
+    <string name="cidr_total_addresses">Celkový počet adries</string>
+    <string name="cidr_subnets_64">Podsiete /64</string>
+    <string name="cidr_reverse_zone">Reverzná zóna DNS</string>
+    <string name="cidr_all_addresses">Všetky adresy</string>
+    <string name="cidr_tests">Testované adresy, každá na novom riadku</string>
+    <string name="cidr_membership">Príslušnosť</string>
+    <string name="cidr_member_in">%1$s: v sieti %2$s</string>
+    <string name="cidr_member_none">%1$s: v žiadnom rozsahu</string>
+    <string name="cidr_member_invalid">%1$s: nie je IP adresa</string>
+    <string name="cidr_split_input">Sieť na rozdelenie</string>
+    <string name="cidr_split_by_prefix">Podľa prefixu</string>
+    <string name="cidr_split_by_hosts">Podľa počtu hostov</string>
+    <string name="cidr_split_prefix">Nová dĺžka prefixu</string>
+    <string name="cidr_split_hosts">Počty hostov v podsieťach, napr. 50, 20, 10</string>
+    <string name="cidr_subnets_label">Podsiete</string>
+    <plurals name="cidr_subnets">
+        <item quantity="one">%1$d podsieť</item>
+        <item quantity="few">%1$d podsiete</item>
+        <item quantity="many">%1$d podsiete</item>
+        <item quantity="other">%1$d podsietí</item>
+    </plurals>
+    <plurals name="cidr_subnets_shown">
+        <item quantity="one">Zobrazené: prvých %1$d z %2$d podsiete.</item>
+        <item quantity="few">Zobrazené: prvých %1$d z %2$d podsietí.</item>
+        <item quantity="many">Zobrazené: prvých %1$d z %2$d podsiete.</item>
+        <item quantity="other">Zobrazené: prvých %1$d z %2$d podsietí.</item>
+    </plurals>
+    <string name="cidr_subnet_usable">použiteľné: %1$d</string>
+    <string name="cidr_subnet_needs_usable">potrebné: %1$d, použiteľné: %2$d</string>
+    <string name="cidr_share_csv">Zdieľať ako CSV</string>
+    <string name="cidr_range_start">Začiatočná adresa</string>
+    <string name="cidr_range_end">Koncová adresa</string>
+    <string name="cidr_range_result">Bloky CIDR</string>
+    <string name="cidr_merge_input">Zoznam CIDR, každý na novom riadku</string>
+    <string name="cidr_merge_result">Zlúčené (vstup: %1$d, výstup: %2$d)</string>
+    <string name="cidr_error_empty">Zadajte adresu a prefix, napr. 192.168.1.0/24.</string>
+    <string name="cidr_error_address">„%1$s“ nie je adresa IPv4 ani IPv6. Použite zápis ako 192.168.1.0/24 alebo 2001:db8::/32.</string>
+    <string name="cidr_error_parts">Zadajte jednu adresu a jeden prefix, napr. 192.168.1.0/24.</string>
+    <string name="cidr_error_prefix">„%1$s“ nie je dĺžka prefixu ani súvislá sieťová maska, napr. 255.255.255.0.</string>
+    <string name="cidr_error_prefix_range">Dĺžka prefixu musí byť od 0 do %1$d.</string>
+    <string name="cidr_error_invalid">Toto nie je platný rozsah CIDR.</string>
+    <string name="cidr_error_line">Riadok %1$d: %2$s</string>
+    <string name="cidr_error_list">Zoznam sa nepodarilo prečítať.</string>
+    <string name="cidr_error_new_prefix">Zadajte novú dĺžku prefixu ako číslo, napr. 26.</string>
+    <string name="cidr_error_new_prefix_range">Nový prefix musí byť od %1$d do %2$d.</string>
+    <string name="cidr_error_no_counts">Zadajte počty hostov oddelené čiarkami, napr. 50, 20, 10.</string>
+    <string name="cidr_error_host_count">„%1$s“ nie je počet hostov. Zadajte celé čísla väčšie ako 0.</string>
+    <plurals name="cidr_error_too_many_counts">
+        <item quantity="one">Zadajte najviac %1$d počet hostov.</item>
+        <item quantity="few">Zadajte najviac %1$d počty hostov.</item>
+        <item quantity="many">Zadajte najviac %1$d počtu hostov.</item>
+        <item quantity="other">Zadajte najviac %1$d počtov hostov.</item>
+    </plurals>
+    <plurals name="cidr_error_hosts_do_not_fit">
+        <item quantity="one">%1$d host sa nezmestí do siete /%2$s. Použite kratší prefix.</item>
+        <item quantity="few">%1$d hosty sa nezmestia do siete /%2$s. Použite kratší prefix.</item>
+        <item quantity="many">%1$d hosta sa nezmestí do siete /%2$s. Použite kratší prefix.</item>
+        <item quantity="other">%1$d hostov sa nezmestí do siete /%2$s. Použite kratší prefix.</item>
+    </plurals>
+    <plurals name="cidr_error_no_room">
+        <item quantity="one">Nedostatok miesta: %1$d host sa nezmestí do zvyšku siete %2$s.</item>
+        <item quantity="few">Nedostatok miesta: %1$d hosty sa nezmestia do zvyšku siete %2$s.</item>
+        <item quantity="many">Nedostatok miesta: %1$d hosta sa nezmestí do zvyšku siete %2$s.</item>
+        <item quantity="other">Nedostatok miesta: %1$d hostov sa nezmestí do zvyšku siete %2$s.</item>
+    </plurals>
+    <string name="cidr_error_split">Túto sieť sa nepodarilo rozdeliť.</string>
+    <string name="cidr_error_start">Začiatok nie je adresa IPv4 ani IPv6.</string>
+    <string name="cidr_error_end">Koniec nie je adresa IPv4 ani IPv6.</string>
+    <string name="cidr_error_mixed_range">Začiatok a koniec musia byť rovnakého typu: obe adresy IPv4 alebo obe IPv6.</string>
+    <string name="cidr_error_reversed_range">Začiatočná adresa je až za koncovou. Vymeňte ich.</string>
+    <string name="cidr_error_convert">Tento rozsah sa nepodarilo previesť.</string>
+</resources>

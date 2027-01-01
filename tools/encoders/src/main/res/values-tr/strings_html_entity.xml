@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="html_entity_title">HTML entity kodlayıcı</string>
+    <string name="html_entity_description">HTML entity kodlayın, sembol bulup kopyalayın</string>
+    <string name="html_entity_keywords">html varlıkları, kodla, kodu çöz, encode, decode, escape, unescape, sembol, simge, özel karakter, ok, para birimi, kopyala, unicode, emoji</string>
+    <string name="html_entity_mode_symbols">Semboller</string>
+    <string name="html_entity_search">Ada veya sembole göre ara</string>
+    <string name="html_entity_no_match">“%1$s” ile eşleşen entity yok.</string>
+    <string name="html_entity_copy_symbol">Sembol</string>
+    <string name="html_entity_copy_code">Kod</string>
+    <string name="html_entity_category_letter">HTML entity\'leri: %1$s</string>
+    <plurals name="html_entity_count">
+        <item quantity="one">%1$d entity</item>
+        <item quantity="other">%1$d entity</item>
+    </plurals>
+    <string name="html_entity_emoji_smileys">Emoji: Yüz ifadeleri ve duygular</string>
+    <string name="html_entity_emoji_people">Emoji: İnsanlar ve vücut</string>
+    <string name="html_entity_emoji_animals">Emoji: Hayvanlar ve doğa</string>
+    <string name="html_entity_emoji_food">Emoji: Yiyecek ve içecek</string>
+    <string name="html_entity_emoji_travel">Emoji: Seyahat ve yerler</string>
+    <string name="html_entity_emoji_activities">Emoji: Etkinlikler</string>
+    <string name="html_entity_emoji_objects">Emoji: Nesneler</string>
+    <string name="html_entity_emoji_symbols">Emoji: Semboller</string>
+    <string name="html_entity_emoji_flags">Emoji: Bayraklar</string>
+</resources>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="line_tools_title">Rivityökalut</string>
+    <string name="line_tools_description">Lajittele, suodata, yhdistä ja korjaa rivejä, karsi tuplat</string>
+    <string name="line_tools_keywords">rivi, lajittele, kaksoiskappaleet, duplikaatit, laske, grep, suodata, yhdistä, pilko, crlf, uniq, sekoita</string>
+    <string name="line_tools_operation">Toiminto</string>
+    <string name="line_tools_op_sort">Lajittele A–Ö</string>
+    <string name="line_tools_op_sort_desc">Lajittele Ö–A</string>
+    <string name="line_tools_op_natural">Luonnollinen lajittelu</string>
+    <string name="line_tools_op_sort_ignore_case">Lajittele, ohita kirjainkoko</string>
+    <string name="line_tools_op_sort_length">Lajittele pituuden mukaan</string>
+    <string name="line_tools_op_reverse">Käännä järjestys</string>
+    <string name="line_tools_op_shuffle">Sekoita</string>
+    <string name="line_tools_op_dedupe">Poista kaksoiskappaleet</string>
+    <string name="line_tools_op_dedupe_ignore_case">Poista kaksoiskappaleet, ohita kirjainkoko</string>
+    <string name="line_tools_op_duplicates">Säilytä vain kaksoiskappaleet</string>
+    <string name="line_tools_op_count_each">Laske esiintymät</string>
+    <string name="line_tools_op_filter">Suodata rivit (grep)</string>
+    <string name="line_tools_op_join">Yhdistä rivit listaksi</string>
+    <string name="line_tools_op_split">Pilko riveiksi</string>
+    <string name="line_tools_op_remove_blank">Poista tyhjät rivit</string>
+    <string name="line_tools_op_trim">Poista rivien reunatyhjät</string>
+    <string name="line_tools_op_trim_end">Poista tyhjätila rivien lopusta</string>
+    <string name="line_tools_op_number">Numeroi rivit</string>
+    <string name="line_tools_op_unnumber">Poista rivinumerot</string>
+    <string name="line_tools_op_tabs_to_spaces">Sarkaimet välilyönneiksi</string>
+    <string name="line_tools_op_spaces_to_tabs">Rivin alun välilyönnit sarkaimiksi</string>
+    <string name="line_tools_op_to_lf">Rivinloput muotoon LF</string>
+    <string name="line_tools_op_to_crlf">Rivinloput muotoon CRLF</string>
+    <string name="line_tools_op_remove_bom">Poista BOM</string>
+    <string name="line_tools_pattern_regex">Säännöllinen lauseke</string>
+    <string name="line_tools_pattern_text">Etsittävä teksti</string>
+    <string name="line_tools_invert">Käänteinen</string>
+    <string name="line_tools_shuffle_again">Sekoita uudelleen</string>
+    <string name="line_tools_separator">Erotin</string>
+    <string name="line_tools_wrap">Sulkeet</string>
+    <string name="line_tools_wrap_none">Ei mitään</string>
+    <string name="line_tools_quote">Lainausmerkit</string>
+    <string name="line_tools_quote_none">Ei mitään</string>
+    <string name="line_tools_quote_single">\'a\' (sisällä \' kahdesti)</string>
+    <string name="line_tools_quote_double">\"a\" (sisällä \\\")</string>
+    <string name="line_tools_delimiter">Erotin</string>
+    <string name="line_tools_delimiter_hint">Tyhjä: pilkotaan tyhjätilan kohdalta</string>
+    <string name="line_tools_tab_width">Sarkaimen leveys</string>
+    <string name="line_tools_output_title">Tuloste, %1$s</string>
+    <string name="line_tools_output_title_ending">Tuloste, %1$s, %2$s</string>
+    <plurals name="line_tools_lines">
+        <item quantity="one">%1$d rivi</item>
+        <item quantity="other">%1$d riviä</item>
+    </plurals>
+    <plurals name="line_tools_lines_of">
+        <item quantity="one">%1$d / %2$d rivi</item>
+        <item quantity="other">%1$d / %2$d riviä</item>
+    </plurals>
+    <string name="line_tools_mixed_endings">Sekalaiset rivinloput</string>
+    <string name="line_tools_ending_and_bom">%1$s, BOM</string>
+    <string name="line_tools_error_regex">Virheellinen regex: %1$s. Lisää erikoismerkkien, kuten ( [ . *, eteen \\.</string>
+    <string name="line_tools_error_unclosed_class">merkkiluokan lopusta puuttuu ]</string>
+    <string name="line_tools_error_too_large">Tulos on liian suuri tämän laitteen muistille.</string>
+</resources>
