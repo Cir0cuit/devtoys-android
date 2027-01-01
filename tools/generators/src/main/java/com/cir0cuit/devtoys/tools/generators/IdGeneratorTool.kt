@@ -25,6 +25,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.cir0cuit.devtoys.core.ui.FitText
 import com.cir0cuit.devtoys.core.ui.OutputPanel
 import com.cir0cuit.devtoys.core.ui.SegmentedRow
 import com.cir0cuit.devtoys.core.ui.SelectField
@@ -110,8 +111,8 @@ class IdGeneratorTool : Tool {
         val secrets = rememberSecret()
         ToolScaffold(title = stringResource(descriptor.title), modifier = modifier) {
             TabRow(selectedTabIndex = tab) {
-                Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text(stringResource(R.string.generators_generate)) })
-                Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text(stringResource(R.string.idgen_tab_inspect)) })
+                Tab(selected = tab == 0, onClick = { tab = 0 }, text = { FitText(stringResource(R.string.generators_generate)) })
+                Tab(selected = tab == 1, onClick = { tab = 1 }, text = { FitText(stringResource(R.string.idgen_tab_inspect)) })
             }
             Spacer(Modifier.height(16.dp))
             panes.SaveableStateProvider(tab) {

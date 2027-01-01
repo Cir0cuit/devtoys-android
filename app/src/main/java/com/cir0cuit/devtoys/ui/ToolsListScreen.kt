@@ -44,6 +44,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.R
@@ -229,7 +230,7 @@ private fun RecentTile(tool: Tool, onClick: () -> Unit) {
     Column(
         modifier = Modifier
             // Grows with the font size, otherwise long words break in the middle.
-            .width(112.dp * LocalDensity.current.fontScale.coerceAtLeast(1f))
+            .width(128.dp * LocalDensity.current.fontScale.coerceAtLeast(1f))
             .background(MaterialTheme.colorScheme.surfaceContainer, MaterialTheme.shapes.medium)
             .clip(MaterialTheme.shapes.medium)
             .clickable(onClick = onClick)
@@ -243,7 +244,7 @@ private fun RecentTile(tool: Tool, onClick: () -> Unit) {
         )
         Text(
             stringResource(tool.descriptor.title),
-            style = MaterialTheme.typography.labelLarge,
+            style = MaterialTheme.typography.labelLarge.copy(hyphens = Hyphens.Auto),
             maxLines = 2,
             minLines = 2,
             overflow = TextOverflow.Ellipsis,

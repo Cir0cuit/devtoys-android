@@ -19,6 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -40,6 +41,7 @@ class ContrastCheckerTool : Tool {
         keywords = R.string.contrast_keywords
     )
 
+    @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class) // FlowRow
     @Composable override fun Content(modifier: Modifier) {
         var fg by rememberSaveable { mutableStateOf(0xFF6B7280.toInt()) }
         var bg by rememberSaveable { mutableStateOf(0xFFFFFFFF.toInt()) }
@@ -67,7 +69,11 @@ class ContrastCheckerTool : Tool {
             }
             ColorHeader(Color(bg), bgText, { bgText = it }, { bg = it }, label = stringResource(R.string.contrast_background))
             Spacer(Modifier.height(12.dp))
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            // Side by side, large fonts would cut off the AA or AAA at the end of a label.
+            FlowRow(
+                Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp),
+                maxItemsInEachRow = if (LocalDensity.current.fontScale > 1.3f) 1 else 3
+            ) {
                 OutlinedButton(onClick = { suggest(4.5, "4.5:1") }, enabled = ratio < 4.5, modifier = Modifier.weight(1f), contentPadding = PaddingValues(horizontal = 8.dp)) {
                     FitText(stringResource(R.string.contrast_fix_aa))
                 }

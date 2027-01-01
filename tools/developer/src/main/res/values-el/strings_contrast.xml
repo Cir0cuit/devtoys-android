@@ -6,8 +6,8 @@
     <string name="contrast_text_color">Χρώμα κειμένου</string>
     <string name="contrast_background">Φόντο</string>
     <string name="contrast_swap">Εναλλαγή χρωμάτων κειμένου και φόντου</string>
-    <string name="contrast_fix_aa">Διόρθωση AA</string>
-    <string name="contrast_fix_aaa">Διόρθωση AAA</string>
+    <string name="contrast_fix_aa">Για AA</string>
+    <string name="contrast_fix_aaa">Για AAA</string>
     <string name="contrast_soften">Μείωση</string>
     <string name="contrast_fix_impossible">Καμία απόχρωση αυτού του χρώματος κειμένου δεν φτάνει το %1$s εδώ. Επιλέξτε πιο ανοιχτό ή πιο σκούρο φόντο.</string>
     <string name="contrast_sample_large">Μεγάλο κείμενο, 24 px ή 19 px έντονο</string>

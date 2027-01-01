@@ -1,5 +1,7 @@
 package com.cir0cuit.devtoys.core.ui
 
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -18,6 +20,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -70,6 +73,8 @@ fun MonoTextField(
     }
     val clipboard = LocalClipboardManager.current
     val singleLine = maxLines == 1
+    val interactions = remember { MutableInteractionSource() }
+    val focused by interactions.collectIsFocusedAsState()
     // Pasted text can bring line breaks along even into a single-line field.
     val onInput: (String) -> Unit = if (singleLine) { { onValueChange(it.trimEnd('\r', '\n').replace(LineBreaks, " ")) } } else onValueChange
     val hasButton = value.isNotEmpty() || pasteButton
@@ -79,7 +84,9 @@ fun MonoTextField(
         OutlinedTextField(
             value = value,
             onValueChange = onInput,
-            label = { Text(label) },
+            // Above the text there is room for one line; a second one would cover what is above the field.
+            label = { Text(label, maxLines = if (value.isEmpty() && !focused) 2 else 1, overflow = TextOverflow.Ellipsis) },
+            interactionSource = interactions,
             modifier = Modifier.fillMaxWidth(),
             singleLine = singleLine,
             minLines = if (singleLine) 1 else minLines,
