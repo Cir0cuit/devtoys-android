@@ -42,6 +42,11 @@ class MainActivity : ComponentActivity() {
     // Content that is not handed to a tool or dismissed yet; after recreation it is read from the intent again.
     private var shared by mutableStateOf<SharedContent?>(null)
 
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(newBase)
+        AppLanguage.override(newBase)?.let(::applyOverrideConfiguration)
+    }
+
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
         if (hasFocus && settingsRepository.hideStatusBar.value) {
@@ -73,6 +78,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         val splashScreen = installSplashScreen()
         super.onCreate(savedInstanceState)
+        AppLanguage.handOver(this)
         if (savedInstanceState?.getBoolean(SHARE_DONE_KEY) != true) shared = sharedContent(intent)
         if (savedInstanceState == null) lifecycleScope.launch(Dispatchers.IO) { deleteLeftovers(applicationContext) }
         liveScreens++

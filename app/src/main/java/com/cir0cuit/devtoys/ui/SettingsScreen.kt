@@ -16,13 +16,18 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
@@ -36,7 +41,9 @@ import androidx.compose.material.icons.outlined.BugReport
 import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Gavel
+import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -47,6 +54,7 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -72,6 +80,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.cir0cuit.devtoys.AppLanguage
 import com.cir0cuit.devtoys.R
 import com.cir0cuit.devtoys.core.designsystem.AccentPresets
 import com.cir0cuit.devtoys.core.ui.FitText
@@ -79,9 +88,11 @@ import com.cir0cuit.devtoys.core.ui.R as UiR
 import com.cir0cuit.devtoys.core.ui.ScreenInsets
 import com.cir0cuit.devtoys.core.ui.SegmentedRow
 import com.cir0cuit.devtoys.core.ui.englishStrings
+import com.cir0cuit.devtoys.core.ui.findActivity
 import com.cir0cuit.devtoys.core.ui.strings
 import com.cir0cuit.devtoys.data.SettingsRepository
 import com.mikepenz.aboutlibraries.ui.compose.m3.LibrariesContainer
+import java.text.Collator
 import kotlinx.coroutines.launch
 
 private fun openUrl(context: Context, url: String) {
@@ -146,6 +157,9 @@ fun SettingsScreen(
     Column(modifier = modifier.fillMaxSize().verticalScroll(scrollState)) {
         ScreenTitle(stringResource(R.string.tab_settings))
 
+        SectionHeader(stringResource(R.string.settings_language))
+        LanguageRow()
+
         SectionHeader(stringResource(R.string.settings_appearance))
         SettingLabel(stringResource(R.string.settings_theme))
         ThemeSelector(themeMode) { scope.launch { settingsRepository.setThemeMode(it) } }
@@ -187,6 +201,44 @@ fun SettingsScreen(
             )
         }
     }
+}
+
+/** The app's language; a tap opens the list of translations. */
+@Composable
+private fun LanguageRow() {
+    val context = LocalContext.current
+    // State, because Android does not create the activity again when the new choice is the language already shown.
+    var chosen by remember(context) { mutableStateOf(AppLanguage.chosen(context)) }
+    var picking by rememberSaveable { mutableStateOf(false) }
+    val systemLabel = stringResource(R.string.settings_language_system)
+    LinkRow(Icons.Outlined.Language, chosen?.let { AppLanguage.nameOf(it) } ?: systemLabel) { picking = true }
+    if (!picking) return
+
+    val options = remember(context) { AppLanguage.available(context).map { it to AppLanguage.nameOf(it) }.sortedWith(compareBy(Collator.getInstance()) { it.second }) }
+    AlertDialog(
+        onDismissRequest = { picking = false },
+        title = { Text(stringResource(R.string.settings_language)) },
+        text = {
+            LazyColumn(state = rememberLazyListState(maxOf(0, options.indexOfFirst { it.first == chosen }))) {
+                items(listOf(null to systemLabel) + options) { (tag, name) ->
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .selectable(selected = tag == chosen, role = Role.RadioButton) {
+                                picking = false
+                                if (tag != chosen) context.findActivity()?.let { chosen = tag; AppLanguage.choose(it, tag) }
+                            }
+                    ) {
+                        RadioButton(selected = tag == chosen, onClick = null)
+                        Text(name, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(start = 16.dp))
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = { picking = false }) { Text(stringResource(UiR.string.common_cancel)) } }
+    )
 }
 
 @Composable

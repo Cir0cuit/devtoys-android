@@ -10,5 +10,6 @@
     </cloud-backup>
     <device-transfer>
         <include domain="file" path="." />
+        <include domain="sharedpref" path="language.xml" />
     </device-transfer>
 </data-extraction-rules>
