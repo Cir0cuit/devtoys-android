@@ -39,6 +39,7 @@ DevToys for Android is an independent Android adaptation of [DevToys](https://gi
 - **57 tools** in eight categories, with ranked search, favorites and recently used tools.
 - **Share and open files:** send text, images or files to DevToys from other apps, or open `.json`, `.xml`, `.yaml`, `.csv`, `.sql`, `.md`, `.pem`, `.gz` and other files from a file manager. DevToys opens the tool that handles them.
 - **Results as you type:** most tools update live, keep your input per tool and restore it after rotation or a restart. Passwords, keys and tokens are never saved.
+- **32 languages:** the app follows the system language, or you choose one in Settings. See [Translations](#translations).
 - **Themes:** system, light or dark mode, AMOLED black, eleven accent colors including dynamic color, and a high-contrast mode.
 - **Open source:** Apache-2.0, built with Kotlin and Jetpack Compose.
 
@@ -59,7 +60,7 @@ Every result can be copied. Tools that produce files can save them through the s
 ### Converters
 
 - **Timestamp Converter:** converts many timestamps at once. Detects Unix seconds, milliseconds, microseconds and nanoseconds, .NET ticks, ISO 8601 and RFC 1123, or reads a forced epoch: Windows FILETIME/LDAP, WebKit, Cocoa, HFS+, GPS, Excel 1900/1904 and FAT/DOS. Shows local time, UTC, ISO 8601, RFC 1123, relative time and ISO week in any time zone. Calculate mode gives the difference between two dates (calendar, totals and business days) and adds ISO 8601 durations.
-- **Cron Parser & Builder:** reads and builds Unix, Spring, Quartz, cron4j and AWS EventBridge expressions. Describes them in plain English, lists up to 100 next and previous runs in any time zone, and points at the field that is out of range. Copies the schedule as a crontab line, Kubernetes CronJob, GitHub Actions schedule, Spring `@Scheduled` or systemd timer.
+- **Cron Parser & Builder:** reads and builds Unix, Spring, Quartz, cron4j and AWS EventBridge expressions. Describes them in plain language, lists up to 100 next and previous runs in any time zone, and points at the field that is out of range. Copies the schedule as a crontab line, Kubernetes CronJob, GitHub Actions schedule, Spring `@Scheduled` or systemd timer.
 - **Number Base Converter:** converts between decimal, hex, binary, octal and any base from 2 to 36, with 8/16/32/64-bit two's complement, signed and unsigned views, digit grouping and big- and little-endian bytes.
 - **Unit Converter:** data size (SI and IEC), data rate, time (including ISO 8601 durations), temperature, length, mass, speed, volume, area, pressure and energy. Shows the value in every unit at once.
 - **Math Evaluator:** evaluates expressions with 128-bit precision. Supports hex, binary and octal literals, bitwise operators, powers, `pi`, `e` and common functions (square root, logarithms, trigonometry, rounding, min and max). Whole results are also shown in hex, binary and octal.
@@ -141,11 +142,11 @@ The text encoders share a few behaviours. They encode and decode live and can se
 
 ## Using the app
 
-- **Search:** every word you type must match. Tools whose name starts with the query rank first, then matches in the name, then matches in the description.
+- **Search:** every word you type must match. Tools are found by their name in the app's language and in English, with or without accents. Tools whose name starts with the query rank first, then matches in the name, then matches in the description.
 - **Favorites and recents:** star a tool from its top bar or long-press it in the list. The last six tools you opened appear at the top of the list.
 - **Sharing into DevToys:** text, images and files shared from other apps open in the tool that handles them. If several tools can, DevToys asks which one to use.
 - **Opening files:** DevToys appears in "Open with" for JSON, XML, YAML, SQL, CSV, Markdown, plain text, PEM and DER certificates and GZip files.
-- **Settings:** theme, accent color, AMOLED black, high contrast and a hidden status bar. Settings also show the app's license, privacy policy and open source licenses.
+- **Settings:** language, theme, accent color, AMOLED black, high contrast and a hidden status bar. Settings also show the app's license, privacy policy and open source licenses.
 
 ## Install
 
@@ -206,6 +207,7 @@ Without a keystore, `assembleRelease` produces an unsigned APK. Release builds a
 ## Project structure
 
 - `app/`: `MainActivity`, the main screen and tool host, settings, favorites, share and open-file handling, privacy policy text.
+- `core/testing/`: helpers for unit tests that check texts from the resource files.
 - `core/designsystem/`: theme, colors and the bundled IBM Plex fonts.
 - `core/ui/`: shared composables such as `ToolScaffold`, `MonoTextField`, `SelectField` and `OutputPanel`, plus the state, clipboard and file helpers all tools use.
 - `tools/base/`: the `Tool` interface, `ToolDescriptor`, `ToolCategory` and the tool registry.
@@ -213,16 +215,27 @@ Without a keystore, `assembleRelease` produces an unsigned APK. Release builds a
 
 ### Adding a tool
 
-1. Create a class implementing `Tool` in the matching `tools/<group>` module and give it a `ToolDescriptor` with an id, title, description, icon, category and search keywords.
+1. Create a class implementing `Tool` in the matching `tools/<group>` module and give it a `ToolDescriptor` with an id, icon, category and the string resources of its title, description and search keywords. All text the user reads goes into `src/main/res/values/strings_<tool>.xml`; the translations can follow later.
 2. If the tool can take content from other apps, set `accepts` (`ShareKind.TEXT`, `IMAGE`, `FILE`) and, for files it should open, `fileTypes` (extensions without the dot).
 3. Register it in the `DefaultToolRegistry` list in `app/src/main/java/com/cir0cuit/devtoys/di/AppModule.kt`.
 4. Keep pure logic in top-level `internal` functions and cover it with a JVM unit test.
+
+## Translations
+
+English, Bulgarian, Catalan, Chinese (Simplified and Traditional), Croatian, Czech, Danish, Dutch, Finnish, French, German, Greek, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Norwegian Bokmål, Polish, Portuguese (Portugal and Brazil), Romanian, Russian, Serbian, Slovak, Spanish, Swedish, Turkish, Ukrainian and Vietnamese.
+
+The translations were made with AI. If you speak one of these languages, corrections are welcome as a pull request or an [issue](https://github.com/Cir0cuit/devtoys-android/issues).
+
+- The English texts are in `src/main/res/values/strings*.xml` of each module, and a translation is in the file with the same name under `values-<language>`, for example `tools/developer/src/main/res/values-pl/strings_cron.xml`.
+- Keep placeholders such as `%1$s` and escape apostrophes as `\'`. `./gradlew :app:testDebugUnitTest` checks placeholders, plural forms and escapes in every language.
+- A text without a translation is shown in English.
+- To add a language, list it in `app/src/main/res/xml/locales_config.xml`, in `resourceConfigurations` in `app/build.gradle.kts` and in `TranslationsTest`.
 
 ## Privacy
 
 DevToys follows a zero-data policy. It does not collect, log or transmit personal data, usage analytics, telemetry or crash reports, and it has no ads. All processing happens on your device. Content you share or open is passed only to the tool that handles it and is never stored elsewhere or transmitted. The app does not request the INTERNET permission or any runtime permission. The camera, photo picker and file access go through the system's own screens.
 
-The full policy is shown in the app under Settings and is kept in [`app/src/main/java/com/cir0cuit/devtoys/ui/LegalTexts.kt`](app/src/main/java/com/cir0cuit/devtoys/ui/LegalTexts.kt).
+The full policy is shown in the app under Settings and is kept in [`app/src/main/res/values/strings_privacy.xml`](app/src/main/res/values/strings_privacy.xml).
 
 ## Contributing
 
