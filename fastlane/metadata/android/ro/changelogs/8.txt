@@ -1,0 +1,7 @@
+- DevToys vorbește încă 31 de limbi, inclusiv în instrumentele de referință. Urmează limba sistemului sau cea aleasă în Setări
+- Căutarea găsește instrumentele după nume, în limba ta și în engleză, cu sau fără diacritice
+- Descrierile cron includ acum intervale de ore, secunde și zile speciale
+- Etichetele și butoanele se încadrează mai bine la fonturi mari
+- Note corectate despre Vim, Docker și corecția erorilor QR
+
+Traduceri realizate cu AI. Corecturile sunt binevenite pe GitHub.

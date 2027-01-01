@@ -1,0 +1,7 @@
+- DevToys spricht 31 weitere Sprachen, auch in den Referenz-Tools. Die App folgt der Systemsprache oder der Wahl in den Einstellungen
+- Die Suche findet Tools unter deutschem und englischem Namen, mit oder ohne Akzente
+- Cron-Beschreibungen nennen jetzt Stundenbereiche, Sekunden und besondere Tage
+- Texte und Buttons passen besser bei großer Schrift
+- Hinweise zu QR-Fehlerkorrektur, Vim und Docker korrigiert
+
+Die Übersetzungen stammen von einer KI. Korrekturen gern auf GitHub.

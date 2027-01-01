@@ -1,0 +1,7 @@
+- DevToys parla altre 31 lingue, anche negli strumenti di riferimento. Segue la lingua del sistema o quella scelta in Impostazioni
+- La ricerca trova gli strumenti per nome nella tua lingua e in inglese, con o senza accenti
+- Le descrizioni cron ora indicano intervalli di ore, secondi e giorni speciali
+- Etichette e pulsanti si adattano meglio ai caratteri grandi
+- Corrette le note su Vim, Docker e correzione degli errori QR
+
+Traduzioni fatte con l'IA. Correzioni benvenute su GitHub.

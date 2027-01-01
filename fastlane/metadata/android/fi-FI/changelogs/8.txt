@@ -1,0 +1,7 @@
+- DevToys toimii 31 uudella kielellä, myös viitetyökalut. Se käyttää järjestelmän kieltä tai Asetuksissa valittua kieltä
+- Haku löytää työkalut suomen- ja englanninkielisellä nimellä, tarkkeilla tai ilman
+- Cron-kuvaukset kertovat nyt tuntivälit, sekunnit ja erikoispäivät
+- Tekstit ja painikkeet mahtuvat paremmin suurella tekstikoolla
+- Korjattu QR-virheenkorjauksen, Vimin ja Dockerin selitteitä
+
+Käännökset on tehty tekoälyllä. Korjaukset ovat tervetulleita GitHubissa.

@@ -1,0 +1,7 @@
+- DevToys ovláda ďalších 31 jazykov, aj v referenčných nástrojoch. Riadi sa jazykom systému alebo si jazyk vyberiete v Nastaveniach
+- Hľadanie nájde nástroje podľa názvu vo vašom jazyku aj v angličtine, s diakritikou aj bez nej
+- Opisy cronu teraz uvádzajú rozsahy hodín, sekundy a špeciálne dni
+- Popisky a tlačidlá sa lepšie zmestia pri veľkom písme
+- Opravené poznámky k Vimu, Dockeru a korekcii chýb QR
+
+Preklady vytvorila AI. Opravy sú vítané na GitHube.

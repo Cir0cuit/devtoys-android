@@ -1,0 +1,7 @@
+- DevToys hadir dalam 31 bahasa tambahan, termasuk alat referensinya. Aplikasi mengikuti bahasa sistem, atau pilih bahasa di Setelan
+- Pencarian menemukan alat dari namanya dalam bahasa Anda dan bahasa Inggris, dengan atau tanpa aksen
+- Deskripsi cron kini menyebutkan rentang jam, detik, dan hari khusus
+- Label dan tombol lebih pas pada ukuran font besar
+- Catatan tentang koreksi kesalahan QR, Vim, dan Docker diperbaiki
+
+Terjemahan dibuat dengan AI. Koreksi dipersilakan di GitHub.

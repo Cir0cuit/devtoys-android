@@ -1,0 +1,7 @@
+- DevToys có thêm 31 ngôn ngữ, kể cả trong các công cụ tra cứu. Ứng dụng theo ngôn ngữ hệ thống, hoặc bạn chọn trong Cài đặt
+- Tìm công cụ theo tên bằng ngôn ngữ của bạn và tiếng Anh, có dấu hay không dấu đều được
+- Mô tả cron nay nêu cả khoảng giờ, giây và ngày đặc biệt
+- Nhãn và nút hiển thị tốt hơn ở cỡ chữ lớn
+- Sửa các ghi chú về mức sửa lỗi của mã QR, Vim và Docker
+
+Bản dịch được tạo bằng AI. Mọi góp ý sửa lỗi đều được hoan nghênh trên GitHub.

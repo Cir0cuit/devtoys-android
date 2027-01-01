@@ -1,0 +1,7 @@
+- DevToys govori još 31 jezik, i u referentnim alatima. Prati jezik sustava ili ga birate u Postavkama
+- Pretraživanje pronalazi alate po nazivu na vašem jeziku i na engleskom, s dijakritičkim znakovima ili bez njih
+- Opisi cron izraza sada navode raspone sati, sekunde i posebne dane
+- Oznake i gumbi bolje stanu uz velik font
+- Ispravljene napomene o ispravljanju pogrešaka QR koda, Vimu i Dockeru
+
+Prijevodi su izrađeni pomoću AI-ja. Ispravci su dobrodošli na GitHubu.

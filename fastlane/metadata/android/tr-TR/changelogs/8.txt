@@ -1,0 +1,7 @@
+- DevToys, başvuru araçlarıyla birlikte 31 yeni dilde. Sistem dilinizi kullanır, isterseniz dili Ayarlar'dan seçebilirsiniz
+- Arama, araçları Türkçe ve İngilizce adlarıyla bulur; aksan işaretleri yazılmasa da olur
+- Cron açıklamaları artık saat aralıklarını, saniyeleri ve özel günleri belirtiyor
+- Etiketler ve düğmeler büyük yazı boyutlarında daha iyi sığıyor
+- QR hata düzeltme, Vim ve Docker notları düzeltildi
+
+Çeviriler yapay zekâ ile yapıldı. Düzeltmelerinizi GitHub'da bekliyoruz.

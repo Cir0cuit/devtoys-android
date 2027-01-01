@@ -1,0 +1,7 @@
+- DevToys snakker 31 språk til, også i oppslagsverktøyene. Appen følger systemspråket, eller du velger språk i Innstillinger
+- Søket finner verktøy ut fra norsk og engelsk navn, med eller uten aksenter
+- Cron-beskrivelser nevner nå timeintervaller, sekunder og spesielle dager
+- Etiketter og knapper får bedre plass ved store skriftstørrelser
+- Rettet forklaringer om QR-feilkorrigering, Vim og Docker
+
+Oversettelsene er laget med KI. Rettelser er velkomne på GitHub.

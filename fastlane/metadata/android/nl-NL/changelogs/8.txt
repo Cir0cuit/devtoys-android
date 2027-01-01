@@ -1,0 +1,7 @@
+- DevToys spreekt 31 extra talen, ook in de naslagtools. De app volgt je systeemtaal, of je kiest een taal bij Instellingen
+- Zoeken vindt tools op hun naam in je eigen taal en in het Engels, met of zonder accenten
+- Cron-beschrijvingen vermelden nu uurbereiken, seconden en speciale dagen
+- Labels en knoppen passen beter in beeld bij grote letters
+- Uitleg over QR-foutcorrectie, Vim en Docker gecorrigeerd
+
+De vertalingen zijn met AI gemaakt. Correcties zijn welkom op GitHub.

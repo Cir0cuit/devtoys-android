@@ -1,0 +1,7 @@
+- DevToys speaks 31 more languages, including the reference tools. It follows your system language, or you choose one in Settings
+- Search finds tools by their name in your language and in English, with or without accents
+- Cron descriptions now mention hour ranges, seconds and special days
+- Labels and buttons fit better at large font sizes
+- Corrected notes on QR error correction, Vim and Docker
+
+The translations were made with AI. Corrections are welcome on GitHub.

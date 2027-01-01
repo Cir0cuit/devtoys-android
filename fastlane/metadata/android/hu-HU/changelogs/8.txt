@@ -1,0 +1,7 @@
+- A DevToys 31 új nyelven beszél, a referenciaeszközökben is. A rendszer nyelvét követi, vagy a Beállításokban választhat nyelvet
+- A keresés magyar és angol néven is megtalálja az eszközöket, ékezettel vagy anélkül
+- A cron-leírások már jelzik az óratartományokat, a másodperceket és a különleges napokat
+- A feliratok és gombok jobban elférnek nagy betűméretnél
+- Javított magyarázatok: QR-hibajavítás, Vim, Docker
+
+A fordítások MI-vel készültek. A javításokat a GitHubon várjuk.

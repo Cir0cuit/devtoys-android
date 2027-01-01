@@ -1,0 +1,7 @@
+- DevToys ma 31 nowych języków, także w narzędziach referencyjnych. Używa języka systemu lub wybranego w Ustawieniach
+- Wyszukiwarka znajduje narzędzia po nazwie w Twoim języku i po angielsku, ze znakami diakrytycznymi lub bez
+- Opisy wyrażeń cron podają teraz zakresy godzin, sekundy i dni specjalne
+- Etykiety i przyciski lepiej mieszczą się przy dużej czcionce
+- Poprawiono objaśnienia o Vimie, Dockerze i korekcji błędów QR
+
+Tłumaczenia wykonała AI. Poprawki mile widziane na GitHubie.
