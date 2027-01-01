@@ -1,0 +1,23 @@
+<p>DevToys menghadirkan 57 alat developer di ponsel Anda, dan data Anda tetap di sana. Dekode JWT, periksa subnet, format JSON, atau buat UUID tanpa menempelkan apa pun ke situs web. Semuanya berjalan di perangkat, dan aplikasi ini tidak memiliki akses jaringan.</p>
+
+<p><b>Konverter:</b> timestamp dan hitungan tanggal, parser dan penyusun cron, basis bilangan, satuan, evaluator matematika dengan hex dan operator bitwise, JSON ke model bertipe, YAML ↔ JSON, XML ↔ JSON, penampil CSV.</p>
+
+<p><b>Enkoder dan dekoder:</b> Base64, Base32/58/85/36, URL, entitas HTML, hex, GZip/Zlib/Deflate, ROT13 dan cipher klasik, dekode/verifikasi/tanda tangan JWT, header Basic auth.</p>
+
+<p><b>Pemformat:</b> JSON, XML dengan XPath, SQL.</p>
+
+<p><b>Generator:</b> UUID v1–v7, ULID, NanoID, Snowflake dan KSUID, kata sandi dan frasa sandi, kode QR dan 12 format barcode dengan pemindai untuk foto, Lorem Ipsum.</p>
+
+<p><b>Kriptografi:</b> hash dan checksum untuk teks dan file, HMAC, TOTP/HOTP, enkripsi teks AES, pasangan kunci RSA dan EC sebagai PEM, SSH, atau JWK, dekoder sertifikat X.509.</p>
+
+<p><b>Teks:</b> konverter huruf besar/kecil, alat baris, diff teks dan JSON, pembanding daftar, penguji regex, cari dan ganti, escape string, statistik teks, inspektor Unicode, editor Markdown dengan ekspor PDF, pembanding SemVer.</p>
+
+<p><b>Jaringan dan sistem:</b> kalkulator CIDR, konverter IPv4/IPv6, pencarian vendor MAC, kalkulator chmod, port umum, kode status dan header HTTP, tipe MIME, cheatsheet, informasi perangkat.</p>
+
+<p><b>Grafis:</b> konverter warna, generator palet, pemeriksa kontras WCAG, gambar ↔ Base64.</p>
+
+<p>Bagikan teks, gambar, atau file ke DevToys dari aplikasi lain, atau buka .json, .xml, .yaml, .csv, .sql, .md, .pem, .gz, dan file lainnya dari pengelola file. Pencarian, favorit, alat yang baru digunakan, tema terang, gelap, dan AMOLED, warna aksen dengan warna dinamis, serta mode kontras tinggi.</p>
+
+<p>Tanpa iklan, tanpa langganan, tanpa analitik, tanpa telemetri, tanpa laporan crash. DevToys tidak meminta izin INTERNET.</p>
+
+<p>DevToys untuk Android adalah adaptasi Android independen dari <a href="https://github.com/DevToys-app/DevToys">DevToys</a>, kotak peralatan developer berlisensi MIT untuk Windows, macOS, dan Linux. Aplikasi ini tidak berafiliasi dengan atau didukung oleh proyek DevToys dan tidak berbagi kode apa pun dengannya.</p>

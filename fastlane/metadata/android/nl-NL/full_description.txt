@@ -1,0 +1,23 @@
+<p>DevToys zet 57 developertools op je telefoon en houdt je gegevens daar. Decodeer een JWT, controleer een subnet, maak JSON op of genereer een UUID zonder iets op een website te plakken. Alles wordt op het apparaat uitgevoerd en de app heeft geen netwerktoegang.</p>
+
+<p><b>Converters:</b> tijdstempels en rekenen met datums, cron-parser en -builder, talstelsels, eenheden, een expressiecalculator met hex en bitwise operators, JSON naar getypeerde modellen, YAML ↔ JSON, XML ↔ JSON, CSV-viewer.</p>
+
+<p><b>Encoders en decoders:</b> Base64, Base32/58/85/36, URL, HTML-entiteiten, hex, GZip/Zlib/Deflate, ROT13 en klassieke versleuteling, JWT decoderen/verifiëren/ondertekenen, Basic auth-headers.</p>
+
+<p><b>Formatters:</b> JSON, XML met XPath, SQL.</p>
+
+<p><b>Generatoren:</b> UUID v1–v7, ULID, NanoID, Snowflake en KSUID, wachtwoorden en wachtzinnen, QR-codes en 12 barcodeformaten met een scanner voor foto's, Lorem ipsum.</p>
+
+<p><b>Cryptografie:</b> hashes en checksums voor tekst en bestanden, HMAC, TOTP/HOTP, tekstversleuteling met AES, RSA- en EC-sleutelparen als PEM, SSH of JWK, X.509-certificaatdecoder.</p>
+
+<p><b>Tekst:</b> hoofdletterconverter, regeltools, tekst- en JSON-diff, lijsten vergelijken, regex-tester, zoeken en vervangen, strings escapen, tekststatistieken, Unicode-inspector, Markdown-editor met PDF-export, semver vergelijken.</p>
+
+<p><b>Netwerk en systeem:</b> CIDR-calculator, IPv4/IPv6-converter, fabrikant van een MAC-adres opzoeken, chmod-calculator, bekende poorten, HTTP-statuscodes en -headers, MIME-types, cheatsheets, apparaatinformatie.</p>
+
+<p><b>Grafisch:</b> kleurconverter, paletgenerator, WCAG-contrastchecker, afbeelding ↔ Base64.</p>
+
+<p>Deel tekst, afbeeldingen of bestanden vanuit andere apps met DevToys, of open .json, .xml, .yaml, .csv, .sql, .md, .pem, .gz en andere bestanden vanuit een bestandsbeheerder. Zoeken, favorieten, recent gebruikte tools, een licht, donker en AMOLED-thema, accentkleuren met dynamische kleur en een modus met hoog contrast.</p>
+
+<p>Geen advertenties, geen abonnementen, geen analytics, geen telemetrie, geen crashrapportage. DevToys vraagt het recht INTERNET niet aan.</p>
+
+<p>DevToys for Android is een onafhankelijke Android-bewerking van <a href="https://github.com/DevToys-app/DevToys">DevToys</a>, de developertoolbox met MIT-licentie voor Windows, macOS en Linux. De app is niet verbonden aan of goedgekeurd door het DevToys-project en deelt er geen code mee.</p>

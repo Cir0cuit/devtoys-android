@@ -1,0 +1,23 @@
+<p>DevToys samler 57 udviklerværktøjer på din telefon, og dine data bliver der. Afkod et JWT, kontrollér et subnet, formatér JSON, eller generér et UUID uden at indsætte noget på et websted. Alt kører på enheden, og appen har ingen netværksadgang.</p>
+
+<p><b>Konvertering:</b> tidsstempler og datoberegning, cron-parser og -bygger, talsystemer, enheder, en udtryksberegner med hex og bitoperatorer, JSON til typede modeller, YAML ↔ JSON, XML ↔ JSON, CSV-visning.</p>
+
+<p><b>Indkodning og afkodning:</b> Base64, Base32/58/85/36, URL, HTML-entiteter, hex, GZip/Zlib/Deflate, ROT13 og klassiske chifre, afkodning, verificering og signering af JWT, Basic auth-headere.</p>
+
+<p><b>Formatering:</b> JSON, XML med XPath, SQL.</p>
+
+<p><b>Generatorer:</b> UUID v1–v7, ULID, NanoID, Snowflake og KSUID, adgangskoder og adgangssætninger, QR-koder og 12 stregkodeformater med en scanner til billeder, Lorem Ipsum.</p>
+
+<p><b>Kryptografi:</b> hashes og kontrolsummer for tekst og filer, HMAC, TOTP/HOTP, tekstkryptering med AES, RSA- og EC-nøglepar som PEM, SSH eller JWK, X.509-certifikatafkoder.</p>
+
+<p><b>Tekst:</b> store og små bogstaver, linjeværktøjer, tekst- og JSON-diff, listesammenligning, regex-tester, find og erstat, escape af strenge, tekststatistik, Unicode-inspektør, Markdown-editor med PDF-eksport, semver-sammenligning.</p>
+
+<p><b>Netværk og system:</b> CIDR-beregner, IPv4/IPv6-konverter, opslag af MAC-producenter, chmod-beregner, velkendte porte, HTTP-statuskoder og -headere, MIME-typer, cheatsheets, enhedsoplysninger.</p>
+
+<p><b>Grafik:</b> farvekonverter, paletgenerator, WCAG-kontrasttjek, billede ↔ Base64.</p>
+
+<p>Del tekst, billeder eller filer til DevToys fra andre apps, eller åbn .json, .xml, .yaml, .csv, .sql, .md, .pem, .gz og andre filer fra en filhåndteringsapp. Søgning, favoritter, senest brugte værktøjer, lyst, mørkt og AMOLED-tema, accentfarver med dynamisk farve samt en tilstand med høj kontrast.</p>
+
+<p>Ingen annoncer, ingen abonnementer, ingen analyse, ingen telemetri, ingen nedbrudsrapportering. DevToys anmoder ikke om INTERNET-tilladelsen.</p>
+
+<p>DevToys for Android er en uafhængig Android-udgave af <a href="https://github.com/DevToys-app/DevToys">DevToys</a>, den MIT-licenserede værktøjskasse for udviklere til Windows, macOS og Linux. Den er ikke tilknyttet eller godkendt af DevToys-projektet og deler ingen kode med det.</p>

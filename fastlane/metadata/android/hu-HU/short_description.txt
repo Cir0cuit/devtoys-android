@@ -1,0 +1,1 @@
+57 offline fejlesztői eszköz: JSON, JWT, Base64, QR-kód, hash, regex és más

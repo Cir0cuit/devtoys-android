@@ -1,0 +1,1 @@
+57 de instrumente dev offline: JSON, JWT, Base64, QR, hashuri, regex și altele

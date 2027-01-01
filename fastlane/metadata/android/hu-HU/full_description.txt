@@ -1,0 +1,23 @@
+<p>A DevToys 57 fejlesztői eszközt ad a telefonjára, és az adatai is ott maradnak. Dekódolhat egy JWT-t, ellenőrizhet egy alhálózatot, formázhat JSON-t vagy generálhat UUID-t anélkül, hogy bármit beillesztene egy weboldalra. Minden a készüléken fut, és az alkalmazásnak nincs hálózati hozzáférése.</p>
+
+<p><b>Konverterek:</b> időbélyegek és dátumszámítás, cron-elemző és -összeállító, számrendszerek, mértékegységek, matematikai kiértékelő hexadecimális számokkal és bitenkénti operátorokkal, JSON-ból típusos modellek, YAML ↔ JSON, XML ↔ JSON, CSV-megjelenítő.</p>
+
+<p><b>Kódolók és dekódolók:</b> Base64, Base32/58/85/36, URL, HTML-entitások, hex, GZip/Zlib/Deflate, ROT13 és klasszikus titkosírások, JWT dekódolása/ellenőrzése/aláírása, Basic Auth-fejlécek.</p>
+
+<p><b>Formázók:</b> JSON, XML XPath-lekérdezéssel, SQL.</p>
+
+<p><b>Generátorok:</b> UUID v1–v7, ULID, NanoID, Snowflake és KSUID, jelszavak és jelmondatok, QR-kódok és 12 vonalkódformátum, fényképeket beolvasó szkennerrel, Lorem ipsum.</p>
+
+<p><b>Kriptográfia:</b> hashek és ellenőrzőösszegek szöveghez és fájlokhoz, HMAC, TOTP/HOTP, AES-szövegtitkosítás, RSA- és EC-kulcspárok PEM, SSH vagy JWK formátumban, X.509-tanúsítványdekódoló.</p>
+
+<p><b>Szöveg:</b> kis- és nagybetű-átalakító, soreszközök, szöveg- és JSON-összehasonlító, lista-összehasonlító, regextesztelő, keresés és csere, stringek escape-elése, szövegstatisztika, Unicode-vizsgáló, Markdown-szerkesztő PDF-exportálással, SemVer-összehasonlító.</p>
+
+<p><b>Hálózat és rendszer:</b> CIDR-kalkulátor, IPv4/IPv6-konverter, MAC-címek gyártójának keresése, chmod-kalkulátor, jól ismert portok, HTTP-állapotkódok és -fejlécek, MIME-típusok, puskák, készülékinformációk.</p>
+
+<p><b>Grafika:</b> színkonverter, színpaletta-generátor, WCAG-kontrasztellenőrző, kép ↔ Base64.</p>
+
+<p>Más alkalmazásokból szöveget, képeket vagy fájlokat oszthat meg a DevToys alkalmazással, fájlkezelőből pedig megnyithat .json, .xml, .yaml, .csv, .sql, .md, .pem, .gz és más fájlokat. Keresés, kedvencek, legutóbb használt eszközök, világos, sötét és AMOLED téma, kiemelőszínek dinamikus színnel, valamint nagy kontrasztú mód.</p>
+
+<p>Nincs hirdetés, előfizetés, analitika, telemetria és összeomlás-jelentés. A DevToys nem kéri az INTERNET engedélyt.</p>
+
+<p>A DevToys for Android a <a href="https://github.com/DevToys-app/DevToys">DevToys</a> független androidos adaptációja; az eredeti egy MIT-licencű fejlesztői eszköztár Windowsra, macOS-re és Linuxra. Az alkalmazás nem áll kapcsolatban a DevToys projekttel, a projekt nem támogatja, és nincs közös kódjuk.</p>

@@ -1,0 +1,23 @@
+<p>DevToys 將 57 個開發者工具放進手機，資料也留在手機上。解碼 JWT、檢查子網路、格式化 JSON 或產生 UUID，都不必將任何內容貼到網站上。一切都在裝置上執行，應用程式沒有網路存取權。</p>
+
+<p><b>轉換工具：</b>時間戳記與日期計算、cron 解析與建立、進位制、單位、支援十六進位與位元運算子的數學運算式計算、JSON 轉具型別的模型、YAML ↔ JSON、XML ↔ JSON、CSV 檢視。</p>
+
+<p><b>編碼與解碼：</b>Base64、Base32/58/85/36、URL、HTML 實體、十六進位、GZip/Zlib/Deflate、ROT13 與古典密碼、JWT 解碼 / 驗證 / 簽署、Basic Auth 標頭。</p>
+
+<p><b>格式化工具：</b>JSON、支援 XPath 的 XML、SQL。</p>
+
+<p><b>產生器：</b>UUID v1–v7、ULID、NanoID、Snowflake 與 KSUID、密碼與密碼片語、QR Code 與 12 種條碼格式（可掃描照片中的條碼）、Lorem Ipsum。</p>
+
+<p><b>密碼學：</b>文字與檔案的雜湊值和總和檢查碼、HMAC、TOTP/HOTP、AES 文字加密、PEM、SSH 或 JWK 格式的 RSA 與 EC 金鑰對、X.509 憑證解碼。</p>
+
+<p><b>文字：</b>大小寫與命名轉換、行處理工具、文字與 JSON 比較、清單比較、正規表示式測試、尋找與取代、字串跳脫、文字統計、Unicode 檢查、可匯出 PDF 的 Markdown 編輯器、SemVer 版本比較。</p>
+
+<p><b>網路與系統：</b>CIDR 計算機、IPv4/IPv6 轉換、MAC 廠商查詢、chmod 計算機、常用連接埠、HTTP 狀態碼與標頭、MIME 類型、速查表、裝置資訊。</p>
+
+<p><b>圖形：</b>顏色轉換、調色盤產生器、WCAG 對比度檢查、圖片 ↔ Base64。</p>
+
+<p>可以從其他應用程式將文字、圖片或檔案分享到 DevToys，也可以從檔案管理員開啟 .json、.xml、.yaml、.csv、.sql、.md、.pem、.gz 等檔案。提供搜尋、最愛、最近使用的工具，淺色、深色與 AMOLED 主題，強調色與動態色彩，以及高對比模式。</p>
+
+<p>無廣告、無訂閱、無使用情況分析、無遙測、無當機報告。DevToys 不要求 INTERNET 權限。</p>
+
+<p>DevToys for Android 是 <a href="https://github.com/DevToys-app/DevToys">DevToys</a> 的獨立 Android 改編版本。DevToys 是適用於 Windows、macOS 和 Linux 的開發者工具箱，採用 MIT 授權。本應用程式與 DevToys 專案沒有關聯，未獲其認可，也未與其共用任何程式碼。</p>

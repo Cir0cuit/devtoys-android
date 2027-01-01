@@ -1,0 +1,1 @@
+57 alat developer offline: JSON, JWT, Base64, kode QR, hash, regex, dan lainnya

@@ -1,0 +1,23 @@
+<p>DevToys đưa 57 công cụ dành cho lập trình viên vào điện thoại của bạn và giữ dữ liệu của bạn ở lại đó. Decode JWT, kiểm tra subnet, định dạng JSON hoặc tạo UUID mà không phải dán bất cứ thứ gì vào một trang web. Mọi thứ chạy ngay trên thiết bị và ứng dụng không có quyền truy cập mạng.</p>
+
+<p><b>Chuyển đổi:</b> timestamp và tính toán ngày tháng, phân tích và tạo cron, hệ cơ số, đơn vị, tính biểu thức với hex và toán tử bit, JSON sang model có kiểu dữ liệu, YAML ↔ JSON, XML ↔ JSON, trình xem CSV.</p>
+
+<p><b>Encode và decode:</b> Base64, Base32/58/85/36, URL, HTML entity, hex, GZip/Zlib/Deflate, ROT13 và mật mã cổ điển, decode/xác minh/ký JWT, header Basic auth.</p>
+
+<p><b>Định dạng:</b> JSON, XML kèm XPath, SQL.</p>
+
+<p><b>Tạo dữ liệu:</b> UUID v1–v7, ULID, NanoID, Snowflake và KSUID, mật khẩu và cụm mật khẩu, mã QR và 12 định dạng mã vạch kèm tính năng quét mã từ ảnh, Lorem Ipsum.</p>
+
+<p><b>Mật mã:</b> hash và checksum cho văn bản và tệp, HMAC, TOTP/HOTP, mã hóa văn bản bằng AES, cặp khóa RSA và EC dạng PEM, SSH hoặc JWK, đọc chứng chỉ X.509.</p>
+
+<p><b>Văn bản:</b> chuyển đổi chữ hoa/thường, xử lý dòng, so sánh văn bản và JSON, so sánh danh sách, kiểm tra regex, tìm và thay thế, escape chuỗi, thống kê văn bản, phân tích Unicode, trình soạn thảo Markdown có xuất PDF, so sánh SemVer.</p>
+
+<p><b>Mạng và hệ thống:</b> tính CIDR, chuyển đổi IPv4/IPv6, tra cứu hãng theo địa chỉ MAC, tính quyền chmod, cổng thông dụng, mã trạng thái và header HTTP, kiểu MIME, cheatsheet, thông tin thiết bị.</p>
+
+<p><b>Đồ họa:</b> chuyển đổi màu, tạo bảng màu, kiểm tra độ tương phản WCAG, ảnh ↔ Base64.</p>
+
+<p>Chia sẻ văn bản, ảnh hoặc tệp từ ứng dụng khác sang DevToys, hoặc mở .json, .xml, .yaml, .csv, .sql, .md, .pem, .gz và các tệp khác từ trình quản lý tệp. Có tìm kiếm, mục yêu thích, công cụ dùng gần đây, chủ đề sáng, tối và AMOLED, màu nhấn với màu động và chế độ tương phản cao.</p>
+
+<p>Không quảng cáo, không gói đăng ký, không phân tích hành vi, không gửi dữ liệu đo từ xa, không gửi báo cáo sự cố. DevToys không yêu cầu quyền INTERNET.</p>
+
+<p>DevToys for Android là bản chuyển thể độc lập cho Android của <a href="https://github.com/DevToys-app/DevToys">DevToys</a>, bộ công cụ dành cho lập trình viên trên Windows, macOS và Linux theo giấy phép MIT. Ứng dụng này không liên kết với dự án DevToys, không được dự án đó bảo trợ và không dùng chung mã nguồn với dự án đó.</p>

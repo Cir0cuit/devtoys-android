@@ -1,0 +1,23 @@
+<p>DevToys, telefonunuza 57 geliştirici aracı getirir ve verilerinizi telefonunuzda tutar. Hiçbir şeyi bir web sitesine yapıştırmadan JWT çözün, alt ağ kontrol edin, JSON biçimlendirin veya UUID oluşturun. Her şey cihazda çalışır ve uygulamanın ağ erişimi yoktur.</p>
+
+<p><b>Dönüştürücüler:</b> zaman damgaları ve tarih hesaplamaları, cron çözümleyici ve oluşturucu, sayı tabanları, birimler, hex değerlerini ve bit düzeyindeki operatörleri destekleyen matematik ifadesi hesaplayıcı, JSON'dan tür tanımlı modeller, YAML ↔ JSON, XML ↔ JSON, CSV görüntüleyici.</p>
+
+<p><b>Kodlayıcılar ve çözücüler:</b> Base64, Base32/58/85/36, URL, HTML entity'leri, hex, GZip/Zlib/Deflate, ROT13 ve klasik şifreler, JWT çözme/doğrulama/imzalama, Basic auth başlıkları.</p>
+
+<p><b>Biçimlendiriciler:</b> JSON, XPath destekli XML, SQL.</p>
+
+<p><b>Oluşturucular:</b> UUID v1–v7, ULID, NanoID, Snowflake ve KSUID, parolalar ve parola öbekleri, QR kodları ve 12 barkod biçimi (fotoğraflardaki kodları tarama özelliğiyle), Lorem Ipsum.</p>
+
+<p><b>Kriptografi:</b> metin ve dosyalar için hash'ler ve sağlama toplamları, HMAC, TOTP/HOTP, AES ile metin şifreleme, PEM, SSH veya JWK olarak RSA ve EC anahtar çiftleri, X.509 sertifika çözücü.</p>
+
+<p><b>Metin:</b> büyük/küçük harf dönüştürücü, satır araçları, metin ve JSON karşılaştırma, liste karşılaştırma, regex test aracı, bul ve değiştir, string escape aracı, metin istatistikleri, Unicode inceleyici, PDF'ye aktarabilen Markdown düzenleyici, semver karşılaştırma.</p>
+
+<p><b>Ağ ve sistem:</b> CIDR hesaplayıcı, IPv4/IPv6 dönüştürücü, MAC üretici sorgulama, chmod hesaplayıcı, bilinen portlar, HTTP durum kodları ve başlıkları, MIME türleri, kopya kâğıtları, cihaz bilgileri.</p>
+
+<p><b>Grafik:</b> renk dönüştürücü, palet oluşturucu, WCAG kontrast denetleyici, resim ↔ Base64.</p>
+
+<p>Diğer uygulamalardan DevToys'a metin, resim veya dosya paylaşın ya da .json, .xml, .yaml, .csv, .sql, .md, .pem, .gz ve diğer dosyaları bir dosya yöneticisinden açın. Arama, favoriler, son kullanılan araçlar, açık, koyu ve AMOLED temalar, dinamik renk destekli vurgu renkleri ve yüksek kontrast modu.</p>
+
+<p>Reklam yok, abonelik yok, analiz yok, telemetri yok, kilitlenme raporu yok. DevToys, INTERNET iznini istemez.</p>
+
+<p>DevToys for Android; Windows, macOS ve Linux için MIT lisanslı geliştirici araç kutusu <a href="https://github.com/DevToys-app/DevToys">DevToys</a>'un bağımsız bir Android uyarlamasıdır. DevToys projesiyle bağlantılı değildir, proje tarafından onaylanmamıştır ve projeyle ortak kod içermez.</p>

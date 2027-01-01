@@ -1,0 +1,23 @@
+<p>DevToys met 57 outils de développement sur votre téléphone, et vos données y restent. Décodez un JWT, vérifiez un sous-réseau, formatez du JSON ou générez un UUID sans rien coller sur un site web. Tout s'exécute sur l'appareil, et l'application n'a pas accès au réseau.</p>
+
+<p><b>Convertisseurs :</b> timestamps et calcul de dates, analyseur et générateur cron, bases numériques, unités, évaluateur mathématique avec hexadécimal et opérateurs bit à bit, JSON vers modèles typés, YAML ↔ JSON, XML ↔ JSON, visionneuse CSV.</p>
+
+<p><b>Encodeurs et décodeurs :</b> Base64, Base32/58/85/36, URL, entités HTML, hexa, GZip/Zlib/Deflate, ROT13 et chiffrements classiques, décodage/vérification/signature de JWT, en-têtes Basic Auth.</p>
+
+<p><b>Formateurs :</b> JSON, XML avec XPath, SQL.</p>
+
+<p><b>Générateurs :</b> UUID v1–v7, ULID, NanoID, Snowflake et KSUID, mots de passe et phrases de passe, QR codes et 12 formats de codes-barres avec un scanner pour les photos, Lorem Ipsum.</p>
+
+<p><b>Cryptographie :</b> hashs et sommes de contrôle pour textes et fichiers, HMAC, TOTP/HOTP, chiffrement de texte AES, paires de clés RSA et EC en PEM, SSH ou JWK, décodeur de certificats X.509.</p>
+
+<p><b>Texte :</b> convertisseur de casse, outils de lignes, diff de textes et de JSON, comparateur de listes, testeur de regex, rechercher et remplacer, échappement de chaînes, statistiques de texte, inspecteur Unicode, éditeur Markdown avec export PDF, comparateur SemVer.</p>
+
+<p><b>Réseau et système :</b> calculateur CIDR, convertisseur IPv4/IPv6, recherche de fabricants MAC, calculateur chmod, ports connus, codes de statut et en-têtes HTTP, types MIME, aide-mémoire, informations sur l'appareil.</p>
+
+<p><b>Graphisme :</b> convertisseur de couleurs, générateur de palettes, vérificateur de contraste WCAG, image ↔ Base64.</p>
+
+<p>Partagez du texte, des images ou des fichiers avec DevToys depuis d'autres applications, ou ouvrez des fichiers .json, .xml, .yaml, .csv, .sql, .md, .pem, .gz et autres depuis un gestionnaire de fichiers. Recherche, favoris, outils récemment utilisés, thèmes clair, sombre et AMOLED, couleurs d'accentuation avec couleur dynamique, et mode à contraste élevé.</p>
+
+<p>Sans publicité, sans abonnement, sans outils d'analyse, sans télémétrie, sans rapports de plantage. DevToys ne demande pas l'autorisation INTERNET.</p>
+
+<p>DevToys pour Android est une adaptation Android indépendante de <a href="https://github.com/DevToys-app/DevToys">DevToys</a>, la boîte à outils pour développeurs sous licence MIT pour Windows, macOS et Linux. Cette adaptation n'est ni affiliée au projet DevToys ni approuvée par lui, et ne partage aucun code avec lui.</p>

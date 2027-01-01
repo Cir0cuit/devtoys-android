@@ -1,0 +1,23 @@
+<p>DevToys tuo puhelimeesi 57 kehittäjän työkalua ja pitää tietosi puhelimessa. Dekoodaa JWT, tarkista aliverkko, muotoile JSON tai luo UUID liittämättä mitään verkkosivustolle. Kaikki toimii laitteella, eikä sovelluksella ole pääsyä verkkoon.</p>
+
+<p><b>Muuntimet:</b> aikaleimat ja päivämäärälaskenta, cron-jäsennin ja -rakentaja, lukujärjestelmät, yksiköt, heksalukuja ja bittioperaattoreita tukeva lausekelaskin, JSON tyypitetyiksi malleiksi, YAML ↔ JSON, XML ↔ JSON, CSV-katselin.</p>
+
+<p><b>Kooderit ja dekooderit:</b> Base64, Base32/58/85/36, URL, HTML-entiteetit, heksa, GZip/Zlib/Deflate, ROT13 ja klassiset salaukset, JWT:n dekoodaus, tarkistus ja allekirjoitus, Basic Auth -otsakkeet.</p>
+
+<p><b>Muotoilu:</b> JSON, XML ja XPath-kyselyt, SQL.</p>
+
+<p><b>Generaattorit:</b> UUID v1–v7, ULID, NanoID, Snowflake ja KSUID, salasanat ja tunnuslauseet, QR-koodit ja 12 viivakoodimuotoa sekä lukija valokuville, Lorem ipsum.</p>
+
+<p><b>Kryptografia:</b> tekstin ja tiedostojen tiivisteet ja tarkistussummat, HMAC, TOTP/HOTP, tekstin AES-salaus, RSA- ja EC-avainparit PEM-, SSH- tai JWK-muodossa, X.509-varmennedekooderi.</p>
+
+<p><b>Teksti:</b> kirjainkokomuunnin, rivityökalut, tekstin ja JSONin vertailu, listavertailu, regex-testaus, etsi ja korvaa, merkkijonon escapointi, tekstitilastot, Unicode-tarkastelu, Markdown-editori ja PDF-vienti, SemVer-vertailu.</p>
+
+<p><b>Verkko ja järjestelmä:</b> CIDR-laskin, IPv4/IPv6-muunnin, MAC-osoitteen valmistajan haku, chmod-laskin, tunnetut portit, HTTP-tilakoodit ja -otsakkeet, MIME-tyypit, pikaohjeet, laitetiedot.</p>
+
+<p><b>Grafiikka:</b> värimuunnin, väripalettigeneraattori, WCAG-kontrastin tarkistus, kuva ↔ Base64.</p>
+
+<p>Jaa tekstiä, kuvia tai tiedostoja DevToysiin muista sovelluksista tai avaa .json-, .xml-, .yaml-, .csv-, .sql-, .md-, .pem-, .gz- ja muita tiedostoja tiedostonhallinnasta. Haku, suosikit, viimeksi käytetyt työkalut, vaalea, tumma ja AMOLED-teema, korostusvärit ja dynaaminen väri sekä suuren kontrastin tila.</p>
+
+<p>Ei mainoksia, ei tilauksia, ei analytiikkaa, ei telemetriaa, ei kaatumisraportteja. DevToys ei pyydä INTERNET-käyttöoikeutta.</p>
+
+<p>DevToys for Android on itsenäinen Android-sovitus <a href="https://github.com/DevToys-app/DevToys">DevToysista</a>, MIT-lisensoidusta kehittäjien työkalupakista Windowsille, macOS:lle ja Linuxille. Se ei ole sidoksissa DevToys-projektiin eikä projektin suosittelema, eikä sillä ole yhteistä koodia projektin kanssa.</p>

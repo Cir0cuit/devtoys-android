@@ -1,0 +1,1 @@
+57 ferramentas dev offline: JSON, JWT, Base64, QR Code, hashes, regex e mais

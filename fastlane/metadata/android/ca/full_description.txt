@@ -1,0 +1,23 @@
+<p>DevToys posa 57 eines per a desenvolupadors al teu telèfon, i les teves dades no en surten. Descodifica un JWT, comprova una subxarxa, formata JSON o genera un UUID sense enganxar res a cap lloc web. Tot s'executa al dispositiu, i l'aplicació no té accés a la xarxa.</p>
+
+<p><b>Convertidors:</b> marques de temps i càlcul de dates, analitzador i creador de cron, bases numèriques, unitats, un avaluador matemàtic amb hex i operadors de bits, JSON a models tipats, YAML ↔ JSON, XML ↔ JSON, visor de CSV.</p>
+
+<p><b>Codificadors i descodificadors:</b> Base64, Base32/58/85/36, URL, entitats HTML, hex, GZip/Zlib/Deflate, ROT13 i xifratges clàssics, descodificació, verificació i signatura de JWT, capçaleres Basic Auth.</p>
+
+<p><b>Formatadors:</b> JSON, XML amb XPath, SQL.</p>
+
+<p><b>Generadors:</b> UUID v1–v7, ULID, NanoID, Snowflake i KSUID, contrasenyes i frases de contrasenya, codis QR i 12 formats de codi de barres amb un escàner per a fotos, Lorem Ipsum.</p>
+
+<p><b>Criptografia:</b> hashs i sumes de verificació per a text i fitxers, HMAC, TOTP/HOTP, xifratge de text amb AES, parells de claus RSA i EC en PEM, SSH o JWK, descodificador de certificats X.509.</p>
+
+<p><b>Text:</b> convertidor de majúscules i minúscules, eines de línies, comparador de textos i de JSON, comparador de llistes, comprovador de regex, cerca i substitució, escapament de cadenes, estadístiques del text, inspector d'Unicode, editor de Markdown amb exportació a PDF, comparador de SemVer.</p>
+
+<p><b>Xarxa i sistema:</b> calculadora CIDR, convertidor d'IPv4/IPv6, cerca del fabricant d'una MAC, calculadora chmod, ports coneguts, codis d'estat i capçaleres HTTP, tipus MIME, xuletes, informació del dispositiu.</p>
+
+<p><b>Gràfics:</b> convertidor de colors, generador de paletes, comprovador de contrast WCAG, imatge ↔ Base64.</p>
+
+<p>Comparteix text, imatges o fitxers amb DevToys des d'altres aplicacions, o obre fitxers .json, .xml, .yaml, .csv, .sql, .md, .pem, .gz i d'altres des d'un gestor de fitxers. Cerca, preferits, eines usades recentment, temes clar, fosc i AMOLED, colors d'èmfasi amb color dinàmic i un mode de contrast alt.</p>
+
+<p>Sense anuncis, sense subscripcions, sense analítica, sense telemetria, sense informes de fallades. DevToys no demana el permís INTERNET.</p>
+
+<p>DevToys per a Android és una adaptació independent per a Android de <a href="https://github.com/DevToys-app/DevToys">DevToys</a>, la caixa d'eines per a desenvolupadors amb llicència MIT per a Windows, macOS i Linux. No està afiliada al projecte DevToys ni en té el suport, i no hi comparteix codi.</p>

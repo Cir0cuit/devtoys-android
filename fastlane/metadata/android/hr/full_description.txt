@@ -1,0 +1,23 @@
+<p>DevToys na vaš telefon donosi 57 alata za razvojne programere, a vaši podaci ostaju na njemu. Dekodirajte JWT, provjerite podmrežu, formatirajte JSON ili generirajte UUID a da ništa ne lijepite na web-stranicu. Sve se izvodi na uređaju, a aplikacija nema pristup mreži.</p>
+
+<p><b>Pretvornici:</b> vremenske oznake i računanje s datumima, čitanje i izrada cron izraza, brojevni sustavi, jedinice, kalkulator izraza s hex brojevima i bitovnim operatorima, JSON u tipizirane modele, YAML ↔ JSON, XML ↔ JSON, preglednik CSV-a.</p>
+
+<p><b>Koderi i dekoderi:</b> Base64, Base32/58/85/36, URL, HTML entiteti, hex, GZip/Zlib/Deflate, ROT13 i klasične šifre, dekodiranje, provjera i potpisivanje JWT-a, Basic Auth zaglavlja.</p>
+
+<p><b>Formatiranje:</b> JSON, XML uz XPath, SQL.</p>
+
+<p><b>Generatori:</b> UUID v1–v7, ULID, NanoID, Snowflake i KSUID, zaporke i zaporne fraze, QR kodovi i 12 formata crtičnih kodova sa skenerom za fotografije, Lorem Ipsum.</p>
+
+<p><b>Kriptografija:</b> hashevi i kontrolni zbrojevi za tekst i datoteke, HMAC, TOTP/HOTP, šifriranje teksta AES-om, parovi RSA i EC ključeva kao PEM, SSH ili JWK, dekoder certifikata X.509.</p>
+
+<p><b>Tekst:</b> pretvornik velikih i malih slova, alati za retke, usporedba tekstova i JSON-a, usporedba popisa, testiranje regexa, pronalaženje i zamjena, escape nizova znakova, statistika teksta, Unicode inspektor, Markdown uređivač s izvozom u PDF, usporedba semver verzija.</p>
+
+<p><b>Mreža i sustav:</b> CIDR kalkulator, pretvornik IPv4/IPv6 adresa, traženje proizvođača prema MAC adresi, chmod kalkulator, poznati portovi, HTTP statusni kodovi i zaglavlja, MIME tipovi, podsjetnici za naredbe, podaci o uređaju.</p>
+
+<p><b>Grafika:</b> pretvornik boja, generator paleta boja, provjera WCAG kontrasta, slika ↔ Base64.</p>
+
+<p>Iz drugih aplikacija podijelite tekst, slike ili datoteke s DevToysom ili iz upravitelja datotekama otvorite .json, .xml, .yaml, .csv, .sql, .md, .pem, .gz i druge datoteke. Pretraživanje, favoriti, nedavno upotrijebljeni alati, svijetla, tamna i AMOLED tema, boje isticanja s dinamičnom bojom te način visokog kontrasta.</p>
+
+<p>Bez oglasa, bez pretplata, bez analitike, bez telemetrije, bez izvješća o rušenju. DevToys ne traži dopuštenje INTERNET.</p>
+
+<p>DevToys for Android neovisna je Android prilagodba programa <a href="https://github.com/DevToys-app/DevToys">DevToys</a>, zbirke alata za razvojne programere pod licencom MIT za Windows, macOS i Linux. Nije povezana s projektom DevToys, nema njegovu potporu i s njim ne dijeli kôd.</p>

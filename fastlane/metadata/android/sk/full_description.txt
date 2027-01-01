@@ -1,0 +1,23 @@
+<p>DevToys prináša do telefónu 57 nástrojov pre vývojárov a vaše dáta v ňom aj zostanú. Dekódujte JWT, skontrolujte podsieť, naformátujte JSON alebo vygenerujte UUID bez toho, aby ste čokoľvek vkladali na webovú stránku. Všetko beží v zariadení a aplikácia nemá prístup k sieti.</p>
+
+<p><b>Prevodníky:</b> časové pečiatky a výpočty s dátumami, rozbor a tvorba cronu, číselné sústavy, jednotky, kalkulačka výrazov so zápisom hex a bitovými operátormi, JSON na typované modely, YAML ↔ JSON, XML ↔ JSON, prehliadač CSV.</p>
+
+<p><b>Kodéry a dekodéry:</b> Base64, Base32/58/85/36, URL, HTML entity, hex, GZip/Zlib/Deflate, ROT13 a klasické šifry, dekódovanie, overenie a podpisovanie JWT, hlavičky Basic Auth.</p>
+
+<p><b>Formátovače:</b> JSON, XML s XPath, SQL.</p>
+
+<p><b>Generátory:</b> UUID v1–v7, ULID, NanoID, Snowflake a KSUID, heslá a heslové frázy, QR kódy a 12 formátov čiarových kódov so skenovaním z fotiek, Lorem Ipsum.</p>
+
+<p><b>Kryptografia:</b> hashe a kontrolné súčty textu a súborov, HMAC, TOTP/HOTP, šifrovanie textu pomocou AES, páry kľúčov RSA a EC ako PEM, SSH alebo JWK, dekodér certifikátov X.509.</p>
+
+<p><b>Text:</b> prevodník veľkosti písmen, nástroje na riadky, porovnanie textov a JSON, porovnanie zoznamov, tester regexov, hľadanie a nahradenie, escapovanie reťazcov, štatistika textu, inšpektor Unicode, editor Markdown s exportom do PDF, porovnanie semver.</p>
+
+<p><b>Sieť a systém:</b> kalkulačka CIDR, prevodník IPv4/IPv6, vyhľadanie výrobcu podľa MAC adresy, kalkulačka chmod, známe porty, stavové kódy a hlavičky HTTP, typy MIME, ťaháky, informácie o zariadení.</p>
+
+<p><b>Grafika:</b> prevodník farieb, generátor paliet, kontrola kontrastu WCAG, obrázok ↔ Base64.</p>
+
+<p>Zdieľajte text, obrázky alebo súbory do DevToys z iných aplikácií alebo otvárajte súbory .json, .xml, .yaml, .csv, .sql, .md, .pem, .gz a ďalšie zo správcu súborov. Vyhľadávanie, obľúbené, nedávno použité nástroje, svetlý, tmavý a AMOLED motív, farby zvýraznenia s dynamickou farbou a režim vysokého kontrastu.</p>
+
+<p>Žiadne reklamy, žiadne predplatné, žiadna analytika, žiadna telemetria, žiadne hlásenia o zlyhaní. DevToys nežiada o povolenie INTERNET.</p>
+
+<p>DevToys for Android je nezávislá adaptácia pre Android, ktorá vychádza z <a href="https://github.com/DevToys-app/DevToys">DevToys</a>, sady nástrojov pre vývojárov s licenciou MIT pre Windows, macOS a Linux. Nie je prepojená s projektom DevToys ani ním podporovaná a nezdieľa s ním žiadny kód.</p>

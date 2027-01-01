@@ -1,0 +1,23 @@
+<p>DevToys mette 57 strumenti per sviluppatori sul tuo telefono e lascia lì i tuoi dati. Decodifica un JWT, controlla una subnet, formatta JSON o genera un UUID senza incollare nulla in un sito web. Tutto viene eseguito sul dispositivo e l'app non ha accesso alla rete.</p>
+
+<p><b>Convertitori:</b> timestamp e calcoli con le date, parser e builder cron, basi numeriche, unità, valutatore di espressioni con hex e operatori bitwise, da JSON a modelli tipizzati, YAML ↔ JSON, XML ↔ JSON, visualizzatore CSV.</p>
+
+<p><b>Encoder e decoder:</b> Base64, Base32/58/85/36, URL, entità HTML, hex, GZip/Zlib/Deflate, ROT13 e cifrari classici, decodifica/verifica/firma di JWT, header Basic Auth.</p>
+
+<p><b>Formattatori:</b> JSON, XML con XPath, SQL.</p>
+
+<p><b>Generatori:</b> UUID v1–v7, ULID, NanoID, Snowflake e KSUID, password e passphrase, codici QR e 12 formati di codici a barre con scanner per le foto, Lorem Ipsum.</p>
+
+<p><b>Crittografia:</b> hash e checksum per testo e file, HMAC, TOTP/HOTP, cifratura del testo con AES, coppie di chiavi RSA ed EC in formato PEM, SSH o JWK, decoder di certificati X.509.</p>
+
+<p><b>Testo:</b> convertitore maiuscole/minuscole, strumenti per le righe, diff di testo e JSON, confronto elenchi, tester regex, trova e sostituisci, escape di stringhe, statistiche del testo, ispettore Unicode, editor Markdown con esportazione in PDF, confronto semver.</p>
+
+<p><b>Rete e sistema:</b> calcolatore CIDR, convertitore IPv4/IPv6, ricerca del produttore da indirizzo MAC, calcolatore chmod, porte note, codici di stato e header HTTP, tipi MIME, cheatsheet, informazioni sul dispositivo.</p>
+
+<p><b>Grafica:</b> convertitore di colori, generatore di palette, verifica del contrasto WCAG, immagine ↔ Base64.</p>
+
+<p>Condividi testo, immagini o file con DevToys da altre app oppure apri file .json, .xml, .yaml, .csv, .sql, .md, .pem, .gz e altri da un gestore di file. Ricerca, preferiti, strumenti usati di recente, temi chiaro, scuro e AMOLED, colori d'accento con colore dinamico e una modalità a contrasto elevato.</p>
+
+<p>Niente pubblicità, abbonamenti, statistiche di utilizzo, telemetria o segnalazioni di arresti anomali. DevToys non richiede l'autorizzazione INTERNET.</p>
+
+<p>DevToys for Android è un adattamento indipendente per Android di <a href="https://github.com/DevToys-app/DevToys">DevToys</a>, la raccolta di strumenti per sviluppatori con licenza MIT per Windows, macOS e Linux. Non è affiliato al progetto DevToys né approvato da esso e non ha codice in comune con esso.</p>

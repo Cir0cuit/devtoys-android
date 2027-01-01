@@ -1,0 +1,23 @@
+<p>DevToys to 57 narzędzi programistycznych w telefonie, a Twoje dane w nim pozostają. Zdekodujesz JWT, sprawdzisz podsieć, sformatujesz JSON lub wygenerujesz UUID bez wklejania czegokolwiek na stronę internetową. Wszystko działa na urządzeniu, a aplikacja nie ma dostępu do sieci.</p>
+
+<p><b>Konwertery:</b> znaczniki czasu i obliczenia na datach, parser i kreator cron, systemy liczbowe, jednostki, kalkulator wyrażeń z hex i operatorami bitowymi, JSON na typowane modele, YAML ↔ JSON, XML ↔ JSON, podgląd CSV.</p>
+
+<p><b>Kodery i dekodery:</b> Base64, Base32/58/85/36, URL, encje HTML, hex, GZip/Zlib/Deflate, ROT13 i szyfry klasyczne, dekodowanie, weryfikacja i podpisywanie JWT, nagłówki Basic Auth.</p>
+
+<p><b>Formatowanie:</b> JSON, XML z XPath, SQL.</p>
+
+<p><b>Generatory:</b> UUID v1–v7, ULID, NanoID, Snowflake i KSUID, hasła i frazy hasłowe, kody QR i 12 formatów kodów kreskowych ze skanerem zdjęć, Lorem Ipsum.</p>
+
+<p><b>Kryptografia:</b> hashe i sumy kontrolne tekstu i plików, HMAC, TOTP/HOTP, szyfrowanie tekstu AES, pary kluczy RSA i EC jako PEM, SSH lub JWK, dekoder certyfikatów X.509.</p>
+
+<p><b>Tekst:</b> konwerter wielkości liter, operacje na liniach, porównywanie tekstów i JSON, porównywanie list, tester regex, znajdź i zamień, escapowanie tekstu, statystyki tekstu, inspektor Unicode, edytor Markdown z eksportem do PDF, porównywanie semver.</p>
+
+<p><b>Sieć i system:</b> kalkulator CIDR, konwerter IPv4/IPv6, wyszukiwanie producenta po adresie MAC, kalkulator chmod, znane porty, kody stanu i nagłówki HTTP, typy MIME, ściągawki, informacje o urządzeniu.</p>
+
+<p><b>Grafika:</b> konwerter kolorów, generator palet, sprawdzanie kontrastu WCAG, obraz ↔ Base64.</p>
+
+<p>Udostępniaj tekst, obrazy lub pliki do DevToys z innych aplikacji albo otwieraj pliki .json, .xml, .yaml, .csv, .sql, .md, .pem, .gz i inne z menedżera plików. Wyszukiwarka, ulubione, ostatnio używane narzędzia, motywy jasny, ciemny i AMOLED, kolory akcentu z kolorem dynamicznym oraz tryb wysokiego kontrastu.</p>
+
+<p>Bez reklam, bez subskrypcji, bez analityki, bez telemetrii, bez raportowania awarii. DevToys nie prosi o uprawnienie INTERNET.</p>
+
+<p>DevToys for Android to niezależna adaptacja na Androida programu <a href="https://github.com/DevToys-app/DevToys">DevToys</a>, zestawu narzędzi programistycznych na licencji MIT dla systemów Windows, macOS i Linux. Nie jest powiązana z projektem DevToys ani przez niego wspierana i nie współdzieli z nim kodu.</p>

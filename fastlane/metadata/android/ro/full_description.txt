@@ -1,0 +1,23 @@
+<p>DevToys îți pune la dispoziție pe telefon 57 de instrumente pentru dezvoltatori și îți păstrează datele acolo. Decodifică un JWT, verifică o subrețea, formatează JSON sau generează un UUID fără să inserezi nimic pe un site web. Totul rulează pe dispozitiv, iar aplicația nu are acces la rețea.</p>
+
+<p><b>Convertoare:</b> timestampuri și calcule cu date calendaristice, parser și generator cron, baze de numerație, unități, evaluator de expresii cu hex și operatori pe biți, modele cu tipuri din JSON, YAML ↔ JSON, XML ↔ JSON, vizualizator CSV.</p>
+
+<p><b>Codificare și decodificare:</b> Base64, Base32/58/85/36, URL, entități HTML, hex, GZip/Zlib/Deflate, ROT13 și cifruri clasice, decodificare/verificare/semnare JWT, headere Basic Auth.</p>
+
+<p><b>Formatare:</b> JSON, XML cu XPath, SQL.</p>
+
+<p><b>Generatoare:</b> UUID v1–v7, ULID, NanoID, Snowflake și KSUID, parole și fraze de acces, coduri QR și 12 formate de coduri de bare, cu scanner pentru fotografii, Lorem Ipsum.</p>
+
+<p><b>Criptografie:</b> hashuri și sume de control pentru text și fișiere, HMAC, TOTP/HOTP, criptare de text cu AES, perechi de chei RSA și EC ca PEM, SSH sau JWK, decodificator de certificate X.509.</p>
+
+<p><b>Text:</b> convertor majuscule/minuscule, instrumente pentru linii, comparare de texte și JSON, comparare de liste, testare regex, găsire și înlocuire, escapare de șiruri, statistici text, inspector Unicode, editor Markdown cu export PDF, comparare semver.</p>
+
+<p><b>Rețea și sistem:</b> calculator CIDR, convertor IPv4/IPv6, căutarea producătorului după adresa MAC, calculator chmod, porturi cunoscute, coduri de stare și headere HTTP, tipuri MIME, cheatsheet-uri, informații despre dispozitiv.</p>
+
+<p><b>Grafică:</b> convertor de culori, generator de palete, verificarea contrastului WCAG, imagine ↔ Base64.</p>
+
+<p>Distribuie text, imagini sau fișiere către DevToys din alte aplicații ori deschide fișiere .json, .xml, .yaml, .csv, .sql, .md, .pem, .gz și altele dintr-un manager de fișiere. Căutare, favorite, instrumente folosite recent, temele luminoasă, întunecată și AMOLED, culori de accent cu culoare dinamică și un mod cu contrast ridicat.</p>
+
+<p>Fără reclame, fără abonamente, fără analiză a utilizării, fără telemetrie, fără raportarea blocărilor. DevToys nu solicită permisiunea INTERNET.</p>
+
+<p>DevToys pentru Android este o adaptare Android independentă a <a href="https://github.com/DevToys-app/DevToys">DevToys</a>, setul de instrumente pentru dezvoltatori de pe Windows, macOS și Linux, distribuit sub licență MIT. Nu este afiliată proiectului DevToys, nu este susținută de acesta și nu are cod comun cu el.</p>

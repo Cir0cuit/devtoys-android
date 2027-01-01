@@ -1,0 +1,23 @@
+<p>DevToys ger dig 57 utvecklarverktyg i telefonen och låter dina data stanna där. Avkoda en JWT, kontrollera ett subnät, formatera JSON eller generera en UUID utan att klistra in något på en webbplats. Allt körs på enheten, och appen har ingen nätverksåtkomst.</p>
+
+<p><b>Konverterare:</b> tidsstämplar och datumberäkning, cron-parser och -byggare, talbaser, enheter, en uttryckskalkylator med hex och bitvisa operatorer, JSON till typade modeller, YAML ↔ JSON, XML ↔ JSON, CSV-visare.</p>
+
+<p><b>Kodare och avkodare:</b> Base64, Base32/58/85/36, URL, HTML-entiteter, hex, GZip/Zlib/Deflate, ROT13 och klassiska chiffer, avkodning, verifiering och signering av JWT, headers för Basic auth.</p>
+
+<p><b>Formaterare:</b> JSON, XML med XPath, SQL.</p>
+
+<p><b>Generatorer:</b> UUID v1–v7, ULID, NanoID, Snowflake och KSUID, lösenord och lösenfraser, QR-koder och 12 streckkodsformat med en skanner för foton, Lorem ipsum.</p>
+
+<p><b>Kryptografi:</b> hashar och kontrollsummor för text och filer, HMAC, TOTP/HOTP, textkryptering med AES, RSA- och EC-nyckelpar som PEM, SSH eller JWK, avkodare för X.509-certifikat.</p>
+
+<p><b>Text:</b> skiftlägeskonverterare, radverktyg, text- och JSON-diff, listjämförelse, regex-testare, sök och ersätt, escapning av strängar, textstatistik, Unicode-granskare, Markdown-redigerare med PDF-export, semver-jämförelse.</p>
+
+<p><b>Nätverk och system:</b> CIDR-kalkylator, IPv4/IPv6-konverterare, sökning av MAC-tillverkare, chmod-kalkylator, välkända portar, HTTP-statuskoder och headers, MIME-typer, lathundar, enhetsinformation.</p>
+
+<p><b>Grafik:</b> färgkonverterare, palettgenerator, WCAG-kontrastkontroll, bild ↔ Base64.</p>
+
+<p>Dela text, bilder eller filer till DevToys från andra appar, eller öppna .json, .xml, .yaml, .csv, .sql, .md, .pem, .gz och andra filer från en filhanterare. Sökning, favoriter, senast använda verktyg, ljust, mörkt och AMOLED-tema, accentfärger med dynamisk färg och ett läge med hög kontrast.</p>
+
+<p>Inga annonser, inga prenumerationer, ingen användningsanalys, ingen telemetri, ingen kraschrapportering. DevToys begär inte behörigheten INTERNET.</p>
+
+<p>DevToys för Android är en fristående Android-anpassning av <a href="https://github.com/DevToys-app/DevToys">DevToys</a>, den MIT-licensierade utvecklarverktygslådan för Windows, macOS och Linux. Den är inte ansluten till eller godkänd av DevToys-projektet och delar ingen kod med det.</p>

@@ -1,0 +1,23 @@
+<p>DevToys bringt 57 Entwicklertools auf dein Smartphone und lässt deine Daten dort. JWT decodieren, Subnetz prüfen, JSON formatieren oder UUID generieren, ohne etwas in eine Website einzufügen. Alles läuft auf dem Gerät, und die App hat keinen Netzwerkzugriff.</p>
+
+<p><b>Konverter:</b> Zeitstempel und Datumsberechnung, Cron-Parser und -Builder, Zahlenbasen, Einheiten, Formelrechner mit Hex- und Bit-Operatoren, JSON zu typisierten Modellen, YAML ↔ JSON, XML ↔ JSON, CSV-Viewer.</p>
+
+<p><b>Encoder und Decoder:</b> Base64, Base32/58/85/36, URL, HTML-Entities, Hex, GZip/Zlib/Deflate, ROT13 und klassische Chiffren, JWT decodieren/prüfen/signieren, Basic-Auth-Header.</p>
+
+<p><b>Formatierer:</b> JSON, XML mit XPath, SQL.</p>
+
+<p><b>Generatoren:</b> UUID v1–v7, ULID, NanoID, Snowflake und KSUID, Passwörter und Passphrasen, QR-Codes und 12 Barcode-Formate mit einem Scanner für Fotos, Lorem Ipsum.</p>
+
+<p><b>Kryptografie:</b> Hashes und Prüfsummen für Text und Dateien, HMAC, TOTP/HOTP, AES-Textverschlüsselung, RSA- und EC-Schlüsselpaare als PEM, SSH oder JWK, X.509-Zertifikatsdecoder.</p>
+
+<p><b>Text:</b> Schreibweisen-Konverter, Zeilen-Tools, Text- und JSON-Diff, Listenvergleich, Regex-Tester, Suchen und Ersetzen, String-Escaping, Textstatistik, Unicode-Inspektor, Markdown-Editor mit PDF-Export, SemVer-Vergleich.</p>
+
+<p><b>Netzwerk und System:</b> CIDR-Rechner, IPv4/IPv6-Konverter, Suche nach MAC-Herstellern, Chmod-Rechner, bekannte Ports, HTTP-Statuscodes und -Header, MIME-Typen, Cheatsheets, Geräteinformationen.</p>
+
+<p><b>Grafik:</b> Farbkonverter, Farbpaletten-Generator, WCAG-Kontrastprüfer, Bild ↔ Base64.</p>
+
+<p>Text, Bilder oder Dateien aus anderen Apps an DevToys teilen oder .json, .xml, .yaml, .csv, .sql, .md, .pem, .gz und andere Dateien aus einem Dateimanager öffnen. Suche, Favoriten, zuletzt verwendete Tools, helles, dunkles und AMOLED-Design, Akzentfarben mit dynamischer Farbe und ein Modus mit hohem Kontrast.</p>
+
+<p>Keine Werbung, keine Abos, keine Analysedienste, keine Telemetrie, keine Absturzberichte. DevToys fordert die Berechtigung INTERNET nicht an.</p>
+
+<p>DevToys für Android ist eine unabhängige Android-Adaption von <a href="https://github.com/DevToys-app/DevToys">DevToys</a>, der MIT-lizenzierten Entwickler-Toolbox für Windows, macOS und Linux. Die App steht in keiner Verbindung zum DevToys-Projekt, wird von ihm nicht unterstützt und verwendet keinen Code daraus.</p>
