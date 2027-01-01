@@ -1,5 +1,6 @@
 package com.cir0cuit.devtoys.ui
 
+import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -30,6 +31,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -39,40 +41,70 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.cir0cuit.devtoys.R
 import com.cir0cuit.devtoys.core.designsystem.LocalSlabColor
 import com.cir0cuit.devtoys.core.ui.FitText
+import com.cir0cuit.devtoys.core.ui.englishStrings
+import com.cir0cuit.devtoys.core.ui.strings
 import com.cir0cuit.devtoys.data.SettingsRepository
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolRegistry
+import java.text.Normalizer
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+/** The texts the search looks at, prepared with [foldForSearch]. */
+internal class SearchTexts(title: String, description: String, keywords: String) {
+    val title = foldForSearch(title)
+    val rest = foldForSearch("$keywords\n$description")
+}
+
+private val Marks = Regex("\\p{Mn}+")
+
+/** Lower case without accents, so "generator hasel" finds "Generator haseł". */
+internal fun foldForSearch(text: String): String = Normalizer.normalize(text.lowercase(), Normalizer.Form.NFD).replace(Marks, "")
+    .replace('ı', 'i').replace('ł', 'l').replace('đ', 'd').replace('ø', 'o')
 
 /**
  * Search rank of a tool for [query], lower is better, or null when it does not match.
  * Every word of the query must match somewhere. Per word: title prefix 0, start of a title word 1,
- * anywhere in the title 2, description or keywords 3; the word ranks are summed.
+ * anywhere in the title 2, description or keywords 3; the word ranks are summed. [tool] holds the texts
+ * in the app's language and in English, and the better of the two counts for each word.
  */
-internal fun searchRank(title: String, description: String, keywords: List<String>, query: String): Int? {
-    val words = query.lowercase().split(Regex("\\s+")).filter { it.isNotEmpty() }
+internal fun searchRank(tool: List<SearchTexts>, query: String): Int? {
+    val words = foldForSearch(query).split(Regex("\\s+")).filter { it.isNotEmpty() }
     if (words.isEmpty()) return null
-    val t = title.lowercase()
-    val rest = keywords.map { it.lowercase() } + description.lowercase()
     return words.sumOf { word ->
-        when {
-            t.startsWith(word) -> 0
-            Regex("(?<![\\p{L}\\p{N}])" + Regex.escape(word)).containsMatchIn(t) -> 1
-            word in t -> 2
-            rest.any { word in it } -> 3
-            else -> return null
-        }.toInt()
+        val wordStart = Regex("(?<![\\p{L}\\p{N}])" + Regex.escape(word))
+        tool.minOf { texts ->
+            when {
+                texts.title.startsWith(word) -> 0
+                wordStart.containsMatchIn(texts.title) -> 1
+                word in texts.title -> 2
+                word in texts.rest -> 3
+                else -> NO_MATCH
+            }
+        }.also { if (it == NO_MATCH) return null }
     }
 }
 
+private const val NO_MATCH = 4
+
+/** The searchable texts of every tool, in the app's language and in English. */
+private fun searchIndex(context: Context, tools: List<Tool>): List<Pair<Tool, List<SearchTexts>>> {
+    val languages = listOf(context.strings(), context.englishStrings())
+    return tools.map { tool -> tool to with(tool.descriptor) { languages.map { SearchTexts(it.get(title), it.get(description), it.get(keywords)) } } }
+}
+
 /** Tools matching [query], best match first; ties keep registry order. */
-internal fun searchTools(tools: List<Tool>, query: String): List<Tool> =
-    tools.mapNotNull { tool -> with(tool.descriptor) { searchRank(title, description, keywords, query) }?.let { tool to it } }
+private fun searchTools(index: List<Pair<Tool, List<SearchTexts>>>, query: String): List<Tool> =
+    index.mapNotNull { (tool, texts) -> searchRank(texts, query)?.let { tool to it } }
         .sortedBy { it.second }
         .map { it.first }
 
@@ -95,6 +127,11 @@ fun ToolsListScreen(
     val recentIds by settingsRepository.recentTools.collectAsState()
     val scope = rememberCoroutineScope()
     val query = searchQuery.trim()
+    val context = LocalContext.current
+    // Built off the main thread; null for a moment after the list appears.
+    val searchIndex by produceState<List<Pair<Tool, List<SearchTexts>>>?>(null, context, allTools) {
+        value = withContext(Dispatchers.Default) { searchIndex(context, allTools) }
+    }
 
     @Composable
     fun ToolItem(tool: Tool) = ToolRow(
@@ -121,11 +158,11 @@ fun ToolsListScreen(
         }
 
         if (query.isNotEmpty()) {
-            val results = searchTools(allTools, query)
-            if (results.isEmpty()) {
+            val results = searchIndex?.let { searchTools(it, query) }.orEmpty()
+            if (results.isEmpty() && searchIndex != null) {
                 item(key = "empty") {
                     Text(
-                        "No tools match “$query”. Try a shorter word.",
+                        stringResource(R.string.tools_search_empty, query),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 24.dp)
@@ -136,7 +173,7 @@ fun ToolsListScreen(
         } else {
             val recents = recentIds.mapNotNull { toolRegistry.getToolById(it) }
             if (recents.isNotEmpty()) {
-                item(key = "recent-header") { SectionHeader("Recent") }
+                item(key = "recent-header") { SectionHeader(stringResource(R.string.tools_recent)) }
                 item(key = "recent-row") {
                     LazyRow(
                         contentPadding = PaddingValues(horizontal = 16.dp),
@@ -150,7 +187,7 @@ fun ToolsListScreen(
             }
             allTools.groupBy { it.descriptor.category }.toSortedMap().forEach { (category, tools) ->
                 item(key = "header-${category.name}") {
-                    SectionHeader(category.label, count = tools.size)
+                    SectionHeader(stringResource(category.label), count = tools.size)
                 }
                 items(tools, key = { it.descriptor.id }) { ToolItem(it) }
             }
@@ -167,12 +204,12 @@ private fun SearchField(query: String, onQueryChange: (String) -> Unit, toolCoun
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 8.dp),
-        placeholder = { Text("Search $toolCount tools", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+        placeholder = { Text(stringResource(R.string.tools_search, toolCount), maxLines = 1, overflow = TextOverflow.Ellipsis) },
         leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
         trailingIcon = if (query.isNotEmpty()) {
             {
                 IconButton(onClick = { onQueryChange("") }) {
-                    Icon(Icons.Default.Clear, contentDescription = "Clear search")
+                    Icon(Icons.Default.Clear, contentDescription = stringResource(R.string.tools_search_clear))
                 }
             }
         } else null,
@@ -205,7 +242,7 @@ private fun RecentTile(tool: Tool, onClick: () -> Unit) {
             modifier = Modifier.size(22.dp)
         )
         Text(
-            tool.descriptor.title,
+            stringResource(tool.descriptor.title),
             style = MaterialTheme.typography.labelLarge,
             maxLines = 2,
             minLines = 2,

@@ -1,5 +1,6 @@
 package com.cir0cuit.devtoys.tools.crypto
 
+import com.cir0cuit.devtoys.core.testing.EnglishStrings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -8,6 +9,11 @@ import java.security.MessageDigest
 
 /** Vectors from RFC 1321 (MD5), FIPS 180-4 / NIST CSRC examples (SHA family) and the CRC catalogue check values. */
 class HashCalculatorTest {
+
+    private val english = EnglishStrings(R.string::class.java, R.plurals::class.java)
+
+    /** [verifyRows] with the summary as the user sees it. */
+    private fun shownRows(entries: List<Pair<String, VerifyStatus>>) = verifyRows(entries).let { (rows, summary) -> rows to english.of(summary) }
 
     private fun hex(text: String, algorithm: String) = hashBytes(text.toByteArray(), listOf(algorithm))[algorithm]!!.toLowerHex()
 
@@ -209,12 +215,12 @@ class HashCalculatorTest {
     fun longVerificationListsShowTheChosenFilesAndSumUpTheRest() {
         val missing = List(2000) { "f$it" to VerifyStatus.MISSING }
         val entries = missing + ("a.txt" to VerifyStatus.OK) + ("b.txt" to VerifyStatus.FAILED)
-        assertEquals(entries.takeLast(2) to "2,000 listed files were not chosen", verifyRows(entries))
-        assertEquals(entries.takeLast(2) + missing.take(3) to null, verifyRows(missing.take(3) + entries.takeLast(2)))
-        assertEquals("2,000 listed files are being checked", verifyRows(missing.map { it.first to VerifyStatus.PENDING }).second)
+        assertEquals(entries.takeLast(2) to "2,000 listed files were not chosen", shownRows(entries))
+        assertEquals(entries.takeLast(2) + missing.take(3) to null, shownRows(missing.take(3) + entries.takeLast(2)))
+        assertEquals("2,000 listed files are being checked", shownRows(missing.map { it.first to VerifyStatus.PENDING }).second)
         // A chosen file whose digest is still being computed is listed, not counted among the others.
         val pending = "a.txt" to VerifyStatus.PENDING
-        assertEquals(listOf(pending) to "2,000 listed files were not chosen", verifyRows(missing + pending))
+        assertEquals(listOf(pending) to "2,000 listed files were not chosen", shownRows(missing + pending))
     }
 
     @Test

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SQL Formatter -->
+<resources>
+    <string name="sql_formatter_title">SQL Formatter</string>
+    <string name="sql_formatter_description">Format or minify SQL queries</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="sql_formatter_keywords">sql, format, minify, query</string>
+
+    <string name="sql_formatter_input">SQL input</string>
+    <!-- How SQL keywords are written: in capitals, in small letters, or unchanged. Segments, keep them short -->
+    <string name="sql_formatter_case_upper">Uppercase</string>
+    <string name="sql_formatter_case_lower">Lowercase</string>
+    <string name="sql_formatter_case_keep">Keep case</string>
+
+    <!-- Labels of the result -->
+    <string name="sql_formatter_output_minified">Minified SQL</string>
+    <string name="sql_formatter_output_formatted">Formatted SQL</string>
+
+    <!-- %1$s is the technical reason, in English -->
+    <string name="sql_formatter_error">Couldn\'t format the input. %1$s</string>
+    <string name="sql_formatter_not_closed">A string, quoted name or comment is not closed, so everything after its start is kept as is.</string>
+</resources>

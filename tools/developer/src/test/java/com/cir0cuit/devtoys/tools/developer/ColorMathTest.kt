@@ -1,5 +1,6 @@
 package com.cir0cuit.devtoys.tools.developer
 
+import com.cir0cuit.devtoys.core.testing.EnglishStrings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -7,6 +8,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ColorMathTest {
+    private val english = EnglishStrings(R.string::class.java)
+
     private fun hex(c: Int?) = c?.let { "%08X".format(it) }
 
     @Test fun parsesHexForms() {
@@ -72,14 +75,14 @@ class ColorMathTest {
     @Test fun primariesRoundTripThroughEveryNotation() {
         listOf(0x0000FF, 0xFFFF00, 0xFF0000, 0x00FF00, 0x00FFFF, 0xFF00FF, 0x000000, 0xFFFFFF, 0x808080, 0x0078D7).forEach { rgb ->
             val c = rgb or (0xFF shl 24)
-            val rows = colorFormats(c).toMap()
+            val rows = colorFormats(c, english).toMap()
             listOf("RGB", "HSL", "HSV", "HWB", "CMYK", "Lab", "LCH", "OKLab", "OKLCH", "Compose").forEach { assertNear(c, parseColor(rows.getValue(it)), "$it of ${hex(c)}", tolerance = 2) }
         }
     }
 
     @Test fun graysHaveNoHue() {
-        assertEquals("lch(53.59 0 0)", colorFormats(0xFF808080.toInt()).toMap()["LCH"])
-        assertEquals("lch(100 0 0)", colorFormats(0xFFFFFFFF.toInt()).toMap()["LCH"])
+        assertEquals("lch(53.59 0 0)", colorFormats(0xFF808080.toInt(), english).toMap()["LCH"])
+        assertEquals("lch(100 0 0)", colorFormats(0xFFFFFFFF.toInt(), english).toMap()["LCH"])
     }
 
     @Test fun namedTableHas148Colors() = assertEquals(148, CSS_NAMED_COLORS.size)
@@ -93,7 +96,7 @@ class ColorMathTest {
 
     @Test fun formatsRoundTripThroughParser() {
         val c = 0xFF6496FF.toInt()
-        val rows = colorFormats(c).toMap()
+        val rows = colorFormats(c, english).toMap()
         assertEquals("#6496FF", rows["Hex"])
         assertEquals("rgb(100, 150, 255)", rows["RGB"])
         assertEquals("Color(0xFF6496FF)", rows["Compose"])
@@ -104,7 +107,7 @@ class ColorMathTest {
             assertNotNull(label, back)
             listOf(::redOf, ::greenOf, ::blueOf).forEach { ch -> assertTrue(label, kotlin.math.abs(ch(back!!) - ch(c)) <= 1) }
         }
-        assertEquals("rgba(100, 150, 255, 0.502)", colorFormats(0x806496FF.toInt()).toMap()["RGB"])
+        assertEquals("rgba(100, 150, 255, 0.502)", colorFormats(0x806496FF.toInt(), english).toMap()["RGB"])
         assertEquals("#6496FF80", formatHex(0x806496FF.toInt()))
     }
 
@@ -175,7 +178,7 @@ class ColorMathTest {
     @Test fun colorVisionKeepsGrays() {
         ColorVision.entries.forEach { v ->
             val gray = v.simulate(0xFF808080.toInt())
-            assertTrue(v.label, kotlin.math.abs(redOf(gray) - 128) <= 2 && kotlin.math.abs(blueOf(gray) - 128) <= 2)
+            assertTrue(english.get(v.label), kotlin.math.abs(redOf(gray) - 128) <= 2 && kotlin.math.abs(blueOf(gray) - 128) <= 2)
         }
     }
 

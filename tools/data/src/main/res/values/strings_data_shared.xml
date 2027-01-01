@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts several of the data tools share. -->
+<resources>
+    <!-- Label of the input field -->
+    <string name="data_json_input">JSON input</string>
+
+    <!-- Indentation of the result. Tabs, keep them short -->
+    <plurals name="data_indent_spaces">
+        <item quantity="one">%1$d space</item>
+        <item quantity="other">%1$d spaces</item>
+    </plurals>
+    <!-- Verb: write the result without line breaks and indentation. Tab, keep it short -->
+    <string name="data_minify">Minify</string>
+
+    <!-- %1$s is the reason, a sentence or a message of a parser -->
+    <string name="data_error_parse">Couldn\'t parse the input. %1$s</string>
+    <!-- %3$s is the reason, such as a message of the parser -->
+    <string name="data_error_position">Line %1$d, column %2$d: %3$s</string>
+    <string name="data_error_too_deep">The document nests too deeply.</string>
+    <string name="data_error_out_of_memory">The result is too large for the memory of this device.</string>
+</resources>

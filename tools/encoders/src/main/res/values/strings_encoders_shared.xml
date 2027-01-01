@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts the encoder and decoder tools share. -->
+<resources>
+    <!-- Labels of the input field -->
+    <string name="encoders_input_encode">Text to encode</string>
+    <string name="encoders_input_decode">Text to decode</string>
+
+    <!-- Labels of the result -->
+    <string name="encoders_output_encoded">Encoded</string>
+    <string name="encoders_output_decoded">Decoded</string>
+
+    <!-- Buttons below the result; they hand it to the other direction -->
+    <string name="encoders_decode_result">Decode this</string>
+    <string name="encoders_encode_result">Encode this</string>
+
+    <string name="encoders_error_not_converted">This input could not be converted.</string>
+
+    <!-- A result that is not text. %1$s is the file type such as "PNG image" or "unknown type", %2$s is the size. -->
+    <string name="encoders_binary_summary">Binary data · %1$s · %2$s</string>
+    <string name="encoders_hex_dump">Hex dump</string>
+    <string name="encoders_hex_dump_beginning">Hex dump (first 4 KB)</string>
+
+    <!-- File types, shown inside encoders_binary_summary -->
+    <string name="encoders_type_unknown">unknown type</string>
+    <string name="encoders_type_png">PNG image</string>
+    <string name="encoders_type_jpeg">JPEG image</string>
+    <string name="encoders_type_gif">GIF image</string>
+    <string name="encoders_type_webp">WebP image</string>
+    <string name="encoders_type_pdf">PDF document</string>
+    <string name="encoders_type_zip">ZIP archive</string>
+    <string name="encoders_type_gzip">GZip data</string>
+    <string name="encoders_type_der">DER (ASN.1) data</string>
+    <!-- ELF is the format of Linux programs; "binary" is a noun here. -->
+    <string name="encoders_type_elf">ELF binary</string>
+</resources>

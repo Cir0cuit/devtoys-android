@@ -32,6 +32,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
@@ -42,6 +43,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
+import com.cir0cuit.devtoys.core.ui.FitText
 import com.cir0cuit.devtoys.core.ui.MonoTextField
 
 // Shared by ColorPickerTool, ColorPaletteTool and ContrastCheckerTool.
@@ -66,7 +68,7 @@ internal fun ColorHeader(
     text: String,
     onTextChange: (String) -> Unit,
     onColor: (Int) -> Unit,
-    label: String = "Color"
+    label: String = stringResource(R.string.color_field)
 ) {
     val clipboard = LocalClipboardManager.current
     val context = LocalContext.current
@@ -89,16 +91,16 @@ internal fun ColorHeader(
                 onClick = {
                     val pasted = clipboard.getText()?.text?.trim().orEmpty()
                     if (parseColor(pasted) != null) accept(pasted)
-                    else Toast.makeText(context, "The clipboard has no color. Copy a hex code, rgb(), hsl() or a color name.", Toast.LENGTH_LONG).show()
+                    else Toast.makeText(context, R.string.color_paste_none, Toast.LENGTH_LONG).show()
                 },
                 modifier = Modifier.padding(top = 8.dp)
             ) {
-                Icon(Icons.Default.ContentPaste, contentDescription = "Paste $label")
+                Icon(Icons.Default.ContentPaste, contentDescription = stringResource(R.string.color_paste, label))
             }
         }
         if (invalid) {
             Text(
-                "Not a color. Use #RRGGBB, rgb(), hsl(), hsv(), lab(), oklch() or a CSS color name.",
+                stringResource(R.string.color_error_invalid),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.error,
                 modifier = Modifier.padding(start = 60.dp, top = 4.dp)
@@ -111,14 +113,12 @@ internal fun ColorHeader(
 @Composable
 internal fun ColorChannelSlider(label: String, value: Float, onValueChange: (Float) -> Unit) {
     var text by remember(value) { mutableStateOf(value.toInt().toString()) }
+    val valueLabel = stringResource(R.string.color_channel_value, label)
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-        Text(
+        FitText(
             label,
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            maxLines = 1,
-            softWrap = false,
-            modifier = Modifier.width(textWidth(5, MaterialTheme.typography.labelMedium.fontSize).coerceAtLeast(44.dp)) // fits "Green"
+            Modifier.width(textWidth(5, MaterialTheme.typography.labelMedium.fontSize).coerceAtLeast(44.dp)), // fits "Green"
+            MaterialTheme.typography.labelMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
         )
         Slider(value = value, onValueChange = onValueChange, valueRange = 0f..255f, modifier = Modifier.weight(1f))
         BasicTextField(
@@ -136,7 +136,7 @@ internal fun ColorChannelSlider(label: String, value: Float, onValueChange: (Flo
                 .padding(start = 12.dp)
                 .width(textWidth(3, CodeTextStyle.fontSize).coerceAtLeast(36.dp))
                 .onFocusChanged { if (!it.isFocused) text = value.toInt().toString() } // restore after clearing the field
-                .semantics { contentDescription = "$label value" }
+                .semantics { contentDescription = valueLabel }
         )
     }
 }

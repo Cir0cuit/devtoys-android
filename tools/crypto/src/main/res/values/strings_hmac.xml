@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- HMAC Calculator -->
+<resources>
+    <string name="hmac_title">HMAC Calculator</string>
+    <string name="hmac_description">Sign or verify text with an HMAC key</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="hmac_keywords">hmac, hash, signature, webhook, verify</string>
+
+    <!-- Label of the field for the text to sign -->
+    <string name="hmac_message_label">Message</string>
+    <string name="hmac_key_label">Secret key</string>
+    <!-- Label beside the choice Text / Hex / Base64 for the message, in a narrow column. Keep it short -->
+    <string name="hmac_message_encoding">Message</string>
+    <!-- Label beside the choice Text / Hex / Base64 for the secret key, in a narrow column. Keep it short -->
+    <string name="hmac_key_encoding">Key</string>
+
+    <!-- Compare with a signature -->
+    <string name="hmac_expected_label">Expected signature (optional)</string>
+    <string name="hmac_expected_paste">Paste signature</string>
+    <string name="hmac_signature_valid">Valid signature</string>
+    <!-- "Invalid" is the signature -->
+    <string name="hmac_signature_invalid">Invalid. Check the key, its encoding and the algorithm.</string>
+
+    <!-- Errors. "Decoding" is reading the key as hex or Base64. -->
+    <string name="hmac_error_empty_key">Key is empty after decoding. Enter at least one byte.</string>
+    <!-- %1$s is an algorithm, for example "HmacSHA256" -->
+    <string name="hmac_error_failed">Could not compute %1$s. Pick another algorithm.</string>
+</resources>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="html_entity_title">HTML Entity Encoder</string>
+    <string name="html_entity_description">Encode HTML entities, find and copy symbols</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="html_entity_keywords">html, entity, encode, decode, escape, unescape, symbol, special character, arrow, currency, copy, unicode, emoji</string>
+
+    <!-- Tab with the list of all symbols, next to "Encode" and "Decode". Keep it short -->
+    <string name="html_entity_mode_symbols">Symbols</string>
+    <string name="html_entity_search">Search by name or symbol</string>
+    <!-- %1$s is what the user searched for -->
+    <string name="html_entity_no_match">No entity matches \"%1$s\".</string>
+    <!-- Buttons that copy the symbol itself, for example an arrow, or its HTML code, for example &rarr; -->
+    <string name="html_entity_copy_symbol">Symbol</string>
+    <string name="html_entity_copy_code">Code</string>
+
+    <!-- Headings of the symbol list. %1$s is the first letter of the entity names, A to Z -->
+    <string name="html_entity_category_letter">HTML Entities: %1$s</string>
+    <!-- Number of entries under a heading -->
+    <plurals name="html_entity_count">
+        <item quantity="one">%1$d entity</item>
+        <item quantity="other">%1$d entities</item>
+    </plurals>
+    <!-- Emoji groups of the Unicode standard -->
+    <string name="html_entity_emoji_smileys">Emoji: Smileys &amp; Emotion</string>
+    <string name="html_entity_emoji_people">Emoji: People &amp; Body</string>
+    <string name="html_entity_emoji_animals">Emoji: Animals &amp; Nature</string>
+    <string name="html_entity_emoji_food">Emoji: Food &amp; Drink</string>
+    <string name="html_entity_emoji_travel">Emoji: Travel &amp; Places</string>
+    <string name="html_entity_emoji_activities">Emoji: Activities</string>
+    <string name="html_entity_emoji_objects">Emoji: Objects</string>
+    <string name="html_entity_emoji_symbols">Emoji: Symbols</string>
+    <string name="html_entity_emoji_flags">Emoji: Flags</string>
+</resources>

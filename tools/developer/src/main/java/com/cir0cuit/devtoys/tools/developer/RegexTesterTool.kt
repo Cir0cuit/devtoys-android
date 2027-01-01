@@ -11,6 +11,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -45,11 +46,11 @@ private const val MAX_HIGHLIGHT_CHARS = 20_000
 class RegexTesterTool : Tool {
     override val descriptor = ToolDescriptor(
         id = "regex",
-        title = "Regex Tester",
-        description = "Test, replace and split text with a regex",
+        title = R.string.regex_title,
+        description = R.string.regex_description,
         icon = Icons.Default.FindInPage,
         category = ToolCategory.TEXT,
-        keywords = listOf("regex", "tester", "replace", "split", "pattern")
+        keywords = R.string.regex_keywords
     )
 
     @OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
@@ -62,8 +63,9 @@ class RegexTesterTool : Tool {
         var outcome by remember { mutableStateOf(RegexRun("")) }
         var copyMenu by remember { mutableStateOf(false) }
         val clipboard = LocalClipboardManager.current
+        val strings = rememberStrings()
 
-        LaunchedEffect(regex, input, flags, mode, replacement) {
+        LaunchedEffect(regex, input, flags, mode, replacement, strings) {
             if (regex.isEmpty()) {
                 outcome = RegexRun("")
                 return@LaunchedEffect
@@ -73,13 +75,13 @@ class RegexTesterTool : Tool {
             val slowNotice = launch {
                 delay(2000)
                 outcome = RegexRun(
-                    if (started.get()) "Still matching. The pattern may backtrack heavily; simplify nested repeats like (a+)+."
-                    else "$MAX_RUNS earlier patterns are still running and cannot be stopped. Close the app in the recent apps list and open it again."
+                    if (started.get()) strings.get(R.string.regex_slow)
+                    else strings.plural(R.plurals.regex_too_many_running, MAX_RUNS)
                 )
             }
             outcome = withContext(regexDispatcher) {
                 started.set(true)
-                runRegex(mode, regex, input, flags, replacement) { ensureActive() }
+                runRegex(mode, regex, input, flags, strings, replacement) { ensureActive() }
             }
             slowNotice.cancel()
         }
@@ -88,11 +90,11 @@ class RegexTesterTool : Tool {
         val patternCompiles = remember(regex, flags) { runCatching { compileRegex(regex, flags) }.isSuccess }
         val replacementError = outcome.isError && patternCompiles && mode == RegexMode.REPLACE
 
-        ToolScaffold(descriptor.title, modifier = modifier) {
-            MonoInputField(regex, { regex = it }, "Pattern", isError = outcome.isError && !replacementError, maxLines = Int.MAX_VALUE)
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier) {
+            MonoInputField(regex, { regex = it }, stringResource(R.string.regex_pattern), isError = outcome.isError && !replacementError, maxLines = Int.MAX_VALUE)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    "Java regex engine. Lookbehind and possessive quantifiers differ from JS and PCRE.",
+                    stringResource(R.string.regex_engine_note),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f)
@@ -101,7 +103,7 @@ class RegexTesterTool : Tool {
                     TextButton(onClick = { copyMenu = true }) {
                         Icon(Icons.Default.Code, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                         Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                        Text("Copy as")
+                        Text(stringResource(R.string.regex_copy_as))
                     }
                     DropdownMenu(copyMenu, { copyMenu = false }) {
                         CODE_LANGUAGES.forEach { lang ->
@@ -117,18 +119,18 @@ class RegexTesterTool : Tool {
                 }
             }
             Spacer(Modifier.height(8.dp))
-            MonoTextField(input, { input = it }, "Sample text", minLines = 4)
+            MonoTextField(input, { input = it }, stringResource(R.string.regex_sample_text), minLines = 4)
             Spacer(Modifier.height(16.dp))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 REGEX_FLAGS.forEach { (flag, label) ->
-                    FilterChip(flags and flag != 0, { flags = flags xor flag }, label = { Text(label) })
+                    FilterChip(flags and flag != 0, { flags = flags xor flag }, label = { Text(stringResource(label)) })
                 }
             }
             Spacer(Modifier.height(8.dp))
-            SegmentedRow(RegexMode.entries, mode, { mode = it }) { m -> m.name.lowercase().replaceFirstChar { it.uppercase() } }
+            SegmentedRow(RegexMode.entries, mode, { mode = it }) { stringResource(it.label) }
             if (mode == RegexMode.REPLACE) {
                 Spacer(Modifier.height(8.dp))
-                MonoInputField(replacement, { replacement = it }, "Replace with (\$1, \${name}, \\\$)", isError = replacementError, maxLines = Int.MAX_VALUE)
+                MonoInputField(replacement, { replacement = it }, stringResource(R.string.regex_replacement), isError = replacementError, maxLines = Int.MAX_VALUE)
             }
             Spacer(Modifier.height(16.dp))
             // The text the hits belong to, not the field's: while typing, that is already a different one.
@@ -141,7 +143,9 @@ class RegexTesterTool : Tool {
             } else {
                 OutputPanel(
                     outcome.text,
-                    label = when (mode) { RegexMode.MATCH -> "Matches"; RegexMode.REPLACE -> "Result"; RegexMode.SPLIT -> "Parts" }
+                    label = stringResource(
+                        when (mode) { RegexMode.MATCH -> R.string.regex_matches; RegexMode.REPLACE -> R.string.regex_result; RegexMode.SPLIT -> R.string.regex_parts }
+                    )
                 )
             }
         }
@@ -166,7 +170,7 @@ private fun HighlightedText(text: String, hits: List<MatchHit>) {
     }
     Surface(Modifier.fillMaxWidth(), color = LocalSlabColor.current, shape = MaterialTheme.shapes.medium) {
         Column(Modifier.padding(16.dp)) {
-            Text("Highlighted", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(stringResource(R.string.regex_highlighted), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.height(8.dp))
             SelectionContainer { Text(annotated, style = CodeTextStyle) }
         }

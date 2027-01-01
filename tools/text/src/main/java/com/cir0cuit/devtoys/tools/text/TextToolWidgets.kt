@@ -20,11 +20,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.designsystem.LocalSlabColor
 import com.cir0cuit.devtoys.core.ui.LongTextNote
+import com.cir0cuit.devtoys.core.ui.R as UiR
 import com.cir0cuit.devtoys.core.ui.previewOf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -62,7 +64,7 @@ internal fun ValueRowsSlab(rows: List<Pair<String, String>>, modifier: Modifier 
                         if (shown.length < value.length) LongTextNote(shown.length, value.length)
                     }
                     IconButton(onClick = { clipboard.setText(AnnotatedString(value)) }) {
-                        Icon(Icons.Default.ContentCopy, contentDescription = "Copy $label", modifier = Modifier.size(20.dp))
+                        Icon(Icons.Default.ContentCopy, contentDescription = stringResource(UiR.string.common_copy_named, label), modifier = Modifier.size(20.dp))
                     }
                 }
             }

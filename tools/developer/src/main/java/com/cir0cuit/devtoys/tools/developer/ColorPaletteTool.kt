@@ -20,19 +20,21 @@ import androidx.compose.ui.graphics.Color as ComposeColor
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.PlexMono
 import com.cir0cuit.devtoys.core.ui.*
+import com.cir0cuit.devtoys.core.ui.R as UiR
 import com.cir0cuit.devtoys.tools.base.*
 
 class ColorPaletteTool : Tool {
     override val descriptor = ToolDescriptor(
         id = "color-palette",
-        title = "Color Palette Generator",
-        description = "Build matching color schemes from one color",
+        title = R.string.color_palette_title,
+        description = R.string.color_palette_description,
         icon = Icons.Default.Palette,
         category = ToolCategory.GRAPHICS,
-        keywords = listOf("color", "palette", "hex", "rgb", "scheme", "tailwind", "shades", "tints", "image")
+        keywords = R.string.color_palette_keywords
     )
 
     @OptIn(ExperimentalLayoutApi::class)
@@ -57,32 +59,32 @@ class ColorPaletteTool : Tool {
             red = Color.red(c).toFloat(); green = Color.green(c).toFloat(); blue = Color.blue(c).toFloat(); syncHex()
         }
 
-        ToolScaffold(descriptor.title, modifier = modifier) {
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier) {
             ColorHeader(ComposeColor(baseColorInt), hexInput, { hexInput = it }, onColor = { c ->
                 red = redOf(c).toFloat(); green = greenOf(c).toFloat(); blue = blueOf(c).toFloat()
             })
             Spacer(modifier = Modifier.height(8.dp))
-            ColorChannelSlider("Red", red) { red = it; syncHex() }
-            ColorChannelSlider("Green", green) { green = it; syncHex() }
-            ColorChannelSlider("Blue", blue) { blue = it; syncHex() }
+            ColorChannelSlider(stringResource(R.string.color_red), red) { red = it; syncHex() }
+            ColorChannelSlider(stringResource(R.string.color_green), green) { green = it; syncHex() }
+            ColorChannelSlider(stringResource(R.string.color_blue), blue) { blue = it; syncHex() }
             FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 TextButton(onClick = image.pick, contentPadding = ButtonDefaults.TextButtonWithIconContentPadding) {
                     Icon(Icons.Default.Image, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                     Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                    Text("Palette from image", maxLines = 1)
+                    Text(stringResource(R.string.color_palette_pick_image), maxLines = 1)
                 }
                 if (image.bitmap != null) {
-                    IconButton(onClick = image.clear) { Icon(Icons.Default.Close, contentDescription = "Remove image") }
+                    IconButton(onClick = image.clear) { Icon(Icons.Default.Close, contentDescription = stringResource(R.string.color_image_remove)) }
                 }
             }
             // Right under the button, so the result is in view on short screens too.
             if (imageSwatches.isNotEmpty()) {
-                PaletteRow("From image", imageSwatches.map { it.second }, copy, useAsBase)
+                PaletteRow(stringResource(R.string.color_palette_from_image), imageSwatches.map { it.second }, copy, useAsBase)
                 Spacer(modifier = Modifier.height(8.dp))
             }
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                "Tap a swatch to copy it. Long-press to make it the base color.",
+                stringResource(R.string.color_palette_hint),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -121,18 +123,18 @@ class ColorPaletteTool : Tool {
             val mono = monochromatic(hsv).map { if (it === hsv) baseColorInt else Color.HSVToColor(it) }
 
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                PaletteRow("Complementary", listOf(baseColorInt, Color.HSVToColor(compHsv)), copy, useAsBase)
-                PaletteRow("Analogous", listOf(Color.HSVToColor(ana2Hsv), baseColorInt, Color.HSVToColor(ana1Hsv)), copy, useAsBase)
-                PaletteRow("Triadic", listOf(baseColorInt, Color.HSVToColor(tri1Hsv), Color.HSVToColor(tri2Hsv)), copy, useAsBase)
-                PaletteRow("Monochromatic", mono, copy, useAsBase)
-                PaletteRow("Tints and shades", scale.map { it.second }, copy, useAsBase, captions = scale.map { it.first.toString() })
+                PaletteRow(stringResource(R.string.color_palette_complementary), listOf(baseColorInt, Color.HSVToColor(compHsv)), copy, useAsBase)
+                PaletteRow(stringResource(R.string.color_palette_analogous), listOf(Color.HSVToColor(ana2Hsv), baseColorInt, Color.HSVToColor(ana1Hsv)), copy, useAsBase)
+                PaletteRow(stringResource(R.string.color_palette_triadic), listOf(baseColorInt, Color.HSVToColor(tri1Hsv), Color.HSVToColor(tri2Hsv)), copy, useAsBase)
+                PaletteRow(stringResource(R.string.color_palette_monochromatic), mono, copy, useAsBase)
+                PaletteRow(stringResource(R.string.color_palette_tints_and_shades), scale.map { it.second }, copy, useAsBase, captions = scale.map { it.first.toString() })
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                    SelectField("Export as", exportFormat, ScaleFormat.entries, { exportFormat = it }, Modifier.weight(1f)) { it.label }
+                    SelectField(stringResource(R.string.color_palette_export_as), exportFormat, ScaleFormat.entries, { exportFormat = it }, Modifier.weight(1f)) { stringResource(it.label) }
                     IconButton(onClick = { shareText(context, exportText) }, modifier = Modifier.padding(start = 4.dp)) {
-                        Icon(Icons.Default.Share, contentDescription = "Share scale")
+                        Icon(Icons.Default.Share, contentDescription = stringResource(R.string.color_palette_share_scale))
                     }
                 }
-                OutputPanel(exportText, label = "Scale", isCopyable = true)
+                OutputPanel(exportText, label = stringResource(R.string.color_palette_scale), isCopyable = true)
             }
         }
     }
@@ -158,8 +160,8 @@ class ColorPaletteTool : Tool {
                             .fillMaxHeight()
                             .background(ComposeColor(colorInt))
                             .combinedClickable(
-                                onClickLabel = "Copy $hex",
-                                onLongClickLabel = "Make $hex the base color",
+                                onClickLabel = stringResource(UiR.string.common_copy_named, hex),
+                                onLongClickLabel = stringResource(R.string.color_palette_use_as_base, hex),
                                 onLongClick = {
                                     haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                                     onUseAsBase(colorInt)

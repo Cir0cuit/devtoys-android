@@ -1,0 +1,743 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cheatsheet_title">Cheatsheets</string>
+    <string name="cheatsheet_description">Look up common Git, shell and tool commands</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="cheatsheet_keywords">cheat, sheet, commands, reference, ssh, curl, openssl, tmux</string>
+
+    <string name="cheatsheet_search_hint">Search all cheatsheets</string>
+    <!-- Label of the list that picks a sheet, such as Git or Docker -->
+    <string name="cheatsheet_sheet">Cheatsheet</string>
+    <!-- Shown instead of the sheet name while a search covers every sheet -->
+    <string name="cheatsheet_all_sheets">All sheets</string>
+    <!-- %1$s is the search text -->
+    <string name="cheatsheet_no_match">No command matches \"%1$s\" in any cheatsheet. Try a shorter word, such as a tool name.</string>
+    <!-- Placeholders are parts of a command such as <host> that the user replaces with own values. Button and dialog title. -->
+    <string name="cheatsheet_fill_placeholders">Fill in placeholders</string>
+    <!-- Action for screen readers: tapping the row copies the command -->
+    <string name="cheatsheet_copy_command">Copy command</string>
+
+    <!--
+        The commands, sheet by sheet. A name ending in _category is a section heading, _title is the short heading of one command and
+        _note explains it. Keep commands, options, file names, key names, values and everything in 'single quotes' or <angle brackets> as they are.
+    -->
+
+    <!-- Git -->
+    <string name="cheat_git_basics_category">Basics</string>
+    <string name="cheat_git_clone_title">Clone</string>
+    <string name="cheat_git_clone_note">Clone an existing remote repository into a new local directory.</string>
+    <string name="cheat_git_initialize_title">Initialize</string>
+    <string name="cheat_git_initialize_note">Create an empty Git repository or reinitialize an existing one.</string>
+    <!-- The git command "add": stage changes -->
+    <string name="cheat_git_add_changes_title">Add changes</string>
+    <string name="cheat_git_add_changes_note">Stage all modified and new files in the current directory for the next commit.</string>
+    <string name="cheat_git_commit_title">Commit</string>
+    <string name="cheat_git_commit_note">Record changes to the repository with a descriptive message.</string>
+    <!-- Noun: state of the working tree -->
+    <string name="cheat_git_status_title">Status</string>
+    <string name="cheat_git_status_note">Show the working tree status (staged, unstaged, and untracked files).</string>
+    <!-- Noun: the commit history -->
+    <string name="cheat_git_log_title">Log</string>
+    <string name="cheat_git_log_note">Show the commit history in a compact, single-line format.</string>
+    <string name="cheat_git_diff_title">Diff</string>
+    <string name="cheat_git_diff_note">Show unstaged changes (working tree vs. index). Use \'git diff --staged\' for staged changes.</string>
+    <string name="cheat_git_branching_merging_category">Branching &amp; merging</string>
+    <string name="cheat_git_create_branch_title">Create branch</string>
+    <string name="cheat_git_create_branch_note">Create a new branch and immediately switch to it.</string>
+    <string name="cheat_git_switch_branch_title">Switch branch</string>
+    <string name="cheat_git_switch_branch_note">Switch the working tree to the specified branch.</string>
+    <string name="cheat_git_list_branches_title">List branches</string>
+    <string name="cheat_git_list_branches_note">List all local and remote-tracking branches.</string>
+    <string name="cheat_git_merge_title">Merge</string>
+    <string name="cheat_git_merge_note">Merge the specified branch\'s history into the current branch.</string>
+    <string name="cheat_git_delete_branch_title">Delete branch</string>
+    <string name="cheat_git_delete_branch_note">Delete the specified local branch safely (prevents deleting unmerged changes).</string>
+    <!-- Noun: remote repositories -->
+    <string name="cheat_git_remote_category">Remote</string>
+    <string name="cheat_git_add_remote_title">Add remote</string>
+    <string name="cheat_git_add_remote_note">Add a new remote repository to track.</string>
+    <string name="cheat_git_fetch_title">Fetch</string>
+    <string name="cheat_git_fetch_note">Download objects and refs from another repository without merging them.</string>
+    <string name="cheat_git_pull_title">Pull</string>
+    <string name="cheat_git_pull_note">Fetch from and integrate with another repository or a local branch.</string>
+    <string name="cheat_git_push_title">Push</string>
+    <string name="cheat_git_push_note">Update remote refs along with associated objects.</string>
+    <!-- Taking changes back -->
+    <string name="cheat_git_undoing_category">Undoing</string>
+    <string name="cheat_git_soft_reset_title">Soft reset</string>
+    <string name="cheat_git_soft_reset_note">Undo the last commit but keep the changes staged in your working directory.</string>
+    <string name="cheat_git_hard_reset_title">Hard reset</string>
+    <string name="cheat_git_hard_reset_note">Completely discard the last commit and all uncommitted changes.</string>
+    <string name="cheat_git_revert_title">Revert</string>
+    <string name="cheat_git_revert_note">Create a new commit that undoes the changes from a previous commit safely.</string>
+    <string name="cheat_git_discard_file_title">Discard file</string>
+    <string name="cheat_git_discard_file_note">Discard local modifications to a specific file in the working directory.</string>
+    <string name="cheat_git_stashing_category">Stashing</string>
+    <string name="cheat_git_stash_changes_title">Stash changes</string>
+    <string name="cheat_git_stash_changes_note">Temporarily save uncommitted changes and revert the working directory to match the HEAD commit.</string>
+    <string name="cheat_git_apply_stash_title">Apply stash</string>
+    <string name="cheat_git_apply_stash_note">Apply the most recently stashed changes and remove them from the stash list.</string>
+    <string name="cheat_git_list_stashes_title">List stashes</string>
+    <string name="cheat_git_list_stashes_note">Show all currently stashed changes.</string>
+    <string name="cheat_git_history_rewriting_category">History &amp; rewriting</string>
+    <string name="cheat_git_amend_last_commit_title">Amend last commit</string>
+    <string name="cheat_git_amend_last_commit_note">Add the staged changes to the last commit and keep its message.</string>
+    <string name="cheat_git_interactive_rebase_title">Interactive rebase</string>
+    <string name="cheat_git_interactive_rebase_note">Reorder, squash, reword or drop the last n commits.</string>
+    <string name="cheat_git_rebase_onto_branch_title">Rebase onto branch</string>
+    <string name="cheat_git_rebase_onto_branch_note">Replay the current branch\'s commits on top of another branch.</string>
+    <string name="cheat_git_cherry_pick_title">Cherry-pick</string>
+    <string name="cheat_git_cherry_pick_note">Apply the changes from one existing commit onto the current branch.</string>
+    <string name="cheat_git_reflog_title">Reflog</string>
+    <string name="cheat_git_reflog_note">Show where HEAD has pointed recently. Use it to recover lost commits.</string>
+    <string name="cheat_git_blame_title">Blame</string>
+    <string name="cheat_git_blame_note">Show which commit and author last changed each line of a file.</string>
+    <string name="cheat_git_bisect_category">Bisect</string>
+    <string name="cheat_git_start_bisect_title">Start bisect</string>
+    <string name="cheat_git_start_bisect_note">Binary-search the history between a bad and a good commit.</string>
+    <string name="cheat_git_mark_good_bad_title">Mark good / bad</string>
+    <string name="cheat_git_mark_good_bad_note">Mark the checked-out commit as good. Use \'git bisect bad\' for a bad one.</string>
+    <string name="cheat_git_automate_bisect_title">Automate bisect</string>
+    <string name="cheat_git_automate_bisect_note">Run a script on each step; exit code 0 means good.</string>
+    <string name="cheat_git_end_bisect_title">End bisect</string>
+    <string name="cheat_git_end_bisect_note">Stop bisecting and return to the original branch.</string>
+    <string name="cheat_git_tags_worktrees_category">Tags &amp; worktrees</string>
+    <string name="cheat_git_annotated_tag_title">Annotated tag</string>
+    <string name="cheat_git_annotated_tag_note">Create an annotated tag on the current commit.</string>
+    <string name="cheat_git_push_tags_title">Push tags</string>
+    <string name="cheat_git_push_tags_note">Push all local tags to the remote.</string>
+    <string name="cheat_git_delete_remote_tag_title">Delete remote tag</string>
+    <string name="cheat_git_delete_remote_tag_note">Remove a tag from the remote repository.</string>
+    <string name="cheat_git_add_worktree_title">Add worktree</string>
+    <string name="cheat_git_add_worktree_note">Check out a branch into a second working directory.</string>
+    <string name="cheat_git_list_worktrees_title">List worktrees</string>
+    <string name="cheat_git_list_worktrees_note">Show all working directories linked to this repository.</string>
+    <string name="cheat_git_remove_worktree_title">Remove worktree</string>
+    <string name="cheat_git_remove_worktree_note">Delete a linked working directory.</string>
+
+    <!-- Linux / Bash -->
+    <string name="cheat_linux_file_system_category">File system</string>
+    <string name="cheat_linux_list_files_title">List files</string>
+    <string name="cheat_linux_list_files_note">List files and directories in long format, including hidden files and human-readable sizes.</string>
+    <string name="cheat_linux_change_directory_title">Change directory</string>
+    <string name="cheat_linux_change_directory_note">Change the current working directory.</string>
+    <string name="cheat_linux_print_working_directory_title">Print working directory</string>
+    <string name="cheat_linux_print_working_directory_note">Print the absolute path of the current working directory.</string>
+    <string name="cheat_linux_make_directory_title">Make directory</string>
+    <string name="cheat_linux_make_directory_note">Create directories and any necessary parent directories.</string>
+    <string name="cheat_linux_remove_directory_title">Remove directory</string>
+    <string name="cheat_linux_remove_directory_note">Forcefully remove a directory and its contents recursively. Use with caution.</string>
+    <string name="cheat_linux_copy_title">Copy</string>
+    <string name="cheat_linux_copy_note">Copy files and directories recursively.</string>
+    <string name="cheat_linux_move_rename_title">Move / rename</string>
+    <string name="cheat_linux_move_rename_note">Move or rename files and directories.</string>
+    <string name="cheat_linux_find_file_title">Find file</string>
+    <string name="cheat_linux_find_file_note">Search for files by name within the current directory hierarchy.</string>
+    <string name="cheat_linux_process_management_category">Process management</string>
+    <string name="cheat_linux_list_processes_title">List processes</string>
+    <string name="cheat_linux_list_processes_note">Display a snapshot of all currently running processes.</string>
+    <string name="cheat_linux_interactive_monitor_title">Interactive monitor</string>
+    <string name="cheat_linux_interactive_monitor_note">Display real-time system summary and running processes (use htop if available).</string>
+    <!-- End a process -->
+    <string name="cheat_linux_kill_by_pid_title">Kill by PID</string>
+    <string name="cheat_linux_kill_by_pid_note">Forcefully terminate a process using its Process ID.</string>
+    <string name="cheat_linux_kill_by_name_title">Kill by name</string>
+    <string name="cheat_linux_kill_by_name_note">Kill all processes matching a specific name.</string>
+    <string name="cheat_linux_background_job_title">Background job</string>
+    <string name="cheat_linux_background_job_note">Run a command in the background, freeing up the terminal.</string>
+    <string name="cheat_linux_networking_category">Networking</string>
+    <string name="cheat_linux_ping_title">Ping</string>
+    <string name="cheat_linux_ping_note">Send ICMP ECHO_REQUEST to network hosts to check connectivity.</string>
+    <string name="cheat_linux_open_ports_title">Open ports</string>
+    <string name="cheat_linux_open_ports_note">Show listening TCP and UDP ports and the process behind each (needs sudo for other users\' processes).</string>
+    <string name="cheat_linux_download_file_title">Download file</string>
+    <string name="cheat_linux_download_file_note">Download a file from the internet via HTTP, HTTPS, or FTP.</string>
+    <string name="cheat_linux_http_request_title">HTTP request</string>
+    <string name="cheat_linux_http_request_note">Transfer data from or to a server using HTTP.</string>
+    <string name="cheat_linux_system_archives_category">System &amp; archives</string>
+    <string name="cheat_linux_disk_space_title">Disk space</string>
+    <string name="cheat_linux_disk_space_note">Show file system disk space usage in human-readable format.</string>
+    <string name="cheat_linux_memory_usage_title">Memory usage</string>
+    <string name="cheat_linux_memory_usage_note">Display amount of free and used memory in the system in megabytes.</string>
+    <string name="cheat_linux_create_tarball_title">Create tarball</string>
+    <string name="cheat_linux_create_tarball_note">Compress a directory into a gzip-compressed tar archive.</string>
+    <string name="cheat_linux_extract_tarball_title">Extract tarball</string>
+    <string name="cheat_linux_extract_tarball_note">Extract a gzip-compressed tar archive into the current directory.</string>
+
+    <!-- SSH -->
+    <!-- Cryptographic keys -->
+    <string name="cheat_ssh_keys_category">Keys</string>
+    <string name="cheat_ssh_generate_key_title">Generate key</string>
+    <string name="cheat_ssh_generate_key_note">Create a new Ed25519 key pair in ~/.ssh.</string>
+    <string name="cheat_ssh_install_public_key_title">Install public key</string>
+    <string name="cheat_ssh_install_public_key_note">Append your public key to the server\'s authorized_keys.</string>
+    <string name="cheat_ssh_add_key_to_agent_title">Add key to agent</string>
+    <string name="cheat_ssh_add_key_to_agent_note">Load a private key into ssh-agent so you type the passphrase once.</string>
+    <string name="cheat_ssh_key_fingerprint_title">Key fingerprint</string>
+    <string name="cheat_ssh_key_fingerprint_note">Show the fingerprint of a public key.</string>
+    <string name="cheat_ssh_forget_host_key_title">Forget host key</string>
+    <string name="cheat_ssh_forget_host_key_note">Remove a host from known_hosts after its key changed.</string>
+    <string name="cheat_ssh_connecting_category">Connecting</string>
+    <string name="cheat_ssh_connect_title">Connect</string>
+    <string name="cheat_ssh_connect_note">Open a shell on a remote host.</string>
+    <string name="cheat_ssh_custom_port_title">Custom port</string>
+    <string name="cheat_ssh_custom_port_note">Connect to an SSH server that is not on port 22.</string>
+    <string name="cheat_ssh_specific_key_title">Specific key</string>
+    <string name="cheat_ssh_specific_key_note">Authenticate with a given private key file.</string>
+    <string name="cheat_ssh_jump_host_title">Jump host</string>
+    <string name="cheat_ssh_jump_host_note">Connect through a bastion host.</string>
+    <string name="cheat_ssh_run_one_command_title">Run one command</string>
+    <string name="cheat_ssh_run_one_command_note">Run a command remotely and print its output.</string>
+    <string name="cheat_ssh_tunnels_category">Tunnels</string>
+    <string name="cheat_ssh_local_forward_title">Local forward</string>
+    <string name="cheat_ssh_local_forward_note">Local port 8080 reaches port 80 on the server.</string>
+    <string name="cheat_ssh_remote_forward_title">Remote forward</string>
+    <string name="cheat_ssh_remote_forward_note">Server port 9000 reaches port 3000 on your machine.</string>
+    <string name="cheat_ssh_socks_proxy_title">SOCKS proxy</string>
+    <string name="cheat_ssh_socks_proxy_note">Start a SOCKS5 proxy on local port 1080 through the server.</string>
+    <string name="cheat_ssh_tunnel_only_title">Tunnel only</string>
+    <string name="cheat_ssh_tunnel_only_note">Keep a tunnel open in the background without a shell.</string>
+    <string name="cheat_ssh_copying_files_category">Copying files</string>
+    <string name="cheat_ssh_upload_with_scp_title">Upload with scp</string>
+    <string name="cheat_ssh_upload_with_scp_note">Copy a local file to the remote host.</string>
+    <string name="cheat_ssh_download_with_scp_title">Download with scp</string>
+    <string name="cheat_ssh_download_with_scp_note">Copy a remote file or directory to the current directory.</string>
+    <string name="cheat_ssh_sync_with_rsync_title">Sync with rsync</string>
+    <string name="cheat_ssh_sync_with_rsync_note">Copy only changed files, compressed, with progress.</string>
+    <!-- Verb: make an exact copy -->
+    <string name="cheat_ssh_mirror_with_rsync_title">Mirror with rsync</string>
+    <string name="cheat_ssh_mirror_with_rsync_note">Make the destination identical, deleting extra files.</string>
+    <!-- A trial run that changes nothing -->
+    <string name="cheat_ssh_dry_run_title">Dry run</string>
+    <string name="cheat_ssh_dry_run_note">Show what rsync would transfer without changing anything.</string>
+    <string name="cheat_ssh_config_file_category">Config file</string>
+    <string name="cheat_ssh_host_entry_title">Host entry</string>
+    <string name="cheat_ssh_host_entry_note">Add to ~/.ssh/config, then connect with \'ssh &lt;alias&gt;\'.</string>
+    <string name="cheat_ssh_keep_alive_title">Keep alive</string>
+    <string name="cheat_ssh_keep_alive_note">Add under a Host entry to stop idle connections from dropping.</string>
+
+    <!-- tmux -->
+    <string name="cheat_tmux_sessions_category">Sessions</string>
+    <string name="cheat_tmux_new_session_title">New session</string>
+    <string name="cheat_tmux_new_session_note">Start a named session.</string>
+    <string name="cheat_tmux_list_sessions_title">List sessions</string>
+    <string name="cheat_tmux_list_sessions_note">List running sessions.</string>
+    <!-- Verb: connect to a session again -->
+    <string name="cheat_tmux_attach_title">Attach</string>
+    <string name="cheat_tmux_attach_note">Reattach to a running session.</string>
+    <!-- Verb: leave a session without ending it -->
+    <string name="cheat_tmux_detach_title">Detach</string>
+    <string name="cheat_tmux_detach_note">Leave the session running in the background.</string>
+    <string name="cheat_tmux_kill_session_title">Kill session</string>
+    <string name="cheat_tmux_kill_session_note">End a session and all its windows.</string>
+    <string name="cheat_tmux_windows_panes_category">Windows &amp; panes</string>
+    <string name="cheat_tmux_new_window_title">New window</string>
+    <string name="cheat_tmux_new_window_note">Open a new window in the session.</string>
+    <string name="cheat_tmux_next_previous_window_title">Next / previous window</string>
+    <string name="cheat_tmux_next_previous_window_note">Cycle through the windows.</string>
+    <string name="cheat_tmux_rename_window_title">Rename window</string>
+    <string name="cheat_tmux_rename_window_note">Give the current window a name.</string>
+    <string name="cheat_tmux_split_left_right_title">Split left/right</string>
+    <string name="cheat_tmux_split_left_right_note">Split the pane into two side by side.</string>
+    <string name="cheat_tmux_split_top_bottom_title">Split top/bottom</string>
+    <string name="cheat_tmux_split_top_bottom_note">Split the pane into two stacked panes.</string>
+    <string name="cheat_tmux_move_between_panes_title">Move between panes</string>
+    <!-- A key combination; "arrow" is any of the arrow keys. Keep Ctrl+b. -->
+    <string name="cheat_tmux_move_between_panes_command">Ctrl+b arrow</string>
+    <string name="cheat_tmux_move_between_panes_note">Focus the pane in the arrow\'s direction.</string>
+    <string name="cheat_tmux_zoom_pane_title">Zoom pane</string>
+    <string name="cheat_tmux_zoom_pane_note">Toggle the current pane to full screen.</string>
+    <string name="cheat_tmux_scroll_mode_title">Scroll mode</string>
+    <string name="cheat_tmux_scroll_mode_note">Scroll back and copy text. Press q to leave.</string>
+
+    <!-- systemd -->
+    <string name="cheat_systemd_services_category">Services</string>
+    <!-- Noun: state of the service -->
+    <string name="cheat_systemd_status_title">Status</string>
+    <string name="cheat_systemd_status_note">Show whether a service runs, plus its latest log lines.</string>
+    <string name="cheat_systemd_restart_title">Restart</string>
+    <string name="cheat_systemd_restart_note">Stop and start a service. Use start or stop on their own too.</string>
+    <string name="cheat_systemd_enable_at_boot_title">Enable at boot</string>
+    <string name="cheat_systemd_enable_at_boot_note">Start a service now and at every boot.</string>
+    <string name="cheat_systemd_disable_title">Disable</string>
+    <string name="cheat_systemd_disable_note">Stop a service and keep it from starting at boot.</string>
+    <string name="cheat_systemd_running_services_title">Running services</string>
+    <string name="cheat_systemd_running_services_note">List the services that are running.</string>
+    <string name="cheat_systemd_failed_units_title">Failed units</string>
+    <string name="cheat_systemd_failed_units_note">List units that failed to start.</string>
+    <string name="cheat_systemd_reload_unit_files_title">Reload unit files</string>
+    <string name="cheat_systemd_reload_unit_files_note">Pick up edited unit files.</string>
+    <string name="cheat_systemd_show_unit_file_title">Show unit file</string>
+    <string name="cheat_systemd_show_unit_file_note">Print the unit file and its drop-ins.</string>
+    <string name="cheat_systemd_follow_a_service_title">Follow a service</string>
+    <string name="cheat_systemd_follow_a_service_note">Stream a service\'s log as it is written.</string>
+    <string name="cheat_systemd_since_a_time_title">Since a time</string>
+    <string name="cheat_systemd_since_a_time_note">Show a service\'s log for the last hour.</string>
+    <string name="cheat_systemd_errors_this_boot_title">Errors this boot</string>
+    <string name="cheat_systemd_errors_this_boot_note">Show error-level messages since the last boot.</string>
+    <string name="cheat_systemd_kernel_messages_title">Kernel messages</string>
+    <string name="cheat_systemd_kernel_messages_note">Show kernel messages, like dmesg.</string>
+    <string name="cheat_systemd_disk_usage_title">Disk usage</string>
+    <string name="cheat_systemd_disk_usage_note">Show how much space the journal uses.</string>
+    <string name="cheat_systemd_trim_the_journal_title">Trim the journal</string>
+    <string name="cheat_systemd_trim_the_journal_note">Delete journal entries older than 7 days.</string>
+
+    <!-- curl -->
+    <string name="cheat_curl_requests_category">Requests</string>
+    <string name="cheat_curl_show_headers_too_title">Show headers too</string>
+    <string name="cheat_curl_show_headers_too_note">Print the response headers and the body.</string>
+    <string name="cheat_curl_headers_only_title">Headers only</string>
+    <string name="cheat_curl_headers_only_note">Send a HEAD request and print only the headers.</string>
+    <string name="cheat_curl_follow_redirects_title">Follow redirects</string>
+    <string name="cheat_curl_follow_redirects_note">Follow 3xx redirects to the final URL.</string>
+    <string name="cheat_curl_post_json_title">POST JSON</string>
+    <string name="cheat_curl_post_json_note">Send a JSON body.</string>
+    <string name="cheat_curl_bearer_token_title">Bearer token</string>
+    <string name="cheat_curl_bearer_token_note">Call an API with a bearer token.</string>
+    <string name="cheat_curl_basic_auth_title">Basic auth</string>
+    <string name="cheat_curl_basic_auth_note">Send HTTP basic authentication.</string>
+    <string name="cheat_curl_upload_a_file_title">Upload a file</string>
+    <string name="cheat_curl_upload_a_file_note">Send a multipart/form-data upload.</string>
+    <string name="cheat_curl_files_debugging_category">Files &amp; debugging</string>
+    <string name="cheat_curl_save_to_file_title">Save to file</string>
+    <string name="cheat_curl_save_to_file_note">Write the body to a named file.</string>
+    <string name="cheat_curl_keep_remote_name_title">Keep remote name</string>
+    <string name="cheat_curl_keep_remote_name_note">Save the file under its name from the URL.</string>
+    <string name="cheat_curl_resume_download_title">Resume download</string>
+    <string name="cheat_curl_resume_download_note">Continue an interrupted download.</string>
+    <string name="cheat_curl_verbose_title">Verbose</string>
+    <string name="cheat_curl_verbose_note">Show the TLS handshake, request and response headers.</string>
+    <string name="cheat_curl_skip_tls_check_title">Skip TLS check</string>
+    <string name="cheat_curl_skip_tls_check_note">Accept invalid certificates. For local testing only.</string>
+    <string name="cheat_curl_pin_host_to_ip_title">Pin host to IP</string>
+    <string name="cheat_curl_pin_host_to_ip_note">Send the request to a chosen IP without editing DNS.</string>
+    <string name="cheat_curl_status_and_timing_title">Status and timing</string>
+    <string name="cheat_curl_status_and_timing_note">Print only the status code and total time.</string>
+
+    <!-- jq -->
+    <string name="cheat_jq_reading_category">Reading</string>
+    <string name="cheat_jq_pretty_print_title">Pretty print</string>
+    <string name="cheat_jq_pretty_print_note">Format JSON with indentation and colors.</string>
+    <!-- Compact output, one line per value -->
+    <string name="cheat_jq_compact_title">Compact</string>
+    <string name="cheat_jq_compact_note">Print each JSON value on one line.</string>
+    <!-- A field of a JSON object -->
+    <string name="cheat_jq_field_title">Field</string>
+    <string name="cheat_jq_field_note">Extract one field.</string>
+    <string name="cheat_jq_array_item_title">Array item</string>
+    <string name="cheat_jq_array_item_note">Get the first element of an array.</string>
+    <!-- Output a string without quotes -->
+    <string name="cheat_jq_raw_string_title">Raw string</string>
+    <string name="cheat_jq_raw_string_note">Print strings without quotes.</string>
+    <string name="cheat_jq_keys_and_length_title">Keys and length</string>
+    <string name="cheat_jq_keys_and_length_note">List an object\'s keys and count its entries.</string>
+    <string name="cheat_jq_filtering_shaping_category">Filtering &amp; shaping</string>
+    <string name="cheat_jq_filter_items_title">Filter items</string>
+    <string name="cheat_jq_filter_items_note">Keep the array items that match a condition.</string>
+    <string name="cheat_jq_map_a_field_title">Map a field</string>
+    <string name="cheat_jq_map_a_field_note">Turn an array of objects into an array of one field.</string>
+    <string name="cheat_jq_pick_fields_title">Pick fields</string>
+    <string name="cheat_jq_pick_fields_note">Build smaller objects with only some fields.</string>
+    <!-- Verb: group the items -->
+    <string name="cheat_jq_group_title">Group</string>
+    <string name="cheat_jq_group_note">Group array items by a field.</string>
+    <string name="cheat_jq_pass_a_variable_title">Pass a variable</string>
+    <string name="cheat_jq_pass_a_variable_note">Use a shell value inside a filter.</string>
+    <string name="cheat_jq_merge_files_title">Merge files</string>
+    <string name="cheat_jq_merge_files_note">Read several inputs into one array.</string>
+    <string name="cheat_jq_to_csv_title">To CSV</string>
+    <string name="cheat_jq_to_csv_note">Print array items as CSV rows.</string>
+
+    <!-- OpenSSL -->
+    <string name="cheat_openssl_certificates_category">Certificates</string>
+    <string name="cheat_openssl_inspect_certificate_title">Inspect certificate</string>
+    <string name="cheat_openssl_inspect_certificate_note">Show all fields of a PEM certificate.</string>
+    <string name="cheat_openssl_validity_dates_title">Validity dates</string>
+    <string name="cheat_openssl_validity_dates_note">Show when a certificate starts and expires.</string>
+    <string name="cheat_openssl_fingerprint_title">Fingerprint</string>
+    <string name="cheat_openssl_fingerprint_note">Show the SHA-256 fingerprint.</string>
+    <string name="cheat_openssl_server_certificate_title">Server certificate</string>
+    <string name="cheat_openssl_server_certificate_note">Open a TLS connection and print the server\'s chain.</string>
+    <string name="cheat_openssl_der_to_pem_title">DER to PEM</string>
+    <string name="cheat_openssl_der_to_pem_note">Convert a binary certificate to PEM.</string>
+    <!-- Cryptographic keys and certificate signing requests -->
+    <string name="cheat_openssl_keys_requests_category">Keys &amp; requests</string>
+    <string name="cheat_openssl_rsa_key_title">RSA key</string>
+    <string name="cheat_openssl_rsa_key_note">Generate a 4096-bit RSA private key.</string>
+    <string name="cheat_openssl_ed25519_key_title">Ed25519 key</string>
+    <string name="cheat_openssl_ed25519_key_note">Generate an Ed25519 private key.</string>
+    <string name="cheat_openssl_public_key_title">Public key</string>
+    <string name="cheat_openssl_public_key_note">Print the public key of a private key.</string>
+    <string name="cheat_openssl_signing_request_title">Signing request</string>
+    <string name="cheat_openssl_signing_request_note">Create a CSR to send to a certificate authority.</string>
+    <string name="cheat_openssl_inspect_request_title">Inspect request</string>
+    <string name="cheat_openssl_inspect_request_note">Show the fields of a CSR.</string>
+    <string name="cheat_openssl_self_signed_cert_title">Self-signed cert</string>
+    <string name="cheat_openssl_self_signed_cert_note">Create a key and a self-signed certificate in one step.</string>
+    <string name="cheat_openssl_pkcs_12_bundle_title">PKCS#12 bundle</string>
+    <string name="cheat_openssl_pkcs_12_bundle_note">Pack a key and certificate into one .p12 file.</string>
+    <string name="cheat_openssl_utilities_category">Utilities</string>
+    <string name="cheat_openssl_random_bytes_title">Random bytes</string>
+    <string name="cheat_openssl_random_bytes_note">Print 32 random bytes as hex.</string>
+    <string name="cheat_openssl_file_hash_title">File hash</string>
+    <string name="cheat_openssl_file_hash_note">Compute a file\'s SHA-256 digest.</string>
+    <string name="cheat_openssl_base64_encode_title">Base64 encode</string>
+    <string name="cheat_openssl_base64_encode_note">Encode a file as Base64.</string>
+
+    <!-- Docker -->
+    <string name="cheat_docker_containers_category">Containers</string>
+    <string name="cheat_docker_run_detached_title">Run detached</string>
+    <string name="cheat_docker_run_detached_note">Run a container in the background and map port 80.</string>
+    <string name="cheat_docker_list_running_title">List running</string>
+    <string name="cheat_docker_list_running_note">List all currently running containers.</string>
+    <string name="cheat_docker_list_all_title">List all</string>
+    <string name="cheat_docker_list_all_note">List all containers, including stopped ones.</string>
+    <string name="cheat_docker_stop_container_title">Stop container</string>
+    <string name="cheat_docker_stop_container_note">Gracefully stop a running container.</string>
+    <string name="cheat_docker_remove_container_title">Remove container</string>
+    <string name="cheat_docker_remove_container_note">Forcefully remove a running or stopped container.</string>
+    <string name="cheat_docker_view_logs_title">View logs</string>
+    <string name="cheat_docker_view_logs_note">Fetch and follow the logs of a container.</string>
+    <string name="cheat_docker_execute_shell_title">Execute shell</string>
+    <string name="cheat_docker_execute_shell_note">Run an interactive shell session inside a running container.</string>
+    <string name="cheat_docker_images_category">Images</string>
+    <string name="cheat_docker_list_images_title">List images</string>
+    <string name="cheat_docker_list_images_note">List all locally available Docker images.</string>
+    <string name="cheat_docker_remove_image_title">Remove image</string>
+    <string name="cheat_docker_remove_image_note">Remove a specific image from the local storage.</string>
+    <string name="cheat_docker_build_image_title">Build image</string>
+    <string name="cheat_docker_build_image_note">Build an image from a Dockerfile in the current directory.</string>
+    <string name="cheat_docker_pull_image_title">Pull image</string>
+    <string name="cheat_docker_pull_image_note">Download an image from a container registry.</string>
+    <string name="cheat_docker_prune_system_title">Prune system</string>
+    <string name="cheat_docker_prune_system_note">Remove all stopped containers, unused networks and unused images. Add --volumes to remove unused volumes too.</string>
+    <string name="cheat_docker_start_services_title">Start services</string>
+    <string name="cheat_docker_start_services_note">Create and start containers defined in compose.yaml or docker-compose.yml in the background.</string>
+    <string name="cheat_docker_stop_services_title">Stop services</string>
+    <string name="cheat_docker_stop_services_note">Stop and remove containers and networks. Add -v to also remove volumes, --rmi all to remove images.</string>
+    <string name="cheat_docker_view_compose_logs_title">View Compose logs</string>
+    <string name="cheat_docker_view_compose_logs_note">Follow log output from services defined in the compose file.</string>
+
+    <!-- Kubernetes -->
+    <string name="cheat_kubernetes_pods_category">Pods</string>
+    <string name="cheat_kubernetes_list_pods_title">List pods</string>
+    <string name="cheat_kubernetes_list_pods_note">List all pods in all namespaces.</string>
+    <string name="cheat_kubernetes_describe_pod_title">Describe pod</string>
+    <string name="cheat_kubernetes_describe_pod_note">Show detailed information about a specific pod.</string>
+    <string name="cheat_kubernetes_delete_pod_title">Delete pod</string>
+    <string name="cheat_kubernetes_delete_pod_note">Delete a pod by name.</string>
+    <string name="cheat_kubernetes_pod_logs_title">Pod logs</string>
+    <string name="cheat_kubernetes_pod_logs_note">Follow the logs of a container in a pod.</string>
+    <string name="cheat_kubernetes_execute_in_pod_title">Execute in pod</string>
+    <string name="cheat_kubernetes_execute_in_pod_note">Execute an interactive shell inside a running pod.</string>
+    <string name="cheat_kubernetes_deployments_services_category">Deployments &amp; services</string>
+    <string name="cheat_kubernetes_list_deployments_title">List deployments</string>
+    <string name="cheat_kubernetes_list_deployments_note">List all deployments in the current namespace.</string>
+    <string name="cheat_kubernetes_scale_deployment_title">Scale deployment</string>
+    <string name="cheat_kubernetes_scale_deployment_note">Adjust the number of replicas running for a deployment.</string>
+    <string name="cheat_kubernetes_rollout_status_title">Rollout status</string>
+    <string name="cheat_kubernetes_rollout_status_note">Check the progress of a deployment rollout.</string>
+    <string name="cheat_kubernetes_list_services_title">List services</string>
+    <string name="cheat_kubernetes_list_services_note">List all services in the current namespace.</string>
+    <string name="cheat_kubernetes_port_forward_title">Port forward</string>
+    <string name="cheat_kubernetes_port_forward_note">Forward a local port to a port on a Kubernetes service.</string>
+    <string name="cheat_kubernetes_cluster_category">Cluster</string>
+    <string name="cheat_kubernetes_cluster_info_title">Cluster info</string>
+    <string name="cheat_kubernetes_cluster_info_note">Display cluster endpoint and configuration information.</string>
+    <string name="cheat_kubernetes_list_nodes_title">List nodes</string>
+    <string name="cheat_kubernetes_list_nodes_note">List all nodes participating in the cluster.</string>
+    <string name="cheat_kubernetes_change_context_title">Change context</string>
+    <string name="cheat_kubernetes_change_context_note">Switch between different cluster contexts.</string>
+
+    <!-- Helm -->
+    <string name="cheat_helm_repositories_category">Repositories</string>
+    <string name="cheat_helm_add_repo_title">Add repo</string>
+    <string name="cheat_helm_add_repo_note">Register a chart repository.</string>
+    <string name="cheat_helm_update_repos_title">Update repos</string>
+    <string name="cheat_helm_update_repos_note">Fetch the latest chart lists.</string>
+    <string name="cheat_helm_search_charts_title">Search charts</string>
+    <string name="cheat_helm_search_charts_note">Find charts in the added repositories.</string>
+    <string name="cheat_helm_default_values_title">Default values</string>
+    <string name="cheat_helm_default_values_note">Print a chart\'s configurable values.</string>
+    <!-- A Helm release is an installed chart -->
+    <string name="cheat_helm_releases_category">Releases</string>
+    <string name="cheat_helm_install_title">Install</string>
+    <string name="cheat_helm_install_note">Install a chart as a named release.</string>
+    <string name="cheat_helm_install_or_upgrade_title">Install or upgrade</string>
+    <string name="cheat_helm_install_or_upgrade_note">Install, or upgrade if the release exists.</string>
+    <string name="cheat_helm_list_releases_title">List releases</string>
+    <string name="cheat_helm_list_releases_note">List releases in all namespaces.</string>
+    <string name="cheat_helm_release_history_title">Release history</string>
+    <string name="cheat_helm_release_history_note">Show the revisions of a release.</string>
+    <string name="cheat_helm_roll_back_title">Roll back</string>
+    <string name="cheat_helm_roll_back_note">Return a release to an earlier revision.</string>
+    <string name="cheat_helm_uninstall_title">Uninstall</string>
+    <string name="cheat_helm_uninstall_note">Remove a release and its resources.</string>
+    <string name="cheat_helm_render_locally_title">Render locally</string>
+    <string name="cheat_helm_render_locally_note">Print the manifests without installing them.</string>
+
+    <!-- Gradle / Android -->
+    <string name="cheat_gradle_builds_category">Builds</string>
+    <string name="cheat_gradle_list_tasks_title">List tasks</string>
+    <string name="cheat_gradle_list_tasks_note">Show the tasks you can run.</string>
+    <string name="cheat_gradle_debug_apk_title">Debug APK</string>
+    <string name="cheat_gradle_debug_apk_note">Build a debug APK.</string>
+    <string name="cheat_gradle_release_apk_title">Release APK</string>
+    <string name="cheat_gradle_release_apk_note">Build a release APK.</string>
+    <string name="cheat_gradle_release_bundle_title">Release bundle</string>
+    <string name="cheat_gradle_release_bundle_note">Build an Android App Bundle (.aab).</string>
+    <string name="cheat_gradle_install_on_device_title">Install on device</string>
+    <string name="cheat_gradle_install_on_device_note">Build and install the debug APK over ADB.</string>
+    <string name="cheat_gradle_unit_tests_title">Unit tests</string>
+    <string name="cheat_gradle_unit_tests_note">Run the JVM unit tests.</string>
+    <string name="cheat_gradle_device_tests_title">Device tests</string>
+    <string name="cheat_gradle_device_tests_note">Run instrumented tests on a connected device.</string>
+    <string name="cheat_gradle_lint_title">Lint</string>
+    <string name="cheat_gradle_lint_note">Run Android lint and write an HTML report.</string>
+    <!-- Verb: delete the build output -->
+    <string name="cheat_gradle_clean_title">Clean</string>
+    <string name="cheat_gradle_clean_note">Delete the build directories.</string>
+    <string name="cheat_gradle_diagnostics_category">Diagnostics</string>
+    <string name="cheat_gradle_signing_report_title">Signing report</string>
+    <string name="cheat_gradle_signing_report_note">Show the SHA-1 and SHA-256 of each signing config.</string>
+    <string name="cheat_gradle_dependency_tree_title">Dependency tree</string>
+    <string name="cheat_gradle_dependency_tree_note">Print the resolved dependency tree.</string>
+    <string name="cheat_gradle_why_this_version_title">Why this version</string>
+    <string name="cheat_gradle_why_this_version_note">Explain why a dependency resolved to its version.</string>
+    <string name="cheat_gradle_stack_trace_title">Stack trace</string>
+    <string name="cheat_gradle_stack_trace_note">Show the full stack trace of a build failure.</string>
+    <string name="cheat_gradle_stop_daemons_title">Stop daemons</string>
+    <string name="cheat_gradle_stop_daemons_note">Stop all Gradle daemons.</string>
+    <string name="cheat_gradle_update_wrapper_title">Update wrapper</string>
+    <string name="cheat_gradle_update_wrapper_note">Change the project\'s Gradle version.</string>
+    <!-- Signing apps with a certificate -->
+    <string name="cheat_gradle_signing_category">Signing</string>
+    <string name="cheat_gradle_new_keystore_title">New keystore</string>
+    <string name="cheat_gradle_new_keystore_note">Create an upload or release keystore.</string>
+    <string name="cheat_gradle_inspect_keystore_title">Inspect keystore</string>
+    <string name="cheat_gradle_inspect_keystore_note">Show the keys and certificate fingerprints.</string>
+    <string name="cheat_gradle_verify_apk_title">Verify APK</string>
+    <string name="cheat_gradle_verify_apk_note">Check an APK\'s signature and print its certificates.</string>
+
+    <!-- Regex -->
+    <string name="cheat_regex_sheet">Regex</string>
+    <string name="cheat_regex_character_classes_category">Character classes</string>
+    <string name="cheat_regex_any_character_title">Any character</string>
+    <!-- "Matches" is a verb in all the regex notes: the pattern matches this text -->
+    <string name="cheat_regex_any_character_note">Matches any single character except newline.</string>
+    <string name="cheat_regex_digit_title">Digit</string>
+    <string name="cheat_regex_digit_note">Matches any digit (equivalent to [0-9]).</string>
+    <string name="cheat_regex_word_character_title">Word character</string>
+    <string name="cheat_regex_word_character_note">Matches any alphanumeric character or underscore (equivalent to [a-zA-Z0-9_]).</string>
+    <string name="cheat_regex_whitespace_title">Whitespace</string>
+    <string name="cheat_regex_whitespace_note">Matches any whitespace character (space, tab, newline).</string>
+    <string name="cheat_regex_negated_classes_title">Negated classes</string>
+    <string name="cheat_regex_negated_classes_note">Matches non-digit, non-word, or non-whitespace characters respectively.</string>
+    <string name="cheat_regex_quantifiers_category">Quantifiers</string>
+    <string name="cheat_regex_zero_or_more_title">Zero or more</string>
+    <string name="cheat_regex_zero_or_more_note">Matches the preceding element zero or more times.</string>
+    <string name="cheat_regex_one_or_more_title">One or more</string>
+    <string name="cheat_regex_one_or_more_note">Matches the preceding element one or more times.</string>
+    <!-- The element may be missing -->
+    <string name="cheat_regex_optional_title">Optional</string>
+    <string name="cheat_regex_optional_note">Matches the preceding element zero or one time.</string>
+    <string name="cheat_regex_exact_count_title">Exact count</string>
+    <string name="cheat_regex_exact_count_note">Matches exactly N occurrences of the preceding element.</string>
+    <string name="cheat_regex_range_count_title">Range count</string>
+    <string name="cheat_regex_range_count_note">Matches between N and M occurrences of the preceding element.</string>
+    <string name="cheat_regex_anchors_boundaries_category">Anchors &amp; boundaries</string>
+    <string name="cheat_regex_start_of_string_title">Start of string</string>
+    <string name="cheat_regex_start_of_string_note">Matches the beginning of the string or line.</string>
+    <string name="cheat_regex_end_of_string_title">End of string</string>
+    <string name="cheat_regex_end_of_string_note">Matches the end of the string or line.</string>
+    <string name="cheat_regex_word_boundary_title">Word boundary</string>
+    <string name="cheat_regex_word_boundary_note">Matches a position between a word character and a non-word character.</string>
+    <string name="cheat_regex_groups_category">Groups</string>
+    <string name="cheat_regex_capture_group_title">Capture group</string>
+    <string name="cheat_regex_capture_group_note">Groups multiple tokens together and creates a capture group for extracting text.</string>
+    <string name="cheat_regex_non_capturing_group_title">Non-capturing group</string>
+    <string name="cheat_regex_non_capturing_group_note">Groups tokens together without creating a capture group.</string>
+    <string name="cheat_regex_alternation_title">Alternation</string>
+    <string name="cheat_regex_alternation_note">Matches either the pattern \'a\' or the pattern \'b\' (Boolean OR).</string>
+
+    <!-- Vim -->
+    <string name="cheat_vim_modes_exiting_category">Modes &amp; exiting</string>
+    <!-- Insert, Normal and Visual are the names of the modes in Vim -->
+    <string name="cheat_vim_insert_mode_title">Insert mode</string>
+    <string name="cheat_vim_insert_mode_note">Enter Insert mode before the cursor.</string>
+    <string name="cheat_vim_normal_mode_title">Normal mode</string>
+    <string name="cheat_vim_normal_mode_note">Exit Insert or Visual mode and return to Normal mode.</string>
+    <string name="cheat_vim_save_write_title">Save (write)</string>
+    <string name="cheat_vim_save_write_note">Save the current file.</string>
+    <string name="cheat_vim_quit_title">Quit</string>
+    <string name="cheat_vim_quit_note">Quit Vim (fails if there are unsaved changes).</string>
+    <string name="cheat_vim_save_quit_title">Save &amp; quit</string>
+    <string name="cheat_vim_save_quit_note">Save the current file and quit Vim.</string>
+    <string name="cheat_vim_force_quit_title">Force quit</string>
+    <string name="cheat_vim_force_quit_note">Quit Vim immediately and discard any unsaved changes.</string>
+    <string name="cheat_vim_navigation_category">Navigation</string>
+    <string name="cheat_vim_basic_movement_title">Basic movement</string>
+    <string name="cheat_vim_basic_movement_note">Move cursor left, down, up, and right respectively.</string>
+    <string name="cheat_vim_word_forward_title">Word forward</string>
+    <string name="cheat_vim_word_forward_note">Move forward to the beginning of the next word.</string>
+    <string name="cheat_vim_word_backward_title">Word backward</string>
+    <string name="cheat_vim_word_backward_note">Move backward to the beginning of the previous word.</string>
+    <string name="cheat_vim_start_end_of_line_title">Start/end of line</string>
+    <string name="cheat_vim_start_end_of_line_note">Move to the very beginning (0) or end ($) of the current line.</string>
+    <string name="cheat_vim_file_top_bottom_title">File top/bottom</string>
+    <string name="cheat_vim_file_top_bottom_note">Move to the first line (gg) or the last line (G) of the document.</string>
+    <string name="cheat_vim_editing_category">Editing</string>
+    <string name="cheat_vim_delete_line_title">Delete line</string>
+    <string name="cheat_vim_delete_line_note">Delete the current line and copy it to the clipboard (register).</string>
+    <string name="cheat_vim_delete_word_title">Delete word</string>
+    <string name="cheat_vim_delete_word_note">Delete from the cursor to the start of the next word.</string>
+    <string name="cheat_vim_undo_redo_title">Undo / redo</string>
+    <string name="cheat_vim_undo_redo_note">Undo the last action (u) or redo the last undone action (Ctrl+r).</string>
+    <string name="cheat_vim_copy_line_title">Copy line</string>
+    <string name="cheat_vim_copy_line_note">Yank (copy) the current line.</string>
+    <string name="cheat_vim_paste_title">Paste</string>
+    <string name="cheat_vim_paste_note">Paste the contents of the clipboard after the cursor.</string>
+    <string name="cheat_vim_search_replace_category">Search &amp; replace</string>
+    <string name="cheat_vim_search_forward_title">Search forward</string>
+    <string name="cheat_vim_search_forward_note">Search forward in the document for the specified pattern.</string>
+    <string name="cheat_vim_search_backward_title">Search backward</string>
+    <string name="cheat_vim_search_backward_note">Search backward in the document for the specified pattern.</string>
+    <string name="cheat_vim_next_prev_match_title">Next/prev match</string>
+    <string name="cheat_vim_next_prev_match_note">Jump to the next (n) or previous (N) search match.</string>
+    <string name="cheat_vim_global_replace_title">Global replace</string>
+    <string name="cheat_vim_global_replace_note">Replace all occurrences of \'old\' with \'new\' throughout the entire file.</string>
+
+    <!-- SQL -->
+    <string name="cheat_sql_querying_data_category">Querying data</string>
+    <string name="cheat_sql_select_all_title">Select all</string>
+    <string name="cheat_sql_select_all_note">Retrieve all columns and rows from a table.</string>
+    <string name="cheat_sql_select_distinct_title">Select distinct</string>
+    <string name="cheat_sql_select_distinct_note">Retrieve unique values from a specific column.</string>
+    <string name="cheat_sql_filter_results_title">Filter results</string>
+    <string name="cheat_sql_filter_results_note">Filter rows based on a specific condition.</string>
+    <string name="cheat_sql_sort_results_title">Sort results</string>
+    <string name="cheat_sql_sort_results_note">Sort the result set in descending order based on a column.</string>
+    <string name="cheat_sql_data_modification_category">Data modification</string>
+    <string name="cheat_sql_insert_row_title">Insert row</string>
+    <string name="cheat_sql_insert_row_note">Add a new record into a table.</string>
+    <string name="cheat_sql_update_row_title">Update row</string>
+    <string name="cheat_sql_update_row_note">Modify existing records in a table matching a condition.</string>
+    <string name="cheat_sql_delete_row_title">Delete row</string>
+    <string name="cheat_sql_delete_row_note">Remove records from a table matching a condition.</string>
+    <string name="cheat_sql_joins_aggregation_category">Joins &amp; aggregation</string>
+    <string name="cheat_sql_inner_join_title">Inner join</string>
+    <string name="cheat_sql_inner_join_note">Return rows that have matching values in both tables.</string>
+    <string name="cheat_sql_left_join_title">Left join</string>
+    <string name="cheat_sql_left_join_note">Return all rows from the left table, and matched rows from the right.</string>
+    <string name="cheat_sql_count_rows_title">Count rows</string>
+    <string name="cheat_sql_count_rows_note">Count the total number of rows in a table.</string>
+    <!-- The SQL clause GROUP BY -->
+    <string name="cheat_sql_group_by_title">Group by</string>
+    <string name="cheat_sql_group_by_note">Group rows that have the same values into summary rows.</string>
+
+    <!-- ADB -->
+    <string name="cheat_adb_devices_connection_category">Devices &amp; connection</string>
+    <string name="cheat_adb_list_devices_title">List devices</string>
+    <string name="cheat_adb_list_devices_note">List all connected physical devices and emulators.</string>
+    <string name="cheat_adb_connect_wi_fi_title">Connect Wi-Fi</string>
+    <string name="cheat_adb_connect_wi_fi_note">Connect to an Android device over Wi-Fi TCP/IP.</string>
+    <string name="cheat_adb_restart_server_title">Restart server</string>
+    <string name="cheat_adb_restart_server_note">Restart the ADB background daemon.</string>
+    <string name="cheat_adb_app_management_category">App management</string>
+    <string name="cheat_adb_install_apk_title">Install APK</string>
+    <string name="cheat_adb_install_apk_note">Install an Android application package to the device.</string>
+    <string name="cheat_adb_uninstall_app_title">Uninstall app</string>
+    <string name="cheat_adb_uninstall_app_note">Uninstall an application using its package name.</string>
+    <string name="cheat_adb_clear_app_data_title">Clear app data</string>
+    <string name="cheat_adb_clear_app_data_note">Clear all data and cache for a specific application.</string>
+    <string name="cheat_adb_files_shell_category">Files &amp; shell</string>
+    <string name="cheat_adb_push_file_title">Push file</string>
+    <string name="cheat_adb_push_file_note">Copy a file from your computer to the Android device.</string>
+    <string name="cheat_adb_pull_file_title">Pull file</string>
+    <string name="cheat_adb_pull_file_note">Copy a file from the Android device to your computer.</string>
+    <string name="cheat_adb_open_shell_title">Open shell</string>
+    <string name="cheat_adb_open_shell_note">Open an interactive Linux command-line shell on the device.</string>
+    <string name="cheat_adb_view_logs_title">View logs</string>
+    <string name="cheat_adb_view_logs_note">View the system and application log output in real-time.</string>
+
+    <!-- npm / pip -->
+    <string name="cheat_packages_npm_install_title">Install</string>
+    <string name="cheat_packages_npm_install_note">Install the dependencies in package.json.</string>
+    <string name="cheat_packages_clean_install_title">Clean install</string>
+    <string name="cheat_packages_clean_install_note">Install exactly what package-lock.json lists. Use it in CI.</string>
+    <string name="cheat_packages_npm_add_package_title">Add package</string>
+    <string name="cheat_packages_npm_add_package_note">Add a runtime dependency.</string>
+    <string name="cheat_packages_add_dev_package_title">Add dev package</string>
+    <string name="cheat_packages_add_dev_package_note">Add a development dependency.</string>
+    <string name="cheat_packages_npm_run_script_title">Run script</string>
+    <string name="cheat_packages_npm_run_script_note">Run a script from package.json.</string>
+    <!-- Packages that have a newer version -->
+    <string name="cheat_packages_npm_outdated_title">Outdated</string>
+    <string name="cheat_packages_npm_outdated_note">List packages with newer versions.</string>
+    <string name="cheat_packages_why_installed_title">Why installed</string>
+    <string name="cheat_packages_why_installed_note">Show which packages depend on a package.</string>
+    <string name="cheat_packages_npm_run_without_install_title">Run without install</string>
+    <string name="cheat_packages_npm_run_without_install_note">Run a package\'s binary without installing it globally.</string>
+    <string name="cheat_packages_fix_advisories_title">Fix advisories</string>
+    <string name="cheat_packages_fix_advisories_note">Upgrade packages with known vulnerabilities.</string>
+    <string name="cheat_packages_pnpm_install_title">Install</string>
+    <string name="cheat_packages_pnpm_install_note">Install the dependencies.</string>
+    <string name="cheat_packages_pnpm_add_package_title">Add package</string>
+    <string name="cheat_packages_pnpm_add_package_note">Add a dependency. Use -D for a dev dependency.</string>
+    <string name="cheat_packages_pnpm_run_script_title">Run script</string>
+    <string name="cheat_packages_pnpm_run_script_note">Run a script from package.json.</string>
+    <string name="cheat_packages_pnpm_run_without_install_title">Run without install</string>
+    <string name="cheat_packages_pnpm_run_without_install_note">Like npx: run a package once.</string>
+    <string name="cheat_packages_create_venv_title">Create venv</string>
+    <string name="cheat_packages_create_venv_note">Create a virtual environment in .venv.</string>
+    <string name="cheat_packages_activate_venv_title">Activate venv</string>
+    <string name="cheat_packages_activate_venv_note">Use the venv in this shell. On Windows: .venv\\Scripts\\activate</string>
+    <string name="cheat_packages_install_package_title">Install package</string>
+    <string name="cheat_packages_install_package_note">Install a package into the active environment.</string>
+    <string name="cheat_packages_install_from_file_title">Install from file</string>
+    <string name="cheat_packages_install_from_file_note">Install every package listed in a requirements file.</string>
+    <!-- The pip command "freeze": record the installed versions -->
+    <string name="cheat_packages_freeze_title">Freeze</string>
+    <string name="cheat_packages_freeze_note">Write the installed versions to a requirements file.</string>
+    <!-- Packages that have a newer version -->
+    <string name="cheat_packages_pip_outdated_title">Outdated</string>
+    <string name="cheat_packages_pip_outdated_note">List packages with newer versions.</string>
+    <string name="cheat_packages_package_info_title">Package info</string>
+    <string name="cheat_packages_package_info_note">Show version, location and dependencies of a package.</string>
+
+    <!-- PowerShell -->
+    <string name="cheat_powershell_files_category">Files</string>
+    <string name="cheat_powershell_list_files_title">List files</string>
+    <string name="cheat_powershell_list_files_note">List files, including hidden ones (alias ls, dir).</string>
+    <string name="cheat_powershell_find_files_title">Find files</string>
+    <string name="cheat_powershell_find_files_note">Search subfolders for matching file names.</string>
+    <!-- Show the end of a file and follow it, like the command "tail" -->
+    <string name="cheat_powershell_tail_a_file_title">Tail a file</string>
+    <string name="cheat_powershell_tail_a_file_note">Show the last 50 lines and follow new ones.</string>
+    <string name="cheat_powershell_search_text_title">Search text</string>
+    <string name="cheat_powershell_search_text_note">Find lines that match a pattern, like grep.</string>
+    <string name="cheat_powershell_copy_folder_title">Copy folder</string>
+    <string name="cheat_powershell_copy_folder_note">Copy a folder and its contents.</string>
+    <string name="cheat_powershell_delete_folder_title">Delete folder</string>
+    <string name="cheat_powershell_delete_folder_note">Delete a folder and its contents. Use with caution.</string>
+    <string name="cheat_powershell_new_folder_title">New folder</string>
+    <string name="cheat_powershell_new_folder_note">Create a folder.</string>
+    <string name="cheat_powershell_system_category">System</string>
+    <string name="cheat_powershell_top_processes_title">Top processes</string>
+    <string name="cheat_powershell_top_processes_note">Show the ten processes using the most CPU.</string>
+    <string name="cheat_powershell_stop_process_title">Stop process</string>
+    <string name="cheat_powershell_stop_process_note">End processes by name.</string>
+    <string name="cheat_powershell_running_services_title">Running services</string>
+    <string name="cheat_powershell_running_services_note">List running services.</string>
+    <string name="cheat_powershell_listening_ports_title">Listening ports</string>
+    <string name="cheat_powershell_listening_ports_note">List TCP ports that accept connections.</string>
+    <string name="cheat_powershell_test_a_port_title">Test a port</string>
+    <string name="cheat_powershell_test_a_port_note">Check whether a host accepts connections on a port.</string>
+    <string name="cheat_powershell_show_path_title">Show PATH</string>
+    <string name="cheat_powershell_show_path_note">Print each PATH entry on its own line.</string>
+    <string name="cheat_powershell_where_is_a_command_title">Where is a command</string>
+    <string name="cheat_powershell_where_is_a_command_note">Show where a command comes from, like which.</string>
+    <!-- Usage examples of a command -->
+    <string name="cheat_powershell_examples_title">Examples</string>
+    <string name="cheat_powershell_examples_note">Show usage examples for a cmdlet.</string>
+</resources>

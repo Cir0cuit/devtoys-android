@@ -32,19 +32,24 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.designsystem.LocalSlabColor
 import com.cir0cuit.devtoys.core.ui.LongTextNote
+import com.cir0cuit.devtoys.core.ui.R as UiR
+import com.cir0cuit.devtoys.core.ui.UiText
+import com.cir0cuit.devtoys.core.ui.asString
 import com.cir0cuit.devtoys.core.ui.previewOf
 import com.cir0cuit.devtoys.core.ui.rememberFileSaver
+import com.cir0cuit.devtoys.core.ui.uiText
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
 /** Result of a conversion: [text] or [bytes], or an [error] to show instead. */
-internal class Conversion(val text: String = "", val bytes: ByteArray? = null, val error: String? = null, val warning: String? = null)
+internal class Conversion(val text: String = "", val bytes: ByteArray? = null, val error: UiText? = null, val warning: UiText? = null)
 
 /** Decoded [bytes] as text when they are text. */
 internal fun conversionOf(bytes: ByteArray): Conversion = utf8OrNull(bytes)?.let { Conversion(it) } ?: Conversion(bytes = bytes)
@@ -63,7 +68,7 @@ internal fun rememberConversion(input: String, settings: Any?, live: Any? = null
             try {
                 if (input.isEmpty()) Conversion() else compute(input)
             } catch (e: IllegalArgumentException) {
-                Conversion(error = e.message ?: "This input could not be converted.")
+                Conversion(error = e.uiText() ?: uiText(R.string.encoders_error_not_converted))
             }
         }
     }
@@ -75,7 +80,7 @@ internal fun launchPicker(context: Context, launch: () -> Unit) {
     try {
         launch()
     } catch (e: ActivityNotFoundException) {
-        Toast.makeText(context, "No file manager found", Toast.LENGTH_LONG).show()
+        Toast.makeText(context, UiR.string.common_no_file_manager, Toast.LENGTH_LONG).show()
     }
 }
 
@@ -84,7 +89,7 @@ internal fun SaveButton(onClick: () -> Unit) {
     FilledTonalButton(onClick = onClick) {
         Icon(Icons.Default.Save, contentDescription = null, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(8.dp))
-        Text("Save", maxLines = 1)
+        Text(stringResource(UiR.string.common_save), maxLines = 1)
     }
 }
 
@@ -111,13 +116,18 @@ internal fun ValueSlab(rows: List<Pair<String, String>>, modifier: Modifier = Mo
                         Text(shown.ifEmpty { "-" }, style = CodeTextStyle, color = MaterialTheme.colorScheme.onSurface)
                     }
                     IconButton(onClick = copy, enabled = value.isNotEmpty()) {
-                        Icon(Icons.Default.ContentCopy, contentDescription = "Copy $label", modifier = Modifier.size(20.dp))
+                        Icon(Icons.Default.ContentCopy, contentDescription = stringResource(UiR.string.common_copy_named, label), modifier = Modifier.size(20.dp))
                     }
                 }
                 if (shown.length < value.length) LongTextNote(shown.length, value.length)
             }
         }
     }
+}
+
+@Composable
+internal fun ErrorText(message: UiText, modifier: Modifier = Modifier) {
+    ErrorText(message.asString(), modifier)
 }
 
 @Composable
@@ -139,13 +149,13 @@ internal fun NoWrapOutputPanel(content: String, label: String, modifier: Modifie
                 Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
                 if (content.isNotEmpty()) {
                     IconButton(onClick = { clipboard.setText(AnnotatedString(content)) }) {
-                        Icon(Icons.Default.ContentCopy, contentDescription = "Copy $label", modifier = Modifier.size(20.dp))
+                        Icon(Icons.Default.ContentCopy, contentDescription = stringResource(UiR.string.common_copy_named, label), modifier = Modifier.size(20.dp))
                     }
                 }
             }
             SelectionContainer {
                 Text(
-                    shown.ifEmpty { "The result appears here." },
+                    shown.ifEmpty { stringResource(UiR.string.common_output_empty) },
                     style = CodeTextStyle,
                     color = if (content.isEmpty()) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
                     softWrap = false,
@@ -173,7 +183,7 @@ internal fun BinaryOutput(
     Column(modifier) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                "Binary data · ${type?.first ?: "unknown type"} · ${formatSize(bytes.size)}",
+                stringResource(R.string.encoders_binary_summary, stringResource(type?.first ?: R.string.encoders_type_unknown), formatSize(bytes.size)),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.weight(1f)
@@ -181,6 +191,6 @@ internal fun BinaryOutput(
             SaveButton { save(fileName ?: "decoded.${type?.second ?: "bin"}", bytes) }
         }
         Spacer(Modifier.height(8.dp))
-        NoWrapOutputPanel(dump, label = if (bytes.size > DUMP_MAX_BYTES) "Hex dump (first 4 KB)" else "Hex dump")
+        NoWrapOutputPanel(dump, label = stringResource(if (bytes.size > DUMP_MAX_BYTES) R.string.encoders_hex_dump_beginning else R.string.encoders_hex_dump))
     }
 }

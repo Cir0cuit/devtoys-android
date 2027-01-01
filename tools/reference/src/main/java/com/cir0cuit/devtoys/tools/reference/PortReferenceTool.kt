@@ -1,5 +1,6 @@
 package com.cir0cuit.devtoys.tools.reference
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -29,196 +30,207 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
+import com.cir0cuit.devtoys.core.ui.Strings
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.UiText
+import com.cir0cuit.devtoys.core.ui.asString
+import com.cir0cuit.devtoys.core.ui.rememberStrings
+import com.cir0cuit.devtoys.core.ui.uiText
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
 import com.cir0cuit.devtoys.tools.base.ToolDescriptor
 import kotlin.random.Random
 
-internal class Port(val number: Int, val protocol: String, val service: String, val note: String)
+internal class Port(val number: Int, val protocol: String, val service: String, val note: UiText) {
+    constructor(number: Int, protocol: String, service: String, @StringRes note: Int) : this(number, protocol, service, uiText(note))
+
+    /** For a note that is only the name of a product or protocol. */
+    constructor(number: Int, protocol: String, service: String, name: String) : this(number, protocol, service, UiText.Plain(name))
+}
 
 private const val TCP = "TCP"
 private const val UDP = "UDP"
 private const val BOTH = "TCP/UDP"
 
 internal val PORTS = listOf(
-    Port(20, TCP, "ftp-data", "FTP data transfer"),
-    Port(21, TCP, "ftp", "FTP control"),
-    Port(22, TCP, "ssh", "SSH, SFTP and scp"),
-    Port(23, TCP, "telnet", "Telnet, unencrypted"),
-    Port(25, TCP, "smtp", "Mail relay between servers"),
-    Port(53, BOTH, "dns", "DNS queries"),
-    Port(67, UDP, "dhcp", "DHCP server"),
-    Port(68, UDP, "dhcp", "DHCP client"),
-    Port(69, UDP, "tftp", "Trivial FTP, network boot"),
+    Port(20, TCP, "ftp-data", R.string.port_20_note),
+    Port(21, TCP, "ftp", R.string.port_21_note),
+    Port(22, TCP, "ssh", R.string.port_22_note),
+    Port(23, TCP, "telnet", R.string.port_23_note),
+    Port(25, TCP, "smtp", R.string.port_25_note),
+    Port(53, BOTH, "dns", R.string.port_53_note),
+    Port(67, UDP, "dhcp", R.string.port_67_note),
+    Port(68, UDP, "dhcp", R.string.port_68_note),
+    Port(69, UDP, "tftp", R.string.port_69_note),
     Port(80, TCP, "http", "HTTP"),
-    Port(88, BOTH, "kerberos", "Kerberos authentication"),
-    Port(102, TCP, "s7", "Siemens S7 PLC (ISO-TSAP)"),
-    Port(110, TCP, "pop3", "POP3 mail"),
-    Port(111, BOTH, "rpcbind", "ONC RPC port mapper"),
-    Port(113, TCP, "ident", "Ident protocol"),
-    Port(119, TCP, "nntp", "Usenet news"),
-    Port(123, UDP, "ntp", "Time synchronization"),
-    Port(135, TCP, "msrpc", "Microsoft RPC endpoint mapper"),
-    Port(137, UDP, "netbios-ns", "NetBIOS name service"),
-    Port(138, UDP, "netbios-dgm", "NetBIOS datagram service"),
-    Port(139, TCP, "netbios-ssn", "NetBIOS session, SMB over NetBIOS"),
-    Port(143, TCP, "imap", "IMAP mail"),
-    Port(161, UDP, "snmp", "SNMP queries"),
-    Port(162, UDP, "snmptrap", "SNMP traps"),
-    Port(179, TCP, "bgp", "BGP routing"),
-    Port(389, BOTH, "ldap", "LDAP directory"),
+    Port(88, BOTH, "kerberos", R.string.port_88_note),
+    Port(102, TCP, "s7", R.string.port_102_note),
+    Port(110, TCP, "pop3", R.string.port_110_note),
+    Port(111, BOTH, "rpcbind", R.string.port_111_note),
+    Port(113, TCP, "ident", R.string.port_113_note),
+    Port(119, TCP, "nntp", R.string.port_119_note),
+    Port(123, UDP, "ntp", R.string.port_123_note),
+    Port(135, TCP, "msrpc", R.string.port_135_note),
+    Port(137, UDP, "netbios-ns", R.string.port_137_note),
+    Port(138, UDP, "netbios-dgm", R.string.port_138_note),
+    Port(139, TCP, "netbios-ssn", R.string.port_139_note),
+    Port(143, TCP, "imap", R.string.port_143_note),
+    Port(161, UDP, "snmp", R.string.port_161_note),
+    Port(162, UDP, "snmptrap", R.string.port_162_note),
+    Port(179, TCP, "bgp", R.string.port_179_note),
+    Port(389, BOTH, "ldap", R.string.port_389_note),
     Port(427, BOTH, "slp", "Service Location Protocol"),
-    Port(443, BOTH, "https", "HTTPS; UDP carries HTTP/3 (QUIC)"),
-    Port(445, TCP, "smb", "SMB, Windows file sharing"),
-    Port(465, TCP, "smtps", "Mail submission over implicit TLS"),
+    Port(443, BOTH, "https", R.string.port_443_note),
+    Port(445, TCP, "smb", R.string.port_445_note),
+    Port(465, TCP, "smtps", R.string.port_465_note),
     Port(500, UDP, "isakmp", "IPsec IKE"),
     Port(502, TCP, "modbus", "Modbus TCP"),
     Port(514, UDP, "syslog", "Syslog"),
-    Port(515, TCP, "lpd", "Line printer daemon"),
-    Port(520, UDP, "rip", "RIP routing"),
-    Port(546, UDP, "dhcpv6-client", "DHCPv6 client"),
-    Port(547, UDP, "dhcpv6-server", "DHCPv6 server"),
+    Port(515, TCP, "lpd", R.string.port_515_note),
+    Port(520, UDP, "rip", R.string.port_520_note),
+    Port(546, UDP, "dhcpv6-client", R.string.port_546_note),
+    Port(547, UDP, "dhcpv6-server", R.string.port_547_note),
     Port(548, TCP, "afp", "Apple Filing Protocol"),
-    Port(554, BOTH, "rtsp", "RTSP streaming, IP cameras"),
-    Port(587, TCP, "submission", "Mail submission with STARTTLS"),
+    Port(554, BOTH, "rtsp", R.string.port_554_note),
+    Port(587, TCP, "submission", R.string.port_587_note),
     Port(631, BOTH, "ipp", "Internet Printing Protocol, CUPS"),
-    Port(636, TCP, "ldaps", "LDAP over TLS"),
-    Port(853, BOTH, "domain-s", "DNS over TLS / QUIC"),
-    Port(873, TCP, "rsync", "rsync daemon"),
-    Port(989, TCP, "ftps-data", "FTP data over TLS"),
-    Port(990, TCP, "ftps", "FTP control over TLS"),
-    Port(993, TCP, "imaps", "IMAP over TLS"),
-    Port(995, TCP, "pop3s", "POP3 over TLS"),
-    Port(1080, TCP, "socks", "SOCKS proxy"),
-    Port(1099, TCP, "rmiregistry", "Java RMI registry"),
+    Port(636, TCP, "ldaps", R.string.port_636_note),
+    Port(853, BOTH, "domain-s", R.string.port_853_note),
+    Port(873, TCP, "rsync", R.string.port_873_note),
+    Port(989, TCP, "ftps-data", R.string.port_989_note),
+    Port(990, TCP, "ftps", R.string.port_990_note),
+    Port(993, TCP, "imaps", R.string.port_993_note),
+    Port(995, TCP, "pop3s", R.string.port_995_note),
+    Port(1080, TCP, "socks", R.string.port_1080_note),
+    Port(1099, TCP, "rmiregistry", R.string.port_1099_note),
     Port(1194, UDP, "openvpn", "OpenVPN"),
     Port(1433, TCP, "mssql", "Microsoft SQL Server"),
     Port(1434, UDP, "mssql-browser", "SQL Server Browser"),
-    Port(1521, TCP, "oracle", "Oracle database listener"),
-    Port(1701, UDP, "l2tp", "L2TP VPN"),
-    Port(1723, TCP, "pptp", "PPTP VPN"),
-    Port(1812, UDP, "radius", "RADIUS authentication"),
-    Port(1813, UDP, "radius-acct", "RADIUS accounting"),
+    Port(1521, TCP, "oracle", R.string.port_1521_note),
+    Port(1701, UDP, "l2tp", R.string.port_1701_note),
+    Port(1723, TCP, "pptp", R.string.port_1723_note),
+    Port(1812, UDP, "radius", R.string.port_1812_note),
+    Port(1813, UDP, "radius-acct", R.string.port_1813_note),
     Port(1883, TCP, "mqtt", "MQTT"),
-    Port(1900, UDP, "ssdp", "SSDP / UPnP discovery"),
-    Port(1935, TCP, "rtmp", "RTMP streaming"),
+    Port(1900, UDP, "ssdp", R.string.port_1900_note),
+    Port(1935, TCP, "rtmp", R.string.port_1935_note),
     Port(2049, BOTH, "nfs", "Network File System"),
-    Port(2181, TCP, "zookeeper", "ZooKeeper client"),
-    Port(2222, TCP, "ssh-alt", "Common alternate SSH port"),
-    Port(2375, TCP, "docker", "Docker API without TLS. Never expose it"),
-    Port(2376, TCP, "docker-tls", "Docker API over TLS"),
-    Port(2377, TCP, "swarm", "Docker Swarm cluster management"),
-    Port(2379, TCP, "etcd", "etcd client API"),
-    Port(2380, TCP, "etcd-peer", "etcd peer traffic"),
-    Port(3000, TCP, "dev-server", "Grafana; Node.js and Rails dev servers"),
+    Port(2181, TCP, "zookeeper", R.string.port_2181_note),
+    Port(2222, TCP, "ssh-alt", R.string.port_2222_note),
+    Port(2375, TCP, "docker", R.string.port_2375_note),
+    Port(2376, TCP, "docker-tls", R.string.port_2376_note),
+    Port(2377, TCP, "swarm", R.string.port_2377_note),
+    Port(2379, TCP, "etcd", R.string.port_2379_note),
+    Port(2380, TCP, "etcd-peer", R.string.port_2380_note),
+    Port(3000, TCP, "dev-server", R.string.port_3000_note),
     Port(3100, TCP, "loki", "Grafana Loki"),
-    Port(3128, TCP, "squid", "Squid HTTP proxy"),
-    Port(3260, TCP, "iscsi", "iSCSI storage"),
-    Port(3268, TCP, "globalcatalog", "Active Directory Global Catalog"),
-    Port(3306, TCP, "mysql", "MySQL and MariaDB"),
-    Port(3389, BOTH, "rdp", "Remote Desktop"),
-    Port(3478, BOTH, "stun", "STUN / TURN for WebRTC"),
+    Port(3128, TCP, "squid", R.string.port_3128_note),
+    Port(3260, TCP, "iscsi", R.string.port_3260_note),
+    Port(3268, TCP, "globalcatalog", R.string.port_3268_note),
+    Port(3306, TCP, "mysql", R.string.port_3306_note),
+    Port(3389, BOTH, "rdp", R.string.port_3389_note),
+    Port(3478, BOTH, "stun", R.string.port_3478_note),
     Port(3690, TCP, "svn", "Subversion"),
-    Port(4040, TCP, "spark-ui", "Spark application UI"),
-    Port(4200, TCP, "angular", "Angular dev server"),
-    Port(4222, TCP, "nats", "NATS messaging"),
-    Port(4317, TCP, "otlp-grpc", "OpenTelemetry OTLP over gRPC"),
-    Port(4318, TCP, "otlp-http", "OpenTelemetry OTLP over HTTP"),
-    Port(4369, TCP, "epmd", "Erlang port mapper, RabbitMQ"),
-    Port(4500, UDP, "ipsec-nat-t", "IPsec NAT traversal"),
-    Port(4789, UDP, "vxlan", "VXLAN overlay networks"),
-    Port(4840, TCP, "opc-ua", "OPC UA industrial automation"),
-    Port(5000, TCP, "dev-server", "Flask dev server, Docker registry, macOS AirPlay"),
-    Port(5005, TCP, "jdwp", "Common Java debugger (JDWP) port"),
-    Port(5037, TCP, "adb-server", "ADB server on the computer"),
-    Port(5044, TCP, "beats", "Logstash Beats input"),
-    Port(5060, BOTH, "sip", "SIP VoIP signaling"),
-    Port(5061, TCP, "sips", "SIP over TLS"),
-    Port(5173, TCP, "vite", "Vite dev server"),
-    Port(5222, TCP, "xmpp", "XMPP client connections"),
-    Port(5228, TCP, "fcm", "Google Play services and Firebase Cloud Messaging"),
-    Port(5353, UDP, "mdns", "Multicast DNS, Bonjour"),
+    Port(4040, TCP, "spark-ui", R.string.port_4040_note),
+    Port(4200, TCP, "angular", R.string.port_4200_note),
+    Port(4222, TCP, "nats", R.string.port_4222_note),
+    Port(4317, TCP, "otlp-grpc", R.string.port_4317_note),
+    Port(4318, TCP, "otlp-http", R.string.port_4318_note),
+    Port(4369, TCP, "epmd", R.string.port_4369_note),
+    Port(4500, UDP, "ipsec-nat-t", R.string.port_4500_note),
+    Port(4789, UDP, "vxlan", R.string.port_4789_note),
+    Port(4840, TCP, "opc-ua", R.string.port_4840_note),
+    Port(5000, TCP, "dev-server", R.string.port_5000_note),
+    Port(5005, TCP, "jdwp", R.string.port_5005_note),
+    Port(5037, TCP, "adb-server", R.string.port_5037_note),
+    Port(5044, TCP, "beats", R.string.port_5044_note),
+    Port(5060, BOTH, "sip", R.string.port_5060_note),
+    Port(5061, TCP, "sips", R.string.port_5061_note),
+    Port(5173, TCP, "vite", R.string.port_5173_note),
+    Port(5222, TCP, "xmpp", R.string.port_5222_note),
+    Port(5228, TCP, "fcm", R.string.port_5228_note),
+    Port(5353, UDP, "mdns", R.string.port_5353_note),
     Port(5432, TCP, "postgresql", "PostgreSQL"),
-    Port(5554, TCP, "emulator-console", "Android emulator console"),
-    Port(5555, TCP, "adb", "ADB over TCP/IP on the device"),
+    Port(5554, TCP, "emulator-console", R.string.port_5554_note),
+    Port(5555, TCP, "adb", R.string.port_5555_note),
     Port(5601, TCP, "kibana", "Kibana"),
     Port(5672, TCP, "amqp", "AMQP, RabbitMQ"),
-    Port(5683, UDP, "coap", "CoAP for IoT"),
-    Port(5900, TCP, "vnc", "VNC, display :0"),
+    Port(5683, UDP, "coap", R.string.port_5683_note),
+    Port(5900, TCP, "vnc", R.string.port_5900_note),
     Port(5938, TCP, "teamviewer", "TeamViewer"),
     Port(5984, TCP, "couchdb", "CouchDB"),
-    Port(5985, TCP, "winrm", "Windows Remote Management over HTTP"),
-    Port(5986, TCP, "winrm-https", "Windows Remote Management over HTTPS"),
-    Port(6000, TCP, "x11", "X11, display :0"),
+    Port(5985, TCP, "winrm", R.string.port_5985_note),
+    Port(5986, TCP, "winrm-https", R.string.port_5986_note),
+    Port(6000, TCP, "x11", R.string.port_6000_note),
     Port(6006, TCP, "tensorboard", "TensorBoard, Storybook"),
     Port(6379, TCP, "redis", "Redis"),
-    Port(6443, TCP, "kube-apiserver", "Kubernetes API server"),
+    Port(6443, TCP, "kube-apiserver", R.string.port_6443_note),
     Port(6667, TCP, "irc", "IRC"),
     Port(6881, BOTH, "bittorrent", "BitTorrent"),
-    Port(7000, TCP, "cassandra", "Cassandra inter-node traffic"),
-    Port(7077, TCP, "spark", "Spark standalone master"),
-    Port(7474, TCP, "neo4j", "Neo4j browser"),
-    Port(7687, TCP, "bolt", "Neo4j Bolt protocol"),
-    Port(7946, BOTH, "gossip", "Docker Swarm and Serf node discovery"),
-    Port(8000, TCP, "http-alt", "Django and Python http.server"),
-    Port(8009, TCP, "ajp", "Tomcat AJP connector"),
-    Port(8080, TCP, "http-alt", "Alternate HTTP, Tomcat, proxies"),
-    Port(8081, TCP, "metro", "React Native Metro bundler, alternate HTTP"),
-    Port(8086, TCP, "influxdb", "InfluxDB HTTP API"),
-    Port(8088, TCP, "yarn", "Hadoop YARN resource manager UI"),
-    Port(8096, TCP, "jellyfin", "Jellyfin media server"),
-    Port(8125, UDP, "statsd", "StatsD metrics"),
-    Port(8161, TCP, "activemq-web", "ActiveMQ web console"),
+    Port(7000, TCP, "cassandra", R.string.port_7000_note),
+    Port(7077, TCP, "spark", R.string.port_7077_note),
+    Port(7474, TCP, "neo4j", R.string.port_7474_note),
+    Port(7687, TCP, "bolt", R.string.port_7687_note),
+    Port(7946, BOTH, "gossip", R.string.port_7946_note),
+    Port(8000, TCP, "http-alt", R.string.port_8000_note),
+    Port(8009, TCP, "ajp", R.string.port_8009_note),
+    Port(8080, TCP, "http-alt", R.string.port_8080_note),
+    Port(8081, TCP, "metro", R.string.port_8081_note),
+    Port(8086, TCP, "influxdb", R.string.port_8086_note),
+    Port(8088, TCP, "yarn", R.string.port_8088_note),
+    Port(8096, TCP, "jellyfin", R.string.port_8096_note),
+    Port(8125, UDP, "statsd", R.string.port_8125_note),
+    Port(8161, TCP, "activemq-web", R.string.port_8161_note),
     Port(8200, TCP, "vault", "HashiCorp Vault"),
-    Port(8384, TCP, "syncthing-gui", "Syncthing web GUI"),
-    Port(8443, TCP, "https-alt", "Alternate HTTPS"),
-    Port(8472, UDP, "flannel", "Flannel VXLAN backend"),
-    Port(8500, TCP, "consul", "Consul HTTP API"),
+    Port(8384, TCP, "syncthing-gui", R.string.port_8384_note),
+    Port(8443, TCP, "https-alt", R.string.port_8443_note),
+    Port(8472, UDP, "flannel", R.string.port_8472_note),
+    Port(8500, TCP, "consul", R.string.port_8500_note),
     Port(8761, TCP, "eureka", "Spring Cloud Eureka"),
-    Port(8883, TCP, "mqtts", "MQTT over TLS"),
+    Port(8883, TCP, "mqtts", R.string.port_8883_note),
     Port(8888, TCP, "jupyter", "Jupyter Notebook"),
-    Port(9000, TCP, "php-fpm", "PHP-FPM, SonarQube, MinIO API"),
-    Port(9042, TCP, "cql", "Cassandra CQL clients"),
+    Port(9000, TCP, "php-fpm", R.string.port_9000_note),
+    Port(9042, TCP, "cql", R.string.port_9042_note),
     Port(9090, TCP, "prometheus", "Prometheus"),
-    Port(9092, TCP, "kafka", "Kafka broker"),
+    Port(9092, TCP, "kafka", R.string.port_9092_note),
     Port(9093, TCP, "alertmanager", "Prometheus Alertmanager"),
-    Port(9100, TCP, "node-exporter", "Prometheus node exporter, raw printing"),
-    Port(9200, TCP, "elasticsearch", "Elasticsearch HTTP API"),
-    Port(9222, TCP, "devtools", "Chrome remote debugging"),
-    Port(9229, TCP, "node-inspect", "Node.js inspector"),
-    Port(9300, TCP, "es-transport", "Elasticsearch node transport"),
-    Port(9411, TCP, "zipkin", "Zipkin tracing"),
-    Port(9418, TCP, "git", "Git protocol"),
-    Port(9870, TCP, "hdfs-ui", "HDFS NameNode web UI"),
+    Port(9100, TCP, "node-exporter", R.string.port_9100_note),
+    Port(9200, TCP, "elasticsearch", R.string.port_9200_note),
+    Port(9222, TCP, "devtools", R.string.port_9222_note),
+    Port(9229, TCP, "node-inspect", R.string.port_9229_note),
+    Port(9300, TCP, "es-transport", R.string.port_9300_note),
+    Port(9411, TCP, "zipkin", R.string.port_9411_note),
+    Port(9418, TCP, "git", R.string.port_9418_note),
+    Port(9870, TCP, "hdfs-ui", R.string.port_9870_note),
     Port(9993, UDP, "zerotier", "ZeroTier"),
-    Port(10250, TCP, "kubelet", "Kubelet API"),
+    Port(10250, TCP, "kubelet", R.string.port_10250_note),
     Port(11211, BOTH, "memcached", "Memcached"),
-    Port(15672, TCP, "rabbitmq-ui", "RabbitMQ management UI"),
-    Port(16686, TCP, "jaeger-ui", "Jaeger tracing UI"),
-    Port(19132, UDP, "minecraft-be", "Minecraft Bedrock server"),
+    Port(15672, TCP, "rabbitmq-ui", R.string.port_15672_note),
+    Port(16686, TCP, "jaeger-ui", R.string.port_16686_note),
+    Port(19132, UDP, "minecraft-be", R.string.port_19132_note),
     Port(20000, TCP, "dnp3", "DNP3 SCADA"),
-    Port(22000, BOTH, "syncthing", "Syncthing file sync"),
-    Port(24224, TCP, "fluentd", "Fluentd forward input"),
-    Port(25565, TCP, "minecraft", "Minecraft Java server"),
+    Port(22000, BOTH, "syncthing", R.string.port_22000_note),
+    Port(24224, TCP, "fluentd", R.string.port_24224_note),
+    Port(25565, TCP, "minecraft", R.string.port_25565_note),
     Port(27017, TCP, "mongodb", "MongoDB"),
     Port(32400, TCP, "plex", "Plex Media Server"),
-    Port(41641, UDP, "tailscale", "Tailscale WireGuard traffic"),
-    Port(44818, TCP, "ethernet-ip", "EtherNet/IP industrial protocol"),
-    Port(47808, UDP, "bacnet", "BACnet building automation"),
-    Port(50051, TCP, "grpc", "Common gRPC example port"),
-    Port(51820, UDP, "wireguard", "WireGuard default"),
+    Port(41641, UDP, "tailscale", R.string.port_41641_note),
+    Port(44818, TCP, "ethernet-ip", R.string.port_44818_note),
+    Port(47808, UDP, "bacnet", R.string.port_47808_note),
+    Port(50051, TCP, "grpc", R.string.port_50051_note),
+    Port(51820, UDP, "wireguard", R.string.port_51820_note),
     Port(61616, TCP, "activemq", "ActiveMQ OpenWire")
 )
 
-internal fun filterPorts(query: String): List<Port> {
+internal fun filterPorts(query: String, strings: Strings): List<Port> {
     val q = query.trim()
     if (q.isEmpty()) return PORTS
     return PORTS.filter {
-        it.number.toString().startsWith(q) || it.service.contains(q, true) || it.note.contains(q, true) || it.protocol.contains(q, true)
+        it.number.toString().startsWith(q) || it.service.contains(q, true) || it.note.get(strings).contains(q, true) || it.protocol.contains(q, true)
     }
 }
 
@@ -232,20 +244,21 @@ internal fun randomFreePort(random: Random = Random.Default): Int {
     }
 }
 
-private fun portRange(port: Int) = when {
-    port < 1024 -> "System ports (0-1023)"
-    port < 49152 -> "Registered ports (1024-49151)"
-    else -> "Dynamic ports (49152-65535)"
+@StringRes
+private fun portRange(port: Int): Int = when {
+    port < 1024 -> R.string.port_range_system
+    port < 49152 -> R.string.port_range_registered
+    else -> R.string.port_range_dynamic
 }
 
 class PortReferenceTool : Tool {
     override val descriptor = ToolDescriptor(
         "port-reference",
-        "Well-Known Ports",
-        "Look up common TCP and UDP port numbers",
+        R.string.port_title,
+        R.string.port_description,
         Icons.Default.SettingsEthernet,
         ToolCategory.NETWORK_SYSTEM,
-        listOf("port", "ports", "tcp", "udp", "service", "firewall", "random port")
+        R.string.port_keywords
     )
 
     @OptIn(ExperimentalLayoutApi::class)
@@ -255,18 +268,19 @@ class PortReferenceTool : Tool {
         var randomPort by rememberSaveable { mutableStateOf<Int?>(null) }
         val clipboardManager = LocalClipboardManager.current
         val copyPort: (Int) -> Unit = { clipboardManager.setText(AnnotatedString(it.toString())) }
-        val groups = remember(query) { filterPorts(query).groupBy { portRange(it.number) }.toList() }
+        val strings = rememberStrings()
+        val groups = remember(query, strings) { filterPorts(query, strings).groupBy { portRange(it.number) }.toList() }
 
-        ToolScaffold(descriptor.title, modifier = modifier, scrollable = false) {
-            SearchField(query, { query = it }, "Search by port, service or protocol")
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier, scrollable = false) {
+            SearchField(query, { query = it }, stringResource(R.string.port_search_hint))
             FlowRow(
                 Modifier.fillMaxWidth().padding(top = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                OutlinedButton(onClick = { randomPort = randomFreePort() }) { Text("Random free port") }
+                OutlinedButton(onClick = { randomPort = randomFreePort() }) { Text(stringResource(R.string.port_random)) }
                 randomPort?.let { port ->
                     Row(
-                        Modifier.clickable(onClickLabel = "Copy port") { copyPort(port) }.heightIn(min = 48.dp).padding(start = 8.dp),
+                        Modifier.clickable(onClickLabel = stringResource(R.string.port_copy)) { copyPort(port) }.heightIn(min = 48.dp).padding(start = 8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(port.toString(), style = CodeTextStyle, color = MaterialTheme.colorScheme.primary)
@@ -276,15 +290,15 @@ class PortReferenceTool : Tool {
             }
             LazyColumn(state = rememberTopListState(query.trim()), modifier = Modifier.fillMaxSize()) {
                 if (groups.isEmpty()) {
-                    item { EmptyHint("No port matches \"${query.trim()}\". Try a number like 5432 or a name like redis.") }
+                    item { EmptyHint(stringResource(R.string.port_no_match, query.trim())) }
                 }
                 groups.forEach { (range, ports) ->
-                    item(key = range) { SectionHeader(range, true, onToggle = null) }
+                    item(key = "range $range") { SectionHeader(stringResource(range), true, onToggle = null) }
                     items(ports, key = { it.number }) { port ->
                         Row(
                             Modifier
                                 .fillMaxWidth()
-                                .clickable(onClickLabel = "Copy port") { copyPort(port.number) }
+                                .clickable(onClickLabel = stringResource(R.string.port_copy)) { copyPort(port.number) }
                                 .padding(vertical = 8.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
@@ -296,7 +310,7 @@ class PortReferenceTool : Tool {
                             )
                             Column(Modifier.weight(1f)) {
                                 Text("${port.service}  ·  ${port.protocol}", style = MaterialTheme.typography.bodyLarge)
-                                Text(port.note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(port.note.asString(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                             CopyIcon()
                         }

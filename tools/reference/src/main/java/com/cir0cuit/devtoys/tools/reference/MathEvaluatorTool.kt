@@ -13,10 +13,15 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.ui.MonoTextField
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.UiException
+import com.cir0cuit.devtoys.core.ui.asString
 import com.cir0cuit.devtoys.core.ui.rememberText
+import com.cir0cuit.devtoys.core.ui.uiPlural
+import com.cir0cuit.devtoys.core.ui.uiText
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
 import com.cir0cuit.devtoys.tools.base.ToolDescriptor
@@ -28,8 +33,6 @@ import java.math.BigInteger
 import java.math.MathContext
 import java.math.RoundingMode
 
-internal class EvalException(message: String) : Exception(message)
-
 private val MC = MathContext.DECIMAL128
 
 /** Digit limit for exact whole numbers, bitwise ops and radix output, roughly 4000 bits. */
@@ -39,6 +42,9 @@ private const val MAX_INT_DIGITS = 1200
 private const val MAX_MAGNITUDE = 100_000L
 
 private const val MAX_EXPRESSION_CHARS = 10_000
+
+/** Names `<<` and `>>` in errors. */
+private val SHIFT = uiText(R.string.math_operation_shift)
 
 /** Digits before the decimal point; negative for 0.00x. */
 private fun digitsOf(v: BigDecimal): Long = v.precision().toLong() - v.scale()
@@ -69,12 +75,12 @@ private fun contextFor(digits: Long) = if (digits in 1..MAX_INT_DIGITS + 1) Math
  * Whole results are exact up to [MAX_INT_DIGITS]; everything else is rounded, and the error is carried along.
  */
 internal fun evaluateExpression(text: String): EvalResult {
-    if (text.length > MAX_EXPRESSION_CHARS) throw EvalException("The expression is too long. The limit is $MAX_EXPRESSION_CHARS characters.")
+    if (text.length > MAX_EXPRESSION_CHARS) throw UiException(R.string.math_error_too_long, MAX_EXPRESSION_CHARS)
     val p = ExprParser(text)
     val v = p.parseOr()
     p.skipWs()
     if (p.pos < text.length) throw p.unexpected()
-    if (!v.exact && v.certainDigits == 0) throw EvalException("Rounding leaves no certain digit in this result. Use smaller or whole numbers.")
+    if (!v.exact && v.certainDigits == 0) throw UiException(R.string.math_error_no_certain_digit)
     return v
 }
 
@@ -85,7 +91,7 @@ private class ExprParser(val s: String) {
     private fun keep(v: BigDecimal, error: BigDecimal = BigDecimal.ZERO): EvalResult {
         if (v.signum() == 0) return EvalResult(BigDecimal.ZERO, error)
         val digits = digitsOf(v)
-        if (digits !in -MAX_MAGNITUDE..MAX_MAGNITUDE) throw EvalException("A number here is too large or too small. The limit is 1e$MAX_MAGNITUDE.")
+        if (digits !in -MAX_MAGNITUDE..MAX_MAGNITUDE) throw UiException(R.string.math_error_number_range, "1e$MAX_MAGNITUDE")
         if (digits <= MAX_INT_DIGITS && isWhole(v)) return EvalResult(v.stripTrailingZeros(), error)
         val r = v.round(contextFor(digits))
         return EvalResult(r, error.add(v.subtract(r).abs(), MC))
@@ -112,7 +118,7 @@ private class ExprParser(val s: String) {
         val r = if (isShort(a.value) && isShort(b.value)) a.value.remainder(b.value) else a.value.remainder(b.value, MC)
         if (a.error.signum() == 0 && b.error.signum() == 0) return keep(r)
         val error = a.value.divide(b.value, MC).abs().multiply(b.error, MC).add(a.error, MC)
-        if (error >= b.value.abs()) throw EvalException("\"%\" needs more digits than are certain here. Use smaller or whole numbers.")
+        if (error >= b.value.abs()) throw UiException(R.string.math_error_needs_more_digits, "%")
         return keep(r, error)
     }
 
@@ -120,7 +126,7 @@ private class ExprParser(val s: String) {
     private fun smallestDivisor(b: EvalResult): BigDecimal {
         if (b.value.signum() == 0 && b.error.signum() == 0) throw divByZero()
         val least = b.value.abs().subtract(b.error, MC)
-        if (least.signum() <= 0) throw EvalException("The divisor cannot be told apart from zero after rounding. Change it to a larger value.")
+        if (least.signum() <= 0) throw UiException(R.string.math_error_divisor_near_zero)
         return least
     }
 
@@ -136,10 +142,10 @@ private class ExprParser(val s: String) {
         return true
     }
 
-    fun unexpected(): EvalException {
+    fun unexpected(): UiException {
         skipWs()
-        return if (pos >= s.length) EvalException("The expression ends too early. Add the missing number or closing parenthesis.")
-        else EvalException("Unexpected \"${s[pos]}\" at position ${pos + 1}. Check for a missing operator or parenthesis.")
+        return if (pos >= s.length) UiException(R.string.math_error_ends_early)
+        else UiException(R.string.math_error_unexpected, s[pos].toString(), pos + 1)
     }
 
     fun parseOr(): EvalResult {
@@ -168,10 +174,10 @@ private class ExprParser(val s: String) {
                 eat(">>") -> false
                 else -> return v
             }
-            val n = int(parseAdd(), "shift")
-            if (n.abs() > BigInteger.valueOf(4096)) throw EvalException("Shift amounts above 4096 are not supported.")
+            val n = int(parseAdd(), SHIFT)
+            if (n.abs() > BigInteger.valueOf(4096)) throw UiException(R.string.math_error_shift_amount)
             val bits = if (left) n.toInt() else -n.toInt()
-            v = EvalResult(int(v, "shift").shiftLeft(bits).toBigDecimal())
+            v = EvalResult(int(v, SHIFT).shiftLeft(bits).toBigDecimal())
         }
     }
 
@@ -215,7 +221,7 @@ private class ExprParser(val s: String) {
         skipWs()
         if (eat("(")) {
             val v = parseOr()
-            if (!eat(")")) throw EvalException("A \"(\" is never closed. Add the missing \")\".")
+            if (!eat(")")) throw UiException(R.string.math_error_unclosed)
             return v
         }
         if (pos < s.length && (s[pos].isDigit() || s[pos] == '.')) return number()
@@ -226,11 +232,11 @@ private class ExprParser(val s: String) {
             if (!eat("(")) return when (name) {
                 "pi" -> fromDouble(Math.PI)
                 "e" -> fromDouble(Math.E)
-                else -> throw EvalException("Unknown name \"$name\". Use pi, e or a function such as sqrt(2).")
+                else -> throw UiException(R.string.math_error_unknown_name, name)
             }
             val args = mutableListOf(parseOr())
             while (eat(",")) args += parseOr()
-            if (!eat(")")) throw EvalException("The call to $name( is never closed. Add the missing \")\".")
+            if (!eat(")")) throw UiException(R.string.math_error_unclosed_call, name)
             return call(name, args)
         }
         throw unexpected()
@@ -246,7 +252,7 @@ private class ExprParser(val s: String) {
             while (pos < s.length && (s[pos].isLetterOrDigit() || s[pos] == '_')) pos++
             val digits = s.substring(start, pos).replace("_", "")
             return digits.toBigIntegerOrNull(radix)?.toBigDecimal()?.let(::keep)
-                ?: throw EvalException("\"${s.substring(start - 2, pos)}\" is not a valid base-$radix number.")
+                ?: throw UiException(R.string.math_error_invalid_radix, s.substring(start - 2, pos), radix)
         }
         val start = pos
         while (pos < s.length && (s[pos].isDigit() || s[pos] == '.' || s[pos] == '_')) pos++
@@ -257,7 +263,7 @@ private class ExprParser(val s: String) {
             if (pos < s.length && s[pos].isDigit()) while (pos < s.length && s[pos].isDigit()) pos++ else pos = mark
         }
         val raw = s.substring(start, pos)
-        return raw.replace("_", "").toBigDecimalOrNull()?.let(::keep) ?: throw EvalException("\"$raw\" is not a valid number.")
+        return raw.replace("_", "").toBigDecimalOrNull()?.let(::keep) ?: throw UiException(R.string.math_error_invalid_number, raw)
     }
 
     /** Java's functions are right to about one unit in the last place, and so is the decimal form of a double. */
@@ -280,10 +286,10 @@ private class ExprParser(val s: String) {
     }
 
     fun call(name: String, args: List<EvalResult>): EvalResult {
-        fun arity(n: Int) { if (args.size != n) throw EvalException("$name takes $n argument${if (n == 1) "" else "s"}, not ${args.size}.") }
+        fun arity(n: Int) { if (args.size != n) throw UiException(uiPlural(R.plurals.math_error_arguments, n, name, n, args.size)) }
         fun dbl(f: (Double) -> Double): EvalResult {
             arity(1)
-            return approximate(args) { f(it[0]) } ?: throw EvalException("$name(${formatDecimal(args[0])}) is undefined. Check the argument's range.")
+            return approximate(args) { f(it[0]) } ?: throw UiException(R.string.math_error_undefined, name, formatDecimal(args[0]))
         }
         /** Exact when the double, raised to [n] again, gives the argument. */
         fun root(n: Int, f: (Double) -> Double): EvalResult {
@@ -324,7 +330,7 @@ private class ExprParser(val s: String) {
             "round" -> whole(RoundingMode.HALF_UP)
             "min" -> args.minBy { it.value }
             "max" -> args.maxBy { it.value }
-            else -> throw EvalException("Unknown function \"$name\". Try sqrt, ln, log, log2, sin, abs, round, min or max.")
+            else -> throw UiException(R.string.math_error_unknown_function, name)
         }
     }
 
@@ -342,25 +348,27 @@ private class ExprParser(val s: String) {
             return keep(r, if (r.precision() >= MC.precision) error.add(r.ulp(), MC) else error)
         }
         return approximate(listOf(base, exp)) { Math.pow(it[0], it[1]) }
-            ?: throw EvalException("${formatDecimal(base)} ^ ${formatDecimal(exp)} is undefined or too large.")
+            ?: throw UiException(R.string.math_error_power, formatDecimal(base), formatDecimal(exp))
     }
 
     private fun log10(v: BigDecimal): Double =
         Math.log10(BigDecimal(v.unscaledValue().abs(), v.precision() - 1).toDouble()) + digitsOf(v) - 1
 
-    private fun certain(v: EvalResult, op: String) {
-        if (!v.exact) throw EvalException("\"$op\" needs every digit, but only ${v.certainDigits} digits of ${formatDecimal(v)} are certain. Use smaller or whole numbers.")
+    /** [op] is an operator or [SHIFT]. */
+    private fun certain(v: EvalResult, op: Any) {
+        if (!v.exact) throw UiException(uiPlural(R.plurals.math_error_uncertain_digits, v.certainDigits, op, v.certainDigits, formatDecimal(v)))
     }
 
-    fun int(v: EvalResult, op: String): BigInteger {
-        if (digitsOf(v.value) > MAX_INT_DIGITS) throw EvalException("\"$op\" supports numbers up to about 4000 bits. Use smaller operands.")
+    /** [op] is an operator or [SHIFT]. */
+    fun int(v: EvalResult, op: Any): BigInteger {
+        if (digitsOf(v.value) > MAX_INT_DIGITS) throw UiException(R.string.math_error_operand_size, op)
         certain(v, op)
         return runCatching { v.value.toBigIntegerExact() }.getOrElse {
-            throw EvalException("\"$op\" needs whole numbers, but got ${formatDecimal(v)}. Wrap it in round().")
+            throw UiException(R.string.math_error_not_whole, op, formatDecimal(v))
         }
     }
 
-    fun divByZero() = EvalException("Division by zero. Change the divisor to a non-zero value.")
+    fun divByZero() = UiException(R.string.math_error_division_by_zero)
 }
 
 private const val MAX_PLAIN_DIGITS = 100
@@ -378,45 +386,45 @@ internal fun formatDecimal(result: EvalResult): String {
     return if (result.exact && magnitude in -9..19) r.toPlainString() else r.toString()
 }
 
-/** Hex, binary and octal rows for whole results; negatives in 64-bit two's complement when they fit. */
-internal fun radixRows(v: BigDecimal): List<Pair<String, String>> {
+/** Hex, binary and octal rows for whole results, each with the string resource of its label; negatives in 64-bit two's complement when they fit. */
+internal fun radixRows(v: BigDecimal): List<Pair<Int, String>> {
     if (digitsOf(v) > MAX_INT_DIGITS || (digitsOf(v) <= 0 && v.signum() != 0)) return emptyList()
     val i = runCatching { v.toBigIntegerExact() }.getOrNull() ?: return emptyList()
     if (i.signum() < 0 && i.bitLength() < 64) {
         val l = i.toLong()
         return listOf(
-            "Hex (64-bit)" to "0x" + java.lang.Long.toHexString(l).uppercase(),
-            "Binary (64-bit)" to "0b" + java.lang.Long.toBinaryString(l),
-            "Octal (64-bit)" to "0o" + java.lang.Long.toOctalString(l)
+            R.string.math_hex_64 to "0x" + java.lang.Long.toHexString(l).uppercase(),
+            R.string.math_binary_64 to "0b" + java.lang.Long.toBinaryString(l),
+            R.string.math_octal_64 to "0o" + java.lang.Long.toOctalString(l)
         )
     }
     val sign = if (i.signum() < 0) "-" else ""
     val a = i.abs()
     return listOf(
-        "Hex" to sign + "0x" + a.toString(16).uppercase(),
-        "Binary" to sign + "0b" + a.toString(2),
-        "Octal" to sign + "0o" + a.toString(8)
+        R.string.math_hex to sign + "0x" + a.toString(16).uppercase(),
+        R.string.math_binary to sign + "0b" + a.toString(2),
+        R.string.math_octal to sign + "0o" + a.toString(8)
     )
 }
 
 /** The result in every base; the other bases only when each digit is certain. */
-internal fun resultRows(r: EvalResult): List<Pair<String, String>> =
-    listOf("Decimal" to formatDecimal(r)) + if (r.exact) radixRows(r.value) else emptyList()
+internal fun resultRows(r: EvalResult): List<Pair<Int, String>> =
+    listOf(R.string.math_decimal to formatDecimal(r)) + if (r.exact) radixRows(r.value) else emptyList()
 
 class MathEvaluatorTool : Tool {
     override val descriptor = ToolDescriptor(
         "math-evaluator",
-        "Math Evaluator",
-        "Evaluate math with hex, binary and bitwise ops",
+        R.string.math_title,
+        R.string.math_description,
         Icons.Default.Calculate,
         ToolCategory.CONVERTERS,
-        listOf("math", "calculator", "expression", "programmer", "hex", "binary", "bitwise", "evaluate")
+        R.string.math_keywords
     )
 
     @Composable
     override fun Content(modifier: Modifier) {
         var expr by rememberText("(0xFF + 1) * 2 ^ 3")
-        var result by remember { mutableStateOf<Result<List<Pair<String, String>>>?>(null) }
+        var result by remember { mutableStateOf<Result<List<Pair<Int, String>>>?>(null) }
 
         LaunchedEffect(expr) {
             if (expr.isBlank()) { result = null; return@LaunchedEffect }
@@ -424,16 +432,16 @@ class MathEvaluatorTool : Tool {
             result = withContext(Dispatchers.Default) { runCatching { resultRows(evaluateExpression(expr)) } }
         }
 
-        ToolScaffold(descriptor.title, modifier = modifier) {
-            MonoTextField(expr, { expr = it }, "Expression", minLines = 3, isError = result?.isFailure == true)
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier) {
+            MonoTextField(expr, { expr = it }, stringResource(R.string.math_expression), minLines = 3, isError = result?.isFailure == true)
             Text(
-                "Operators: + - * / % ^ (power), & | xor ~ << >>. Functions: sqrt, ln, log, log2, sin, cos, tan, abs, round, min, max.",
+                stringResource(R.string.math_help, "+ - * / % ^", "& | xor ~ << >>", "sqrt, ln, log, log2, sin, cos, tan, abs, round, min, max"),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(Modifier.height(16.dp))
-            result?.onSuccess { LabeledValueSlab(it) }?.onFailure { e ->
-                ErrorText(if (e is EvalException) e.message.orEmpty() else "This expression is too large to evaluate. Use smaller numbers.")
+            result?.onSuccess { rows -> LabeledValueSlab(rows.map { (label, value) -> stringResource(label) to value }) }?.onFailure { e ->
+                ErrorText(if (e is UiException) e.text.asString() else stringResource(R.string.math_error_too_large))
             }
         }
     }

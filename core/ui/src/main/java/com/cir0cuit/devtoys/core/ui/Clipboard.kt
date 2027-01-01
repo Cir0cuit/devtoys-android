@@ -52,9 +52,9 @@ fun copySensitive(context: Context, text: String) = copying(context) {
 private inline fun copying(context: Context, copy: () -> Unit) {
     try {
         copy()
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) Toast.makeText(context, "Copied", Toast.LENGTH_SHORT).show()
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) Toast.makeText(context, R.string.common_copied, Toast.LENGTH_SHORT).show()
     } catch (e: RuntimeException) {
         // TransactionTooLargeException arrives wrapped in a RuntimeException.
-        Toast.makeText(context, "Too large for the clipboard", Toast.LENGTH_LONG).show()
+        Toast.makeText(context, R.string.common_clipboard_too_large, Toast.LENGTH_LONG).show()
     }
 }

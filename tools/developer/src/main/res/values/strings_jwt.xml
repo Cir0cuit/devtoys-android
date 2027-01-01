@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- JWT Decoder. A JWT (JSON Web Token) has a header, a payload and a signature. -->
+<resources>
+    <string name="jwt_title">JWT Decoder</string>
+    <string name="jwt_description">Decode, verify and sign JSON Web Tokens</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="jwt_keywords">jwt, decode, encode, verify, sign, jws, token, bearer</string>
+
+    <!-- Decoding -->
+    <!-- Label of the input field: it accepts a token, an HTTP header, a URL or JSON text -->
+    <string name="jwt_input">Token, header, URL or JSON</string>
+    <string name="jwt_public_key">Public key, certificate or JWK (optional)</string>
+    <string name="jwt_secret_or_public_key">Secret or public key (optional)</string>
+    <!-- Switch: the secret is typed as Base64 -->
+    <string name="jwt_base64_secret">Base64 secret</string>
+    <!-- The part of a token with the data -->
+    <string name="jwt_payload">Payload</string>
+    <!-- The first part of a token -->
+    <string name="jwt_header">Header</string>
+    <!-- Title above one of several tokens, for example "Token 2 of 5" -->
+    <string name="jwt_token_number">Token %1$d of %2$d</string>
+    <!-- %1$d is the number of tokens shown, %2$d the number found -->
+    <plurals name="jwt_tokens_limited">
+        <item quantity="one">Only the first %1$d of %2$d token is shown.</item>
+        <item quantity="other">Only the first %1$d of %2$d tokens are shown.</item>
+    </plurals>
+    <string name="jwt_encrypted_payload">This is an encrypted token (JWE), so the payload cannot be read.</string>
+    <!-- For screen readers. %1$s is the label of the field, for example "Secret" -->
+    <string name="jwt_hide_named">Hide %1$s</string>
+    <string name="jwt_show_named">Show %1$s</string>
+
+    <!-- Encoding -->
+    <!-- "alg" is the name of a field, keep it -->
+    <string name="jwt_header_json">Header JSON (alg is set below)</string>
+    <string name="jwt_payload_json">Payload JSON</string>
+    <!-- Small buttons that set a time in the payload: the field iat, exp or nbf to now or to now plus 1 or 24 hours. Keep iat, exp and nbf. -->
+    <string name="jwt_set_iat_now">iat now</string>
+    <string name="jwt_set_exp_1h">exp 1 h</string>
+    <string name="jwt_set_exp_24h">exp 24 h</string>
+    <string name="jwt_set_nbf_now">nbf now</string>
+    <string name="jwt_algorithm">Algorithm</string>
+    <string name="jwt_private_key">Private key (PEM, PKCS#8)</string>
+    <!-- The shared secret a token is signed with -->
+    <string name="jwt_secret">Secret</string>
+    <!-- %1$s is the secret of the sample -->
+    <string name="jwt_sample_secret">This sample is signed with %1$s</string>
+    <!-- Label of the result: the signed token -->
+    <string name="jwt_token">Token</string>
+
+    <!-- Rows of the decoded token. The name of the field stays in brackets. -->
+    <string name="jwt_claim_alg">Algorithm (alg)</string>
+    <string name="jwt_claim_exp">Expires (exp)</string>
+    <string name="jwt_claim_nbf">Not before (nbf)</string>
+    <string name="jwt_claim_iat">Issued at (iat)</string>
+    <string name="jwt_claim_auth_time">Signed in at (auth_time)</string>
+    <string name="jwt_claim_updated_at">Profile updated at (updated_at)</string>
+    <string name="jwt_claim_iss">Issuer (iss)</string>
+    <string name="jwt_claim_sub">Subject (sub)</string>
+    <string name="jwt_claim_aud">Audience (aud)</string>
+    <string name="jwt_claim_azp">Authorized party (azp)</string>
+    <string name="jwt_claim_jti">Token ID (jti)</string>
+    <string name="jwt_claim_scope">Scopes (scope)</string>
+    <string name="jwt_claim_scp">Scopes (scp)</string>
+    <string name="jwt_claim_cnf">Confirmation key (cnf)</string>
+    <string name="jwt_claim_typ">Type (typ)</string>
+    <string name="jwt_claim_kid">Key ID (kid)</string>
+    <string name="jwt_claim_x5t">Certificate thumbprint (x5t)</string>
+    <!-- Shown instead of the name of the algorithm when the token has none -->
+    <string name="jwt_alg_missing">Missing</string>
+    <!-- %1$s is the name of the algorithm or jwt_alg_missing, %2$d the size of the signature -->
+    <plurals name="jwt_alg_signature_size">
+        <item quantity="one">%1$s, signature %2$d byte</item>
+        <item quantity="other">%1$s, signature %2$d bytes</item>
+    </plurals>
+    <string name="jwt_alg_signature_empty">%1$s, signature empty</string>
+    <string name="jwt_alg_encrypted">%1$s, encrypted</string>
+    <!-- %1$s is a date with time, %2$s a relative time such as "2 days ago" or "in 3 hours" -->
+    <string name="jwt_time">%1$s (%2$s)</string>
+    <string name="jwt_time_expired">%1$s (expired %2$s)</string>
+    <string name="jwt_time_not_yet_valid">%1$s (not valid yet, starts %2$s)</string>
+
+    <!-- Remarks about the token. alg, exp and none are names in the token, keep them. -->
+    <string name="jwt_warning_none">alg is none, so the token is unsigned. A server must reject it.</string>
+    <string name="jwt_warning_no_alg">The header has no alg, so the signature cannot be checked.</string>
+    <string name="jwt_note_no_exp">No exp claim, so the token never expires.</string>
+
+    <!-- Result of the signature check. %1$s is the name of the algorithm. -->
+    <string name="jwt_verdict_valid">Signature valid (%1$s)</string>
+    <string name="jwt_verdict_valid_line_break">Signature valid (%1$s). The line break after the secret was ignored.</string>
+    <string name="jwt_verdict_invalid">Signature invalid. The key does not match, or the token was changed.</string>
+    <string name="jwt_verdict_not_signed">Only signed tokens with 3 parts can be verified.</string>
+    <string name="jwt_verdict_header">Could not decode the header.</string>
+    <string name="jwt_verdict_none">alg is none: there is no signature to check.</string>
+    <string name="jwt_verdict_no_eddsa">This device has no EdDSA support, so this signature cannot be checked.</string>
+    <string name="jwt_verdict_wrong_key">This key cannot check %1$s. RS and PS need an RSA key, ES an EC key, HS a shared secret.</string>
+
+    <!-- Errors about the token -->
+    <string name="jwt_error_decode">Could not decode the token.</string>
+    <string name="jwt_error_sign">Could not sign the token.</string>
+    <!-- Keep header.payload.signature: it is the format of a token -->
+    <string name="jwt_error_not_jwt">Not a JWT. A token has dot-separated parts: header.payload.signature.</string>
+    <string name="jwt_error_header">Could not decode the header. Check that the token is complete.</string>
+    <string name="jwt_error_payload">Could not decode the payload. Check that the token is complete.</string>
+    <string name="jwt_error_signature">Could not decode the signature. Check that the token is complete.</string>
+    <string name="jwt_error_header_json">The header is not a JSON object. Check braces and quotes.</string>
+    <string name="jwt_error_payload_json">The payload is not a JSON object. Check braces and quotes.</string>
+    <string name="jwt_error_header_rest">The header has text after the closing brace. Remove it.</string>
+    <string name="jwt_error_payload_rest">The payload has text after the closing brace. Remove it.</string>
+    <!-- %1$d is the size of the signature, %2$s the algorithm, %3$d the size it needs in bytes -->
+    <plurals name="jwt_error_signature_size">
+        <item quantity="one">The signature has %1$d byte. %2$s needs %3$d.</item>
+        <item quantity="other">The signature has %1$d bytes. %2$s needs %3$d.</item>
+    </plurals>
+    <string name="jwt_error_signature_odd">Signature length does not fit an ES algorithm.</string>
+    <string name="jwt_error_signature_encoding">Unexpected ECDSA signature encoding.</string>
+    <string name="jwt_error_value_too_long">Key or signature value is too long for the curve.</string>
+
+    <!-- Errors about the algorithm. %1$s is its name. -->
+    <string name="jwt_error_alg_device">%1$s is not supported on this device.</string>
+    <string name="jwt_error_alg">%1$s is not supported.</string>
+    <string name="jwt_error_alg_unknown">Unknown alg \"%1$s\". Supported: HS, RS, PS, ES and EdDSA.</string>
+
+    <!-- Errors about the key. %1$s is the name of the algorithm unless a comment says otherwise. -->
+    <string name="jwt_error_cannot_sign">This key cannot sign %1$s. RS and PS need an RSA key, ES an EC key, HS a shared secret.</string>
+    <string name="jwt_error_secret_empty">Enter the shared secret.</string>
+    <string name="jwt_error_secret_pem">%1$s needs a shared secret, not a PEM key.</string>
+    <!-- "oct" is a type name, keep it -->
+    <string name="jwt_error_secret_jwk">%1$s needs a shared secret. This JWK is not of type oct.</string>
+    <!-- "Base64 secret" is the switch jwt_base64_secret -->
+    <string name="jwt_error_secret_base64">The secret is not valid Base64. Turn off Base64 secret or fix the text.</string>
+    <!-- %2$s is the name of an elliptic curve, for example P-384 -->
+    <string name="jwt_error_curve">%1$s needs a %2$s key.</string>
+    <string name="jwt_error_public_empty">Enter the public key.</string>
+    <!-- %1$s is a command -->
+    <string name="jwt_error_public_pkcs1">PKCS#1 key. Convert it: %1$s</string>
+    <string name="jwt_error_public_is_private">This is a private key. Paste the public key or certificate.</string>
+    <string name="jwt_error_public_format">%1$s needs a PEM public key, a certificate or a JWK.</string>
+    <string name="jwt_error_private_empty">Enter the private key.</string>
+    <!-- %1$s is a command -->
+    <string name="jwt_error_private_encrypted">Encrypted key. Decrypt it: %1$s</string>
+    <!-- %1$s is a command -->
+    <string name="jwt_error_private_pkcs8">Key is not PKCS#8. Convert it: %1$s</string>
+    <!-- Keep BEGIN PRIVATE KEY: it is the first line of such a key -->
+    <string name="jwt_error_private_format">%1$s needs a PEM private key (BEGIN PRIVATE KEY).</string>
+    <string name="jwt_error_jwk_json">The JWK is not valid JSON.</string>
+    <string name="jwt_error_jwk_empty">The JWK set has no keys.</string>
+    <!-- %1$s is the name of the curve in the key -->
+    <string name="jwt_error_jwk_curve">Curve \"%1$s\" is not supported. Use P-256, P-384 or P-521.</string>
+    <string name="jwt_error_jwk_secret">This JWK is a shared secret (oct). It only checks HS tokens.</string>
+    <!-- "kty" is the name of a field, keep it -->
+    <string name="jwt_error_jwk_type">JWK kty must be RSA, EC, OKP or oct.</string>
+</resources>

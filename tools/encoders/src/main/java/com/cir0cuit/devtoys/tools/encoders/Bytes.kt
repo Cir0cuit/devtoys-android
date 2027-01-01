@@ -56,19 +56,19 @@ internal fun hexDump(bytes: ByteArray, upper: Boolean = false): String = buildSt
     }
 }.trimEnd()
 
-/** File type guessed from magic bytes, as (label, file extension), or null when unknown. */
-internal fun detectFileType(b: ByteArray): Pair<String, String>? {
+/** File type guessed from magic bytes, as (string resource of the name, file extension), or null when unknown. */
+internal fun detectFileType(b: ByteArray): Pair<Int, String>? {
     fun starts(vararg sig: Int) = b.size >= sig.size && sig.indices.all { b[it] == sig[it].toByte() }
     return when {
-        starts(0x89, 0x50, 0x4E, 0x47) -> "PNG image" to "png"
-        starts(0xFF, 0xD8, 0xFF) -> "JPEG image" to "jpg"
-        starts(0x47, 0x49, 0x46, 0x38) -> "GIF image" to "gif"
-        starts(0x52, 0x49, 0x46, 0x46) && b.size >= 12 && String(b, 8, 4, Charsets.US_ASCII) == "WEBP" -> "WebP image" to "webp"
-        starts(0x25, 0x50, 0x44, 0x46) -> "PDF document" to "pdf"
-        starts(0x50, 0x4B, 0x03, 0x04) -> "ZIP archive" to "zip"
-        starts(0x1F, 0x8B) -> "GZip data" to "gz"
-        starts(0x30, 0x82) -> "DER (ASN.1) data" to "der"
-        starts(0x7F, 0x45, 0x4C, 0x46) -> "ELF binary" to "elf"
+        starts(0x89, 0x50, 0x4E, 0x47) -> R.string.encoders_type_png to "png"
+        starts(0xFF, 0xD8, 0xFF) -> R.string.encoders_type_jpeg to "jpg"
+        starts(0x47, 0x49, 0x46, 0x38) -> R.string.encoders_type_gif to "gif"
+        starts(0x52, 0x49, 0x46, 0x46) && b.size >= 12 && String(b, 8, 4, Charsets.US_ASCII) == "WEBP" -> R.string.encoders_type_webp to "webp"
+        starts(0x25, 0x50, 0x44, 0x46) -> R.string.encoders_type_pdf to "pdf"
+        starts(0x50, 0x4B, 0x03, 0x04) -> R.string.encoders_type_zip to "zip"
+        starts(0x1F, 0x8B) -> R.string.encoders_type_gzip to "gz"
+        starts(0x30, 0x82) -> R.string.encoders_type_der to "der"
+        starts(0x7F, 0x45, 0x4C, 0x46) -> R.string.encoders_type_elf to "elf"
         else -> null
     }
 }

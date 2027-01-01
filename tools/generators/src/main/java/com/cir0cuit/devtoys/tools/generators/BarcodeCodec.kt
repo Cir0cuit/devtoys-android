@@ -1,5 +1,11 @@
 package com.cir0cuit.devtoys.tools.generators
 
+import androidx.annotation.StringRes
+import com.cir0cuit.devtoys.core.ui.UiException
+import com.cir0cuit.devtoys.core.ui.UiText
+import com.cir0cuit.devtoys.core.ui.requireUi
+import com.cir0cuit.devtoys.core.ui.uiPlural
+import com.cir0cuit.devtoys.core.ui.uiText
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.EncodeHintType
 import com.google.zxing.MultiFormatWriter
@@ -10,8 +16,8 @@ import com.google.zxing.oned.UPCEReader
 import java.nio.charset.StandardCharsets
 import java.util.EnumMap
 
-/** Barcode symbologies the generator can write; [quiet] is the recommended quiet zone in modules, [example] shows a required format. */
-internal enum class BarcodeKind(val format: BarcodeFormat, val label: String, val is2D: Boolean, val quiet: Int, val example: String) {
+/** Barcode symbologies the generator can write; [symbology] is the untranslated name used in file names, [quiet] is the recommended quiet zone in modules, [example] shows a required format. */
+internal enum class BarcodeKind(val format: BarcodeFormat, val symbology: String, val is2D: Boolean, val quiet: Int, val example: String) {
     QR(BarcodeFormat.QR_CODE, "QR code", true, 4, ""),
     DATA_MATRIX(BarcodeFormat.DATA_MATRIX, "Data Matrix", true, 2, ""),
     AZTEC(BarcodeFormat.AZTEC, "Aztec", true, 2, ""),
@@ -26,6 +32,7 @@ internal enum class BarcodeKind(val format: BarcodeFormat, val label: String, va
     ITF(BarcodeFormat.ITF, "ITF", false, 10, "12345678"),
     CODABAR(BarcodeFormat.CODABAR, "Codabar", false, 10, "A40156B");
 
+    val label: UiText get() = if (this == QR) uiText(R.string.qr_gen_format_qr) else UiText.Plain(symbology)
     val hasErrorCorrection get() = this == QR || this == AZTEC || this == PDF_417
     val supportsGs1 get() = this == CODE_128 || this == DATA_MATRIX
     val digitsOnly get() = this == EAN_13 || this == EAN_8 || this == UPC_A || this == UPC_E || this == ITF
@@ -35,16 +42,16 @@ internal enum class BarcodeKind(val format: BarcodeFormat, val label: String, va
 internal enum class EcLevel(val qrPercent: Int, val aztecPercent: Int, val pdfLevel: Int) {
     L(7, 10, 1), M(15, 23, 2), Q(25, 36, 4), H(30, 50, 6);
 
-    fun describe(kind: BarcodeKind): String = when (kind) {
-        BarcodeKind.QR -> "Recovers about $qrPercent% of damaged modules."
-        BarcodeKind.AZTEC -> "$aztecPercent% of the symbol is error correction."
-        BarcodeKind.PDF_417 -> "Error correction level $pdfLevel of 8."
-        else -> ""
+    fun describe(kind: BarcodeKind): UiText = when (kind) {
+        BarcodeKind.QR -> uiText(R.string.qr_gen_ec_qr, qrPercent)
+        BarcodeKind.AZTEC -> uiText(R.string.qr_gen_ec_aztec, aztecPercent)
+        BarcodeKind.PDF_417 -> uiText(R.string.qr_gen_ec_pdf417, pdfLevel)
+        else -> UiText.Plain("")
     }
 }
 
-internal enum class DmShape(val label: String, val hint: SymbolShapeHint) {
-    AUTO("Auto", SymbolShapeHint.FORCE_NONE), SQUARE("Square", SymbolShapeHint.FORCE_SQUARE), RECTANGLE("Rectangle", SymbolShapeHint.FORCE_RECTANGLE)
+internal enum class DmShape(@StringRes val label: Int, val hint: SymbolShapeHint) {
+    AUTO(R.string.qr_gen_shape_auto, SymbolShapeHint.FORCE_NONE), SQUARE(R.string.qr_gen_shape_square, SymbolShapeHint.FORCE_SQUARE), RECTANGLE(R.string.qr_gen_shape_rectangle, SymbolShapeHint.FORCE_RECTANGLE)
 }
 
 internal data class BarcodeOptions(
@@ -91,51 +98,51 @@ internal fun withCheckDigit(input: String, kind: BarcodeKind): String {
 }
 
 /** Explains why [kind] cannot encode [input] and how to fix it, or null when it can. */
-internal fun validateBarcodeInput(input: String, kind: BarcodeKind): String? {
+internal fun validateBarcodeInput(input: String, kind: BarcodeKind): UiText? {
     if (input.isEmpty()) return null
     val digitsOnly = input.all { it in '0'..'9' }
     gtinDataLength(kind)?.let { len ->
-        if (!digitsOnly) return "${kind.label} takes digits only, for example ${kind.example}."
-        if (kind == BarcodeKind.UPC_E && input[0] != '0' && input[0] != '1') return "UPC-E numbers start with 0 or 1."
+        if (!digitsOnly) return uiText(R.string.qr_gen_error_digits_only_example, kind.label, kind.example)
+        if (kind == BarcodeKind.UPC_E && input[0] != '0' && input[0] != '1') return uiText(R.string.qr_gen_error_upce_start)
         if (input.length != len && input.length != len + 1) {
-            return "${kind.label} takes $len digits, or ${len + 1} with the check digit. You entered ${input.length}."
+            return uiPlural(R.plurals.qr_gen_error_digit_count, len, kind.label, len, len + 1, input.length)
         }
         if (input.length == len + 1) {
             val expected = checkDigitFor(kind, input.dropLast(1))
-            if (input.last() != expected) return "The check digit should be $expected, not ${input.last()}. Fix it or remove it to have it added."
+            if (input.last() != expected) return uiText(R.string.qr_gen_error_check_digit, expected.toString(), input.last().toString())
         }
         return null
     }
     val bad: (String) -> Char? = { allowed -> input.firstOrNull { it !in allowed } }
     return when (kind) {
         BarcodeKind.ITF -> when {
-            !digitsOnly -> "ITF takes digits only."
-            input.length % 2 != 0 -> "ITF needs an even number of digits. Add a leading 0."
+            !digitsOnly -> uiText(R.string.qr_gen_error_itf_digits_only)
+            input.length % 2 != 0 -> uiText(R.string.qr_gen_error_itf_even)
             else -> null
         }
-        BarcodeKind.CODE_39 -> bad(CODE39_CHARS)?.let { "Code 39 supports 0-9, A-Z, space and - . $ / + %. Remove '$it' or use Code 128." }
+        BarcodeKind.CODE_39 -> bad(CODE39_CHARS)?.let { uiText(R.string.qr_gen_error_code39_chars, it.toString()) }
         BarcodeKind.CODE_93, BarcodeKind.CODE_128 -> input.firstOrNull { it.code > 127 }
-            ?.let { "${kind.label} supports ASCII characters only. Remove '$it' or use a QR code." }
+            ?.let { uiText(R.string.qr_gen_error_ascii_only, kind.label, it.toString()) }
         BarcodeKind.CODABAR -> {
             val body = if (input.length >= 2 && input.first().uppercaseChar() in CODABAR_GUARDS && input.last().uppercaseChar() in CODABAR_GUARDS) input.substring(1, input.length - 1) else input
             body.firstOrNull { it !in CODABAR_BODY }
-                ?.let { "Codabar supports 0-9 and - $ : / . +, with optional A-D start and stop characters. Remove '$it'." }
+                ?.let { uiText(R.string.qr_gen_error_codabar_chars, it.toString()) }
         }
         BarcodeKind.PDF_417 ->
-            if (input.any { it.isSurrogate() }) "${kind.label} cannot encode emoji. Remove them or use a QR or Aztec code." else null
+            if (input.any { it.isSurrogate() }) uiText(R.string.qr_gen_error_emoji, kind.label) else null
         else -> null
-    } ?: if (!kind.is2D && input.length > MAX_1D_CHARS) "${kind.label} holds at most $MAX_1D_CHARS characters. You entered ${input.length}." else null
+    } ?: if (!kind.is2D && input.length > MAX_1D_CHARS) uiText(R.string.qr_gen_error_1d_too_long, kind.label, MAX_1D_CHARS, input.length) else null
 }
 
 /**
  * Encodes [input] at its minimum size with no quiet zone: one pixel per module, and a single
- * row for 1D codes. Throws [IllegalArgumentException] with a readable message when it cannot.
+ * row for 1D codes. Throws [UiException] with a readable message when it cannot.
  */
 internal fun encodeBarcode(input: String, kind: BarcodeKind, opts: BarcodeOptions = BarcodeOptions()): BitMatrix {
-    require(input.isNotEmpty()) { "Enter the content to encode." }
-    validateBarcodeInput(input, kind)?.let { throw IllegalArgumentException(it) }
+    requireUi(input.isNotEmpty()) { uiText(R.string.qr_gen_enter_content) }
+    validateBarcodeInput(input, kind)?.let { throw UiException(it) }
     val gs1 = opts.gs1 && kind.supportsGs1
-    require(!gs1 || input.all { it.code < 128 }) { "GS1 data takes ASCII characters only." }
+    requireUi(!gs1 || input.all { it.code < 128 }) { uiText(R.string.qr_gen_error_gs1_ascii) }
     // Readers guess the charset of a QR code without a marker and get short accented texts wrong.
     val utf8 = if (kind == BarcodeKind.QR) input.any { it.code > 127 } else needsUtf8(input)
     val hints = EnumMap<EncodeHintType, Any>(EncodeHintType::class.java)
@@ -160,10 +167,10 @@ internal fun encodeBarcode(input: String, kind: BarcodeKind, opts: BarcodeOption
         if (e !is WriterException && e !is IllegalArgumentException && e !is IllegalStateException) throw e
         val msg = e.message.orEmpty()
         if (SIZE_ERRORS.any { msg.contains(it, ignoreCase = true) }) {
-            val fix = if (kind.hasErrorCorrection) " Shorten it or lower the error correction." else " Shorten it."
-            throw IllegalArgumentException("The content is too long for ${kind.label}.$fix", e)
+            val text = if (kind.hasErrorCorrection) R.string.qr_gen_error_too_long_ec else R.string.qr_gen_error_too_long
+            throw UiException(uiText(text, kind.label), e)
         }
-        throw IllegalArgumentException("${kind.label} cannot encode this: $msg.", e)
+        throw UiException(uiText(R.string.qr_gen_error_cannot_encode, kind.label, msg), e)
     }
 }
 
@@ -264,11 +271,11 @@ internal fun flatten(pixels: IntArray, background: Int): IntArray = IntArray(pix
     (0xFF shl 24) or channel(16) or channel(8) or channel(0)
 }
 
-internal fun formatLabel(format: BarcodeFormat): String =
+internal fun formatLabel(format: BarcodeFormat): UiText =
     BarcodeKind.entries.firstOrNull { it.format == format }?.label ?: when (format) {
-        BarcodeFormat.MAXICODE -> "MaxiCode"
-        BarcodeFormat.RSS_14 -> "GS1 DataBar"
-        BarcodeFormat.RSS_EXPANDED -> "GS1 DataBar Expanded"
-        BarcodeFormat.UPC_EAN_EXTENSION -> "UPC/EAN extension"
-        else -> format.name
+        BarcodeFormat.MAXICODE -> UiText.Plain("MaxiCode")
+        BarcodeFormat.RSS_14 -> UiText.Plain("GS1 DataBar")
+        BarcodeFormat.RSS_EXPANDED -> UiText.Plain("GS1 DataBar Expanded")
+        BarcodeFormat.UPC_EAN_EXTENSION -> uiText(R.string.qr_gen_format_upc_ean_extension)
+        else -> UiText.Plain(format.name)
     }

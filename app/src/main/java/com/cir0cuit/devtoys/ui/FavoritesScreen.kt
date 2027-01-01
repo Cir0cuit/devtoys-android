@@ -20,8 +20,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.cir0cuit.devtoys.R
 import com.cir0cuit.devtoys.data.SettingsRepository
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolRegistry
@@ -41,7 +43,7 @@ fun FavoritesScreen(
 
     if (favoriteTools.isEmpty()) {
         Column(modifier = modifier.fillMaxSize()) {
-            ScreenTitle("Favorites")
+            ScreenTitle(stringResource(R.string.tab_favorites))
             Column(
                 modifier = Modifier.fillMaxSize().padding(32.dp),
                 verticalArrangement = Arrangement.Center,
@@ -54,12 +56,12 @@ fun FavoritesScreen(
                     modifier = Modifier.size(48.dp)
                 )
                 Text(
-                    "No favorites yet",
+                    stringResource(R.string.favorites_empty),
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.padding(top = 16.dp)
                 )
                 Text(
-                    "Open a tool and tap the star, or long-press it in the list.",
+                    stringResource(R.string.favorites_empty_note),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
@@ -69,7 +71,7 @@ fun FavoritesScreen(
         }
     } else {
         LazyColumn(modifier = modifier.fillMaxSize(), state = listState) {
-            item(key = "title") { ScreenTitle("Favorites") }
+            item(key = "title") { ScreenTitle(stringResource(R.string.tab_favorites)) }
             items(favoriteTools, key = { it.descriptor.id }) { tool ->
                 ToolRow(
                     descriptor = tool.descriptor,

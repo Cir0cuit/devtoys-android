@@ -6,6 +6,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.ui.*
 import com.cir0cuit.devtoys.tools.base.*
@@ -15,7 +17,6 @@ import org.yaml.snakeyaml.LoaderOptions
 import org.yaml.snakeyaml.composer.Composer
 import org.yaml.snakeyaml.constructor.AbstractConstruct
 import org.yaml.snakeyaml.constructor.SafeConstructor
-import org.yaml.snakeyaml.error.YAMLException
 import org.yaml.snakeyaml.nodes.MappingNode
 import org.yaml.snakeyaml.nodes.Node
 import org.yaml.snakeyaml.nodes.ScalarNode
@@ -76,7 +77,7 @@ internal fun parseCoreInt(s: String): Number {
             else -> BigInteger(s)
         }
     } catch (e: NumberFormatException) {
-        throw YAMLException("\"$s\" is not an integer")
+        throw UiException(R.string.yaml_json_error_not_integer, s)
     }
     return if (n.bitLength() < 64) n.toLong() else n
 }
@@ -89,7 +90,7 @@ internal fun parseCoreFloat(s: String): Number = when (s.lowercase().removePrefi
     else -> try {
         BigDecimal(s).let { if (it.signum() == 0 && s.startsWith("-")) -0.0 else it }
     } catch (e: NumberFormatException) {
-        throw YAMLException("\"$s\" is not a number this tool can read")
+        throw UiException(R.string.yaml_json_error_not_number, s)
     }
 }
 
@@ -142,7 +143,7 @@ internal fun yamlToJson(input: String, indent: JsonIndent, sort: Boolean, onLoca
     if (text.isBlank()) return ""
     val docs = loadYaml(text, onLocalTag)
     val tree = when (docs.size) {
-        0 -> throw YAMLException("The YAML has no content, only comments or directives.")
+        0 -> throw UiException(R.string.yaml_json_error_no_content)
         1 -> yamlToJsonElement(docs[0])
         else -> yamlToJsonElement(docs)
     }
@@ -164,20 +165,20 @@ internal fun jsonToYaml(input: String, indent: Int, sort: Boolean, split: Boolea
 }
 
 internal fun convertYamlToJson(input: String, indent: JsonIndent, sort: Boolean): Converted =
-    converting({ "Couldn't parse the input. ${describeYamlError(it)}" }) {
+    converting({ uiText(R.string.data_error_parse, describeYamlError(it)) }) {
         var tag: String? = null
         val json = yamlToJson(input, indent, sort) { if (tag == null) tag = it }
-        Converted(json, notice = tag?.let { "Custom tags are kept as keys: $it x becomes {\"$it\": \"x\"}." })
+        Converted(json, notice = tag?.let { uiText(R.string.yaml_json_notice_custom_tags, "$it x", "{\"$it\": \"x\"}") })
     }
 
 internal fun convertJsonToYaml(input: String, indent: Int, sort: Boolean, split: Boolean): Converted =
     if (input.isBlank()) Converted("")
-    else converting({ "Couldn't parse the input. ${describeJsonError(it, input)}" }) {
+    else converting({ uiText(R.string.data_error_parse, describeJsonError(it, input)) }) {
         Converted(jsonToYaml(input, indent, sort, split), notice = jsonNotice(input))
     }
 
 class YamlJsonTool : Tool {
-    override val descriptor = ToolDescriptor("yaml-json", "YAML ↔ JSON", "Convert between YAML and JSON", Icons.Default.SyncAlt, ToolCategory.CONVERTERS, listOf("yaml", "json", "converter"), accepts = setOf(ShareKind.TEXT), fileTypes = setOf("yaml", "yml"))
+    override val descriptor = ToolDescriptor("yaml-json", R.string.yaml_json_title, R.string.yaml_json_description, Icons.Default.SyncAlt, ToolCategory.CONVERTERS, R.string.yaml_json_keywords, accepts = setOf(ShareKind.TEXT), fileTypes = setOf("yaml", "yml"))
 
     @OptIn(ExperimentalLayoutApi::class)
     @Composable override fun Content(modifier: Modifier) {
@@ -199,18 +200,18 @@ class YamlJsonTool : Tool {
         }
         // A result is never shown under the other direction while the next one is pending.
         val result = conversion.takeIf { it.reversed == toYaml }?.result ?: Converted("")
-        ToolScaffold(descriptor.title, modifier = modifier) {
-            SegmentedRow(listOf(false, true), toYaml, { io.select(it, conversion, ::convert) }) { if (it) "JSON to YAML" else "YAML to JSON" }
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier) {
+            SegmentedRow(listOf(false, true), toYaml, { io.select(it, conversion, ::convert) }) { stringResource(if (it) R.string.yaml_json_to_yaml else R.string.yaml_json_to_json) }
             Spacer(modifier = Modifier.height(16.dp))
-            if (toYaml) FileInput(input, io::type, "JSON input", isError = result.error != null)
-            else FileInput(input, io::type, "YAML input", mimeTypes = YAML_TYPES, isError = result.error != null)
-            Text("Indentation", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (toYaml) FileInput(input, io::type, stringResource(R.string.data_json_input), isError = result.error != null)
+            else FileInput(input, io::type, stringResource(R.string.yaml_json_yaml_input), mimeTypes = YAML_TYPES, isError = result.error != null)
+            Text(stringResource(R.string.json_indentation), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.height(4.dp))
-            if (toYaml) SegmentedRow(listOf(2, 4), yamlIndent, { yamlIndent = it }) { "$it spaces" }
+            if (toYaml) SegmentedRow(listOf(2, 4), yamlIndent, { yamlIndent = it }) { pluralStringResource(R.plurals.data_indent_spaces, it, it) }
             else SegmentedRow(JsonIndent.entries, jsonIndent, { jsonIndent = it }) { it.label }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(selected = sort, onClick = { sort = !sort }, label = { Text("Sort keys") })
-                if (toYaml) FilterChip(selected = split, onClick = { split = !split }, label = { Text("Array as documents") })
+                FilterChip(selected = sort, onClick = { sort = !sort }, label = { Text(stringResource(R.string.json_sort_keys)) })
+                if (toYaml) FilterChip(selected = split, onClick = { split = !split }, label = { Text(stringResource(R.string.yaml_json_split)) })
             }
             Spacer(modifier = Modifier.height(8.dp))
             ConvertedPanel(

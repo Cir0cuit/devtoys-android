@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Markdown Editor -->
+<resources>
+    <string name="markdown_title">Markdown Editor</string>
+    <string name="markdown_description">Write Markdown and preview it as you type</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="markdown_keywords">markdown, preview, cheatsheet, html, pdf</string>
+
+    <!-- Tabs, keep them short -->
+    <!-- The Markdown source text -->
+    <string name="markdown_tab_code">Code</string>
+    <string name="markdown_tab_preview">Preview</string>
+    <!-- List of the Markdown syntax -->
+    <string name="markdown_tab_cheatsheet">Cheatsheet</string>
+
+    <!-- Buttons below the editor -->
+    <!-- Verb: open a file. Keep it short. -->
+    <string name="markdown_open">Open</string>
+    <!-- Verb. Keep it short. -->
+    <string name="markdown_export">Export</string>
+    <string name="markdown_share">Share Markdown</string>
+    <string name="markdown_export_pdf">PDF file</string>
+    <string name="markdown_export_html">HTML file</string>
+    <string name="markdown_copy_html">Copy as HTML</string>
+
+    <!-- Dialog when a file is open and Save is pressed -->
+    <string name="markdown_save_title">Save changes</string>
+    <!-- %1$s is the name of the file -->
+    <string name="markdown_save_message">Overwrite %1$s, or save a new copy?</string>
+    <!-- When the name of the file is unknown -->
+    <string name="markdown_save_message_unnamed">Overwrite the opened file, or save a new copy?</string>
+    <!-- Button, verb -->
+    <string name="markdown_overwrite">Overwrite</string>
+    <!-- Button: save under a new name -->
+    <string name="markdown_save_as">Save as</string>
+
+    <!-- Short messages at the bottom of the screen -->
+    <!-- %1$s is the reason, for example "File is larger than 256 KB" -->
+    <string name="markdown_open_failed">Could not open the file: %1$s</string>
+    <string name="markdown_save_failed">Could not save the file. Try another location.</string>
+    <!-- "Save as" is the button markdown_save_as -->
+    <string name="markdown_overwrite_failed">Could not overwrite the file. Use Save as instead.</string>
+    <string name="markdown_pdf_exported">Exported PDF</string>
+    <string name="markdown_pdf_failed">Could not export the PDF. Try another location.</string>
+
+    <!-- Names of Markdown elements: titles in the cheatsheet and buttons of the toolbar, where screen readers read them out -->
+    <string name="markdown_heading_1">Heading 1</string>
+    <string name="markdown_heading_2">Heading 2</string>
+    <string name="markdown_heading_3">Heading 3</string>
+    <string name="markdown_bold">Bold</string>
+    <string name="markdown_italic">Italic</string>
+    <string name="markdown_strikethrough">Strikethrough</string>
+    <string name="markdown_code_block">Code block</string>
+    <!-- Noun: a link to a web page -->
+    <string name="markdown_link">Link</string>
+    <string name="markdown_image">Image</string>
+    <!-- List with check boxes -->
+    <string name="markdown_task_list">Task list</string>
+    <!-- Rows and columns -->
+    <string name="markdown_table">Table</string>
+    <!-- Line across the page -->
+    <string name="markdown_horizontal_rule">Horizontal rule</string>
+    <!-- Only in the toolbar -->
+    <string name="markdown_inline_code">Inline code</string>
+    <string name="markdown_bulleted_list">Bulleted list</string>
+    <string name="markdown_numbered_list">Numbered list</string>
+    <!-- Noun: a quoted paragraph -->
+    <string name="markdown_quote">Quote</string>
+    <!-- Only in the cheatsheet -->
+    <string name="markdown_blockquote">Blockquote</string>
+    <string name="markdown_ordered_list">Ordered list</string>
+    <string name="markdown_unordered_list">Unordered list</string>
+    <!-- Code inside a line of text -->
+    <string name="markdown_code">Code</string>
+    <string name="markdown_html" translatable="false">HTML</string>
+    <string name="markdown_footnote">Footnote</string>
+
+    <!-- Sample words the toolbar puts into the document for the user to replace. Some are also in the cheatsheet. -->
+    <string name="markdown_placeholder_bold">bold text</string>
+    <string name="markdown_placeholder_italic">italic text</string>
+    <string name="markdown_placeholder_strikethrough">text</string>
+    <string name="markdown_placeholder_code">code</string>
+    <string name="markdown_placeholder_link">link text</string>
+    <!-- Description of an image for people who cannot see it -->
+    <string name="markdown_placeholder_image">alt text</string>
+    <!-- Title of a table column, %1$d is its number -->
+    <string name="markdown_placeholder_table_header">Header %1$d</string>
+    <!-- Table cell, %1$d is its number -->
+    <string name="markdown_placeholder_table_cell">Cell %1$d</string>
+
+    <!-- Sample words in the examples of the cheatsheet. The app adds the Markdown characters around them. -->
+    <!-- Shown in italics -->
+    <string name="markdown_sample_italic">italicized text</string>
+    <!-- Shown with a line through it -->
+    <string name="markdown_sample_strikethrough">crossed out</string>
+    <string name="markdown_sample_blockquote">blockquote</string>
+    <!-- Of a list -->
+    <string name="markdown_sample_first_item">First item</string>
+    <string name="markdown_sample_second_item">Second item</string>
+    <!-- A task that is finished -->
+    <string name="markdown_sample_task_done">Done</string>
+    <!-- A task that is not finished yet -->
+    <string name="markdown_sample_task_todo">Todo</string>
+    <string name="markdown_sample_code_block">code block</string>
+    <!-- Noun: the visible text of a link -->
+    <string name="markdown_sample_link">title</string>
+    <string name="markdown_sample_html">Raw HTML</string>
+    <!-- [^1] is the mark of the footnote, keep it -->
+    <string name="markdown_sample_footnote_reference">Here is a footnote reference,[^1]</string>
+    <string name="markdown_sample_footnote">Here is the footnote.</string>
+</resources>

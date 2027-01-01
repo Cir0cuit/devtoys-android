@@ -34,4 +34,5 @@ dependencies {
     implementation("androidx.activity:activity-compose:1.8.2")
 
     testImplementation("junit:junit:4.13.2")
+    testImplementation(project(":core:testing"))
 }

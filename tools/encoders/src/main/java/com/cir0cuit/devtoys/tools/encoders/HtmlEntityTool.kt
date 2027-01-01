@@ -33,6 +33,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
@@ -94,18 +96,18 @@ internal object HtmlEntityCodec {
 class HtmlEntityTool : Tool {
     override val descriptor = ToolDescriptor(
         id = "html-entity",
-        title = "HTML Entity Encoder",
-        description = "Encode HTML entities, find and copy symbols",
+        title = R.string.html_entity_title,
+        description = R.string.html_entity_description,
         icon = Icons.Default.Html,
         category = ToolCategory.ENCODERS_DECODERS,
-        keywords = listOf("html", "entity", "encode", "decode", "escape", "unescape", "symbol", "special character", "arrow", "currency", "copy", "unicode", "emoji"),
+        keywords = R.string.html_entity_keywords,
         accepts = setOf(ShareKind.TEXT)
     )
 
     @Composable
     override fun Content(modifier: Modifier) {
-        ToolScaffold(descriptor.title, modifier = modifier, scrollable = false) {
-            EncodeDecodePane(HtmlEntityCodec::encode, HtmlEntityCodec::decode, extraMode = "Symbols") { EntityList() }
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier, scrollable = false) {
+            EncodeDecodePane(HtmlEntityCodec::encode, HtmlEntityCodec::decode, extraMode = stringResource(R.string.html_entity_mode_symbols)) { EntityList() }
         }
     }
 
@@ -130,28 +132,29 @@ class HtmlEntityTool : Tool {
                     Text(code, style = CodeTextStyle)
                 }
                 Row {
-                    TextButton(onClick = { clipboardManager.setText(AnnotatedString(symbol)) }) { Text("Symbol") }
-                    TextButton(onClick = { clipboardManager.setText(AnnotatedString(code)) }) { Text("Code") }
+                    TextButton(onClick = { clipboardManager.setText(AnnotatedString(symbol)) }) { Text(stringResource(R.string.html_entity_copy_symbol)) }
+                    TextButton(onClick = { clipboardManager.setText(AnnotatedString(code)) }) { Text(stringResource(R.string.html_entity_copy_code)) }
                 }
             }
         }
 
-        MonoTextField(query, { query = it }, "Search by name or symbol", minLines = 1, maxLines = 1)
+        MonoTextField(query, { query = it }, stringResource(R.string.html_entity_search), minLines = 1, maxLines = 1)
         Spacer(Modifier.height(8.dp))
         LazyColumn(modifier = Modifier.fillMaxSize()) {
             if (query.isNotBlank()) {
-                if (matches.isEmpty()) item { Text("No entity matches \"${query.trim()}\".", Modifier.padding(16.dp), color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                if (matches.isEmpty()) item { Text(stringResource(R.string.html_entity_no_match, query.trim()), Modifier.padding(16.dp), color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 items(matches) { (symbol, code) -> EntityRow(symbol, code) }
             } else {
-                HtmlEntityData.categoriesMap.forEach { (catName, entities) ->
-                    val isExpanded = catName in expanded
-                    item(key = catName) {
+                HtmlEntityData.categoriesMap.forEach { (category, entities) ->
+                    val isExpanded = category in expanded
+                    item(key = category) {
+                        val name = HtmlEntityData.emojiGroupLabels[category]?.let { stringResource(it) } ?: stringResource(R.string.html_entity_category_letter, category)
                         ListItem(
-                            headlineContent = { Text(catName, style = MaterialTheme.typography.titleSmall) },
-                            supportingContent = { Text("${entities.size} entities") },
+                            headlineContent = { Text(name, style = MaterialTheme.typography.titleSmall) },
+                            supportingContent = { Text(pluralStringResource(R.plurals.html_entity_count, entities.size, entities.size)) },
                             trailingContent = { Icon(if (isExpanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown, contentDescription = null) },
                             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                            modifier = Modifier.clickable { expanded = if (isExpanded) expanded - catName else expanded + catName }
+                            modifier = Modifier.clickable { expanded = if (isExpanded) expanded - category else expanded + category }
                         )
                     }
                     if (isExpanded) items(entities) { (symbol, code) -> EntityRow(symbol, code) }

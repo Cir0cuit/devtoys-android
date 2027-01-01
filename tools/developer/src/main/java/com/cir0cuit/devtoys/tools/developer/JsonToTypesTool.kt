@@ -14,11 +14,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.designsystem.LocalSlabColor
 import com.cir0cuit.devtoys.core.ui.*
+import com.cir0cuit.devtoys.core.ui.R as UiR
 import com.cir0cuit.devtoys.tools.base.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -27,11 +29,11 @@ import kotlinx.coroutines.withContext
 class JsonToTypesTool : Tool {
     override val descriptor = ToolDescriptor(
         id = "json-types",
-        title = "JSON to Types",
-        description = "Generate typed models from JSON",
+        title = R.string.json_types_title,
+        description = R.string.json_types_description,
         icon = Icons.Default.AccountTree,
         category = ToolCategory.CONVERTERS,
-        keywords = listOf("json", "types", "kotlin", "typescript", "swift", "go", "java", "python", "csharp", "dart", "rust", "class", "model")
+        keywords = R.string.json_types_keywords
     )
 
     @OptIn(ExperimentalLayoutApi::class)
@@ -56,23 +58,23 @@ class JsonToTypesTool : Tool {
             value = lang to withContext(Dispatchers.Default) { convertJsonToTypes(debouncedInput, lang, opts) }
         }
 
-        ToolScaffold(descriptor.title, modifier = modifier) {
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier) {
             MonoTextField(input, { input = it }, "JSON", minLines = 6)
             Spacer(Modifier.height(16.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                SelectField("Language", lang, TypeLang.entries, { lang = it }, Modifier.weight(1f)) { it.label }
+                SelectField(stringResource(R.string.json_types_language), lang, TypeLang.entries, { lang = it }, Modifier.weight(1f)) { it.label }
                 when (lang) {
-                    TypeLang.KOTLIN -> SelectField("Library", kotlinLib, KotlinLib.entries, { kotlinLib = it }, Modifier.weight(1f)) { it.label }
-                    TypeLang.JAVA -> SelectField("Library", javaLib, JavaLib.entries, { javaLib = it }, Modifier.weight(1f)) { it.label }
+                    TypeLang.KOTLIN -> SelectField(stringResource(R.string.json_types_library), kotlinLib, KotlinLib.entries, { kotlinLib = it }, Modifier.weight(1f)) { it.label.asString() }
+                    TypeLang.JAVA -> SelectField(stringResource(R.string.json_types_library), javaLib, JavaLib.entries, { javaLib = it }, Modifier.weight(1f)) { it.label.asString() }
                     else -> {}
                 }
             }
             Spacer(Modifier.height(8.dp))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OptionChip("All nullable", allNullable) { allNullable = it }
+                OptionChip(stringResource(R.string.json_types_all_nullable), allNullable) { allNullable = it }
                 when (lang) {
-                    TypeLang.KOTLIN, TypeLang.SWIFT, TypeLang.DART -> OptionChip("Mutable", mutable) { mutable = it }
-                    TypeLang.TYPESCRIPT -> OptionChip("camelCase keys", camelCase) { camelCase = it }
+                    TypeLang.KOTLIN, TypeLang.SWIFT, TypeLang.DART -> OptionChip(stringResource(R.string.json_types_mutable), mutable) { mutable = it }
+                    TypeLang.TYPESCRIPT -> OptionChip(stringResource(R.string.json_types_camel_case), camelCase) { camelCase = it }
                     else -> {}
                 }
             }
@@ -80,7 +82,7 @@ class JsonToTypesTool : Tool {
             val current = result?.takeIf { it.first == lang }?.second
             val error = current?.error
             if (error != null) {
-                Text(error, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
+                Text(error.asString(), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
             } else {
                 CodePanel(current?.code.orEmpty(), lang.label)
             }
@@ -99,13 +101,13 @@ private fun CodePanel(code: String, label: String) {
                 Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
                 if (code.isNotEmpty()) {
                     IconButton(onClick = { clipboard.setText(AnnotatedString(code)) }) {
-                        Icon(Icons.Default.ContentCopy, contentDescription = "Copy $label", modifier = Modifier.size(20.dp))
+                        Icon(Icons.Default.ContentCopy, contentDescription = stringResource(UiR.string.common_copy_named, label), modifier = Modifier.size(20.dp))
                     }
                 }
             }
             SelectionContainer(Modifier.horizontalScroll(rememberScrollState())) {
                 Text(
-                    shown.ifEmpty { "The result appears here." },
+                    shown.ifEmpty { stringResource(UiR.string.common_output_empty) },
                     style = CodeTextStyle,
                     softWrap = false,
                     color = if (code.isEmpty()) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,

@@ -30,12 +30,16 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.ui.FitText
 import com.cir0cuit.devtoys.core.ui.MonoTextField
+import com.cir0cuit.devtoys.core.ui.Strings
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.rememberStrings
 import com.cir0cuit.devtoys.core.ui.rememberText
 import com.cir0cuit.devtoys.tools.base.OnSharedText
 import com.cir0cuit.devtoys.tools.base.ShareKind
@@ -44,12 +48,13 @@ import com.cir0cuit.devtoys.tools.base.ToolCategory
 import com.cir0cuit.devtoys.tools.base.ToolDescriptor
 import java.text.Normalizer
 
+/** [name] and [block] are null and [category] is empty when Unicode has none for the code point. */
 internal data class CodePointInfo(
     val glyph: String,
     val hex: String,
-    val name: String,
+    val name: String?,
     val category: String,
-    val block: String,
+    val block: String?,
     val utf8: String,
     val utf16: String,
     val escapes: String,
@@ -65,9 +70,9 @@ private val EMPTY_INSPECTION = Inspection(IntArray(0), BooleanArray(0), emptyLis
 
 class UnicodeInspectorTool : Tool {
     override val descriptor = ToolDescriptor(
-        "unicode-inspector", "Unicode Inspector", "Inspect code points and find hidden characters",
+        "unicode-inspector", R.string.unicode_inspector_title, R.string.unicode_inspector_description,
         Icons.Default.Translate, ToolCategory.TEXT,
-        listOf("unicode", "ascii", "table", "code point", "invisible", "zero width", "bidi", "homoglyph", "normalize", "nfc", "utf-8", "character"),
+        R.string.unicode_inspector_keywords,
         accepts = setOf(ShareKind.TEXT)
     )
 
@@ -76,10 +81,10 @@ class UnicodeInspectorTool : Tool {
         var input by rememberText("pay" + Char(0x200B) + "pal " + Char(0x0430) + "pple")
         OnSharedText { input = it; tab = 0 }
 
-        ToolScaffold(descriptor.title, modifier = modifier, scrollable = false) {
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier, scrollable = false) {
             TabRow(selectedTabIndex = tab) {
-                listOf("Inspect", "Normalize", "ASCII table").forEachIndexed { i, label ->
-                    Tab(selected = tab == i, onClick = { tab = i }, text = { FitText(label) })
+                listOf(R.string.unicode_inspector_tab_inspect, R.string.unicode_inspector_tab_normalize, R.string.unicode_inspector_tab_ascii).forEachIndexed { i, label ->
+                    Tab(selected = tab == i, onClick = { tab = i }, text = { FitText(stringResource(label)) })
                 }
             }
             Spacer(Modifier.height(8.dp))
@@ -95,10 +100,10 @@ class UnicodeInspectorTool : Tool {
 @Composable
 private fun ColumnScope.InspectPane(input: String, onInput: (String) -> Unit) {
     val inspection by rememberDebounced(EMPTY_INSPECTION, input) { inspect(input) }
-    MonoTextField(input, onInput, "Text", minLines = 2, maxLines = 4)
+    MonoTextField(input, onInput, stringResource(R.string.text_shared_text), minLines = 2, maxLines = 4)
     val count = inspection.codePoints.size
     Text(
-        if (count == 1) "1 code point" else "$count code points",
+        pluralStringResource(R.plurals.unicode_inspector_code_points, count, count),
         style = MaterialTheme.typography.labelMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(top = 8.dp)
@@ -106,19 +111,19 @@ private fun ColumnScope.InspectPane(input: String, onInput: (String) -> Unit) {
     if (inspection.suspiciousCount > 0) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                inspection.suspiciousCount.let { n -> "$n invisible or direction-changing character${if (n == 1) "" else "s"}, highlighted below." },
+                inspection.suspiciousCount.let { n -> pluralStringResource(R.plurals.unicode_inspector_suspicious, n, n) },
                 color = MaterialTheme.colorScheme.error,
                 style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier.weight(1f)
             )
-            TextButton(onClick = { onInput(removeInvisible(input)) }) { Text("Remove", maxLines = 1) }
+            TextButton(onClick = { onInput(removeInvisible(input)) }) { Text(stringResource(R.string.unicode_inspector_remove), maxLines = 1) }
         }
     }
     if (inspection.scripts.size > 1) {
         val mixed = inspection.mixedScripts.isNotEmpty()
         Text(
-            if (mixed) "Mixed scripts in one word: ${inspection.mixedScripts.joinToString()}. Look-alike letters may differ."
-            else "Scripts: ${inspection.scripts.joinToString()}",
+            if (mixed) stringResource(R.string.unicode_inspector_mixed_scripts, inspection.mixedScripts.joinToString())
+            else stringResource(R.string.unicode_inspector_scripts, inspection.scripts.joinToString()),
             color = if (mixed) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
             style = MaterialTheme.typography.bodySmall
         )
@@ -131,14 +136,17 @@ private fun ColumnScope.InspectPane(input: String, onInput: (String) -> Unit) {
 
 @Composable
 private fun CodePointRow(info: CodePointInfo) {
+    val name = info.name ?: stringResource(R.string.unicode_inspector_unassigned)
+    val category = info.category.ifEmpty { stringResource(R.string.unicode_inspector_unknown_category) }
+    val block = info.block ?: stringResource(R.string.unicode_inspector_no_block)
     val bg = if (info.suspicious) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.background
     Row(Modifier.fillMaxWidth().background(bg).padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(info.glyph, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center, modifier = Modifier.widthIn(min = 48.dp))
         SelectionContainer(Modifier.weight(1f)) {
             Column {
-                Text("${info.hex}  ${info.name}", style = CodeTextStyle)
+                Text("${info.hex}  $name", style = CodeTextStyle)
                 Text(
-                    "${info.category} · ${info.block}\nUTF-8 ${info.utf8} · UTF-16 ${info.utf16}\n${info.escapes}",
+                    "$category · $block\nUTF-8 ${info.utf8} · UTF-16 ${info.utf16}\n${info.escapes}",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -150,9 +158,10 @@ private fun CodePointRow(info: CodePointInfo) {
 
 @Composable
 private fun ColumnScope.NormalizePane(input: String, onInput: (String) -> Unit) {
-    val rows by rememberDebounced(emptyList<Pair<String, String>>(), input) { normalizationRows(input) }
+    val strings = rememberStrings()
+    val rows by rememberDebounced(emptyList<Pair<String, String>>(), input, strings) { normalizationRows(input, strings) }
     Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
-        MonoTextField(input, onInput, "Text", minLines = 3)
+        MonoTextField(input, onInput, stringResource(R.string.text_shared_text), minLines = 3)
         Spacer(Modifier.height(16.dp))
         ValueRowsSlab(rows)
         Spacer(Modifier.height(16.dp))
@@ -166,7 +175,7 @@ private fun AsciiTable(modifier: Modifier) {
         LazyColumn {
             item {
                 Text(
-                    "Dec  Hex  Oct  Binary   Char", style = CodeTextStyle, softWrap = false,
+                    asciiHeader(), style = CodeTextStyle, softWrap = false,
                     color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(vertical = 8.dp)
                 )
             }
@@ -176,6 +185,13 @@ private fun AsciiTable(modifier: Modifier) {
         }
     }
 }
+
+/** Column names, padded to stand above the columns of [asciiRow]. */
+@Composable
+private fun asciiHeader(): String =
+    stringResource(R.string.unicode_inspector_ascii_dec).padEnd(5) + stringResource(R.string.unicode_inspector_ascii_hex).padEnd(5) +
+        stringResource(R.string.unicode_inspector_ascii_oct).padEnd(5) + stringResource(R.string.unicode_inspector_ascii_binary).padEnd(9) +
+        stringResource(R.string.unicode_inspector_ascii_char)
 
 private val CONTROL_NAMES = ("NUL SOH STX ETX EOT ENQ ACK BEL BS HT LF VT FF CR SO SI " +
     "DLE DC1 DC2 DC3 DC4 NAK SYN ETB CAN EM SUB ESC FS GS RS US").split(' ')
@@ -367,9 +383,9 @@ internal fun codePointInfo(cp: Int, suspicious: Boolean = isInvisibleOrBidi(cp))
             else -> text
         },
         hex = "U+$hex",
-        name = Character.getName(cp) ?: "Unassigned",
-        category = if (category == null) "Unknown category" else "${category.code} ${constantName(category.name)}",
-        block = Character.UnicodeBlock.of(cp)?.let { titleName(it.toString()) } ?: "No block",
+        name = Character.getName(cp),
+        category = if (category == null) "" else "${category.code} ${constantName(category.name)}",
+        block = Character.UnicodeBlock.of(cp)?.let { titleName(it.toString()) },
         utf8 = utf8.joinToString(" ") { hexByte(it) },
         utf16 = text.map { Integer.toHexString(it.code).uppercase().padStart(4, '0') }.joinToString(" "),
         escapes = text.map { "\\u" + Integer.toHexString(it.code).uppercase().padStart(4, '0') }.joinToString("") +
@@ -378,10 +394,10 @@ internal fun codePointInfo(cp: Int, suspicious: Boolean = isInvisibleOrBidi(cp))
     )
 }
 
-internal fun normalizationRows(s: String): List<Pair<String, String>> =
+internal fun normalizationRows(s: String, strings: Strings): List<Pair<String, String>> =
     listOf(Normalizer.Form.NFC, Normalizer.Form.NFD, Normalizer.Form.NFKC, Normalizer.Form.NFKD).map { form ->
         val out = Normalizer.normalize(s, form)
         val cps = out.codePointCount(0, out.length)
-        val same = if (out == s) "same as input" else "differs from input"
-        "${form.name}, $cps code points, $same" to out
+        val label = if (out == s) R.plurals.unicode_inspector_form_same else R.plurals.unicode_inspector_form_differs
+        strings.plural(label, cps, form.name, cps) to out
     }

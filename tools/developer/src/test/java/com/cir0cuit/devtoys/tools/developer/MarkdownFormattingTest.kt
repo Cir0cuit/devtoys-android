@@ -1,10 +1,13 @@
 package com.cir0cuit.devtoys.tools.developer
 
+import com.cir0cuit.devtoys.core.testing.EnglishStrings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class MarkdownFormattingTest {
+    private val english = EnglishStrings(R.string::class.java)
+
     @Test fun wrapsAndUnwrapsSelection() {
         val wrapped = wrapSelection(TextEdit("say hi now", 4, 6), "**", "**", "bold")
         assertEquals(TextEdit("say **hi** now", 6, 8), wrapped)
@@ -16,7 +19,7 @@ class MarkdownFormattingTest {
     }
 
     @Test fun codeBlockStartsOnItsOwnLine() {
-        assertEquals("x\n```\ncode\n```\n", wrapCodeBlock(TextEdit("x", 1, 1)).text)
+        assertEquals("x\n```\ncode\n```\n", wrapCodeBlock(TextEdit("x", 1, 1), english.get(R.string.markdown_placeholder_code)).text)
     }
 
     @Test fun togglesLinePrefixOnAllSelectedLines() {
@@ -60,9 +63,9 @@ class MarkdownFormattingTest {
     }
 
     @Test fun tableStandsApartFromTheTextAroundIt() {
-        val html = markdownToHtml(insertBlock(TextEdit("Intro text\nfoo", 10, 10), TABLE_SNIPPET).text, standalone = false)
+        val html = markdownToHtml(insertBlock(TextEdit("Intro text\nfoo", 10, 10), tableSnippet(english)).text, standalone = false)
         assertTrue(html, html.contains("<p>Intro text</p>\n<table>") && html.contains("<p>foo</p>"))
-        val before = markdownToHtml(insertBlock(TextEdit("foo", 0, 0), TABLE_SNIPPET).text, standalone = false)
+        val before = markdownToHtml(insertBlock(TextEdit("foo", 0, 0), tableSnippet(english)).text, standalone = false)
         assertTrue(before, before.contains("<p>foo</p>"))
     }
 

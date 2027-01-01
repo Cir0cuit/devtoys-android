@@ -1,10 +1,14 @@
 package com.cir0cuit.devtoys.tools.text
 
+import com.cir0cuit.devtoys.core.testing.EnglishStrings
+import com.cir0cuit.devtoys.core.ui.R as UiR
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class LineToolsTest {
+
+    private val english = EnglishStrings(R.string::class.java, R.plurals::class.java, UiR.string::class.java, UiR.plurals::class.java)
 
     @Test
     fun emptyInputGivesEmptyOutputForEveryOperation() {
@@ -139,12 +143,12 @@ class LineToolsTest {
         assertEquals(2, r.outputLines)
         assertEquals(3, r.inputLines)
         val bad = computeLines("a", "Filter", LineOptions(pattern = "(", regex = true))
-        assertTrue(bad.error!!.startsWith("Invalid regex"))
+        assertTrue(english.of(bad.error)!!.startsWith("Invalid regex"))
         for (p in listOf("[a-", "[a-z", "[]", "[^]a", "x[\\]")) {
-            val msg = computeLines("a", "Filter", LineOptions(pattern = p, regex = true)).error
+            val msg = english.of(computeLines("a", "Filter", LineOptions(pattern = p, regex = true)).error)
             assertTrue("$p: $msg", msg!!.startsWith("Invalid regex: Missing ] to close the character class."))
         }
-        val reversed = computeLines("a", "Filter", LineOptions(pattern = "[z-a]", regex = true)).error!!
+        val reversed = english.of(computeLines("a", "Filter", LineOptions(pattern = "[z-a]", regex = true)).error)!!
         assertTrue(reversed, !reversed.contains("Missing ]"))
     }
 
@@ -175,9 +179,9 @@ class LineToolsTest {
 
     @Test
     fun describesLineEndingsAndBom() {
-        assertEquals("", describeLineEnding("a\nb\n"))
-        assertEquals("CRLF", describeLineEnding("a\r\nb"))
-        assertEquals("Mixed line endings, BOM", describeLineEnding("\uFEFFa\r\nb\n"))
+        assertEquals("", describeLineEnding("a\nb\n", english))
+        assertEquals("CRLF", describeLineEnding("a\r\nb", english))
+        assertEquals("Mixed line endings, BOM", describeLineEnding("\uFEFFa\r\nb\n", english))
     }
 
     @Test
@@ -197,8 +201,8 @@ class LineToolsTest {
         assertEquals("b\ra\r", applyLineOperation("a\rb\r", "Reverse"))
         assertEquals(3, countLines("a\rb\rc"))
         assertEquals(2, countLines("a\rb\r"))
-        assertEquals("CR", describeLineEnding("a\rb"))
-        assertEquals("Mixed line endings", describeLineEnding("a\rb\n"))
+        assertEquals("CR", describeLineEnding("a\rb", english))
+        assertEquals("Mixed line endings", describeLineEnding("a\rb\n", english))
     }
 
     @Test

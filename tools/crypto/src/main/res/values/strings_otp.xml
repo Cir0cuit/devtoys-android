@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="otp_title">OTP Generator</string>
+    <string name="otp_description">Generate and check TOTP and HOTP codes</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="otp_keywords">otp, totp, hotp, 2fa, mfa, otpauth, authenticator</string>
+
+    <!-- Secret: the shared key that the codes are made from -->
+    <string name="otp_secret">Secret (Base32) or otpauth URI</string>
+    <string name="otp_generate_secret">Generate a secret</string>
+    <!-- The service or company the account belongs to. Half-width field, keep it short -->
+    <string name="otp_issuer">Issuer</string>
+    <!-- Half-width field, keep it short -->
+    <string name="otp_account">Account</string>
+    <!-- Tab, keep it short -->
+    <string name="otp_type_totp">TOTP (time)</string>
+    <!-- Tab, keep it short -->
+    <string name="otp_type_hotp">HOTP (counter)</string>
+    <!-- Tab, keep it short. The length of a code: 6, 7 or 8 -->
+    <plurals name="otp_digits">
+        <item quantity="one">%1$d digit</item>
+        <item quantity="other">%1$d digits</item>
+    </plurals>
+    <!-- The number HOTP codes are counted with -->
+    <string name="otp_counter">Counter</string>
+    <string name="otp_counter_invalid">Enter a whole number, 0 or more.</string>
+    <!-- How long a code is valid -->
+    <string name="otp_period">Period (seconds)</string>
+    <string name="otp_period_invalid">Enter a period from 1 to 86400 seconds; 30 is standard.</string>
+    <string name="otp_empty">Enter a Base32 secret, paste an otpauth URI, or generate a secret.</string>
+
+    <!-- %1$d is a number of seconds, s is the unit symbol -->
+    <string name="otp_next_in">Next code in %1$ds</string>
+    <!-- Labels of the results. Code: the one-time password -->
+    <string name="otp_code_current">Current code</string>
+    <string name="otp_code_previous">Previous code</string>
+    <string name="otp_code_next">Next code</string>
+    <!-- %1$d is the value of the counter -->
+    <string name="otp_code_counter">Code (counter %1$d)</string>
+    <string name="otp_code_counter_next">Next code (counter %1$d)</string>
+    <string name="otp_uri">otpauth URI</string>
+
+    <!-- Checking a code. Step: one period of time, or one value of the counter -->
+    <string name="otp_check">Check a code</string>
+    <string name="otp_check_current">Valid for the current step.</string>
+    <string name="otp_check_previous">Valid for the previous step. The other clock or counter is one step behind.</string>
+    <string name="otp_check_next">Valid for the next step. The other clock or counter is one step ahead.</string>
+    <string name="otp_check_invalid">Not valid within one step. Check the secret, algorithm, digits and the device clock.</string>
+
+    <!-- Errors -->
+    <!-- %1$s is the wrong character -->
+    <string name="otp_error_base32">\'%1$s\' is not a Base32 character. Use only the letters A-Z and the digits 2-7.</string>
+    <string name="otp_error_secret_short">The secret is too short. Enter at least 2 Base32 characters.</string>
+    <!-- Keep %20 as it is: it is how a space is written in a URI -->
+    <string name="otp_error_uri_malformed" formatted="false">The otpauth URI is malformed. Write spaces in the label as %20.</string>
+    <string name="otp_error_uri_scheme">The URI must start with otpauth://.</string>
+    <!-- totp and hotp are values in the URI, do not translate them -->
+    <string name="otp_error_uri_type">The URI type must be totp or hotp, as in otpauth://totp/...</string>
+    <!-- secret is the name of the parameter, do not translate it -->
+    <string name="otp_error_uri_no_secret">The URI has no secret parameter.</string>
+    <string name="otp_error_algorithm">Unsupported algorithm %1$s. Use SHA1, SHA256 or SHA512.</string>
+    <!-- Digits: the length of a code -->
+    <string name="otp_error_digits">Digits must be 6, 7 or 8.</string>
+    <string name="otp_error_uri_period">The period must be a positive number of seconds.</string>
+</resources>

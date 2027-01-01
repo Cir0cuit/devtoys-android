@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Timestamp Converter. The time zone dialog and the relative times are also used by other tools. -->
+<resources>
+    <string name="timestamp_title">Timestamp Converter</string>
+    <string name="timestamp_description">Convert timestamps and calculate dates</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="timestamp_keywords">time, stamp, date, unix, epoch, iso, zone, excel, filetime, ldap, webkit, cocoa, gps, duration, difference, calculator</string>
+
+    <!-- Tab, keep it short -->
+    <string name="timestamp_mode_convert">Convert</string>
+    <!-- Tab, keep it short -->
+    <string name="timestamp_mode_calculate">Calculate</string>
+    <string name="timestamp_input">Timestamps or dates, one per line</string>
+    <!-- Label of the list of timestamp formats -->
+    <string name="timestamp_read_as">Read input as</string>
+    <!-- The format of the input is recognized automatically -->
+    <string name="timestamp_auto_detect">Auto-detect</string>
+    <!-- Button that enters the current time, keep it short -->
+    <string name="timestamp_now">Now</string>
+    <!-- Button that sets date A to the current time, keep it short -->
+    <string name="timestamp_a_is_now">A = now</string>
+    <string name="timestamp_date_a">Date A</string>
+    <string name="timestamp_date_b">Date B</string>
+    <!-- Tab next to "A - B": adds a length of time to date A; keep it short -->
+    <string name="timestamp_a_plus_duration">A + duration</string>
+    <!-- PT90M and -P1DT2H are examples of ISO 8601 durations, keep them -->
+    <string name="timestamp_duration_input">Duration, like PT90M or -P1DT2H</string>
+    <!-- Buttons that fill in a duration: plus 1 hour, plus 7 days, minus 1 day. Abbreviate the units, keep it short. -->
+    <string name="timestamp_quick_plus_hours">+%1$dh</string>
+    <string name="timestamp_quick_plus_days">+%1$dd</string>
+    <string name="timestamp_quick_minus_days">-%1$dd</string>
+    <string name="timestamp_duration">Duration</string>
+    <string name="timestamp_result">Result</string>
+
+    <!-- Kinds of timestamps, used as labels and in "Read as %1$s" -->
+    <string name="timestamp_epoch_unix_seconds">Unix seconds</string>
+    <string name="timestamp_epoch_unix_milliseconds">Unix milliseconds</string>
+    <string name="timestamp_epoch_unix_microseconds">Unix microseconds</string>
+    <string name="timestamp_epoch_unix_nanoseconds">Unix nanoseconds</string>
+    <!-- "Tick" is the unit of time of .NET -->
+    <string name="timestamp_epoch_dotnet">.NET ticks</string>
+    <!-- GPS time is 18 seconds ahead because of leap seconds -->
+    <string name="timestamp_epoch_gps">GPS (18 s leap offset)</string>
+    <!-- Excel's number for a date, counted from 1900 -->
+    <string name="timestamp_epoch_excel_1900">Excel serial, 1900</string>
+    <string name="timestamp_epoch_excel_1904">Excel serial, 1904</string>
+    <!-- Date and time packed into one number, as in the FAT file system -->
+    <string name="timestamp_epoch_dos">FAT / DOS packed</string>
+    <!-- %1$s is a city -->
+    <string name="timestamp_kind_iso_local">ISO 8601 without offset, read as %1$s time</string>
+    <!-- %1$s is a city -->
+    <string name="timestamp_kind_date">Date, start of day in %1$s</string>
+    <!-- %1$s is the kind of timestamp, for example "Unix seconds" -->
+    <string name="timestamp_read_as_kind">Read as %1$s</string>
+
+    <!-- Labels of the results -->
+    <!-- Local time; %1$s is a city -->
+    <string name="timestamp_row_local">Local, %1$s</string>
+    <!-- Weekday and ISO week number, for example "Friday, 2026-W42" -->
+    <string name="timestamp_row_day_and_week">Day and ISO week</string>
+    <!-- Time from now, for example "2 days ago" -->
+    <string name="timestamp_row_relative">Relative</string>
+    <string name="timestamp_row_duration">Duration (ISO 8601)</string>
+    <!-- Difference in years, months, days and so on -->
+    <string name="timestamp_row_calendar_difference">Calendar difference</string>
+    <string name="timestamp_row_total_seconds">Total seconds</string>
+    <string name="timestamp_row_total_hours">Total hours</string>
+    <string name="timestamp_row_total_days">Total days</string>
+    <string name="timestamp_row_business_days">Business days (Mon-Fri)</string>
+    <!-- Shown instead of a value that the format cannot express -->
+    <string name="timestamp_out_of_range">Out of range</string>
+    <!-- %1$d is the number of values shown, %2$d the number of all values -->
+    <plurals name="timestamp_first_values">
+        <item quantity="one">Showing the first %1$d of %2$d value.</item>
+        <item quantity="other">Showing the first %1$d of %2$d values.</item>
+    </plurals>
+
+    <!-- Abbreviated units in a difference such as "1 y 2 mo 3 d 5 h 6 min 7 s": years, months, days, hours, minutes, seconds. The number comes first. -->
+    <string name="timestamp_diff_years">%1$d y</string>
+    <string name="timestamp_diff_months">%1$d mo</string>
+    <string name="timestamp_diff_days">%1$d d</string>
+    <string name="timestamp_diff_hours">%1$d h</string>
+    <string name="timestamp_diff_minutes">%1$d min</string>
+    <string name="timestamp_diff_seconds">%1$d s</string>
+
+    <!-- Relative times. They stand alone and also inside "first %1$s", so start them in lower case. -->
+    <string name="timestamp_relative_now">now</string>
+    <plurals name="timestamp_in_years">
+        <item quantity="one">in %1$d year</item>
+        <item quantity="other">in %1$d years</item>
+    </plurals>
+    <plurals name="timestamp_years_ago">
+        <item quantity="one">%1$d year ago</item>
+        <item quantity="other">%1$d years ago</item>
+    </plurals>
+    <plurals name="timestamp_in_months">
+        <item quantity="one">in %1$d month</item>
+        <item quantity="other">in %1$d months</item>
+    </plurals>
+    <plurals name="timestamp_months_ago">
+        <item quantity="one">%1$d month ago</item>
+        <item quantity="other">%1$d months ago</item>
+    </plurals>
+    <plurals name="timestamp_in_weeks">
+        <item quantity="one">in %1$d week</item>
+        <item quantity="other">in %1$d weeks</item>
+    </plurals>
+    <plurals name="timestamp_weeks_ago">
+        <item quantity="one">%1$d week ago</item>
+        <item quantity="other">%1$d weeks ago</item>
+    </plurals>
+    <plurals name="timestamp_in_days">
+        <item quantity="one">in %1$d day</item>
+        <item quantity="other">in %1$d days</item>
+    </plurals>
+    <plurals name="timestamp_days_ago">
+        <item quantity="one">%1$d day ago</item>
+        <item quantity="other">%1$d days ago</item>
+    </plurals>
+    <plurals name="timestamp_in_hours">
+        <item quantity="one">in %1$d hour</item>
+        <item quantity="other">in %1$d hours</item>
+    </plurals>
+    <plurals name="timestamp_hours_ago">
+        <item quantity="one">%1$d hour ago</item>
+        <item quantity="other">%1$d hours ago</item>
+    </plurals>
+    <plurals name="timestamp_in_minutes">
+        <item quantity="one">in %1$d minute</item>
+        <item quantity="other">in %1$d minutes</item>
+    </plurals>
+    <plurals name="timestamp_minutes_ago">
+        <item quantity="one">%1$d minute ago</item>
+        <item quantity="other">%1$d minutes ago</item>
+    </plurals>
+    <plurals name="timestamp_in_seconds">
+        <item quantity="one">in %1$d second</item>
+        <item quantity="other">in %1$d seconds</item>
+    </plurals>
+    <plurals name="timestamp_seconds_ago">
+        <item quantity="one">%1$d second ago</item>
+        <item quantity="other">%1$d seconds ago</item>
+    </plurals>
+
+    <!-- Empty states -->
+    <string name="timestamp_enter_both_dates">Enter date A and date B.</string>
+    <string name="timestamp_enter_date_a">Enter date A.</string>
+    <string name="timestamp_enter_date_b">Enter date B.</string>
+
+    <!-- Errors. Keep the examples as they are. -->
+    <string name="timestamp_error_unreadable">Can\'t read this. Enter a Unix timestamp like 1792186953, or a date like 2026-10-16T21:42:33Z.</string>
+    <!-- %1$s is the kind of timestamp, for example "Unix seconds" -->
+    <string name="timestamp_error_epoch">Can\'t read this as %1$s. Enter a number.</string>
+    <!-- %1$s is timestamp_epoch_dos; "0x hex value" is a hexadecimal number that starts with 0x -->
+    <string name="timestamp_error_epoch_or_hex">Can\'t read this as %1$s. Enter a number or a 0x hex value.</string>
+    <string name="timestamp_error_date_a">Can\'t read date A. Enter a Unix timestamp or a date like 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_date_b">Can\'t read date B. Enter a Unix timestamp or a date like 2026-10-16T21:42:33Z.</string>
+    <string name="timestamp_error_duration">Can\'t read this duration. Use ISO 8601, like PT90M, P1DT2H or -P1W.</string>
+    <string name="timestamp_error_result_range">The result is out of range. Use a shorter duration.</string>
+
+    <!-- Dialog that chooses a time zone -->
+    <string name="timestamp_zone_title">Time zone</string>
+    <string name="timestamp_zone_search">Search city or region</string>
+    <!-- %1$s is the text the user searched for. The list has English city names, so keep an example that is the same in English. -->
+    <string name="timestamp_zone_no_match">No time zone matches \"%1$s\". Try a city name like Tokyo.</string>
+    <!-- Marks the chosen time zone. Read out by screen readers. -->
+    <string name="timestamp_zone_selected">Selected</string>
+</resources>

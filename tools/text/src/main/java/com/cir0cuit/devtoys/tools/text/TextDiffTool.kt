@@ -1,6 +1,7 @@
 package com.cir0cuit.devtoys.tools.text
 
 import android.widget.Toast
+import androidx.annotation.StringRes
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -43,6 +44,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -57,11 +59,15 @@ import com.cir0cuit.devtoys.core.ui.MAX_SHOWN_CHARS
 import com.cir0cuit.devtoys.core.ui.NumberedTextField
 import com.cir0cuit.devtoys.core.ui.SegmentedRow
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.UiText
+import com.cir0cuit.devtoys.core.ui.asString
 import com.cir0cuit.devtoys.core.ui.previewOf
 import com.cir0cuit.devtoys.core.ui.rememberFileSaver
 import com.cir0cuit.devtoys.core.ui.rememberText
 import com.cir0cuit.devtoys.core.ui.rememberTextFileOpener
 import com.cir0cuit.devtoys.core.ui.shareText
+import com.cir0cuit.devtoys.core.ui.uiPlural
+import com.cir0cuit.devtoys.core.ui.uiText
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
 import com.cir0cuit.devtoys.tools.base.ToolDescriptor
@@ -76,12 +82,12 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import java.util.Locale
 
-private val diffModes = listOf("Words", "Chars", "Patch")
+private val diffModes = listOf(R.string.text_diff_mode_words, R.string.text_diff_mode_chars, R.string.text_diff_mode_patch)
 
 class TextDiffTool : Tool {
     override val descriptor = ToolDescriptor(
-        "text-diff", "Text Comparer", "Compare two texts line by line",
-        Icons.Default.Difference, ToolCategory.TEXT, listOf("diff", "compare", "patch", "unified")
+        "text-diff", R.string.text_diff_title, R.string.text_diff_description,
+        Icons.Default.Difference, ToolCategory.TEXT, R.string.text_diff_keywords
     )
 
     @OptIn(ExperimentalLayoutApi::class)
@@ -101,7 +107,7 @@ class TextDiffTool : Tool {
 
         fun loaded(text: String, set: (String) -> Unit) {
             if (text.contains('\u0000')) {
-                Toast.makeText(context, "This looks like a binary file. Open a text file instead.", Toast.LENGTH_LONG).show()
+                Toast.makeText(context, context.getString(R.string.text_diff_binary_file), Toast.LENGTH_LONG).show()
             } else {
                 set(text)
             }
@@ -124,32 +130,32 @@ class TextDiffTool : Tool {
             resultKey = key
         }
 
-        ToolScaffold(descriptor.title, modifier = modifier, scrollable = false) {
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier, scrollable = false) {
             TabRow(selectedTabIndex = tabIndex) {
-                Tab(selected = tabIndex == 0, onClick = { tabIndex = 0 }, text = { FitText("Old text") })
-                Tab(selected = tabIndex == 1, onClick = { tabIndex = 1 }, text = { FitText("New text") })
-                Tab(selected = tabIndex == 2, onClick = { tabIndex = 2 }, text = { FitText("Differences") })
+                Tab(selected = tabIndex == 0, onClick = { tabIndex = 0 }, text = { FitText(stringResource(R.string.text_diff_old_text)) })
+                Tab(selected = tabIndex == 1, onClick = { tabIndex = 1 }, text = { FitText(stringResource(R.string.text_diff_new_text)) })
+                Tab(selected = tabIndex == 2, onClick = { tabIndex = 2 }, text = { FitText(stringResource(R.string.text_diff_differences)) })
             }
             Spacer(modifier = Modifier.height(8.dp))
             val paneModifier = Modifier.weight(1f).fillMaxWidth()
             when (tabIndex) {
                 0 -> {
-                    InputHeader("Old text", onPaste = { oldText = it }, onClear = { oldText = "" }.takeIf { oldText.isNotEmpty() }, onOpen = openOld, onSwap = swap)
-                    NumberedTextField(oldText, { oldText = it }, modifier = paneModifier, label = "Old text")
+                    InputHeader(stringResource(R.string.text_diff_old_text), stringResource(R.string.text_diff_open_old), onPaste = { oldText = it }, onClear = { oldText = "" }.takeIf { oldText.isNotEmpty() }, onOpen = openOld, onSwap = swap)
+                    NumberedTextField(oldText, { oldText = it }, modifier = paneModifier, label = stringResource(R.string.text_diff_old_text))
                 }
                 1 -> {
-                    InputHeader("New text", onPaste = { newText = it }, onClear = { newText = "" }.takeIf { newText.isNotEmpty() }, onOpen = openNew, onSwap = swap)
-                    NumberedTextField(newText, { newText = it }, modifier = paneModifier, label = "New text")
+                    InputHeader(stringResource(R.string.text_diff_new_text), stringResource(R.string.text_diff_open_new), onPaste = { newText = it }, onClear = { newText = "" }.takeIf { newText.isNotEmpty() }, onOpen = openNew, onSwap = swap)
+                    NumberedTextField(newText, { newText = it }, modifier = paneModifier, label = stringResource(R.string.text_diff_new_text))
                 }
                 else -> {
-                    SegmentedRow(diffModes.indices.toList(), mode, { mode = it }) { diffModes[it] }
+                    SegmentedRow(diffModes.indices.toList(), mode, { mode = it }) { stringResource(diffModes[it]) }
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        FilterChip(ignoreCase, { ignoreCase = !ignoreCase }, label = { Text("Ignore case", maxLines = 1) })
-                        FilterChip(trim, { trim = !trim }, label = { Text("Trim lines", maxLines = 1) })
-                        FilterChip(ignoreSpace, { ignoreSpace = !ignoreSpace }, label = { Text("Ignore spaces", maxLines = 1) })
+                        FilterChip(ignoreCase, { ignoreCase = !ignoreCase }, label = { Text(stringResource(R.string.text_shared_ignore_case), maxLines = 1) })
+                        FilterChip(trim, { trim = !trim }, label = { Text(stringResource(R.string.text_diff_trim_lines), maxLines = 1) })
+                        FilterChip(ignoreSpace, { ignoreSpace = !ignoreSpace }, label = { Text(stringResource(R.string.text_diff_ignore_spaces), maxLines = 1) })
                         FilterChip(
                             ignoreBlank && !patchMode, { ignoreBlank = !ignoreBlank },
-                            label = { Text("Ignore blank lines", maxLines = 1) },
+                            label = { Text(stringResource(R.string.text_diff_ignore_blank_lines), maxLines = 1) },
                             enabled = !patchMode
                         )
                     }
@@ -157,7 +163,7 @@ class TextDiffTool : Tool {
                     val text = shown?.text.orEmpty()
                     Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            shown?.summary ?: "Differences",
+                            shown?.summary?.asString() ?: stringResource(R.string.text_diff_differences),
                             style = MaterialTheme.typography.titleSmall,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
@@ -165,22 +171,23 @@ class TextDiffTool : Tool {
                         )
                         if (shown?.summary != null) {
                             IconButton(onClick = { clipboard.setText(AnnotatedString(text)) }) {
-                                Icon(Icons.Default.ContentCopy, contentDescription = "Copy differences", modifier = Modifier.size(20.dp))
+                                Icon(Icons.Default.ContentCopy, contentDescription = stringResource(R.string.text_diff_copy_differences), modifier = Modifier.size(20.dp))
                             }
                             if (patchMode) {
                                 IconButton(onClick = { shareText(context, text, "changes.patch") }) {
-                                    Icon(Icons.Default.Share, contentDescription = "Share patch", modifier = Modifier.size(20.dp))
+                                    Icon(Icons.Default.Share, contentDescription = stringResource(R.string.text_diff_share_patch), modifier = Modifier.size(20.dp))
                                 }
                                 IconButton(onClick = { savePatch("changes.patch", text.toByteArray()) }) {
-                                    Icon(Icons.Default.Save, contentDescription = "Save patch", modifier = Modifier.size(20.dp))
+                                    Icon(Icons.Default.Save, contentDescription = stringResource(R.string.text_diff_save_patch), modifier = Modifier.size(20.dp))
                                 }
                             }
                         }
                     }
+                    val notice = if (shown == null) stringResource(R.string.text_diff_computing) else shown.message?.asString()
                     Surface(modifier = paneModifier, color = LocalSlabColor.current, shape = MaterialTheme.shapes.medium) {
                         Column {
                             Box(Modifier.weight(1f).padding(16.dp).horizontalScroll(rememberScrollState()).verticalScroll(rememberScrollState())) {
-                                Text(shown?.view ?: AnnotatedString("Computing…"), style = CodeTextStyle)
+                                Text(if (shown == null || notice != null) AnnotatedString(notice.orEmpty()) else shown.view, style = CodeTextStyle)
                             }
                             if (shown != null && shown.view.length < text.length) LongTextNote(shown.view.length, text.length)
                         }
@@ -193,14 +200,14 @@ class TextDiffTool : Tool {
 
 /** Pane header with Paste and Clear, plus Open file and Swap old/new actions. */
 @Composable
-private fun InputHeader(title: String, onPaste: (String) -> Unit, onClear: (() -> Unit)?, onOpen: () -> Unit, onSwap: () -> Unit) {
+private fun InputHeader(title: String, openLabel: String, onPaste: (String) -> Unit, onClear: (() -> Unit)?, onOpen: () -> Unit, onSwap: () -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.weight(1f)) { PaneHeader(title, onPaste = onPaste, onClear = onClear) }
         IconButton(onClick = onOpen) {
-            Icon(Icons.Default.FolderOpen, contentDescription = "Open file as ${title.lowercase()}", modifier = Modifier.size(20.dp))
+            Icon(Icons.Default.FolderOpen, contentDescription = openLabel, modifier = Modifier.size(20.dp))
         }
         IconButton(onClick = onSwap) {
-            Icon(Icons.Default.SwapVert, contentDescription = "Swap old and new text", modifier = Modifier.size(20.dp))
+            Icon(Icons.Default.SwapVert, contentDescription = stringResource(R.string.text_diff_swap), modifier = Modifier.size(20.dp))
         }
     }
 }
@@ -223,9 +230,9 @@ internal data class DiffOptions(
 
 /**
  * [view] is what fits on screen, [text] the complete result for Copy, Share and Save.
- * [summary] is null when there is nothing to report (empty input or no differences).
+ * [summary] is null when there is nothing to report (empty input or no differences); [message] then says why.
  */
-internal class DiffResult(val view: AnnotatedString, val summary: String?, val text: String = view.text)
+internal class DiffResult(val view: AnnotatedString, val summary: UiText?, val text: String = view.text, val message: UiText? = null)
 
 /** Lines [oldStart, oldEnd) were replaced by lines [newStart, newEnd); one of the ranges may be empty. */
 internal data class LineChange(val oldStart: Int, val oldEnd: Int, val newStart: Int, val newEnd: Int)
@@ -243,12 +250,16 @@ private const val MAX_INLINE_TOKENS = 4_000
 private val RED = Color(0xFFE53935)
 private val GREEN = Color(0xFF43A047)
 
-private fun message(text: String) = DiffResult(AnnotatedString(text), null)
+private fun message(@StringRes text: Int) = DiffResult(AnnotatedString(""), null, message = uiText(text))
 
-private fun summary(changes: List<LineChange>): String {
+private fun summary(changes: List<LineChange>): UiText {
     val added = changes.sumOf { it.newEnd - it.newStart }
     val removed = changes.sumOf { it.oldEnd - it.oldStart }
-    return "+$added −$removed lines, ${changes.size} ${if (changes.size == 1) "change" else "changes"}"
+    return uiText(
+        R.string.text_diff_summary,
+        uiPlural(R.plurals.text_diff_summary_lines, removed, added, removed),
+        uiPlural(R.plurals.text_diff_summary_changes, changes.size)
+    )
 }
 
 /** Calls [check] on every step of the diff, so a cancelled run stops, and gives up after [MAX_DIFF_MILLIS]. */
@@ -260,9 +271,9 @@ private inline fun limited(noinline check: () -> Unit, compare: (onStep: () -> U
             if (System.nanoTime() > deadline) throw TooManyDifferences()
         }
     } catch (e: TooManyDifferences) {
-        message("The texts differ in too many places to compare. Compare shorter parts.")
+        message(R.string.text_diff_too_many_differences)
     } catch (e: OutOfMemoryError) {
-        message("The texts are too large to compare. Compare shorter parts.")
+        message(R.string.text_diff_too_large)
     }
 }
 
@@ -341,8 +352,8 @@ internal fun buildDiff(oldText: String, newText: String, options: DiffOptions = 
 
 /** Line diff with context and inline highlights. [check] is called often and may throw to stop the work. */
 internal fun computeDiff(oldText: String, newText: String, options: DiffOptions = DiffOptions(), check: () -> Unit = {}): DiffResult {
-    if (oldText.isEmpty() && newText.isEmpty()) return message("Please enter text to compare.")
-    if (oldText == newText) return message("Texts are identical.")
+    if (oldText.isEmpty() && newText.isEmpty()) return message(R.string.text_diff_empty)
+    if (oldText == newText) return message(R.string.text_diff_identical)
     return limited(check) { onStep ->
         val oldAll = oldText.lines()
         val newAll = newText.lines()
@@ -351,7 +362,7 @@ internal fun computeDiff(oldText: String, newText: String, options: DiffOptions 
         val newIdx = newAll.indices.filter { !options.ignoreBlankLines || newAll[it].isNotBlank() }
         val changes = diffLines(oldIdx.map { options.normalize(oldAll[it]) }, newIdx.map { options.normalize(newAll[it]) }, onStep)
         if (changes.isEmpty()) {
-            return message(if (oldAll == newAll) "All lines match. Only the line endings differ." else NONE_WITH_OPTIONS)
+            return message(if (oldAll == newAll) R.string.text_diff_only_line_endings else R.string.text_diff_none_with_options)
         }
 
         val inlineDeadline = System.nanoTime() + MAX_INLINE_MILLIS * 1_000_000
@@ -411,7 +422,6 @@ internal fun computeDiff(oldText: String, newText: String, options: DiffOptions 
     }
 }
 
-private const val NONE_WITH_OPTIONS = "No differences with the current ignore options."
 private const val NO_FINAL_BREAK = "\n\\ No newline at end of file"
 
 /**
@@ -448,11 +458,11 @@ internal fun unifiedDiff(
 private val EMPTY_RANGE = Regex("([-+])(\\d+),0 ")
 
 internal fun unifiedDiffResult(oldText: String, newText: String, options: DiffOptions, check: () -> Unit = {}): DiffResult {
-    if (oldText.isEmpty() && newText.isEmpty()) return message("Please enter text to compare.")
-    if (oldText == newText) return message("Texts are identical.")
+    if (oldText.isEmpty() && newText.isEmpty()) return message(R.string.text_diff_empty)
+    if (oldText == newText) return message(R.string.text_diff_identical)
     return limited(check) { onStep ->
         val (text, changes) = unifiedDiff(oldText, newText, options, onStep)
-        if (changes.isEmpty()) return message(NONE_WITH_OPTIONS)
+        if (changes.isEmpty()) return message(R.string.text_diff_none_with_options)
         val full = buildAnnotatedString {
             text.removeSuffix("\n").split("\n").forEachIndexed { i, line ->
                 val color = when {

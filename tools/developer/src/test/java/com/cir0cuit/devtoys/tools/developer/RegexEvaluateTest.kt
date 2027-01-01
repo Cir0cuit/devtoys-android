@@ -1,5 +1,6 @@
 package com.cir0cuit.devtoys.tools.developer
 
+import com.cir0cuit.devtoys.core.testing.EnglishStrings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -7,6 +8,13 @@ import org.junit.Test
 import java.util.regex.Pattern
 
 class RegexEvaluateTest {
+    private val english = EnglishStrings(R.string::class.java, R.plurals::class.java)
+
+    private fun runRegex(mode: RegexMode, pattern: String, input: String, flags: Int, replacement: String = "", checkActive: () -> Unit = {}): RegexRun =
+        runRegex(mode, pattern, input, flags, english, replacement, checkActive)
+
+    private fun regexMatchText(regex: String, input: String, flags: Int = Pattern.MULTILINE): String = regexMatchText(regex, input, english, flags)
+
     @Test fun listsAllMatchesWithPositions() {
         assertEquals("Match 1 (0-1): a\nMatch 2 (1-2): a\nMatch 3 (2-3): a", regexMatchText("a", "aaa"))
     }

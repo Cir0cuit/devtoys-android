@@ -1,5 +1,6 @@
 package com.cir0cuit.devtoys.tools.reference
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -18,6 +19,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.TextRange
@@ -27,7 +29,11 @@ import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.ui.SelectField
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.UiException
+import com.cir0cuit.devtoys.core.ui.asString
 import com.cir0cuit.devtoys.core.ui.rememberText
+import com.cir0cuit.devtoys.core.ui.requireUi
+import com.cir0cuit.devtoys.core.ui.uiText
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
 import com.cir0cuit.devtoys.tools.base.ToolDescriptor
@@ -38,130 +44,163 @@ import java.time.Duration
 import java.util.Locale
 
 /** base = (value + offset) * factor; offset is only non-zero for temperatures. */
-internal class ConvUnit(val symbol: String, val name: String, val factor: BigDecimal, val offset: BigDecimal = BigDecimal.ZERO)
+internal class ConvUnit(val symbol: String, @StringRes val name: Int, val factor: BigDecimal, val offset: BigDecimal = BigDecimal.ZERO)
 
-internal class Quantity(val name: String, val units: List<ConvUnit>, val defaultUnit: String)
+internal class Quantity(val id: String, @StringRes val name: Int, val units: List<ConvUnit>, val defaultUnit: String)
 
 private fun d(s: String) = BigDecimal(s)
 private fun ratio(a: String, b: String) = d(a).divide(d(b), MathContext.DECIMAL128)
 private fun pow(base: Int, exp: Int) = BigDecimal(base).pow(exp)
 
-private val SI_PREFIXES = listOf("k" to "Kilo", "M" to "Mega", "G" to "Giga", "T" to "Tera", "P" to "Peta", "E" to "Exa")
-private val IEC_PREFIXES = listOf("Ki" to "Kibi", "Mi" to "Mebi", "Gi" to "Gibi", "Ti" to "Tebi", "Pi" to "Pebi", "Ei" to "Exbi")
+private val SI_PREFIXES = listOf("k", "M", "G", "T", "P", "E")
+private val IEC_PREFIXES = listOf("Ki", "Mi", "Gi", "Ti", "Pi", "Ei")
+
+// The names in the order of withPrefixes.
+private val BITS = listOf(
+    R.string.units_name_bits,
+    R.string.units_name_kilobits, R.string.units_name_megabits, R.string.units_name_gigabits,
+    R.string.units_name_terabits, R.string.units_name_petabits, R.string.units_name_exabits,
+    R.string.units_name_kibibits, R.string.units_name_mebibits, R.string.units_name_gibibits,
+    R.string.units_name_tebibits, R.string.units_name_pebibits, R.string.units_name_exbibits
+)
+private val BYTES = listOf(
+    R.string.units_name_bytes,
+    R.string.units_name_kilobytes, R.string.units_name_megabytes, R.string.units_name_gigabytes,
+    R.string.units_name_terabytes, R.string.units_name_petabytes, R.string.units_name_exabytes,
+    R.string.units_name_kibibytes, R.string.units_name_mebibytes, R.string.units_name_gibibytes,
+    R.string.units_name_tebibytes, R.string.units_name_pebibytes, R.string.units_name_exbibytes
+)
+private val BITS_PER_SECOND = listOf(
+    R.string.units_name_bits_per_second,
+    R.string.units_name_kilobits_per_second, R.string.units_name_megabits_per_second, R.string.units_name_gigabits_per_second,
+    R.string.units_name_terabits_per_second, R.string.units_name_petabits_per_second, R.string.units_name_exabits_per_second,
+    R.string.units_name_kibibits_per_second, R.string.units_name_mebibits_per_second, R.string.units_name_gibibits_per_second,
+    R.string.units_name_tebibits_per_second, R.string.units_name_pebibits_per_second, R.string.units_name_exbibits_per_second
+)
+private val BYTES_PER_SECOND = listOf(
+    R.string.units_name_bytes_per_second,
+    R.string.units_name_kilobytes_per_second, R.string.units_name_megabytes_per_second, R.string.units_name_gigabytes_per_second,
+    R.string.units_name_terabytes_per_second, R.string.units_name_petabytes_per_second, R.string.units_name_exabytes_per_second,
+    R.string.units_name_kibibytes_per_second, R.string.units_name_mebibytes_per_second, R.string.units_name_gibibytes_per_second,
+    R.string.units_name_tebibytes_per_second, R.string.units_name_pebibytes_per_second, R.string.units_name_exbibytes_per_second
+)
 
 /** The unit itself, then every decimal (1000ⁿ) and binary (1024ⁿ) multiple of it. */
-private fun withPrefixes(symbol: String, name: String, factor: BigDecimal, suffix: String = "", nameSuffix: String = ""): List<ConvUnit> =
-    listOf(ConvUnit(symbol + suffix, name.replaceFirstChar { it.uppercase() } + nameSuffix, factor)) +
-        listOf(SI_PREFIXES to 1000, IEC_PREFIXES to 1024).flatMap { (prefixes, base) ->
-            prefixes.mapIndexed { i, (p, n) -> ConvUnit(p + symbol + suffix, n + name + nameSuffix, factor * pow(base, i + 1)) }
-        }
+private fun withPrefixes(symbol: String, names: List<Int>, factor: BigDecimal, suffix: String = ""): List<ConvUnit> {
+    val multiples = listOf("" to BigDecimal.ONE) +
+        listOf(SI_PREFIXES to 1000, IEC_PREFIXES to 1024).flatMap { (prefixes, base) -> prefixes.mapIndexed { i, p -> p to pow(base, i + 1) } }
+    return multiples.zip(names) { (prefix, multiple), name -> ConvUnit(prefix + symbol + suffix, name, factor * multiple) }
+}
+
+private const val TIME = "time"
+private const val TEMPERATURE = "temperature"
 
 internal val QUANTITIES = listOf(
-    Quantity("Data size", withPrefixes("bit", "bits", d("0.125")) + withPrefixes("B", "bytes", BigDecimal.ONE), "MB"),
+    Quantity("data-size", R.string.units_quantity_data_size, withPrefixes("bit", BITS, d("0.125")) + withPrefixes("B", BYTES, BigDecimal.ONE), "MB"),
     Quantity(
-        "Data rate",
-        withPrefixes("bit", "bits", BigDecimal.ONE, "/s", " per second") + withPrefixes("B", "bytes", d("8"), "/s", " per second"),
+        "data-rate", R.string.units_quantity_data_rate,
+        withPrefixes("bit", BITS_PER_SECOND, BigDecimal.ONE, "/s") + withPrefixes("B", BYTES_PER_SECOND, d("8"), "/s"),
         "Mbit/s"
     ),
     Quantity(
-        "Time", listOf(
-            ConvUnit("ns", "Nanoseconds", d("1e-9")),
-            ConvUnit("µs", "Microseconds", d("1e-6")),
-            ConvUnit("ms", "Milliseconds", d("0.001")),
-            ConvUnit("s", "Seconds", BigDecimal.ONE),
-            ConvUnit("min", "Minutes", d("60")),
-            ConvUnit("h", "Hours", d("3600")),
-            ConvUnit("d", "Days", d("86400")),
-            ConvUnit("wk", "Weeks", d("604800")),
-            ConvUnit("yr", "Years (365.25 days)", d("31557600"))
+        TIME, R.string.units_quantity_time, listOf(
+            ConvUnit("ns", R.string.units_name_nanoseconds, d("1e-9")),
+            ConvUnit("µs", R.string.units_name_microseconds, d("1e-6")),
+            ConvUnit("ms", R.string.units_name_milliseconds, d("0.001")),
+            ConvUnit("s", R.string.units_name_seconds, BigDecimal.ONE),
+            ConvUnit("min", R.string.units_name_minutes, d("60")),
+            ConvUnit("h", R.string.units_name_hours, d("3600")),
+            ConvUnit("d", R.string.units_name_days, d("86400")),
+            ConvUnit("wk", R.string.units_name_weeks, d("604800")),
+            ConvUnit("yr", R.string.units_name_years, d("31557600"))
         ), "s"
     ),
     Quantity(
-        "Temperature", listOf(
-            ConvUnit("°C", "Celsius", BigDecimal.ONE, d("273.15")),
-            ConvUnit("°F", "Fahrenheit", ratio("5", "9"), d("459.67")),
-            ConvUnit("K", "Kelvin", BigDecimal.ONE)
+        TEMPERATURE, R.string.units_quantity_temperature, listOf(
+            ConvUnit("°C", R.string.units_name_celsius, BigDecimal.ONE, d("273.15")),
+            ConvUnit("°F", R.string.units_name_fahrenheit, ratio("5", "9"), d("459.67")),
+            ConvUnit("K", R.string.units_name_kelvin, BigDecimal.ONE)
         ), "°C"
     ),
     Quantity(
-        "Length", listOf(
-            ConvUnit("nm", "Nanometers", d("1e-9")),
-            ConvUnit("µm", "Micrometers", d("1e-6")),
-            ConvUnit("mm", "Millimeters", d("0.001")),
-            ConvUnit("cm", "Centimeters", d("0.01")),
-            ConvUnit("m", "Meters", BigDecimal.ONE),
-            ConvUnit("km", "Kilometers", d("1000")),
-            ConvUnit("in", "Inches", d("0.0254")),
-            ConvUnit("ft", "Feet", d("0.3048")),
-            ConvUnit("yd", "Yards", d("0.9144")),
-            ConvUnit("mi", "Miles", d("1609.344")),
-            ConvUnit("nmi", "Nautical miles", d("1852"))
+        "length", R.string.units_quantity_length, listOf(
+            ConvUnit("nm", R.string.units_name_nanometers, d("1e-9")),
+            ConvUnit("µm", R.string.units_name_micrometers, d("1e-6")),
+            ConvUnit("mm", R.string.units_name_millimeters, d("0.001")),
+            ConvUnit("cm", R.string.units_name_centimeters, d("0.01")),
+            ConvUnit("m", R.string.units_name_meters, BigDecimal.ONE),
+            ConvUnit("km", R.string.units_name_kilometers, d("1000")),
+            ConvUnit("in", R.string.units_name_inches, d("0.0254")),
+            ConvUnit("ft", R.string.units_name_feet, d("0.3048")),
+            ConvUnit("yd", R.string.units_name_yards, d("0.9144")),
+            ConvUnit("mi", R.string.units_name_miles, d("1609.344")),
+            ConvUnit("nmi", R.string.units_name_nautical_miles, d("1852"))
         ), "m"
     ),
     Quantity(
-        "Mass", listOf(
-            ConvUnit("mg", "Milligrams", d("0.000001")),
-            ConvUnit("g", "Grams", d("0.001")),
-            ConvUnit("kg", "Kilograms", BigDecimal.ONE),
-            ConvUnit("t", "Tonnes", d("1000")),
-            ConvUnit("oz", "Ounces", d("0.028349523125")),
-            ConvUnit("lb", "Pounds", d("0.45359237")),
-            ConvUnit("st", "Stones", d("6.35029318"))
+        "mass", R.string.units_quantity_mass, listOf(
+            ConvUnit("mg", R.string.units_name_milligrams, d("0.000001")),
+            ConvUnit("g", R.string.units_name_grams, d("0.001")),
+            ConvUnit("kg", R.string.units_name_kilograms, BigDecimal.ONE),
+            ConvUnit("t", R.string.units_name_tonnes, d("1000")),
+            ConvUnit("oz", R.string.units_name_ounces, d("0.028349523125")),
+            ConvUnit("lb", R.string.units_name_pounds, d("0.45359237")),
+            ConvUnit("st", R.string.units_name_stones, d("6.35029318"))
         ), "kg"
     ),
     Quantity(
-        "Speed", listOf(
-            ConvUnit("m/s", "Meters per second", BigDecimal.ONE),
-            ConvUnit("km/h", "Kilometers per hour", ratio("1000", "3600")),
-            ConvUnit("mph", "Miles per hour", d("0.44704")),
-            ConvUnit("kn", "Knots", ratio("1852", "3600")),
-            ConvUnit("ft/s", "Feet per second", d("0.3048"))
+        "speed", R.string.units_quantity_speed, listOf(
+            ConvUnit("m/s", R.string.units_name_meters_per_second, BigDecimal.ONE),
+            ConvUnit("km/h", R.string.units_name_kilometers_per_hour, ratio("1000", "3600")),
+            ConvUnit("mph", R.string.units_name_miles_per_hour, d("0.44704")),
+            ConvUnit("kn", R.string.units_name_knots, ratio("1852", "3600")),
+            ConvUnit("ft/s", R.string.units_name_feet_per_second, d("0.3048"))
         ), "km/h"
     ),
     Quantity(
-        "Volume", listOf(
-            ConvUnit("mL", "Milliliters", d("0.001")),
-            ConvUnit("L", "Liters", BigDecimal.ONE),
-            ConvUnit("m³", "Cubic meters", d("1000")),
-            ConvUnit("tsp", "Teaspoons (US)", d("0.00492892159375")),
-            ConvUnit("tbsp", "Tablespoons (US)", d("0.01478676478125")),
-            ConvUnit("fl oz", "Fluid ounces (US)", d("0.0295735295625")),
-            ConvUnit("cup", "Cups (US)", d("0.2365882365")),
-            ConvUnit("gal", "Gallons (US)", d("3.785411784")),
-            ConvUnit("imp gal", "Gallons (imperial)", d("4.54609"))
+        "volume", R.string.units_quantity_volume, listOf(
+            ConvUnit("mL", R.string.units_name_milliliters, d("0.001")),
+            ConvUnit("L", R.string.units_name_liters, BigDecimal.ONE),
+            ConvUnit("m³", R.string.units_name_cubic_meters, d("1000")),
+            ConvUnit("tsp", R.string.units_name_teaspoons_us, d("0.00492892159375")),
+            ConvUnit("tbsp", R.string.units_name_tablespoons_us, d("0.01478676478125")),
+            ConvUnit("fl oz", R.string.units_name_fluid_ounces_us, d("0.0295735295625")),
+            ConvUnit("cup", R.string.units_name_cups_us, d("0.2365882365")),
+            ConvUnit("gal", R.string.units_name_gallons_us, d("3.785411784")),
+            ConvUnit("imp gal", R.string.units_name_gallons_imperial, d("4.54609"))
         ), "L"
     ),
     Quantity(
-        "Area", listOf(
-            ConvUnit("mm²", "Square millimeters", d("1e-6")),
-            ConvUnit("cm²", "Square centimeters", d("1e-4")),
-            ConvUnit("m²", "Square meters", BigDecimal.ONE),
-            ConvUnit("ha", "Hectares", d("10000")),
-            ConvUnit("km²", "Square kilometers", d("1e6")),
-            ConvUnit("ft²", "Square feet", d("0.09290304")),
-            ConvUnit("ac", "Acres", d("4046.8564224")),
-            ConvUnit("mi²", "Square miles", d("2589988.110336"))
+        "area", R.string.units_quantity_area, listOf(
+            ConvUnit("mm²", R.string.units_name_square_millimeters, d("1e-6")),
+            ConvUnit("cm²", R.string.units_name_square_centimeters, d("1e-4")),
+            ConvUnit("m²", R.string.units_name_square_meters, BigDecimal.ONE),
+            ConvUnit("ha", R.string.units_name_hectares, d("10000")),
+            ConvUnit("km²", R.string.units_name_square_kilometers, d("1e6")),
+            ConvUnit("ft²", R.string.units_name_square_feet, d("0.09290304")),
+            ConvUnit("ac", R.string.units_name_acres, d("4046.8564224")),
+            ConvUnit("mi²", R.string.units_name_square_miles, d("2589988.110336"))
         ), "m²"
     ),
     Quantity(
-        "Pressure", listOf(
-            ConvUnit("Pa", "Pascals", BigDecimal.ONE),
-            ConvUnit("kPa", "Kilopascals", d("1000")),
-            ConvUnit("bar", "Bars", d("100000")),
-            ConvUnit("atm", "Atmospheres", d("101325")),
-            ConvUnit("psi", "Pounds per square inch", d("6894.757293168")),
-            ConvUnit("mmHg", "Millimeters of mercury", d("133.322387415"))
+        "pressure", R.string.units_quantity_pressure, listOf(
+            ConvUnit("Pa", R.string.units_name_pascals, BigDecimal.ONE),
+            ConvUnit("kPa", R.string.units_name_kilopascals, d("1000")),
+            ConvUnit("bar", R.string.units_name_bars, d("100000")),
+            ConvUnit("atm", R.string.units_name_atmospheres, d("101325")),
+            ConvUnit("psi", R.string.units_name_pounds_per_square_inch, d("6894.757293168")),
+            ConvUnit("mmHg", R.string.units_name_millimeters_of_mercury, d("133.322387415"))
         ), "bar"
     ),
     Quantity(
-        "Energy", listOf(
-            ConvUnit("J", "Joules", BigDecimal.ONE),
-            ConvUnit("kJ", "Kilojoules", d("1000")),
-            ConvUnit("cal", "Calories", d("4.184")),
-            ConvUnit("kcal", "Kilocalories", d("4184")),
-            ConvUnit("Wh", "Watt-hours", d("3600")),
-            ConvUnit("kWh", "Kilowatt-hours", d("3600000")),
-            ConvUnit("eV", "Electronvolts", d("1.602176634e-19"))
+        "energy", R.string.units_quantity_energy, listOf(
+            ConvUnit("J", R.string.units_name_joules, BigDecimal.ONE),
+            ConvUnit("kJ", R.string.units_name_kilojoules, d("1000")),
+            ConvUnit("cal", R.string.units_name_calories, d("4.184")),
+            ConvUnit("kcal", R.string.units_name_kilocalories, d("4184")),
+            ConvUnit("Wh", R.string.units_name_watt_hours, d("3600")),
+            ConvUnit("kWh", R.string.units_name_kilowatt_hours, d("3600000")),
+            ConvUnit("eV", R.string.units_name_electronvolts, d("1.602176634e-19"))
         ), "kJ"
     )
 )
@@ -237,7 +276,7 @@ private val ISO_WEEKS = Regex("""([+-]?)P([+-]?[0-9]+(?:[.,][0-9]+)?)W""")
 
 /**
  * Seconds in an ISO 8601 duration such as PT1H30M, P2W or -PT5M, or null when [text] is not one.
- * Throws IllegalArgumentException for years and months.
+ * Throws [UiException] for years and months.
  */
 internal fun parseIsoDuration(text: String): BigDecimal? {
     val s = text.trim().uppercase(Locale.ROOT)
@@ -246,7 +285,7 @@ internal fun parseIsoDuration(text: String): BigDecimal? {
         val seconds = BigDecimal(m.groupValues[2].replace(',', '.')) * BigDecimal(604_800)
         return if (m.groupValues[1] == "-") seconds.negate() else seconds
     }
-    require(s.substringBefore('T').none { it == 'Y' || it == 'M' }) { "Years and months have no fixed length. Use days, hours, minutes or seconds." }
+    requireUi(s.substringBefore('T').none { it == 'Y' || it == 'M' }) { uiText(R.string.units_error_years_months) }
     return runCatching { Duration.parse(s) }.getOrNull()?.let { BigDecimal(it.seconds) + BigDecimal(it.nano).movePointLeft(9) }
 }
 
@@ -261,46 +300,47 @@ internal fun toggleSign(field: TextFieldValue): TextFieldValue {
 class UnitConverterTool : Tool {
     override val descriptor = ToolDescriptor(
         "unit-converter",
-        "Unit Converter",
-        "Convert data size, time, temperature and more",
+        R.string.units_title,
+        R.string.units_description,
         Icons.Default.Straighten,
         ToolCategory.CONVERTERS,
-        listOf("unit", "convert", "bytes", "mib", "temperature", "celsius", "length", "mass", "speed", "duration", "bandwidth")
+        R.string.units_keywords
     )
 
     @Composable
     override fun Content(modifier: Modifier) {
-        var quantityName by rememberSaveable { mutableStateOf(QUANTITIES[0].name) }
-        val quantity = QUANTITIES.first { it.name == quantityName }
-        var unitSymbol by rememberSaveable(quantityName) { mutableStateOf(quantity.defaultUnit) }
+        var quantityId by rememberSaveable { mutableStateOf(QUANTITIES[0].id) }
+        val quantity = QUANTITIES.first { it.id == quantityId }
+        var unitSymbol by rememberSaveable(quantityId) { mutableStateOf(quantity.defaultUnit) }
         val unit = quantity.units.firstOrNull { it.symbol == unitSymbol } ?: quantity.units[0]
         var input by rememberText("1")
         // Holds the cursor, which has to move along when the sign changes.
         var field by remember { mutableStateOf(TextFieldValue(input, TextRange(input.length))) }
         fun edit(new: TextFieldValue) { field = new; input = new.text }
 
-        val isTime = quantity.name == "Time"
+        val isTime = quantity.id == TIME
         // Time also accepts ISO 8601 durations such as PT1H30M.
         val iso = if (isTime) runCatching { parseIsoDuration(input) } else null
         val isoSeconds = iso?.getOrNull()
         val number = runCatching { parseQuantity(input) }
         val value = isoSeconds?.let { convertUnit(it, quantity.units.first { u -> u.symbol == "s" }, unit) } ?: number.getOrNull()
 
-        ToolScaffold(descriptor.title, modifier = modifier) {
-            SelectField("Quantity", quantity, QUANTITIES, { quantityName = it.name }, Modifier.fillMaxWidth(), optionLabel = { it.name })
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier) {
+            SelectField(stringResource(R.string.units_quantity), quantity, QUANTITIES, { quantityId = it.id }, Modifier.fillMaxWidth(), optionLabel = { stringResource(it.name) })
             Spacer(Modifier.height(8.dp))
             OutlinedTextField(
                 value = field,
                 onValueChange = { edit(it.copy(text = it.text.take(500))) },
-                label = { Text("Value") },
+                label = { Text(stringResource(R.string.units_value)) },
                 singleLine = true,
                 isError = input.isNotBlank() && value == null,
                 textStyle = CodeTextStyle,
                 // Some number keypads have no minus key.
-                trailingIcon = if (quantity.name == "Temperature") {
+                trailingIcon = if (quantity.id == TEMPERATURE) {
                     {
+                        val changeSign = stringResource(R.string.units_change_sign)
                         IconButton(onClick = { edit(toggleSign(field)) }) {
-                            Text("±", style = MaterialTheme.typography.titleLarge, modifier = Modifier.clearAndSetSemantics { contentDescription = "Change sign" })
+                            Text("±", style = MaterialTheme.typography.titleLarge, modifier = Modifier.clearAndSetSemantics { contentDescription = changeSign })
                         }
                     }
                 } else null,
@@ -309,7 +349,7 @@ class UnitConverterTool : Tool {
             )
             if (value != null && isoSeconds == null && hasAmbiguousSeparator(input)) {
                 Text(
-                    "Read as ${value.toPlainString()}",
+                    stringResource(R.string.units_read_as, value.toPlainString()),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(start = 16.dp, top = 4.dp)
@@ -317,20 +357,20 @@ class UnitConverterTool : Tool {
             }
             Spacer(Modifier.height(8.dp))
             // Full width: the menu is as wide as the field, and "Kibit/s  Kibibits per second" needs the room.
-            SelectField("Unit", unit, quantity.units, { unitSymbol = it.symbol }, Modifier.fillMaxWidth(), optionLabel = { "${it.symbol}  ${it.name}" })
+            SelectField(stringResource(R.string.units_unit), unit, quantity.units, { unitSymbol = it.symbol }, Modifier.fillMaxWidth(), optionLabel = { "${it.symbol}  ${stringResource(it.name)}" })
             Spacer(Modifier.height(16.dp))
             when {
                 input.isBlank() -> Unit
-                iso?.isFailure == true -> ErrorText(iso.exceptionOrNull()?.message.orEmpty())
-                number.isFailure -> ErrorText("This number is too large or too small to convert. The limit is 1e$MAX_EXPONENT.")
+                iso?.isFailure == true -> ErrorText(iso.exceptionOrNull()?.uiText()?.asString().orEmpty())
+                number.isFailure -> ErrorText(stringResource(R.string.units_error_out_of_range, "1e$MAX_EXPONENT"))
                 value == null -> ErrorText(
-                    if (isTime) "\"$input\" is not a number or an ISO 8601 duration. Enter something like 90 or PT1H30M."
+                    if (isTime) stringResource(R.string.units_error_not_number_or_duration, input)
                     // No "2e3" here: the decimal keypad has no e key.
-                    else "\"$input\" is not a number. Enter something like 1.5 or -40."
+                    else stringResource(R.string.units_error_not_number, input)
                 )
                 else -> {
                     val rows = quantity.units.filter { it !== unit || isoSeconds != null }
-                        .map { "${it.name} (${it.symbol})" to formatQuantity(convertUnit(value, unit, it)) }
+                        .map { stringResource(R.string.units_result_label, stringResource(it.name), it.symbol) to formatQuantity(convertUnit(value, unit, it)) }
                         .toMutableList()
                     if (isTime) {
                         val seconds = convertUnit(value, unit, quantity.units.first { it.symbol == "s" })

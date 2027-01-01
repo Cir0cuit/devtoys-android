@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
+import androidx.annotation.StringRes
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -42,6 +43,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -63,16 +65,21 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.cir0cuit.devtoys.R
 import com.cir0cuit.devtoys.core.designsystem.AccentPresets
 import com.cir0cuit.devtoys.core.ui.FitText
+import com.cir0cuit.devtoys.core.ui.R as UiR
 import com.cir0cuit.devtoys.core.ui.ScreenInsets
 import com.cir0cuit.devtoys.core.ui.SegmentedRow
+import com.cir0cuit.devtoys.core.ui.englishStrings
+import com.cir0cuit.devtoys.core.ui.strings
 import com.cir0cuit.devtoys.data.SettingsRepository
 import com.mikepenz.aboutlibraries.ui.compose.m3.LibrariesContainer
 import kotlinx.coroutines.launch
@@ -86,10 +93,10 @@ private fun openUrl(context: Context, url: String) {
 }
 
 /** Full-screen pages opened from the About section. */
-private enum class AboutPage(val title: String) {
-    LIBRARIES("Open source licenses"),
-    LICENSE("License (Apache 2.0)"),
-    PRIVACY("Privacy policy")
+private enum class AboutPage(@StringRes val title: Int) {
+    LIBRARIES(R.string.settings_libraries),
+    LICENSE(R.string.settings_license),
+    PRIVACY(R.string.settings_privacy)
 }
 
 @Composable
@@ -117,7 +124,7 @@ fun SettingsScreen(
 
     var openPage by rememberSaveable { mutableStateOf<AboutPage?>(null) }
     openPage?.let { page ->
-        FullScreenDialog(title = page.title, onClose = { openPage = null }) {
+        FullScreenDialog(title = stringResource(page.title), onClose = { openPage = null }) {
             if (page == AboutPage.LIBRARIES) {
                 LibrariesContainer(modifier = Modifier.fillMaxSize())
             } else {
@@ -128,7 +135,7 @@ fun SettingsScreen(
                         .padding(16.dp)
                 ) {
                     Text(
-                        text = if (page == AboutPage.LICENSE) LegalTexts.LICENSE else LegalTexts.PRIVACY_POLICY,
+                        text = if (page == AboutPage.LICENSE) LegalTexts.LICENSE else remember(context) { LegalTexts.privacyPolicy(context.strings(), context.englishStrings()) },
                         style = MaterialTheme.typography.bodyMedium
                     )
                 }
@@ -137,43 +144,43 @@ fun SettingsScreen(
     }
 
     Column(modifier = modifier.fillMaxSize().verticalScroll(scrollState)) {
-        ScreenTitle("Settings")
+        ScreenTitle(stringResource(R.string.tab_settings))
 
-        SectionHeader("Appearance")
-        SettingLabel("Theme")
+        SectionHeader(stringResource(R.string.settings_appearance))
+        SettingLabel(stringResource(R.string.settings_theme))
         ThemeSelector(themeMode) { scope.launch { settingsRepository.setThemeMode(it) } }
-        SettingLabel("Accent")
+        SettingLabel(stringResource(R.string.settings_accent))
         AccentSelector(accentColor) { scope.launch { settingsRepository.setAccentColor(it) } }
         SwitchRow(
-            title = "AMOLED black",
-            supporting = if (isDarkTheme) "Pure black background in dark theme" else "Available in dark theme",
+            title = stringResource(R.string.settings_amoled),
+            supporting = stringResource(if (isDarkTheme) R.string.settings_amoled_note else R.string.settings_amoled_unavailable),
             checked = amoledMode,
             enabled = isDarkTheme
         ) { scope.launch { settingsRepository.setAmoledMode(it) } }
 
-        SectionHeader("Display")
-        SwitchRow(title = "Hide status bar", checked = hideStatusBar) {
+        SectionHeader(stringResource(R.string.settings_display))
+        SwitchRow(title = stringResource(R.string.settings_hide_status_bar), checked = hideStatusBar) {
             scope.launch { settingsRepository.setHideStatusBar(it) }
         }
 
-        SectionHeader("Accessibility")
+        SectionHeader(stringResource(R.string.settings_accessibility))
         SwitchRow(
-            title = "High contrast",
-            supporting = "Stronger text and outline contrast",
+            title = stringResource(R.string.settings_high_contrast),
+            supporting = stringResource(R.string.settings_high_contrast_note),
             checked = highContrast
         ) { scope.launch { settingsRepository.setHighContrast(it) } }
 
-        SectionHeader("About")
-        LinkRow(Icons.Outlined.BugReport, "Report a bug or request a feature") {
+        SectionHeader(stringResource(R.string.settings_about))
+        LinkRow(Icons.Outlined.BugReport, stringResource(R.string.settings_report)) {
             openUrl(context, LegalTexts.ISSUES_URL)
         }
-        LinkRow(Icons.Outlined.Code, "Source code") { openUrl(context, LegalTexts.REPO_URL) }
-        LinkRow(Icons.Outlined.Description, AboutPage.LIBRARIES.title) { openPage = AboutPage.LIBRARIES }
-        LinkRow(Icons.Outlined.Gavel, AboutPage.LICENSE.title) { openPage = AboutPage.LICENSE }
-        LinkRow(Icons.Outlined.Lock, AboutPage.PRIVACY.title) { openPage = AboutPage.PRIVACY }
+        LinkRow(Icons.Outlined.Code, stringResource(R.string.settings_source)) { openUrl(context, LegalTexts.REPO_URL) }
+        LinkRow(Icons.Outlined.Description, stringResource(AboutPage.LIBRARIES.title)) { openPage = AboutPage.LIBRARIES }
+        LinkRow(Icons.Outlined.Gavel, stringResource(AboutPage.LICENSE.title)) { openPage = AboutPage.LICENSE }
+        LinkRow(Icons.Outlined.Lock, stringResource(AboutPage.PRIVACY.title)) { openPage = AboutPage.PRIVACY }
         if (versionName != null) {
             Text(
-                "Version $versionName",
+                stringResource(R.string.settings_version, versionName),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 24.dp)
@@ -193,8 +200,8 @@ private fun SettingLabel(text: String) {
 
 @Composable
 private fun ThemeSelector(themeMode: Int, onSelect: (Int) -> Unit) {
-    val labels = listOf("System", "Light", "Dark")
-    SegmentedRow(labels.indices.toList(), themeMode, onSelect, Modifier.padding(horizontal = 16.dp)) { labels[it] }
+    val labels = listOf(R.string.settings_theme_system, R.string.settings_theme_light, R.string.settings_theme_dark)
+    SegmentedRow(labels.indices.toList(), themeMode, onSelect, Modifier.padding(horizontal = 16.dp)) { stringResource(labels[it]) }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -207,7 +214,8 @@ private fun AccentSelector(selected: Int, onSelect: (Int) -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-        AccentPresets.forEachIndexed { index, (name, color) ->
+        AccentPresets.forEachIndexed { index, (nameId, color) ->
+            val name = stringResource(nameId)
             val isSelected = index == selected
             Box(
                 modifier = Modifier
@@ -287,7 +295,7 @@ private fun FullScreenDialog(title: String, onClose: () -> Unit, content: @Compo
                     title = { FitText(title) },
                     navigationIcon = {
                         IconButton(onClick = onClose) {
-                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(UiR.string.common_back))
                         }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background)

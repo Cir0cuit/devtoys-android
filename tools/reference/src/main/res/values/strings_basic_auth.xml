@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- "Basic" is the name of the HTTP authentication scheme. Keep it. -->
+    <string name="basic_auth_title">Basic Auth Header</string>
+    <string name="basic_auth_description">Build and decode HTTP Basic auth headers</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="basic_auth_keywords">basic, auth, authorization, header, http, base64, credentials, curl</string>
+
+    <!-- Label of the input field. "Authorization" is the name of the HTTP header, keep it. -->
+    <string name="basic_auth_input">Authorization header or token</string>
+    <string name="basic_auth_username">Username</string>
+    <string name="basic_auth_password">Password</string>
+    <!-- Read out by screen readers -->
+    <string name="basic_auth_password_show">Show password</string>
+    <string name="basic_auth_password_hide">Hide password</string>
+
+    <!-- Labels of the results: the whole HTTP header, and only its value -->
+    <string name="basic_auth_header">Header</string>
+    <string name="basic_auth_value">Value</string>
+
+    <string name="basic_auth_error_user_colon">The username cannot contain a colon (:). Remove it; only the password may contain one.</string>
+    <string name="basic_auth_error_not_base64">This is not valid Base64. Paste the header or the value after \"Basic\".</string>
+    <!-- user:password is the format; the two words may be translated, without spaces around the colon -->
+    <string name="basic_auth_error_no_colon">The decoded text has no colon, so it is not user:password. Check that you pasted a Basic auth value.</string>
+</resources>

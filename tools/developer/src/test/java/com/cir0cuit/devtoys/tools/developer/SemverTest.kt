@@ -1,13 +1,16 @@
 package com.cir0cuit.devtoys.tools.developer
 
+import com.cir0cuit.devtoys.core.testing.EnglishStrings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SemverTest {
+    private val english = EnglishStrings(R.string::class.java, R.plurals::class.java)
     private fun v(s: String) = parseSemver(s)!!
     private fun ok(version: String, range: String, cargo: Boolean = false) = rangeFailure(v(version), parseRange(range, cargo)) == null
+    private fun explain(a: String, b: String) = explainCompare(v(a), v(b)).let { (result, why) -> result to english.of(why)!! }
 
     @Test fun parses() {
         assertEquals(Semver(1, 2, 3, listOf("rc", "1"), "build.5"), parseSemver("v1.2.3-rc.1+build.5"))
@@ -32,9 +35,9 @@ class SemverTest {
     }
 
     @Test fun explains() {
-        assertEquals("1.2.3 < 1.10.0" to "Minor 2 < 10", explainCompare(v("1.2.3"), v("1.10.0")))
-        assertEquals("A pre-release sorts before its release", explainCompare(v("1.0.0-rc.1"), v("1.0.0")).second)
-        assertTrue(explainCompare(v("1.0.0-1"), v("1.0.0-a")).second.contains("numbers sort before text"))
+        assertEquals("1.2.3 < 1.10.0" to "Minor 2 < 10", explain("1.2.3", "1.10.0"))
+        assertEquals("A pre-release sorts before its release", explain("1.0.0-rc.1", "1.0.0").second)
+        assertTrue(explain("1.0.0-1", "1.0.0-a").second.contains("numbers sort before text"))
     }
 
     @Test fun caretAndTilde() {
@@ -64,8 +67,8 @@ class SemverTest {
     @Test fun preReleasesNeedAMatchingComparator() {
         assertTrue(!ok("1.5.0-beta", "^1.2.3"))
         assertTrue(ok("1.2.4-beta", "^1.2.4-alpha"))
-        assertTrue(rangeFailure(v("1.5.0-beta"), parseRange("^1.2.3"))!!.startsWith("Pre-release excluded"))
-        assertEquals("Fails <2.0.0-0", rangeFailure(v("2.0.0"), parseRange("^1.2.3")))
+        assertTrue(english.of(rangeFailure(v("1.5.0-beta"), parseRange("^1.2.3")))!!.startsWith("Pre-release excluded"))
+        assertEquals("Fails <2.0.0-0", english.of(rangeFailure(v("2.0.0"), parseRange("^1.2.3"))))
     }
 
     @Test fun cargoBareVersionIsCaret() {
@@ -77,20 +80,20 @@ class SemverTest {
     }
 
     @Test fun preReleaseReasonWinsOverAnEarlierSet() {
-        assertTrue(rangeFailure(v("2.5.0-beta"), parseRange("^1.0.0 || ^2.0.0"))!!.startsWith("Pre-release excluded"))
+        assertTrue(english.of(rangeFailure(v("2.5.0-beta"), parseRange("^1.0.0 || ^2.0.0")))!!.startsWith("Pre-release excluded"))
     }
 
     @Test fun bestMatchComesFromEveryLine() {
         val list = (0..799).joinToString("\n") { "1.$it.0" } + "\nnope\n"
-        val check = checkRange(list, parseRange("^1.0.0"), 500)
+        val check = checkRange(list, parseRange("^1.0.0"), 500, english)
         assertEquals("1.799.0", check.best.toString())
         assertEquals(801, check.total)
         assertEquals(500, check.rows.size)
         assertEquals("1.0.0" to "Satisfies", check.rows.first())
-        assertNull(checkRange("nope", parseRange("*"), 5).best)
+        assertNull(checkRange("nope", parseRange("*"), 5, english).best)
     }
 
     @Test fun hugeNumberInRangeIsExplained() {
-        assertEquals("The number 99999999999999999999 is too large.", runCatching { parseRange("^99999999999999999999") }.exceptionOrNull()!!.message)
+        assertEquals("The number 99999999999999999999 is too large.", english.of(runCatching { parseRange("^99999999999999999999") }.exceptionOrNull()))
     }
 }

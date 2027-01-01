@@ -1,5 +1,6 @@
 package com.cir0cuit.devtoys.tools.developer
 
+import androidx.annotation.PluralsRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -17,12 +18,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.designsystem.LocalSlabColor
 import com.cir0cuit.devtoys.core.ui.*
+import com.cir0cuit.devtoys.core.ui.R as UiR
 import com.cir0cuit.devtoys.tools.base.*
 import kotlinx.coroutines.delay
 import java.math.BigDecimal
@@ -51,7 +55,7 @@ private val ZONES: List<ZoneId> by lazy {
         .sorted().map(ZoneId::of)
 }
 
-internal class ParsedTime(val kind: String, val instant: Instant)
+internal class ParsedTime(val kind: UiText, val instant: Instant)
 
 /**
  * Reads one value: an integer is Unix seconds, milliseconds, microseconds, Windows FILETIME, .NET ticks or
@@ -67,16 +71,16 @@ private fun readTimestamp(text: String, zone: ZoneId): ParsedTime? = try {
         v != null -> {
             val a = if (v == Long.MIN_VALUE) Long.MAX_VALUE else abs(v)
             when {
-                a < 100_000_000_000L -> ParsedTime("Unix seconds", Instant.ofEpochSecond(v))
-                a < 100_000_000_000_000L -> ParsedTime("Unix milliseconds", Instant.ofEpochMilli(v))
+                a < 100_000_000_000L -> ParsedTime(Epoch.UNIX_S.label, Instant.ofEpochSecond(v))
+                a < 100_000_000_000_000L -> ParsedTime(Epoch.UNIX_MS.label, Instant.ofEpochMilli(v))
                 a < 100_000_000_000_000_000L ->
-                    ParsedTime("Unix microseconds", Instant.ofEpochSecond(Math.floorDiv(v, 1_000_000L), Math.floorMod(v, 1_000_000L) * 1000))
+                    ParsedTime(Epoch.UNIX_US.label, Instant.ofEpochSecond(Math.floorDiv(v, 1_000_000L), Math.floorMod(v, 1_000_000L) * 1000))
                 // FILETIME for the years 1917 to 2551; as .NET ticks these would be the years 317 to 951.
                 v in 100_000_000_000_000_000L until 300_000_000_000_000_000L -> fromEpoch(Epoch.FILETIME, s, zone)?.let { ParsedTime(Epoch.FILETIME.label, it) }
                 v in 300_000_000_000_000_000L until 1_000_000_000_000_000_000L -> (v - TICKS_EPOCH).let {
-                    ParsedTime(".NET ticks", Instant.ofEpochSecond(Math.floorDiv(it, 10_000_000L), Math.floorMod(it, 10_000_000L) * 100))
+                    ParsedTime(Epoch.DOTNET.label, Instant.ofEpochSecond(Math.floorDiv(it, 10_000_000L), Math.floorMod(it, 10_000_000L) * 100))
                 }
-                else -> ParsedTime("Unix nanoseconds", Instant.ofEpochSecond(Math.floorDiv(v, 1_000_000_000L), Math.floorMod(v, 1_000_000_000L)))
+                else -> ParsedTime(Epoch.UNIX_NS.label, Instant.ofEpochSecond(Math.floorDiv(v, 1_000_000_000L), Math.floorMod(v, 1_000_000_000L)))
             }
         }
         s.matches(Regex("-?\\d+\\.\\d+")) -> {
@@ -92,10 +96,10 @@ private fun readTimestamp(text: String, zone: ZoneId): ParsedTime? = try {
         else -> {
             val iso = toIsoForm(s)
             val city = cityName(zone)
-            runCatching { ParsedTime("ISO 8601", ZonedDateTime.parse(iso, DateTimeFormatter.ISO_ZONED_DATE_TIME).toInstant()) }.getOrNull()
-                ?: runCatching { ParsedTime("ISO 8601 without offset, read as $city time", LocalDateTime.parse(iso).atZone(zone).toInstant()) }.getOrNull()
-                ?: runCatching { ParsedTime("Date, start of day in $city", LocalDate.parse(iso).atStartOfDay(zone).toInstant()) }.getOrNull()
-                ?: ParsedTime("RFC 1123", ZonedDateTime.parse(s, DateTimeFormatter.RFC_1123_DATE_TIME).toInstant())
+            runCatching { ParsedTime(UiText.Plain("ISO 8601"), ZonedDateTime.parse(iso, DateTimeFormatter.ISO_ZONED_DATE_TIME).toInstant()) }.getOrNull()
+                ?: runCatching { ParsedTime(uiText(R.string.timestamp_kind_iso_local, city), LocalDateTime.parse(iso).atZone(zone).toInstant()) }.getOrNull()
+                ?: runCatching { ParsedTime(uiText(R.string.timestamp_kind_date, city), LocalDate.parse(iso).atStartOfDay(zone).toInstant()) }.getOrNull()
+                ?: ParsedTime(UiText.Plain("RFC 1123"), ZonedDateTime.parse(s, DateTimeFormatter.RFC_1123_DATE_TIME).toInstant())
         }
     }
 } catch (e: Exception) { null }
@@ -110,41 +114,48 @@ private fun toIsoForm(s: String): String = s
     .replaceFirst(UTC_SUFFIX, "$1Z")
     .replace(OFFSET_SUFFIX) { m -> m.groupValues[1] + m.groupValues[2] + ":" + m.groupValues[3].ifEmpty { "00" } }
 
+private class RelativeUnit(val seconds: Long, @PluralsRes val ahead: Int, @PluralsRes val ago: Int)
+
+private val RELATIVE_UNITS = listOf(
+    RelativeUnit(31_536_000L, R.plurals.timestamp_in_years, R.plurals.timestamp_years_ago),
+    RelativeUnit(2_592_000L, R.plurals.timestamp_in_months, R.plurals.timestamp_months_ago),
+    RelativeUnit(604_800L, R.plurals.timestamp_in_weeks, R.plurals.timestamp_weeks_ago),
+    RelativeUnit(86_400L, R.plurals.timestamp_in_days, R.plurals.timestamp_days_ago),
+    RelativeUnit(3_600L, R.plurals.timestamp_in_hours, R.plurals.timestamp_hours_ago),
+    RelativeUnit(60L, R.plurals.timestamp_in_minutes, R.plurals.timestamp_minutes_ago),
+    RelativeUnit(1L, R.plurals.timestamp_in_seconds, R.plurals.timestamp_seconds_ago)
+)
+
 /** "in 3 hours", "2 days ago", "now". */
-internal fun relativeTime(then: Instant, now: Instant): String {
+internal fun relativeTime(then: Instant, now: Instant, strings: Strings): String {
     val secs = Duration.between(now, then).seconds
-    if (secs == 0L) return "now"
+    if (secs == 0L) return strings.get(R.string.timestamp_relative_now)
     val a = abs(secs)
-    val (size, unit) = listOf(31_536_000L to "year", 2_592_000L to "month", 604_800L to "week", 86_400L to "day", 3_600L to "hour", 60L to "minute", 1L to "second")
-        .first { a >= it.first }
-    val n = a / size
-    val text = "$n $unit" + if (n == 1L) "" else "s"
-    return if (secs > 0) "in $text" else "$text ago"
+    val unit = RELATIVE_UNITS.first { a >= it.seconds }
+    return strings.plural(if (secs > 0) unit.ahead else unit.ago, (a / unit.seconds).toInt())
 }
 
 internal fun cityName(zone: ZoneId) = zone.id.substringAfterLast('/').replace('_', ' ')
 
 private fun offsetText(zone: ZoneId, at: Instant) = "UTC" + zone.rules.getOffset(at).id.let { if (it == "Z") "+00:00" else it }
 
-private const val MILLISECONDS_ROW = "Unix milliseconds"
-
 /**
  * Labeled results for one instant, without the relative time, which changes every second. The offset comes from the
  * zone rules at that instant, so DST is right.
  */
-internal fun timestampRows(t: Instant, zone: ZoneId, allEpochs: Boolean = false): List<Pair<String, String>> {
+internal fun timestampRows(t: Instant, zone: ZoneId, strings: Strings, allEpochs: Boolean = false): List<Pair<UiText, String>> {
     val z = t.atZone(zone)
     val ms = if (t.nano == 0) "" else ".SSS"
-    fun safe(f: () -> String) = runCatching(f).getOrDefault("Out of range")
+    fun safe(f: () -> String) = runCatching(f).getOrDefault(strings.get(R.string.timestamp_out_of_range))
     return listOf(
-        "Local, ${cityName(zone)}" to safe { z.format(DateTimeFormatter.ofPattern("uuuu-MM-dd HH:mm:ss$ms xxx")) },
-        "UTC" to safe { t.atOffset(ZoneOffset.UTC).format(DateTimeFormatter.ofPattern("uuuu-MM-dd HH:mm:ss$ms 'UTC'")) },
-        "ISO 8601" to safe { z.toOffsetDateTime().format(DateTimeFormatter.ISO_OFFSET_DATE_TIME) },
-        "RFC 1123" to safe { z.format(DateTimeFormatter.RFC_1123_DATE_TIME) },
-        "Unix seconds" to t.epochSecond.toString(),
-        MILLISECONDS_ROW to safe { t.toEpochMilli().toString() },
-        "Day and ISO week" to safe {
-            val day = z.dayOfWeek.name.lowercase().replaceFirstChar { it.uppercase() }
+        uiText(R.string.timestamp_row_local, cityName(zone)) to safe { z.format(DateTimeFormatter.ofPattern("uuuu-MM-dd HH:mm:ss$ms xxx")) },
+        UiText.Plain("UTC") to safe { t.atOffset(ZoneOffset.UTC).format(DateTimeFormatter.ofPattern("uuuu-MM-dd HH:mm:ss$ms 'UTC'")) },
+        UiText.Plain("ISO 8601") to safe { z.toOffsetDateTime().format(DateTimeFormatter.ISO_OFFSET_DATE_TIME) },
+        UiText.Plain("RFC 1123") to safe { z.format(DateTimeFormatter.RFC_1123_DATE_TIME) },
+        Epoch.UNIX_S.label to t.epochSecond.toString(),
+        Epoch.UNIX_MS.label to safe { t.toEpochMilli().toString() },
+        uiText(R.string.timestamp_row_day_and_week) to safe {
+            val day = strings.get(WEEKDAY_NAMES[z.dayOfWeek.value - 1])
             String.format(Locale.ROOT, "%s, %d-W%02d", day, z.get(IsoFields.WEEK_BASED_YEAR), z.get(IsoFields.WEEK_OF_WEEK_BASED_YEAR))
         }
     ) + if (!allEpochs) emptyList() else Epoch.entries.filter { it != Epoch.UNIX_S && it != Epoch.UNIX_MS }.map { it.label to safe { toEpoch(it, t, zone) } }
@@ -171,16 +182,20 @@ internal fun handOver(current: String, handed: String, next: String): Pair<Strin
 internal fun withNow(input: String, now: String): String =
     if (input.lines().count { it.isNotBlank() } > 1) input.trimEnd() + "\n" + now else now
 
-private val QUICK_DURATIONS = listOf("+1h" to "PT1H", "+1d" to "P1D", "+7d" to "P7D", "+30d" to "P30D", "-1d" to "-P1D")
+/** Label, its number and the ISO 8601 duration. */
+private val QUICK_DURATIONS = listOf(
+    Triple(R.string.timestamp_quick_plus_hours, 1, "PT1H"), Triple(R.string.timestamp_quick_plus_days, 1, "P1D"), Triple(R.string.timestamp_quick_plus_days, 7, "P7D"),
+    Triple(R.string.timestamp_quick_plus_days, 30, "P30D"), Triple(R.string.timestamp_quick_minus_days, 1, "-P1D")
+)
 
 class TimestampTool : Tool {
     override val descriptor = ToolDescriptor(
         id = "timestamp",
-        title = "Timestamp Converter",
-        description = "Convert timestamps and calculate dates",
+        title = R.string.timestamp_title,
+        description = R.string.timestamp_description,
         icon = Icons.Default.Schedule,
         category = ToolCategory.CONVERTERS,
-        keywords = listOf("time", "stamp", "date", "unix", "epoch", "iso", "zone", "excel", "filetime", "ldap", "webkit", "cocoa", "gps", "duration", "difference", "calculator")
+        keywords = R.string.timestamp_keywords
     )
 
     @OptIn(ExperimentalLayoutApi::class)
@@ -202,7 +217,7 @@ class TimestampTool : Tool {
         val lines = remember(input) { input.lines().map { it.trim() }.filter { it.isNotEmpty() } }
         val parsed = remember(lines, zone, epoch) { lines.take(MAX_BLOCKS).map { it to parseAs(it, epoch, zone) } }
 
-        ToolScaffold(descriptor.title, modifier = modifier) {
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier) {
             SegmentedRow(listOf(0, 1), mode, { picked ->
                 if (picked == 1 && mode == 0 && lines.isNotEmpty()) {
                     val (a, b) = calculateDates(lines, epoch, zone)
@@ -210,24 +225,24 @@ class TimestampTool : Tool {
                     handOver(dateB, handedB, b).let { (date, handed) -> dateB = date; handedB = handed }
                 }
                 mode = picked
-            }) { if (it == 0) "Convert" else "Calculate" }
+            }) { stringResource(if (it == 0) R.string.timestamp_mode_convert else R.string.timestamp_mode_calculate) }
             Spacer(Modifier.height(16.dp))
             if (mode == 0) {
-                MonoTextField(input, { input = it }, "Timestamps or dates, one per line", minLines = 2, maxLines = 6)
+                MonoTextField(input, { input = it }, stringResource(R.string.timestamp_input), minLines = 2, maxLines = 6)
                 Spacer(Modifier.height(8.dp))
-                SelectField("Read input as", epoch, listOf<Epoch?>(null) + Epoch.entries, { epoch = it }, Modifier.fillMaxWidth()) { it?.label ?: "Auto-detect" }
+                SelectField(stringResource(R.string.timestamp_read_as), epoch, listOf<Epoch?>(null) + Epoch.entries, { epoch = it }, Modifier.fillMaxWidth()) { it?.label?.asString() ?: stringResource(R.string.timestamp_auto_detect) }
             } else {
-                MonoInputField(dateA, { dateA = it }, "Date A", isError = false)
+                MonoInputField(dateA, { dateA = it }, stringResource(R.string.timestamp_date_a), isError = false)
                 Spacer(Modifier.height(8.dp))
-                SegmentedRow(listOf(true, false), subtract, { subtract = it }) { if (it) "A - B" else "A + duration" }
+                SegmentedRow(listOf(true, false), subtract, { subtract = it }) { if (it) "A - B" else stringResource(R.string.timestamp_a_plus_duration) }
                 Spacer(Modifier.height(8.dp))
                 if (subtract) {
-                    MonoInputField(dateB, { dateB = it }, "Date B", isError = false)
+                    MonoInputField(dateB, { dateB = it }, stringResource(R.string.timestamp_date_b), isError = false)
                 } else {
-                    MonoInputField(durationText, { durationText = it }, "Duration, like PT90M or -P1DT2H", isError = false)
+                    MonoInputField(durationText, { durationText = it }, stringResource(R.string.timestamp_duration_input), isError = false)
                     FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        QUICK_DURATIONS.forEach { (label, iso) ->
-                            FilterChip(selected = durationText == iso, onClick = { durationText = iso }, label = { Text(label) })
+                        QUICK_DURATIONS.forEach { (label, n, iso) ->
+                            FilterChip(selected = durationText == iso, onClick = { durationText = iso }, label = { Text(stringResource(label, n)) })
                         }
                     }
                 }
@@ -235,7 +250,7 @@ class TimestampTool : Tool {
             Spacer(Modifier.height(8.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 OutlinedButton(onClick = { picking = true }, modifier = Modifier.weight(1f)) {
-                    Icon(Icons.Default.Public, contentDescription = "Time zone", modifier = Modifier.size(ButtonDefaults.IconSize))
+                    Icon(Icons.Default.Public, contentDescription = stringResource(R.string.timestamp_zone_title), modifier = Modifier.size(ButtonDefaults.IconSize))
                     Spacer(Modifier.width(ButtonDefaults.IconSpacing))
                     FitText(cityName(zone))
                 }
@@ -245,7 +260,7 @@ class TimestampTool : Tool {
                 }) {
                     Icon(Icons.Default.Schedule, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                     Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                    FitText(if (mode == 0) "Now" else "A = now")
+                    FitText(stringResource(if (mode == 0) R.string.timestamp_now else R.string.timestamp_a_is_now))
                 }
             }
             Spacer(Modifier.height(16.dp))
@@ -253,20 +268,20 @@ class TimestampTool : Tool {
             if (mode == 1) {
                 CalculateResult(dateA, dateB, subtract, durationText, zone, now)
             } else {
-                if (lines.isEmpty()) OutputPanel("", label = "Result", isCopyable = false)
+                if (lines.isEmpty()) OutputPanel("", label = stringResource(R.string.timestamp_result), isCopyable = false)
                 parsed.forEachIndexed { i, (line, p) ->
                     if (i > 0) Spacer(Modifier.height(8.dp))
                     when {
                         p == null -> ErrorSlab(previewOf(line, MAX_HEADER_CHARS), epoch?.let {
-                            "Can't read this as ${it.label}. Enter a number" + (if (it == Epoch.DOS) " or a 0x hex value." else ".")
-                        } ?: "Can't read this. Enter a Unix timestamp like 1792186953, or a date like 2026-10-16T21:42:33Z.")
-                        lines.size == 1 -> TimeSlab("Read as ${p.kind}", p.instant, zone, now, allEpochs = true)
-                        else -> TimeSlab("$line · ${p.kind}", p.instant, zone, now)
+                            stringResource(if (it == Epoch.DOS) R.string.timestamp_error_epoch_or_hex else R.string.timestamp_error_epoch, it.label.asString())
+                        } ?: stringResource(R.string.timestamp_error_unreadable))
+                        lines.size == 1 -> TimeSlab(stringResource(R.string.timestamp_read_as_kind, p.kind.asString()), p.instant, zone, now, allEpochs = true)
+                        else -> TimeSlab("$line · ${p.kind.asString()}", p.instant, zone, now)
                     }
                 }
                 if (lines.size > MAX_BLOCKS) {
                     Text(
-                        "Showing the first $MAX_BLOCKS of ${lines.size} values.",
+                        pluralStringResource(R.plurals.timestamp_first_values, lines.size, MAX_BLOCKS, lines.size),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(top = 8.dp)
@@ -284,17 +299,17 @@ private fun CalculateResult(dateA: String, dateB: String, subtract: Boolean, dur
     val a = remember(dateA, zone) { parseTimestamp(dateA, zone) }
     val b = remember(dateB, zone) { parseTimestamp(dateB, zone) }
     val d = remember(durationText) { parseIsoDuration(durationText) }
-    val dateHint = "Enter a Unix timestamp or a date like 2026-10-16T21:42:33Z."
+    val strings = rememberStrings()
     when {
-        dateA.isBlank() -> OutputPanel(if (subtract) "Enter date A and date B." else "Enter date A.", label = "Result", isCopyable = false)
-        a == null -> ErrorSlab("Date A", "Can't read date A. $dateHint")
-        subtract && dateB.isBlank() -> OutputPanel("Enter date B.", label = "A - B", isCopyable = false)
-        subtract && b == null -> ErrorSlab("Date B", "Can't read date B. $dateHint")
-        subtract -> Slab("A - B") { remember(a, b, zone) { dateDiffRows(a.instant, b!!.instant, zone) }.forEach { (label, value) -> ValueRow(label, value) } }
-        d == null -> ErrorSlab("Duration", "Can't read this duration. Use ISO 8601, like PT90M, P1DT2H or -P1W.")
+        dateA.isBlank() -> OutputPanel(stringResource(if (subtract) R.string.timestamp_enter_both_dates else R.string.timestamp_enter_date_a), label = stringResource(R.string.timestamp_result), isCopyable = false)
+        a == null -> ErrorSlab(stringResource(R.string.timestamp_date_a), stringResource(R.string.timestamp_error_date_a))
+        subtract && dateB.isBlank() -> OutputPanel(stringResource(R.string.timestamp_enter_date_b), label = "A - B", isCopyable = false)
+        subtract && b == null -> ErrorSlab(stringResource(R.string.timestamp_date_b), stringResource(R.string.timestamp_error_date_b))
+        subtract -> Slab("A - B") { remember(a, b, zone, strings) { dateDiffRows(a.instant, b!!.instant, zone, strings) }.forEach { (label, value) -> ValueRow(label, value) } }
+        d == null -> ErrorSlab(stringResource(R.string.timestamp_duration), stringResource(R.string.timestamp_error_duration))
         else -> {
             val result = runCatching { addIsoDuration(a.instant, zone, d) }.getOrNull()?.orNullIfExtreme()
-            if (result == null) ErrorSlab("Result", "The result is out of range. Use a shorter duration.")
+            if (result == null) ErrorSlab(stringResource(R.string.timestamp_result), stringResource(R.string.timestamp_error_result_range))
             else TimeSlab("A + ${durationText.trim()}", result, zone, now)
         }
     }
@@ -329,17 +344,18 @@ private fun ErrorSlab(header: String, error: String) = Slab(header) {
 /** Every form of one instant; only the relative row follows [now]. */
 @Composable
 private fun TimeSlab(header: String, t: Instant, zone: ZoneId, now: State<Instant>, allEpochs: Boolean = false) {
-    val rows = remember(t, zone, allEpochs) { timestampRows(t, zone, allEpochs) }
+    val strings = rememberStrings()
+    val rows = remember(t, zone, allEpochs, strings) { timestampRows(t, zone, strings, allEpochs) }
     Slab(header) {
         rows.forEach { (label, value) ->
-            ValueRow(label, value)
-            if (label == MILLISECONDS_ROW) RelativeRow(t, now)
+            ValueRow(label.get(strings), value)
+            if (label == Epoch.UNIX_MS.label) RelativeRow(t, now)
         }
     }
 }
 
 @Composable
-private fun RelativeRow(t: Instant, now: State<Instant>) = ValueRow("Relative", relativeTime(t, now.value))
+private fun RelativeRow(t: Instant, now: State<Instant>) = ValueRow(stringResource(R.string.timestamp_row_relative), relativeTime(t, now.value, rememberStrings()))
 
 /** Tap-to-copy row, label above value. */
 @Composable
@@ -348,7 +364,7 @@ private fun ValueRow(label: String, value: String) {
     Row(
         Modifier
             .fillMaxWidth()
-            .clickable(onClickLabel = "Copy $label") { clipboard.setText(AnnotatedString(value)) }
+            .clickable(onClickLabel = stringResource(UiR.string.common_copy_named, label)) { clipboard.setText(AnnotatedString(value)) }
             .padding(horizontal = 16.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -373,11 +389,11 @@ internal fun ZonePickerDialog(current: ZoneId, onPick: (ZoneId) -> Unit, onDismi
             tonalElevation = AlertDialogDefaults.TonalElevation
         ) {
             Column(Modifier.padding(top = 24.dp, bottom = 8.dp)) {
-                Text("Time zone", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(horizontal = 24.dp))
+                Text(stringResource(R.string.timestamp_zone_title), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(horizontal = 24.dp))
                 Spacer(Modifier.height(16.dp))
                 OutlinedTextField(
                     query, { query = it.take(200) },
-                    placeholder = { Text("Search city or region") },
+                    placeholder = { Text(stringResource(R.string.timestamp_zone_search)) },
                     leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)
@@ -385,7 +401,7 @@ internal fun ZonePickerDialog(current: ZoneId, onPick: (ZoneId) -> Unit, onDismi
                 Spacer(Modifier.height(8.dp))
                 if (matches.isEmpty()) {
                     Text(
-                        "No time zone matches \"${query.trim()}\". Try a city name like Tokyo.",
+                        stringResource(R.string.timestamp_zone_no_match, query.trim()),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(horizontal = 24.dp, vertical = 16.dp)
@@ -396,13 +412,13 @@ internal fun ZonePickerDialog(current: ZoneId, onPick: (ZoneId) -> Unit, onDismi
                         ListItem(
                             headlineContent = { Text(cityName(z)) },
                             supportingContent = { Text("${z.id} · ${offsetText(z, now)}") },
-                            trailingContent = if (z == current) { { Icon(Icons.Default.Check, contentDescription = "Selected") } } else null,
+                            trailingContent = if (z == current) { { Icon(Icons.Default.Check, contentDescription = stringResource(R.string.timestamp_zone_selected)) } } else null,
                             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                             modifier = Modifier.clickable { onPick(z) }
                         )
                     }
                 }
-                TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End).padding(end = 16.dp)) { Text("Cancel") }
+                TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End).padding(end = 16.dp)) { Text(stringResource(UiR.string.common_cancel)) }
             }
         }
     }

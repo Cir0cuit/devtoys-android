@@ -23,12 +23,17 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.ui.MonoTextField
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.UiException
+import com.cir0cuit.devtoys.core.ui.asString
 import com.cir0cuit.devtoys.core.ui.rememberSecret
 import com.cir0cuit.devtoys.core.ui.rememberText
+import com.cir0cuit.devtoys.core.ui.requireUi
+import com.cir0cuit.devtoys.core.ui.uiText
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
 import com.cir0cuit.devtoys.tools.base.ToolDescriptor
@@ -69,11 +74,11 @@ internal fun signatureMatches(expected: String, mac: ByteArray): Boolean {
 class HmacCalculatorTool : Tool {
     override val descriptor = ToolDescriptor(
         id = "hmac",
-        title = "HMAC Calculator",
-        description = "Sign or verify text with an HMAC key",
+        title = R.string.hmac_title,
+        description = R.string.hmac_description,
         icon = Icons.Default.EnhancedEncryption,
         category = ToolCategory.CRYPTOGRAPHY,
-        keywords = listOf("hmac", "hash", "signature", "webhook", "verify")
+        keywords = R.string.hmac_keywords
     )
 
     @OptIn(ExperimentalLayoutApi::class)
@@ -90,25 +95,25 @@ class HmacCalculatorTool : Tool {
         // null: no key yet. Failure: message for the user.
         val result: Result<ByteArray>? = remember(input, inputEncoding, secret, keyEncoding, algo) {
             if (secret.isEmpty()) null else try {
-                val key = decodeInput(secret, keyEncoding, "Key")
-                require(key.isNotEmpty()) { "Key is empty after decoding. Enter at least one byte." }
-                Result.success(computeHmac(algo, key, decodeInput(input, inputEncoding, "Message")))
+                val key = decodeInput(secret, keyEncoding, DecodedText.KEY)
+                requireUi(key.isNotEmpty()) { uiText(R.string.hmac_error_empty_key) }
+                Result.success(computeHmac(algo, key, decodeInput(input, inputEncoding, DecodedText.MESSAGE)))
             } catch (e: IllegalArgumentException) {
                 Result.failure(e)
             } catch (e: Exception) {
-                Result.failure(Exception("Could not compute $algo. Pick another algorithm."))
+                Result.failure(UiException(R.string.hmac_error_failed, algo))
             }
         }
         val mac = result?.getOrNull()
 
-        ToolScaffold(descriptor.title, modifier = modifier) {
-            MonoTextField(input, { input = it }, "Message", minLines = 4)
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier) {
+            MonoTextField(input, { input = it }, stringResource(R.string.hmac_message_label), minLines = 4)
             Spacer(Modifier.height(8.dp))
-            SecretField(secret, { secret = it }, "Secret key")
+            SecretField(secret, { secret = it }, stringResource(R.string.hmac_key_label))
             Spacer(Modifier.height(16.dp))
-            ChoiceRow("Message", INPUT_ENCODINGS, inputEncoding, { inputEncoding = it })
+            ChoiceRow(stringResource(R.string.hmac_message_encoding), inputEncodings(), inputEncoding, { inputEncoding = it })
             Spacer(Modifier.height(8.dp))
-            ChoiceRow("Key", INPUT_ENCODINGS, keyEncoding, { keyEncoding = it })
+            ChoiceRow(stringResource(R.string.hmac_key_encoding), inputEncodings(), keyEncoding, { keyEncoding = it })
             Spacer(Modifier.height(8.dp))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 HMAC_ALGORITHMS.forEach {
@@ -119,26 +124,26 @@ class HmacCalculatorTool : Tool {
             OutlinedTextField(
                 value = expected,
                 onValueChange = { expected = it },
-                label = { Text("Expected signature (optional)") },
+                label = { Text(stringResource(R.string.hmac_expected_label)) },
                 modifier = Modifier.fillMaxWidth(),
                 textStyle = CodeTextStyle,
                 singleLine = true,
                 shape = MaterialTheme.shapes.medium,
                 trailingIcon = {
                     IconButton(onClick = { clipboard.getText()?.text?.let { expected = it.trim() } }) {
-                        Icon(Icons.Default.ContentPaste, contentDescription = "Paste signature")
+                        Icon(Icons.Default.ContentPaste, contentDescription = stringResource(R.string.hmac_expected_paste))
                     }
                 },
                 supportingText = if (expected.isBlank() || mac == null) null else {
                     {
-                        if (signatureMatches(expected, mac)) Text("Valid signature", color = MaterialTheme.colorScheme.primary)
-                        else Text("Invalid. Check the key, its encoding and the algorithm.", color = MaterialTheme.colorScheme.error)
+                        if (signatureMatches(expected, mac)) Text(stringResource(R.string.hmac_signature_valid), color = MaterialTheme.colorScheme.primary)
+                        else Text(stringResource(R.string.hmac_signature_invalid), color = MaterialTheme.colorScheme.error)
                     }
                 }
             )
             Spacer(Modifier.height(16.dp))
             val error = result?.exceptionOrNull()
-            if (error != null) Text(error.message.orEmpty(), color = MaterialTheme.colorScheme.error)
+            if (error != null) Text(error.uiText()?.asString().orEmpty(), color = MaterialTheme.colorScheme.error)
             else ResultSlab(if (mac == null) listOf("Hex" to "", "Base64" to "", "Base64url" to "") else hmacRows(mac))
         }
     }

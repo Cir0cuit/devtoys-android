@@ -33,15 +33,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.designsystem.LocalSlabColor
 import com.cir0cuit.devtoys.core.ui.SelectField
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.rememberStrings
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
 import com.cir0cuit.devtoys.tools.base.ToolDescriptor
+import com.cir0cuit.devtoys.core.ui.R as UiR
 
 /** Placeholder tokens such as `<name>`; no spaces inside, so `a > b < c` is not one. */
 private val PLACEHOLDER = Regex("<([^<>\\s]+)>")
@@ -60,28 +63,29 @@ internal fun searchCheatsheets(sheets: List<Cheatsheet>, query: String): List<Ch
             val named = sheet.title.contains(query, ignoreCase = true) || cat.name.contains(query, ignoreCase = true)
             cat.commands.filter { cmd ->
                 named || listOf(cmd.title, cmd.command, cmd.description).any { it.contains(query, ignoreCase = true) }
-            }.takeIf { it.isNotEmpty() }?.let { CheatCategory("${sheet.title} · ${cat.name}", it) }
+            }.takeIf { it.isNotEmpty() }?.let { cat.copy(name = "${sheet.title} · ${cat.name}", commands = it) }
         }
     }
 
 /** The values are kept in the saved-state bundle, which must stay small. */
 private const val MAX_PLACEHOLDER_CHARS = 2_000
 
-private val CHEATSHEET_TITLES = CHEATSHEETS.map { it.title }
-
 class CheatsheetTool : Tool {
     override val descriptor = ToolDescriptor(
         "cheatsheet",
-        "Cheatsheets",
-        "Look up common Git, shell and tool commands",
+        R.string.cheatsheet_title,
+        R.string.cheatsheet_description,
         Icons.AutoMirrored.Filled.MenuBook,
         ToolCategory.NETWORK_SYSTEM,
-        listOf("cheat", "sheet", "commands", "reference", "ssh", "curl", "openssl", "tmux")
+        R.string.cheatsheet_keywords
     )
 
     @Composable
     override fun Content(modifier: Modifier) {
-        var selected by rememberSaveable { mutableStateOf(CHEATSHEETS.first().title) }
+        val strings = rememberStrings()
+        val sheets = remember(strings) { cheatsheets(strings) }
+        // Ids, not names: the names change with the language.
+        var selected by rememberSaveable { mutableStateOf(sheets.first().id) }
         var query by rememberSaveable { mutableStateOf("") }
         var collapsed by rememberSaveable { mutableStateOf(listOf<String>()) }
         // Values typed for placeholders, shared by name across commands (e.g. <host>).
@@ -89,33 +93,34 @@ class CheatsheetTool : Tool {
         var editing by rememberSaveable { mutableStateOf<String?>(null) }
         val clipboardManager = LocalClipboardManager.current
 
-        val activeSheet = CHEATSHEETS.find { it.title == selected } ?: CHEATSHEETS.first()
+        val activeSheet = sheets.find { it.id == selected } ?: sheets.first()
         val q = query.trim()
         // A query searches every sheet: people remember the command, not which sheet it is on.
-        val categories = remember(q, activeSheet) {
+        val categories = remember(q, sheets, activeSheet) {
             if (q.isEmpty()) activeSheet.categories.map { it.copy(name = "${activeSheet.title} · ${it.name}") }
-            else searchCheatsheets(CHEATSHEETS, q)
+            else searchCheatsheets(sheets, q)
         }
         val copy: (String) -> Unit = { clipboardManager.setText(AnnotatedString(it)) }
-        val listState = rememberTopListState("${activeSheet.title}/$q")
+        val listState = rememberTopListState("${activeSheet.id}/$q")
 
-        ToolScaffold(descriptor.title, modifier = modifier, scrollable = false) {
-            SearchField(query, { query = it }, "Search all cheatsheets")
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier, scrollable = false) {
+            SearchField(query, { query = it }, stringResource(R.string.cheatsheet_search_hint))
             Spacer(Modifier.height(8.dp))
-            SelectField(
-                "Cheatsheet",
-                selected = if (q.isEmpty()) activeSheet.title else "All sheets",
-                options = CHEATSHEET_TITLES,
-                onSelect = { selected = it },
+            SelectField<Cheatsheet?>(
+                stringResource(R.string.cheatsheet_sheet),
+                selected = if (q.isEmpty()) activeSheet else null,
+                options = sheets,
+                onSelect = { if (it != null) selected = it.id },
                 modifier = Modifier.fillMaxWidth(),
-                enabled = q.isEmpty()
+                enabled = q.isEmpty(),
+                optionLabel = { it?.title ?: stringResource(R.string.cheatsheet_all_sheets) }
             )
 
             LazyColumn(state = listState, modifier = Modifier.fillMaxSize()) {
                 if (categories.isEmpty()) {
                     item {
                         Text(
-                            "No command matches \"$q\" in any cheatsheet. Try a shorter word, such as a tool name.",
+                            stringResource(R.string.cheatsheet_no_match, q),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(vertical = 16.dp)
@@ -123,7 +128,7 @@ class CheatsheetTool : Tool {
                     }
                 }
                 categories.forEach { category ->
-                    val key = category.name
+                    val key = category.id
                     // While searching every match is shown, so collapsing is disabled.
                     val isExpanded = q.isNotEmpty() || key !in collapsed
                     item(key = key) {
@@ -136,7 +141,7 @@ class CheatsheetTool : Tool {
                         )
                     }
                     if (isExpanded) {
-                        items(category.commands, key = { "$key/${it.title}" }) { cmd ->
+                        items(category.commands, key = { "$key/${it.command}" }) { cmd ->
                             CommandRow(
                                 cmd,
                                 onCopy = { copy(cmd.command) },
@@ -173,7 +178,7 @@ private fun PlaceholderDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Fill in placeholders") },
+        title = { Text(stringResource(R.string.cheatsheet_fill_placeholders)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 placeholdersIn(command).forEach { name ->
@@ -194,8 +199,8 @@ private fun PlaceholderDialog(
                 }
             }
         },
-        confirmButton = { TextButton(onClick = onCopy) { Text("Copy") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } }
+        confirmButton = { TextButton(onClick = onCopy) { Text(stringResource(UiR.string.common_copy)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(UiR.string.common_cancel)) } }
     )
 }
 
@@ -212,7 +217,7 @@ private fun CommandRow(cmd: CheatCommand, onCopy: () -> Unit, onEdit: (() -> Uni
         Surface(
             color = LocalSlabColor.current,
             shape = MaterialTheme.shapes.medium,
-            modifier = Modifier.fillMaxWidth().clickable(onClickLabel = "Copy command", onClick = onCopy)
+            modifier = Modifier.fillMaxWidth().clickable(onClickLabel = stringResource(R.string.cheatsheet_copy_command), onClick = onCopy)
         ) {
             Row(Modifier.padding(start = 12.dp, end = 4.dp, top = 4.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(
@@ -225,7 +230,7 @@ private fun CommandRow(cmd: CheatCommand, onCopy: () -> Unit, onEdit: (() -> Uni
                     IconButton(onClick = onEdit) {
                         Icon(
                             Icons.Default.Edit,
-                            contentDescription = "Fill in placeholders",
+                            contentDescription = stringResource(R.string.cheatsheet_fill_placeholders),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(18.dp)
                         )

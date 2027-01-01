@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cidr_title">CIDR Calculator</string>
+    <string name="cidr_description">Work out the address range of a subnet</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="cidr_keywords">cidr, ip, subnet, network, netmask, vlsm, split, range, aggregate, merge, wildcard</string>
+
+    <!-- Four tabs side by side, keep them short -->
+    <string name="cidr_mode_subnet">Subnet</string>
+    <!-- Verb: split a network into subnets -->
+    <string name="cidr_mode_split">Split</string>
+    <!-- Noun: a range of addresses -->
+    <string name="cidr_mode_range">Range</string>
+    <!-- Verb: merge several networks -->
+    <string name="cidr_mode_merge">Merge</string>
+
+    <!-- Subnet: input and the labels of the results -->
+    <string name="cidr_input">Address and prefix or netmask</string>
+    <string name="cidr_network">Network</string>
+    <string name="cidr_netmask">Netmask</string>
+    <string name="cidr_wildcard">Wildcard mask</string>
+    <string name="cidr_netmask_hex">Netmask hex</string>
+    <string name="cidr_netmask_binary">Netmask binary</string>
+    <!-- Label of the broadcast address -->
+    <string name="cidr_broadcast">Broadcast</string>
+    <!-- Shown as the broadcast address when the network has none -->
+    <string name="cidr_no_broadcast_link">None (point-to-point link)</string>
+    <string name="cidr_no_broadcast_host">None (single host)</string>
+    <string name="cidr_first_host">First host</string>
+    <string name="cidr_last_host">Last host</string>
+    <string name="cidr_usable_hosts">Usable hosts</string>
+    <string name="cidr_first_address">First address</string>
+    <string name="cidr_last_address">Last address</string>
+    <string name="cidr_total_addresses">Total addresses</string>
+    <!-- Label of the number of /64 subnets in the network -->
+    <string name="cidr_subnets_64">/64 subnets</string>
+    <string name="cidr_reverse_zone">Reverse DNS zone</string>
+    <!-- Address type of the network /0 -->
+    <string name="cidr_all_addresses">All addresses</string>
+
+    <!-- Checking addresses against the networks -->
+    <string name="cidr_tests">Test addresses, one per line</string>
+    <!-- Label of the result: whether each address belongs to a network -->
+    <string name="cidr_membership">Membership</string>
+    <!-- %1$s is an address, %2$s the network that contains it, for example 10.0.0.0/8 -->
+    <string name="cidr_member_in">%1$s: in %2$s</string>
+    <!-- %1$s is an address -->
+    <string name="cidr_member_none">%1$s: not in any range</string>
+    <!-- %1$s is what the user typed -->
+    <string name="cidr_member_invalid">%1$s: not an IP address</string>
+
+    <!-- Split -->
+    <string name="cidr_split_input">Network to split</string>
+    <!-- Two tabs side by side, keep them short -->
+    <string name="cidr_split_by_prefix">By prefix</string>
+    <string name="cidr_split_by_hosts">By host count</string>
+    <string name="cidr_split_prefix">New prefix length</string>
+    <string name="cidr_split_hosts">Hosts per subnet, like 50, 20, 10</string>
+    <!-- Title of the list of subnets -->
+    <string name="cidr_subnets_label">Subnets</string>
+    <plurals name="cidr_subnets">
+        <item quantity="one">%1$d subnet</item>
+        <item quantity="other">%1$d subnets</item>
+    </plurals>
+    <!-- %1$d is the number shown, %2$d the number of all subnets, which picks the plural form -->
+    <plurals name="cidr_subnets_shown">
+        <item quantity="one">Showing the first %1$d of %2$d subnets.</item>
+        <item quantity="other">Showing the first %1$d of %2$d subnets.</item>
+    </plurals>
+    <!-- In brackets after a subnet. %1$d is the number of usable addresses in it; use a wording that fits every number. -->
+    <string name="cidr_subnet_usable">%1$d usable</string>
+    <!-- In brackets after a subnet. %1$d is the number of hosts the user needs, %2$d the number of usable addresses; use a wording that fits every number. -->
+    <string name="cidr_subnet_needs_usable">needs %1$d, %2$d usable</string>
+    <!-- Button -->
+    <string name="cidr_share_csv">Share as CSV</string>
+
+    <!-- Range -->
+    <string name="cidr_range_start">Start address</string>
+    <string name="cidr_range_end">End address</string>
+    <string name="cidr_range_result">CIDR blocks</string>
+
+    <!-- Merge -->
+    <string name="cidr_merge_input">CIDR list, one per line</string>
+    <!-- Title of the result: how many networks went in and how many are left -->
+    <string name="cidr_merge_result">Merged (%1$d in, %2$d out)</string>
+
+    <!-- Errors. Text in quotation marks is what the user typed. -->
+    <string name="cidr_error_empty">Enter an address and prefix, like 192.168.1.0/24.</string>
+    <string name="cidr_error_address">\"%1$s\" is not an IPv4 or IPv6 address. Use a form like 192.168.1.0/24 or 2001:db8::/32.</string>
+    <string name="cidr_error_parts">Enter one address and one prefix, like 192.168.1.0/24.</string>
+    <string name="cidr_error_prefix">\"%1$s\" is not a prefix length or a contiguous netmask like 255.255.255.0.</string>
+    <string name="cidr_error_prefix_range">The prefix length must be from 0 to %1$d.</string>
+    <string name="cidr_error_invalid">Not a valid CIDR range.</string>
+    <!-- %1$d is the line number, %2$s one of the errors above -->
+    <string name="cidr_error_line">Line %1$d: %2$s</string>
+    <string name="cidr_error_list">Could not read the list.</string>
+    <string name="cidr_error_new_prefix">Enter the new prefix length as a number, like 26.</string>
+    <string name="cidr_error_new_prefix_range">The new prefix must be from %1$d to %2$d.</string>
+    <string name="cidr_error_no_counts">Enter host counts separated by commas, like 50, 20, 10.</string>
+    <string name="cidr_error_host_count">\"%1$s\" is not a host count. Enter whole numbers above 0.</string>
+    <plurals name="cidr_error_too_many_counts">
+        <item quantity="one">Enter at most %1$d host count.</item>
+        <item quantity="other">Enter at most %1$d host counts.</item>
+    </plurals>
+    <!-- %2$s is the prefix length of the network, for example /26 -->
+    <plurals name="cidr_error_hosts_do_not_fit">
+        <item quantity="one">%1$d host does not fit in a /%2$s. Use a shorter prefix.</item>
+        <item quantity="other">%1$d hosts do not fit in a /%2$s. Use a shorter prefix.</item>
+    </plurals>
+    <!-- %2$s is the network, for example 192.168.1.0/24 -->
+    <plurals name="cidr_error_no_room">
+        <item quantity="one">Not enough room: %1$d host does not fit in what is left of %2$s.</item>
+        <item quantity="other">Not enough room: %1$d hosts do not fit in what is left of %2$s.</item>
+    </plurals>
+    <string name="cidr_error_split">Could not split this network.</string>
+    <string name="cidr_error_start">The start is not an IPv4 or IPv6 address.</string>
+    <string name="cidr_error_end">The end is not an IPv4 or IPv6 address.</string>
+    <string name="cidr_error_mixed_range">Start and end must both be IPv4 or both IPv6.</string>
+    <string name="cidr_error_reversed_range">The start address is after the end address. Swap them.</string>
+    <string name="cidr_error_convert">Could not convert this range.</string>
+</resources>

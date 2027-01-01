@@ -1,26 +1,39 @@
 package com.cir0cuit.devtoys.tools.developer
 
-import com.cronutils.descriptor.CronDescriptor
+import androidx.annotation.PluralsRes
+import androidx.annotation.StringRes
+import com.cir0cuit.devtoys.core.ui.Strings
+import com.cir0cuit.devtoys.core.ui.UiException
+import com.cir0cuit.devtoys.core.ui.UiText
+import com.cir0cuit.devtoys.core.ui.requireUi
+import com.cir0cuit.devtoys.core.ui.uiText
 import com.cronutils.model.Cron
 import com.cronutils.model.CronType
 import com.cronutils.model.definition.CronDefinitionBuilder
 import com.cronutils.model.field.CronFieldName
+import com.cronutils.model.field.definition.DayOfWeekFieldDefinition
+import com.cronutils.model.field.expression.Always
+import com.cronutils.model.field.expression.And
+import com.cronutils.model.field.expression.Between
+import com.cronutils.model.field.expression.Every
+import com.cronutils.model.field.expression.FieldExpression
+import com.cronutils.model.field.expression.On
+import com.cronutils.model.field.value.FieldValue
+import com.cronutils.model.field.value.IntegerFieldValue
+import com.cronutils.model.field.value.SpecialChar
 import com.cronutils.model.time.ExecutionTime
 import com.cronutils.parser.CronParser
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.time.temporal.ChronoUnit
-import java.util.Locale
 
-/** A cron flavour; [sample] is a valid expression that runs every five minutes. */
-internal enum class CronDialect(val label: String, val type: CronType, val hasSeconds: Boolean, fields: String, val sample: String) {
-    UNIX("Unix", CronType.UNIX, false, "@daily or 5 fields (minute hour day month weekday)", "*/5 * * * *"),
-    SPRING("Spring", CronType.SPRING53, true, "6 fields (second minute hour day month weekday)", "0 */5 * * * *"),
-    QUARTZ("Quartz", CronType.QUARTZ, true, "6 or 7 fields (second minute hour day month weekday [year]) with ? in day or weekday", "0 0/5 * ? * *"),
-    CRON4J("cron4j", CronType.CRON4J, false, "5 fields (minute hour day month weekday)", "*/5 * * * *"),
-    AWS("AWS EventBridge", CronType.QUARTZ, false, "cron(minute hour day month weekday year) with ? in day or weekday", "cron(0/5 * ? * * *)");
-
-    val hint = "$fields, like $sample"
+/** A cron flavour; [invalid] takes [sample], a valid expression that runs every five minutes. */
+internal enum class CronDialect(val label: String, val type: CronType, val hasSeconds: Boolean, @StringRes val invalid: Int, val sample: String) {
+    UNIX("Unix", CronType.UNIX, false, R.string.cron_error_invalid_unix, "*/5 * * * *"),
+    SPRING("Spring", CronType.SPRING53, true, R.string.cron_error_invalid_spring, "0 */5 * * * *"),
+    QUARTZ("Quartz", CronType.QUARTZ, true, R.string.cron_error_invalid_quartz, "0 0/5 * ? * *"),
+    CRON4J("cron4j", CronType.CRON4J, false, R.string.cron_error_invalid_cron4j, "*/5 * * * *"),
+    AWS("AWS EventBridge", CronType.QUARTZ, false, R.string.cron_error_invalid_aws, "cron(0/5 * ? * * *)");
 
     /** Spring and cron4j run when day and weekday both match; Unix cron when either does; Quartz never has both. */
     val needsBothDays get() = this == SPRING || this == CRON4J
@@ -67,10 +80,167 @@ private fun wrappedRange(part: String, range: IntRange, names: List<String>): St
     return (from..to + size step step).map { (it - range.first) % size + range.first }.sorted().joinToString(",")
 }
 
-/** Parsed cron and its English description; throws when invalid. "@reboot" has no schedule and is rejected. */
-internal fun parseCron(dialect: CronDialect, expr: String): Pair<Cron, String> {
-    val cron = CronParser(CronDefinitionBuilder.instanceDefinitionFor(dialect.type)).parse(normalizeCron(dialect, expr))
-    return cron to CronDescriptor.instance(Locale.ENGLISH).describe(cron)
+/** Parsed cron; throws when invalid. "@reboot" has no schedule and is rejected. */
+internal fun parseCron(dialect: CronDialect, expr: String): Cron =
+    CronParser(CronDefinitionBuilder.instanceDefinitionFor(dialect.type)).parse(normalizeCron(dialect, expr))
+
+/** Weekday names from Monday. */
+internal val WEEKDAY_NAMES = listOf(
+    R.string.cron_weekday_monday, R.string.cron_weekday_tuesday, R.string.cron_weekday_wednesday, R.string.cron_weekday_thursday,
+    R.string.cron_weekday_friday, R.string.cron_weekday_saturday, R.string.cron_weekday_sunday
+)
+
+private val MONTH_NAMES = listOf(
+    R.string.cron_month_january, R.string.cron_month_february, R.string.cron_month_march, R.string.cron_month_april,
+    R.string.cron_month_may, R.string.cron_month_june, R.string.cron_month_july, R.string.cron_month_august,
+    R.string.cron_month_september, R.string.cron_month_october, R.string.cron_month_november, R.string.cron_month_december
+)
+
+/** How a field is described: every one, every n, at its only value, at one value before other parts, at several values. */
+private class CronUnit(
+    @StringRes val every: Int, @PluralsRes val everyN: Int, @StringRes val at: Int, @StringRes val atFirst: Int, @StringRes val atAll: Int
+)
+
+private val SECOND = CronUnit(R.string.cron_desc_every_second, R.plurals.cron_desc_every_n_seconds, R.string.cron_desc_at_second, R.string.cron_desc_at_second_first, R.string.cron_desc_at_seconds)
+private val MINUTE = CronUnit(R.string.cron_desc_every_minute, R.plurals.cron_desc_every_n_minutes, R.string.cron_desc_at_minute, R.string.cron_desc_at_minute_first, R.string.cron_desc_at_minutes)
+private val HOUR = CronUnit(R.string.cron_desc_every_hour, R.plurals.cron_desc_every_n_hours, R.string.cron_desc_at_hour, R.string.cron_desc_at_hour_first, R.string.cron_desc_at_hours)
+private val DAY = CronUnit(R.string.cron_desc_every_day, R.plurals.cron_desc_every_n_days, R.string.cron_desc_at_day, R.string.cron_desc_at_day_first, R.string.cron_desc_at_days)
+private val MONTH = CronUnit(R.string.cron_desc_every_month, R.plurals.cron_desc_every_n_months, R.string.cron_desc_at_month, R.string.cron_desc_at_month_first, R.string.cron_desc_at_months)
+private val WEEKDAY = CronUnit(R.string.cron_desc_every_day, R.plurals.cron_desc_every_n_days, R.string.cron_desc_at_weekday, R.string.cron_desc_at_weekday_first, R.string.cron_desc_at_weekdays)
+private val YEAR = CronUnit(R.string.cron_desc_every_year, R.plurals.cron_desc_every_n_years, R.string.cron_desc_at_year, R.string.cron_desc_at_year_first, R.string.cron_desc_at_years)
+
+/** What [cron] means in words. English reads like cron-utils' CronDescriptor, which has only some of the app's languages and builds sentences word by word. */
+internal fun describeCron(cron: Cron, strings: Strings): String = CronDescriber(cron, strings).describe()
+
+private class CronDescriber(private val cron: Cron, private val strings: Strings) {
+    private val fields = cron.retrieveFieldsAsMap()
+
+    fun describe(): String = join(listOf(time(), dayOfMonth(), month(), weekday(), year()))
+
+    private fun join(parts: List<String>) = parts.filter { it.isNotEmpty() }.reduceOrNull { a, b -> strings.get(R.string.cron_desc_join, a, b) }.orEmpty()
+
+    /** "a, b and c" */
+    private fun enumerate(items: List<String>): String {
+        if (items.size < 2) return items.firstOrNull().orEmpty()
+        return strings.get(R.string.cron_desc_and, items.dropLast(1).reduce { a, b -> strings.get(R.string.cron_desc_comma, a, b) }, items.last())
+    }
+
+    private fun every(n: Int, unit: CronUnit) = if (n > 1) strings.plural(unit.everyN, n) else strings.get(unit.every)
+
+    private fun between(every: String, from: String, to: String) = strings.get(R.string.cron_desc_between, every, from, to)
+
+    /** The parts of [e] in words, its values shown with [name] unless [special] has words for one; empty when it sets nothing. */
+    private fun field(e: FieldExpression?, unit: CronUnit, special: (On) -> String? = { null }, name: (Int) -> String = { it.toString() }): String {
+        fun value(v: FieldValue<*>) = (v.value as? Int)?.let(name) ?: v.toString()
+        return when (e) {
+            is On -> special(e) ?: strings.get(unit.at, value(e.time))
+            is Between -> between(strings.get(unit.every), value(e.from), value(e.to))
+            is Every -> {
+                val every = every(e.period.value, unit)
+                val range = e.expression as? Between
+                if (range == null) every else between(every, value(range.from), value(range.to))
+            }
+            is And -> {
+                val (plain, rest) = e.expressions.partition { it is On && special(it) == null }
+                val values = plain.map { value((it as On).time) }
+                val others = rest.map { field(it, unit, special, name) }.filter { it.isNotEmpty() }
+                val at = when (values.size) {
+                    0 -> ""
+                    1 -> strings.get(unit.atFirst, values[0])
+                    else -> strings.get(unit.atAll, enumerate(values))
+                }
+                enumerate(listOf(at, enumerate(others)).filter { it.isNotEmpty() })
+            }
+            else -> ""
+        }
+    }
+
+    private fun clock(vararg parts: Int) = parts.joinToString(":", transform = { twoDigits(it) })
+
+    private fun twoDigits(n: Int) = n.toString().padStart(2, '0')
+
+    private fun time(): String {
+        val hours = fields[CronFieldName.HOUR]?.expression ?: FieldExpression.always()
+        val minutes = fields[CronFieldName.MINUTE]?.expression ?: FieldExpression.always()
+        val seconds = fields[CronFieldName.SECOND]?.expression ?: On(IntegerFieldValue(0))
+        val hour = (hours as? On)?.time?.value
+        val minute = (minutes as? On)?.time?.value
+        val second = (seconds as? On)?.time?.value
+        val everySecond = strings.get(SECOND.every)
+        val everyMinute = strings.get(MINUTE.every)
+
+        /** "every 2 hours at minute 5 and second 7" */
+        fun hourly(every: String, minute: Int, second: Int) =
+            if (second == 0) strings.get(R.string.cron_desc_every_at_minute, every, minute.toString())
+            else strings.get(R.string.cron_desc_every_at_minute_second, every, minute.toString(), second.toString())
+
+        if (hours is Always) when {
+            minutes is Always && seconds is Always -> return everySecond
+            minutes is Always && second == 0 -> return everyMinute
+            minutes is Always && second != null -> return strings.get(R.string.cron_desc_every_at_second, everyMinute, twoDigits(second))
+            minute == 0 && second == 0 -> return strings.get(HOUR.every)
+            minute != null && second != null -> return hourly(strings.get(HOUR.every), minute, second)
+            minute != null && seconds is Always -> return strings.get(R.string.cron_desc_every_second_at_minute, twoDigits(minute))
+            minutes is Every && minutes.expression !is Between && second == 0 -> return every(minutes.period.value, MINUTE)
+        }
+        if (hour != null) when {
+            minute != null && seconds is Always -> return strings.get(R.string.cron_desc_every_second_at_time, clock(hour, minute))
+            minute != null && second == 0 -> return strings.get(R.string.cron_desc_at_time, clock(hour, minute))
+            minute != null && second != null -> return strings.get(R.string.cron_desc_at_time, clock(hour, minute, second))
+            minutes is Between && (second != null || seconds is Always) -> {
+                val from = minutes.from.value as? Int
+                val to = minutes.to.value as? Int
+                if (from != null && to != null) return between(if (second != null) everyMinute else everySecond, clock(hour, from), clock(hour, to))
+            }
+        }
+        if (hours is Every && minute != null && second != null) {
+            val every = field(hours, HOUR)
+            return if (hours.period.value == 1 && minute == 0 && second == 0) every else hourly(every, minute, second)
+        }
+        // "every second at 9 and 10 hours" needs no "every minute".
+        val noMinutes = minute == 0 && second != null || minutes is Always && (hours is Always || (hours is And || hours is On) && seconds is Always)
+        return join(
+            listOf(
+                if (second == 0) "" else if (seconds is Always) everySecond else field(seconds, SECOND),
+                if (noMinutes) "" else if (minutes is Always) everyMinute else field(minutes, MINUTE),
+                field(hours, HOUR)
+            )
+        )
+    }
+
+    private fun dayOfMonth(): String = field(fields[CronFieldName.DAY_OF_MONTH]?.expression, DAY, special = { day ->
+        val before = day.nth.value
+        when (day.specialChar.value) {
+            SpecialChar.W -> strings.get(R.string.cron_desc_nearest_weekday, day.time.value.toString())
+            SpecialChar.LW -> strings.get(R.string.cron_desc_last_working_day)
+            SpecialChar.L -> when {
+                before > 1 -> strings.plural(R.plurals.cron_desc_days_before_last_day, before)
+                before == 1 -> strings.get(R.string.cron_desc_day_before_last_day)
+                else -> strings.get(R.string.cron_desc_last_day)
+            }
+            else -> null
+        }
+    })
+
+    private fun month(): String {
+        val e = fields[CronFieldName.MONTH]?.expression
+        return if (e is Every) field(e, MONTH) else field(e, MONTH) { n -> MONTH_NAMES.getOrNull(n - 1)?.let { strings.get(it) } ?: n.toString() }
+    }
+
+    private fun weekday(): String {
+        val monday = (cron.cronDefinition.getFieldDefinition(CronFieldName.DAY_OF_WEEK) as? DayOfWeekFieldDefinition)?.mondayDoWValue?.mondayDoWValue ?: 1
+        // Sunday comes before Monday where it is 0 or, in Quartz, 1. A lone L has the value -1 and is every Saturday.
+        fun name(n: Int) = strings.get(if (n == -1) R.string.cron_weekday_saturday else WEEKDAY_NAMES.getOrElse(n - monday) { R.string.cron_weekday_sunday })
+        return field(fields[CronFieldName.DAY_OF_WEEK]?.expression, WEEKDAY, special = { day ->
+            when {
+                day.specialChar.value == SpecialChar.HASH -> strings.get(R.string.cron_desc_nth_weekday, name(day.time.value), day.nth.value.toString())
+                day.specialChar.value == SpecialChar.L && day.time.value != -1 -> strings.get(R.string.cron_desc_last_weekday, name(day.time.value))
+                else -> null
+            }
+        }, ::name)
+    }
+
+    private fun year(): String = field(fields[CronFieldName.YEAR]?.expression, YEAR)
 }
 
 /** Runs after and up to a moment, nearest first. */
@@ -88,27 +258,27 @@ internal fun cronRuns(cron: Cron, now: ZonedDateTime, unit: ChronoUnit, count: I
 }
 
 /** How day and weekday combine when [expr] sets both, else null. */
-internal fun dayRule(dialect: CronDialect, expr: String): String? {
+internal fun dayRule(dialect: CronDialect, expr: String): UiText? {
     val f = normalizeCron(dialect, expr).split(SPACES).let { if (dialect.hasSeconds) it.drop(1) else it }
     if (f.size != 5 || isEveryDay(f[2]) || isEveryDay(f[4])) return null
     return when {
-        dialect.needsBothDays -> "Runs only when both the day of month and the weekday match."
+        dialect.needsBothDays -> uiText(R.string.cron_rule_both_days)
         dialect != CronDialect.UNIX -> null
-        f[2].startsWith("*") || f[4].startsWith("*") -> "crontab runs this only when both day and weekday match; Kubernetes when either does."
-        else -> "Runs when either the day of month or the weekday matches."
+        f[2].startsWith("*") || f[4].startsWith("*") -> uiText(R.string.cron_rule_star_day)
+        else -> uiText(R.string.cron_rule_either_day)
     }
 }
 
 /** A step of 1 counts as a plain star, also for crontab and Kubernetes. */
 private fun isEveryDay(field: String) = field == "*" || field == "?" || field == "*/1"
 
-/** A number outside its field's range; [field] matches the Builder field label. */
-internal class CronFieldError(val field: String, val message: String)
+/** A number outside its field's range; [field] is the label of the Builder field. */
+internal class CronFieldError(@StringRes val field: Int, val text: UiText)
 
 private val FIELD_LABELS = mapOf(
-    CronFieldName.SECOND to "Second", CronFieldName.MINUTE to "Minute", CronFieldName.HOUR to "Hour",
-    CronFieldName.DAY_OF_MONTH to "Day of month", CronFieldName.MONTH to "Month", CronFieldName.DAY_OF_WEEK to "Day of week",
-    CronFieldName.YEAR to "Year", CronFieldName.DAY_OF_YEAR to "Day of year"
+    CronFieldName.SECOND to R.string.cron_field_second, CronFieldName.MINUTE to R.string.cron_field_minute, CronFieldName.HOUR to R.string.cron_field_hour,
+    CronFieldName.DAY_OF_MONTH to R.string.cron_field_day_of_month, CronFieldName.MONTH to R.string.cron_field_month, CronFieldName.DAY_OF_WEEK to R.string.cron_field_day_of_week,
+    CronFieldName.YEAR to R.string.cron_field_year, CronFieldName.DAY_OF_YEAR to R.string.cron_field_day_of_year
 )
 
 /** The first number outside the range [dialect] allows for its field, or null when every number is in range. */
@@ -123,7 +293,7 @@ internal fun cronRangeError(dialect: CronDialect, expr: String): CronFieldError?
         // Values only: the step after / and the nth after # are not field values.
         val bad = value.split(",").flatMap { it.substringBefore('/').substringBefore('#').split('-') }
             .mapNotNull { it.toIntOrNull() }.firstOrNull { it !in range }
-        if (bad != null) return CronFieldError(label, "$label $bad is out of range. ${dialect.label} allows ${range.first}-${range.last}.")
+        if (bad != null) return CronFieldError(label, uiText(R.string.cron_error_out_of_range, uiText(label), bad, dialect.label, range.first, range.last))
     }
     return null
 }
@@ -186,24 +356,24 @@ internal fun builderFields(dialect: CronDialect, expr: String): List<String>? {
 internal fun toUnixFields(dialect: CronDialect, expr: String): List<String> {
     var f = normalizeCron(dialect, expr).split(SPACES)
     if (dialect == CronDialect.UNIX || dialect == CronDialect.CRON4J) {
-        require(f.size == 5) { "Needs 5 fields." }
+        requireUi(f.size == 5) { uiText(R.string.cron_error_needs_5_fields) }
     } else {
-        require(f.size in 6..7) { "Needs 6 or 7 fields." }
-        require(f[0] == "0") { "Runs at a second other than 0; Unix cron has minute precision." }
+        requireUi(f.size in 6..7) { uiText(R.string.cron_error_needs_6_or_7_fields) }
+        requireUi(f[0] == "0") { uiText(R.string.cron_error_uses_seconds) }
         if (f.size == 7) {
-            require(isEveryDay(f[6])) { "Fixed to year ${f[6]}; Unix cron has no year field." }
+            requireUi(isEveryDay(f[6])) { uiText(R.string.cron_error_uses_year, f[6]) }
             f = f.dropLast(1)
         }
         f = f.drop(1)
     }
     f = f.map { if (isEveryDay(it)) "*" else it }
-    require(f.none { Regex("[LW#]").containsMatchIn(it.uppercase().replace(NAMES, "")) }) { "Uses L, W or #, which Unix cron does not have." }
+    requireUi(f.none { Regex("[LW#]").containsMatchIn(it.uppercase().replace(NAMES, "")) }) { uiText(R.string.cron_error_uses_special) }
     val quartz = dialect.type == CronType.QUARTZ
     val five = f.take(4).mapIndexed { i, v ->
         // In the day field a star makes crontab need both days, so keep it out when the weekday is set too.
         unixField(v, FIELD_RANGES[i], if (i == 3) MONTHS else emptyList(), starStep = i != 2 || f[4] == "*")
     } + unixWeekday(f[4], if (quartz) 1 else 0, everyDay = if (f[2] == "*" || dialect.needsBothDays) "*" else "0-6")
-    require(runCatching { parseCron(CronDialect.UNIX, five.joinToString(" ")) }.isSuccess) { "Can't be written for Unix cron." }
+    requireUi(runCatching { parseCron(CronDialect.UNIX, five.joinToString(" ")) }.isSuccess) { uiText(R.string.cron_error_not_unix) }
     return five
 }
 
@@ -250,8 +420,12 @@ private val NAMES = Regex((WEEKDAYS + MONTHS).joinToString("|"))
 /** Values of minute, hour, day and month. */
 private val FIELD_RANGES = listOf(0..59, 0..23, 1..31, 1..12)
 
-internal enum class CronTarget(val label: String) {
-    CRONTAB("crontab line"), KUBERNETES("Kubernetes CronJob"), GITHUB("GitHub Actions"), SPRING("Spring @Scheduled"), SYSTEMD("systemd OnCalendar")
+internal enum class CronTarget(val label: UiText) {
+    CRONTAB(uiText(R.string.cron_target_crontab)),
+    KUBERNETES(UiText.Plain("Kubernetes CronJob")),
+    GITHUB(UiText.Plain("GitHub Actions")),
+    SPRING(UiText.Plain("Spring @Scheduled")),
+    SYSTEMD(UiText.Plain("systemd OnCalendar"))
 }
 
 /** Refuses a conversion that would swap "day and weekday" for "day or weekday". */
@@ -263,8 +437,8 @@ private fun requireSameDayRule(target: CronTarget, dialect: CronDialect, five: L
         CronTarget.CRONTAB -> !dialect.needsBothDays || five[2].startsWith("*") || five[4].startsWith("*")
         CronTarget.KUBERNETES, CronTarget.GITHUB -> !dialect.needsBothDays
     }
-    val strict = if (dialect.needsBothDays) dialect.label else target.label
-    require(sameRule) { "Sets both day and weekday; $strict needs both to match, Unix cron either." }
+    val strict = if (dialect.needsBothDays) UiText.Plain(dialect.label) else target.label
+    requireUi(sameRule) { uiText(R.string.cron_error_day_rule, strict) }
 }
 
 /** Copy-ready snippet for [target]; throws with a reason when the schedule can't be converted. */
@@ -313,16 +487,16 @@ internal fun toOnCalendar(f: List<String>): String {
             part == "*" -> "*"
             Regex("\\*/\\d+").matches(part) -> "$stepStart/${part.substringAfter('/')}"
             Regex("\\d+(-\\d+)?").matches(part) -> part.replace("-", "..")
-            else -> throw IllegalArgumentException("Uses $part, which this conversion does not handle.")
+            else -> throw UiException(R.string.cron_error_uses_part, part)
         }
     }
     val days = if (f[4] == "*") emptyList() else numbers(f[4], WEEKDAYS, 0).split(",").map { part ->
         val r = part.split("-")
-        require(r.size <= 2 && r.all { Regex("[0-7]").matches(it) }) { "Uses weekday $part, which this conversion does not handle." }
+        requireUi(r.size <= 2 && r.all { Regex("[0-7]").matches(it) }) { uiText(R.string.cron_error_uses_weekday, part) }
         val from = r[0].toInt()
         // SUN is 0, but at the end of a range it is the last day.
         val to = r.last().toInt().let { if (it == 0 && from > 0) 7 else it }
-        require(from <= to) { "Uses weekday $part, which this conversion does not handle." }
+        requireUi(from <= to) { uiText(R.string.cron_error_uses_weekday, part) }
         when {
             to - from >= 6 -> ""
             from == to -> SYSTEMD_DAYS[from]

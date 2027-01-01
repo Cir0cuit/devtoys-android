@@ -2,6 +2,7 @@ package com.cir0cuit.devtoys.tools.reference
 
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
+import com.cir0cuit.devtoys.core.testing.EnglishStrings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -11,8 +12,10 @@ import org.junit.Test
 import java.math.BigDecimal
 
 class UnitConverterTest {
+    private val english = EnglishStrings(R.string::class.java)
+
     private fun convert(quantity: String, value: String, from: String, to: String): String {
-        val units = QUANTITIES.first { it.name == quantity }.units
+        val units = QUANTITIES.first { english.get(it.name) == quantity }.units
         return formatQuantity(convertUnit(BigDecimal(value), units.first { it.symbol == from }, units.first { it.symbol == to }))
     }
 
@@ -85,6 +88,6 @@ class UnitConverterTest {
     }
 
     @Test fun symbolsAreUnique() {
-        QUANTITIES.forEach { q -> assertEquals(q.name, q.units.size, q.units.map { it.symbol }.toSet().size) }
+        QUANTITIES.forEach { q -> assertEquals(q.id, q.units.size, q.units.map { it.symbol }.toSet().size) }
     }
 }

@@ -1,5 +1,6 @@
 package com.cir0cuit.devtoys.tools.developer
 
+import com.cir0cuit.devtoys.core.testing.EnglishStrings
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -16,6 +17,7 @@ import java.time.ZoneOffset
 import java.util.Base64
 
 class JwtLogicTest {
+    private val english = EnglishStrings(R.string::class.java, R.plurals::class.java)
     private val sample = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
 
     private fun pem(type: String, der: ByteArray) =
@@ -42,17 +44,17 @@ class JwtLogicTest {
         val jwt = decodeJwt(sample)
         assertEquals("John Doe", jwt.payload!!["name"])
         assertEquals(32, jwt.signatureBytes)
-        assertTrue(runCatching { decodeJwt("abc") }.exceptionOrNull()!!.message!!.startsWith("Not a JWT"))
+        assertTrue(english.of(runCatching { decodeJwt("abc") }.exceptionOrNull())!!.startsWith("Not a JWT"))
     }
 
     @Test fun claimRowsAndWarnings() {
         val jwt = DecodedJwt(jsonObject("""{"alg":"none","kid":"k1"}"""), jsonObject("""{"exp":1000,"aud":["a","b"]}"""), 0)
-        val rows = jwtClaimRows(jwt, Instant.ofEpochSecond(4600), ZoneOffset.UTC).toMap()
+        val rows = jwtClaimRows(jwt, Instant.ofEpochSecond(4600), ZoneOffset.UTC, english).toMap()
         assertEquals("1970-01-01 00:16:40 +00:00 (expired 1 hour ago)", rows["Expires (exp)"])
         assertEquals("a, b", rows["Audience (aud)"])
         assertEquals("k1", rows["Key ID (kid)"])
         assertEquals("none, signature empty", rows["Algorithm (alg)"])
-        assertTrue(jwtWarning(jwt)!!.startsWith("alg is none"))
+        assertTrue(english.of(jwtWarning(jwt))!!.startsWith("alg is none"))
         assertEquals(null, jwtNote(jwt))
     }
 
@@ -99,7 +101,7 @@ class JwtLogicTest {
     @Test fun keyMismatchAndNoneExplainTheProblem() {
         val rsa = keys("RSA", 2048)
         val pub = pem("PUBLIC KEY", rsa.public.encoded)
-        assertTrue(verifyJwt(sample, pub, false).message.contains("shared secret"))
+        assertTrue(english.of(verifyJwt(sample, pub, false).message)!!.contains("shared secret"))
         val es = signJwt("{}", "{}", "ES256", pem("PRIVATE KEY", keys("EC", ECGenParameterSpec("secp256r1")).private.encoded), false)
         assertFalse(verifyJwt(es, pub, false).valid)
         assertFalse(verifyJwt("eyJhbGciOiJub25lIn0.eyJhIjoxfQ.", "x", false).valid)
@@ -117,7 +119,7 @@ class JwtLogicTest {
     }
 
     @Test fun rejectsTextAfterTheJsonObject() {
-        val reason = runCatching { signJwt("{}", """{"sub":"x"}xx""", "HS256", "secret", false) }.exceptionOrNull()?.message.orEmpty()
+        val reason = english.of(runCatching { signJwt("{}", """{"sub":"x"}xx""", "HS256", "secret", false) }.exceptionOrNull()).orEmpty()
         assertTrue(reason, reason.contains("after the closing brace"))
         assertTrue(runCatching { signJwt("""{"kid":"a"} x""", "{}", "HS256", "secret", false) }.isFailure)
         assertTrue(runCatching { setClaim("""{"sub":"x"}}""", "exp", 1L) }.isFailure)
@@ -158,12 +160,12 @@ class JwtLogicTest {
     @Test fun esAlgorithmsNeedTheirOwnCurve() {
         val p256 = keys("EC", ECGenParameterSpec("secp256r1"))
         val priv = pem("PRIVATE KEY", p256.private.encoded)
-        assertEquals("ES384 needs a P-384 key.", runCatching { signJwt("{}", "{}", "ES384", priv, false) }.exceptionOrNull()!!.message)
+        assertEquals("ES384 needs a P-384 key.", english.of(runCatching { signJwt("{}", "{}", "ES384", priv, false) }.exceptionOrNull()))
         val parts = signJwt("{}", "{}", "ES256", priv, false).split(".")
         val es384 = b64u("""{"alg":"ES384"}""".toByteArray()) + ".${parts[1]}.${parts[2]}"
-        assertEquals("ES384 needs a P-384 key.", verifyJwt(es384, pem("PUBLIC KEY", p256.public.encoded), false).message)
+        assertEquals("ES384 needs a P-384 key.", english.of(verifyJwt(es384, pem("PUBLIC KEY", p256.public.encoded), false).message))
         val short = "${parts[0]}.${parts[1]}." + b64u(ByteArray(62) { 1 })
-        assertTrue(verifyJwt(short, pem("PUBLIC KEY", p256.public.encoded), false).message.contains("62 bytes"))
+        assertTrue(english.of(verifyJwt(short, pem("PUBLIC KEY", p256.public.encoded), false).message)!!.contains("62 bytes"))
     }
 
     @Test fun picksTheFittingKeyFromASet() {
@@ -192,19 +194,19 @@ class JwtLogicTest {
 
     @Test fun wrongKeyTypeForSigningIsExplained() {
         val ec = pem("PRIVATE KEY", keys("EC", ECGenParameterSpec("secp256r1")).private.encoded)
-        assertTrue(runCatching { signJwt("{}", "{}", "RS256", ec, false) }.exceptionOrNull()!!.message!!.startsWith("This key cannot sign RS256."))
+        assertTrue(english.of(runCatching { signJwt("{}", "{}", "RS256", ec, false) }.exceptionOrNull())!!.startsWith("This key cannot sign RS256."))
     }
 
     @Test fun lineBreakAfterTheSecretIsReported() {
         val verdict = verifyJwt(sample, "your-256-bit-secret\n", false)
-        assertTrue(verdict.valid && verdict.message.contains("line break"))
+        assertTrue(verdict.valid && english.of(verdict.message)!!.contains("line break"))
         val signedWithBreak = signJwt("{}", "{}", "HS256", "secret\n", false)
-        assertEquals("Signature valid (HS256)", verifyJwt(signedWithBreak, "secret\n", false).message)
+        assertEquals("Signature valid (HS256)", english.of(verifyJwt(signedWithBreak, "secret\n", false).message))
     }
 
     @Test fun missingExpiryIsANoteNotAWarning() {
         val jwt = decodeJwt(sample)
         assertEquals(null, jwtWarning(jwt))
-        assertEquals("No exp claim, so the token never expires.", jwtNote(jwt))
+        assertEquals("No exp claim, so the token never expires.", english.of(jwtNote(jwt)))
     }
 }

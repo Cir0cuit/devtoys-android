@@ -1,5 +1,6 @@
 package com.cir0cuit.devtoys.tools.crypto
 
+import com.cir0cuit.devtoys.core.testing.EnglishStrings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -8,6 +9,8 @@ import java.util.Base64
 
 /** Expected values from `openssl x509 -fingerprint` and `openssl pkey -pubin -outform der | sha256 | base64`. */
 class X509DecoderTest {
+
+    private val english = EnglishStrings(R.string::class.java, R.plurals::class.java)
 
     // openssl req -x509 -newkey ec (P-256), CN=test.example, SAN DNS/IP/email, KU, EKU, CA:TRUE pathlen:2, valid to 2126.
     private val pem = """
@@ -30,7 +33,7 @@ class X509DecoderTest {
 
     @Test
     fun decodesExtensionsFingerprintsAndPin() {
-        val fields = parseCertificates(pem).certificates.single().fields().toMap()
+        val fields = parseCertificates(pem).certificates.single().fields(english).toMap()
         assertEquals("DNS:test.example, IP:10.0.0.1, email:a@b.c", fields["Subject alternative names"])
         assertEquals("digitalSignature, keyCertSign", fields["Key usage"])
         assertEquals("serverAuth, clientAuth", fields["Extended key usage"])

@@ -19,14 +19,20 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.ui.MonoTextField
 import com.cir0cuit.devtoys.core.ui.OutputPanel
 import com.cir0cuit.devtoys.core.ui.SegmentedRow
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.UiException
+import com.cir0cuit.devtoys.core.ui.UiText
+import com.cir0cuit.devtoys.core.ui.asString
 import com.cir0cuit.devtoys.core.ui.rememberSecret
 import com.cir0cuit.devtoys.core.ui.rememberText
+import com.cir0cuit.devtoys.core.ui.requireUi
+import com.cir0cuit.devtoys.core.ui.uiText
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
 import com.cir0cuit.devtoys.tools.base.ToolDescriptor
@@ -62,9 +68,7 @@ internal fun parseRawAesKey(text: String): ByteArray {
     } else {
         runCatching { Base64.getDecoder().decode(t) }.getOrNull()
     }
-    require(bytes != null && bytes.size in setOf(16, 24, 32)) {
-        "The key must be 16, 24 or 32 bytes: 32, 48 or 64 hex digits, or Base64."
-    }
+    if (bytes == null || bytes.size !in setOf(16, 24, 32)) throw UiException(R.string.encrypt_error_key)
     return bytes
 }
 
@@ -85,7 +89,7 @@ internal fun encryptText(plain: String, gcm: Boolean, usePassword: Boolean, secr
         val iv = randomBytes(if (gcm) 12 else 16)
         return Base64.getEncoder().encodeToString(iv + aes(gcm, Cipher.ENCRYPT_MODE, parseRawAesKey(secret), iv).doFinal(data))
     }
-    require(secret.isNotEmpty()) { "Enter a password." }
+    requireUi(secret.isNotEmpty()) { uiText(R.string.encrypt_error_no_password) }
     if (!gcm) {
         val salt = randomBytes(8)
         val km = pbkdf2Sha256(secret, salt, iterations, 48)
@@ -106,22 +110,22 @@ internal fun decryptBytes(blob: String, gcm: Boolean, usePassword: Boolean, secr
         require(cleaned.length % 4 == 0)
         Base64.getDecoder().decode(cleaned)
     } catch (e: IllegalArgumentException) {
-        throw IllegalArgumentException("The input is not valid Base64. Paste the whole encrypted text.")
+        throw UiException(R.string.encrypt_error_base64)
     }
     return if (!usePassword) {
         val ivLen = if (gcm) 12 else 16
-        require(data.size > ivLen) { "The input is too short to hold an IV and ciphertext." }
+        requireUi(data.size > ivLen) { uiText(R.string.encrypt_error_short_iv) }
         aes(gcm, Cipher.DECRYPT_MODE, parseRawAesKey(secret), data.copyOf(ivLen)).doFinal(data, ivLen, data.size - ivLen)
     } else {
-        require(secret.isNotEmpty()) { "Enter a password." }
+        requireUi(secret.isNotEmpty()) { uiText(R.string.encrypt_error_no_password) }
         if (!gcm) {
-            require(data.size >= 32 && data.copyOf(8).contentEquals(OPENSSL_MAGIC)) {
-                "The input has no OpenSSL Salted__ header. Was it encrypted with AES-GCM or a raw key?"
+            requireUi(data.size >= 32 && data.copyOf(8).contentEquals(OPENSSL_MAGIC)) {
+                uiText(R.string.encrypt_error_no_header)
             }
             val km = pbkdf2Sha256(secret, data.copyOfRange(8, 16), iterations, 48)
             aes(false, Cipher.DECRYPT_MODE, km.copyOf(32), km.copyOfRange(32, 48)).doFinal(data, 16, data.size - 16)
         } else {
-            require(data.size >= 16 + 12 + 16) { "The input is too short to hold a salt, IV and tag." }
+            requireUi(data.size >= 16 + 12 + 16) { uiText(R.string.encrypt_error_short_salt) }
             val key = pbkdf2Sha256(secret, data.copyOf(16), iterations, 32)
             aes(true, Cipher.DECRYPT_MODE, key, data.copyOfRange(16, 28)).doFinal(data, 28, data.size - 28)
         }
@@ -137,14 +141,12 @@ internal fun decryptedText(bytes: ByteArray): CipherText = try {
     CipherText(bytes.toString(Charsets.UTF_8), isUtf8 = false)
 }
 
-internal fun cipherErrorMessage(e: Throwable, usePassword: Boolean): String = when (e) {
-    is AEADBadTagException -> "Authentication failed: wrong " +
-        (if (usePassword) "password or iteration count" else "key") + ", or the data was changed."
-    is BadPaddingException -> "Decryption failed: wrong " +
-        (if (usePassword) "password or iteration count" else "key") + ", or the data is corrupted."
-    is IllegalArgumentException -> e.message ?: "Invalid input."
-    is GeneralSecurityException -> "The cipher failed (${e.message}). Check the key and the input."
-    else -> e.message ?: "Something went wrong. Check the input."
+internal fun cipherErrorMessage(e: Throwable, usePassword: Boolean): UiText = when (e) {
+    is AEADBadTagException -> uiText(if (usePassword) R.string.encrypt_error_auth_password else R.string.encrypt_error_auth_key)
+    is BadPaddingException -> uiText(if (usePassword) R.string.encrypt_error_padding_password else R.string.encrypt_error_padding_key)
+    is IllegalArgumentException -> e.uiText() ?: uiText(R.string.encrypt_error_invalid)
+    is GeneralSecurityException -> uiText(R.string.encrypt_error_cipher, e.message.toString())
+    else -> e.uiText() ?: uiText(R.string.encrypt_error_unknown)
 }
 
 private data class CipherInputs(
@@ -154,11 +156,11 @@ private data class CipherInputs(
 class TextEncryptionTool : Tool {
     override val descriptor = ToolDescriptor(
         id = "encrypt",
-        title = "Text Encryption",
-        description = "Encrypt and decrypt text with AES",
+        title = R.string.encrypt_title,
+        description = R.string.encrypt_description,
         icon = Icons.Default.Lock,
         category = ToolCategory.CRYPTOGRAPHY,
-        keywords = listOf("aes", "gcm", "cbc", "encrypt", "decrypt", "cipher", "openssl", "pbkdf2", "password")
+        keywords = R.string.encrypt_keywords
     )
 
     @Composable
@@ -172,7 +174,7 @@ class TextEncryptionTool : Tool {
 
         val iterations = iterationsText.toIntOrNull()?.takeIf { it in 1_000..10_000_000 }
         val keyError = remember(secret, usePassword) {
-            if (usePassword || secret.isEmpty()) null else runCatching { parseRawAesKey(secret) }.exceptionOrNull()?.message
+            if (usePassword || secret.isEmpty()) null else runCatching { parseRawAesKey(secret) }.exceptionOrNull()?.uiText()
         }
         val inputs = CipherInputs(decrypt, input, secret, usePassword, gcm, if (usePassword) iterations ?: 0 else 0)
         val job = rememberRetainedJob<CipherText>("encrypt")
@@ -180,35 +182,35 @@ class TextEncryptionTool : Tool {
         val output = job.result(inputs)
         LaunchedEffect(inputs) { job.clearUnless(inputs) }
 
-        ToolScaffold(descriptor.title, modifier = modifier) {
-            SegmentedRow(listOf(false, true), decrypt, { decrypt = it }) { if (it) "Decrypt" else "Encrypt" }
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier) {
+            SegmentedRow(listOf(false, true), decrypt, { decrypt = it }) { stringResource(if (it) R.string.encrypt_decrypt else R.string.encrypt_encrypt) }
             Spacer(Modifier.height(16.dp))
-            MonoTextField(input, { input = it }, if (decrypt) "Encrypted text (Base64)" else "Plain text", minLines = 4,
+            MonoTextField(input, { input = it }, stringResource(if (decrypt) R.string.encrypt_input_encrypted else R.string.encrypt_plain_text), minLines = 4,
                 isError = decrypt && output?.exceptionOrNull() is IllegalArgumentException)
             Spacer(Modifier.height(8.dp))
             SecretField(
                 secret, { secret = it },
-                label = if (usePassword) "Password" else "Key (hex or Base64)",
-                supportingText = if (usePassword) null else keyError ?: "AES-128, 192 or 256 key: 16, 24 or 32 bytes",
+                label = stringResource(if (usePassword) R.string.encrypt_password else R.string.encrypt_key),
+                supportingText = if (usePassword) null else keyError?.asString() ?: stringResource(R.string.encrypt_key_note),
                 isError = keyError != null
             )
             Spacer(Modifier.height(16.dp))
-            SegmentedRow(listOf(true, false), usePassword, { usePassword = it }) { if (it) "Password" else "Raw key" }
+            SegmentedRow(listOf(true, false), usePassword, { usePassword = it }) { stringResource(if (it) R.string.encrypt_password else R.string.encrypt_raw_key) }
             Spacer(Modifier.height(8.dp))
             SegmentedRow(listOf(true, false), gcm, { gcm = it }) { if (it) "AES-GCM" else "AES-CBC" }
             if (usePassword) {
                 Spacer(Modifier.height(8.dp))
                 OutlinedTextField(
                     iterationsText, { iterationsText = it.filter(Char::isDigit) }, Modifier.fillMaxWidth(),
-                    label = { Text("PBKDF2 iterations") }, singleLine = true, shape = MaterialTheme.shapes.medium,
+                    label = { Text(stringResource(R.string.encrypt_iterations)) }, singleLine = true, shape = MaterialTheme.shapes.medium,
                     isError = iterations == null,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     supportingText = {
                         Text(
                             when {
-                                iterations == null -> "Enter 1000 to 10000000 iterations."
-                                gcm -> "AES-256 key from PBKDF2-HMAC-SHA256. Output: salt, IV, ciphertext and tag."
-                                else -> "OpenSSL format: openssl enc -aes-256-cbc -pbkdf2 -iter $iterations -base64"
+                                iterations == null -> stringResource(R.string.encrypt_iterations_invalid)
+                                gcm -> stringResource(R.string.encrypt_format_gcm)
+                                else -> stringResource(R.string.encrypt_format_openssl, "openssl enc -aes-256-cbc -pbkdf2 -iter $iterations -base64")
                             }
                         )
                     }
@@ -227,23 +229,26 @@ class TextEncryptionTool : Tool {
                 },
                 enabled = !running && input.isNotEmpty() && secret.isNotEmpty() && keyError == null && (iterations != null || !usePassword),
                 modifier = Modifier.fillMaxWidth()
-            ) { Text(if (decrypt) "Decrypt" else "Encrypt") }
+            ) { Text(stringResource(if (decrypt) R.string.encrypt_decrypt else R.string.encrypt_encrypt)) }
             Spacer(Modifier.height(16.dp))
             if (running) LinearProgressIndicator(Modifier.fillMaxWidth())
             output?.onSuccess {
                 if (!it.isUtf8) {
                     Text(
-                        "The result is not valid UTF-8 text." + when {
-                            gcm -> ""
-                            usePassword -> " The password or iteration count may be wrong."
-                            else -> " The key may be wrong."
-                        },
+                        listOfNotNull(
+                            stringResource(R.string.encrypt_not_utf8),
+                            when {
+                                gcm -> null
+                                usePassword -> stringResource(R.string.encrypt_not_utf8_password)
+                                else -> stringResource(R.string.encrypt_not_utf8_key)
+                            }
+                        ).joinToString(" "),
                         color = MaterialTheme.colorScheme.error
                     )
                     Spacer(Modifier.height(8.dp))
                 }
-                OutputPanel(it.text, label = if (decrypt) "Plain text" else "Encrypted (Base64)", sensitive = decrypt)
-            }?.onFailure { Text(cipherErrorMessage(it, usePassword), color = MaterialTheme.colorScheme.error) }
+                OutputPanel(it.text, label = stringResource(if (decrypt) R.string.encrypt_plain_text else R.string.encrypt_output_encrypted), sensitive = decrypt)
+            }?.onFailure { Text(cipherErrorMessage(it, usePassword).asString(), color = MaterialTheme.colorScheme.error) }
         }
     }
 }

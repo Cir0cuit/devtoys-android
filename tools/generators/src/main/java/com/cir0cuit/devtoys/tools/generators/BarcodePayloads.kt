@@ -1,5 +1,11 @@
 package com.cir0cuit.devtoys.tools.generators
 
+import androidx.annotation.StringRes
+import com.cir0cuit.devtoys.core.ui.Strings
+import com.cir0cuit.devtoys.core.ui.UiException
+import com.cir0cuit.devtoys.core.ui.UiText
+import com.cir0cuit.devtoys.core.ui.requireUi
+import com.cir0cuit.devtoys.core.ui.uiText
 import com.google.zxing.Result
 import com.google.zxing.client.result.AddressBookParsedResult
 import com.google.zxing.client.result.CalendarParsedResult
@@ -8,7 +14,6 @@ import com.google.zxing.client.result.ExpandedProductParsedResult
 import com.google.zxing.client.result.GeoParsedResult
 import com.google.zxing.client.result.ISBNParsedResult
 import com.google.zxing.client.result.ParsedResult
-import com.google.zxing.client.result.ParsedResultType
 import com.google.zxing.client.result.ProductParsedResult
 import com.google.zxing.client.result.ResultParser
 import com.google.zxing.client.result.SMSParsedResult
@@ -28,45 +33,45 @@ import java.time.format.ResolverStyle
 
 internal enum class FieldKind { TEXT, MULTILINE, URL, EMAIL, PHONE, DECIMAL, PASSWORD }
 
-internal data class PayloadField(val key: String, val label: String, val kind: FieldKind = FieldKind.TEXT, val placeholder: String? = null)
+internal data class PayloadField(val key: String, @StringRes val label: Int, val kind: FieldKind = FieldKind.TEXT, val placeholder: String? = null)
 
 /** Structured content a 2D code can carry. TEXT uses the free text field; Wi-Fi also has "security" and "hidden". */
-internal enum class PayloadType(val label: String, val fields: List<PayloadField>) {
-    TEXT("Text", emptyList()),
-    URL("Link", listOf(PayloadField("url", "Link", FieldKind.URL, "https://example.com"))),
-    WIFI("Wi-Fi", listOf(PayloadField("ssid", "Network name"), PayloadField("password", "Password", FieldKind.PASSWORD))),
+internal enum class PayloadType(@StringRes val label: Int, val fields: List<PayloadField>) {
+    TEXT(R.string.qr_gen_type_text, emptyList()),
+    URL(R.string.qr_gen_type_link, listOf(PayloadField("url", R.string.qr_gen_field_link, FieldKind.URL, "https://example.com"))),
+    WIFI(R.string.qr_gen_type_wifi, listOf(PayloadField("ssid", R.string.qr_gen_field_network_name), PayloadField("password", R.string.qr_gen_field_password, FieldKind.PASSWORD))),
     CONTACT(
-        "Contact",
+        R.string.qr_gen_type_contact,
         listOf(
-            PayloadField("first", "First name"), PayloadField("last", "Last name"),
-            PayloadField("phone", "Phone", FieldKind.PHONE), PayloadField("email", "Email", FieldKind.EMAIL),
-            PayloadField("org", "Organization"), PayloadField("title", "Job title"),
-            PayloadField("url", "Website", FieldKind.URL), PayloadField("address", "Address", FieldKind.MULTILINE),
+            PayloadField("first", R.string.qr_gen_field_first_name), PayloadField("last", R.string.qr_gen_field_last_name),
+            PayloadField("phone", R.string.qr_gen_field_contact_phone, FieldKind.PHONE), PayloadField("email", R.string.qr_gen_field_email, FieldKind.EMAIL),
+            PayloadField("org", R.string.qr_gen_field_organization), PayloadField("title", R.string.qr_gen_field_job_title),
+            PayloadField("url", R.string.qr_gen_field_website, FieldKind.URL), PayloadField("address", R.string.qr_gen_field_address, FieldKind.MULTILINE),
         )
     ),
     EMAIL(
-        "Email",
-        listOf(PayloadField("to", "To", FieldKind.EMAIL, "name@example.com"), PayloadField("subject", "Subject"), PayloadField("body", "Message", FieldKind.MULTILINE))
+        R.string.qr_gen_type_email,
+        listOf(PayloadField("to", R.string.qr_gen_field_to, FieldKind.EMAIL, "name@example.com"), PayloadField("subject", R.string.qr_gen_field_subject), PayloadField("body", R.string.qr_gen_field_message, FieldKind.MULTILINE))
     ),
-    SMS("SMS", listOf(PayloadField("number", "Phone number", FieldKind.PHONE), PayloadField("message", "Message", FieldKind.MULTILINE))),
-    PHONE("Phone", listOf(PayloadField("number", "Phone number", FieldKind.PHONE, "+31 20 123 4567"))),
-    GEO("Location", listOf(PayloadField("lat", "Latitude", FieldKind.DECIMAL, "52.3731"), PayloadField("lon", "Longitude", FieldKind.DECIMAL, "4.8922"))),
+    SMS(R.string.qr_gen_type_sms, listOf(PayloadField("number", R.string.qr_gen_field_phone_number, FieldKind.PHONE), PayloadField("message", R.string.qr_gen_field_message, FieldKind.MULTILINE))),
+    PHONE(R.string.qr_gen_type_phone, listOf(PayloadField("number", R.string.qr_gen_field_phone_number, FieldKind.PHONE, "+31 20 123 4567"))),
+    GEO(R.string.qr_gen_type_location, listOf(PayloadField("lat", R.string.qr_gen_field_latitude, FieldKind.DECIMAL, "52.3731"), PayloadField("lon", R.string.qr_gen_field_longitude, FieldKind.DECIMAL, "4.8922"))),
     EVENT(
-        "Event",
+        R.string.qr_gen_type_event,
         listOf(
-            PayloadField("summary", "Title"), PayloadField("location", "Location"),
-            PayloadField("start", "Starts", placeholder = "2026-10-17 18:00"), PayloadField("end", "Ends (optional)", placeholder = "2026-10-17 19:00"),
+            PayloadField("summary", R.string.qr_gen_field_title), PayloadField("location", R.string.qr_gen_field_event_location),
+            PayloadField("start", R.string.qr_gen_field_starts, placeholder = "2026-10-17 18:00"), PayloadField("end", R.string.qr_gen_field_ends_optional, placeholder = "2026-10-17 19:00"),
         )
     ),
 }
 
-internal val WIFI_SECURITY = listOf("WPA" to "WPA/WPA2", "WEP" to "WEP", "nopass" to "None")
+internal val WIFI_SECURITY = listOf("WPA" to UiText.Plain("WPA/WPA2"), "WEP" to UiText.Plain("WEP"), "nopass" to uiText(R.string.qr_gen_security_none))
 
 /** Null when [password] suits [security]. An empty password needs a key for WPA and WEP but is not an error yet. */
-internal fun wifiPasswordError(security: String, password: String): String? = when {
+internal fun wifiPasswordError(security: String, password: String): UiText? = when {
     security == "nopass" -> null
-    password.isEmpty() -> if (security == "WEP") "Enter the WEP key." else "Enter the Wi-Fi password."
-    security == "WPA" && password.length !in 8..63 -> "WPA passwords are 8 to 63 characters. This one has ${password.length}."
+    password.isEmpty() -> uiText(if (security == "WEP") R.string.qr_gen_error_wep_key else R.string.qr_gen_error_wifi_password)
+    security == "WPA" && password.length !in 8..63 -> uiText(R.string.qr_gen_error_wpa_length, password.length)
     else -> null
 }
 
@@ -79,10 +84,10 @@ private fun encodeQuery(s: String) = URLEncoder.encode(s, "UTF-8").replace("+", 
 private val EVENT_INPUT = DateTimeFormatter.ofPattern("uuuu-MM-dd HH:mm").withResolverStyle(ResolverStyle.STRICT)
 private val ICAL_UTC = DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmss'Z'")
 
-private fun parseLocal(value: String, label: String): LocalDateTime = try {
+private fun parseLocal(value: String, @StringRes error: Int): LocalDateTime = try {
     LocalDateTime.parse(value.trim(), EVENT_INPUT)
 } catch (e: DateTimeParseException) {
-    throw IllegalArgumentException("Enter $label as year-month-day hour:minute, for example 2026-10-17 18:00. The date must exist.")
+    throw UiException(error)
 }
 
 /** Starts with a scheme: anything before "://", or one that is written without slashes. */
@@ -94,22 +99,22 @@ private val PLAIN_DEGREES = Regex("""[+-]?[0-9]{1,3}(\.[0-9]+)?""")
 private fun degrees(text: String, max: Double): String? =
     text.takeIf { PLAIN_DEGREES.matches(it) && it.toDouble() in -max..max }?.removePrefix("+")
 
-/** Builds the text a scanner app understands for [type]; throws [IllegalArgumentException] naming the field to fix. */
+/** Builds the text a scanner app understands for [type]; throws [UiException] naming the field to fix. */
 internal fun buildPayload(type: PayloadType, f: Map<String, String>, zone: ZoneId = ZoneId.systemDefault()): String {
     fun v(key: String) = f[key].orEmpty().trim()
     return when (type) {
         PayloadType.TEXT -> f["text"].orEmpty()
         PayloadType.URL -> {
             val url = v("url")
-            require(url.isNotEmpty()) { "Enter a link." }
+            requireUi(url.isNotEmpty()) { uiText(R.string.qr_gen_error_link) }
             if (HAS_SCHEME.containsMatchIn(url)) url else "https://$url"
         }
         PayloadType.WIFI -> {
             val ssid = f["ssid"].orEmpty()
             val security = f["security"].takeUnless { it.isNullOrEmpty() } ?: "WPA"
             val password = f["password"].orEmpty()
-            require(ssid.isNotEmpty()) { "Enter the network name." }
-            wifiPasswordError(security, password)?.let { throw IllegalArgumentException(it) }
+            requireUi(ssid.isNotEmpty()) { uiText(R.string.qr_gen_error_network_name) }
+            wifiPasswordError(security, password)?.let { throw UiException(it) }
             buildString {
                 append("WIFI:T:$security;S:${escapeWifi(ssid)};")
                 if (security != "nopass") append("P:${escapeWifi(password)};")
@@ -121,7 +126,7 @@ internal fun buildPayload(type: PayloadType, f: Map<String, String>, zone: ZoneI
             val first = v("first")
             val last = v("last")
             val org = v("org")
-            require(first.isNotEmpty() || last.isNotEmpty() || org.isNotEmpty()) { "Enter a name or an organization." }
+            requireUi(first.isNotEmpty() || last.isNotEmpty() || org.isNotEmpty()) { uiText(R.string.qr_gen_error_contact_name) }
             val full = listOf(first, last).filter { it.isNotEmpty() }.joinToString(" ").ifEmpty { org }
             buildString {
                 append("BEGIN:VCARD\nVERSION:3.0\n")
@@ -138,7 +143,7 @@ internal fun buildPayload(type: PayloadType, f: Map<String, String>, zone: ZoneI
         }
         PayloadType.EMAIL -> {
             val to = v("to")
-            require('@' in to && ' ' !in to) { "Enter an email address, for example name@example.com." }
+            requireUi('@' in to && ' ' !in to) { uiText(R.string.qr_gen_error_email) }
             val query = listOfNotNull(
                 v("subject").takeIf { it.isNotEmpty() }?.let { "subject=${encodeQuery(it)}" },
                 v("body").takeIf { it.isNotEmpty() }?.let { "body=${encodeQuery(it)}" },
@@ -146,26 +151,26 @@ internal fun buildPayload(type: PayloadType, f: Map<String, String>, zone: ZoneI
             "mailto:$to" + if (query.isEmpty()) "" else query.joinToString("&", prefix = "?")
         }
         PayloadType.SMS -> {
-            require(v("number").isNotEmpty()) { "Enter a phone number." }
+            requireUi(v("number").isNotEmpty()) { uiText(R.string.qr_gen_error_phone_number) }
             "SMSTO:${v("number").filterNot { it == ' ' }}:${f["message"].orEmpty()}"
         }
         PayloadType.PHONE -> {
             val number = v("number").filter { it.isDigit() || it == '+' || it == '*' || it == '#' }
-            require(number.any { it.isDigit() }) { "Enter a phone number." }
+            requireUi(number.any { it.isDigit() }) { uiText(R.string.qr_gen_error_phone_number) }
             "tel:$number"
         }
         PayloadType.GEO -> {
             val lat = degrees(v("lat"), 90.0)
             val lon = degrees(v("lon"), 180.0)
-            require(lat != null) { "Latitude is a number from -90 to 90, for example 52.3731." }
-            require(lon != null) { "Longitude is a number from -180 to 180, for example 4.8922." }
+            requireUi(lat != null) { uiText(R.string.qr_gen_error_latitude) }
+            requireUi(lon != null) { uiText(R.string.qr_gen_error_longitude) }
             "geo:$lat,$lon"
         }
         PayloadType.EVENT -> {
-            require(v("summary").isNotEmpty()) { "Enter a title for the event." }
-            val start = parseLocal(v("start"), "the start")
-            val end = if (v("end").isEmpty()) start.plusHours(1) else parseLocal(v("end"), "the end")
-            require(!end.isBefore(start)) { "The event ends before it starts. Fix the end time." }
+            requireUi(v("summary").isNotEmpty()) { uiText(R.string.qr_gen_error_event_title) }
+            val start = parseLocal(v("start"), R.string.qr_gen_error_event_start)
+            val end = if (v("end").isEmpty()) start.plusHours(1) else parseLocal(v("end"), R.string.qr_gen_error_event_end)
+            requireUi(!end.isBefore(start)) { uiText(R.string.qr_gen_error_event_order) }
             fun utc(t: LocalDateTime) = t.atZone(zone).withZoneSameInstant(ZoneOffset.UTC).format(ICAL_UTC)
             buildString {
                 append("BEGIN:VEVENT\nSUMMARY:${escapeVcard(v("summary"))}\n")
@@ -182,33 +187,33 @@ internal class ScanInfo(val typeLabel: String, val rows: List<Pair<String, Strin
 
 private fun Array<String>?.joined() = this?.filter { it.isNotBlank() }?.joinToString("\n").orEmpty()
 
-internal fun describeScan(hit: ScanHit, zone: ZoneId = ZoneId.systemDefault()): ScanInfo {
+internal fun describeScan(hit: ScanHit, strings: Strings, zone: ZoneId = ZoneId.systemDefault()): ScanInfo {
     val parsed = ResultParser.parseResult(Result(hit.text, null, null, hit.format))
     val rows = mutableListOf<Pair<String, String>>()
-    fun row(label: String, value: String?) { if (!value.isNullOrBlank()) rows += label to value }
+    fun row(@StringRes label: Int, value: String?) { if (!value.isNullOrBlank()) rows += strings.get(label) to value }
     val label = when (parsed) {
-        is URIParsedResult -> { row("Link", parsed.getURI()); row("Title", parsed.title); "Link" }
+        is URIParsedResult -> { row(R.string.qr_gen_field_link, parsed.getURI()); row(R.string.qr_gen_field_title, parsed.title); R.string.qr_gen_type_link }
         is WifiParsedResult -> {
-            row("Network", parsed.ssid)
-            row("Security", if (parsed.networkEncryption.equals("nopass", true)) "None" else parsed.networkEncryption)
-            row("Password", parsed.password)
-            if (parsed.isHidden) row("Hidden network", "Yes")
-            "Wi-Fi network"
+            row(R.string.qr_gen_field_network, parsed.ssid)
+            row(R.string.qr_gen_field_security, if (parsed.networkEncryption.equals("nopass", true)) strings.get(R.string.qr_gen_security_none) else parsed.networkEncryption)
+            row(R.string.qr_gen_field_password, parsed.password)
+            if (parsed.isHidden) row(R.string.qr_gen_field_hidden_network, strings.get(R.string.qr_gen_yes))
+            R.string.qr_gen_scan_wifi
         }
         is AddressBookParsedResult -> {
-            row("Name", parsed.names.joined()); row("Organization", parsed.org); row("Job title", parsed.title)
-            row("Phone", parsed.phoneNumbers.joined()); row("Email", parsed.emails.joined())
-            row("Address", parsed.addresses.joined()); row("Website", parsed.getURLs().joined()); row("Note", parsed.note)
-            "Contact"
+            row(R.string.qr_gen_field_name, parsed.names.joined()); row(R.string.qr_gen_field_organization, parsed.org); row(R.string.qr_gen_field_job_title, parsed.title)
+            row(R.string.qr_gen_field_contact_phone, parsed.phoneNumbers.joined()); row(R.string.qr_gen_field_email, parsed.emails.joined())
+            row(R.string.qr_gen_field_address, parsed.addresses.joined()); row(R.string.qr_gen_field_website, parsed.getURLs().joined()); row(R.string.qr_gen_field_note, parsed.note)
+            R.string.qr_gen_type_contact
         }
-        is EmailAddressParsedResult -> { row("To", parsed.tos.joined()); row("Cc", parsed.getCCs().joined()); row("Subject", parsed.subject); row("Message", parsed.body); "Email" }
-        is SMSParsedResult -> { row("To", parsed.numbers.joined()); row("Subject", parsed.subject); row("Message", parsed.body); "SMS" }
-        is TelParsedResult -> { row("Number", parsed.number); "Phone number" }
+        is EmailAddressParsedResult -> { row(R.string.qr_gen_field_to, parsed.tos.joined()); row(R.string.qr_gen_field_cc, parsed.getCCs().joined()); row(R.string.qr_gen_field_subject, parsed.subject); row(R.string.qr_gen_field_message, parsed.body); R.string.qr_gen_type_email }
+        is SMSParsedResult -> { row(R.string.qr_gen_field_to, parsed.numbers.joined()); row(R.string.qr_gen_field_subject, parsed.subject); row(R.string.qr_gen_field_message, parsed.body); R.string.qr_gen_type_sms }
+        is TelParsedResult -> { row(R.string.qr_gen_field_number, parsed.number); R.string.qr_gen_scan_phone }
         is GeoParsedResult -> {
-            row("Latitude", parsed.latitude.toString()); row("Longitude", parsed.longitude.toString())
-            if (parsed.altitude > 0) row("Altitude", "${parsed.altitude} m")
-            row("Query", parsed.query)
-            "Location"
+            row(R.string.qr_gen_field_latitude, parsed.latitude.toString()); row(R.string.qr_gen_field_longitude, parsed.longitude.toString())
+            if (parsed.altitude > 0) row(R.string.qr_gen_field_altitude, "${parsed.altitude} m")
+            row(R.string.qr_gen_field_query, parsed.query)
+            R.string.qr_gen_type_location
         }
         is CalendarParsedResult -> {
             // ZXing gives all-day dates as midnight UTC.
@@ -216,26 +221,26 @@ internal fun describeScan(hit: ScanHit, zone: ZoneId = ZoneId.systemDefault()): 
             fun time(ts: Long) = Instant.ofEpochMilli(ts).atZone(zone).format(EVENT_INPUT)
             val start = parsed.startTimestamp
             val end = parsed.endTimestamp
-            row("Title", parsed.summary)
-            if (start >= 0) row("Starts", if (parsed.isStartAllDay) day(start).toString() else time(start))
+            row(R.string.qr_gen_field_title, parsed.summary)
+            if (start >= 0) row(R.string.qr_gen_field_starts, if (parsed.isStartAllDay) day(start).toString() else time(start))
             // The end of an all-day event is the day after its last one.
-            if (end >= 0) row("Ends", if (parsed.isStartAllDay || parsed.isEndAllDay) day(end).minusDays(if (end > start) 1 else 0).toString() else time(end))
-            row("Location", parsed.location); row("Description", parsed.description)
-            "Event"
+            if (end >= 0) row(R.string.qr_gen_field_ends, if (parsed.isStartAllDay || parsed.isEndAllDay) day(end).minusDays(if (end > start) 1 else 0).toString() else time(end))
+            row(R.string.qr_gen_field_event_location, parsed.location); row(R.string.qr_gen_field_description, parsed.description)
+            R.string.qr_gen_type_event
         }
-        is ISBNParsedResult -> { row("ISBN", parsed.getISBN()); "Book (ISBN)" }
-        is ProductParsedResult -> { row("Product code", parsed.normalizedProductID); "Product code" }
+        is ISBNParsedResult -> { row(R.string.qr_gen_field_isbn, parsed.getISBN()); R.string.qr_gen_scan_book }
+        is ProductParsedResult -> { row(R.string.qr_gen_field_product_code, parsed.normalizedProductID); R.string.qr_gen_scan_product }
         is ExpandedProductParsedResult -> {
-            row("Product (GTIN)", parsed.productID); row("Lot", parsed.lotNumber); row("Best before", parsed.bestBeforeDate)
-            row("Expires", parsed.expirationDate); row("Weight", parsed.weight)
-            "GS1 product data"
+            row(R.string.qr_gen_field_gtin, parsed.productID); row(R.string.qr_gen_field_lot, parsed.lotNumber); row(R.string.qr_gen_field_best_before, parsed.bestBeforeDate)
+            row(R.string.qr_gen_field_expires, parsed.expirationDate); row(R.string.qr_gen_field_weight, parsed.weight)
+            R.string.qr_gen_scan_gs1
         }
         is VINParsedResult -> {
-            row("VIN", parsed.getVIN()); row("Manufacturer code", parsed.worldManufacturerID); row("Country code", parsed.countryCode)
-            if (parsed.modelYear > 0) row("Model year", parsed.modelYear.toString())
-            "Vehicle VIN"
+            row(R.string.qr_gen_field_vin, parsed.getVIN()); row(R.string.qr_gen_field_manufacturer_code, parsed.worldManufacturerID); row(R.string.qr_gen_field_country_code, parsed.countryCode)
+            if (parsed.modelYear > 0) row(R.string.qr_gen_field_model_year, parsed.modelYear.toString())
+            R.string.qr_gen_scan_vin
         }
-        else -> if (parsed.type == ParsedResultType.TEXT) "Text" else parsed.type.name.lowercase().replaceFirstChar { it.uppercase() }
+        else -> R.string.qr_gen_type_text
     }
-    return ScanInfo(label, rows, parsed)
+    return ScanInfo(strings.get(label), rows, parsed)
 }

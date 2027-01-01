@@ -7,6 +7,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.ui.*
@@ -35,28 +37,29 @@ import org.w3c.dom.NodeList
 import org.xml.sax.InputSource
 import org.xml.sax.SAXParseException
 
-private val XML_LAYOUTS = listOf("2 spaces", "4 spaces", "Minify")
+/** Indentation per level for each layout; null minifies. */
 private val XML_INDENT_UNITS = listOf("  ", "    ", null)
 private const val MAX_XPATH_NODES = 200
+private const val XPATH_EXAMPLE = "//item[@id='1']/name"
 internal val XML_TYPES = arrayOf("text/xml", "application/xml", "text/*", "application/octet-stream")
 
 class XmlFormatterTool : Tool {
-    override val descriptor = ToolDescriptor("xml-formatter", "XML Formatter", "Format, minify and query XML with XPath", Icons.Default.IntegrationInstructions, ToolCategory.FORMATTERS, listOf("xml", "format", "minify", "xpath"), accepts = setOf(ShareKind.TEXT), fileTypes = setOf("xml", "xsd", "xsl", "xslt", "svg", "plist"))
+    override val descriptor = ToolDescriptor("xml-formatter", R.string.xml_formatter_title, R.string.xml_formatter_description, Icons.Default.IntegrationInstructions, ToolCategory.FORMATTERS, R.string.xml_formatter_keywords, accepts = setOf(ShareKind.TEXT), fileTypes = setOf("xml", "xsd", "xsl", "xslt", "svg", "plist"))
     @Composable override fun Content(modifier: Modifier) {
         var input by rememberText("<note><to>Tove</to><from>Jani</from><body>Don't forget me this weekend!</body></note>")
         OnSharedText { input = it }
         var layout by rememberSaveable { mutableStateOf(0) }
         var xpath by rememberText()
-        var output by remember { mutableStateOf("") }
+        var result by remember { mutableStateOf(Converted("")) }
         var xpathResult by remember { mutableStateOf<XPathResult?>(null) }
         val debounce = rememberDebounce()
         LaunchedEffect(input, layout) {
             if (input.isEmpty()) {
-                output = ""
+                result = Converted("")
                 return@LaunchedEffect
             }
             debounce.await(300)
-            output = withContext(Dispatchers.Default) { formatXml(input, XML_INDENT_UNITS[layout]) }
+            result = withContext(Dispatchers.Default) { formatXml(input, XML_INDENT_UNITS[layout]) }
         }
         val xpathDebounce = rememberDebounce()
         LaunchedEffect(input, xpath) {
@@ -67,17 +70,19 @@ class XmlFormatterTool : Tool {
             xpathDebounce.await(300)
             xpathResult = withContext(Dispatchers.Default) { evaluateXPath(input, xpath) }
         }
-        val error = if (output.startsWith("Error: ")) "Couldn't parse the input. ${output.removePrefix("Error: ")}" else null
-        ToolScaffold(descriptor.title, modifier = modifier) {
-            FileInput(input, { input = it }, "XML input", mimeTypes = XML_TYPES, isError = error != null)
-            SegmentedRow(XML_LAYOUTS.indices.toList(), layout, { layout = it }) { XML_LAYOUTS[it] }
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier) {
+            FileInput(input, { input = it }, stringResource(R.string.xml_formatter_input), mimeTypes = XML_TYPES, isError = result.error != null)
+            SegmentedRow(XML_INDENT_UNITS.indices.toList(), layout, { layout = it }) {
+                val spaces = XML_INDENT_UNITS[it]?.length
+                if (spaces == null) stringResource(R.string.data_minify) else pluralStringResource(R.plurals.data_indent_spaces, spaces, spaces)
+            }
             Spacer(modifier = Modifier.height(8.dp))
             OutlinedTextField(
                 value = xpath,
                 onValueChange = { xpath = it },
-                label = { Text("XPath query (optional)") },
+                label = { Text(stringResource(R.string.xml_formatter_xpath)) },
                 placeholder = { Text("//item/@id", style = CodeTextStyle) },
-                supportingText = { Text("Use d: for a default namespace") },
+                supportingText = { Text(stringResource(R.string.xml_formatter_xpath_hint)) },
                 singleLine = true,
                 isError = xpathResult?.error != null,
                 keyboardOptions = KeyboardOptions(autoCorrect = false),
@@ -86,22 +91,22 @@ class XmlFormatterTool : Tool {
             )
             xpathResult?.let { r ->
                 Spacer(modifier = Modifier.height(8.dp))
-                ResultPanel(r.text, r.error, label = r.label)
+                ResultPanel(r.text, r.error, label = r.label.asString())
             }
             Spacer(modifier = Modifier.height(16.dp))
-            ResultPanel(output, error, label = if (layout == 2) "Minified XML" else "Formatted XML")
-            if (output.isNotEmpty() && error == null) OutputActions(output, "formatted.xml", "application/xml")
+            ResultPanel(result.text, result.error, label = stringResource(if (layout == 2) R.string.xml_formatter_minified else R.string.xml_formatter_formatted))
+            if (result.text.isNotEmpty()) OutputActions(result.text, "formatted.xml", "application/xml")
         }
     }
 }
 
-/** Formats [input] with [indentUnit] per level, or minifies it when [indentUnit] is null. Errors start with "Error: ". */
-internal fun formatXml(input: String, indentUnit: String? = "  "): String = try {
-    serializeXml(parseXmlDocument(input), indentUnit)
+/** Formats [input] with [indentUnit] per level, or minifies it when [indentUnit] is null. */
+internal fun formatXml(input: String, indentUnit: String? = "  "): Converted = try {
+    Converted(serializeXml(parseXmlDocument(input), indentUnit))
 } catch (e: Exception) {
-    "Error: ${xmlErrorMessage(e)}"
+    Converted("", uiText(R.string.data_error_parse, xmlErrorMessage(e)))
 } catch (e: StackOverflowError) {
-    "Error: $TOO_DEEP"
+    Converted("", uiText(R.string.data_error_parse, TOO_DEEP))
 }
 
 /** Document builder hardened against XXE and entity expansion. */
@@ -116,7 +121,7 @@ internal fun secureDocumentBuilder(): DocumentBuilder = DocumentBuilderFactory.n
 
 /** Parses untrusted XML; documents with an internal DTD subset are rejected. */
 internal fun parseXmlDocument(input: String): Document {
-    require(!hasInternalDtdSubset(input)) { "DTD internal subsets are not supported" }
+    requireUi(!hasInternalDtdSubset(input)) { uiText(R.string.xml_formatter_error_dtd) }
     return secureDocumentBuilder().parse(InputSource(StringReader(input.removePrefix("\uFEFF"))))
 }
 
@@ -125,10 +130,13 @@ private val PULL_PARSER_POSITION = Regex("""\s*\(position:.*\)\s*$""", RegexOpti
 private val PULL_PARSER_END_TAG = Regex("""^expected: /(\S+) read: (\S+)$""")
 
 /** Parser message with the line and column when the parser reports them. */
-internal fun xmlErrorMessage(e: Exception): String {
+internal fun xmlErrorMessage(e: Exception): UiText {
+    if (e is UiException) return e.text
     val message = (e.message ?: e.javaClass.simpleName).replace(PULL_PARSER_POSITION, "")
-        .replace(PULL_PARSER_END_TAG, "expected </\$1> but found </\$2>")
-    return if (e is SAXParseException && e.lineNumber > 0) "Line ${e.lineNumber}, column ${e.columnNumber}: $message" else message
+    val reason = PULL_PARSER_END_TAG.find(message)?.destructured?.let { (expected, found) ->
+        uiText(R.string.xml_formatter_error_end_tag, "</$expected>", "</$found>")
+    } ?: UiText.Plain(message)
+    return if (e is SAXParseException && e.lineNumber > 0) uiText(R.string.data_error_position, e.lineNumber, e.columnNumber, reason) else reason
 }
 
 private fun newXmlTransformer(): Transformer = TransformerFactory.newInstance().apply {
@@ -246,16 +254,18 @@ private fun minifyNode(node: Node, preserve: Boolean) {
 }
 
 /** XPath outcome: [label] and [text] for the result slab, or an [error] for an invalid expression. */
-internal data class XPathResult(val label: String, val text: String, val error: String? = null)
+internal data class XPathResult(val label: UiText, val text: String, val error: UiText? = null)
 
 /** Evaluates [expression] against [input]; returns null when the XML itself does not parse. */
 internal fun evaluateXPath(input: String, expression: String): XPathResult? = try {
     queryXml(input, expression)
 } catch (e: Exception) {
-    XPathResult("", "", "Couldn't run the query. ${e.message ?: e.javaClass.simpleName}")
+    xpathError(uiText(R.string.xml_formatter_error_query, e.uiText() ?: e.javaClass.simpleName))
 } catch (e: StackOverflowError) {
-    XPathResult("", "", TOO_DEEP)
+    xpathError(TOO_DEEP)
 }
+
+private fun xpathError(error: UiText) = XPathResult(UiText.Plain(""), "", error)
 
 private fun queryXml(input: String, expression: String): XPathResult? {
     val doc = try { parseXmlDocument(input) } catch (e: Exception) { return null }
@@ -274,18 +284,21 @@ private fun queryXml(input: String, expression: String): XPathResult? {
             }
         }
         val label = when (total) {
-            0 -> "No matches"
-            1 -> "1 match"
-            else -> "$total matches" + if (total > MAX_XPATH_NODES) ", first $MAX_XPATH_NODES shown" else ""
+            0 -> uiText(R.string.xml_formatter_no_matches)
+            in 1..MAX_XPATH_NODES -> uiPlural(R.plurals.xml_formatter_matches, total)
+            else -> uiPlural(R.plurals.xml_formatter_matches_limited, total, total, MAX_XPATH_NODES)
         }
         XPathResult(label, text)
     } catch (e: XPathExpressionException) {
         // Not a node set: count(), string(), boolean() and friends.
         try {
-            XPathResult("Result", xpath.evaluate(expression, doc))
+            XPathResult(uiText(R.string.xml_formatter_xpath_result), xpath.evaluate(expression, doc))
         } catch (e2: XPathExpressionException) {
-            val reason = (e2.cause?.message ?: e2.message)?.let { "${it.trimEnd().trimEnd('.')}. " } ?: ""
-            XPathResult("", "", "Invalid XPath expression. ${reason}Check the syntax, for example //item[@id='1']/name.")
+            val reason = (e2.cause?.message ?: e2.message)?.let { it.trimEnd().trimEnd('.') }
+            xpathError(
+                if (reason == null) uiText(R.string.xml_formatter_error_xpath, XPATH_EXAMPLE)
+                else uiText(R.string.xml_formatter_error_xpath_reason, reason, XPATH_EXAMPLE)
+            )
         }
     }
 }

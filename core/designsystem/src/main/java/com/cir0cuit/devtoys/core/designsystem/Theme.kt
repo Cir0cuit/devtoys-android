@@ -103,19 +103,19 @@ private val baseLight = lightColorScheme(
     outline = Steel.lightOutline, outlineVariant = Color(0xFFDDE1E5),
 )
 
-/** Accent presets in Settings order; index 0 is dynamic color (system default). The theme shows them darker or lighter where text needs it. */
-val AccentPresets: List<Pair<String, Color>> = listOf(
-    "Dynamic" to Color.Unspecified,
-    "Blue" to Color(0xFF2F7DE1),
-    "Violet" to Color(0xFF7C5CD6),
-    "Green" to Color(0xFF2E9E5B),
-    "Orange" to Color(0xFFE08A1E),
-    "Red" to Color(0xFFDB4437),
-    "Yellow" to Color(0xFFD7B21C),
-    "Teal" to Color(0xFF13968A),
-    "Pink" to Color(0xFFD9467F),
-    "Cyan" to Color(0xFF119FB8),
-    "Indigo" to Color(0xFF4A5BC4),
+/** Accent presets in Settings order, each with its name; index 0 is dynamic color (system default). The theme shows them darker or lighter where text needs it. */
+val AccentPresets: List<Pair<Int, Color>> = listOf(
+    R.string.accent_dynamic to Color.Unspecified,
+    R.string.accent_blue to Color(0xFF2F7DE1),
+    R.string.accent_violet to Color(0xFF7C5CD6),
+    R.string.accent_green to Color(0xFF2E9E5B),
+    R.string.accent_orange to Color(0xFFE08A1E),
+    R.string.accent_red to Color(0xFFDB4437),
+    R.string.accent_yellow to Color(0xFFD7B21C),
+    R.string.accent_teal to Color(0xFF13968A),
+    R.string.accent_pink to Color(0xFFD9467F),
+    R.string.accent_cyan to Color(0xFF119FB8),
+    R.string.accent_indigo to Color(0xFF4A5BC4),
 )
 
 private fun ColorScheme.withAccent(accent: Color, dark: Boolean): ColorScheme {

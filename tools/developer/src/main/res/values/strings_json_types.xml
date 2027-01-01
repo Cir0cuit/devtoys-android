@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- JSON to Types: generates classes in a programming language from a JSON sample. -->
+<resources>
+    <string name="json_types_title">JSON to Types</string>
+    <string name="json_types_description">Generate typed models from JSON</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="json_types_keywords">json, types, kotlin, typescript, swift, go, java, python, csharp, dart, rust, class, model</string>
+
+    <!-- Options -->
+    <!-- The programming language of the generated code -->
+    <string name="json_types_language">Language</string>
+    <!-- The JSON library the generated code is written for, for example Gson -->
+    <string name="json_types_library">Library</string>
+    <!-- No library -->
+    <string name="json_types_library_none">None</string>
+    <!-- Switch: every field may be null -->
+    <string name="json_types_all_nullable">All nullable</string>
+    <!-- Switch: the fields can be changed (var instead of val) -->
+    <string name="json_types_mutable">Mutable</string>
+    <!-- Switch: rename the keys to camelCase. Keep "camelCase". -->
+    <string name="json_types_camel_case">camelCase keys</string>
+
+    <!-- Errors -->
+    <plurals name="json_types_error_depth">
+        <item quantity="one">JSON is nested too deeply. Keep it under %1$d level.</item>
+        <item quantity="other">JSON is nested too deeply. Keep it under %1$d levels.</item>
+    </plurals>
+    <string name="json_types_error_stack">JSON is nested too deeply to convert.</string>
+    <!-- %1$s is json_types_error_at, json_types_error_check or json_types_error_root -->
+    <string name="json_types_error_invalid">Not valid JSON: %1$s</string>
+    <!-- Follows "Not valid JSON: ". %3$s is the problem: one of the five texts at the end or an English message of the JSON parser. -->
+    <string name="json_types_error_at">line %1$d, column %2$d: %3$s.</string>
+    <!-- Follows "Not valid JSON: " -->
+    <string name="json_types_error_check">check brackets, quotes and commas.</string>
+    <!-- Follows "Not valid JSON: " -->
+    <string name="json_types_error_root">the top level must be an object or an array.</string>
+    <!-- The problem in json_types_error_at, without a full stop. "Key" is the name of a field in a JSON object. -->
+    <string name="json_types_problem_end">Unexpected end of the JSON</string>
+    <string name="json_types_problem_key">A key must be a string</string>
+    <string name="json_types_problem_colon">Expected \':\' after a key</string>
+    <string name="json_types_problem_comma">Expected \',\' or \'}\'</string>
+    <string name="json_types_problem_rest">Unexpected text after the end of the JSON</string>
+</resources>

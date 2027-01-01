@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- JSON Formatter -->
+<resources>
+    <string name="json_formatter_title">JSON Formatter</string>
+    <string name="json_formatter_description">Format, validate and escape JSON</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="json_formatter_keywords">json, format, minify, validate, escape, stringify, tree, sort</string>
+
+    <!-- Modes, all verbs: lay out JSON, turn text into a JSON string, turn a JSON string back into text. Segments, keep them short -->
+    <string name="json_formatter_mode_format">Format</string>
+    <string name="json_formatter_mode_escape">Escape</string>
+    <string name="json_formatter_mode_unescape">Unescape</string>
+
+    <!-- Label of the input field -->
+    <string name="json_formatter_text_input">Text input</string>
+    <!-- Option: accept JSON that breaks the strict rules -->
+    <string name="json_formatter_lenient">Lenient</string>
+    <!-- Option: show the result as a tree that can be expanded -->
+    <string name="json_formatter_tree_view">Tree view</string>
+
+    <!-- %1$s is a full sentence that says where the error is -->
+    <string name="json_formatter_error_string">Not a valid JSON string. %1$s</string>
+    <!-- %1$s is a full sentence that says where the error is. "Lenient" is the option json_formatter_lenient. -->
+    <string name="json_formatter_error_try_lenient">%1$s Fix it there, or turn on Lenient to accept comments, single quotes, unquoted keys and trailing commas.</string>
+</resources>

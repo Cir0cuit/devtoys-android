@@ -1,4 +1,5 @@
 package com.cir0cuit.devtoys.tools.generators
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -7,9 +8,12 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.ui.*
+import com.cir0cuit.devtoys.core.ui.R as UiR
 import com.cir0cuit.devtoys.tools.base.*
 import kotlin.random.Random
 
@@ -30,8 +34,14 @@ private fun loremSentences(n: Int, classic: Boolean, random: Random): List<Strin
 internal fun generateLorem(sentences: Int, random: Random): String =
     loremSentences(sentences, true, random).joinToString(" ")
 
-internal enum class LoremUnit(val label: String, val max: Int) { WORDS("Words", 2000), SENTENCES("Sentences", 500), PARAGRAPHS("Paragraphs", 100), CHARACTERS("Characters", 20_000) }
-internal enum class LoremFormat(val label: String) { PLAIN("Plain"), HTML("HTML"), JSON("JSON") }
+internal enum class LoremUnit(@StringRes val label: Int, val max: Int) {
+    WORDS(R.string.lorem_unit_words, 2000),
+    SENTENCES(R.string.lorem_unit_sentences, 500),
+    PARAGRAPHS(R.string.lorem_unit_paragraphs, 100),
+    CHARACTERS(R.string.lorem_unit_characters, 20_000),
+}
+
+internal enum class LoremFormat(val label: UiText) { PLAIN(uiText(R.string.lorem_format_plain)), HTML(UiText.Plain("HTML")), JSON(UiText.Plain("JSON")) }
 
 /** Text blocks (one per paragraph, or a single block for other units). [CHARACTERS] gives exactly [count] chars. */
 internal fun loremBlocks(unit: LoremUnit, count: Int, classic: Boolean, random: Random): List<String> {
@@ -62,7 +72,7 @@ internal fun formatLorem(blocks: List<String>, format: LoremFormat): String = wh
 }
 
 class LoremIpsumTool : Tool {
-    override val descriptor = ToolDescriptor("lorem-ipsum", "Lorem Ipsum Generator", "Generate placeholder text", Icons.Default.Abc, ToolCategory.GENERATORS, listOf("lorem", "ipsum", "text", "placeholder", "dummy"))
+    override val descriptor = ToolDescriptor("lorem-ipsum", R.string.lorem_title, R.string.lorem_description, Icons.Default.Abc, ToolCategory.GENERATORS, R.string.lorem_keywords)
     @Composable override fun Content(modifier: Modifier) {
         var unit by rememberSaveable { mutableStateOf(LoremUnit.PARAGRAPHS) }
         var countText by rememberSaveable { mutableStateOf("3") }
@@ -74,35 +84,42 @@ class LoremIpsumTool : Tool {
         val blocks = remember(unit, count, classic, seed) { count?.let { loremBlocks(unit, it, classic, Random(seed)) } }
         val output = remember(blocks, format) { blocks?.let { formatLorem(it, format) } }
 
-        ToolScaffold(descriptor.title, modifier = modifier) {
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier) {
             FieldPair({ m ->
                 OutlinedTextField(
                     value = countText,
                     onValueChange = { countText = it.filter(Char::isDigit).take(6) },
-                    label = { Text("How many") },
+                    label = { Text(stringResource(R.string.generators_how_many)) },
                     singleLine = true,
                     isError = count == null,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     modifier = m
                 )
             }, { m ->
-                SelectField("Unit", unit, LoremUnit.entries.toList(), { unit = it }, m, optionLabel = { it.label })
+                SelectField(stringResource(R.string.lorem_unit), unit, LoremUnit.entries.toList(), { unit = it }, m, optionLabel = { stringResource(it.label) })
             }, secondWeight = 1.3f)
             Spacer(Modifier.height(16.dp))
-            Text("Output", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(UiR.string.common_output), style = MaterialTheme.typography.titleSmall)
             Spacer(Modifier.height(8.dp))
-            SegmentedRow(LoremFormat.entries, format, { format = it }) { it.label }
+            SegmentedRow(LoremFormat.entries, format, { format = it }) { it.label.asString() }
             Spacer(Modifier.height(8.dp))
-            FilterChip(classic, { classic = !classic }, { Text("Start with \"Lorem ipsum\"") })
+            FilterChip(classic, { classic = !classic }, { Text(stringResource(R.string.lorem_start_classic)) })
             Spacer(Modifier.height(8.dp))
-            RegenerateButton("Regenerate", enabled = count != null) { seed = Random.nextInt() }
+            RegenerateButton(stringResource(R.string.lorem_regenerate), enabled = count != null) { seed = Random.nextInt() }
             Spacer(Modifier.height(16.dp))
             if (output == null) {
-                Text("Enter a whole number from 1 to ${unit.max}.", color = MaterialTheme.colorScheme.error)
+                Text(stringResource(R.string.lorem_error_count, unit.max), color = MaterialTheme.colorScheme.error)
             } else {
                 val words = blocks.orEmpty().sumOf { b -> b.split(' ').count { it.isNotEmpty() } }
                 val chars = blocks.orEmpty().sumOf { it.length }
-                OutputPanel(output, label = "Text · %,d words · %,d chars".format(words, chars))
+                OutputPanel(
+                    output,
+                    label = stringResource(
+                        R.string.lorem_result,
+                        pluralStringResource(R.plurals.lorem_words, words, words),
+                        pluralStringResource(R.plurals.lorem_chars, chars, chars)
+                    )
+                )
             }
         }
     }

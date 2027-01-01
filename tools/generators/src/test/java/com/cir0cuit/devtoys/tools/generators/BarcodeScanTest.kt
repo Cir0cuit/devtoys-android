@@ -74,7 +74,7 @@ class BarcodeScanTest {
             BarcodeKind.EAN_13 to "4006381333931", BarcodeKind.EAN_8 to "96385074", BarcodeKind.UPC_E to "01234565", BarcodeKind.CODE_128 to "Item-128"
         )) {
             val (px, w, h) = photo(text, kind, 3, seed = 7)
-            assertEquals(kind.label, listOf(text), decodeBarcodes(px, w, h).map { it.text })
+            assertEquals(kind.symbology, listOf(text), decodeBarcodes(px, w, h).map { it.text })
         }
     }
 

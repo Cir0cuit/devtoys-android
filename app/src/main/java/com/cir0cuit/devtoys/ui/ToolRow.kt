@@ -17,8 +17,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.cir0cuit.devtoys.R
+import com.cir0cuit.devtoys.core.ui.R as UiR
 import com.cir0cuit.devtoys.tools.base.ToolDescriptor
 
 /** One tool in a list: tap opens it, long-press toggles the favorite. */
@@ -33,16 +36,16 @@ fun ToolRow(
 ) {
     val haptics = LocalHapticFeedback.current
     ListItem(
-        headlineContent = { Text(descriptor.title) },
+        headlineContent = { Text(stringResource(descriptor.title)) },
         supportingContent = {
-            Text(descriptor.description, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(stringResource(descriptor.description), maxLines = 1, overflow = TextOverflow.Ellipsis)
         },
         leadingContent = { ToolIcon(descriptor) },
         trailingContent = if (isFavorite) {
             {
                 Icon(
                     Icons.Filled.Star,
-                    contentDescription = "Favorite",
+                    contentDescription = stringResource(R.string.tools_favorite),
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(16.dp)
                 )
@@ -55,7 +58,7 @@ fun ToolRow(
                 haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                 onToggleFavorite()
             },
-            onLongClickLabel = if (isFavorite) "Remove from favorites" else "Add to favorites"
+            onLongClickLabel = stringResource(if (isFavorite) UiR.string.common_favorite_remove else UiR.string.common_favorite_add)
         )
     )
 }

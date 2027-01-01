@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Headings of the tool list. -->
+<resources>
+    <string name="category_converters">Converters</string>
+    <string name="category_encoders_decoders">Encoders &amp; decoders</string>
+    <string name="category_formatters">Formatters</string>
+    <string name="category_generators">Generators</string>
+    <string name="category_cryptography">Cryptography</string>
+    <string name="category_text">Text</string>
+    <string name="category_network_system">Network &amp; system</string>
+    <string name="category_graphics">Graphics</string>
+</resources>

@@ -1,6 +1,7 @@
 package com.cir0cuit.devtoys.tools.data
 
 import androidx.compose.runtime.mutableStateOf
+import com.cir0cuit.devtoys.core.ui.UiText
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
@@ -12,7 +13,7 @@ import org.junit.Test
 class TwoWayInputTest {
 
     private val valid = Converted("converted")
-    private val invalid = Converted("", "broken")
+    private val invalid = Converted("", UiText.Plain("broken"))
 
     @Test
     fun validResultIsCarriedOverUnlessTheUserTypedThere() {

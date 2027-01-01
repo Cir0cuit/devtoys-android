@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="image_base64_title">Image ↔ Base64</string>
+    <string name="image_base64_description">Turn images into Base64 and back</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="image_base64_keywords">image, base64, encode, decode, picture</string>
+
+    <!-- Tab, keep it short: turn an image into Base64 text -->
+    <string name="image_base64_mode_encode">To Base64</string>
+    <!-- Tab, keep it short: turn Base64 text into an image -->
+    <string name="image_base64_mode_decode">To image</string>
+
+    <!-- Image to Base64. The buttons are half the screen wide -->
+    <string name="image_base64_pick_image">Pick image</string>
+    <string name="image_base64_take_photo">Take photo</string>
+    <string name="image_base64_no_camera">No camera app is available</string>
+    <!-- Switch: start the output with "data:image/png;base64," -->
+    <string name="image_base64_add_prefix">Add data URI prefix</string>
+    <!-- Read out by screen readers -->
+    <string name="image_base64_selected_image">Selected image</string>
+    <string name="image_base64_save_txt">Save as .txt</string>
+    <string name="image_base64_copy_all">Copy all</string>
+    <string name="image_base64_copy_all_unavailable">Copy all, not available: too long for the clipboard</string>
+    <string name="image_base64_clipboard_too_long">Too long for Android\'s clipboard. Save it as a text file.</string>
+    <string name="image_base64_shortened">Showing the first %1$d of %2$,d characters.</string>
+    <string name="image_base64_warning_not_image">This file could not be read as an image, so the output encodes its raw bytes.</string>
+    <string name="image_base64_error_too_large">This image is too large to load. Try a smaller one.</string>
+    <string name="image_base64_error_open">Could not load the image: the file could not be opened. Try another file.</string>
+    <!-- %1$s is an error message of Android, mostly in English -->
+    <string name="image_base64_error_load_reason">Could not load the image: %1$s. Try another file.</string>
+    <string name="image_base64_error_load">Could not load the image. Try another file.</string>
+
+    <!-- Base64 to image. The buttons are half the screen wide -->
+    <!-- Button: open a text file -->
+    <string name="image_base64_load_txt">Load .txt</string>
+    <string name="image_base64_save_png">Save PNG</string>
+    <!-- Label of the input field -->
+    <string name="image_base64_decode_input">Base64 or data URI</string>
+    <!-- %1$d is the width and %2$d the height of the image in pixels -->
+    <string name="image_base64_preview">Preview · %1$d × %2$d</string>
+    <!-- Read out by screen readers -->
+    <string name="image_base64_decoded_image">Decoded image</string>
+    <!-- Title of the list of apps to share the image with -->
+    <string name="image_base64_share_chooser">Share image</string>
+    <string name="image_base64_error_share">Could not share the image</string>
+    <string name="image_base64_error_not_image">This Base64 is not an image this device can read. Check that it is complete.</string>
+    <string name="image_base64_error_invalid">Could not decode this Base64. Check that it is complete.</string>
+    <string name="image_base64_error_too_large_device">This image is too large for this device. Try a smaller one.</string>
+    <string name="image_base64_error_clipboard_empty">The clipboard has no text. Copy the Base64 first.</string>
+    <string name="image_base64_error_clipboard">Could not read the clipboard. Try loading a .txt file instead.</string>
+    <!-- %1$s is the reason, for example "File is larger than 32 MB" -->
+    <string name="image_base64_error_text_file_reason">Could not read the text file: %1$s</string>
+    <string name="image_base64_error_text_file">Could not read the text file.</string>
+</resources>

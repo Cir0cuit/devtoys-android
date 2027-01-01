@@ -1,5 +1,6 @@
 package com.cir0cuit.devtoys.tools.developer
 
+import com.cir0cuit.devtoys.core.testing.EnglishStrings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -8,6 +9,7 @@ import org.junit.Test
 import java.math.BigInteger
 
 class NetToolsTest {
+    private val english = EnglishStrings(R.string::class.java, R.plurals::class.java)
     private fun ip(s: String) = parseIp(s)!!
     private fun cidrs(vararg s: String) = s.map { parseCidr(it) }
 
@@ -24,7 +26,7 @@ class NetToolsTest {
     }
 
     @Test fun ipv4Rows() {
-        val rows = subnetRows(parseCidr("192.168.1.77/26")).toMap()
+        val rows = subnetRows(parseCidr("192.168.1.77/26"), english).toMap()
         assertEquals("192.168.1.64/26", rows["Network"])
         assertEquals("0.0.0.63", rows["Wildcard mask"])
         assertEquals("0xFFFFFFC0", rows["Netmask hex"])
@@ -36,7 +38,7 @@ class NetToolsTest {
     }
 
     @Test fun ipv6RowsHaveNoBroadcast() {
-        val rows = subnetRows(parseCidr("2001:db8::/48")).toMap()
+        val rows = subnetRows(parseCidr("2001:db8::/48"), english).toMap()
         assertNull(rows["Broadcast"])
         assertEquals("2001:db8:0:ffff:ffff:ffff:ffff:ffff", rows["Last address"])
         assertEquals("65536", rows["/64 subnets"])
@@ -45,27 +47,27 @@ class NetToolsTest {
     }
 
     @Test fun classification() {
-        assertEquals("Shared address space, CGNAT (RFC 6598)", classifyIp(ip("100.64.1.1")))
-        assertEquals("Link-local", classifyIp(ip("fe80::1")))
-        assertEquals("Unique local (ULA)", classifyIp(ip("fd12::1")))
-        assertEquals("IPv4-mapped", classifyIp(ip("::ffff:1.2.3.4")))
-        assertEquals("Public", classifyIp(ip("8.8.8.8")))
-        assertEquals("Limited broadcast", classifyIp(ip("255.255.255.255")))
-        assertEquals("Documentation", classifyIp(ip("3fff::1")))
-        assertEquals("Discard-only (RFC 6666)", classifyIp(ip("100::1")))
-        assertEquals("Local-use NAT64 (RFC 8215)", classifyIp(ip("64:ff9b:1::1")))
-        assertEquals("NAT64 (RFC 6052)", classifyIp(ip("64:ff9b::1")))
-        assertEquals("6to4 relay anycast, deprecated (RFC 7526)", classifyIp(ip("192.88.99.1")))
-        assertEquals("All addresses", subnetRows(parseCidr("0.0.0.0/0")).toMap()["Address type"])
-        assertEquals("All addresses", subnetRows(parseCidr("::/0")).toMap()["Address type"])
+        assertEquals("Shared address space, CGNAT (RFC 6598)", english.get(classifyIp(ip("100.64.1.1"))))
+        assertEquals("Link-local", english.get(classifyIp(ip("fe80::1"))))
+        assertEquals("Unique local (ULA)", english.get(classifyIp(ip("fd12::1"))))
+        assertEquals("IPv4-mapped", english.get(classifyIp(ip("::ffff:1.2.3.4"))))
+        assertEquals("Public", english.get(classifyIp(ip("8.8.8.8"))))
+        assertEquals("Limited broadcast", english.get(classifyIp(ip("255.255.255.255"))))
+        assertEquals("Documentation", english.get(classifyIp(ip("3fff::1"))))
+        assertEquals("Discard-only (RFC 6666)", english.get(classifyIp(ip("100::1"))))
+        assertEquals("Local-use NAT64 (RFC 8215)", english.get(classifyIp(ip("64:ff9b:1::1"))))
+        assertEquals("NAT64 (RFC 6052)", english.get(classifyIp(ip("64:ff9b::1"))))
+        assertEquals("6to4 relay anycast, deprecated (RFC 7526)", english.get(classifyIp(ip("192.88.99.1"))))
+        assertEquals("All addresses", subnetRows(parseCidr("0.0.0.0/0"), english).toMap()["Address type"])
+        assertEquals("All addresses", subnetRows(parseCidr("::/0"), english).toMap()["Address type"])
     }
 
     // RFC 3021: both addresses of a /31 are hosts.
     @Test fun linksAndSingleHostsHaveNoBroadcast() {
-        val link = subnetRows(parseCidr("10.0.0.0/31")).toMap()
+        val link = subnetRows(parseCidr("10.0.0.0/31"), english).toMap()
         assertEquals("None (point-to-point link)", link["Broadcast"])
         assertEquals("10.0.0.1", link["Last host"])
-        assertEquals("None (single host)", subnetRows(parseCidr("10.0.0.1/32")).toMap()["Broadcast"])
+        assertEquals("None (single host)", subnetRows(parseCidr("10.0.0.1/32"), english).toMap()["Broadcast"])
         assertEquals("10.0.0.0,31,10.0.0.0,10.0.0.1,,2,", subnetsCsv(listOf(Subnet(parseCidr("10.0.0.0/31")))).lines()[1])
         assertEquals("10.0.0.0,30,10.0.0.1,10.0.0.2,10.0.0.3,2,", subnetsCsv(listOf(Subnet(parseCidr("10.0.0.0/30")))).lines()[1])
     }
@@ -86,18 +88,18 @@ class NetToolsTest {
 
     @Test fun cidrListReportsLine() {
         val e = runCatching { parseCidrList("10.0.0.0/8\n# note\nnope") }.exceptionOrNull()
-        assertTrue(e!!.message!!.startsWith("Line 3:"))
+        assertTrue(english.of(e)!!.startsWith("Line 3:"))
     }
 
     @Test fun membershipNamesTheMatch() {
-        val out = membership("10.1.2.3\n11.0.0.1\nx", cidrs("192.168.0.0/16", "10.0.0.0/8"))
+        val out = membership("10.1.2.3\n11.0.0.1\nx", cidrs("192.168.0.0/16", "10.0.0.0/8"), english)
         assertEquals("10.1.2.3: in 10.0.0.0/8\n11.0.0.1: not in any range\nx: not an IP address", out)
     }
 
     @Test fun membershipNamesTheFirstOfSeveralMatches() {
-        assertEquals("10.1.2.3: in 10.0.0.0/8", membership("10.1.2.3", cidrs("::/0", "10.0.0.0/8", "10.1.0.0/16")))
-        assertEquals("10.1.2.3: in 10.1.0.0/16", membership("10.1.2.3", cidrs("10.1.0.0/16", "10.0.0.0/8", "10.1.0.0/16")))
-        assertEquals("fe80::1: in ::/0", membership("fe80::1", cidrs("10.0.0.0/8", "::/0")))
+        assertEquals("10.1.2.3: in 10.0.0.0/8", membership("10.1.2.3", cidrs("::/0", "10.0.0.0/8", "10.1.0.0/16"), english))
+        assertEquals("10.1.2.3: in 10.1.0.0/16", membership("10.1.2.3", cidrs("10.1.0.0/16", "10.0.0.0/8", "10.1.0.0/16"), english))
+        assertEquals("fe80::1: in ::/0", membership("fe80::1", cidrs("10.0.0.0/8", "::/0"), english))
     }
 
     @Test fun splitByPrefixCaps() {
@@ -126,14 +128,14 @@ class NetToolsTest {
     }
 
     @Test fun ipv4ConverterRows() {
-        val rows = ipRows(ip("192.168.1.1")).toMap()
+        val rows = ipRows(ip("192.168.1.1"), english).toMap()
         assertEquals("030052000401", rows["Octal"])
         assertEquals("2002:c0a8:101::/48", rows["6to4 prefix"])
         assertEquals("1.1.168.192.in-addr.arpa", rows["Reverse DNS (PTR)"])
     }
 
     @Test fun ipv6ConverterRows() {
-        val rows = ipRows(ip("2002:c0a8:101::1")).toMap()
+        val rows = ipRows(ip("2002:c0a8:101::1"), english).toMap()
         assertEquals("192.168.1.1", rows["Embedded IPv4"])
         assertEquals("2002:c0a8:0101:0000:0000:0000:0000:0001", rows["Expanded"])
         assertEquals("1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.1.0.1.0.8.a.0.c.2.0.0.2.ip6.arpa", rows["Reverse DNS (PTR)"])
@@ -191,12 +193,12 @@ class NetToolsTest {
 
     @Test fun vendorOfGroupAndLocalAddresses() {
         val vendors = mapOf("001A2B" to "Ayecom")
-        assertEquals("None: broadcast address", vendorName("FFFFFFFFFFFF", vendors))
-        assertEquals("None: multicast address", vendorName("333300000001", vendors))
-        assertEquals("None: locally administered", vendorName("DAA119001122", vendors))
-        assertEquals("Ayecom", vendorName("001A2B3C4D5E", vendors))
-        assertEquals("Not in the imported list", vendorName("901A2B3C4D5E", vendors))
-        assertEquals("Looking up...", vendorName("001A2B3C4D5E", null))
+        assertEquals("None: broadcast address", vendorName("FFFFFFFFFFFF", vendors, english))
+        assertEquals("None: multicast address", vendorName("333300000001", vendors, english))
+        assertEquals("None: locally administered", vendorName("DAA119001122", vendors, english))
+        assertEquals("Ayecom", vendorName("001A2B3C4D5E", vendors, english))
+        assertEquals("Not in the imported list", vendorName("901A2B3C4D5E", vendors, english))
+        assertEquals("Looking up...", vendorName("001A2B3C4D5E", null, english))
     }
 
     @Test fun singleMacFormats() {
@@ -216,8 +218,8 @@ class NetToolsTest {
     @Test fun macFlags() {
         assertTrue(isLocalMac("DAA119001122"))
         assertFalse(isLocalMac("001A2B3C4D5E"))
-        assertEquals("multicast", macKind("01005E000001"))
-        assertEquals("broadcast", macKind("FFFFFFFFFFFF"))
+        assertEquals("multicast", macKind("01005E000001").id)
+        assertEquals("broadcast", macKind("FFFFFFFFFFFF").id)
     }
 
     // ---- chmod ----

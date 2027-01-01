@@ -20,6 +20,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -28,16 +29,21 @@ import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.ui.MonoTextField
 import com.cir0cuit.devtoys.core.ui.SegmentedRow
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.UiException
+import com.cir0cuit.devtoys.core.ui.asString
 import com.cir0cuit.devtoys.core.ui.rememberSecret
 import com.cir0cuit.devtoys.core.ui.rememberText
+import com.cir0cuit.devtoys.core.ui.requireUi
+import com.cir0cuit.devtoys.core.ui.uiText
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
 import com.cir0cuit.devtoys.tools.base.ToolDescriptor
 import java.util.Base64
+import com.cir0cuit.devtoys.core.ui.R as UiR
 
 /** RFC 7617 token: base64(UTF-8 "user:password"). */
 internal fun basicAuthToken(user: String, password: String): String {
-    require(':' !in user) { "The username cannot contain a colon (:). Remove it; only the password may contain one." }
+    requireUi(':' !in user) { uiText(R.string.basic_auth_error_user_colon) }
     return Base64.getEncoder().encodeToString("$user:$password".toByteArray(Charsets.UTF_8))
 }
 
@@ -50,22 +56,22 @@ internal fun parseBasicAuth(input: String): Pair<String, String> {
     val bytes = try {
         Base64.getDecoder().decode(token)
     } catch (e: IllegalArgumentException) {
-        throw IllegalArgumentException("This is not valid Base64. Paste the header or the value after \"Basic\".")
+        throw UiException(R.string.basic_auth_error_not_base64)
     }
     val text = String(bytes, Charsets.UTF_8)
     val colon = text.indexOf(':')
-    require(colon >= 0) { "The decoded text has no colon, so it is not user:password. Check that you pasted a Basic auth value." }
+    requireUi(colon >= 0) { uiText(R.string.basic_auth_error_no_colon) }
     return text.substring(0, colon) to text.substring(colon + 1)
 }
 
 class BasicAuthTool : Tool {
     override val descriptor = ToolDescriptor(
         "basic-auth",
-        "Basic Auth Header",
-        "Build and decode HTTP Basic auth headers",
+        R.string.basic_auth_title,
+        R.string.basic_auth_description,
         Icons.Default.Badge,
         ToolCategory.ENCODERS_DECODERS,
-        listOf("basic", "auth", "authorization", "header", "http", "base64", "credentials", "curl")
+        R.string.basic_auth_keywords
     )
 
     @Composable
@@ -79,17 +85,17 @@ class BasicAuthTool : Tool {
 
         val decoded = remember(header) { if (header.isBlank()) null else runCatching { parseBasicAuth(header) } }
 
-        ToolScaffold(descriptor.title, modifier = modifier) {
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier) {
             // Above the fields so it does not move when the field count changes.
-            SegmentedRow(listOf(false, true), decodeMode, { decodeMode = it }) { if (it) "Decode" else "Encode" }
+            SegmentedRow(listOf(false, true), decodeMode, { decodeMode = it }) { stringResource(if (it) UiR.string.common_decode else UiR.string.common_encode) }
             Spacer(Modifier.height(16.dp))
             if (decodeMode) {
-                MonoTextField(header, { header = it }, "Authorization header or token", minLines = 3, isError = decoded?.isFailure == true)
+                MonoTextField(header, { header = it }, stringResource(R.string.basic_auth_input), minLines = 3, isError = decoded?.isFailure == true)
             } else {
                 OutlinedTextField(
                     value = user,
                     onValueChange = { user = it },
-                    label = { Text("Username") },
+                    label = { Text(stringResource(R.string.basic_auth_username)) },
                     singleLine = true,
                     isError = ':' in user,
                     textStyle = CodeTextStyle,
@@ -101,7 +107,7 @@ class BasicAuthTool : Tool {
                 OutlinedTextField(
                     value = password,
                     onValueChange = { password = it },
-                    label = { Text("Password") },
+                    label = { Text(stringResource(R.string.basic_auth_password)) },
                     singleLine = true,
                     textStyle = CodeTextStyle,
                     shape = MaterialTheme.shapes.medium,
@@ -111,7 +117,7 @@ class BasicAuthTool : Tool {
                         IconButton(onClick = { showPassword = !showPassword }) {
                             Icon(
                                 if (showPassword) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                                contentDescription = if (showPassword) "Hide password" else "Show password"
+                                contentDescription = stringResource(if (showPassword) R.string.basic_auth_password_hide else R.string.basic_auth_password_show)
                             )
                         }
                     },
@@ -120,21 +126,21 @@ class BasicAuthTool : Tool {
             }
             Spacer(Modifier.height(16.dp))
             if (decodeMode) {
-                decoded?.onSuccess { (u, p) -> LabeledValueSlab(listOf("Username" to u, "Password" to p), sensitive = true) }
-                    ?.onFailure { ErrorText(it.message.orEmpty()) }
+                decoded?.onSuccess { (u, p) -> LabeledValueSlab(listOf(stringResource(R.string.basic_auth_username) to u, stringResource(R.string.basic_auth_password) to p), sensitive = true) }
+                    ?.onFailure { ErrorText(it.uiText()?.asString().orEmpty()) }
             } else if (user.isNotEmpty() || password.isNotEmpty()) {
                 runCatching { basicAuthToken(user, password) }
                     .onSuccess { token ->
                         LabeledValueSlab(
                             listOf(
-                                "Header" to "Authorization: Basic $token",
-                                "Value" to "Basic $token",
+                                stringResource(R.string.basic_auth_header) to "Authorization: Basic $token",
+                                stringResource(R.string.basic_auth_value) to "Basic $token",
                                 "curl" to "curl -H \"Authorization: Basic $token\""
                             ),
                             sensitive = true
                         )
                     }
-                    .onFailure { ErrorText(it.message.orEmpty()) }
+                    .onFailure { ErrorText(it.uiText()?.asString().orEmpty()) }
             }
         }
     }

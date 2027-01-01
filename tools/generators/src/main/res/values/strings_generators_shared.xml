@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Used by several generator tools. -->
+    <!-- Button and tab: make new values -->
+    <string name="generators_generate">Generate</string>
+    <!-- Heading above the choice of how many values to generate -->
+    <string name="generators_how_many">How many</string>
+    <!-- %1$d is a count, %2$s is what was generated, for example "5 × Password" -->
+    <string name="generators_batch">%1$d × %2$s</string>
+    <!-- Option: leave out characters that look like others, such as 0 and O -->
+    <string name="generators_no_lookalikes">No look-alikes</string>
+</resources>

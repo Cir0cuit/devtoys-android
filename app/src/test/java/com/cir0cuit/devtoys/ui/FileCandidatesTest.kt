@@ -13,7 +13,7 @@ import org.junit.Test
 
 class FileCandidatesTest {
     private fun tool(id: String, accepts: Set<ShareKind>, vararg fileTypes: String) = object : Tool {
-        override val descriptor = ToolDescriptor(id, id, "", Icons.Default.Build, ToolCategory.TEXT, emptyList(), accepts, fileTypes.toSet())
+        override val descriptor = ToolDescriptor(id, 0, 0, Icons.Default.Build, ToolCategory.TEXT, 0, accepts, fileTypes.toSet())
         @Composable
         override fun Content(modifier: Modifier) = Unit
     }

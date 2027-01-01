@@ -1,5 +1,6 @@
 package com.cir0cuit.devtoys.tools.developer
 
+import com.cir0cuit.devtoys.core.testing.EnglishStrings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -11,6 +12,7 @@ import java.time.ZoneId
 import java.time.ZoneOffset
 
 class DateMathTest {
+    private val english = EnglishStrings(R.string::class.java, R.plurals::class.java)
     private val utc: ZoneId = ZoneOffset.UTC
     private val y2k = Instant.parse("2000-01-01T00:00:00Z")
 
@@ -75,27 +77,27 @@ class DateMathTest {
     @Test fun differences() {
         val a = Instant.parse("2026-03-04T05:06:07Z")
         val b = Instant.parse("2025-01-01T00:00:00Z")
-        val rows = dateDiffRows(a, b, utc).toMap()
+        val rows = dateDiffRows(a, b, utc, english).toMap()
         assertEquals("1 y 2 mo 3 d 5 h 6 min 7 s", rows["Calendar difference"])
-        assertEquals("-1 y 2 mo 3 d 5 h 6 min 7 s", dateDiffRows(b, a, utc).toMap()["Calendar difference"])
-        assertEquals("0 s", calendarDiff(a.atZone(utc), a.atZone(utc)))
-        assertEquals("-90", dateDiffRows(Instant.EPOCH, Instant.ofEpochSecond(90), utc).toMap()["Total seconds"])
-        assertEquals("1.5", dateDiffRows(Instant.ofEpochSecond(5400), Instant.EPOCH, utc).toMap()["Total hours"])
+        assertEquals("-1 y 2 mo 3 d 5 h 6 min 7 s", dateDiffRows(b, a, utc, english).toMap()["Calendar difference"])
+        assertEquals("0 s", calendarDiff(a.atZone(utc), a.atZone(utc), english))
+        assertEquals("-90", dateDiffRows(Instant.EPOCH, Instant.ofEpochSecond(90), utc, english).toMap()["Total seconds"])
+        assertEquals("1.5", dateDiffRows(Instant.ofEpochSecond(5400), Instant.EPOCH, utc, english).toMap()["Total hours"])
     }
 
     @Test fun calendarDifferenceAcrossSkippedHour() {
         // 02:30 does not exist on 2026-03-29 in Amsterdam, so a whole day would overshoot 03:15.
         val ams = ZoneId.of("Europe/Amsterdam")
-        val rows = dateDiffRows(Instant.parse("2026-03-29T01:15:00Z"), Instant.parse("2026-03-28T01:30:00Z"), ams).toMap()
+        val rows = dateDiffRows(Instant.parse("2026-03-29T01:15:00Z"), Instant.parse("2026-03-28T01:30:00Z"), ams, english).toMap()
         assertEquals("23 h 45 min", rows["Calendar difference"])
         assertEquals("PT23H45M", rows["Duration (ISO 8601)"])
     }
 
     @Test fun zeroHasNoSign() {
-        val rows = dateDiffRows(Instant.EPOCH, Instant.ofEpochSecond(5400), utc).toMap()
+        val rows = dateDiffRows(Instant.EPOCH, Instant.ofEpochSecond(5400), utc, english).toMap()
         assertEquals("0", rows["Business days (Mon-Fri)"])
         assertEquals("-1 h 30 min", rows["Calendar difference"])
-        assertEquals("0 s", dateDiffRows(Instant.EPOCH, Instant.ofEpochMilli(500), utc).toMap()["Calendar difference"])
+        assertEquals("0 s", dateDiffRows(Instant.EPOCH, Instant.ofEpochMilli(500), utc, english).toMap()["Calendar difference"])
     }
 
     @Test fun excelSerialsReturnTheSameSecond() {

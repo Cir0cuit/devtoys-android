@@ -1,10 +1,13 @@
 package com.cir0cuit.devtoys.tools.encoders
 
+import com.cir0cuit.devtoys.core.testing.EnglishStrings
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class BaseNCodecTest {
+
+    private val english = EnglishStrings(R.string::class.java)
 
     private fun enc(codec: BaseN, s: String) = codec.encode(s.toByteArray())
     private fun dec(codec: BaseN, s: String) = codec.decode(s).toString(Charsets.UTF_8)
@@ -104,7 +107,7 @@ class BaseNCodecTest {
                 codec.encode(ByteArray(16 * 1024 + 1))
                 throw AssertionError("expected $codec to reject more than 16 KB")
             } catch (e: IllegalArgumentException) {
-                assertEquals(true, e.message!!.contains("16 KB"))
+                assertEquals(true, english.of(e)!!.contains("16 KB"))
             }
         }
     }

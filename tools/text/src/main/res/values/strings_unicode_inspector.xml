@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unicode_inspector_title">Unicode Inspector</string>
+    <string name="unicode_inspector_description">Inspect code points and find hidden characters</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="unicode_inspector_keywords">unicode, ascii, table, code point, invisible, zero width, bidi, homoglyph, normalize, nfc, utf-8, character</string>
+
+    <!-- Tabs, keep them short. The first two are verbs. -->
+    <string name="unicode_inspector_tab_inspect">Inspect</string>
+    <!-- Converts the text to the Unicode normalization forms NFC, NFD, NFKC and NFKD -->
+    <string name="unicode_inspector_tab_normalize">Normalize</string>
+    <string name="unicode_inspector_tab_ascii">ASCII table</string>
+
+    <plurals name="unicode_inspector_code_points">
+        <item quantity="one">%1$d code point</item>
+        <item quantity="other">%1$d code points</item>
+    </plurals>
+    <!-- "Direction-changing" characters switch between left-to-right and right-to-left text -->
+    <plurals name="unicode_inspector_suspicious">
+        <item quantity="one">%1$d invisible or direction-changing character, highlighted below.</item>
+        <item quantity="other">%1$d invisible or direction-changing characters, highlighted below.</item>
+    </plurals>
+    <!-- Button: removes the invisible characters from the text -->
+    <string name="unicode_inspector_remove">Remove</string>
+    <!-- Scripts are writing systems. %1$s is a list of their English Unicode names, for example "Latin, Cyrillic" -->
+    <string name="unicode_inspector_scripts">Scripts: %1$s</string>
+    <string name="unicode_inspector_mixed_scripts">Mixed scripts in one word: %1$s. Look-alike letters may differ.</string>
+
+    <!-- Shown for a code point without a name, a category or a Unicode block -->
+    <string name="unicode_inspector_unassigned">Unassigned</string>
+    <string name="unicode_inspector_unknown_category">Unknown category</string>
+    <string name="unicode_inspector_no_block">No block</string>
+
+    <!-- %1$s is the normalization form, for example "NFC"; %2$d is the number of code points of the result -->
+    <plurals name="unicode_inspector_form_same">
+        <item quantity="one">%1$s, %2$d code point, same as input</item>
+        <item quantity="other">%1$s, %2$d code points, same as input</item>
+    </plurals>
+    <plurals name="unicode_inspector_form_differs">
+        <item quantity="one">%1$s, %2$d code point, differs from input</item>
+        <item quantity="other">%1$s, %2$d code points, differs from input</item>
+    </plurals>
+
+    <!-- Column names of the ASCII table: decimal, hexadecimal, octal, binary number and the character.
+         The columns are narrow: at most 4 characters for the first three, at most 8 for the binary number. -->
+    <string name="unicode_inspector_ascii_dec">Dec</string>
+    <string name="unicode_inspector_ascii_hex">Hex</string>
+    <string name="unicode_inspector_ascii_oct">Oct</string>
+    <string name="unicode_inspector_ascii_binary">Binary</string>
+    <string name="unicode_inspector_ascii_char">Char</string>
+</resources>

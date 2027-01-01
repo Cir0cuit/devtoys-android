@@ -20,20 +20,22 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.designsystem.LocalSlabColor
 import com.cir0cuit.devtoys.core.ui.*
+import com.cir0cuit.devtoys.core.ui.R as UiR
 import com.cir0cuit.devtoys.tools.base.*
 
 class ColorPickerTool : Tool {
     override val descriptor = ToolDescriptor(
         id = "color-picker",
-        title = "Color Converter",
-        description = "Convert colors between HEX, RGB, HSL and HSV",
+        title = R.string.color_picker_title,
+        description = R.string.color_picker_description,
         icon = Icons.Default.Colorize,
         category = ToolCategory.GRAPHICS,
-        keywords = listOf("color", "hex", "rgb", "hsl", "hsv", "oklch", "lab", "cmyk", "eyedropper")
+        keywords = R.string.color_picker_keywords
     )
 
     @OptIn(ExperimentalLayoutApi::class)
@@ -50,24 +52,25 @@ class ColorPickerTool : Tool {
             alpha = alphaOf(c).toFloat(); red = redOf(c).toFloat(); green = greenOf(c).toFloat(); blue = blueOf(c).toFloat()
         }
 
-        val formats = remember(current) { colorFormats(current) }
+        val strings = rememberStrings()
+        val formats = remember(current, strings) { colorFormats(current, strings) }
         val image = rememberPickedImage()
         val swatches = rememberImageSwatches(image.bitmap)
         val copy = rememberCopy()
 
-        ToolScaffold(descriptor.title, modifier = modifier) {
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier) {
             ColorHeader(Color(current), colorText, { colorText = it }, ::setColor)
             FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 TextButton(onClick = image.pick, contentPadding = ButtonDefaults.TextButtonWithIconContentPadding) {
                     Icon(Icons.Default.Image, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                     Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                    Text("From image", maxLines = 1)
+                    Text(stringResource(R.string.color_picker_from_image), maxLines = 1)
                 }
                 if (image.bitmap != null) {
                     TextButton(onClick = image.clear, contentPadding = ButtonDefaults.TextButtonWithIconContentPadding) {
                         Icon(Icons.Default.Close, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                         Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                        Text("Remove image", maxLines = 1)
+                        Text(stringResource(R.string.color_image_remove), maxLines = 1)
                     }
                 }
             }
@@ -75,7 +78,7 @@ class ColorPickerTool : Tool {
                 ImageEyedropper(bitmap, onPick = { setColor(it); syncText() })
                 if (swatches.isNotEmpty()) {
                     Spacer(Modifier.height(8.dp))
-                    Text("Dominant colors", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(stringResource(R.string.color_picker_dominant_colors), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Spacer(Modifier.height(4.dp))
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         swatches.forEach { (label, c) ->
@@ -85,17 +88,17 @@ class ColorPickerTool : Tool {
                                     .height(36.dp)
                                     .background(Color(c), MaterialTheme.shapes.small)
                                     .border(1.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.small)
-                                    .clickable(onClickLabel = "Use $label ${formatHex(c)}") { setColor(c); syncText() }
+                                    .clickable(onClickLabel = stringResource(R.string.color_picker_use_swatch, stringResource(label), formatHex(c))) { setColor(c); syncText() }
                             )
                         }
                     }
                 }
             }
             Spacer(modifier = Modifier.height(8.dp))
-            ColorChannelSlider("Red", red) { red = it; syncText() }
-            ColorChannelSlider("Green", green) { green = it; syncText() }
-            ColorChannelSlider("Blue", blue) { blue = it; syncText() }
-            ColorChannelSlider("Alpha", alpha) { alpha = it; syncText() }
+            ColorChannelSlider(stringResource(R.string.color_red), red) { red = it; syncText() }
+            ColorChannelSlider(stringResource(R.string.color_green), green) { green = it; syncText() }
+            ColorChannelSlider(stringResource(R.string.color_blue), blue) { blue = it; syncText() }
+            ColorChannelSlider(stringResource(R.string.color_alpha), alpha) { alpha = it; syncText() }
             Spacer(modifier = Modifier.height(16.dp))
 
             Surface(color = LocalSlabColor.current, shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth()) {
@@ -105,7 +108,7 @@ class ColorPickerTool : Tool {
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clickable(onClickLabel = "Copy $label") { copy(value.removePrefix("≈ ")) }
+                                .clickable(onClickLabel = stringResource(UiR.string.common_copy_named, label)) { copy(value.removePrefix("≈ ")) }
                                 .heightIn(min = 44.dp)
                                 .padding(horizontal = 16.dp, vertical = 6.dp)
                         ) {

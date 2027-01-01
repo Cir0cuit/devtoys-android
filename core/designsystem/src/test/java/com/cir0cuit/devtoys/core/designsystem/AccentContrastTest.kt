@@ -40,8 +40,8 @@ class AccentContrastTest {
 
     private fun forEveryTheme(check: (name: String, accent: Color, scheme: ColorScheme, highContrast: Boolean) -> Unit) {
         for (dark in listOf(false, true)) for (amoled in listOf(false, true)) for (highContrast in listOf(false, true)) {
-            AccentPresets.forEachIndexed { i, (name, accent) ->
-                val label = "$name dark=$dark amoled=$amoled highContrast=$highContrast"
+            AccentPresets.forEachIndexed { i, (_, accent) ->
+                val label = "accent $i dark=$dark amoled=$amoled highContrast=$highContrast"
                 check(label, accent, adjustScheme(presetScheme(i, dark), dark, amoled, highContrast), highContrast)
             }
         }

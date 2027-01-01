@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MIME Types -->
+<resources>
+    <string name="mime_title">MIME Types</string>
+    <string name="mime_description">Look up MIME types and file extensions</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="mime_keywords">mime, content type, media type, extension, file type, magic bytes</string>
+
+    <string name="mime_search_hint">Extension, file name or MIME type</string>
+    <!-- Button: picks a file and shows its type -->
+    <string name="mime_inspect">Inspect a file</string>
+    <!-- Label above what the MIME type table of Android says -->
+    <string name="mime_android_system">Android system</string>
+    <!-- %1$s is the search text. Keep "image/". -->
+    <string name="mime_no_match">No common type matches \"%1$s\". Try an extension like png or a type like image/.</string>
+    <string name="mime_no_extension">No file extension</string>
+    <!-- Action for screen readers: tapping the row copies the MIME type -->
+    <string name="mime_copy">Copy MIME type</string>
+
+    <!-- Result of inspecting a file: labels above a value, and what stands there when there is no value -->
+    <string name="mime_file">File</string>
+    <!-- Stands for the name of a file whose name is unknown -->
+    <string name="mime_file_unnamed">file</string>
+    <!-- The MIME type that the app providing the file reports -->
+    <string name="mime_reported">Reported type</string>
+    <string name="mime_not_reported">Not reported</string>
+    <!-- The file format found by looking at the first bytes -->
+    <string name="mime_detected">Detected</string>
+    <string name="mime_empty_file">Empty file</string>
+    <!-- The first bytes match no known file format -->
+    <string name="mime_unknown_signature">Unknown signature</string>
+    <string name="mime_first_bytes">First bytes</string>
+    <string name="mime_error">Error</string>
+    <string name="mime_error_read">Could not read the file. Pick it again, or copy it to local storage first.</string>
+
+    <!-- File formats. Keep the format names and the MIME types in brackets, such as (image/png). -->
+    <string name="mime_format_png">PNG image (image/png)</string>
+    <string name="mime_format_jpeg">JPEG image (image/jpeg)</string>
+    <string name="mime_format_gif">GIF image (image/gif)</string>
+    <string name="mime_format_webp">WebP image (image/webp)</string>
+    <string name="mime_format_wav">WAV audio (audio/wav)</string>
+    <string name="mime_format_avi">AVI video (video/x-msvideo)</string>
+    <string name="mime_format_avif">AVIF image (image/avif)</string>
+    <string name="mime_format_avif_animated">Animated AVIF image (image/avif)</string>
+    <string name="mime_format_heic">HEIC image (image/heic)</string>
+    <string name="mime_format_heic_sequence">HEIC image sequence (image/heic-sequence)</string>
+    <string name="mime_format_heif">HEIF image (image/heif)</string>
+    <string name="mime_format_heif_sequence">HEIF image sequence (image/heif-sequence)</string>
+    <string name="mime_format_quicktime">QuickTime video (video/quicktime)</string>
+    <string name="mime_format_m4a">M4A audio (audio/mp4)</string>
+    <string name="mime_format_mp4">MP4 / ISO media (video/mp4)</string>
+    <string name="mime_format_jxl">JPEG XL image (image/jxl)</string>
+    <string name="mime_format_pdf">PDF document (application/pdf)</string>
+    <string name="mime_format_sqlite">SQLite database (application/vnd.sqlite3)</string>
+    <string name="mime_format_zip">ZIP archive: also docx, xlsx, jar, apk, epub (application/zip)</string>
+    <string name="mime_format_zip_empty">Empty ZIP archive (application/zip)</string>
+    <string name="mime_format_office_legacy">Legacy Office document (doc, xls, ppt, msg) or MSI installer</string>
+    <string name="mime_format_7z">7-Zip archive (application/x-7z-compressed)</string>
+    <string name="mime_format_rar">RAR archive (application/vnd.rar)</string>
+    <string name="mime_format_cab">Cabinet archive (application/vnd.ms-cab-compressed)</string>
+    <!-- "ar" is the name of the archive format -->
+    <string name="mime_format_ar">ar archive or .deb package</string>
+    <string name="mime_format_rpm">RPM package (application/x-rpm)</string>
+    <!-- ELF is the format of programs on Linux -->
+    <string name="mime_format_elf">ELF executable or shared library</string>
+    <string name="mime_format_macho">Mach-O 64-bit binary</string>
+    <string name="mime_format_java_class">Java class or Mach-O universal binary</string>
+    <string name="mime_format_dex">Android DEX bytecode</string>
+    <string name="mime_format_wasm">WebAssembly module (application/wasm)</string>
+    <!-- Container: a file format that holds audio or video streams -->
+    <string name="mime_format_ogg">Ogg container (audio/ogg)</string>
+    <string name="mime_format_flac">FLAC audio (audio/flac)</string>
+    <string name="mime_format_mp3_id3">MP3 audio with ID3 tag (audio/mpeg)</string>
+    <string name="mime_format_mp3">MP3 audio (audio/mpeg)</string>
+    <string name="mime_format_midi">MIDI audio (audio/midi)</string>
+    <string name="mime_format_photoshop">Photoshop image (image/vnd.adobe.photoshop)</string>
+    <string name="mime_format_tiff_little_endian">TIFF image, little-endian (image/tiff)</string>
+    <string name="mime_format_tiff_big_endian">TIFF image, big-endian (image/tiff)</string>
+    <string name="mime_format_ico">ICO icon (image/vnd.microsoft.icon)</string>
+    <string name="mime_format_woff">WOFF font (font/woff)</string>
+    <string name="mime_format_woff2">WOFF2 font (font/woff2)</string>
+    <string name="mime_format_otf">OpenType font (font/otf)</string>
+    <string name="mime_format_ttf">TrueType font (font/ttf)</string>
+    <!-- A recording of network traffic -->
+    <string name="mime_format_pcap">pcap capture</string>
+    <string name="mime_format_pcapng">pcapng capture</string>
+    <string name="mime_format_pem">PEM text (certificate or key)</string>
+    <string name="mime_format_xml">XML document (application/xml)</string>
+    <string name="mime_format_utf8">UTF-8 text with byte order mark</string>
+    <string name="mime_format_utf16_little_endian">UTF-16 text, little-endian</string>
+    <string name="mime_format_utf16_big_endian">UTF-16 text, big-endian</string>
+    <!-- Shebang: the first line "#!" that names the interpreter -->
+    <string name="mime_format_script">Script with a shebang line</string>
+    <string name="mime_format_exe">Windows executable (application/vnd.microsoft.portable-executable)</string>
+    <string name="mime_format_bmp">BMP image (image/bmp)</string>
+</resources>

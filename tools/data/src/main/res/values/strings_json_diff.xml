@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- JSON Diff: compares two JSON documents, the original and the changed one. -->
+<resources>
+    <string name="json_diff_title">JSON Diff</string>
+    <string name="json_diff_description">Compare two JSON documents by structure</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="json_diff_keywords">json, diff, compare</string>
+
+    <!-- Labels of the two input fields -->
+    <string name="json_diff_original">Original JSON</string>
+    <string name="json_diff_changed">Changed JSON</string>
+    <string name="json_diff_ignore_order">Ignore array order</string>
+
+    <!-- Result -->
+    <string name="json_diff_no_differences">No differences</string>
+    <string name="json_diff_equal">The documents are equal.</string>
+    <!-- How many values were added, removed or changed. Joined by json_diff_summary_two or json_diff_summary_three. -->
+    <plurals name="json_diff_added">
+        <item quantity="one">%1$d added</item>
+        <item quantity="other">%1$d added</item>
+    </plurals>
+    <plurals name="json_diff_removed">
+        <item quantity="one">%1$d removed</item>
+        <item quantity="other">%1$d removed</item>
+    </plurals>
+    <plurals name="json_diff_modified">
+        <item quantity="one">%1$d changed</item>
+        <item quantity="other">%1$d changed</item>
+    </plurals>
+    <!-- Lists of the counts above, for example "2 added, 1 removed" -->
+    <string name="json_diff_summary_two">%1$s, %2$s</string>
+    <string name="json_diff_summary_three">%1$s, %2$s, %3$s</string>
+
+    <!-- %1$s is a full sentence about this document -->
+    <string name="json_diff_about_original">Original JSON: %1$s</string>
+    <string name="json_diff_about_changed">Changed JSON: %1$s</string>
+    <!-- Where the original or the changed document has an error. %3$s is the reason, for example "malformed JSON", or an English message of the parser. -->
+    <string name="json_diff_error_original">Original JSON, line %1$d, column %2$d: %3$s.</string>
+    <string name="json_diff_error_changed">Changed JSON, line %1$d, column %2$d: %3$s.</string>
+</resources>

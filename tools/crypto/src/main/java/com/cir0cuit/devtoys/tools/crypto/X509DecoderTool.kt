@@ -43,12 +43,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.ui.MonoTextField
+import com.cir0cuit.devtoys.core.ui.R as UiR
+import com.cir0cuit.devtoys.core.ui.Strings
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
 import com.cir0cuit.devtoys.core.ui.decodeText
 import com.cir0cuit.devtoys.core.ui.rememberFileSaver
+import com.cir0cuit.devtoys.core.ui.rememberStrings
 import com.cir0cuit.devtoys.core.ui.rememberText
 import com.cir0cuit.devtoys.core.ui.shareText
 import com.cir0cuit.devtoys.tools.base.Tool
@@ -130,49 +135,49 @@ private fun X509Certificate.keyIdentifier(oid: String): ByteArray? {
     }
 }
 
-private fun X509Certificate.publicKeyDescription(): String = when (val key = publicKey) {
-    is RSAPublicKey -> "RSA ${key.modulus.bitLength()} bits"
-    is ECPublicKey -> "EC ${key.params.curve.field.fieldSize} bits"
+private fun X509Certificate.publicKeyDescription(strings: Strings): String = when (val key = publicKey) {
+    is RSAPublicKey -> key.modulus.bitLength().let { strings.plural(R.plurals.x509_key_bits, it, "RSA", it) }
+    is ECPublicKey -> key.params.curve.field.fieldSize.let { strings.plural(R.plurals.x509_key_bits, it, "EC", it) }
     else -> key.algorithm
 }
 
 /** Labeled fields of a certificate; extensions that are absent are left out. */
-internal fun X509Certificate.fields(now: Date = Date()): List<Pair<String, String>> {
+internal fun X509Certificate.fields(strings: Strings, now: Date = Date()): List<Pair<String, String>> {
     val status = when {
-        now.after(notAfter) -> "Expired"
-        now.before(notBefore) -> "Not yet valid"
-        else -> "Valid, expires in ${TimeUnit.MILLISECONDS.toDays(notAfter.time - now.time)} days"
+        now.after(notAfter) -> strings.get(R.string.x509_status_expired)
+        now.before(notBefore) -> strings.get(R.string.x509_status_not_yet)
+        else -> strings.plural(R.plurals.x509_status_valid, TimeUnit.MILLISECONDS.toDays(notAfter.time - now.time).toInt())
     }
     val san = subjectAlternativeNames?.joinToString(", ") { entry ->
-        "${SAN_PREFIXES[entry[0] as Int] ?: "other"}:${entry[1] as? String ?: "(binary)"}"
+        "${SAN_PREFIXES[entry[0] as Int] ?: "other"}:${entry[1] as? String ?: strings.get(R.string.x509_san_binary)}"
     }
     val keyUsageText = keyUsage?.let { bits -> KEY_USAGES.filterIndexed { i, _ -> bits.getOrElse(i) { false } }.joinToString(", ") }
     val extendedKeyUsageText = extendedKeyUsage?.joinToString(", ") { EXTENDED_KEY_USAGES[it] ?: it }
     val basicConstraintsText = if (getExtensionValue("2.5.29.19") == null) null else when (val path = basicConstraints) {
-        -1 -> "Not a CA"
-        Int.MAX_VALUE -> "CA, no path length limit"
-        else -> "CA, path length $path"
+        -1 -> strings.get(R.string.x509_not_ca)
+        Int.MAX_VALUE -> strings.get(R.string.x509_ca_unlimited)
+        else -> strings.get(R.string.x509_ca_path_length, path)
     }
     return listOf(
-        "Subject" to subjectX500Principal.toString(),
-        "Subject alternative names" to san,
-        "Issuer" to issuerX500Principal.toString(),
-        "Status" to status,
-        "Valid from" to notBefore.toInstant().toString(),
-        "Valid to" to notAfter.toInstant().toString(),
-        "Public key" to publicKeyDescription(),
-        "Key usage" to keyUsageText,
-        "Extended key usage" to extendedKeyUsageText,
-        "Basic constraints" to basicConstraintsText,
-        "Serial number" to serialHex(serialNumber),
-        "Signature algorithm" to sigAlgName,
-        "Version" to version.toString(),
-        "SHA-256 fingerprint" to colonHex(sha("SHA-256", encoded)),
-        "SHA-1 fingerprint" to colonHex(sha("SHA-1", encoded)),
-        "Public key pin (SHA-256)" to Base64.getEncoder().encodeToString(sha("SHA-256", publicKey.encoded)),
-        "Subject key identifier" to keyIdentifier("2.5.29.14")?.let(::colonHex),
-        "Authority key identifier" to keyIdentifier("2.5.29.35")?.let(::colonHex),
-    ).mapNotNull { (label, value) -> value?.let { label to it } }
+        R.string.x509_field_subject to subjectX500Principal.toString(),
+        R.string.x509_field_san to san,
+        R.string.x509_field_issuer to issuerX500Principal.toString(),
+        R.string.x509_field_status to status,
+        R.string.x509_field_valid_from to notBefore.toInstant().toString(),
+        R.string.x509_field_valid_to to notAfter.toInstant().toString(),
+        R.string.x509_field_public_key to publicKeyDescription(strings),
+        R.string.x509_field_key_usage to keyUsageText,
+        R.string.x509_field_extended_key_usage to extendedKeyUsageText,
+        R.string.x509_field_basic_constraints to basicConstraintsText,
+        R.string.x509_field_serial to serialHex(serialNumber),
+        R.string.x509_field_signature_algorithm to sigAlgName,
+        R.string.x509_field_version to version.toString(),
+        R.string.x509_field_sha256 to colonHex(sha("SHA-256", encoded)),
+        R.string.x509_field_sha1 to colonHex(sha("SHA-1", encoded)),
+        R.string.x509_field_pin to Base64.getEncoder().encodeToString(sha("SHA-256", publicKey.encoded)),
+        R.string.x509_field_subject_key_id to keyIdentifier("2.5.29.14")?.let(::colonHex),
+        R.string.x509_field_authority_key_id to keyIdentifier("2.5.29.35")?.let(::colonHex),
+    ).mapNotNull { (label, value) -> value?.let { strings.get(label) to it } }
 }
 
 /** Uses toPem(label, der) from KeyPairGeneratorTool.kt. */
@@ -230,8 +235,8 @@ private const val CERTS_PER_PAGE = 10
 
 private class Decoded(val certs: List<DecodedCert>, val unreadable: Int)
 
-private class DecodedCert(val cert: X509Certificate, val fields: List<Pair<String, String>>) {
-    val text = fields.joinToString("\n") { (label, value) -> "$label: $value" }
+private class DecodedCert(val cert: X509Certificate, val fields: List<Pair<String, String>>, strings: Strings) {
+    val text = fields.joinToString("\n") { (label, value) -> strings.get(R.string.x509_copied_field, label, value) }
     val fileName = (Regex("CN=([^,]+)").find(cert.subjectX500Principal.name)?.groupValues?.get(1) ?: "certificate")
         .replace(Regex("[^A-Za-z0-9._-]"), "_")
 }
@@ -239,11 +244,11 @@ private class DecodedCert(val cert: X509Certificate, val fields: List<Pair<Strin
 class X509DecoderTool : Tool {
     override val descriptor = ToolDescriptor(
         id = "x509",
-        title = "X.509 Certificate Decoder",
-        description = "Inspect PEM, DER and PKCS#7 certificates",
+        title = R.string.x509_title,
+        description = R.string.x509_description,
         icon = Icons.Default.VerifiedUser,
         category = ToolCategory.CRYPTOGRAPHY,
-        keywords = listOf("x509", "certificate", "pem", "der", "crt", "cer", "p7b", "ssl", "tls", "pin"),
+        keywords = R.string.x509_keywords,
         accepts = setOf(ShareKind.FILE),
         fileTypes = setOf("pem", "crt", "cer", "der", "cert", "p7b", "p7c")
     )
@@ -255,13 +260,14 @@ class X509DecoderTool : Tool {
         val context = LocalContext.current
         val clipboard = LocalClipboardManager.current
         val scope = rememberCoroutineScope()
+        val strings = rememberStrings()
         val savePem = rememberFileSaver("application/x-pem-file")
         // Android appends .cer to a .crt name when the type is application/pkix-cert.
         val saveDer = rememberFileSaver("application/x-x509-ca-cert")
 
         // null while the input is blank; failure when it is not a certificate.
         var decoded by remember { mutableStateOf<Result<Decoded>?>(null) }
-        LaunchedEffect(input) {
+        LaunchedEffect(input, strings) {
             if (input.isBlank()) {
                 decoded = null
                 return@LaunchedEffect
@@ -270,7 +276,7 @@ class X509DecoderTool : Tool {
             decoded = withContext(Dispatchers.Default) {
                 runCatching {
                     val parsed = parseCertificates(input)
-                    val certs = parsed.certificates.mapNotNull { cert -> runCatching { DecodedCert(cert, cert.fields()) }.getOrNull() }
+                    val certs = parsed.certificates.mapNotNull { cert -> runCatching { DecodedCert(cert, cert.fields(strings), strings) }.getOrNull() }
                     require(certs.isNotEmpty()) { "No certificate found" }
                     Decoded(certs, parsed.unreadable + parsed.certificates.size - certs.size)
                 }
@@ -296,14 +302,14 @@ class X509DecoderTool : Tool {
                     }
                 }
                 text.onSuccess { input = it }
-                    .onFailure { Toast.makeText(context, "Could not read a certificate from this file. Choose a .pem, .crt, .cer or .p7b file.", Toast.LENGTH_LONG).show() }
+                    .onFailure { Toast.makeText(context, context.getString(R.string.x509_error_file), Toast.LENGTH_LONG).show() }
             }
         }
         val openFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? -> uri?.let(loadFile) }
         OnSharedFile { loadFile(it.uri) }
 
-        ToolScaffold(descriptor.title, modifier = modifier) {
-            MonoTextField(input, { input = it }, "PEM or Base64 certificate", minLines = 5, maxLines = 10, pasteButton = false)
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier) {
+            MonoTextField(input, { input = it }, stringResource(R.string.x509_input), minLines = 5, maxLines = 10, pasteButton = false)
             FlowRow {
                 TextButton(
                     onClick = { clipboard.getText()?.text?.let { input = it } },
@@ -311,7 +317,7 @@ class X509DecoderTool : Tool {
                 ) {
                     Icon(Icons.Default.ContentPaste, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                     Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                    Text("Paste")
+                    Text(stringResource(UiR.string.common_paste))
                 }
                 TextButton(
                     onClick = {
@@ -328,19 +334,19 @@ class X509DecoderTool : Tool {
                 ) {
                     Icon(Icons.Default.FileOpen, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                     Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                    Text("Open file")
+                    Text(stringResource(UiR.string.common_open_file))
                 }
             }
             Spacer(Modifier.height(8.dp))
             val result = decoded?.getOrNull()
             when {
                 input.isBlank() -> Text(
-                    "Paste a certificate or open a .pem, .crt, .cer or .p7b file to see its fields.",
+                    stringResource(R.string.x509_empty),
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 decoded == null -> Unit
                 result == null -> Text(
-                    "Could not read the certificate. Paste a full PEM block or its Base64 body.",
+                    stringResource(R.string.x509_error_input),
                     color = MaterialTheme.colorScheme.error
                 )
                 else -> CertificateList(result, savePem, saveDer)
@@ -361,7 +367,7 @@ private fun CertificateList(
     var shown by remember(decoded) { mutableIntStateOf(CERTS_PER_PAGE) }
     if (decoded.unreadable > 0) {
         Text(
-            if (decoded.unreadable == 1) "1 certificate block could not be read and is not shown." else "${decoded.unreadable} certificate blocks could not be read and are not shown.",
+            pluralStringResource(R.plurals.x509_unreadable, decoded.unreadable, decoded.unreadable),
             color = MaterialTheme.colorScheme.error
         )
         Spacer(Modifier.height(8.dp))
@@ -370,30 +376,30 @@ private fun CertificateList(
         var menuOpen by remember { mutableStateOf(false) }
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                if (certs.size == 1) "Certificate" else "Certificate ${i + 1} of ${certs.size}",
+                if (certs.size == 1) stringResource(R.string.x509_certificate) else stringResource(R.string.x509_certificate_of, i + 1, certs.size),
                 Modifier.weight(1f),
                 style = MaterialTheme.typography.titleSmall
             )
             IconButton(onClick = { clipboard.setText(AnnotatedString(c.text)) }) {
-                Icon(Icons.Default.ContentCopy, contentDescription = "Copy all fields")
+                Icon(Icons.Default.ContentCopy, contentDescription = stringResource(R.string.x509_copy_fields))
             }
             IconButton(onClick = { shareText(context, c.text) }) {
-                Icon(Icons.Default.Share, contentDescription = "Share fields")
+                Icon(Icons.Default.Share, contentDescription = stringResource(R.string.x509_share_fields))
             }
             Box {
                 IconButton(onClick = { menuOpen = true }) {
-                    Icon(Icons.Default.MoreVert, contentDescription = "More actions")
+                    Icon(Icons.Default.MoreVert, contentDescription = stringResource(R.string.x509_more_actions))
                 }
                 DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
-                    DropdownMenuItem(text = { Text("Copy Base64 body") }, onClick = {
+                    DropdownMenuItem(text = { Text(stringResource(R.string.x509_copy_base64)) }, onClick = {
                         menuOpen = false
                         clipboard.setText(AnnotatedString(Base64.getEncoder().encodeToString(c.cert.encoded)))
                     })
-                    DropdownMenuItem(text = { Text("Save as PEM") }, onClick = {
+                    DropdownMenuItem(text = { Text(stringResource(R.string.x509_save_pem)) }, onClick = {
                         menuOpen = false
                         savePem("${c.fileName}.pem", c.cert.toPem().toByteArray())
                     })
-                    DropdownMenuItem(text = { Text("Save as DER (.crt)") }, onClick = {
+                    DropdownMenuItem(text = { Text(stringResource(R.string.x509_save_der)) }, onClick = {
                         menuOpen = false
                         saveDer("${c.fileName}.crt", c.cert.encoded)
                     })
@@ -404,6 +410,6 @@ private fun CertificateList(
         Spacer(Modifier.height(16.dp))
     }
     if (shown < certs.size) {
-        OutlinedButton(onClick = { shown += CERTS_PER_PAGE }, Modifier.fillMaxWidth()) { Text("Show more (${certs.size - shown} left)") }
+        OutlinedButton(onClick = { shown += CERTS_PER_PAGE }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.x509_show_more, certs.size - shown)) }
     }
 }

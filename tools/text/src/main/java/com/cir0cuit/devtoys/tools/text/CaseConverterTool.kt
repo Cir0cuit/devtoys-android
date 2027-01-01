@@ -29,16 +29,22 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.designsystem.LocalSlabColor
 import com.cir0cuit.devtoys.core.ui.MonoTextField
+import com.cir0cuit.devtoys.core.ui.R as UiR
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.UiText
+import com.cir0cuit.devtoys.core.ui.asString
 import com.cir0cuit.devtoys.core.ui.previewOf
 import com.cir0cuit.devtoys.core.ui.rememberText
 import com.cir0cuit.devtoys.core.ui.shareText
+import com.cir0cuit.devtoys.core.ui.systemLocales
+import com.cir0cuit.devtoys.core.ui.uiText
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
 import com.cir0cuit.devtoys.tools.base.ToolDescriptor
@@ -84,30 +90,30 @@ internal fun slugify(s: String): String = NON_SLUG.replace(asciiFold(s).lowercas
  * Case name to conversion. Identifier cases are applied per line and always locale-invariant;
  * [locale] only affects the prose cases (upper, lower, title, sentence).
  */
-internal fun caseConversions(locale: Locale = Locale.ROOT): List<Pair<String, (String) -> String>> = listOf(
-    "Uppercase" to { s: String -> s.uppercase(locale) },
-    "Lowercase" to { s: String -> s.lowercase(locale) },
-    "Title case" to { s: String -> WORD_START.replace(s.lowercase(locale)) { it.value.uppercase(locale) } },
-    "Sentence case" to { s: String ->
+internal fun caseConversions(locale: Locale = Locale.ROOT): List<Pair<UiText, (String) -> String>> = listOf(
+    uiText(R.string.case_upper) to { s: String -> s.uppercase(locale) },
+    uiText(R.string.case_lower) to { s: String -> s.lowercase(locale) },
+    uiText(R.string.case_title_case) to { s: String -> WORD_START.replace(s.lowercase(locale)) { it.value.uppercase(locale) } },
+    uiText(R.string.case_sentence) to { s: String ->
         SENTENCE_START.replace(s.lowercase(locale)) { it.groupValues[1] + it.groupValues[2] + it.groupValues[3].uppercase(locale) }
     },
-    "camelCase" to perLine { w -> w.mapIndexed { i, x -> if (i == 0) x else x.cap() }.joinToString("") },
-    "PascalCase" to perLine { w -> w.joinToString("") { it.cap() } },
-    "snake_case" to perLine { w -> w.joinToString("_") },
-    "kebab-case" to perLine { w -> w.joinToString("-") },
-    "CONSTANT_CASE" to perLine { w -> w.joinToString("_").uppercase() },
-    "Train-Case" to perLine { w -> w.joinToString("-") { it.cap() } },
-    "COBOL-CASE" to perLine { w -> w.joinToString("-").uppercase() },
-    "dot.case" to perLine { w -> w.joinToString(".") },
-    "path/case" to perLine { w -> w.joinToString("/") },
-    "flatcase" to perLine { w -> w.joinToString("") },
-    "UPPERFLATCASE" to perLine { w -> w.joinToString("").uppercase() },
-    "Slug" to { s: String -> s.lines().joinToString("\n") { slugify(it) } },
-    "ASCII fold" to ::asciiFold,
-    "Swap case" to { s: String ->
+    UiText.Plain("camelCase") to perLine { w -> w.mapIndexed { i, x -> if (i == 0) x else x.cap() }.joinToString("") },
+    UiText.Plain("PascalCase") to perLine { w -> w.joinToString("") { it.cap() } },
+    UiText.Plain("snake_case") to perLine { w -> w.joinToString("_") },
+    UiText.Plain("kebab-case") to perLine { w -> w.joinToString("-") },
+    UiText.Plain("CONSTANT_CASE") to perLine { w -> w.joinToString("_").uppercase() },
+    UiText.Plain("Train-Case") to perLine { w -> w.joinToString("-") { it.cap() } },
+    UiText.Plain("COBOL-CASE") to perLine { w -> w.joinToString("-").uppercase() },
+    UiText.Plain("dot.case") to perLine { w -> w.joinToString(".") },
+    UiText.Plain("path/case") to perLine { w -> w.joinToString("/") },
+    UiText.Plain("flatcase") to perLine { w -> w.joinToString("") },
+    UiText.Plain("UPPERFLATCASE") to perLine { w -> w.joinToString("").uppercase() },
+    uiText(R.string.case_slug) to { s: String -> s.lines().joinToString("\n") { slugify(it) } },
+    uiText(R.string.case_ascii_fold) to ::asciiFold,
+    uiText(R.string.case_swap) to { s: String ->
         s.map { c -> if (c.isUpperCase()) c.lowercaseChar() else if (c.isLowerCase()) c.uppercaseChar() else c }.joinToString("")
     },
-    "Alternating case" to { s: String ->
+    uiText(R.string.case_alternating) to { s: String ->
         var upper = false
         s.map { c -> if (c.isLetter()) { upper = !upper; if (upper) c.lowercaseChar() else c.uppercaseChar() } else c }.joinToString("")
     }
@@ -117,40 +123,40 @@ private fun perLine(join: (List<String>) -> String): (String) -> String =
     { s -> s.lines().joinToString("\n") { join(words(it)) } }
 
 // Most specific first: a one-word input matches several patterns.
-private val CASE_PATTERNS = listOf(
-    "camelCase" to Regex("[a-z][a-z0-9]*(?:[A-Z][a-z0-9]*)+"),
-    "PascalCase" to Regex("[A-Z][a-z0-9]+(?:[A-Z][a-z0-9]*)+"),
-    "snake_case" to Regex("[a-z0-9]+(?:_[a-z0-9]+)+"),
-    "CONSTANT_CASE" to Regex("[A-Z0-9]+(?:_[A-Z0-9]+)+"),
-    "kebab-case" to Regex("[a-z0-9]+(?:-[a-z0-9]+)+"),
-    "COBOL-CASE" to Regex("[A-Z0-9]+(?:-[A-Z0-9]+)+"),
-    "Train-Case" to Regex("[A-Z][a-z0-9]*(?:-[A-Z][a-z0-9]*)+"),
-    "dot.case" to Regex("[a-z0-9]+(?:\\.[a-z0-9]+)+"),
-    "path/case" to Regex("[a-z0-9]+(?:/[a-z0-9]+)+"),
-    "flatcase" to Regex("[a-z][a-z0-9]*"),
-    "UPPERFLATCASE" to Regex("[A-Z][A-Z0-9]*")
+private val CASE_PATTERNS: List<Pair<UiText, Regex>> = listOf(
+    UiText.Plain("camelCase") to Regex("[a-z][a-z0-9]*(?:[A-Z][a-z0-9]*)+"),
+    UiText.Plain("PascalCase") to Regex("[A-Z][a-z0-9]+(?:[A-Z][a-z0-9]*)+"),
+    UiText.Plain("snake_case") to Regex("[a-z0-9]+(?:_[a-z0-9]+)+"),
+    UiText.Plain("CONSTANT_CASE") to Regex("[A-Z0-9]+(?:_[A-Z0-9]+)+"),
+    UiText.Plain("kebab-case") to Regex("[a-z0-9]+(?:-[a-z0-9]+)+"),
+    UiText.Plain("COBOL-CASE") to Regex("[A-Z0-9]+(?:-[A-Z0-9]+)+"),
+    UiText.Plain("Train-Case") to Regex("[A-Z][a-z0-9]*(?:-[A-Z][a-z0-9]*)+"),
+    UiText.Plain("dot.case") to Regex("[a-z0-9]+(?:\\.[a-z0-9]+)+"),
+    UiText.Plain("path/case") to Regex("[a-z0-9]+(?:/[a-z0-9]+)+"),
+    UiText.Plain("flatcase") to Regex("[a-z][a-z0-9]*"),
+    UiText.Plain("UPPERFLATCASE") to Regex("[A-Z][A-Z0-9]*")
 )
 private val TITLE = Regex("[A-Z]\\S*(?:\\s+[A-Z]\\S*)+")
 private val SENTENCE = Regex("[A-Z](?:[^A-Z]|(?<=[.!?]\\s)[A-Z])*")
 
 /** Names the case of the first non-blank line, or null when it does not match a known case. */
-internal fun detectCase(text: String): String? {
+internal fun detectCase(text: String): UiText? {
     val line = text.lineSequence().firstOrNull { it.isNotBlank() }?.trim() ?: return null
     CASE_PATTERNS.firstOrNull { it.second.matches(line) }?.let { return it.first }
     return when {
-        line == line.uppercase() && line != line.lowercase() -> "Uppercase"
-        line == line.lowercase() && line != line.uppercase() -> "Lowercase"
-        TITLE.matches(line) -> "Title case"
-        SENTENCE.matches(line) -> "Sentence case"
+        line == line.uppercase() && line != line.lowercase() -> uiText(R.string.case_upper)
+        line == line.lowercase() && line != line.uppercase() -> uiText(R.string.case_lower)
+        TITLE.matches(line) -> uiText(R.string.case_title_case)
+        SENTENCE.matches(line) -> uiText(R.string.case_sentence)
         else -> null
     }
 }
 
 class CaseConverterTool : Tool {
     override val descriptor = ToolDescriptor(
-        "case", "Case Converter", "Convert text to upper, lower, title, camel, snake or kebab case",
+        "case", R.string.case_title, R.string.case_description,
         Icons.Default.FormatSize, ToolCategory.TEXT,
-        listOf("case", "upper", "lower", "camel", "snake", "kebab", "title", "slug", "slugify", "train", "dot"),
+        R.string.case_keywords,
         accepts = setOf(ShareKind.TEXT)
     )
 
@@ -163,20 +169,20 @@ class CaseConverterTool : Tool {
         val context = LocalContext.current
 
         // Detected case to (case name, converted text) rows.
-        val result by produceState<Pair<String?, List<Pair<String, String>>>?>(null, input, deviceLocale) {
+        val result by produceState<Pair<UiText?, List<Pair<UiText, String>>>?>(null, input, deviceLocale) {
             if (value != null) delay(150)
-            val locale = if (deviceLocale) Locale.getDefault() else Locale.ROOT
+            val locale = if (deviceLocale) context.systemLocales()[0] else Locale.ROOT
             value = withContext(Dispatchers.Default) {
                 detectCase(input) to caseConversions(locale).map { (name, convert) -> name to convert(input) }
             }
         }
 
-        ToolScaffold(descriptor.title, modifier = modifier) {
-            PaneHeader("Input", onPaste = { input = it })
-            MonoTextField(input, { input = it }, "Text", minLines = 3, pasteButton = false)
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier) {
+            PaneHeader(stringResource(UiR.string.common_input), onPaste = { input = it })
+            MonoTextField(input, { input = it }, stringResource(R.string.text_shared_text), minLines = 3, pasteButton = false)
             result?.first?.let {
                 Text(
-                    "Detected: $it",
+                    stringResource(R.string.case_detected, it.asString()),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 4.dp)
@@ -185,19 +191,21 @@ class CaseConverterTool : Tool {
             FilterChip(
                 selected = deviceLocale,
                 onClick = { deviceLocale = !deviceLocale },
-                label = { Text("Use device locale for prose cases") }
+                // The padding only shows when a long translation takes two lines.
+                label = { Text(stringResource(R.string.case_device_locale), Modifier.padding(vertical = 4.dp)) }
             )
             Spacer(modifier = Modifier.height(8.dp))
             Surface(color = LocalSlabColor.current, shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(vertical = 8.dp)) {
-                    result?.second.orEmpty().forEach { (name, value) ->
+                    result?.second.orEmpty().forEach { (case, value) ->
+                        val name = case.asString()
                         Row(
                             Modifier
                                 .fillMaxWidth()
                                 .combinedClickable(
                                     enabled = value.isNotEmpty(),
                                     onLongClick = { shareText(context, value) },
-                                    onLongClickLabel = "Share $name",
+                                    onLongClickLabel = stringResource(R.string.case_share_named, name),
                                     onClick = { clipboard.setText(AnnotatedString(value)) }
                                 )
                                 .padding(horizontal = 16.dp, vertical = 8.dp),
@@ -210,7 +218,7 @@ class CaseConverterTool : Tool {
                             if (value.isNotEmpty()) {
                                 Icon(
                                     Icons.Default.ContentCopy,
-                                    contentDescription = "Copy $name",
+                                    contentDescription = stringResource(UiR.string.common_copy_named, name),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.padding(start = 8.dp).size(18.dp)
                                 )
@@ -220,7 +228,7 @@ class CaseConverterTool : Tool {
                 }
             }
             Text(
-                "Tap a row to copy it, long-press to share.",
+                stringResource(R.string.case_hint),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 8.dp)

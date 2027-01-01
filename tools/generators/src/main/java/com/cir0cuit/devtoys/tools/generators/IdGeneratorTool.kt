@@ -1,5 +1,6 @@
 package com.cir0cuit.devtoys.tools.generators
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -20,30 +21,44 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.ui.OutputPanel
 import com.cir0cuit.devtoys.core.ui.SegmentedRow
 import com.cir0cuit.devtoys.core.ui.SelectField
+import com.cir0cuit.devtoys.core.ui.Strings
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.UiText
+import com.cir0cuit.devtoys.core.ui.asString
 import com.cir0cuit.devtoys.core.ui.copySensitive
 import com.cir0cuit.devtoys.core.ui.rememberSecret
+import com.cir0cuit.devtoys.core.ui.rememberStrings
 import com.cir0cuit.devtoys.core.ui.rememberText
+import com.cir0cuit.devtoys.core.ui.uiText
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
 import com.cir0cuit.devtoys.tools.base.ToolDescriptor
 import java.security.SecureRandom
 import java.util.Random
+import kotlin.math.roundToInt
 
-internal enum class IdKind(val label: String) { ULID("ULID"), NANOID("NanoID"), SNOWFLAKE("Snowflake"), KSUID("KSUID"), TOKEN("Random token") }
+internal enum class IdKind(val label: UiText) {
+    ULID(UiText.Plain("ULID")),
+    NANOID(UiText.Plain("NanoID")),
+    SNOWFLAKE(UiText.Plain("Snowflake")),
+    KSUID(UiText.Plain("KSUID")),
+    TOKEN(uiText(R.string.idgen_kind_token)),
+}
 
-internal enum class NanoAlphabet(val label: String, val chars: String) {
-    URL("URL-safe", NANOID_URL),
-    ALNUM("Alphanumeric", BASE62),
-    HEX("Hex", "0123456789abcdef"),
-    DIGITS("Numbers", "0123456789"),
-    NO_LOOKALIKES("No look-alikes", NANOID_NO_LOOKALIKES),
-    CUSTOM("Custom", ""),
+internal enum class NanoAlphabet(@StringRes val label: Int, val chars: String) {
+    URL(R.string.idgen_alphabet_url, NANOID_URL),
+    ALNUM(R.string.idgen_alphabet_alphanumeric, BASE62),
+    HEX(R.string.idgen_hex, "0123456789abcdef"),
+    DIGITS(R.string.idgen_alphabet_numbers, "0123456789"),
+    NO_LOOKALIKES(R.string.generators_no_lookalikes, NANOID_NO_LOOKALIKES),
+    CUSTOM(R.string.idgen_alphabet_custom, ""),
 }
 
 private val ID_COUNTS = listOf(1, 5, 10, 25)
@@ -70,22 +85,22 @@ internal fun generateIds(kind: IdKind, count: Int, o: IdOptions, nowMs: Long, rn
 }
 
 /** Human-readable count such as "2.3 billion" for the collision hint. */
-internal fun roughCount(n: Double): String = when {
+internal fun roughCount(n: Double, strings: Strings): String = when {
     n >= 1e15 -> "%.1e".format(n).split('e').let { (mantissa, exp) -> "$mantissa × 10^${exp.toInt()}" }
-    n >= 1e12 -> "%.1f trillion".format(n / 1e12)
-    n >= 1e9 -> "%.1f billion".format(n / 1e9)
-    n >= 1e6 -> "%.1f million".format(n / 1e6)
+    n >= 1e12 -> strings.get(R.string.idgen_trillion, n / 1e12)
+    n >= 1e9 -> strings.get(R.string.idgen_billion, n / 1e9)
+    n >= 1e6 -> strings.get(R.string.idgen_million, n / 1e6)
     else -> "%,d".format(n.toLong())
 }
 
 class IdGeneratorTool : Tool {
     override val descriptor = ToolDescriptor(
         id = "id-gen",
-        title = "ID & Token Generator",
-        description = "ULID, NanoID, Snowflake, KSUID, tokens",
+        title = R.string.idgen_title,
+        description = R.string.idgen_description,
         icon = Icons.Default.Tag,
         category = ToolCategory.GENERATORS,
-        keywords = listOf("ulid", "nanoid", "snowflake", "ksuid", "objectid", "token", "secret", "api key", "id", "inspect", "decode")
+        keywords = R.string.idgen_keywords
     )
 
     @Composable
@@ -93,14 +108,14 @@ class IdGeneratorTool : Tool {
         var tab by rememberSaveable { mutableStateOf(0) }
         val panes = rememberSaveableStateHolder()
         val secrets = rememberSecret()
-        ToolScaffold(title = descriptor.title, modifier = modifier) {
+        ToolScaffold(title = stringResource(descriptor.title), modifier = modifier) {
             TabRow(selectedTabIndex = tab) {
-                Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text("Generate") })
-                Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text("Inspect") })
+                Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text(stringResource(R.string.generators_generate)) })
+                Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text(stringResource(R.string.idgen_tab_inspect)) })
             }
             Spacer(Modifier.height(16.dp))
             panes.SaveableStateProvider(tab) {
-                if (tab == 0) GeneratePane(secrets) else InspectPane("ID")
+                if (tab == 0) GeneratePane(secrets) else InspectPane(stringResource(R.string.idgen_field_id))
             }
         }
     }
@@ -125,8 +140,8 @@ class IdGeneratorTool : Tool {
         val alphabet = if (alphabetChoice == NanoAlphabet.CUSTOM) nanoAlphabet(customAlphabet) else alphabetChoice.chars
         val machine = machineText.toIntOrNull()?.takeIf { it in 0..1023 }
         val error = when {
-            kind == IdKind.NANOID && alphabet.length < 2 -> "The custom alphabet needs at least 2 different characters. Spaces and emoji do not count."
-            kind == IdKind.SNOWFLAKE && machine == null -> "Machine ID must be a whole number from 0 to 1023."
+            kind == IdKind.NANOID && alphabet.length < 2 -> R.string.idgen_error_alphabet
+            kind == IdKind.SNOWFLAKE && machine == null -> R.string.idgen_error_machine
             else -> null
         }
         val options = IdOptions(nanoSize, alphabet, if (discordEpoch) DISCORD_EPOCH else TWITTER_EPOCH, machine ?: 0, tokenBytes, encoding, prefix.take(32))
@@ -138,62 +153,68 @@ class IdGeneratorTool : Tool {
             else -> rememberSaveable(kind, count, options, nonce) { generate() }
         }
 
-        SelectField("Type", kind, IdKind.entries.toList(), { kind = it }, optionLabel = { it.label })
+        SelectField(stringResource(R.string.idgen_type), kind, IdKind.entries.toList(), { kind = it }, optionLabel = { it.label.asString() })
         when (kind) {
             IdKind.NANOID -> {
                 Spacer(Modifier.height(8.dp))
-                SelectField("Alphabet", alphabetChoice, NanoAlphabet.entries.toList(), { alphabetChoice = it }, optionLabel = { it.label })
+                SelectField(stringResource(R.string.idgen_alphabet), alphabetChoice, NanoAlphabet.entries.toList(), { alphabetChoice = it }, optionLabel = { stringResource(it.label) })
                 if (alphabetChoice == NanoAlphabet.CUSTOM) {
                     Spacer(Modifier.height(8.dp))
-                    SingleLineField(customAlphabet, { customAlphabet = it.take(256) }, "Custom alphabet", isError = error != null)
+                    SingleLineField(customAlphabet, { customAlphabet = it.take(256) }, stringResource(R.string.idgen_custom_alphabet), isError = error != null)
                 }
                 Spacer(Modifier.height(8.dp))
-                SliderSetting("Size", nanoSize, 4..64) { nanoSize = it }
+                SliderSetting(stringResource(R.string.idgen_size), nanoSize, 4..64) { nanoSize = it }
             }
             IdKind.SNOWFLAKE -> {
                 Spacer(Modifier.height(16.dp))
-                Text("Epoch", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.idgen_epoch), style = MaterialTheme.typography.titleSmall)
                 Spacer(Modifier.height(8.dp))
                 SegmentedRow(listOf(true, false), discordEpoch, { discordEpoch = it }) { if (it) "Discord" else "Twitter" }
                 Spacer(Modifier.height(8.dp))
-                SingleLineField(machineText, { machineText = it.filter(Char::isDigit).take(4) }, "Machine ID (0-1023)", isError = machine == null, keyboardType = KeyboardType.Number)
+                SingleLineField(machineText, { machineText = it.filter(Char::isDigit).take(4) }, stringResource(R.string.idgen_machine_id), isError = machine == null, keyboardType = KeyboardType.Number)
             }
             IdKind.TOKEN -> {
                 Spacer(Modifier.height(16.dp))
-                Text("Bytes", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.idgen_bytes), style = MaterialTheme.typography.titleSmall)
                 Spacer(Modifier.height(8.dp))
                 SegmentedRow(TOKEN_BYTES, tokenBytes, { tokenBytes = it })
                 Spacer(Modifier.height(8.dp))
-                SelectField("Encoding", encoding, TokenEncoding.entries.toList(), { encoding = it }, optionLabel = { it.label })
+                SelectField(stringResource(R.string.idgen_encoding), encoding, TokenEncoding.entries.toList(), { encoding = it }, optionLabel = { it.label.asString() })
                 Spacer(Modifier.height(8.dp))
-                SingleLineField(prefix, { prefix = it.take(32) }, "Prefix, e.g. sk_live_")
+                SingleLineField(prefix, { prefix = it.take(32) }, stringResource(R.string.idgen_prefix))
             }
             else -> Unit
         }
         Spacer(Modifier.height(16.dp))
-        Text("How many", style = MaterialTheme.typography.titleSmall)
+        Text(stringResource(R.string.generators_how_many), style = MaterialTheme.typography.titleSmall)
         Spacer(Modifier.height(8.dp))
         SegmentedRow(ID_COUNTS, count, { count = it })
         Spacer(Modifier.height(16.dp))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            RegenerateButton("Generate", enabled = error == null) { nonce++ }
+            RegenerateButton(stringResource(R.string.generators_generate), enabled = error == null) { nonce++ }
             if (kind == IdKind.TOKEN) SensitiveCopyButton(enabled = output.isNotEmpty()) { copySensitive(context, output) }
         }
         Spacer(Modifier.height(16.dp))
         if (error != null) {
-            Text(error, color = MaterialTheme.colorScheme.error)
+            Text(stringResource(error), color = MaterialTheme.colorScheme.error)
         } else {
             if (kind == IdKind.NANOID || kind == IdKind.TOKEN) {
                 val bits = if (kind == IdKind.NANOID) idEntropyBits(nanoSize, alphabet.length) else tokenBytes * 8.0
+                val bitCount = bits.roundToInt()
+                val ids = idsForOnePercentCollision(bits)
+                // Every count from a million up takes the plural form of a million.
+                val idForm = ids.coerceAtMost(1e6).toInt()
                 Text(
-                    "%.0f bits of entropy. 1%% collision chance after about %s IDs.".format(bits, roughCount(idsForOnePercentCollision(bits))),
+                    pluralStringResource(R.plurals.idgen_entropy, bitCount, bitCount) + " " +
+                        pluralStringResource(R.plurals.idgen_collision, idForm, roughCount(ids, rememberStrings())),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(Modifier.height(8.dp))
             }
             // Long tokens wrap, so a batch gets a blank line between items; Copy still gives one per line.
-            OutputPanel(content = if (kind == IdKind.TOKEN) output.replace("\n", "\n\n") else output, isCopyable = kind != IdKind.TOKEN, label = if (count == 1) kind.label else "$count × ${kind.label}")
+            val label = kind.label.asString()
+            OutputPanel(content = if (kind == IdKind.TOKEN) output.replace("\n", "\n\n") else output, isCopyable = kind != IdKind.TOKEN, label = if (count == 1) label else stringResource(R.string.generators_batch, count, label))
         }
     }
 }

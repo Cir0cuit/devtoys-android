@@ -1,5 +1,6 @@
 package com.cir0cuit.devtoys.tools.developer
 
+import com.cir0cuit.devtoys.core.testing.EnglishStrings
 import org.json.JSONArray
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -10,6 +11,8 @@ import org.junit.Test
  * Uses the real org.json artifact declared by the module (on device the platform copy is used).
  */
 class JsonToTypesTest {
+    private val english = EnglishStrings(R.string::class.java, R.plurals::class.java)
+
     private fun gen(json: String, lang: TypeLang = TypeLang.KOTLIN, opts: TypeOptions = TypeOptions(kotlinLib = KotlinLib.KOTLINX)) =
         generateTypes(json, lang, opts)
 
@@ -182,23 +185,23 @@ class JsonToTypesTest {
     @Test fun invalidJsonExplainsTheProblem() {
         val bad = convertJsonToTypes("{", TypeLang.KOTLIN, TypeOptions())
         assertEquals("", bad.code)
-        assertTrue(bad.error.orEmpty().startsWith("Not valid JSON"))
+        assertTrue(english.of(bad.error).orEmpty().startsWith("Not valid JSON"))
         assertEquals(TypesResult(), convertJsonToTypes("  ", TypeLang.KOTLIN, TypeOptions()))
     }
 
     @Test fun trailingTextIsRejected() {
         val bad = convertJsonToTypes("{\"a\": 1}x", TypeLang.KOTLIN, TypeOptions())
         assertEquals("", bad.code)
-        assertTrue(bad.error.orEmpty(), bad.error.orEmpty().startsWith("Not valid JSON: line 1, column 9:"))
-        assertEquals("", convertJsonToTypes("{\"a\": 1}\n  ", TypeLang.KOTLIN, TypeOptions()).error.orEmpty())
+        assertTrue(english.of(bad.error).orEmpty(), english.of(bad.error).orEmpty().startsWith("Not valid JSON: line 1, column 9:"))
+        assertEquals("", english.of(convertJsonToTypes("{\"a\": 1}\n  ", TypeLang.KOTLIN, TypeOptions()).error).orEmpty())
     }
 
     @Test fun errorsGiveLineAndColumnWithoutEchoingInput() {
-        val error = convertJsonToTypes("{\n  \"secret\": 1,\n  \"b\": 2", TypeLang.KOTLIN, TypeOptions()).error.orEmpty()
+        val error = english.of(convertJsonToTypes("{\n  \"secret\": 1,\n  \"b\": 2", TypeLang.KOTLIN, TypeOptions()).error).orEmpty()
         assertTrue(error, error.startsWith("Not valid JSON: line 3,"))
         assertFalse(error, error.contains("secret"))
         // Android's message format.
-        assertEquals("line 2, column 3: Unterminated object.", jsonErrorAt("{\n  \"a\"", "Unterminated object at character 5 of {\n  \"a\""))
+        assertEquals("line 2, column 3: Unterminated object.", english.of(jsonErrorAt("{\n  \"a\"", "Unterminated object at character 5 of {\n  \"a\"")))
     }
 
     // ---- order, names and code that compiles ----

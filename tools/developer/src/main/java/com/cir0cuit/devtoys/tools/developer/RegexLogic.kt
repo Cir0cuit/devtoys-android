@@ -1,19 +1,23 @@
 package com.cir0cuit.devtoys.tools.developer
 
+import androidx.annotation.StringRes
+import com.cir0cuit.devtoys.core.ui.Strings
 import java.util.regex.Pattern
 
 internal const val REGEX_MAX_MATCHES = 1000
 
-internal enum class RegexMode { MATCH, REPLACE, SPLIT }
+internal enum class RegexMode(@StringRes val label: Int) {
+    MATCH(R.string.regex_mode_match), REPLACE(R.string.regex_mode_replace), SPLIT(R.string.regex_mode_split)
+}
 
 /** Flags shown as chips, in display order. LITERAL is applied with Pattern.quote so it works on every engine. */
 internal val REGEX_FLAGS = listOf(
-    Pattern.CASE_INSENSITIVE to "Ignore case",
-    Pattern.MULTILINE to "Multiline",
-    Pattern.DOTALL to "Dot all",
-    Pattern.COMMENTS to "Comments",
-    Pattern.LITERAL to "Literal",
-    Pattern.UNIX_LINES to "Unix lines"
+    Pattern.CASE_INSENSITIVE to R.string.regex_flag_ignore_case,
+    Pattern.MULTILINE to R.string.regex_flag_multiline,
+    Pattern.DOTALL to R.string.regex_flag_dot_all,
+    Pattern.COMMENTS to R.string.regex_flag_comments,
+    Pattern.LITERAL to R.string.regex_flag_literal,
+    Pattern.UNIX_LINES to R.string.regex_flag_unix_lines
 )
 
 internal data class GroupHit(val label: String, val start: Int, val end: Int, val value: String?)
@@ -67,36 +71,39 @@ internal fun findMatches(pattern: String, input: String, flags: Int, checkActive
 }
 
 internal fun runRegex(
-    mode: RegexMode, pattern: String, input: String, flags: Int, replacement: String = "", checkActive: () -> Unit = {}
+    mode: RegexMode, pattern: String, input: String, flags: Int, strings: Strings, replacement: String = "", checkActive: () -> Unit = {}
 ): RegexRun = try {
     when (mode) {
         RegexMode.MATCH -> {
             val (hits, truncated) = findMatches(pattern, input, flags, checkActive)
             val lines = hits.flatMapIndexed { i, h ->
-                listOf("Match ${i + 1} (${h.start}-${h.end}): ${h.value}") +
-                    h.groups.map { g -> "  Group ${g.label}" + (if (g.value == null) ": null" else " (${g.start}-${g.end}): ${g.value}") }
-            } + if (truncated) listOf("... (truncated after $REGEX_MAX_MATCHES matches)") else emptyList()
-            RegexRun(if (hits.isEmpty()) "No matches" else lines.joinToString("\n"), hits, input = input)
+                listOf(strings.get(R.string.regex_match_line, i + 1, h.start, h.end, h.value)) + h.groups.map { g ->
+                    "  " + if (g.value == null) strings.get(R.string.regex_group_line_null, g.label)
+                    else strings.get(R.string.regex_group_line, g.label, g.start, g.end, g.value)
+                }
+            } + if (truncated) listOf(strings.plural(R.plurals.regex_matches_truncated, REGEX_MAX_MATCHES)) else emptyList()
+            RegexRun(if (hits.isEmpty()) strings.get(R.string.regex_no_matches) else lines.joinToString("\n"), hits, input = input)
         }
         RegexMode.REPLACE -> try {
             RegexRun(compileRegex(pattern, flags).matcher(input).replaceAll(replacement))
         } catch (e: IndexOutOfBoundsException) {
-            RegexRun("Error: ${e.message}. Use \$1 to \$n for groups in the pattern, or \\\$ for a literal dollar sign.", isError = true)
+            RegexRun(strings.get(R.string.regex_error_group, e.message.toString()), isError = true)
         }
         RegexMode.SPLIT -> {
             val parts = compileRegex(pattern, flags).split(input, -1)
             val shown = parts.take(REGEX_MAX_MATCHES).mapIndexed { i, s -> "${i + 1}: $s" }
-            RegexRun((shown + if (parts.size > REGEX_MAX_MATCHES) listOf("... (truncated after $REGEX_MAX_MATCHES parts)") else emptyList()).joinToString("\n"))
+            RegexRun((shown + if (parts.size > REGEX_MAX_MATCHES) listOf(strings.plural(R.plurals.regex_parts_truncated, REGEX_MAX_MATCHES)) else emptyList()).joinToString("\n"))
         }
     }
 } catch (e: Throwable) {
     if (e is kotlinx.coroutines.CancellationException) throw e
     // StackOverflowError from heavy backtracking lands here too.
-    RegexRun("Error: ${e.message ?: e.javaClass.simpleName}", isError = true)
+    RegexRun(strings.get(R.string.regex_error, e.message ?: e.javaClass.simpleName), isError = true)
 }
 
 /** Match-mode text, kept for tests. */
-internal fun regexMatchText(regex: String, input: String, flags: Int = Pattern.MULTILINE): String = runRegex(RegexMode.MATCH, regex, input, flags).text
+internal fun regexMatchText(regex: String, input: String, strings: Strings, flags: Int = Pattern.MULTILINE): String =
+    runRegex(RegexMode.MATCH, regex, input, flags, strings).text
 
 internal val CODE_LANGUAGES = listOf("Kotlin", "Java", "JavaScript", "Python", "Go", "grep")
 

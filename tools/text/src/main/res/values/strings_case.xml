@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Case Converter -->
+<resources>
+    <string name="case_title">Case Converter</string>
+    <string name="case_description">Convert text to upper, lower, title, camel, snake or kebab case</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="case_keywords">case, upper, lower, camel, snake, kebab, title, slug, slugify, train, dot</string>
+
+    <!-- Names of ways to write text. Names such as camelCase are not translated. -->
+    <string name="case_upper">Uppercase</string>
+    <string name="case_lower">Lowercase</string>
+    <!-- Every Word Starts With A Capital -->
+    <string name="case_title_case">Title case</string>
+    <!-- Only the first word of a sentence starts with a capital -->
+    <string name="case_sentence">Sentence case</string>
+    <!-- Text for web addresses: words-joined-like-this -->
+    <string name="case_slug">Slug</string>
+    <!-- Letters with accents become plain ASCII letters -->
+    <string name="case_ascii_fold">ASCII fold</string>
+    <!-- Upper case becomes lower case and the reverse -->
+    <string name="case_swap">Swap case</string>
+    <!-- lIkE tHiS -->
+    <string name="case_alternating">Alternating case</string>
+
+    <!-- %1$s is one of the names above or a name such as camelCase -->
+    <string name="case_detected">Detected: %1$s</string>
+    <string name="case_share_named">Share %1$s</string>
+    <!-- Switch. Prose cases are the ones for normal text: upper, lower, title and sentence case. -->
+    <string name="case_device_locale">Use device locale for prose cases</string>
+    <string name="case_hint">Tap a row to copy it, long-press to share.</string>
+</resources>

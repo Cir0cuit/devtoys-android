@@ -1,5 +1,7 @@
 package com.cir0cuit.devtoys.tools.text
 
+import com.cir0cuit.devtoys.core.testing.EnglishStrings
+import com.cir0cuit.devtoys.core.ui.R as UiR
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -7,7 +9,9 @@ import java.util.Locale
 
 class CaseConverterTest {
 
-    private fun convert(case: String, s: String) = caseConversions().first { it.first == case }.second(s)
+    private val english = EnglishStrings(R.string::class.java, R.plurals::class.java, UiR.string::class.java, UiR.plurals::class.java)
+
+    private fun convert(case: String, s: String) = caseConversions().first { english.of(it.first) == case }.second(s)
 
     @Test
     fun identifierCasesSplitMixedInput() {
@@ -61,7 +65,7 @@ class CaseConverterTest {
             Locale.setDefault(Locale.forLanguageTag("tr-TR"))
             assertEquals("USER_ID", convert("CONSTANT_CASE", "user id"))
             assertEquals("ID", convert("Uppercase", "id"))
-            assertEquals("İD", caseConversions(Locale.forLanguageTag("tr-TR")).first { it.first == "Uppercase" }.second("id"))
+            assertEquals("İD", caseConversions(Locale.forLanguageTag("tr-TR")).first { english.of(it.first) == "Uppercase" }.second("id"))
         } finally {
             Locale.setDefault(saved)
         }
@@ -69,17 +73,17 @@ class CaseConverterTest {
 
     @Test
     fun detectsCase() {
-        assertEquals("camelCase", detectCase("parseHttpServer"))
-        assertEquals("PascalCase", detectCase("ParseHttp"))
-        assertEquals("snake_case", detectCase("user_id"))
-        assertEquals("CONSTANT_CASE", detectCase("MAX_SIZE"))
-        assertEquals("kebab-case", detectCase("my-value"))
-        assertEquals("Train-Case", detectCase("Content-Type"))
-        assertEquals("dot.case", detectCase("com.example.app"))
-        assertEquals("Uppercase", detectCase("HELLO WORLD"))
-        assertEquals("Lowercase", detectCase("hello world"))
-        assertEquals("Title case", detectCase("Hello World"))
-        assertEquals("Sentence case", detectCase("Hello world. Bye now"))
+        assertEquals("camelCase", english.of(detectCase("parseHttpServer")))
+        assertEquals("PascalCase", english.of(detectCase("ParseHttp")))
+        assertEquals("snake_case", english.of(detectCase("user_id")))
+        assertEquals("CONSTANT_CASE", english.of(detectCase("MAX_SIZE")))
+        assertEquals("kebab-case", english.of(detectCase("my-value")))
+        assertEquals("Train-Case", english.of(detectCase("Content-Type")))
+        assertEquals("dot.case", english.of(detectCase("com.example.app")))
+        assertEquals("Uppercase", english.of(detectCase("HELLO WORLD")))
+        assertEquals("Lowercase", english.of(detectCase("hello world")))
+        assertEquals("Title case", english.of(detectCase("Hello World")))
+        assertEquals("Sentence case", english.of(detectCase("Hello world. Bye now")))
         assertNull(detectCase("   "))
     }
 

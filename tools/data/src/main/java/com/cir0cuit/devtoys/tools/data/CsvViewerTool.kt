@@ -1,6 +1,7 @@
 package com.cir0cuit.devtoys.tools.data
 
 import android.widget.Toast
+import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
@@ -25,6 +26,7 @@ import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -42,14 +44,23 @@ import com.google.gson.JsonNull
 import com.google.gson.JsonObject
 import com.google.gson.JsonPrimitive
 import java.math.BigDecimal
-import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import com.cir0cuit.devtoys.core.ui.R as UiR
 
 /** Delimiters the viewer can read; index 0 of the picker is "Auto". */
 internal val CSV_DELIMITERS = listOf(',', ';', '\t', '|')
-private val DELIMITER_LABELS = listOf("Auto", "Comma", "Semicolon", "Tab", "Pipe")
+private val DELIMITER_LABELS = listOf(
+    R.string.csv_viewer_delimiter_auto, R.string.csv_viewer_delimiter_comma, R.string.csv_viewer_delimiter_semicolon,
+    R.string.csv_viewer_delimiter_tab, R.string.csv_viewer_delimiter_pipe
+)
+
+/** The "Auto" option once it has picked the delimiter with the same index in [CSV_DELIMITERS]. */
+private val AUTO_DELIMITER_LABELS = listOf(
+    R.string.csv_viewer_delimiter_auto_comma, R.string.csv_viewer_delimiter_auto_semicolon,
+    R.string.csv_viewer_delimiter_auto_tab, R.string.csv_viewer_delimiter_auto_pipe
+)
 
 private class CsvExport(val label: String, val mimeType: String, val fileName: String)
 private val CSV_EXPORTS = listOf(
@@ -65,7 +76,7 @@ private const val DISPLAY_ROWS = 1000
 private const val DISPLAY_COLUMNS = 100
 
 class CsvViewerTool : Tool {
-    override val descriptor = ToolDescriptor("csv-viewer", "CSV Viewer & Converter", "View CSV or JSON as a table and convert it", Icons.Default.GridOn, ToolCategory.CONVERTERS, listOf("csv", "tsv", "table", "viewer", "html", "markdown", "json", "sql"), accepts = setOf(ShareKind.TEXT), fileTypes = setOf("csv", "tsv"))
+    override val descriptor = ToolDescriptor("csv-viewer", R.string.csv_viewer_title, R.string.csv_viewer_description, Icons.Default.GridOn, ToolCategory.CONVERTERS, R.string.csv_viewer_keywords, accepts = setOf(ShareKind.TEXT), fileTypes = setOf("csv", "tsv"))
     @OptIn(ExperimentalLayoutApi::class)
     @Composable override fun Content(modifier: Modifier) {
         var input by rememberText("id,name,age\n1,Alice,30\n2,Bob,25")
@@ -87,16 +98,18 @@ class CsvViewerTool : Tool {
         }
 
         val context = LocalContext.current
+        val strings = rememberStrings()
         val scope = rememberCoroutineScope()
         val clipboard = LocalClipboardManager.current
         // Rebuilt from the current input when needed, so it also works after the activity was recreated.
         fun exportText(format: Int): String {
-            val rows = readCsvTable(input, CSV_DELIMITERS.getOrNull(delimiterChoice - 1), hasHeader).rows
+            val parsed = readCsvTable(input, CSV_DELIMITERS.getOrNull(delimiterChoice - 1), hasHeader)
+            val rows = parsed.rows
             if (rows.isEmpty()) return ""
             return when (format) {
                 0 -> toCsv(rows)
-                1 -> toMarkdown(rows)
-                2 -> toHtmlDocument(toHtmlTable(rows))
+                1 -> toMarkdown(parsed.shownRows(strings))
+                2 -> toHtmlDocument(toHtmlTable(parsed.shownRows(strings)))
                 3 -> csvToJson(rows, inferTypes)
                 else -> toSqlInsert(rows, tableName, emptyAsNull)
             }
@@ -107,7 +120,7 @@ class CsvViewerTool : Tool {
             scope.launch {
                 // Also an OutOfMemoryError: an export can be several times larger than its input.
                 val text = withContext(Dispatchers.Default) { runCatching { exportText(format) }.getOrNull() }
-                if (text != null) deliver(text) else Toast.makeText(context, "Couldn't create the ${CSV_EXPORTS[format].label} export.", Toast.LENGTH_LONG).show()
+                if (text != null) deliver(text) else Toast.makeText(context, context.getString(R.string.csv_viewer_export_failed, CSV_EXPORTS[format].label), Toast.LENGTH_LONG).show()
             }
         }
         val openFile = rememberTextFileOpener(arrayOf("text/*", "application/vnd.ms-excel", "application/json", "application/octet-stream")) { name, text ->
@@ -115,38 +128,40 @@ class CsvViewerTool : Tool {
             input = text
         }
 
-        ToolScaffold(descriptor.title, modifier = modifier) {
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier) {
             MonoTextField(
-                input, { input = it; if (it.isEmpty()) fileName = null }, fileName ?: "CSV, TSV or JSON input",
+                input, { input = it; if (it.isEmpty()) fileName = null }, fileName ?: stringResource(R.string.csv_viewer_input),
                 minLines = 4, maxLines = 6, isError = table?.error != null, pasteButton = false
             )
             FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                IconTextButton(Icons.Default.FileOpen, "Open file", openFile)
-                IconTextButton(Icons.Default.ContentPaste, "Paste") { clipboard.getText()?.text?.let { input = it; fileName = null } }
+                IconTextButton(Icons.Default.FileOpen, stringResource(UiR.string.common_open_file), openFile)
+                IconTextButton(Icons.Default.ContentPaste, stringResource(UiR.string.common_paste)) { clipboard.getText()?.text?.let { input = it; fileName = null } }
             }
 
             val current = table
             val fromJson = current?.fromJson == true
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 SelectField(
-                    label = "Delimiter",
+                    label = stringResource(R.string.csv_viewer_delimiter),
                     selected = delimiterChoice,
                     options = DELIMITER_LABELS.indices.toList(),
                     optionLabel = { i ->
                         val auto = current?.autoDelimiter
-                        if (i == 0 && auto != null) "Auto: ${CSV_DELIMITERS.indexOf(auto).let { if (it < 0) "$auto" else DELIMITER_LABELS[it + 1].lowercase() }}"
-                        else DELIMITER_LABELS[i]
+                        val known = auto?.let { AUTO_DELIMITER_LABELS.getOrNull(CSV_DELIMITERS.indexOf(it)) }
+                        if (i != 0 || auto == null) stringResource(DELIMITER_LABELS[i])
+                        else if (known != null) stringResource(known)
+                        else stringResource(R.string.csv_viewer_delimiter_auto_other, auto.toString())
                     },
                     onSelect = { delimiterChoice = it },
                     modifier = Modifier.weight(1f)
                 )
                 Spacer(Modifier.width(12.dp))
-                SwitchRow("Header", hasHeader || fromJson, { hasHeader = it }, enabled = !fromJson)
+                SwitchRow(stringResource(R.string.csv_viewer_header), hasHeader || fromJson, { hasHeader = it }, enabled = !fromJson)
             }
             Spacer(Modifier.height(8.dp))
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 SelectField(
-                    label = "Export as",
+                    label = stringResource(R.string.csv_viewer_export_as),
                     selected = exportIndex,
                     options = CSV_EXPORTS.indices.toList(),
                     optionLabel = { CSV_EXPORTS[it].label },
@@ -157,18 +172,18 @@ class CsvViewerTool : Tool {
                 val saver = savers[exportIndex]
                 val enabled = !current?.rows.isNullOrEmpty()
                 IconButton(enabled = enabled, onClick = { export { clipboard.setText(AnnotatedString(it)) } }) {
-                    Icon(Icons.Default.ContentCopy, contentDescription = "Copy ${export.label}")
+                    Icon(Icons.Default.ContentCopy, contentDescription = stringResource(UiR.string.common_copy_named, export.label))
                 }
                 IconButton(enabled = enabled, onClick = { export { saver(export.fileName, it.toByteArray()) } }) {
-                    Icon(Icons.Default.Save, contentDescription = "Save ${export.label} file")
+                    Icon(Icons.Default.Save, contentDescription = stringResource(R.string.csv_viewer_save_file, export.label))
                 }
             }
             when (exportIndex) {
-                3 -> SwitchRow("Detect numbers, booleans and null", inferTypes, { inferTypes = it }, Modifier.fillMaxWidth())
+                3 -> SwitchRow(stringResource(R.string.csv_viewer_infer_types), inferTypes, { inferTypes = it }, Modifier.fillMaxWidth())
                 4 -> {
                     Spacer(Modifier.height(8.dp))
-                    MonoTextField(tableName, { tableName = it }, "Table name", maxLines = 1, pasteButton = false)
-                    SwitchRow("Empty is NULL", emptyAsNull, { emptyAsNull = it }, Modifier.fillMaxWidth())
+                    MonoTextField(tableName, { tableName = it }, stringResource(R.string.csv_viewer_table_name), maxLines = 1, pasteButton = false)
+                    SwitchRow(stringResource(R.string.csv_viewer_empty_as_null), emptyAsNull, { emptyAsNull = it }, Modifier.fillMaxWidth())
                 }
             }
             Spacer(modifier = Modifier.height(16.dp))
@@ -179,24 +194,18 @@ class CsvViewerTool : Tool {
                 return@ToolScaffold
             }
             if (current.rows.isEmpty()) {
-                Text("Enter CSV or a JSON array of objects to see it as a table.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(stringResource(R.string.csv_viewer_empty), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 return@ToolScaffold
             }
             if (current.notice != null) {
                 NoticeText(current.notice)
                 Spacer(Modifier.height(8.dp))
             }
-            val rows = current.rows
+            val rows = remember(current, strings) { current.shownRows(strings) }
             val columns = remember(rows) { rows.maxOf { it.size } }
             val dataRows = rows.size - 1
-            val firsts = listOfNotNull(
-                if (dataRows > DISPLAY_ROWS) "%,d rows".format(DISPLAY_ROWS) else null,
-                if (columns > DISPLAY_COLUMNS) "$DISPLAY_COLUMNS columns" else null
-            ).joinToString(" and ")
             Text(
-                "%,d data %s, %,d %s".format(dataRows, if (dataRows == 1) "row" else "rows", columns, if (columns == 1) "column" else "columns") +
-                    (if (firsts.isNotEmpty()) ", showing the first $firsts" else "") +
-                    (if (fromJson) ", read as JSON" else "") + ". Tap a cell to see all of it.",
+                csvSize(dataRows, columns, fromJson, strings) + " " + stringResource(R.string.csv_viewer_tap_hint),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -204,9 +213,24 @@ class CsvViewerTool : Tool {
             CsvGrid(rows, columns) { row, column -> openCell = row to column }
             openCell?.let { (row, column) ->
                 val value = rows.getOrNull(row)?.getOrNull(column) ?: ""
-                CellDialog(rows.first().getOrNull(column).orEmpty().ifEmpty { "Column ${column + 1}" }, value, { clipboard.setText(AnnotatedString(value)) }) { openCell = null }
+                CellDialog(rows.first().getOrNull(column).orEmpty().ifEmpty { stringResource(R.string.csv_viewer_column, column + 1) }, value, { clipboard.setText(AnnotatedString(value)) }) { openCell = null }
             }
         }
+    }
+}
+
+/** The size of the table, how much of it is on the screen and whether it came [fromJson]. */
+internal fun csvSize(dataRows: Int, columns: Int, fromJson: Boolean, strings: Strings): String {
+    val rowCount = strings.plural(R.plurals.csv_viewer_data_rows, dataRows)
+    val columnCount = strings.plural(R.plurals.csv_viewer_columns, columns)
+    fun text(@StringRes csv: Int, @StringRes json: Int, vararg shown: Any) = strings.get(if (fromJson) json else csv, rowCount, columnCount, *shown)
+    val moreRows = dataRows > DISPLAY_ROWS
+    val moreColumns = columns > DISPLAY_COLUMNS
+    return when {
+        moreRows && moreColumns -> text(R.string.csv_viewer_size_first_both, R.string.csv_viewer_size_first_both_json, DISPLAY_ROWS, DISPLAY_COLUMNS)
+        moreRows -> text(R.string.csv_viewer_size_first_rows, R.string.csv_viewer_size_first_rows_json, DISPLAY_ROWS)
+        moreColumns -> text(R.string.csv_viewer_size_first_columns, R.string.csv_viewer_size_first_columns_json, DISPLAY_COLUMNS)
+        else -> text(R.string.csv_viewer_size, R.string.csv_viewer_size_json)
     }
 }
 
@@ -227,6 +251,7 @@ private fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Un
 @Composable
 private fun CsvGrid(rows: List<List<String>>, columns: Int, onOpen: (row: Int, column: Int) -> Unit) {
     val shown = remember(rows) { rows.take(DISPLAY_ROWS + 1) }
+    val openLabel = stringResource(R.string.csv_viewer_open_cell)
     // Fixed widths from the longest cell, so the columns of all rows line up. Measured, because they have to grow with the font size.
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
@@ -254,7 +279,7 @@ private fun CsvGrid(rows: List<List<String>>, columns: Int, onOpen: (row: Int, c
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier
                                 .width(width)
-                                .clickable(onClickLabel = "Show the whole cell") { onOpen(index, c) }
+                                .clickable(onClickLabel = openLabel) { onOpen(index, c) }
                                 .padding(horizontal = 12.dp, vertical = 6.dp)
                         )
                     }
@@ -273,20 +298,25 @@ private fun CellDialog(column: String, value: String, onCopy: () -> Unit, onDism
         title = { Text(column, maxLines = 2, overflow = TextOverflow.Ellipsis) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
-                SelectionContainer { Text(shown.ifEmpty { "(empty)" }, style = CodeTextStyle) }
+                SelectionContainer { Text(shown.ifEmpty { stringResource(R.string.csv_viewer_cell_empty) }, style = CodeTextStyle) }
                 if (shown.length < value.length) LongTextNote(shown.length, value.length)
             }
         },
-        confirmButton = { TextButton(onClick = onCopy, enabled = value.isNotEmpty()) { Text("Copy") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Close") } }
+        confirmButton = { TextButton(onClick = onCopy, enabled = value.isNotEmpty()) { Text(stringResource(UiR.string.common_copy)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(UiR.string.common_close)) } }
     )
 }
 
-/** Parsed input: [rows] with the header first, the [delimiter] used and the one Auto picks, a [notice] about the data, or an [error] to show. */
+/** Parsed input: [rows] with the header first, the [delimiter] used and the one Auto picks, a [notice] about the data, or an [error] to show. [generatedHeader] when the header is not from the input. */
 internal class CsvTable(
-    val rows: List<List<String>>, val delimiter: Char?, val fromJson: Boolean, val error: String? = null,
-    val notice: String? = null, val autoDelimiter: Char? = null
+    val rows: List<List<String>>, val delimiter: Char?, val fromJson: Boolean, val error: UiText? = null,
+    val notice: UiText? = null, val autoDelimiter: Char? = null, val generatedHeader: Boolean = false
 )
+
+/** The rows for people to read: generated column names follow the app's language. CSV, JSON and SQL keep the names of [readCsvTable]. */
+internal fun CsvTable.shownRows(strings: Strings): List<List<String>> =
+    if (!generatedHeader) rows
+    else listOf(List(rows.first().size) { strings.get(R.string.csv_viewer_column, it + 1) }) + rows.drop(1)
 
 // A first header such as [ID] or {3F-1} followed by a delimiter; [1, or {"a": is JSON with a mistake.
 private val BRACKETED_HEADER = Regex("""^\s*(\[\p{L}[^\]"\r\n]*]|\{[^}":\r\n]*\})[ ]*[,;\t|]""")
@@ -303,23 +333,23 @@ internal fun readCsvTable(input: String, delimiter: Char?, hasHeader: Boolean): 
         } catch (e: StackOverflowError) {
             return CsvTable(emptyList(), null, true, TOO_DEEP)
         } catch (e: TooManyCellsException) {
-            return CsvTable(emptyList(), null, true, e.message)
+            return CsvTable(emptyList(), null, true, e.text)
         } catch (e: Exception) {
             if (delimiter == null && !BRACKETED_HEADER.containsMatchIn(text)) {
-                return CsvTable(emptyList(), null, true, "Couldn't read the input as JSON. ${describeJsonError(e, text)} Use an array of objects, or CSV text.")
+                return CsvTable(emptyList(), null, true, uiText(R.string.csv_viewer_error_json, describeJsonError(e, text)))
             }
         }
     }
     val auto = detectCsvDelimiter(text)
     val d = delimiter ?: auto
     val hint = SEP_LINE.find(text)
-    var notice: String? = null
+    var notice: UiText? = null
     val rows = parseCsv(text.substring(hint?.range?.let { it.last + 1 } ?: 0), d) { line ->
-        notice = "The quote opened on line ${line + if (hint != null) 1 else 0} is never closed, so everything after it is one cell."
+        notice = uiText(R.string.csv_viewer_notice_unclosed_quote, line + if (hint != null) 1 else 0)
     }
     if (hasHeader || rows.isEmpty()) return CsvTable(rows, d, false, notice = notice, autoDelimiter = auto)
     val columns = rows.maxOf { it.size }
-    return CsvTable(listOf((1..columns).map { "Column $it" }) + rows, d, false, notice = notice, autoDelimiter = auto)
+    return CsvTable(listOf((1..columns).map { "Column $it" }) + rows, d, false, notice = notice, autoDelimiter = auto, generatedHeader = true)
 }
 
 // Excel's first line that names the delimiter; it is not data.
@@ -437,8 +467,9 @@ private fun csvInferJsonValue(v: String): JsonElement = when {
 
 private const val MAX_JSON_CELLS = 2_000_000L
 
-private class TooManyCellsException(rows: Int, columns: Int) :
-    Exception("This JSON needs a table of ${"%,d".format(Locale.US, rows)} rows and ${"%,d".format(Locale.US, columns)} columns, which is too large. Its objects may each use different keys.")
+private class TooManyCellsException(rows: Int, columns: Int) : Exception() {
+    val text = uiText(R.string.csv_viewer_error_too_many_cells, uiPlural(R.plurals.csv_viewer_needed_rows, rows), uiPlural(R.plurals.csv_viewer_needed_columns, columns))
+}
 
 /**
  * Rows from a JSON array of objects (or one object): nested keys become dot paths, the header is

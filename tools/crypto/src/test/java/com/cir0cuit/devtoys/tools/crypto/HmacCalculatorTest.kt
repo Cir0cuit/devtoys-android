@@ -1,5 +1,6 @@
 package com.cir0cuit.devtoys.tools.crypto
 
+import com.cir0cuit.devtoys.core.testing.EnglishStrings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -8,6 +9,8 @@ import java.security.MessageDigest
 
 /** Vectors from RFC 2202 (HMAC-MD5/SHA-1) and RFC 4231 (HMAC-SHA-224/256/384/512). */
 class HmacCalculatorTest {
+
+    private val english = EnglishStrings(R.string::class.java)
 
     private val key = "Jefe".toByteArray()
     private val msg = "what do ya want for nothing?".toByteArray()
@@ -125,8 +128,8 @@ class HmacCalculatorTest {
 
     @Test
     fun badKeyEncodingNamesTheField() {
-        val e = runCatching { decodeInput("zz", 1, "Key") }.exceptionOrNull()
-        assertEquals("Key is not valid hex. Use pairs of 0-9 and a-f.", e?.message)
+        val e = runCatching { decodeInput("zz", 1, DecodedText.KEY) }.exceptionOrNull()
+        assertEquals("Key is not valid hex. Use pairs of 0-9 and a-f.", english.of(e))
     }
 
     /** Straight RFC 2104: H((K' xor opad) || H((K' xor ipad) || text)). */

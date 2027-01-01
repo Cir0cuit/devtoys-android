@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Base32 / Base58 / Base85. -->
+<resources>
+    <string name="basen_title" translatable="false">Base32 / Base58 / Base85</string>
+    <string name="basen_description">Encode text as Base32, Base58, Base85 or Base36</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="basen_keywords">base32, base58, base85, ascii85, z85, base36, totp, bitcoin, encode, decode</string>
+
+    <!-- Label of the list to choose Base32, Base58 and so on from -->
+    <string name="basen_encoding">Encoding</string>
+
+    <!-- Errors. %1$s is the character that was found. -->
+    <string name="basen_error_base32_character">\'%1$s\' is not a Base32 character. Use A-Z and 2-7.</string>
+    <string name="basen_error_base32hex_character">\'%1$s\' is not a Base32 character. Use 0-9 and A-V.</string>
+    <string name="basen_error_base32_length">This Base32 has the wrong length. Check that it was copied completely.</string>
+    <!-- %1$s is "Base58" or "Base36" -->
+    <string name="basen_error_too_long">%1$s is meant for short data such as keys and hashes. Use up to 16 KB.</string>
+    <!-- %1$s is a character, %2$s is "Base58" or "Base36" -->
+    <string name="basen_error_alphabet">\'%1$s\' is not in the %2$s alphabet.</string>
+    <!-- %1$d is the number of bytes in the input -->
+    <string name="basen_error_z85_bytes">Z85 needs a multiple of 4 bytes. This input has %1$d; use Ascii85 for any length.</string>
+    <string name="basen_error_z85_length">Z85 text must be a multiple of 5 characters. Check that it was copied completely.</string>
+    <string name="basen_error_ascii85_length">This Ascii85 has one character too many or too few. Check that it was copied completely.</string>
+    <!-- %1$s is a character, %2$s is "Ascii85" or "Z85" -->
+    <string name="basen_error_base85_character">\'%1$s\' is not a valid %2$s character.</string>
+    <!-- %1$s is "Ascii85" or "Z85"; a group is 5 characters that stand for 4 bytes -->
+    <string name="basen_error_base85_range">This %1$s group is out of range. Check the input.</string>
+</resources>

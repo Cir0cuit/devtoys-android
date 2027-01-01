@@ -28,139 +28,148 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.designsystem.LocalSlabColor
 import com.cir0cuit.devtoys.core.ui.FitText
 import com.cir0cuit.devtoys.core.ui.SegmentedRow
+import com.cir0cuit.devtoys.core.ui.Strings
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.rememberStrings
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
 import com.cir0cuit.devtoys.tools.base.ToolDescriptor
 
 internal class HttpStatus(val code: Int, val name: String, val meaning: String)
 
-internal val HTTP_STATUSES = listOf(
-    "1xx Informational" to listOf(
-        HttpStatus(100, "Continue", "Headers received; the client should send the request body."),
-        HttpStatus(101, "Switching Protocols", "The server is switching to the protocol in the Upgrade header, such as WebSocket."),
-        HttpStatus(102, "Processing", "WebDAV: the request was received and is still being processed."),
-        HttpStatus(103, "Early Hints", "Preliminary headers, such as Link preloads, sent before the final response.")
+/** Status codes by group; the first value is the string resource of the group's heading. */
+internal fun httpStatuses(strings: Strings): List<Pair<Int, List<HttpStatus>>> = listOf(
+    R.string.http_group_1xx to listOf(
+        HttpStatus(100, "Continue", strings.get(R.string.http_status_100)),
+        HttpStatus(101, "Switching Protocols", strings.get(R.string.http_status_101)),
+        HttpStatus(102, "Processing", strings.get(R.string.http_status_102)),
+        HttpStatus(103, "Early Hints", strings.get(R.string.http_status_103))
     ),
-    "2xx Success" to listOf(
-        HttpStatus(200, "OK", "The request succeeded."),
-        HttpStatus(201, "Created", "The request succeeded and a new resource was created."),
-        HttpStatus(202, "Accepted", "The request was accepted for processing, which has not finished yet."),
-        HttpStatus(203, "Non-Authoritative Information", "Success, but the payload was modified by a proxy."),
-        HttpStatus(204, "No Content", "Success with no response body."),
-        HttpStatus(205, "Reset Content", "Success; the client should reset the document view, such as a form."),
-        HttpStatus(206, "Partial Content", "Only the byte range asked for in the Range header is returned."),
-        HttpStatus(207, "Multi-Status", "WebDAV: the body holds separate status codes for several resources."),
-        HttpStatus(208, "Already Reported", "WebDAV: members of this binding were already listed earlier."),
-        HttpStatus(226, "IM Used", "The response is the result of instance manipulations, such as a delta.")
+    R.string.http_group_2xx to listOf(
+        HttpStatus(200, "OK", strings.get(R.string.http_status_200)),
+        HttpStatus(201, "Created", strings.get(R.string.http_status_201)),
+        HttpStatus(202, "Accepted", strings.get(R.string.http_status_202)),
+        HttpStatus(203, "Non-Authoritative Information", strings.get(R.string.http_status_203)),
+        HttpStatus(204, "No Content", strings.get(R.string.http_status_204)),
+        HttpStatus(205, "Reset Content", strings.get(R.string.http_status_205)),
+        HttpStatus(206, "Partial Content", strings.get(R.string.http_status_206)),
+        HttpStatus(207, "Multi-Status", strings.get(R.string.http_status_207)),
+        HttpStatus(208, "Already Reported", strings.get(R.string.http_status_208)),
+        HttpStatus(226, "IM Used", strings.get(R.string.http_status_226))
     ),
-    "3xx Redirection" to listOf(
-        HttpStatus(300, "Multiple Choices", "The resource has several representations to choose from."),
-        HttpStatus(301, "Moved Permanently", "The resource has a new permanent URL, given in Location."),
-        HttpStatus(302, "Found", "The resource is temporarily at another URL, given in Location."),
-        HttpStatus(303, "See Other", "Fetch the result from another URL with GET."),
-        HttpStatus(304, "Not Modified", "The cached copy is still valid; no body is sent."),
-        HttpStatus(305, "Use Proxy", "Deprecated: the resource must be accessed through a proxy."),
-        HttpStatus(307, "Temporary Redirect", "Like 302, but the method and body must not change."),
-        HttpStatus(308, "Permanent Redirect", "Like 301, but the method and body must not change.")
+    R.string.http_group_3xx to listOf(
+        HttpStatus(300, "Multiple Choices", strings.get(R.string.http_status_300)),
+        HttpStatus(301, "Moved Permanently", strings.get(R.string.http_status_301)),
+        HttpStatus(302, "Found", strings.get(R.string.http_status_302)),
+        HttpStatus(303, "See Other", strings.get(R.string.http_status_303)),
+        HttpStatus(304, "Not Modified", strings.get(R.string.http_status_304)),
+        HttpStatus(305, "Use Proxy", strings.get(R.string.http_status_305)),
+        HttpStatus(307, "Temporary Redirect", strings.get(R.string.http_status_307)),
+        HttpStatus(308, "Permanent Redirect", strings.get(R.string.http_status_308))
     ),
-    "4xx Client error" to listOf(
-        HttpStatus(400, "Bad Request", "The request is malformed or invalid."),
-        HttpStatus(401, "Unauthorized", "Authentication is missing or invalid."),
-        HttpStatus(402, "Payment Required", "Reserved; some APIs use it when payment is needed."),
-        HttpStatus(403, "Forbidden", "Authenticated, but not allowed to access this resource."),
-        HttpStatus(404, "Not Found", "No resource exists at this URL."),
-        HttpStatus(405, "Method Not Allowed", "The resource does not support this HTTP method."),
-        HttpStatus(406, "Not Acceptable", "No representation matches the Accept headers."),
-        HttpStatus(407, "Proxy Authentication Required", "The client must authenticate with the proxy first."),
-        HttpStatus(408, "Request Timeout", "The server gave up waiting for the request."),
-        HttpStatus(409, "Conflict", "The request conflicts with the current state of the resource."),
-        HttpStatus(410, "Gone", "The resource was removed permanently."),
-        HttpStatus(411, "Length Required", "The request needs a Content-Length header."),
-        HttpStatus(412, "Precondition Failed", "A conditional header, such as If-Match, did not hold."),
-        HttpStatus(413, "Content Too Large", "The request body is larger than the server allows. Formerly Payload Too Large."),
-        HttpStatus(414, "URI Too Long", "The URL is longer than the server will process."),
-        HttpStatus(415, "Unsupported Media Type", "The server does not accept this Content-Type."),
-        HttpStatus(416, "Range Not Satisfiable", "The requested byte range is outside the resource."),
-        HttpStatus(417, "Expectation Failed", "The Expect header cannot be met."),
-        HttpStatus(418, "I'm a teapot", "April Fools' joke from RFC 2324; the server refuses to brew coffee."),
-        HttpStatus(421, "Misdirected Request", "The request reached a server that cannot answer for this host."),
-        HttpStatus(422, "Unprocessable Content", "The syntax is valid, but the content fails validation. Formerly Unprocessable Entity."),
-        HttpStatus(423, "Locked", "WebDAV: the resource is locked."),
-        HttpStatus(424, "Failed Dependency", "WebDAV: an action this request depends on failed."),
-        HttpStatus(425, "Too Early", "The server will not process a request that might be replayed."),
-        HttpStatus(426, "Upgrade Required", "The client must switch to the protocol in the Upgrade header."),
-        HttpStatus(428, "Precondition Required", "The request must be conditional, such as with If-Match."),
-        HttpStatus(429, "Too Many Requests", "Rate limit hit; see Retry-After for when to try again."),
-        HttpStatus(431, "Request Header Fields Too Large", "One header, or all headers together, are too large."),
-        HttpStatus(451, "Unavailable For Legal Reasons", "Access is blocked for legal reasons, such as censorship.")
+    R.string.http_group_4xx to listOf(
+        HttpStatus(400, "Bad Request", strings.get(R.string.http_status_400)),
+        HttpStatus(401, "Unauthorized", strings.get(R.string.http_status_401)),
+        HttpStatus(402, "Payment Required", strings.get(R.string.http_status_402)),
+        HttpStatus(403, "Forbidden", strings.get(R.string.http_status_403)),
+        HttpStatus(404, "Not Found", strings.get(R.string.http_status_404)),
+        HttpStatus(405, "Method Not Allowed", strings.get(R.string.http_status_405)),
+        HttpStatus(406, "Not Acceptable", strings.get(R.string.http_status_406)),
+        HttpStatus(407, "Proxy Authentication Required", strings.get(R.string.http_status_407)),
+        HttpStatus(408, "Request Timeout", strings.get(R.string.http_status_408)),
+        HttpStatus(409, "Conflict", strings.get(R.string.http_status_409)),
+        HttpStatus(410, "Gone", strings.get(R.string.http_status_410)),
+        HttpStatus(411, "Length Required", strings.get(R.string.http_status_411)),
+        HttpStatus(412, "Precondition Failed", strings.get(R.string.http_status_412)),
+        HttpStatus(413, "Content Too Large", strings.get(R.string.http_status_413)),
+        HttpStatus(414, "URI Too Long", strings.get(R.string.http_status_414)),
+        HttpStatus(415, "Unsupported Media Type", strings.get(R.string.http_status_415)),
+        HttpStatus(416, "Range Not Satisfiable", strings.get(R.string.http_status_416)),
+        HttpStatus(417, "Expectation Failed", strings.get(R.string.http_status_417)),
+        HttpStatus(418, "I'm a teapot", strings.get(R.string.http_status_418)),
+        HttpStatus(421, "Misdirected Request", strings.get(R.string.http_status_421)),
+        HttpStatus(422, "Unprocessable Content", strings.get(R.string.http_status_422)),
+        HttpStatus(423, "Locked", strings.get(R.string.http_status_423)),
+        HttpStatus(424, "Failed Dependency", strings.get(R.string.http_status_424)),
+        HttpStatus(425, "Too Early", strings.get(R.string.http_status_425)),
+        HttpStatus(426, "Upgrade Required", strings.get(R.string.http_status_426)),
+        HttpStatus(428, "Precondition Required", strings.get(R.string.http_status_428)),
+        HttpStatus(429, "Too Many Requests", strings.get(R.string.http_status_429)),
+        HttpStatus(431, "Request Header Fields Too Large", strings.get(R.string.http_status_431)),
+        HttpStatus(451, "Unavailable For Legal Reasons", strings.get(R.string.http_status_451))
     ),
-    "5xx Server error" to listOf(
-        HttpStatus(500, "Internal Server Error", "An unexpected error occurred on the server."),
-        HttpStatus(501, "Not Implemented", "The server does not support this functionality."),
-        HttpStatus(502, "Bad Gateway", "A gateway or proxy got an invalid response from upstream."),
-        HttpStatus(503, "Service Unavailable", "The server is overloaded or down for maintenance."),
-        HttpStatus(504, "Gateway Timeout", "A gateway or proxy got no timely response from upstream."),
-        HttpStatus(505, "HTTP Version Not Supported", "The server does not support this HTTP version."),
-        HttpStatus(506, "Variant Also Negotiates", "Content negotiation is misconfigured into a loop."),
-        HttpStatus(507, "Insufficient Storage", "WebDAV: the server cannot store what is needed to finish."),
-        HttpStatus(508, "Loop Detected", "WebDAV: an infinite loop was found while processing."),
-        HttpStatus(510, "Not Extended", "The request needs further extensions to be fulfilled."),
-        HttpStatus(511, "Network Authentication Required", "Sign in to the network first, such as a captive portal.")
+    R.string.http_group_5xx to listOf(
+        HttpStatus(500, "Internal Server Error", strings.get(R.string.http_status_500)),
+        HttpStatus(501, "Not Implemented", strings.get(R.string.http_status_501)),
+        HttpStatus(502, "Bad Gateway", strings.get(R.string.http_status_502)),
+        HttpStatus(503, "Service Unavailable", strings.get(R.string.http_status_503)),
+        HttpStatus(504, "Gateway Timeout", strings.get(R.string.http_status_504)),
+        HttpStatus(505, "HTTP Version Not Supported", strings.get(R.string.http_status_505)),
+        HttpStatus(506, "Variant Also Negotiates", strings.get(R.string.http_status_506)),
+        HttpStatus(507, "Insufficient Storage", strings.get(R.string.http_status_507)),
+        HttpStatus(508, "Loop Detected", strings.get(R.string.http_status_508)),
+        HttpStatus(510, "Not Extended", strings.get(R.string.http_status_510)),
+        HttpStatus(511, "Network Authentication Required", strings.get(R.string.http_status_511))
     )
 )
 
-internal fun filterStatuses(query: String): List<Pair<String, List<HttpStatus>>> {
+internal fun filterStatuses(query: String, all: List<Pair<Int, List<HttpStatus>>>): List<Pair<Int, List<HttpStatus>>> {
     val q = query.trim()
-    if (q.isEmpty()) return HTTP_STATUSES
-    return HTTP_STATUSES.mapNotNull { (group, statuses) ->
+    if (q.isEmpty()) return all
+    return all.mapNotNull { (group, statuses) ->
         statuses.filter {
             it.code.toString().startsWith(q) || it.name.contains(q, ignoreCase = true) || it.meaning.contains(q, ignoreCase = true)
         }.takeIf { it.isNotEmpty() }?.let { group to it }
     }
 }
 
-internal fun filterHeaders(query: String): List<Pair<String, List<HttpHeader>>> {
+internal fun filterHeaders(query: String, all: List<Pair<Int, List<HttpHeader>>>): List<Pair<Int, List<HttpHeader>>> {
     val q = query.trim()
-    if (q.isEmpty()) return HTTP_HEADERS
-    return HTTP_HEADERS.mapNotNull { (group, headers) ->
+    if (q.isEmpty()) return all
+    return all.mapNotNull { (group, headers) ->
         headers.filter { it.name.contains(q, ignoreCase = true) || it.description.contains(q, ignoreCase = true) }
             .takeIf { it.isNotEmpty() }?.let { group to it }
     }
 }
 
-private val TABS = listOf("Status", "Methods", "Headers")
+private val TABS = listOf(R.string.http_tab_status, R.string.http_tab_methods, R.string.http_tab_headers)
 
 class HttpStatusTool : Tool {
     override val descriptor = ToolDescriptor(
         "http-status",
-        "HTTP Reference",
-        "HTTP status codes, methods and headers",
+        R.string.http_title,
+        R.string.http_description,
         Icons.Default.Http,
         ToolCategory.NETWORK_SYSTEM,
-        listOf("http", "status", "codes", "methods", "headers", "cors", "rfc")
+        R.string.http_keywords
     )
 
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
     override fun Content(modifier: Modifier) {
+        val strings = rememberStrings()
+        val allStatuses = remember(strings) { httpStatuses(strings) }
+        val allMethods = remember(strings) { httpMethods(strings) }
+        val allHeaders = remember(strings) { httpHeaders(strings) }
         var tab by rememberSaveable { mutableIntStateOf(0) }
         // One query per tab: a status code searched on Status would leave Methods and Headers empty.
         var queries by rememberSaveable { mutableStateOf(List(TABS.size) { "" }) }
         val query = queries[tab]
-        var collapsed by rememberSaveable { mutableStateOf(listOf<String>()) }
+        var collapsed by rememberSaveable { mutableStateOf(listOf<Int>()) }
         var detailCode by rememberSaveable { mutableStateOf<Int?>(null) }
         val clipboardManager = LocalClipboardManager.current
         val focusManager = LocalFocusManager.current
@@ -168,25 +177,25 @@ class HttpStatusTool : Tool {
         val listStates = queries.map { rememberTopListState(it.trim()) } // each tab keeps its own position
         val q = query.trim()
 
-        ToolScaffold(descriptor.title, modifier = modifier, scrollable = false) {
-            SegmentedRow(TABS.indices.toList(), tab, { tab = it }) { TABS[it] }
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier, scrollable = false) {
+            SegmentedRow(TABS.indices.toList(), tab, { tab = it }) { stringResource(TABS[it]) }
             Spacer(Modifier.height(8.dp))
             SearchField(
                 query,
                 { value -> queries = queries.mapIndexed { i, old -> if (i == tab) value else old } },
-                when (tab) { 0 -> "Search by code or name"; 1 -> "Search methods"; else -> "Search headers" }
+                when (tab) { 0 -> stringResource(R.string.http_search_status); 1 -> stringResource(R.string.http_search_methods); else -> stringResource(R.string.http_search_headers) }
             )
             key(tab) {
                 LazyColumn(state = listStates[tab], modifier = Modifier.fillMaxSize()) {
                     when (tab) {
                         0 -> {
-                            val groups = filterStatuses(q)
-                            if (groups.isEmpty()) item { EmptyHint("No status code matches \"$q\". Try a number like 404 or a word like redirect.") }
+                            val groups = filterStatuses(q, allStatuses)
+                            if (groups.isEmpty()) item { EmptyHint(stringResource(R.string.http_empty_status, q)) }
                             groups.forEach { (group, statuses) ->
                                 // While searching every match is shown, so collapsing is disabled.
                                 val isExpanded = q.isNotEmpty() || group !in collapsed
                                 item(key = group) {
-                                    SectionHeader(group, isExpanded, onToggle = if (q.isNotEmpty()) null else {
+                                    SectionHeader(stringResource(group), isExpanded, onToggle = if (q.isNotEmpty()) null else {
                                         { collapsed = if (isExpanded) collapsed + group else collapsed - group }
                                     })
                                 }
@@ -203,15 +212,15 @@ class HttpStatusTool : Tool {
                             }
                         }
                         1 -> {
-                            val methods = HTTP_METHODS.filter { q.isEmpty() || it.name.contains(q, true) || it.description.contains(q, true) }
-                            if (methods.isEmpty()) item { EmptyHint("No method matches \"$q\". Try a name like PATCH or a word like tunnel.") }
+                            val methods = allMethods.filter { q.isEmpty() || it.name.contains(q, true) || it.description.contains(q, true) }
+                            if (methods.isEmpty()) item { EmptyHint(stringResource(R.string.http_empty_methods, q)) }
                             items(methods, key = { it.name }) { MethodRow(it) { copy(it.name) } }
                         }
                         else -> {
-                            val groups = filterHeaders(q)
-                            if (groups.isEmpty()) item { EmptyHint("No header matches \"$q\". Try a name like Cache-Control or a word like cookie.") }
+                            val groups = filterHeaders(q, allHeaders)
+                            if (groups.isEmpty()) item { EmptyHint(stringResource(R.string.http_empty_headers, q)) }
                             groups.forEach { (group, headers) ->
-                                item(key = "h/$group") { SectionHeader(group, true, onToggle = null) }
+                                item(key = "h/$group") { SectionHeader(stringResource(group), true, onToggle = null) }
                                 items(headers, key = { "h/${it.name}" }) { header ->
                                     HeaderRow(header) { copy("${header.name}: ${header.example}") }
                                 }
@@ -223,7 +232,7 @@ class HttpStatusTool : Tool {
             }
         }
 
-        val detail = detailCode?.let { code -> HTTP_STATUSES.flatMap { it.second }.find { it.code == code } }
+        val detail = detailCode?.let { code -> allStatuses.flatMap { it.second }.find { it.code == code } }
         if (detail != null) {
             ModalBottomSheet(onDismissRequest = { detailCode = null }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
                 StatusDetail(detail) { copy("${detail.code} ${detail.name}") }
@@ -238,7 +247,7 @@ private fun StatusRow(status: HttpStatus, onOpen: () -> Unit, onCopy: () -> Unit
     Row(
         Modifier
             .fillMaxWidth()
-            .combinedClickable(onClickLabel = "Show details", onLongClickLabel = "Copy status line", onLongClick = onCopy, onClick = onOpen)
+            .combinedClickable(onClickLabel = stringResource(R.string.http_show_details), onLongClickLabel = stringResource(R.string.http_copy_status_line), onLongClick = onCopy, onClick = onOpen)
             .padding(vertical = 8.dp)
     ) {
         Text(
@@ -261,7 +270,7 @@ private fun StatusDetail(status: HttpStatus, onCopy: () -> Unit) {
         Text(status.meaning, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 4.dp))
         HTTP_STATUS_TIPS[status.code]?.let {
             Text(
-                it,
+                stringResource(it),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 8.dp)
@@ -269,15 +278,15 @@ private fun StatusDetail(status: HttpStatus, onCopy: () -> Unit) {
         }
         LabeledSlab(
             listOfNotNull(
-                "Defined in" to httpSpec(status.code),
-                HTTP_STATUS_HEADERS[status.code]?.let { "Related headers" to it },
-                "Has a body" to if (httpHasBody(status.code)) "Yes" else "No",
-                "Cacheable by default" to if (status.code in CACHEABLE_BY_DEFAULT) "Yes" else "No",
-                "Worth retrying" to if (status.code in WORTH_RETRYING) "Yes, after a delay" else "No"
+                stringResource(R.string.http_defined_in) to httpSpec(status.code, rememberStrings()),
+                HTTP_STATUS_HEADERS[status.code]?.let { stringResource(R.string.http_related_headers) to it },
+                stringResource(R.string.http_has_body) to yesNo(httpHasBody(status.code)),
+                stringResource(R.string.http_cacheable_by_default) to yesNo(status.code in CACHEABLE_BY_DEFAULT),
+                stringResource(R.string.http_worth_retrying) to stringResource(if (status.code in WORTH_RETRYING) R.string.http_yes_after_delay else R.string.http_no)
             ),
             Modifier.padding(top = 16.dp)
         )
-        TextButton(onClick = onCopy, modifier = Modifier.padding(top = 8.dp)) { Text("Copy status line") }
+        TextButton(onClick = onCopy, modifier = Modifier.padding(top = 8.dp)) { Text(stringResource(R.string.http_copy_status_line)) }
     }
 }
 
@@ -286,7 +295,7 @@ private fun MethodRow(method: HttpMethod, onCopy: () -> Unit) {
     Column(
         Modifier
             .fillMaxWidth()
-            .clickable(onClickLabel = "Copy method", onClick = onCopy)
+            .clickable(onClickLabel = stringResource(R.string.http_copy_method), onClick = onCopy)
             .padding(vertical = 8.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -297,13 +306,16 @@ private fun MethodRow(method: HttpMethod, onCopy: () -> Unit) {
             CopyIcon()
         }
         Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Flag("Safe", if (method.safe) "Yes" else "No", Modifier.weight(1f))
-            Flag("Idempotent", if (method.idempotent) "Yes" else "No", Modifier.weight(1f))
-            Flag("Cacheable", method.cacheable, Modifier.weight(1f))
-            Flag("Body", method.requestBody, Modifier.weight(1f))
+            Flag(stringResource(R.string.http_flag_safe), yesNo(method.safe), Modifier.weight(1f))
+            Flag(stringResource(R.string.http_flag_idempotent), yesNo(method.idempotent), Modifier.weight(1f))
+            Flag(stringResource(R.string.http_flag_cacheable), method.cacheable, Modifier.weight(1f))
+            Flag(stringResource(R.string.http_flag_body), method.requestBody, Modifier.weight(1f))
         }
     }
 }
+
+@Composable
+private fun yesNo(value: Boolean): String = stringResource(if (value) R.string.http_yes else R.string.http_no)
 
 @Composable
 private fun Flag(label: String, value: String, modifier: Modifier) {
@@ -318,7 +330,7 @@ private fun HeaderRow(header: HttpHeader, onCopy: () -> Unit) {
     Column(Modifier.fillMaxWidth().padding(bottom = 16.dp)) {
         Text(header.name, style = CodeTextStyle, color = MaterialTheme.colorScheme.primary)
         Text(
-            "${header.kind}. ${header.description}",
+            stringResource(R.string.http_header_note, header.kind, header.description),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 2.dp, bottom = 6.dp)
@@ -326,7 +338,7 @@ private fun HeaderRow(header: HttpHeader, onCopy: () -> Unit) {
         Surface(
             color = LocalSlabColor.current,
             shape = MaterialTheme.shapes.medium,
-            modifier = Modifier.fillMaxWidth().clickable(onClickLabel = "Copy header", onClick = onCopy)
+            modifier = Modifier.fillMaxWidth().clickable(onClickLabel = stringResource(R.string.http_copy_header), onClick = onCopy)
         ) {
             Row(Modifier.padding(start = 12.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(

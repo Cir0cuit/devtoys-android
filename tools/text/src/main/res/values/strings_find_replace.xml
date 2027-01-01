@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Find & Replace -->
+<resources>
+    <string name="find_replace_title">Find &amp; Replace</string>
+    <string name="find_replace_description">Replace text or regex matches</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="find_replace_keywords">find, replace, search, regex, substitute, sed</string>
+
+    <!-- Labels of the two input fields -->
+    <string name="find_replace_find">Find</string>
+    <string name="find_replace_with">Replace with</string>
+    <!-- %1$s is a list of codes the user can type -->
+    <string name="find_replace_with_syntax">Replace with (%1$s)</string>
+
+    <!-- Switches, keep them short -->
+    <string name="find_replace_whole_word">Whole word</string>
+    <!-- The signs ^ and $ match at every line. Keep the signs. -->
+    <string name="find_replace_multiline">^$ per line</string>
+    <!-- The sign . matches a line break too. Keep the sign. -->
+    <string name="find_replace_dot_all">. matches newline</string>
+
+    <!-- Heading above the result -->
+    <string name="find_replace_result">Result</string>
+    <plurals name="find_replace_count">
+        <item quantity="one">%1$d match replaced</item>
+        <item quantity="other">%1$d matches replaced</item>
+    </plurals>
+    <string name="find_replace_share_result">Share result</string>
+    <string name="find_replace_copy_result">Copy result</string>
+
+    <!-- Errors. %1$s is a technical description, often in English. "Regex" is the switch text_shared_regex. -->
+    <string name="find_replace_error_pattern">Invalid pattern: %1$s. Escape special characters with \\ or turn off Regex.</string>
+    <string name="find_replace_error_pattern_at">Invalid pattern: %1$s near position %2$d. Escape special characters with \\ or turn off Regex.</string>
+    <!-- %2$s and %3$s are what to type instead of the sign -->
+    <string name="find_replace_error_replacement">Invalid replacement: %1$s. Write a literal $ as %2$s and a literal \\ as %3$s.</string>
+    <string name="find_replace_error_group">Invalid replacement: %1$s. Use a group number that exists in the pattern.</string>
+</resources>

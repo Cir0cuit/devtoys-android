@@ -1,5 +1,7 @@
 package com.cir0cuit.devtoys.tools.text
 
+import com.cir0cuit.devtoys.core.testing.EnglishStrings
+import com.cir0cuit.devtoys.core.ui.R as UiR
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -14,12 +16,14 @@ import kotlinx.coroutines.runBlocking
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.atomic.AtomicInteger
 
+private val english = EnglishStrings(R.string::class.java, R.plurals::class.java, UiR.string::class.java, UiR.plurals::class.java)
+
 class StringEscapeTest {
     private val sample = "Say \"hi\"\n\tto caf" + Char(0xE9) + " \\ $5 'quoted' " + String(Character.toChars(0x1F600)) + Char(1)
 
     @Test fun roundTripsEveryFormat() {
         EscapeFormat.entries.forEach { f ->
-            assertEquals(f.label, sample, unescapeString(escapeString(sample, f), f))
+            assertEquals(english.of(f.label), sample, unescapeString(escapeString(sample, f), f))
         }
     }
 
@@ -56,11 +60,25 @@ class StringEscapeTest {
             unescapeString("ab\\q", EscapeFormat.JSON)
             fail()
         } catch (e: IllegalArgumentException) {
-            assertTrue(e.message, e.message!!.contains("position 3"))
+            assertEquals("Unknown escape \\q at position 3. Write a literal backslash as \\\\.", english.of(e))
         }
         assertFails { unescapeString("\\u12", EscapeFormat.JAVA) }
         assertFails { unescapeString("abc\\", EscapeFormat.JAVA) }
         assertFails { unescapeString("\"a\"b\"", EscapeFormat.CSV) }
+    }
+
+    @Test fun errorTexts() {
+        fun error(s: String, format: EscapeFormat) = english.of(runCatching { unescapeString(s, format) }.exceptionOrNull())
+        assertEquals("Invalid escape at position 1: expected 4 hex digits. Write a literal backslash as \\\\.", error("\\u12", EscapeFormat.JAVA))
+        val oneDigit = error("\\u{g}", EscapeFormat.JAVA)!!
+        assertTrue(oneDigit, oneDigit.endsWith(": expected 1 hex digit. Write a literal backslash as \\\\."))
+        assertEquals("Lone backslash at position 4. Write a literal backslash as \\\\.", error("abc\\", EscapeFormat.JAVA))
+        assertEquals("Invalid \\u{…} escape at position 1. Use 1 to 6 hex digits between the braces.", error("\\u{}", EscapeFormat.JAVA))
+        assertEquals("Code point at position 1 is above U+10FFFF. Use at most 6 hex digits up to 10FFFF.", error("\\u{110000}", EscapeFormat.UNICODE))
+        assertEquals("Unclosed single quote at position 1. Add the closing '.", error("'a", EscapeFormat.SHELL))
+        assertEquals("Unclosed double quote. Add the closing \".", error("\"a", EscapeFormat.SHELL))
+        assertEquals("The field starts with a quote but does not end with one. Add the closing \".", error("\"a", EscapeFormat.CSV))
+        assertEquals("Unpaired quote inside the field. Double every quote inside a quoted field (\"\").", error("\"a\"b\"", EscapeFormat.CSV))
     }
 
     @Test fun octalEscapes() {
@@ -97,7 +115,7 @@ class TextStatsTest {
         val s = computeTextStats("Hello world. Hello again!\r\nSecond line\r\n")
         assertEquals(6, s.words)
         assertEquals(2, s.lines)
-        assertEquals("CRLF", s.lineEndings)
+        assertEquals("CRLF", english.of(s.lineEndings))
         assertEquals("hello" to 2, s.topWords.first())
         assertEquals(25, s.longestLine)
     }
@@ -128,8 +146,18 @@ class TextStatsTest {
     @Test fun emptyAndMixed() {
         val empty = computeTextStats("")
         assertEquals(0, empty.lines)
-        assertEquals("None", empty.lineEndings)
-        assertEquals("Mixed (1 LF, 1 CRLF)", computeTextStats("a\nb\r\nc").lineEndings)
+        assertEquals("None", english.of(empty.lineEndings))
+        assertEquals("Mixed (1 LF, 1 CRLF)", english.of(computeTextStats("a\nb\r\nc").lineEndings))
+    }
+
+    @Test fun rowsForTheScreen() {
+        val rows = statRows(computeTextStats("Hello world\n\n€"), english).toMap()
+        assertEquals("3 (2 not blank)", rows["Lines"])
+        assertEquals("11 characters", rows["Longest line"])
+        assertEquals("LF", rows["Line endings"])
+        assertEquals("UTF-8 16 · UTF-16 28 · Latin-1 not encodable", rows["Bytes"])
+        assertEquals("under 1 min", rows["Reading time"])
+        assertEquals("0 min", statRows(computeTextStats(""), english).toMap()["Reading time"])
     }
 }
 
@@ -225,7 +253,7 @@ class UnicodeInspectorTest {
     }
 
     @Test fun normalization() {
-        val rows = normalizationRows("e" + Char(0x301))
+        val rows = normalizationRows("e" + Char(0x301), english)
         assertEquals(Char(0xE9).toString(), rows[0].second)
         assertTrue(rows[1].first.contains("same as input"))
     }
@@ -336,13 +364,13 @@ class TextToolFixesTest {
     }
 
     @Test fun replacementHintKeepsDoubleBackslashTogether() {
-        val error = findAndReplace("abc", "b", "a $", ReplaceOptions(regex = true)).error!!
+        val error = english.of(findAndReplace("abc", "b", "a $", ReplaceOptions(regex = true)).error)!!
         assertTrue(error, error.endsWith("\\" + Char(0x2060) + "\\."))
     }
 
     @Test fun lineOutputTitleHasNoCountOnError() {
-        assertEquals("Output", outputTitle(computeLines("a\nb", "Filter", LineOptions(pattern = "a(", regex = true))))
-        assertEquals("Output, 1 of 2 lines", outputTitle(computeLines("a\nb", "Filter", LineOptions(pattern = "a"))))
+        assertEquals("Output", outputTitle(computeLines("a\nb", "Filter", LineOptions(pattern = "a(", regex = true)), english))
+        assertEquals("Output, 1 of 2 lines", outputTitle(computeLines("a\nb", "Filter", LineOptions(pattern = "a")), english))
     }
 }
 

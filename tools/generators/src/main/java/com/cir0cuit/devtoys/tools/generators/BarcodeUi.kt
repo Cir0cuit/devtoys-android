@@ -41,12 +41,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.designsystem.LocalSlabColor
+import com.cir0cuit.devtoys.core.ui.R as UiR
+import com.cir0cuit.devtoys.core.ui.UiException
+import com.cir0cuit.devtoys.core.ui.asString
 import com.cir0cuit.devtoys.core.ui.copySensitive
+import com.cir0cuit.devtoys.core.ui.rememberStrings
 import com.cir0cuit.devtoys.core.ui.shareText
 import com.google.zxing.client.result.AddressBookParsedResult
 import com.google.zxing.client.result.CalendarParsedResult
@@ -69,14 +74,15 @@ import kotlinx.coroutines.withContext
 internal fun ScanResultCard(hit: ScanHit, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val clipboard = LocalClipboardManager.current
-    val info = remember(hit) { describeScan(hit) }
+    val strings = rememberStrings()
+    val info = remember(hit, strings) { describeScan(hit, strings) }
     val actions = remember(hit) { scanActions(info.parsed) }
-    val rows = info.rows + ((if (info.rows.isEmpty()) "Text" else "Raw text") to hit.text)
+    val rows = info.rows + (stringResource(if (info.rows.isEmpty()) R.string.qr_gen_field_text else R.string.qr_gen_field_raw_text) to hit.text)
     Surface(modifier.fillMaxWidth(), color = LocalSlabColor.current, shape = MaterialTheme.shapes.medium) {
         Column(Modifier.padding(vertical = 8.dp)) {
             FlowRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text(info.typeLabel, style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(end = 12.dp))
-                val format = formatLabel(hit.format) + (hit.ecLevel?.let { " · EC $it" } ?: "")
+                val format = listOfNotNull(formatLabel(hit.format).asString(), hit.ecLevel?.let { stringResource(R.string.qr_gen_scan_ec, it) }).joinToString(" · ")
                 Text(format, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             rows.forEach { (label, value) ->
@@ -86,7 +92,7 @@ internal fun ScanResultCard(hit: ScanHit, modifier: Modifier = Modifier) {
                         SelectionContainer { Text(value, style = CodeTextStyle) }
                     }
                     IconButton(onClick = { if (hit.isSecret) copySensitive(context, value) else clipboard.setText(AnnotatedString(value)) }) {
-                        Icon(Icons.Default.ContentCopy, contentDescription = "Copy $label", modifier = Modifier.size(20.dp))
+                        Icon(Icons.Default.ContentCopy, contentDescription = stringResource(UiR.string.common_copy_named, label), modifier = Modifier.size(20.dp))
                     }
                 }
             }
@@ -96,10 +102,10 @@ internal fun ScanResultCard(hit: ScanHit, modifier: Modifier = Modifier) {
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 actions.forEachIndexed { i, (label, run) ->
-                    if (i == 0) FilledTonalButton(onClick = { run(context) }) { Text(label) }
-                    else OutlinedButton(onClick = { run(context) }) { Text(label) }
+                    if (i == 0) FilledTonalButton(onClick = { run(context) }) { Text(stringResource(label)) }
+                    else OutlinedButton(onClick = { run(context) }) { Text(stringResource(label)) }
                 }
-                OutlinedButton(onClick = { shareText(context, hit.text) }) { Text("Share") }
+                OutlinedButton(onClick = { shareText(context, hit.text) }) { Text(stringResource(UiR.string.common_share)) }
             }
         }
     }
@@ -109,22 +115,22 @@ private fun startSafely(context: Context, intent: Intent) {
     try {
         context.startActivity(intent)
     } catch (e: ActivityNotFoundException) {
-        Toast.makeText(context, "No app on this device can open this.", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, R.string.qr_gen_no_app, Toast.LENGTH_SHORT).show()
     } catch (e: SecurityException) {
-        Toast.makeText(context, "The app that handles this refused the request.", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, R.string.qr_gen_app_refused, Toast.LENGTH_SHORT).show()
     }
 }
 
 /** Actions for a parsed scan; none of them needs a permission. */
-private fun scanActions(p: ParsedResult): List<Pair<String, (Context) -> Unit>> = when (p) {
-    is URIParsedResult -> listOf("Open link" to { c: Context -> startSafely(c, Intent(Intent.ACTION_VIEW, Uri.parse(p.getURI()).normalizeScheme())) })
-    is WifiParsedResult -> buildList<Pair<String, (Context) -> Unit>> {
+private fun scanActions(p: ParsedResult): List<Pair<Int, (Context) -> Unit>> = when (p) {
+    is URIParsedResult -> listOf(R.string.qr_gen_action_open_link to { c: Context -> startSafely(c, Intent(Intent.ACTION_VIEW, Uri.parse(p.getURI()).normalizeScheme())) })
+    is WifiParsedResult -> buildList<Pair<Int, (Context) -> Unit>> {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && !p.networkEncryption.equals("WEP", true)) {
-            add("Join network" to { c: Context -> joinWifi(c, p) })
+            add(R.string.qr_gen_action_join_network to { c: Context -> joinWifi(c, p) })
         }
-        if (!p.password.isNullOrEmpty()) add("Copy password" to { c: Context -> copySensitive(c, p.password) })
+        if (!p.password.isNullOrEmpty()) add(R.string.qr_gen_action_copy_password to { c: Context -> copySensitive(c, p.password) })
     }
-    is AddressBookParsedResult -> listOf("Add contact" to { c: Context ->
+    is AddressBookParsedResult -> listOf(R.string.qr_gen_action_add_contact to { c: Context ->
         startSafely(c, Intent(ContactsContract.Intents.Insert.ACTION).apply {
             type = ContactsContract.RawContacts.CONTENT_TYPE
             p.names?.firstOrNull()?.let { putExtra(ContactsContract.Intents.Insert.NAME, it) }
@@ -138,7 +144,7 @@ private fun scanActions(p: ParsedResult): List<Pair<String, (Context) -> Unit>> 
             p.note?.let { putExtra(ContactsContract.Intents.Insert.NOTES, it) }
         })
     })
-    is EmailAddressParsedResult -> listOf("Write email" to { c: Context ->
+    is EmailAddressParsedResult -> listOf(R.string.qr_gen_action_write_email to { c: Context ->
         startSafely(c, Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:")).apply {
             putExtra(Intent.EXTRA_EMAIL, p.tos ?: emptyArray<String>())
             p.getCCs()?.let { putExtra(Intent.EXTRA_CC, it) }
@@ -146,13 +152,13 @@ private fun scanActions(p: ParsedResult): List<Pair<String, (Context) -> Unit>> 
             p.body?.let { putExtra(Intent.EXTRA_TEXT, it) }
         })
     })
-    is SMSParsedResult -> listOf("Write SMS" to { c: Context ->
+    is SMSParsedResult -> listOf(R.string.qr_gen_action_write_sms to { c: Context ->
         val to = p.numbers?.joinToString(";").orEmpty()
         startSafely(c, Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:" + Uri.encode(to))).apply { p.body?.let { putExtra("sms_body", it) } })
     })
-    is TelParsedResult -> listOf("Dial" to { c: Context -> startSafely(c, Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + Uri.encode(p.number)))) })
-    is GeoParsedResult -> listOf("Open map" to { c: Context -> startSafely(c, Intent(Intent.ACTION_VIEW, Uri.parse(p.geoURI))) })
-    is CalendarParsedResult -> listOf("Add to calendar" to { c: Context ->
+    is TelParsedResult -> listOf(R.string.qr_gen_action_dial to { c: Context -> startSafely(c, Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + Uri.encode(p.number)))) })
+    is GeoParsedResult -> listOf(R.string.qr_gen_action_open_map to { c: Context -> startSafely(c, Intent(Intent.ACTION_VIEW, Uri.parse(p.geoURI))) })
+    is CalendarParsedResult -> listOf(R.string.qr_gen_action_add_to_calendar to { c: Context ->
         startSafely(c, Intent(Intent.ACTION_INSERT, CalendarContract.Events.CONTENT_URI).apply {
             putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, p.startTimestamp)
             if (p.endTimestamp >= 0) putExtra(CalendarContract.EXTRA_EVENT_END_TIME, p.endTimestamp)
@@ -178,7 +184,7 @@ private fun joinWifi(context: Context, p: WifiParsedResult) {
         }.build()
         startSafely(context, Intent(Settings.ACTION_WIFI_ADD_NETWORKS).putParcelableArrayListExtra(Settings.EXTRA_WIFI_NETWORK_LIST, arrayListOf(suggestion)))
     } catch (e: IllegalArgumentException) {
-        Toast.makeText(context, "Android rejected this network: ${e.message}", Toast.LENGTH_LONG).show()
+        Toast.makeText(context, context.getString(R.string.qr_gen_network_rejected, e.message.toString()), Toast.LENGTH_LONG).show()
     }
 }
 
@@ -208,7 +214,7 @@ internal fun loadScanPixels(context: Context, uri: Uri, maxEdge: Int): ScanImage
         while (maxOf(bounds.outWidth, bounds.outHeight) / sample > maxEdge) sample *= 2
         reduced = sample > 1
         context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = sample }) }
-            ?: error("the image could not be read")
+            ?: throw UiException(R.string.qr_gen_scan_unreadable_no_access)
     }
     val pixels = IntArray(bitmap.width * bitmap.height)
     bitmap.getPixels(pixels, 0, bitmap.width, 0, 0, bitmap.width, bitmap.height)
@@ -257,7 +263,7 @@ internal suspend fun shareFile(context: Context, name: String, mime: String, byt
     } catch (e: CancellationException) {
         throw e
     } catch (e: Exception) {
-        Toast.makeText(context, "Could not share the image: ${e.message}", Toast.LENGTH_LONG).show()
+        Toast.makeText(context, context.getString(R.string.qr_gen_share_failed, e.message.toString()), Toast.LENGTH_LONG).show()
     }
 }
 

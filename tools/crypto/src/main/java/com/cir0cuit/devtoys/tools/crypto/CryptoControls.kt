@@ -18,6 +18,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -55,7 +56,7 @@ internal fun SecretField(
                 IconButton(onClick = { show = !show }) {
                     Icon(
                         if (show) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                        contentDescription = if (show) "Hide $label" else "Show $label"
+                        contentDescription = stringResource(if (show) R.string.crypto_hide_named else R.string.crypto_show_named, label)
                     )
                 }
             }

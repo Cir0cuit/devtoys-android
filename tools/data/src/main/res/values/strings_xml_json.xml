@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_json_title" translatable="false">XML ↔ JSON</string>
+    <string name="xml_json_description">Convert between XML and JSON</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="xml_json_keywords">xml, json, converter, soap, rss</string>
+
+    <!-- Tabs for the direction, keep them short -->
+    <string name="xml_json_to_json">XML to JSON</string>
+    <string name="xml_json_to_xml">JSON to XML</string>
+
+    <!-- Label and hint of the field for the name of the outermost XML element -->
+    <string name="xml_json_root_element">Root element (optional)</string>
+    <string name="xml_json_root_element_hint">Empty uses the single top-level key</string>
+
+    <!-- Errors. %1$s is a key of the JSON -->
+    <string name="xml_json_error_convert">Couldn\'t convert the JSON.</string>
+    <string name="xml_json_error_one_key">The JSON needs exactly one top-level key to name the root element. Enter a root element name to wrap it.</string>
+    <string name="xml_json_error_root_array">\"%1$s\" holds an array, which would give several root elements. Enter a root element name to wrap it.</string>
+    <string name="xml_json_error_attribute_name">\"%1$s\" is not a valid XML attribute name. Rename the key.</string>
+    <string name="xml_json_error_element_name">\"%1$s\" is not a valid XML element name. Rename the key so it starts with a letter or underscore and has no spaces.</string>
+</resources>

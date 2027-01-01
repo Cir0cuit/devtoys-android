@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shared by the color converter, the color palette generator and the contrast checker. -->
+<resources>
+    <!-- Color field -->
+    <string name="color_field">Color</string>
+    <!-- Button for screen readers. %1$s is the label of the field: color_field, contrast_text_color or contrast_background. -->
+    <string name="color_paste">Paste %1$s</string>
+    <string name="color_paste_none">The clipboard has no color. Copy a hex code, rgb(), hsl() or a color name.</string>
+    <string name="color_error_invalid">Not a color. Use #RRGGBB, rgb(), hsl(), hsv(), lab(), oklch() or a CSS color name.</string>
+
+    <!-- Channel sliders. The space is tight, keep these short. -->
+    <string name="color_red">Red</string>
+    <string name="color_green">Green</string>
+    <string name="color_blue">Blue</string>
+    <!-- Opacity channel of a color -->
+    <string name="color_alpha">Alpha</string>
+    <!-- Number field next to a slider, for screen readers. %1$s is the channel, for example "Red". -->
+    <string name="color_channel_value">%1$s value</string>
+
+    <!-- Picked image -->
+    <string name="color_image_remove">Remove image</string>
+    <string name="color_image_open_failed">Could not open the image. Pick a JPEG, PNG or WebP picture.</string>
+    <!-- Kinds of dominant colors found in an image: vibrant = strong and saturated, muted = soft and grayish -->
+    <string name="color_swatch_light_vibrant">Light vibrant</string>
+    <string name="color_swatch_vibrant">Vibrant</string>
+    <string name="color_swatch_dark_vibrant">Dark vibrant</string>
+    <string name="color_swatch_light_muted">Light muted</string>
+    <string name="color_swatch_muted">Muted</string>
+    <string name="color_swatch_dark_muted">Dark muted</string>
+</resources>

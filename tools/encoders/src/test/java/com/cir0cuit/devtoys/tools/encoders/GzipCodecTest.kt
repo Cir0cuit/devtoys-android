@@ -1,11 +1,14 @@
 package com.cir0cuit.devtoys.tools.encoders
 
+import com.cir0cuit.devtoys.core.testing.EnglishStrings
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class GzipCodecTest {
+
+    private val english = EnglishStrings(R.string::class.java)
 
     private val text = "Hello, gzip! ".repeat(20).toByteArray()
 
@@ -51,7 +54,7 @@ class GzipCodecTest {
                 decompress(bad)
                 throw AssertionError("expected rejection")
             } catch (e: IllegalArgumentException) {
-                assertTrue(e.message!!.isNotEmpty())
+                assertTrue(english.of(e)!!.isNotEmpty())
             }
         }
     }
@@ -63,7 +66,7 @@ class GzipCodecTest {
             decompress(bomb, maxBytes = 10_000)
             throw AssertionError("expected the size cap to trigger")
         } catch (e: IllegalArgumentException) {
-            assertTrue(e.message!!.contains("larger than"))
+            assertTrue(english.of(e)!!.contains("larger than"))
         }
     }
 

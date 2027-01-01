@@ -18,39 +18,49 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.ui.MonoTextField
 import com.cir0cuit.devtoys.core.ui.OutputPanel
+import com.cir0cuit.devtoys.core.ui.R as UiR
 import com.cir0cuit.devtoys.core.ui.SegmentedRow
 import com.cir0cuit.devtoys.core.ui.SelectField
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.UiException
+import com.cir0cuit.devtoys.core.ui.UiText
+import com.cir0cuit.devtoys.core.ui.asString
 import com.cir0cuit.devtoys.core.ui.rememberText
+import com.cir0cuit.devtoys.core.ui.requireUi
+import com.cir0cuit.devtoys.core.ui.uiPlural
+import com.cir0cuit.devtoys.core.ui.uiText
 import com.cir0cuit.devtoys.tools.base.OnSharedText
 import com.cir0cuit.devtoys.tools.base.ShareKind
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
 import com.cir0cuit.devtoys.tools.base.ToolDescriptor
 
-internal enum class EscapeFormat(val label: String) {
+internal enum class EscapeFormat(val label: UiText) {
     JSON("JSON"),
     JAVA("Java"),
     KOTLIN("Kotlin"),
     JAVASCRIPT("JavaScript"),
     CSHARP("C#"),
     PYTHON("Python"),
-    SQL("SQL string"),
+    SQL(uiText(R.string.string_escape_format_sql)),
     SHELL("Shell (POSIX)"),
-    CSV("CSV field"),
-    REGEX("Regex literal"),
+    CSV(uiText(R.string.string_escape_format_csv)),
+    REGEX(uiText(R.string.string_escape_format_regex)),
     UNICODE("Unicode \\uXXXX"),
-    UNICODE_BRACES("Unicode \\u{X}")
+    UNICODE_BRACES("Unicode \\u{X}");
+
+    constructor(name: String) : this(UiText.Plain(name))
 }
 
 class StringEscapeTool : Tool {
     override val descriptor = ToolDescriptor(
-        "string-escape", "String Escape", "Escape strings for code, SQL, shell or CSV",
+        "string-escape", R.string.string_escape_title, R.string.string_escape_description,
         Icons.Default.FormatQuote, ToolCategory.TEXT,
-        listOf("escape", "unescape", "string", "json", "java", "kotlin", "sql", "shell", "csv", "regex", "unicode", "quote"),
+        R.string.string_escape_keywords,
         accepts = setOf(ShareKind.TEXT)
     )
 
@@ -65,24 +75,24 @@ class StringEscapeTool : Tool {
             runCatching { if (unescape) unescapeString(input, format) else escapeString(input, format) }
         }
 
-        ToolScaffold(descriptor.title, modifier = modifier) {
-            MonoTextField(input, { input = it }, "Input", minLines = 4)
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier) {
+            MonoTextField(input, { input = it }, stringResource(UiR.string.common_input), minLines = 4)
             Spacer(Modifier.height(16.dp))
-            SelectField("Format", format, EscapeFormat.entries, { formatName = it.name }, Modifier.fillMaxWidth()) { it.label }
+            SelectField(stringResource(R.string.string_escape_format), format, EscapeFormat.entries, { formatName = it.name }, Modifier.fillMaxWidth()) { it.label.asString() }
             Spacer(Modifier.height(8.dp))
-            SegmentedRow(listOf(false, true), unescape, { unescape = it }) { if (it) "Unescape" else "Escape" }
+            SegmentedRow(listOf(false, true), unescape, { unescape = it }) { stringResource(if (it) R.string.string_escape_unescape else R.string.string_escape_escape) }
             Spacer(Modifier.height(16.dp))
             val error = result.exceptionOrNull()
             if (error != null) {
-                Text(error.message ?: "Could not unescape the text.", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
+                Text(error.uiText()?.asString() ?: stringResource(R.string.string_escape_error_unknown), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
             } else {
                 val output = result.getOrDefault("")
-                OutputPanel(output, label = if (unescape) "Unescaped" else "Escaped")
+                OutputPanel(output, label = stringResource(if (unescape) R.string.string_escape_unescaped else R.string.string_escape_escaped))
                 if (output.isNotEmpty()) {
                     TextButton(onClick = { input = output; unescape = !unescape }) {
                         Icon(Icons.Default.SwapVert, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                         Spacer(Modifier.size(ButtonDefaults.IconSpacing))
-                        Text("Use result as input")
+                        Text(stringResource(R.string.text_shared_use_result))
                     }
                 }
             }
@@ -122,7 +132,7 @@ internal fun escapeString(s: String, format: EscapeFormat): String = when (forma
 
 /**
  * Reverses [escapeString]. The C-style formats share one lenient decoder that accepts the escapes of
- * all of them. Throws IllegalArgumentException naming the 1-based position of an invalid escape.
+ * all of them. Throws UiException naming the 1-based position of an invalid escape.
  */
 internal fun unescapeString(s: String, format: EscapeFormat): String = when (format) {
     EscapeFormat.SQL -> s.replace("''", "'")
@@ -137,8 +147,11 @@ internal fun unescapeString(s: String, format: EscapeFormat): String = when (for
     else -> unescapeCStyle(s, octal = format == EscapeFormat.JAVA || format == EscapeFormat.PYTHON || format == EscapeFormat.JAVASCRIPT)
 }
 
+/** How the user writes a backslash that starts no escape. */
+private const val LITERAL_BACKSLASH = "\\\\"
+
 private fun codePointString(cp: Int, index: Int): String {
-    require(Character.isValidCodePoint(cp)) { "Code point at position ${index + 1} is above U+10FFFF. Use at most 6 hex digits up to 10FFFF." }
+    requireUi(Character.isValidCodePoint(cp)) { uiText(R.string.string_escape_error_code_point, index + 1) }
     return String(Character.toChars(cp))
 }
 
@@ -146,15 +159,15 @@ private fun unescapeCStyle(s: String, octal: Boolean): String = buildString {
     var i = 0
     fun hexAt(start: Int, len: Int): Int {
         val digits = s.substring(start, minOf(start + len, s.length))
-        require(digits.length == len && digits.all { it.isDigit() || it.lowercaseChar() in 'a'..'f' }) {
-            "Invalid escape at position ${start - 1}: expected $len hex digits. Write a literal backslash as \\\\."
+        requireUi(digits.length == len && digits.all { it.isDigit() || it.lowercaseChar() in 'a'..'f' }) {
+            uiPlural(R.plurals.string_escape_error_hex_digits, len, start - 1, len, LITERAL_BACKSLASH)
         }
         return digits.toLong(16).toInt()
     }
     while (i < s.length) {
         val c = s[i]
         if (c != '\\') { append(c); i++; continue }
-        require(i + 1 < s.length) { "Lone backslash at position ${i + 1}. Write a literal backslash as \\\\." }
+        requireUi(i + 1 < s.length) { uiText(R.string.string_escape_error_lone_backslash, i + 1, LITERAL_BACKSLASH) }
         val e = s[i + 1]
         i += 2
         if (octal && e in '0'..'7') {
@@ -174,13 +187,13 @@ private fun unescapeCStyle(s: String, octal: Boolean): String = buildString {
             'U' -> { append(codePointString(hexAt(i, 8), i - 2)); i += 8 }
             'u' -> if (i < s.length && s[i] == '{') {
                 val close = s.indexOf('}', i)
-                require(close > i + 1 && close - i <= 7) { "Invalid \\u{…} escape at position ${i - 1}. Use 1 to 6 hex digits between the braces." }
+                requireUi(close > i + 1 && close - i <= 7) { uiText(R.string.string_escape_error_braces, "\\u{…}", i - 1) }
                 append(codePointString(hexAt(i + 1, close - i - 1), i - 2))
                 i = close + 1
             } else {
                 append(hexAt(i, 4).toChar()); i += 4
             }
-            else -> throw IllegalArgumentException("Unknown escape \\$e at position ${i - 1}. Write a literal backslash as \\\\.")
+            else -> throw UiException(R.string.string_escape_error_unknown_escape, "\\$e", i - 1, LITERAL_BACKSLASH)
         }
     }
 }
@@ -196,13 +209,13 @@ private fun unescapeShell(s: String): String = buildString {
         when (val c = t[i]) {
             '\'' -> {
                 val end = t.indexOf('\'', i + 1)
-                require(end >= 0) { "Unclosed single quote at position ${i + 1}. Add the closing '." }
+                requireUi(end >= 0) { uiText(R.string.string_escape_error_single_quote, i + 1) }
                 append(t, i + 1, end); i = end + 1
             }
             '"' -> {
                 i++
                 while (true) {
-                    require(i < t.length) { "Unclosed double quote. Add the closing \"." }
+                    requireUi(i < t.length) { uiText(R.string.string_escape_error_double_quote) }
                     val d = t[i]
                     if (d == '"') { i++; break }
                     if (d == '\\' && i + 1 < t.length && t[i + 1] in "$`\"\\\n") {
@@ -212,7 +225,7 @@ private fun unescapeShell(s: String): String = buildString {
                 }
             }
             '\\' -> {
-                require(i + 1 < t.length) { "Lone backslash at position ${i + 1}. Write a literal backslash as \\\\." }
+                requireUi(i + 1 < t.length) { uiText(R.string.string_escape_error_lone_backslash, i + 1, LITERAL_BACKSLASH) }
                 if (t[i + 1] != '\n') append(t[i + 1])
                 i += 2
             }
@@ -224,8 +237,8 @@ private fun unescapeShell(s: String): String = buildString {
 private fun unescapeCsv(s: String): String {
     val t = s.trim()
     if (!t.startsWith('"')) return s
-    require(t.length >= 2 && t.endsWith('"')) { "The field starts with a quote but does not end with one. Add the closing \"." }
+    requireUi(t.length >= 2 && t.endsWith('"')) { uiText(R.string.string_escape_error_csv_end) }
     val inner = t.substring(1, t.length - 1)
-    require('"' !in inner.replace("\"\"", "")) { "Unpaired quote inside the field. Double every quote inside a quoted field (\"\")." }
+    requireUi('"' !in inner.replace("\"\"", "")) { uiText(R.string.string_escape_error_csv_unpaired) }
     return inner.replace("\"\"", "\"")
 }

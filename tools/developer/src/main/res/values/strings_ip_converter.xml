@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ip_converter_title">IP Address Converter</string>
+    <string name="ip_converter_description">Convert and inspect IPv4 and IPv6 addresses</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="ip_converter_keywords">ip, ipv4, ipv6, address, decimal, hex, binary, ptr, reverse dns, ula, 6to4, mapped</string>
+
+    <string name="ip_converter_input">IP address, integer or 0x hex</string>
+    <string name="ip_converter_error">Enter an IPv4 address like 192.168.1.1, an IPv6 address like 2001:db8::1, or a number like 3232235777 or 0xC0A80101.</string>
+
+    <!-- Labels of the ways to write the address -->
+    <!-- The usual form of an IPv4 address, 192.168.1.1 -->
+    <string name="ip_converter_dotted">Dotted decimal</string>
+    <string name="ip_converter_decimal">Decimal</string>
+    <string name="ip_converter_hex">Hex</string>
+    <string name="ip_converter_octal">Octal</string>
+    <string name="ip_converter_binary">Binary</string>
+    <!-- The short and the full form of an IPv6 address -->
+    <string name="ip_converter_compressed">Compressed</string>
+    <string name="ip_converter_expanded">Expanded</string>
+    <string name="ip_converter_mapped">IPv4-mapped IPv6</string>
+    <string name="ip_converter_6to4">6to4 prefix</string>
+    <!-- The IPv4 address inside an IPv6 address -->
+    <string name="ip_converter_embedded">Embedded IPv4</string>
+    <string name="ip_converter_ptr">Reverse DNS (PTR)</string>
+    <!-- The address as it is written in a URL -->
+    <string name="ip_converter_url">URL literal</string>
+
+    <!-- Button. ULA is a unique local address, /48 the prefix length. -->
+    <string name="ip_converter_generate_ula">Generate ULA /48</string>
+    <string name="ip_converter_ula">Random unique local prefix (RFC 4193)</string>
+</resources>

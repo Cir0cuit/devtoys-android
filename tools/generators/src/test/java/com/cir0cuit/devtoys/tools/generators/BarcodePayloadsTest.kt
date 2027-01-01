@@ -1,5 +1,6 @@
 package com.cir0cuit.devtoys.tools.generators
 
+import com.cir0cuit.devtoys.core.testing.EnglishStrings
 import com.google.zxing.BarcodeFormat
 import java.time.ZoneId
 import org.junit.Assert.assertEquals
@@ -8,12 +9,14 @@ import org.junit.Test
 
 class BarcodePayloadsTest {
 
+    private val english = EnglishStrings(R.string::class.java, R.plurals::class.java)
+
     private val amsterdam = ZoneId.of("Europe/Amsterdam")
 
-    private fun scan(text: String, format: BarcodeFormat = BarcodeFormat.QR_CODE) = describeScan(ScanHit(format, text, null), amsterdam)
+    private fun scan(text: String, format: BarcodeFormat = BarcodeFormat.QR_CODE) = describeScan(ScanHit(format, text, null), english, amsterdam)
 
     private fun error(type: PayloadType, f: Map<String, String>) =
-        runCatching { buildPayload(type, f, amsterdam) }.exceptionOrNull()?.message.orEmpty()
+        english.of(runCatching { buildPayload(type, f, amsterdam) }.exceptionOrNull()).orEmpty()
 
     @Test
     fun wifiEscapesSpecialCharactersAndRoundTrips() {
@@ -40,7 +43,7 @@ class BarcodePayloadsTest {
 
     @Test
     fun wifiPasswordErrorTreatsEmptyAsPrompt() {
-        assertEquals("Enter the Wi-Fi password.", wifiPasswordError("WPA", ""))
+        assertEquals("Enter the Wi-Fi password.", english.of(wifiPasswordError("WPA", "")))
         assertEquals(null, wifiPasswordError("WPA", "12345678"))
         assertEquals(null, wifiPasswordError("nopass", ""))
         assertEquals(null, wifiPasswordError("WEP", "k"))
@@ -104,7 +107,7 @@ class BarcodePayloadsTest {
     @Test
     fun allDayEventsKeepTheirDatesInEveryZone() {
         fun rows(end: String, zone: String) = describeScan(
-            ScanHit(BarcodeFormat.QR_CODE, "BEGIN:VEVENT\nSUMMARY:x\nDTSTART;VALUE=DATE:20261017\n${end}END:VEVENT", null), ZoneId.of(zone)
+            ScanHit(BarcodeFormat.QR_CODE, "BEGIN:VEVENT\nSUMMARY:x\nDTSTART;VALUE=DATE:20261017\n${end}END:VEVENT", null), english, ZoneId.of(zone)
         ).rows.toMap()
         for (zone in listOf("America/New_York", "UTC", "Pacific/Auckland")) {
             // RFC 5545: DTEND is the day after the last one.

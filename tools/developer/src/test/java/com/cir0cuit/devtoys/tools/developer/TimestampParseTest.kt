@@ -1,5 +1,6 @@
 package com.cir0cuit.devtoys.tools.developer
 
+import com.cir0cuit.devtoys.core.testing.EnglishStrings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -7,29 +8,31 @@ import java.time.Instant
 import java.time.ZoneId
 
 class TimestampParseTest {
+    private val english = EnglishStrings(R.string::class.java, R.plurals::class.java)
     private val ams = ZoneId.of("Europe/Amsterdam")
     private fun parse(s: String) = parseTimestamp(s, ams)
+    private fun kind(s: String) = english.of(parse(s)?.kind)
 
     @Test fun detectsUnitsByMagnitude() {
-        assertEquals("Unix seconds", parse("1792186953")?.kind)
+        assertEquals("Unix seconds", kind("1792186953"))
         assertEquals(Instant.ofEpochSecond(1792186953), parse("1792186953")?.instant)
         assertEquals(Instant.ofEpochMilli(1792186953123), parse("1792186953123")?.instant)
         assertEquals(Instant.ofEpochSecond(1792186953, 123_456_000), parse("1792186953123456")?.instant)
-        assertEquals(".NET ticks", parse("621355968000000000")?.kind)
+        assertEquals(".NET ticks", kind("621355968000000000"))
         assertEquals(Instant.EPOCH, parse("621355968000000000")?.instant)
         assertEquals(Instant.ofEpochSecond(1792186953, 1), parse("1792186953000000001")?.instant)
         assertEquals(Instant.ofEpochSecond(-1, 500_000_000), parse("-0.5")?.instant)
-        assertEquals("Unix seconds", parse("1792186953.5")?.kind)
+        assertEquals("Unix seconds", kind("1792186953.5"))
         // performance.timeOrigin in JavaScript: milliseconds with a fraction.
-        assertEquals("Unix milliseconds", parse("1792186953123.5")?.kind)
+        assertEquals("Unix milliseconds", kind("1792186953123.5"))
         assertEquals(Instant.ofEpochSecond(1792186953, 123_500_000), parse("1792186953123.5")?.instant)
-        assertEquals("Windows FILETIME / LDAP", parse("134366605530000000")?.kind)
+        assertEquals("Windows FILETIME / LDAP", kind("134366605530000000"))
         // 116444736000000000 is the FILETIME of the Unix epoch.
         assertEquals(Instant.EPOCH, parse("116444736000000000")?.instant)
     }
 
     @Test fun refusesExtremeValues() {
-        assertEquals("Unix microseconds", parse("31556889864403199.0")?.kind) // Instant.MAX when read as seconds
+        assertEquals("Unix microseconds", kind("31556889864403199.0")) // Instant.MAX when read as seconds
         assertNull(parse("9999999999999999999.0"))
         assertNull(parseAs("31556889864403199", Epoch.UNIX_S, ams))
         assertNull(parse("9".repeat(5000) + ".5"))
@@ -38,7 +41,7 @@ class TimestampParseTest {
 
     @Test fun readsItsOwnRowsAndLogOffsets() {
         val t = Instant.parse("2026-10-16T19:42:33Z")
-        val rows = timestampRows(t, ams).toMap()
+        val rows = timestampRows(t, ams, english).associate { (label, value) -> english.of(label) to value }
         assertEquals("2026-10-16 21:42:33 +02:00", rows["Local, Amsterdam"])
         assertEquals("2026-10-16 19:42:33 UTC", rows["UTC"])
         for (row in listOf("Local, Amsterdam", "UTC", "ISO 8601", "RFC 1123", "Unix seconds", "Unix milliseconds")) {
@@ -82,9 +85,9 @@ class TimestampParseTest {
 
     @Test fun relative() {
         val now = Instant.parse("2026-10-16T12:00:00Z")
-        assertEquals("now", relativeTime(now, now))
-        assertEquals("in 3 hours", relativeTime(now.plusSeconds(3 * 3600 + 5), now))
-        assertEquals("2 days ago", relativeTime(now.minusSeconds(2 * 86400), now))
-        assertEquals("1 minute ago", relativeTime(now.minusSeconds(61), now))
+        assertEquals("now", relativeTime(now, now, english))
+        assertEquals("in 3 hours", relativeTime(now.plusSeconds(3 * 3600 + 5), now, english))
+        assertEquals("2 days ago", relativeTime(now.minusSeconds(2 * 86400), now, english))
+        assertEquals("1 minute ago", relativeTime(now.minusSeconds(61), now, english))
     }
 }

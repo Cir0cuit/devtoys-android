@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hash / Checksum -->
+<resources>
+    <string name="hash_title">Hash / Checksum</string>
+    <string name="hash_description">Hash text or files with MD5, SHA and CRC</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="hash_keywords">hash, md5, sha, checksum, file, crc32, sha256sum, verify</string>
+
+    <!-- What to hash. Tab, keep it short -->
+    <string name="hash_mode_text">Text</string>
+    <!-- Tab, keep it short -->
+    <string name="hash_mode_files">Files</string>
+    <!-- Label of the field for the text to hash -->
+    <string name="hash_text_label">Text</string>
+    <!-- Label beside the choice Text / Hex / Base64, in a narrow column. Keep it short -->
+    <string name="hash_input_encoding">Input</string>
+    <!-- Label beside the choice hex / HEX / Base64, in a narrow column. Keep it short -->
+    <string name="hash_output_format">Output</string>
+
+    <!-- Files -->
+    <string name="hash_choose_files">Choose files</string>
+    <!-- Number of chosen files, shown on the button that chooses them -->
+    <plurals name="hash_file_count">
+        <item quantity="one">%1$d file</item>
+        <item quantity="other">%1$d files</item>
+    </plurals>
+    <string name="hash_files_read_failed">Could not read the files. Choose them again.</string>
+
+    <!-- Compare with one checksum -->
+    <string name="hash_compare_label">Compare with a checksum (optional)</string>
+    <string name="hash_compare_paste">Paste checksum</string>
+    <!-- The entered checksum equals this result. %1$s is an algorithm, a file name or both, for example "SHA-256" -->
+    <string name="hash_compare_match">Matches %1$s</string>
+    <string name="hash_compare_no_match">No match. Check that the checksum is complete and its algorithm is selected.</string>
+
+    <!-- Verify files with a checksum file, a list of file names and their checksums -->
+    <string name="hash_verify_open">Verify with a checksum file</string>
+    <!-- %1$s is the name of the checksum file -->
+    <string name="hash_verify_against">Checking against %1$s</string>
+    <string name="hash_verify_stop">Stop verifying</string>
+    <!-- %1$s is the name of the checksum file. sha256sum is a command, BSD a format -->
+    <string name="hash_verify_no_lines">No checksum lines found in %1$s. Use the sha256sum or BSD format.</string>
+    <!-- Status of one file: its checksum is correct. Keep it short -->
+    <string name="hash_status_ok">OK</string>
+    <!-- Status of one file: its checksum is different. Keep it short -->
+    <string name="hash_status_failed">Failed</string>
+    <!-- Status of one file: its checksum is still being computed. Keep it short -->
+    <string name="hash_status_pending">Checking</string>
+    <!-- Status of one file: it is in the list, but the user did not choose it. Keep it short -->
+    <string name="hash_status_missing">Missing</string>
+    <!-- "Listed": named in the checksum file -->
+    <plurals name="hash_verify_rest_pending">
+        <item quantity="one">%1$,d listed file is being checked</item>
+        <item quantity="other">%1$,d listed files are being checked</item>
+    </plurals>
+    <plurals name="hash_verify_rest_missing">
+        <item quantity="one">%1$,d listed file was not chosen</item>
+        <item quantity="other">%1$,d listed files were not chosen</item>
+    </plurals>
+
+    <!-- Button that copies every result -->
+    <string name="hash_copy_all">Copy all</string>
+</resources>

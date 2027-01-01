@@ -1,5 +1,6 @@
 package com.cir0cuit.devtoys.tools.developer
 
+import com.cir0cuit.devtoys.core.ui.Strings
 import org.commonmark.ext.gfm.strikethrough.StrikethroughExtension
 import org.commonmark.ext.gfm.tables.TablesExtension
 import org.commonmark.node.AbstractVisitor
@@ -35,11 +36,11 @@ internal fun wrapSelection(e: TextEdit, before: String, after: String, placehold
     return TextEdit(t.substring(0, s) + before + inner + after + t.substring(en), s + before.length, s + before.length + inner.length)
 }
 
-/** Fenced code block around the selection, on lines of its own. */
-internal fun wrapCodeBlock(e: TextEdit): TextEdit {
+/** Fenced code block around the selection, or around [placeholder] without one, on lines of its own. */
+internal fun wrapCodeBlock(e: TextEdit, placeholder: String): TextEdit {
     val s = minOf(e.start, e.end)
     val lead = if (s == 0 || e.text[s - 1] == '\n') "" else "\n"
-    return wrapSelection(e, "$lead```\n", "\n```\n", "code")
+    return wrapSelection(e, "$lead```\n", "\n```\n", placeholder)
 }
 
 private val HEADING = Regex("^#{1,6} ")
@@ -81,7 +82,11 @@ internal fun insertBlock(e: TextEdit, snippet: String): TextEdit {
 }
 
 /** Table snippet with blank lines around it: without them it joins the paragraph above or takes in the line below. */
-internal const val TABLE_SNIPPET = "\n| Header 1 | Header 2 |\n|----------|----------|\n| Cell 1 | Cell 2 |\n"
+internal fun tableSnippet(strings: Strings): String {
+    fun header(n: Int) = strings.get(R.string.markdown_placeholder_table_header, n)
+    fun cell(n: Int) = strings.get(R.string.markdown_placeholder_table_cell, n)
+    return "\n| ${header(1)} | ${header(2)} |\n|----------|----------|\n| ${cell(1)} | ${cell(2)} |\n"
+}
 
 private val MD_EXTENSIONS = listOf(TablesExtension.create(), StrikethroughExtension.create())
 

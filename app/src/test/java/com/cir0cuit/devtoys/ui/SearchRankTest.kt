@@ -7,7 +7,7 @@ import org.junit.Test
 class SearchRankTest {
     private data class T(val title: String, val description: String = "", val keywords: List<String> = emptyList())
 
-    private fun rank(t: T, query: String) = searchRank(t.title, t.description, t.keywords, query)
+    private fun rank(t: T, query: String) = searchRank(listOf(SearchTexts(t.title, t.description, t.keywords.joinToString(", "))), query)
 
     private fun search(tools: List<T>, query: String) =
         tools.mapNotNull { t -> rank(t, query)?.let { t.title to it } }.sortedBy { it.second }.map { it.first }
@@ -50,5 +50,22 @@ class SearchRankTest {
         assertEquals(1, rank(T("XML ↔ JSON"), "json"))
         assertEquals(2, rank(T("Find & Replace"), "& r"))
         assertNull(rank(T("Regex Tester"), "("))
+    }
+
+    @Test
+    fun theTranslationAndTheEnglishTextBothMatch() {
+        val passwords = listOf(SearchTexts("Generator haseł", "Hasła i PIN-y", "hasło, losowe"), SearchTexts("Password Generator", "Passwords and PINs", "random"))
+        assertEquals(0, searchRank(passwords, "gen"))
+        assertEquals(0, searchRank(passwords, "password"))
+        assertEquals(1, searchRank(passwords, "hasel"))
+        assertEquals(3, searchRank(passwords, "losowe pass"))
+        assertNull(searchRank(passwords, "hasel xyz"))
+    }
+
+    @Test
+    fun accentsAndTurkishLettersDoNotMatter() {
+        assertEquals(0, rank(T("Şifre üretici"), "sifre"))
+        assertEquals(0, rank(T("ISBN sınayıcı"), "ısbn"))
+        assertEquals(3, rank(T("Trình tạo mật khẩu"), "mat khau tao"))
     }
 }

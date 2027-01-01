@@ -17,6 +17,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.ui.OutputPanel
 import com.cir0cuit.devtoys.core.ui.SelectField
@@ -137,11 +138,11 @@ private class KeyOutput(val pair: KeyPair, val privatePem: String, val publicPem
 class KeyPairGeneratorTool : Tool {
     override val descriptor = ToolDescriptor(
         id = "keypair",
-        title = "Key Pair Generator",
-        description = "Generate RSA and EC keys as PEM, SSH or JWK",
+        title = R.string.keypair_title,
+        description = R.string.keypair_description,
         icon = Icons.Default.Key,
         category = ToolCategory.CRYPTOGRAPHY,
-        keywords = listOf("rsa", "ec", "ecdsa", "ssh", "pem", "jwk", "public key", "private key", "openssh")
+        keywords = R.string.keypair_keywords
     )
 
     @Composable
@@ -155,9 +156,9 @@ class KeyPairGeneratorTool : Tool {
         val savePublic = rememberFileSaver("application/x-pem-file")
         val savePrivate = rememberFileSaver("application/x-pem-file", secret = true)
 
-        ToolScaffold(descriptor.title, modifier = modifier) {
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier) {
             SelectField(
-                label = "Key type",
+                label = stringResource(R.string.keypair_type),
                 selected = type,
                 options = KeyType.entries,
                 // A key of the old type would sit under the new type's label.
@@ -169,7 +170,7 @@ class KeyPairGeneratorTool : Tool {
             Spacer(Modifier.height(8.dp))
             OutlinedTextField(
                 comment, { comment = it }, Modifier.fillMaxWidth(),
-                label = { Text("SSH comment (optional)") }, placeholder = { Text("user@host") },
+                label = { Text(stringResource(R.string.keypair_ssh_comment)) }, placeholder = { Text("user@host") },
                 singleLine = true, shape = MaterialTheme.shapes.medium
             )
             Spacer(Modifier.height(16.dp))
@@ -189,36 +190,36 @@ class KeyPairGeneratorTool : Tool {
                 },
                 enabled = !running,
                 modifier = Modifier.fillMaxWidth()
-            ) { Text("Generate") }
+            ) { Text(stringResource(R.string.keypair_generate)) }
             Spacer(Modifier.height(16.dp))
             if (running) {
-                Text("Generating… RSA 4096 can take several seconds.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(stringResource(R.string.keypair_generating), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(8.dp))
                 LinearProgressIndicator(Modifier.fillMaxWidth())
             }
             result?.onFailure {
-                Text("Could not generate the key (${it.message}). Try another key type.", color = MaterialTheme.colorScheme.error)
+                Text(stringResource(R.string.keypair_error, it.message.toString()), color = MaterialTheme.colorScheme.error)
             }?.onSuccess { r ->
                 ResultSlab(
                     listOf(
-                        "OpenSSH public key" to sshPublicKeyLine(r.pair.public, comment),
-                        "SSH fingerprint" to sshFingerprint(r.pair.public)
+                        stringResource(R.string.keypair_ssh_public) to sshPublicKeyLine(r.pair.public, comment),
+                        stringResource(R.string.keypair_ssh_fingerprint) to sshFingerprint(r.pair.public)
                     )
                 )
                 Spacer(Modifier.height(16.dp))
-                OutputPanel(r.publicPem, label = "Public key (SPKI PEM)")
+                OutputPanel(r.publicPem, label = stringResource(R.string.keypair_public_pem))
                 OutlinedButton(onClick = { savePublic("public_key.pem", r.publicPem.toByteArray()) }, Modifier.fillMaxWidth()) {
-                    Text("Save public key")
+                    Text(stringResource(R.string.keypair_save_public))
                 }
                 Spacer(Modifier.height(16.dp))
-                OutputPanel(r.privatePem, label = "Private key (PKCS#8 PEM)", sensitive = true)
+                OutputPanel(r.privatePem, label = stringResource(R.string.keypair_private_pem), sensitive = true)
                 OutlinedButton(onClick = { savePrivate("private_key.pem", r.privatePem.toByteArray()) }, Modifier.fillMaxWidth()) {
-                    Text("Save private key")
+                    Text(stringResource(R.string.keypair_save_private))
                 }
                 Spacer(Modifier.height(16.dp))
-                OutputPanel(r.publicJwk, label = "Public JWK")
+                OutputPanel(r.publicJwk, label = stringResource(R.string.keypair_public_jwk))
                 Spacer(Modifier.height(16.dp))
-                OutputPanel(r.privateJwk, label = "Private JWK", sensitive = true)
+                OutputPanel(r.privateJwk, label = stringResource(R.string.keypair_private_jwk), sensitive = true)
             }
         }
     }

@@ -1,5 +1,6 @@
 package com.cir0cuit.devtoys.tools.encoders
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -18,12 +19,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.ui.MonoTextField
 import com.cir0cuit.devtoys.core.ui.OutputPanel
 import com.cir0cuit.devtoys.core.ui.SegmentedRow
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.UiText
 import com.cir0cuit.devtoys.core.ui.rememberText
+import com.cir0cuit.devtoys.core.ui.uiText
 import com.cir0cuit.devtoys.tools.base.ShareKind
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
@@ -31,7 +35,7 @@ import com.cir0cuit.devtoys.tools.base.ToolDescriptor
 import java.net.URLDecoder
 import java.net.URLEncoder
 
-internal enum class UrlMode(val label: String) { COMPONENT("Component"), FULL("Full URL"), FORM("Form") }
+internal enum class UrlMode(@StringRes val label: Int) { COMPONENT(R.string.url_mode_component), FULL(R.string.url_mode_full), FORM(R.string.url_mode_form) }
 
 /** Percent-encodes UTF-8 bytes, leaving ASCII letters, digits and [keep] as they are. */
 private fun percentEncode(input: String, keep: String): String = buildString {
@@ -61,8 +65,8 @@ internal fun urlDecodeLiteralPlus(input: String): String = urlDecode(input.repla
 private val LONE_PERCENT = Regex("%(?![0-9A-Fa-f]{2})")
 
 /** A note when [input] has a '%' without two hex digits or escapes that are not valid UTF-8, else null. */
-internal fun urlDecodeWarning(input: String): String? {
-    if (LONE_PERCENT.containsMatchIn(input)) return "Some '%' signs are not followed by two hex digits; they were kept as they are."
+internal fun urlDecodeWarning(input: String): UiText? {
+    if (LONE_PERCENT.containsMatchIn(input)) return uiText(R.string.url_warning_lone_percent)
     val bytes = java.io.ByteArrayOutputStream()
     var i = 0
     while (i < input.length) {
@@ -70,7 +74,7 @@ internal fun urlDecodeWarning(input: String): String? {
         else { bytes.write(input.substring(i, i + 1).toByteArray()); i++ }
     }
     val valid = runCatching { Charsets.UTF_8.newDecoder().decode(java.nio.ByteBuffer.wrap(bytes.toByteArray())) }.isSuccess
-    return if (valid) null else "The escapes are not valid UTF-8; invalid bytes are shown as \uFFFD."
+    return if (valid) null else uiText(R.string.url_warning_invalid_utf8)
 }
 
 /** Decodes until the text stops changing, for double-encoded input like `%2520`. */
@@ -139,28 +143,28 @@ private fun UrlParser() {
     var input by rememberText()
     val parts = remember(input) { if (input.isBlank()) null else parseUrl(input) }
     Column(Modifier.verticalScroll(rememberScrollState())) {
-        MonoTextField(input, { input = it }, "URL to parse", minLines = 3)
+        MonoTextField(input, { input = it }, stringResource(R.string.url_parse_input), minLines = 3)
         Spacer(Modifier.height(16.dp))
         if (parts != null) {
             ValueSlab(
                 listOfNotNull(
-                    "Scheme" to parts.scheme.orEmpty(),
-                    parts.userInfo?.let { "User info" to it },
-                    "Host" to parts.host.orEmpty(),
-                    parts.port?.let { "Port" to it },
-                    "Path" to urlDecodeLiteralPlus(parts.path),
-                    "Fragment" to parts.fragment?.let(::urlDecodeLiteralPlus).orEmpty()
+                    stringResource(R.string.url_part_scheme) to parts.scheme.orEmpty(),
+                    parts.userInfo?.let { stringResource(R.string.url_part_user_info) to it },
+                    stringResource(R.string.url_part_host) to parts.host.orEmpty(),
+                    parts.port?.let { stringResource(R.string.url_part_port) to it },
+                    stringResource(R.string.url_part_path) to urlDecodeLiteralPlus(parts.path),
+                    stringResource(R.string.url_part_fragment) to parts.fragment?.let(::urlDecodeLiteralPlus).orEmpty()
                 )
             )
             val params = remember(parts) { parts.params }
             if (params.isNotEmpty()) {
                 Spacer(Modifier.height(16.dp))
-                Text("Query parameters", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.url_query_parameters), style = MaterialTheme.typography.titleSmall)
                 Spacer(Modifier.height(8.dp))
                 ValueSlab(params)
                 if (params.any { isTrackingParam(it.first) }) {
                     Spacer(Modifier.height(16.dp))
-                    OutputPanel(remember(input) { stripTracking(input) }, label = "Without tracking parameters")
+                    OutputPanel(remember(input) { stripTracking(input) }, label = stringResource(R.string.url_without_tracking))
                 }
             }
         }
@@ -170,11 +174,11 @@ private fun UrlParser() {
 class UrlEncoderTool : Tool {
     override val descriptor = ToolDescriptor(
         id = "url",
-        title = "URL Encoder / Decoder",
-        description = "Percent-encode, decode and parse URLs",
+        title = R.string.url_title,
+        description = R.string.url_description,
         icon = Icons.Default.Link,
         category = ToolCategory.ENCODERS_DECODERS,
-        keywords = listOf("url", "encode", "parse", "query", "utm", "percent"),
+        keywords = R.string.url_keywords,
         accepts = setOf(ShareKind.TEXT)
     )
 
@@ -183,7 +187,7 @@ class UrlEncoderTool : Tool {
     override fun Content(modifier: Modifier) {
         var mode by rememberSaveable { mutableStateOf(UrlMode.COMPONENT) }
         var repeatDecode by rememberSaveable { mutableStateOf(false) }
-        ToolScaffold(descriptor.title, modifier = modifier, scrollable = false) {
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier, scrollable = false) {
             EncodeDecodePane(
                 encode = { urlEncode(it, mode) },
                 decode = { if (repeatDecode) urlDecodeRepeatedly(it) else urlDecode(it) },
@@ -191,13 +195,13 @@ class UrlEncoderTool : Tool {
                 decodeWarning = ::urlDecodeWarning,
                 options = { isEncode ->
                     if (isEncode) {
-                        SegmentedRow(UrlMode.entries, mode, { mode = it }) { it.label }
+                        SegmentedRow(UrlMode.entries, mode, { mode = it }) { stringResource(it.label) }
                     } else {
-                        FilterChip(selected = repeatDecode, onClick = { repeatDecode = !repeatDecode }, label = { Text("Decode repeatedly") })
+                        FilterChip(selected = repeatDecode, onClick = { repeatDecode = !repeatDecode }, label = { Text(stringResource(R.string.url_decode_repeatedly)) })
                     }
                     Spacer(Modifier.height(8.dp))
                 },
-                extraMode = "Parse",
+                extraMode = stringResource(R.string.url_mode_parse),
                 extraContent = { UrlParser() }
             )
         }

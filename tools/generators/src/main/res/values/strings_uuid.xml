@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="uuid_title">UUID Generator</string>
+    <string name="uuid_description">Generate and decode UUIDs v1-v7</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="uuid_keywords">uuid, guid, generate, v7, v5, decode</string>
+
+    <!-- UUID versions -->
+    <string name="uuid_version">Version</string>
+    <string name="uuid_version_v4">v4 random</string>
+    <string name="uuid_version_v7">v7 time-ordered</string>
+    <!-- Made from the time and a node ID, which stands for the computer -->
+    <string name="uuid_version_v1">v1 time + node</string>
+    <!-- Made from a name -->
+    <string name="uuid_version_v5">v5 name, SHA-1</string>
+    <string name="uuid_version_v3">v3 name, MD5</string>
+    <!-- Name of the special UUID with only zeros (RFC 9562) -->
+    <string name="uuid_version_nil">Nil</string>
+    <!-- Name of the special UUID with only ones (RFC 9562) -->
+    <string name="uuid_version_max">Max</string>
+
+    <!-- Name-based UUIDs -->
+    <string name="uuid_namespace">Namespace</string>
+    <!-- A namespace the user enters -->
+    <string name="uuid_namespace_custom">Custom</string>
+    <string name="uuid_namespace_uuid">Namespace UUID</string>
+    <!-- The text the UUID is made from -->
+    <string name="uuid_name">Name</string>
+    <string name="uuid_namespace_missing">Enter the namespace UUID.</string>
+    <string name="uuid_error_namespace">The custom namespace is not a valid UUID. Enter 32 hex digits, with or without hyphens.</string>
+
+    <!-- Output -->
+    <!-- Noun: how the UUID is written -->
+    <string name="uuid_format">Format</string>
+    <!-- Tab, keep it short: the UUID without anything around it -->
+    <string name="uuid_format_plain">Plain</string>
+    <!-- Tab, keep it short: the UUID in curly braces -->
+    <string name="uuid_format_braces">Braces</string>
+    <string name="uuid_uppercase">Uppercase</string>
+    <string name="uuid_hyphens">Hyphens</string>
+    <string name="uuid_json_array">JSON array</string>
+    <plurals name="uuid_count">
+        <item quantity="one">%1$d UUID</item>
+        <item quantity="other">%1$d UUIDs</item>
+    </plurals>
+</resources>

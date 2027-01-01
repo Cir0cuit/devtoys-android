@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- HTTP Reference. Codes, header names, method names, directives and the English reason phrases stay as they are. -->
+<resources>
+    <string name="http_title">HTTP Reference</string>
+    <string name="http_description">HTTP status codes, methods and headers</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="http_keywords">http, status, codes, methods, headers, cors, rfc</string>
+
+    <!-- Tabs, keep them short -->
+    <string name="http_tab_status">Status</string>
+    <string name="http_tab_methods">Methods</string>
+    <string name="http_tab_headers">Headers</string>
+
+    <!-- Placeholders of the search field -->
+    <string name="http_search_status">Search by code or name</string>
+    <string name="http_search_methods">Search methods</string>
+    <string name="http_search_headers">Search headers</string>
+
+    <!-- %1$s is what the user typed. The search covers the English names and the translated explanations, so the example word must occur in one of them. -->
+    <string name="http_empty_status">No status code matches \"%1$s\". Try a number like 404 or a word like redirect.</string>
+    <string name="http_empty_methods">No method matches \"%1$s\". Try a name like PATCH or a word like tunnel.</string>
+    <string name="http_empty_headers">No header matches \"%1$s\". Try a name like Cache-Control or a word like cookie.</string>
+
+    <!-- Actions. The status line is the code with its name, for example "404 Not Found". -->
+    <string name="http_show_details">Show details</string>
+    <string name="http_copy_status_line">Copy status line</string>
+    <string name="http_copy_method">Copy method</string>
+    <string name="http_copy_header">Copy header</string>
+
+    <!-- Details of a status code: labels, each with a short value next to it -->
+    <!-- The value is a document, for example "RFC 9110" -->
+    <string name="http_defined_in">Defined in</string>
+    <string name="http_not_standardized">Not standardized</string>
+    <string name="http_related_headers">Related headers</string>
+    <!-- The answers are http_yes and http_no -->
+    <string name="http_has_body">Has a body</string>
+    <string name="http_cacheable_by_default">Cacheable by default</string>
+    <!-- The answers are http_yes_after_delay and http_no -->
+    <string name="http_worth_retrying">Worth retrying</string>
+    <string name="http_yes">Yes</string>
+    <string name="http_no">No</string>
+    <string name="http_yes_after_delay">Yes, after a delay</string>
+
+    <!-- Properties of a method, four narrow columns side by side: keep them short -->
+    <!-- A safe method only reads and changes nothing on the server -->
+    <string name="http_flag_safe">Safe</string>
+    <!-- Repeating the request has the same effect as sending it once -->
+    <string name="http_flag_idempotent">Idempotent</string>
+    <string name="http_flag_cacheable">Cacheable</string>
+    <!-- Request body. The answers are http_yes, http_no, http_body_optional and http_body_no_meaning. -->
+    <string name="http_flag_body">Body</string>
+    <!-- Answer to "Cacheable" -->
+    <string name="http_cacheable_rarely">Rarely</string>
+    <string name="http_body_optional">Optional</string>
+    <!-- A body can be sent, but it has no defined meaning -->
+    <string name="http_body_no_meaning">No meaning</string>
+
+    <!-- Status codes: group headings -->
+    <string name="http_group_1xx">1xx Informational</string>
+    <string name="http_group_2xx">2xx Success</string>
+    <string name="http_group_3xx">3xx Redirection</string>
+    <string name="http_group_4xx">4xx Client error</string>
+    <string name="http_group_5xx">5xx Server error</string>
+
+    <!-- Status codes: meaning -->
+    <string name="http_status_100">Headers received; the client should send the request body.</string>
+    <string name="http_status_101">The server is switching to the protocol in the Upgrade header, such as WebSocket.</string>
+    <string name="http_status_102">WebDAV: the request was received and is still being processed.</string>
+    <string name="http_status_103">Preliminary headers, such as Link preloads, sent before the final response.</string>
+    <string name="http_status_200">The request succeeded.</string>
+    <string name="http_status_201">The request succeeded and a new resource was created.</string>
+    <string name="http_status_202">The request was accepted for processing, which has not finished yet.</string>
+    <string name="http_status_203">Success, but the payload was modified by a proxy.</string>
+    <string name="http_status_204">Success with no response body.</string>
+    <string name="http_status_205">Success; the client should reset the document view, such as a form.</string>
+    <string name="http_status_206">Only the byte range asked for in the Range header is returned.</string>
+    <string name="http_status_207">WebDAV: the body holds separate status codes for several resources.</string>
+    <string name="http_status_208">WebDAV: members of this binding were already listed earlier.</string>
+    <string name="http_status_226">The response is the result of instance manipulations, such as a delta.</string>
+    <string name="http_status_300">The resource has several representations to choose from.</string>
+    <string name="http_status_301">The resource has a new permanent URL, given in Location.</string>
+    <string name="http_status_302">The resource is temporarily at another URL, given in Location.</string>
+    <string name="http_status_303">Fetch the result from another URL with GET.</string>
+    <string name="http_status_304">The cached copy is still valid; no body is sent.</string>
+    <string name="http_status_305">Deprecated: the resource must be accessed through a proxy.</string>
+    <string name="http_status_307">Like 302, but the method and body must not change.</string>
+    <string name="http_status_308">Like 301, but the method and body must not change.</string>
+    <string name="http_status_400">The request is malformed or invalid.</string>
+    <string name="http_status_401">Authentication is missing or invalid.</string>
+    <string name="http_status_402">Reserved; some APIs use it when payment is needed.</string>
+    <string name="http_status_403">Authenticated, but not allowed to access this resource.</string>
+    <string name="http_status_404">No resource exists at this URL.</string>
+    <string name="http_status_405">The resource does not support this HTTP method.</string>
+    <string name="http_status_406">No representation matches the Accept headers.</string>
+    <string name="http_status_407">The client must authenticate with the proxy first.</string>
+    <string name="http_status_408">The server gave up waiting for the request.</string>
+    <string name="http_status_409">The request conflicts with the current state of the resource.</string>
+    <string name="http_status_410">The resource was removed permanently.</string>
+    <string name="http_status_411">The request needs a Content-Length header.</string>
+    <string name="http_status_412">A conditional header, such as If-Match, did not hold.</string>
+    <string name="http_status_413">The request body is larger than the server allows. Formerly Payload Too Large.</string>
+    <string name="http_status_414">The URL is longer than the server will process.</string>
+    <string name="http_status_415">The server does not accept this Content-Type.</string>
+    <string name="http_status_416">The requested byte range is outside the resource.</string>
+    <string name="http_status_417">The Expect header cannot be met.</string>
+    <string name="http_status_418">April Fools\' joke from RFC 2324; the server refuses to brew coffee.</string>
+    <string name="http_status_421">The request reached a server that cannot answer for this host.</string>
+    <string name="http_status_422">The syntax is valid, but the content fails validation. Formerly Unprocessable Entity.</string>
+    <string name="http_status_423">WebDAV: the resource is locked.</string>
+    <string name="http_status_424">WebDAV: an action this request depends on failed.</string>
+    <string name="http_status_425">The server will not process a request that might be replayed.</string>
+    <string name="http_status_426">The client must switch to the protocol in the Upgrade header.</string>
+    <string name="http_status_428">The request must be conditional, such as with If-Match.</string>
+    <string name="http_status_429">Rate limit hit; see Retry-After for when to try again.</string>
+    <string name="http_status_431">One header, or all headers together, are too large.</string>
+    <string name="http_status_451">Access is blocked for legal reasons, such as censorship.</string>
+    <string name="http_status_500">An unexpected error occurred on the server.</string>
+    <string name="http_status_501">The server does not support this functionality.</string>
+    <string name="http_status_502">A gateway or proxy got an invalid response from upstream.</string>
+    <string name="http_status_503">The server is overloaded or down for maintenance.</string>
+    <string name="http_status_504">A gateway or proxy got no timely response from upstream.</string>
+    <string name="http_status_505">The server does not support this HTTP version.</string>
+    <string name="http_status_506">Content negotiation is misconfigured into a loop.</string>
+    <string name="http_status_507">WebDAV: the server cannot store what is needed to finish.</string>
+    <string name="http_status_508">WebDAV: an infinite loop was found while processing.</string>
+    <string name="http_status_510">The request needs further extensions to be fulfilled.</string>
+    <string name="http_status_511">Sign in to the network first, such as a captive portal.</string>
+
+    <!-- Status codes: usual causes and fixes, shown below the meaning -->
+    <string name="http_tip_101">Seen during a WebSocket handshake. If you get 200 or 400 instead, check the Upgrade and Connection headers and any proxy in between.</string>
+    <string name="http_tip_201">The URL of the new resource is in the Location header.</string>
+    <string name="http_tip_204">A common reply to PUT or DELETE. Do not try to parse a body.</string>
+    <string name="http_tip_206">The reply to a Range request, used for resumable downloads and media seeking.</string>
+    <string name="http_tip_301">Browsers and search engines cache it for a long time. Use 302 or 307 while you test a redirect.</string>
+    <string name="http_tip_302">Browsers turn a POST into a GET when they follow it. Use 307 to keep the method.</string>
+    <string name="http_tip_303">Typical after a form POST, so reloading the page does not submit the form again.</string>
+    <string name="http_tip_304">The reply to If-None-Match or If-Modified-Since. The client reuses its cached copy.</string>
+    <string name="http_tip_307">Use it instead of 302 when the method and body must be kept.</string>
+    <string name="http_tip_308">Use it instead of 301 when the method and body must be kept.</string>
+    <string name="http_tip_400">Check the JSON or form syntax, the required fields and the Content-Type header.</string>
+    <string name="http_tip_401">Send credentials in the Authorization header. A missing or expired token is the usual cause.</string>
+    <string name="http_tip_403">The credentials work but lack permission. Check roles, token scopes, file permissions or a firewall rule.</string>
+    <string name="http_tip_404">Check the path, a trailing slash, the base path and whether the route exists for this method.</string>
+    <string name="http_tip_405">The Allow header lists the methods this resource accepts.</string>
+    <string name="http_tip_408">The client sent the request too slowly. Retry, and check slow networks and keep-alive timeouts.</string>
+    <string name="http_tip_409">Typical for duplicate keys or edit conflicts. Fetch the current state, then try again.</string>
+    <string name="http_tip_410">Unlike 404, the server says the resource will not come back. Remove links to it.</string>
+    <string name="http_tip_412">The resource changed since you fetched it. Get the new ETag, then retry.</string>
+    <string name="http_tip_413">Send a smaller body or raise the server limit, such as client_max_body_size in nginx.</string>
+    <string name="http_tip_415">Set Content-Type to a type the server accepts, such as application/json.</string>
+    <string name="http_tip_422">The body parsed, but a field failed validation. The response body usually names the field.</string>
+    <string name="http_tip_429">Slow down. Wait for the time in Retry-After, then back off exponentially.</string>
+    <string name="http_tip_500">A bug or an unhandled exception on the server. Check the server logs.</string>
+    <string name="http_tip_502">The proxy could not reach the app or got an invalid reply. Check that the app runs and listens on the expected port.</string>
+    <string name="http_tip_503">The server is overloaded or in maintenance. Retry after the time in Retry-After.</string>
+    <string name="http_tip_504">The upstream took too long. Look for slow queries, or raise the proxy\'s read timeout.</string>
+
+    <!-- Methods -->
+    <string name="http_method_get">Fetch a representation of the resource.</string>
+    <string name="http_method_head">Like GET, but without a response body. Checks headers, size or existence.</string>
+    <string name="http_method_post">Send data for the resource to process: create items, submit forms, run actions.</string>
+    <string name="http_method_put">Replace the resource with the request body, or create it at this URL.</string>
+    <string name="http_method_patch">Apply a partial change to the resource (RFC 5789).</string>
+    <string name="http_method_delete">Remove the resource.</string>
+    <string name="http_method_options">Ask which methods and features the resource supports. Used for CORS preflight.</string>
+    <string name="http_method_trace">Echo the received request back to debug proxies. Usually disabled.</string>
+    <string name="http_method_connect">Open a tunnel to the target host, for example HTTPS through a proxy.</string>
+
+    <!-- Headers: which message carries the header. %1$s in http_header_note is one of these three, %2$s the explanation. -->
+    <string name="http_kind_request">Request</string>
+    <string name="http_kind_response">Response</string>
+    <string name="http_kind_both">Request and response</string>
+    <string name="http_header_note">%1$s. %2$s</string>
+
+    <!-- Headers: group headings -->
+    <string name="http_group_caching">Caching</string>
+    <string name="http_group_conditional">Conditional and range requests</string>
+    <!-- The content of a message: its type, size and encoding -->
+    <string name="http_group_content">Content</string>
+    <string name="http_group_authentication">Authentication and cookies</string>
+    <string name="http_group_cors">CORS</string>
+    <string name="http_group_security">Security</string>
+    <string name="http_group_routing">Routing and connection</string>
+
+    <!-- Headers: explanation -->
+    <string name="http_header_cache_control">Caching rules: max-age, no-cache, no-store, private, public, immutable.</string>
+    <string name="http_header_etag">Version tag of the representation, used by conditional requests.</string>
+    <string name="http_header_last_modified">When the resource last changed.</string>
+    <string name="http_header_expires">Date after which the response is stale. Cache-Control max-age wins over it.</string>
+    <string name="http_header_age">Seconds the response has been in a shared cache.</string>
+    <string name="http_header_vary">Request headers that select the representation. Caches store one copy per value.</string>
+    <string name="http_header_if_none_match">Return 304 if the ETag still matches.</string>
+    <string name="http_header_if_modified_since">Return 304 if the resource has not changed since this date.</string>
+    <string name="http_header_if_match">Only apply the change if the ETag matches. Prevents lost updates.</string>
+    <string name="http_header_if_unmodified_since">Only apply the change if the resource has not changed since this date.</string>
+    <string name="http_header_range">Ask for part of the resource.</string>
+    <string name="http_header_accept_ranges">Says the server supports range requests.</string>
+    <string name="http_header_content_range">Which part of the resource a 206 response holds.</string>
+    <string name="http_header_content_type">Media type and charset of the body.</string>
+    <string name="http_header_content_length">Size of the body in bytes.</string>
+    <string name="http_header_content_encoding">Compression applied to the body.</string>
+    <string name="http_header_content_disposition">Show the body inline or download it as a file.</string>
+    <string name="http_header_content_language">Language of the content.</string>
+    <string name="http_header_accept">Media types the client can handle, with optional weights.</string>
+    <string name="http_header_accept_encoding">Compression formats the client understands.</string>
+    <string name="http_header_accept_language">Preferred languages.</string>
+    <string name="http_header_transfer_encoding">HTTP/1.1 only: how the body is framed.</string>
+    <string name="http_header_authorization">Credentials for the server.</string>
+    <string name="http_header_www_authenticate">Sent with 401: how to authenticate.</string>
+    <string name="http_header_proxy_authorization">Credentials for a proxy.</string>
+    <string name="http_header_proxy_authenticate">Sent with 407: how to authenticate with the proxy.</string>
+    <string name="http_header_cookie">Cookies the client stored for this site.</string>
+    <string name="http_header_set_cookie">Store a cookie. Add Secure, HttpOnly and SameSite.</string>
+    <string name="http_header_origin">Scheme, host and port of the page making the request.</string>
+    <string name="http_header_access_control_allow_origin">Origin allowed to read the response, or * without credentials.</string>
+    <string name="http_header_access_control_allow_methods">Preflight reply: methods allowed.</string>
+    <string name="http_header_access_control_allow_headers">Preflight reply: request headers allowed.</string>
+    <string name="http_header_access_control_allow_credentials">Allow cookies and auth headers. Needs an exact origin, not *.</string>
+    <string name="http_header_access_control_expose_headers">Response headers that scripts may read.</string>
+    <string name="http_header_access_control_max_age">Seconds the browser may cache the preflight result.</string>
+    <string name="http_header_access_control_request_method">Preflight: the method the real request will use.</string>
+    <string name="http_header_access_control_request_headers">Preflight: the headers the real request will send.</string>
+    <string name="http_header_strict_transport_security">HSTS: use only HTTPS for this host from now on.</string>
+    <string name="http_header_content_security_policy">Where scripts, styles, images and frames may load from.</string>
+    <string name="http_header_x_content_type_options">Stop browsers from guessing the media type.</string>
+    <string name="http_header_x_frame_options">Block framing to prevent clickjacking. CSP frame-ancestors replaces it.</string>
+    <string name="http_header_referrer_policy">How much of the URL goes into the Referer header.</string>
+    <string name="http_header_permissions_policy">Turn browser features such as the camera on or off.</string>
+    <string name="http_header_cross_origin_opener_policy">Isolate the window from cross-origin popups.</string>
+    <string name="http_header_cross_origin_embedder_policy">Only load cross-origin resources that opt in.</string>
+    <string name="http_header_cross_origin_resource_policy">Which origins may embed this resource.</string>
+    <string name="http_header_host">Host name and port the request is for. Required in HTTP/1.1.</string>
+    <string name="http_header_user_agent">Identifies the client software.</string>
+    <string name="http_header_referer">URL of the page that linked here. The misspelling is official.</string>
+    <string name="http_header_location">Target of a redirect, or the URL of a new resource after 201.</string>
+    <string name="http_header_retry_after">Seconds or a date to wait before retrying, with 429 or 503.</string>
+    <string name="http_header_allow">Methods the resource supports. Sent with 405.</string>
+    <string name="http_header_connection">HTTP/1.1 only: keep the connection open or close it.</string>
+    <string name="http_header_upgrade">Switch protocols, such as to WebSocket.</string>
+    <string name="http_header_expect">Ask the server to confirm before the body is sent.</string>
+    <string name="http_header_forwarded">Standard form of the X-Forwarded-* headers.</string>
+    <string name="http_header_x_forwarded_for">De facto: client IP and the proxies it passed.</string>
+    <string name="http_header_x_forwarded_proto">De facto: the scheme the client used to reach the proxy.</string>
+    <string name="http_header_via">Proxies the message passed through.</string>
+    <string name="http_header_alt_svc">Advertises another endpoint or protocol, such as HTTP/3.</string>
+    <string name="http_header_link">Related resources, such as preload hints.</string>
+    <string name="http_header_server">Identifies the server software.</string>
+    <string name="http_header_date">When the message was sent.</string>
+    <string name="http_header_x_request_id">De facto: traces a request across services and logs.</string>
+</resources>

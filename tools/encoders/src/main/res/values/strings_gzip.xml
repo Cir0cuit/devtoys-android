@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GZip / Deflate. -->
+<resources>
+    <string name="gzip_title" translatable="false">GZip / Deflate</string>
+    <string name="gzip_description">Compress and decompress GZip, Zlib, Deflate</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="gzip_keywords">gzip, zlib, deflate, inflate, compress, decompress, gz</string>
+
+    <!-- Tabs, keep them short -->
+    <string name="gzip_mode_compress">Compress</string>
+    <string name="gzip_mode_decompress">Decompress</string>
+    <!-- Tab next to "Base64", short for hexadecimal -->
+    <string name="gzip_encoding_hex">Hex</string>
+
+    <!-- Labels of the input field -->
+    <string name="gzip_input_compress">Text to compress</string>
+    <string name="gzip_input_decompress">Base64 or hex to decompress</string>
+    <!-- Button that removes the opened file from the screen, read out by screen readers -->
+    <string name="gzip_close_file">Close file</string>
+
+    <!-- %1$s is the format such as "GZip", %2$s the size before and %3$s the size after, %4$d the new size in percent of the old one -->
+    <string name="gzip_summary">%1$s · %2$s → %3$s</string>
+    <string name="gzip_summary_ratio">%1$s · %2$s → %3$s (%4$d%%)</string>
+    <!-- Labels of the result -->
+    <string name="gzip_output_decompressed">Decompressed</string>
+    <string name="gzip_output_hex">Compressed (hex)</string>
+    <string name="gzip_output_base64">Compressed (Base64)</string>
+    <string name="gzip_too_large_to_show">Too large to show here. Save it as a file instead.</string>
+
+    <!-- Errors. %1$s is the format such as "GZip". -->
+    <string name="gzip_error_invalid">This is not valid %1$s data, or it is incomplete. Check that the whole input was copied.</string>
+    <!-- %1$s is a size such as "16 MB" -->
+    <string name="gzip_error_output_too_large">The decompressed data is larger than %1$s.</string>
+    <string name="gzip_error_file_too_large">This file is larger than %1$s.</string>
+    <string name="gzip_error_file_open">The file could not be opened.</string>
+</resources>

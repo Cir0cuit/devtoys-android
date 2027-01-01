@@ -1,5 +1,6 @@
 package com.cir0cuit.devtoys.tools.crypto
 
+import com.cir0cuit.devtoys.core.testing.EnglishStrings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -10,6 +11,8 @@ import javax.crypto.AEADBadTagException
 import javax.crypto.BadPaddingException
 
 class TextEncryptionTest {
+
+    private val english = EnglishStrings(R.string::class.java, R.plurals::class.java)
 
     private val text = "Zażółć gęślą jaźń — hello"
 
@@ -51,7 +54,7 @@ class TextEncryptionTest {
             decrypt(blob, true, true, "wrong", 1000)
             fail()
         } catch (e: AEADBadTagException) {
-            assertTrue(cipherErrorMessage(e, true).startsWith("Authentication failed"))
+            assertTrue(english.of(cipherErrorMessage(e, true))!!.startsWith("Authentication failed"))
         }
     }
 
@@ -75,7 +78,7 @@ class TextEncryptionTest {
             decrypt("meet at noon", true, true, "pw", 1000)
             fail()
         } catch (e: IllegalArgumentException) {
-            assertTrue(e.message!!.contains("not valid Base64"))
+            assertTrue(english.of(e)!!.contains("not valid Base64"))
         }
     }
 

@@ -53,4 +53,5 @@ dependencies {
     ksp("com.google.dagger:hilt-compiler:2.51.1")
 
     testImplementation("junit:junit:4.13.2")
+    testImplementation(project(":core:testing"))
 }

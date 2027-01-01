@@ -27,11 +27,15 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.ui.MonoTextField
 import com.cir0cuit.devtoys.core.ui.OutputPanel
+import com.cir0cuit.devtoys.core.ui.R as UiR
 import com.cir0cuit.devtoys.core.ui.SegmentedRow
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.UiException
+import com.cir0cuit.devtoys.core.ui.UiText
 import com.cir0cuit.devtoys.core.ui.rememberText
 import com.cir0cuit.devtoys.tools.base.ShareKind
 import com.cir0cuit.devtoys.tools.base.Tool
@@ -43,7 +47,7 @@ import java.util.Base64
  * Encode / decode modes, each with its own saved input and a live output slab.
  * [options] renders between input and output; [optionsKey] must change whenever an option the
  * codecs read changes. With [decodeBytes] the decoded result is shown as text when it is UTF-8 and
- * as a hex dump otherwise. All codecs signal bad input by throwing IllegalArgumentException with a message.
+ * as a hex dump otherwise. All codecs signal bad input by throwing a UiException.
  * [extraMode] adds a third segment rendering [extraContent]; the host scaffold must then be
  * non-scrollable, so the encode/decode body scrolls itself.
  * With [encodedIsDump] the encoded text is shown unwrapped and scrolls sideways.
@@ -56,7 +60,7 @@ internal fun EncodeDecodePane(
     decodeBytes: ((String) -> ByteArray)? = null,
     optionsKey: Any? = null,
     encodedIsDump: Boolean = false,
-    decodeWarning: (String) -> String? = { null },
+    decodeWarning: (String) -> UiText? = { null },
     options: @Composable (isEncode: Boolean) -> Unit = {},
     extraMode: String? = null,
     extraContent: @Composable () -> Unit = {}
@@ -75,7 +79,7 @@ internal fun EncodeDecodePane(
         }
     }
 
-    val modes = listOfNotNull("Encode", "Decode", extraMode)
+    val modes = listOfNotNull(stringResource(UiR.string.common_encode), stringResource(UiR.string.common_decode), extraMode)
     SegmentedRow(modes.indices.toList(), mode, { new ->
         // Carry text pasted under the wrong direction over, so it does not look lost.
         if (mode == 0 && new == 1 && decodeInput.isEmpty()) decodeInput = encodeInput
@@ -99,7 +103,7 @@ internal fun EncodeDecodePane(
             MonoTextField(
                 input,
                 { if (isEncode) encodeInput = it else decodeInput = it },
-                if (isEncode) "Text to encode" else "Text to decode",
+                stringResource(if (isEncode) R.string.encoders_input_encode else R.string.encoders_input_decode),
                 minLines = 5,
                 isError = current?.error != null
             )
@@ -112,8 +116,8 @@ internal fun EncodeDecodePane(
                 else -> {
                     val text = current?.text.orEmpty()
                     current?.warning?.let { ErrorText(it); Spacer(Modifier.height(8.dp)) }
-                    if (isEncode && encodedIsDump) NoWrapOutputPanel(text, label = "Encoded")
-                    else OutputPanel(text, label = if (isEncode) "Encoded" else "Decoded")
+                    if (isEncode && encodedIsDump) NoWrapOutputPanel(text, label = stringResource(R.string.encoders_output_encoded))
+                    else OutputPanel(text, label = stringResource(if (isEncode) R.string.encoders_output_encoded else R.string.encoders_output_decoded))
                     if (text.isNotEmpty()) {
                         // Round-trip: hand the result to the other mode.
                         TextButton(
@@ -125,7 +129,7 @@ internal fun EncodeDecodePane(
                         ) {
                             Icon(Icons.Default.SwapVert, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(8.dp))
-                            Text(if (isEncode) "Decode this" else "Encode this")
+                            Text(stringResource(if (isEncode) R.string.encoders_decode_result else R.string.encoders_encode_result))
                         }
                     }
                 }
@@ -153,10 +157,10 @@ internal fun base64DecodeBytes(input: String): ByteArray {
     try {
         return Base64.getDecoder().decode(cleaned)
     } catch (e: IllegalArgumentException) {
-        throw IllegalArgumentException(
+        throw UiException(
             if (cleaned.length % 4 == 1 && cleaned.all { it.isLetterOrDigit() && it.code < 128 || it == '+' || it == '/' })
-                "This Base64 is one character too long or too short. Check that it was copied completely."
-            else "This is not valid Base64. Use only A-Z, a-z, 0-9, + / (or - _) and = padding."
+                R.string.base64_error_length
+            else R.string.base64_error_invalid
         )
     }
 }
@@ -164,11 +168,11 @@ internal fun base64DecodeBytes(input: String): ByteArray {
 class Base64Tool : Tool {
     override val descriptor = ToolDescriptor(
         id = "base64",
-        title = "Base64 Encoder / Decoder",
-        description = "Encode and decode Base64 text",
+        title = R.string.base64_title,
+        description = R.string.base64_description,
         icon = Icons.Default.TextFormat,
         category = ToolCategory.ENCODERS_DECODERS,
-        keywords = listOf("base64", "encode", "decode", "url-safe", "mime"),
+        keywords = R.string.base64_keywords,
         accepts = setOf(ShareKind.TEXT)
     )
 
@@ -178,7 +182,7 @@ class Base64Tool : Tool {
         var urlSafe by rememberSaveable { mutableStateOf(false) }
         var padding by rememberSaveable { mutableStateOf(true) }
         var wrap by rememberSaveable { mutableStateOf(false) }
-        ToolScaffold(descriptor.title, modifier = modifier) {
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier) {
             EncodeDecodePane(
                 encode = { base64Encode(it, urlSafe, padding, wrap) },
                 decodeBytes = ::base64DecodeBytes,
@@ -186,10 +190,10 @@ class Base64Tool : Tool {
                 options = { isEncode ->
                     // Decoding accepts every variant, so the options only apply to encoding.
                     if (isEncode) {
-                        SegmentedRow(listOf(false, true), urlSafe, { urlSafe = it }) { if (it) "URL-safe" else "Standard" }
+                        SegmentedRow(listOf(false, true), urlSafe, { urlSafe = it }) { stringResource(if (it) R.string.base64_alphabet_url_safe else R.string.base64_alphabet_standard) }
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            FilterChip(selected = padding, onClick = { padding = !padding }, label = { Text("= padding") })
-                            FilterChip(selected = wrap, onClick = { wrap = !wrap }, label = { Text("Wrap at 76") })
+                            FilterChip(selected = padding, onClick = { padding = !padding }, label = { Text(stringResource(R.string.base64_option_padding)) })
+                            FilterChip(selected = wrap, onClick = { wrap = !wrap }, label = { Text(stringResource(R.string.base64_option_wrap)) })
                         }
                         Spacer(Modifier.height(8.dp))
                     }

@@ -10,14 +10,19 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
 import com.cir0cuit.devtoys.core.ui.OutputPanel
+import com.cir0cuit.devtoys.core.ui.UiText
+import com.cir0cuit.devtoys.core.ui.asString
 import com.cir0cuit.devtoys.core.ui.rememberText
+import com.cir0cuit.devtoys.core.ui.uiText
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import com.cir0cuit.devtoys.core.ui.R as UiR
 
 /** Typing debounce that skips the first run, so a tool opened with saved input shows its result at once. */
 internal class Debounce {
@@ -31,36 +36,36 @@ internal class Debounce {
 internal fun rememberDebounce(): Debounce = remember { Debounce() }
 
 @Composable
-internal fun ErrorText(message: String) {
-    Text(message, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
+internal fun ErrorText(message: UiText) {
+    Text(message.asString(), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
 }
 
 /** Something the user should know about a result that is otherwise fine. */
 @Composable
-internal fun NoticeText(message: String) {
-    Text(message, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+internal fun NoticeText(message: UiText) {
+    Text(message.asString(), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 /** Result slab, or the [error] in its place. */
 @Composable
-internal fun ResultPanel(output: String, error: String?, label: String = "Output") {
+internal fun ResultPanel(output: String, error: UiText?, label: String = stringResource(UiR.string.common_output)) {
     if (error != null) ErrorText(error) else OutputPanel(output, label = label)
 }
 
 /** Converted [text], or an [error] to show instead; a [notice] goes next to a valid result. */
-internal class Converted(val text: String, val error: String? = null, val notice: String? = null)
+internal class Converted(val text: String, val error: UiText? = null, val notice: UiText? = null)
 
-internal const val TOO_DEEP = "The document nests too deeply."
+internal val TOO_DEEP: UiText = uiText(R.string.data_error_too_deep)
 
 /** Runs [block] and turns every failure into an error text. Deep nesting and huge expansions end in an Error, not an Exception. */
-internal inline fun converting(describe: (Exception) -> String, block: () -> Converted): Converted = try {
+internal inline fun converting(describe: (Exception) -> UiText, block: () -> Converted): Converted = try {
     block()
 } catch (e: Exception) {
     Converted("", describe(e))
 } catch (e: StackOverflowError) {
     Converted("", TOO_DEEP)
 } catch (e: OutOfMemoryError) {
-    Converted("", "The result is too large for the memory of this device.")
+    Converted("", uiText(R.string.data_error_out_of_memory))
 }
 
 /** A [result] with the input and direction it belongs to. */

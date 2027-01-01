@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="contrast_title">Contrast Checker</string>
+    <string name="contrast_description">Check WCAG contrast between two colors</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="contrast_keywords">contrast, wcag, accessibility, a11y, color, color blindness</string>
+
+    <!-- Labels of the two color fields -->
+    <string name="contrast_text_color">Text color</string>
+    <string name="contrast_background">Background</string>
+    <string name="contrast_swap">Swap text and background colors</string>
+
+    <!-- Three buttons side by side, keep them short. AA and AAA are levels of the WCAG standard. -->
+    <string name="contrast_fix_aa">Fix for AA</string>
+    <string name="contrast_fix_aaa">Fix for AAA</string>
+    <!-- Verb: lower a contrast that is too high -->
+    <string name="contrast_soften">Soften</string>
+    <!-- %1$s is a contrast ratio such as "4.5:1" -->
+    <string name="contrast_fix_impossible">No shade of this text color reaches %1$s here. Pick a lighter or darker background.</string>
+
+    <!-- Sample texts shown in the chosen colors -->
+    <string name="contrast_sample_large">Large text, 24 px or 19 px bold</string>
+    <string name="contrast_sample_normal">Normal body text looks like this.</string>
+
+    <!-- Checks -->
+    <string name="contrast_check_aa_normal">AA normal text</string>
+    <string name="contrast_check_aa_large">AA large text</string>
+    <string name="contrast_check_aaa_normal">AAA normal text</string>
+    <string name="contrast_check_aaa_large">AAA large text</string>
+    <string name="contrast_check_ui">UI components and graphics</string>
+    <string name="contrast_check_comfort">Comfortable reading</string>
+    <!-- Below the name of a check. %1$s is the lowest contrast ratio that passes, such as "4.5:1". -->
+    <string name="contrast_needs">needs %1$s</string>
+    <!-- Below contrast_check_comfort. %1$s is the highest comfortable contrast ratio, such as "15:1". -->
+    <string name="contrast_comfort_limit">%1$s or less</string>
+    <!-- "Soften" is the button contrast_soften, use the same word -->
+    <string name="contrast_comfort_glare">Very high contrast glares; tap Soften</string>
+    <!-- Verdict of a check at the end of its row, keep it short -->
+    <string name="contrast_pass">Pass</string>
+    <string name="contrast_fail">Fail</string>
+    <!-- The contrast is too high -->
+    <string name="contrast_too_high">Too high</string>
+
+    <!-- Color blindness -->
+    <string name="contrast_vision_simulation">Color vision simulation</string>
+    <!-- Medical names of three kinds of color blindness -->
+    <string name="contrast_vision_protanopia">Protanopia</string>
+    <string name="contrast_vision_deuteranopia">Deuteranopia</string>
+    <string name="contrast_vision_tritanopia">Tritanopia</string>
+</resources>

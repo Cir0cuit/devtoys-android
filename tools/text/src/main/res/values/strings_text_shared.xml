@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts that several text tools share. -->
+<resources>
+    <!-- Label of the field for the text to work on -->
+    <string name="text_shared_text">Text</string>
+    <!-- Switch: treat the search text as a regular expression. Keep it short. -->
+    <string name="text_shared_regex">Regex</string>
+    <!-- Switch: treat upper and lower case letters as equal. Keep it short. -->
+    <string name="text_shared_ignore_case">Ignore case</string>
+    <!-- Button: puts the result into the input field -->
+    <string name="text_shared_use_result">Use result as input</string>
+
+    <!-- Regular expression errors. "2 s" is 2 seconds. -->
+    <string name="text_shared_regex_slow">Matching took over 2 s. Use a more specific pattern or a shorter text.</string>
+    <string name="text_shared_regex_too_deep">The pattern needs too much memory on this text. Simplify repeated groups or shorten the text.</string>
+    <string name="text_shared_regex_stuck">Earlier patterns are still running. Close the app completely and open it again to use regex.</string>
+</resources>

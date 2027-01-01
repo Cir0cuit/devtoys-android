@@ -10,16 +10,22 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.ui.MonoTextField
 import com.cir0cuit.devtoys.core.ui.OutputPanel
+import com.cir0cuit.devtoys.core.ui.Strings
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.UiText
+import com.cir0cuit.devtoys.core.ui.rememberStrings
 import com.cir0cuit.devtoys.core.ui.rememberText
+import com.cir0cuit.devtoys.core.ui.uiText
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
 import com.cir0cuit.devtoys.tools.base.ToolDescriptor
 import java.text.BreakIterator
 import java.util.Locale
+import kotlin.math.roundToInt
 
 internal data class TextStats(
     val chars: Int,
@@ -32,7 +38,7 @@ internal data class TextStats(
     val longestLine: Int,
     val utf8Bytes: Int,
     val latin1Bytes: Int?,
-    val lineEndings: String,
+    val lineEndings: UiText,
     val topWords: List<Pair<String, Int>>
 )
 
@@ -43,9 +49,9 @@ private val EMPTY_STATS = computeTextStats("")
 
 class TextStatsTool : Tool {
     override val descriptor = ToolDescriptor(
-        "text-stats", "Text Statistics", "Count characters, words, lines and bytes",
+        "text-stats", R.string.text_stats_title, R.string.text_stats_description,
         Icons.Default.QueryStats, ToolCategory.TEXT,
-        listOf("count", "statistics", "analyzer", "length", "words", "characters", "bytes", "graphemes", "lines"),
+        R.string.text_stats_keywords,
         accepts = setOf(ShareKind.TEXT),
         fileTypes = setOf("txt", "log", "text")
     )
@@ -55,13 +61,13 @@ class TextStatsTool : Tool {
         OnSharedText { input = it }
         val stats by rememberDebounced(EMPTY_STATS, input) { computeTextStats(input) }
 
-        ToolScaffold(descriptor.title, modifier = modifier) {
-            MonoTextField(input, { input = it }, "Text", minLines = 6, maxLines = 14)
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier) {
+            MonoTextField(input, { input = it }, stringResource(R.string.text_shared_text), minLines = 6, maxLines = 14)
             Spacer(Modifier.height(16.dp))
-            ValueRowsSlab(statRows(stats))
+            ValueRowsSlab(statRows(stats, rememberStrings()))
             if (stats.topWords.isNotEmpty()) {
                 Spacer(Modifier.height(16.dp))
-                OutputPanel(topWordsText(stats.topWords), label = "Top words")
+                OutputPanel(topWordsText(stats.topWords), label = stringResource(R.string.text_stats_top_words))
             }
         }
     }
@@ -73,19 +79,21 @@ internal fun topWordsText(words: List<Pair<String, Int>>): String {
     return words.joinToString("\n") { (w, n) -> w + " ".repeat(width - w.codePointCount(0, w.length) + 2) + n }
 }
 
-internal fun statRows(s: TextStats): List<Pair<String, String>> {
+internal fun statRows(s: TextStats, strings: Strings): List<Pair<String, String>> {
     val minutes = s.words / 230.0
     return listOf(
-        "Characters (UTF-16 units)" to "${s.chars}",
-        "Code points" to "${s.codePoints}",
-        "Graphemes (visible characters)" to "${s.graphemes}",
-        "Words" to "${s.words}",
-        "Sentences" to "${s.sentences}",
-        "Lines" to "${s.lines} (${s.nonBlankLines} not blank)",
-        "Longest line" to "${s.longestLine} characters",
-        "Line endings" to s.lineEndings,
-        "Bytes" to "UTF-8 ${s.utf8Bytes} · UTF-16 ${s.chars * 2} · Latin-1 ${s.latin1Bytes ?: "not encodable"}",
-        "Reading time" to if (s.words == 0) "0 min" else if (minutes < 1) "under 1 min" else "${Math.round(minutes)} min"
+        strings.get(R.string.text_stats_chars) to "${s.chars}",
+        strings.get(R.string.text_stats_code_points) to "${s.codePoints}",
+        strings.get(R.string.text_stats_graphemes) to "${s.graphemes}",
+        strings.get(R.string.text_stats_words) to "${s.words}",
+        strings.get(R.string.text_stats_sentences) to "${s.sentences}",
+        strings.get(R.string.text_stats_lines) to strings.plural(R.plurals.text_stats_lines_value, s.nonBlankLines, s.lines, s.nonBlankLines),
+        strings.get(R.string.text_stats_longest_line) to strings.plural(R.plurals.text_stats_longest_line_value, s.longestLine),
+        strings.get(R.string.text_stats_line_endings) to s.lineEndings.get(strings),
+        strings.get(R.string.text_stats_bytes) to
+            "UTF-8 ${s.utf8Bytes} · UTF-16 ${s.chars * 2} · ${if (s.latin1Bytes != null) "Latin-1 ${s.latin1Bytes}" else strings.get(R.string.text_stats_latin1_not_encodable)}",
+        strings.get(R.string.text_stats_reading_time) to
+            if (s.words > 0 && minutes < 1) strings.get(R.string.text_stats_under_one_minute) else strings.plural(R.plurals.text_stats_minutes, minutes.roundToInt())
     )
 }
 
@@ -112,9 +120,9 @@ internal fun computeTextStats(text: String, topWordLimit: Int = 10): TextStats {
         utf8Bytes = text.toByteArray(Charsets.UTF_8).size,
         latin1Bytes = text.length.takeIf { text.all { it.code <= 0xFF } },
         lineEndings = when (endings.size) {
-            0 -> "None"
-            1 -> endings[0].first
-            else -> "Mixed (" + endings.joinToString { "${it.second} ${it.first}" } + ")"
+            0 -> uiText(R.string.text_stats_line_endings_none)
+            1 -> UiText.Plain(endings[0].first)
+            else -> uiText(R.string.text_stats_line_endings_mixed, endings.joinToString { "${it.second} ${it.first}" })
         },
         topWords = words.groupingBy { it.lowercase() }.eachCount().entries
             .sortedWith(compareByDescending<Map.Entry<String, Int>> { it.value }.thenBy { it.key })

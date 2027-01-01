@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base means the base of a number system, such as 2, 8, 10 or 16 -->
+    <string name="number_base_title">Number Base Converter</string>
+    <string name="number_base_description">Convert numbers between bin, oct, dec and hex</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="number_base_keywords">base, converter, binary, hex, two\'s complement, signed, endian, radix</string>
+
+    <!-- Label of the input field -->
+    <string name="number_base_number">Number</string>
+    <string name="number_base_input_base">Input base</string>
+    <!-- Tabs: decimal, hexadecimal, binary, octal. Keep them very short -->
+    <string name="number_base_tab_dec">Dec</string>
+    <string name="number_base_tab_hex">Hex</string>
+    <string name="number_base_tab_bin">Bin</string>
+    <string name="number_base_tab_oct">Oct</string>
+    <!-- Label of a list with "Any", "8-bit", "16-bit" and so on. Half the screen wide -->
+    <string name="number_base_width">Bit width</string>
+    <!-- Any bit width, no limit -->
+    <string name="number_base_width_any">Any</string>
+    <string name="number_base_width_bits">%1$d-bit</string>
+    <!-- Label of a field for a base from 2 to 36. Half the screen wide -->
+    <string name="number_base_other_base">Other base</string>
+    <!-- Option: put separators between groups of digits, for example 1_000_000 -->
+    <string name="number_base_group_digits">Group digits</string>
+    <!-- Option: write 0x, 0b or 0o before the number -->
+    <string name="number_base_prefix">Prefix</string>
+
+    <!-- Labels of the results -->
+    <string name="number_base_decimal">Decimal</string>
+    <!-- The number read without a sign -->
+    <string name="number_base_unsigned">Unsigned</string>
+    <!-- The number read with a sign (two's complement) -->
+    <string name="number_base_signed">Signed</string>
+    <string name="number_base_hexadecimal">Hexadecimal</string>
+    <string name="number_base_binary">Binary</string>
+    <string name="number_base_octal">Octal</string>
+    <!-- The number in base %1$d, for example "Base 36" -->
+    <string name="number_base_base_n">Base %1$d</string>
+    <string name="number_base_bytes_big_endian">Bytes, big-endian</string>
+    <string name="number_base_bytes_little_endian">Bytes, little-endian</string>
+
+    <!-- Errors -->
+    <string name="number_base_error_decimal">This is not a valid decimal number. Use digits 0-9.</string>
+    <string name="number_base_error_hexadecimal">This is not a valid hexadecimal number. Use digits 0-9 and A-F.</string>
+    <string name="number_base_error_binary">This is not a valid binary number. Use only 0 and 1.</string>
+    <string name="number_base_error_octal">This is not a valid octal number. Use digits 0-7.</string>
+    <!-- %1$d is 8, 16, 32 or 64. "Any" is the option number_base_width_any -->
+    <plurals name="number_base_error_too_wide">
+        <item quantity="one">This number does not fit in %1$d bit. Choose a wider bit width or Any.</item>
+        <item quantity="other">This number does not fit in %1$d bits. Choose a wider bit width or Any.</item>
+    </plurals>
+</resources>

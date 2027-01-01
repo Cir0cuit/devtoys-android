@@ -1,5 +1,6 @@
 package com.cir0cuit.devtoys.tools.generators
 
+import com.cir0cuit.devtoys.core.testing.EnglishStrings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -10,6 +11,7 @@ import java.util.Random
 import java.util.UUID
 
 class IdCodecsTest {
+    private val english = EnglishStrings(R.string::class.java, R.plurals::class.java)
     private val now = 1_700_000_000_123L
     private val dns = UUID.fromString(UUID_NAMESPACES.getValue("DNS"))
 
@@ -17,7 +19,7 @@ class IdCodecsTest {
     fun roughCountTellsLargeCountsApart() {
         // The decimal mark depends on the default locale.
         fun check(expected: String, bits: Double) {
-            val text = roughCount(idsForOnePercentCollision(bits))
+            val text = roughCount(idsForOnePercentCollision(bits), english)
             assertTrue(text, Regex(expected).matches(text))
         }
         check("""1\D3 × 10\^18""", 126.0)
@@ -133,15 +135,15 @@ class IdCodecsTest {
 
     @Test
     fun inspectorDetectsEachType() {
-        fun type(s: String) = inspectId(s).toMap()["Type"]
+        fun type(s: String) = inspectId(s, english).toMap()["Type"]
         assertEquals("UUID", type("886313e1-3b8a-5372-9b90-0c9aee199e5d"))
         assertEquals("ULID", type("01ARYZ6S41TSV4RRFFQ69G5FAV"))
         assertEquals("KSUID", type("0ujtsYcgvSTl8PAuAdqWYSMnLOv"))
         assertEquals("MongoDB ObjectId", type("507f1f77bcf86cd799439011"))
         assertEquals("Snowflake", type("175928847299117063"))
-        assertEquals("2012-10-17T21:13:27Z", inspectId("507f1f77bcf86cd799439011").toMap()["Time (UTC)"])
-        assertEquals("v5", inspectId("886313e1-3b8a-5372-9b90-0c9aee199e5d").toMap()["Version"])
-        assertNotNull(runCatching { inspectId("hello") }.exceptionOrNull())
+        assertEquals("2012-10-17T21:13:27Z", inspectId("507f1f77bcf86cd799439011", english).toMap()["Time (UTC)"])
+        assertEquals("v5", inspectId("886313e1-3b8a-5372-9b90-0c9aee199e5d", english).toMap()["Version"])
+        assertNotNull(runCatching { inspectId("hello", english) }.exceptionOrNull())
     }
 
     @Test
@@ -149,7 +151,7 @@ class IdCodecsTest {
         // The bytes 12 3e 45 67 ... 00 of this UUID in Base64.
         val uuid = "123e4567-e89b-12d3-a456-426614174000"
         for (s in listOf("Ej5FZ+ibEtOkVkJmFBdAAA==", "Ej5FZ+ibEtOkVkJmFBdAAA", "Ej5FZ-ibEtOkVkJmFBdAAA", "URN:UUID:123E4567-E89B-12D3-A456-426614174000")) {
-            assertEquals(s, uuid, inspectId(s).toMap()["Canonical"])
+            assertEquals(s, uuid, inspectId(s, english).toMap()["Canonical"])
         }
         assertNull(parseUuidBase64("Ej5FZ+ibEtOkVkJmFBdAAA="))
     }
@@ -166,15 +168,15 @@ class IdCodecsTest {
         // The UUID of the RFC 9562 URN example and the segmentio/ksuid README example, each broken in two.
         val uuid = "f81d4fae-7dec-11d0-a765-00a0c91e6bf6"
         assertEquals(UUID.fromString(uuid), parseUuid("f81d4fae-7dec-11d0- a765-00a0c91e6bf6"))
-        assertEquals(uuid, inspectId("f81d4fae-7dec-11d0- a765-00a0c91e6bf6").toMap()["Canonical"])
-        val ksuid = inspectId("0ujtsYcgvSTl8 PAuAdqWYSMnLOv").toMap()
+        assertEquals(uuid, inspectId("f81d4fae-7dec-11d0- a765-00a0c91e6bf6", english).toMap()["Canonical"])
+        val ksuid = inspectId("0ujtsYcgvSTl8 PAuAdqWYSMnLOv", english).toMap()
         assertEquals("KSUID", ksuid["Type"])
         assertEquals("b5a1cd34b5f99d1154fb6853345c9735", ksuid["Payload"])
     }
 
     @Test
     fun ulidAndUuidViewsAgree() {
-        val rows = inspectId("01ARYZ6S41TSV4RRFFQ69G5FAV").toMap()
-        assertEquals("01ARYZ6S41TSV4RRFFQ69G5FAV", inspectId(rows.getValue("As UUID")).toMap()["As ULID"])
+        val rows = inspectId("01ARYZ6S41TSV4RRFFQ69G5FAV", english).toMap()
+        assertEquals("01ARYZ6S41TSV4RRFFQ69G5FAV", inspectId(rows.getValue("As UUID"), english).toMap()["As ULID"])
     }
 }

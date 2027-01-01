@@ -1,5 +1,10 @@
 package com.cir0cuit.devtoys.tools.developer
 
+import com.cir0cuit.devtoys.core.ui.Strings
+import com.cir0cuit.devtoys.core.ui.UiException
+import com.cir0cuit.devtoys.core.ui.UiText
+import com.cir0cuit.devtoys.core.ui.uiText
+
 /** SemVer 2.0.0 version; [build] is kept for display but never affects precedence. */
 internal data class Semver(val major: Long, val minor: Long, val patch: Long, val pre: List<String> = emptyList(), val build: String = "") : Comparable<Semver> {
     override fun compareTo(other: Semver): Int = compareBy<Semver>({ it.major }, { it.minor }, { it.patch }).compare(this, other)
@@ -38,21 +43,21 @@ private fun comparePre(a: List<String>, b: List<String>): Int {
 }
 
 /** "1.2.3 < 1.10.0" plus which part decided it. */
-internal fun explainCompare(a: Semver, b: Semver): Pair<String, String> {
+internal fun explainCompare(a: Semver, b: Semver): Pair<String, UiText> {
     val c = a.compareTo(b)
     val sign = if (c < 0) "<" else if (c > 0) ">" else "="
     val why = when {
-        a.major != b.major -> "Major ${a.major} $sign ${b.major}"
-        a.minor != b.minor -> "Minor ${a.minor} $sign ${b.minor}"
-        a.patch != b.patch -> "Patch ${a.patch} $sign ${b.patch}"
-        a.pre.isEmpty() != b.pre.isEmpty() -> "A pre-release sorts before its release"
+        a.major != b.major -> uiText(R.string.semver_why_major, "${a.major} $sign ${b.major}")
+        a.minor != b.minor -> uiText(R.string.semver_why_minor, "${a.minor} $sign ${b.minor}")
+        a.patch != b.patch -> uiText(R.string.semver_why_patch, "${a.patch} $sign ${b.patch}")
+        a.pre.isEmpty() != b.pre.isEmpty() -> uiText(R.string.semver_why_pre_release)
         c != 0 -> {
             val i = a.pre.indices.firstOrNull { it >= b.pre.size || a.pre[it] != b.pre[it] } ?: a.pre.size
-            if (i >= a.pre.size || i >= b.pre.size) "The longer pre-release wins when the shared identifiers are equal"
-            else "Pre-release identifier ${i + 1}: ${a.pre[i]} $sign ${b.pre[i]}" + if (isNumeric(a.pre[i]) != isNumeric(b.pre[i])) " (numbers sort before text)" else ""
+            if (i >= a.pre.size || i >= b.pre.size) uiText(R.string.semver_why_longer)
+            else uiText(if (isNumeric(a.pre[i]) != isNumeric(b.pre[i])) R.string.semver_why_identifier_mixed else R.string.semver_why_identifier, i + 1, "${a.pre[i]} $sign ${b.pre[i]}")
         }
-        a.build != b.build -> "Same precedence; build metadata is ignored"
-        else -> "Identical"
+        a.build != b.build -> uiText(R.string.semver_why_build)
+        else -> uiText(R.string.semver_why_identical)
     }
     return "$a $sign $b" to why
 }
@@ -81,9 +86,9 @@ private val PARTIAL = Regex("^[vV]?(\\d+|[xX*])(?:\\.(\\d+|[xX*]))?(?:\\.(\\d+|[
 
 private fun parsePartial(s: String): PartialVersion {
     if (s.isEmpty()) return PartialVersion(null, null, null, emptyList())
-    val m = PARTIAL.matchEntire(s) ?: throw IllegalArgumentException("Can't read \"$s\" as a version.")
+    val m = PARTIAL.matchEntire(s) ?: throw UiException(R.string.semver_error_version, s)
     fun num(g: String) = g.takeIf { it.isNotEmpty() && it.first().isDigit() }
-        ?.let { it.toLongOrNull() ?: throw IllegalArgumentException("The number $it is too large.") }
+        ?.let { it.toLongOrNull() ?: throw UiException(R.string.semver_error_number, it) }
     val ma = num(m.groupValues[1])
     val mi = if (ma == null) null else num(m.groupValues[2])
     val pa = if (mi == null) null else num(m.groupValues[3])
@@ -139,8 +144,8 @@ internal fun parseRange(text: String, cargo: Boolean = false): List<List<RangeCo
 }
 
 /** Null when [v] satisfies [range]; otherwise why not, from the set that came closest. */
-internal fun rangeFailure(v: Semver, range: List<List<RangeComparator>>): String? {
-    var best: String? = null
+internal fun rangeFailure(v: Semver, range: List<List<RangeComparator>>): UiText? {
+    var best: UiText? = null
     for (set in range) {
         val failed = set.firstOrNull { !it.test(v) }
         // A pre-release only matches a set that names a pre-release of the same major.minor.patch.
@@ -148,18 +153,18 @@ internal fun rangeFailure(v: Semver, range: List<List<RangeComparator>>): String
         when {
             failed == null && !preBlocked -> return null
             // Overrides an earlier reason: this set fits except for the pre-release rule.
-            preBlocked -> best = "Pre-release excluded: the range names no pre-release of ${v.core.toList().joinToString(".")}"
-            else -> best = best ?: "Fails $failed"
+            preBlocked -> best = uiText(R.string.semver_fails_pre_release, v.core.toList().joinToString("."))
+            else -> best = best ?: uiText(R.string.semver_fails, failed.toString())
         }
     }
-    return best ?: "Fails the range"
+    return best ?: uiText(R.string.semver_fails_range)
 }
 
 /** A checked version list: [best] looks at every line, [rows] explains only the first ones. */
 internal data class RangeCheck(val best: Semver?, val total: Int, val rows: List<Pair<String, String>>)
 
 /** Checks every non-empty line of [list] against [range]; the reasons are kept for the first [maxRows] lines. */
-internal fun checkRange(list: String, range: List<List<RangeComparator>>, maxRows: Int): RangeCheck {
+internal fun checkRange(list: String, range: List<List<RangeComparator>>, maxRows: Int, strings: Strings): RangeCheck {
     val rows = mutableListOf<Pair<String, String>>()
     var best: Semver? = null
     var total = 0
@@ -168,7 +173,7 @@ internal fun checkRange(list: String, range: List<List<RangeComparator>>, maxRow
         val version = parseSemver(line)
         val failure = version?.let { rangeFailure(it, range) }
         if (version != null && failure == null && (best == null || version > best)) best = version
-        if (rows.size < maxRows) rows += line to if (version == null) "Not SemVer. Use MAJOR.MINOR.PATCH." else failure ?: "Satisfies"
+        if (rows.size < maxRows) rows += line to if (version == null) strings.get(R.string.semver_invalid) else failure?.get(strings) ?: strings.get(R.string.semver_satisfies)
     }
     return RangeCheck(best, total, rows)
 }

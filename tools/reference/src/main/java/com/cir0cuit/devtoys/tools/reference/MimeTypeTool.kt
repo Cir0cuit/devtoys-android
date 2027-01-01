@@ -6,6 +6,7 @@ import android.provider.OpenableColumns
 import android.webkit.MimeTypeMap
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -33,16 +34,22 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
+import com.cir0cuit.devtoys.core.ui.Strings
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.UiText
+import com.cir0cuit.devtoys.core.ui.rememberStrings
+import com.cir0cuit.devtoys.core.ui.uiText
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
 import com.cir0cuit.devtoys.tools.base.ToolDescriptor
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.Serializable
 
 internal class MimeType(val type: String, val extensions: List<String>)
 
@@ -215,89 +222,90 @@ internal fun lookupMime(query: String): List<MimeType> {
         .sortedByDescending { ext in it.extensions }
 }
 
-private class Signature(val label: String, val parts: List<Pair<Int, ByteArray>>)
+private class Signature(val label: UiText, val parts: List<Pair<Int, ByteArray>>)
 
 private fun hex(s: String) = s.chunked(2).map { it.toInt(16).toByte() }.toByteArray()
 private fun ascii(s: String) = s.toByteArray(Charsets.ISO_8859_1)
-private fun sig(label: String, vararg parts: Pair<Int, ByteArray>) = Signature(label, parts.toList())
+private fun sig(@StringRes label: Int, vararg parts: Pair<Int, ByteArray>) = Signature(uiText(label), parts.toList())
+private fun sig(name: String, vararg parts: Pair<Int, ByteArray>) = Signature(UiText.Plain(name), parts.toList())
 
 /** First match wins, so specific signatures come before short or generic ones. */
 private val SIGNATURES = listOf(
-    sig("PNG image (image/png)", 0 to hex("89504E470D0A1A0A")),
-    sig("JPEG image (image/jpeg)", 0 to hex("FFD8FF")),
-    sig("GIF image (image/gif)", 0 to ascii("GIF8")),
-    sig("WebP image (image/webp)", 0 to ascii("RIFF"), 8 to ascii("WEBP")),
-    sig("WAV audio (audio/wav)", 0 to ascii("RIFF"), 8 to ascii("WAVE")),
-    sig("AVI video (video/x-msvideo)", 0 to ascii("RIFF"), 8 to ascii("AVI ")),
-    sig("AVIF image (image/avif)", 4 to ascii("ftypavif")),
-    sig("Animated AVIF image (image/avif)", 4 to ascii("ftypavis")),
-    sig("HEIC image (image/heic)", 4 to ascii("ftypheic")),
-    sig("HEIC image (image/heic)", 4 to ascii("ftypheix")),
-    sig("HEIC image sequence (image/heic-sequence)", 4 to ascii("ftyphevc")),
-    sig("HEIC image sequence (image/heic-sequence)", 4 to ascii("ftyphevx")),
-    sig("HEIF image (image/heif)", 4 to ascii("ftypmif1")),
-    sig("HEIF image sequence (image/heif-sequence)", 4 to ascii("ftypmsf1")),
-    sig("QuickTime video (video/quicktime)", 4 to ascii("ftypqt  ")),
-    sig("M4A audio (audio/mp4)", 4 to ascii("ftypM4A ")),
-    sig("MP4 / ISO media (video/mp4)", 4 to ascii("ftyp")),
-    sig("JPEG XL image (image/jxl)", 0 to hex("FF0A")),
-    sig("JPEG XL image (image/jxl)", 0 to hex("0000000C4A584C20")),
-    sig("PDF document (application/pdf)", 0 to ascii("%PDF-")),
-    sig("SQLite database (application/vnd.sqlite3)", 0 to ascii("SQLite format 3")),
-    sig("ZIP archive: also docx, xlsx, jar, apk, epub (application/zip)", 0 to hex("504B0304")),
-    sig("Empty ZIP archive (application/zip)", 0 to hex("504B0506")),
-    sig("Legacy Office document (doc, xls, ppt, msg) or MSI installer", 0 to hex("D0CF11E0A1B11AE1")),
+    sig(R.string.mime_format_png, 0 to hex("89504E470D0A1A0A")),
+    sig(R.string.mime_format_jpeg, 0 to hex("FFD8FF")),
+    sig(R.string.mime_format_gif, 0 to ascii("GIF8")),
+    sig(R.string.mime_format_webp, 0 to ascii("RIFF"), 8 to ascii("WEBP")),
+    sig(R.string.mime_format_wav, 0 to ascii("RIFF"), 8 to ascii("WAVE")),
+    sig(R.string.mime_format_avi, 0 to ascii("RIFF"), 8 to ascii("AVI ")),
+    sig(R.string.mime_format_avif, 4 to ascii("ftypavif")),
+    sig(R.string.mime_format_avif_animated, 4 to ascii("ftypavis")),
+    sig(R.string.mime_format_heic, 4 to ascii("ftypheic")),
+    sig(R.string.mime_format_heic, 4 to ascii("ftypheix")),
+    sig(R.string.mime_format_heic_sequence, 4 to ascii("ftyphevc")),
+    sig(R.string.mime_format_heic_sequence, 4 to ascii("ftyphevx")),
+    sig(R.string.mime_format_heif, 4 to ascii("ftypmif1")),
+    sig(R.string.mime_format_heif_sequence, 4 to ascii("ftypmsf1")),
+    sig(R.string.mime_format_quicktime, 4 to ascii("ftypqt  ")),
+    sig(R.string.mime_format_m4a, 4 to ascii("ftypM4A ")),
+    sig(R.string.mime_format_mp4, 4 to ascii("ftyp")),
+    sig(R.string.mime_format_jxl, 0 to hex("FF0A")),
+    sig(R.string.mime_format_jxl, 0 to hex("0000000C4A584C20")),
+    sig(R.string.mime_format_pdf, 0 to ascii("%PDF-")),
+    sig(R.string.mime_format_sqlite, 0 to ascii("SQLite format 3")),
+    sig(R.string.mime_format_zip, 0 to hex("504B0304")),
+    sig(R.string.mime_format_zip_empty, 0 to hex("504B0506")),
+    sig(R.string.mime_format_office_legacy, 0 to hex("D0CF11E0A1B11AE1")),
     sig("gzip (application/gzip)", 0 to hex("1F8B")),
     sig("bzip2 (application/x-bzip2)", 0 to ascii("BZh")),
     sig("xz (application/x-xz)", 0 to hex("FD377A585A00")),
     sig("Zstandard (application/zstd)", 0 to hex("28B52FFD")),
     sig("LZ4 (application/x-lz4)", 0 to hex("04224D18")),
-    sig("7-Zip archive (application/x-7z-compressed)", 0 to hex("377ABCAF271C")),
-    sig("RAR archive (application/vnd.rar)", 0 to ascii("Rar!")),
-    sig("Cabinet archive (application/vnd.ms-cab-compressed)", 0 to ascii("MSCF")),
-    sig("ar archive or .deb package", 0 to ascii("!<arch>")),
-    sig("RPM package (application/x-rpm)", 0 to hex("EDABEEDB")),
-    sig("ELF executable or shared library", 0 to hex("7F454C46")),
-    sig("Mach-O 64-bit binary", 0 to hex("CFFAEDFE")),
-    sig("Java class or Mach-O universal binary", 0 to hex("CAFEBABE")),
-    sig("Android DEX bytecode", 0 to ascii("dex\n")),
+    sig(R.string.mime_format_7z, 0 to hex("377ABCAF271C")),
+    sig(R.string.mime_format_rar, 0 to ascii("Rar!")),
+    sig(R.string.mime_format_cab, 0 to ascii("MSCF")),
+    sig(R.string.mime_format_ar, 0 to ascii("!<arch>")),
+    sig(R.string.mime_format_rpm, 0 to hex("EDABEEDB")),
+    sig(R.string.mime_format_elf, 0 to hex("7F454C46")),
+    sig(R.string.mime_format_macho, 0 to hex("CFFAEDFE")),
+    sig(R.string.mime_format_java_class, 0 to hex("CAFEBABE")),
+    sig(R.string.mime_format_dex, 0 to ascii("dex\n")),
     sig("Java KeyStore (JKS)", 0 to hex("FEEDFEED")),
-    sig("WebAssembly module (application/wasm)", 0 to hex("0061736D")),
-    sig("Ogg container (audio/ogg)", 0 to ascii("OggS")),
-    sig("FLAC audio (audio/flac)", 0 to ascii("fLaC")),
-    sig("MP3 audio with ID3 tag (audio/mpeg)", 0 to ascii("ID3")),
+    sig(R.string.mime_format_wasm, 0 to hex("0061736D")),
+    sig(R.string.mime_format_ogg, 0 to ascii("OggS")),
+    sig(R.string.mime_format_flac, 0 to ascii("fLaC")),
+    sig(R.string.mime_format_mp3_id3, 0 to ascii("ID3")),
     // MPEG-1, 2 and 2.5 Layer III frames, with and without a checksum.
-    sig("MP3 audio (audio/mpeg)", 0 to hex("FFFB")),
-    sig("MP3 audio (audio/mpeg)", 0 to hex("FFFA")),
-    sig("MP3 audio (audio/mpeg)", 0 to hex("FFF3")),
-    sig("MP3 audio (audio/mpeg)", 0 to hex("FFF2")),
-    sig("MP3 audio (audio/mpeg)", 0 to hex("FFE3")),
-    sig("MP3 audio (audio/mpeg)", 0 to hex("FFE2")),
-    sig("MIDI audio (audio/midi)", 0 to ascii("MThd")),
+    sig(R.string.mime_format_mp3, 0 to hex("FFFB")),
+    sig(R.string.mime_format_mp3, 0 to hex("FFFA")),
+    sig(R.string.mime_format_mp3, 0 to hex("FFF3")),
+    sig(R.string.mime_format_mp3, 0 to hex("FFF2")),
+    sig(R.string.mime_format_mp3, 0 to hex("FFE3")),
+    sig(R.string.mime_format_mp3, 0 to hex("FFE2")),
+    sig(R.string.mime_format_midi, 0 to ascii("MThd")),
     sig("Matroska / WebM (video/x-matroska)", 0 to hex("1A45DFA3")),
-    sig("Photoshop image (image/vnd.adobe.photoshop)", 0 to ascii("8BPS")),
-    sig("TIFF image, little-endian (image/tiff)", 0 to hex("49492A00")),
-    sig("TIFF image, big-endian (image/tiff)", 0 to hex("4D4D002A")),
-    sig("ICO icon (image/vnd.microsoft.icon)", 0 to hex("00000100")),
-    sig("WOFF font (font/woff)", 0 to ascii("wOFF")),
-    sig("WOFF2 font (font/woff2)", 0 to ascii("wOF2")),
-    sig("OpenType font (font/otf)", 0 to ascii("OTTO")),
-    sig("TrueType font (font/ttf)", 0 to hex("0001000000")),
-    sig("pcap capture", 0 to hex("D4C3B2A1")),
-    sig("pcap capture", 0 to hex("A1B2C3D4")),
-    sig("pcapng capture", 0 to hex("0A0D0D0A")),
-    sig("PEM text (certificate or key)", 0 to ascii("-----BEGIN")),
-    sig("XML document (application/xml)", 0 to ascii("<?xml")),
-    sig("UTF-8 text with byte order mark", 0 to hex("EFBBBF")),
-    sig("UTF-16 text, little-endian", 0 to hex("FFFE")),
-    sig("UTF-16 text, big-endian", 0 to hex("FEFF")),
-    sig("Script with a shebang line", 0 to ascii("#!")),
-    sig("Windows executable (application/vnd.microsoft.portable-executable)", 0 to ascii("MZ")),
-    sig("BMP image (image/bmp)", 0 to ascii("BM"))
+    sig(R.string.mime_format_photoshop, 0 to ascii("8BPS")),
+    sig(R.string.mime_format_tiff_little_endian, 0 to hex("49492A00")),
+    sig(R.string.mime_format_tiff_big_endian, 0 to hex("4D4D002A")),
+    sig(R.string.mime_format_ico, 0 to hex("00000100")),
+    sig(R.string.mime_format_woff, 0 to ascii("wOFF")),
+    sig(R.string.mime_format_woff2, 0 to ascii("wOF2")),
+    sig(R.string.mime_format_otf, 0 to ascii("OTTO")),
+    sig(R.string.mime_format_ttf, 0 to hex("0001000000")),
+    sig(R.string.mime_format_pcap, 0 to hex("D4C3B2A1")),
+    sig(R.string.mime_format_pcap, 0 to hex("A1B2C3D4")),
+    sig(R.string.mime_format_pcapng, 0 to hex("0A0D0D0A")),
+    sig(R.string.mime_format_pem, 0 to ascii("-----BEGIN")),
+    sig(R.string.mime_format_xml, 0 to ascii("<?xml")),
+    sig(R.string.mime_format_utf8, 0 to hex("EFBBBF")),
+    sig(R.string.mime_format_utf16_little_endian, 0 to hex("FFFE")),
+    sig(R.string.mime_format_utf16_big_endian, 0 to hex("FEFF")),
+    sig(R.string.mime_format_script, 0 to ascii("#!")),
+    sig(R.string.mime_format_exe, 0 to ascii("MZ")),
+    sig(R.string.mime_format_bmp, 0 to ascii("BM"))
 )
 
 /** Names the file format from its first bytes, or null when no known signature matches. */
-internal fun detectFileType(header: ByteArray): String? =
+internal fun detectFileType(header: ByteArray): UiText? =
     SIGNATURES.firstOrNull { s ->
         s.parts.all { (offset, magic) ->
             header.size >= offset + magic.size && magic.indices.all { header[offset + it] == magic[it] }
@@ -308,8 +316,11 @@ internal fun toHex(bytes: ByteArray): String = bytes.joinToString(" ") { (it.toI
 
 private const val HEADER_BYTES = 16
 
-/** Reads only the first bytes, so any file size is fine. Runs on the IO dispatcher. */
-private fun inspectFile(context: Context, uri: Uri): List<Pair<String, String>> = runCatching {
+/** What a file looks like. It is saved with the screen, so it holds no text in the language of the app. */
+private class FileReport(val name: String?, val reportedType: String?, val header: ByteArray) : Serializable
+
+/** Reads only the first bytes, so any file size is fine. Null when the file cannot be read. Runs on the IO dispatcher. */
+private fun inspectFile(context: Context, uri: Uri): FileReport? = runCatching {
     val resolver = context.contentResolver
     val header = resolver.openInputStream(uri)?.use { input ->
         val buf = ByteArray(HEADER_BYTES)
@@ -323,15 +334,19 @@ private fun inspectFile(context: Context, uri: Uri): List<Pair<String, String>> 
     } ?: error("no stream")
     val name = resolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
         if (c.moveToFirst()) c.getString(0) else null
-    } ?: uri.lastPathSegment ?: "file"
-    listOf(
-        "File" to name,
-        "Reported type" to (resolver.getType(uri) ?: "Not reported"),
-        "Detected" to (detectFileType(header) ?: if (header.isEmpty()) "Empty file" else "Unknown signature"),
-        "First bytes" to toHex(header)
+    } ?: uri.lastPathSegment
+    FileReport(name, resolver.getType(uri), header)
+}.getOrNull()
+
+private fun fileRows(report: FileReport?, strings: Strings): List<Pair<String, String>> {
+    if (report == null) return listOf(strings.get(R.string.mime_error) to strings.get(R.string.mime_error_read))
+    val detected = detectFileType(report.header) ?: uiText(if (report.header.isEmpty()) R.string.mime_empty_file else R.string.mime_unknown_signature)
+    return listOf(
+        strings.get(R.string.mime_file) to (report.name ?: strings.get(R.string.mime_file_unnamed)),
+        strings.get(R.string.mime_reported) to (report.reportedType ?: strings.get(R.string.mime_not_reported)),
+        strings.get(R.string.mime_detected) to detected.get(strings),
+        strings.get(R.string.mime_first_bytes) to toHex(report.header)
     )
-}.getOrElse {
-    listOf("Error" to "Could not read the file. Pick it again, or copy it to local storage first.")
 }
 
 /** What Android's own table says for an extension or a MIME type. */
@@ -350,24 +365,25 @@ private fun platformLookup(query: String): String? {
 class MimeTypeTool : Tool {
     override val descriptor = ToolDescriptor(
         "mime-types",
-        "MIME Types",
-        "Look up MIME types and file extensions",
+        R.string.mime_title,
+        R.string.mime_description,
         Icons.Default.Description,
         ToolCategory.NETWORK_SYSTEM,
-        listOf("mime", "content type", "media type", "extension", "file type", "magic bytes")
+        R.string.mime_keywords
     )
 
     @Composable
     override fun Content(modifier: Modifier) {
         var query by rememberSaveable { mutableStateOf("") }
-        var fileInfo by rememberSaveable { mutableStateOf(listOf<Pair<String, String>>()) }
+        var fileReport by rememberSaveable { mutableStateOf<FileReport?>(null) }
         var inspected by rememberSaveable { mutableIntStateOf(0) } // counts results, so each one scrolls into view
         val context = LocalContext.current
+        val strings = rememberStrings()
         val clipboardManager = LocalClipboardManager.current
         val scope = rememberCoroutineScope()
         val launcher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
             if (uri != null) scope.launch {
-                fileInfo = withContext(Dispatchers.IO) { inspectFile(context, uri) }
+                fileReport = withContext(Dispatchers.IO) { inspectFile(context, uri) }
                 inspected++
             }
         }
@@ -376,33 +392,33 @@ class MimeTypeTool : Tool {
         val platform = remember(query) { platformLookup(query) }
         val listState = rememberTopListState("$inspected/${query.trim()}")
 
-        ToolScaffold(descriptor.title, modifier = modifier, scrollable = false) {
-            SearchField(query, { query = it }, "Extension, file name or MIME type")
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier, scrollable = false) {
+            SearchField(query, { query = it }, stringResource(R.string.mime_search_hint))
             OutlinedButton(onClick = { launcher.launch(arrayOf("*/*")) }, modifier = Modifier.padding(top = 8.dp)) {
-                Text("Inspect a file")
+                Text(stringResource(R.string.mime_inspect))
             }
             LazyColumn(state = listState, modifier = Modifier.fillMaxSize()) {
-                if (fileInfo.isNotEmpty()) {
-                    item(key = "file") { LabeledValueSlab(fileInfo, Modifier.padding(top = 8.dp)) }
+                if (inspected > 0) {
+                    item(key = "file") { LabeledValueSlab(fileRows(fileReport, strings), Modifier.padding(top = 8.dp)) }
                 }
                 if (platform != null) {
-                    item(key = "platform") { LabeledValueSlab(listOf("Android system" to platform), Modifier.padding(top = 8.dp)) }
+                    item(key = "platform") { LabeledValueSlab(listOf(stringResource(R.string.mime_android_system) to platform), Modifier.padding(top = 8.dp)) }
                 }
                 if (results.isEmpty()) {
-                    item { EmptyHint("No common type matches \"${query.trim()}\". Try an extension like png or a type like image/.") }
+                    item { EmptyHint(stringResource(R.string.mime_no_match, query.trim())) }
                 }
                 items(results, key = { it.type }) { type ->
                     Row(
                         Modifier
                             .fillMaxWidth()
-                            .clickable(onClickLabel = "Copy MIME type") { clipboardManager.setText(AnnotatedString(type.type)) }
+                            .clickable(onClickLabel = stringResource(R.string.mime_copy)) { clipboardManager.setText(AnnotatedString(type.type)) }
                             .padding(vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column(Modifier.weight(1f)) {
                             Text(type.type, style = CodeTextStyle, color = MaterialTheme.colorScheme.primary)
                             Text(
-                                if (type.extensions.isEmpty()) "No file extension" else type.extensions.joinToString("  ") { ".$it" },
+                                if (type.extensions.isEmpty()) stringResource(R.string.mime_no_extension) else type.extensions.joinToString("  ") { ".$it" },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )

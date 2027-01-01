@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="semver_title">Semver Compare</string>
+    <string name="semver_description">Compare, sort and range-check versions</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="semver_keywords">semver, version, compare, sort, range, npm, cargo, caret, tilde, dependency</string>
+
+    <!-- Three tabs side by side, keep them short. "Compare" and "Sort" are verbs, "Range" is a range of versions. -->
+    <string name="semver_mode_compare">Compare</string>
+    <string name="semver_mode_sort">Sort</string>
+    <string name="semver_mode_range">Range</string>
+
+    <!-- Compare -->
+    <string name="semver_version_a">Version A</string>
+    <string name="semver_version_b">Version B</string>
+    <string name="semver_error_a">Version A is not SemVer. Use MAJOR.MINOR.PATCH, like 1.2.3 or 1.2.3-rc.1.</string>
+    <string name="semver_error_b">Version B is not SemVer. Use MAJOR.MINOR.PATCH, like 1.2.3 or 1.2.3-rc.1.</string>
+    <string name="semver_result">Result</string>
+    <!-- Label; the value is one of the reasons below -->
+    <string name="semver_decided_by">Decided by</string>
+    <!-- The part of the version that differs: major, minor and patch are SemVer terms. %1$s is the comparison, for example "2 < 10". -->
+    <string name="semver_why_major">Major %1$s</string>
+    <string name="semver_why_minor">Minor %1$s</string>
+    <string name="semver_why_patch">Patch %1$s</string>
+    <string name="semver_why_pre_release">A pre-release sorts before its release</string>
+    <!-- Identifiers are the parts of a pre-release between the dots, for example rc and 1 in 1.2.3-rc.1 -->
+    <string name="semver_why_longer">The longer pre-release wins when the shared identifiers are equal</string>
+    <!-- %1$d is the position of the identifier, %2$s the comparison, for example "alpha < beta" -->
+    <string name="semver_why_identifier">Pre-release identifier %1$d: %2$s</string>
+    <string name="semver_why_identifier_mixed">Pre-release identifier %1$d: %2$s (numbers sort before text)</string>
+    <string name="semver_why_build">Same precedence; build metadata is ignored</string>
+    <string name="semver_why_identical">Identical</string>
+
+    <!-- Sort -->
+    <string name="semver_list">Versions, one per line</string>
+    <!-- Two tabs side by side: the sort order -->
+    <string name="semver_ascending">Ascending</string>
+    <string name="semver_descending">Descending</string>
+    <!-- Label of the sorted list -->
+    <string name="semver_sorted">Sorted</string>
+    <!-- %2$s lists the first of these lines -->
+    <plurals name="semver_skipped">
+        <item quantity="one">Skipped %1$d line that is not SemVer: %2$s</item>
+        <item quantity="other">Skipped %1$d lines that are not SemVer: %2$s</item>
+    </plurals>
+
+    <!-- Range. "Requirement" is the word of Cargo, "Range" the one of npm. -->
+    <string name="semver_range">Range, like ^1.2.3 || &gt;=2.0 &lt;3</string>
+    <string name="semver_requirement">Requirement, like &gt;=1.2, &lt;1.5</string>
+    <!-- Label; the value is the range written out, for example ">=1.2.3 <2.0.0-0" -->
+    <string name="semver_range_means">Range means</string>
+    <!-- Label: the highest version of the list that is in the range -->
+    <string name="semver_highest">Highest match</string>
+    <!-- No version of the list is in the range -->
+    <string name="semver_none">None</string>
+    <!-- %1$d is the number shown, %2$d the number of all versions, which picks the plural form -->
+    <plurals name="semver_shown">
+        <item quantity="one">Showing the first %1$d of %2$d versions. The highest match is from all of them.</item>
+        <item quantity="other">Showing the first %1$d of %2$d versions. The highest match is from all of them.</item>
+    </plurals>
+
+    <!-- Shown at each version of the list -->
+    <!-- The version is in the range -->
+    <string name="semver_satisfies">Satisfies</string>
+    <!-- The version is not in the range. %1$s is the condition it does not meet, for example "<2.0.0-0". -->
+    <string name="semver_fails">Fails %1$s</string>
+    <string name="semver_fails_range">Fails the range</string>
+    <!-- %1$s is a version such as 1.5.0 -->
+    <string name="semver_fails_pre_release">Pre-release excluded: the range names no pre-release of %1$s</string>
+    <string name="semver_invalid">Not SemVer. Use MAJOR.MINOR.PATCH.</string>
+
+    <!-- Errors in the range; semver_range_forms follows each of them -->
+    <!-- %1$s is what the user typed -->
+    <string name="semver_error_version">Can\'t read \"%1$s\" as a version.</string>
+    <string name="semver_error_number">The number %1$s is too large.</string>
+    <string name="semver_error_range">Can\'t read this range.</string>
+    <string name="semver_range_forms">Use forms like ^1.2.3, ~1.2, 1.x or &gt;=1.0 &lt;2.0.</string>
+</resources>

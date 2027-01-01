@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="csv_viewer_title">CSV Viewer &amp; Converter</string>
+    <string name="csv_viewer_description">View CSV or JSON as a table and convert it</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="csv_viewer_keywords">csv, tsv, table, viewer, html, markdown, json, sql</string>
+
+    <!-- Label of the input field -->
+    <string name="csv_viewer_input">CSV, TSV or JSON input</string>
+
+    <!-- The character between two cells: label of the list and its options -->
+    <string name="csv_viewer_delimiter">Delimiter</string>
+    <!-- Short for "automatic" -->
+    <string name="csv_viewer_delimiter_auto">Auto</string>
+    <string name="csv_viewer_delimiter_comma">Comma</string>
+    <string name="csv_viewer_delimiter_semicolon">Semicolon</string>
+    <!-- The tab character -->
+    <string name="csv_viewer_delimiter_tab">Tab</string>
+    <!-- The character | -->
+    <string name="csv_viewer_delimiter_pipe">Pipe</string>
+    <!-- "Auto" with the delimiter it found -->
+    <string name="csv_viewer_delimiter_auto_comma">Auto: comma</string>
+    <string name="csv_viewer_delimiter_auto_semicolon">Auto: semicolon</string>
+    <string name="csv_viewer_delimiter_auto_tab">Auto: tab</string>
+    <string name="csv_viewer_delimiter_auto_pipe">Auto: pipe</string>
+    <!-- %1$s is the character itself -->
+    <string name="csv_viewer_delimiter_auto_other">Auto: %1$s</string>
+
+    <!-- Options. Switch: the first row holds the column names. Little space, keep it short -->
+    <string name="csv_viewer_header">Header</string>
+    <!-- Label of a list of formats such as CSV, HTML and JSON -->
+    <string name="csv_viewer_export_as">Export as</string>
+    <string name="csv_viewer_infer_types">Detect numbers, booleans and null</string>
+    <!-- Name of the SQL table -->
+    <string name="csv_viewer_table_name">Table name</string>
+    <!-- Switch: empty cells become the SQL value NULL -->
+    <string name="csv_viewer_empty_as_null">Empty is NULL</string>
+    <!-- Button read out by screen readers. %1$s is a format such as CSV or HTML -->
+    <string name="csv_viewer_save_file">Save %1$s file</string>
+    <!-- %1$s is a format such as CSV or HTML -->
+    <string name="csv_viewer_export_failed">Couldn\'t create the %1$s export.</string>
+
+    <!-- Size of the table. The two counts go into the sentences below. A data row is any row but the header -->
+    <plurals name="csv_viewer_data_rows">
+        <item quantity="one">%1$,d data row</item>
+        <item quantity="other">%1$,d data rows</item>
+    </plurals>
+    <plurals name="csv_viewer_columns">
+        <item quantity="one">%1$,d column</item>
+        <item quantity="other">%1$,d columns</item>
+    </plurals>
+    <!-- In all of these %1$s is csv_viewer_data_rows and %2$s is csv_viewer_columns -->
+    <string name="csv_viewer_size">%1$s, %2$s.</string>
+    <string name="csv_viewer_size_json">%1$s, %2$s, read as JSON.</string>
+    <!-- %3$,d is always 1,000 -->
+    <string name="csv_viewer_size_first_rows">%1$s, %2$s, showing the first %3$,d rows.</string>
+    <string name="csv_viewer_size_first_rows_json">%1$s, %2$s, showing the first %3$,d rows, read as JSON.</string>
+    <!-- %3$d is always 100 -->
+    <string name="csv_viewer_size_first_columns">%1$s, %2$s, showing the first %3$d columns.</string>
+    <string name="csv_viewer_size_first_columns_json">%1$s, %2$s, showing the first %3$d columns, read as JSON.</string>
+    <!-- %3$,d is always 1,000 and %4$d is always 100 -->
+    <string name="csv_viewer_size_first_both">%1$s, %2$s, showing the first %3$,d rows and %4$d columns.</string>
+    <string name="csv_viewer_size_first_both_json">%1$s, %2$s, showing the first %3$,d rows and %4$d columns, read as JSON.</string>
+    <string name="csv_viewer_tap_hint">Tap a cell to see all of it.</string>
+
+    <!-- The table -->
+    <string name="csv_viewer_empty">Enter CSV or a JSON array of objects to see it as a table.</string>
+    <!-- Name of a column without a name. %1$d is its number -->
+    <string name="csv_viewer_column">Column %1$d</string>
+    <!-- What a tap on a cell does, read out by screen readers -->
+    <string name="csv_viewer_open_cell">Show the whole cell</string>
+    <!-- Shown for a cell without text -->
+    <string name="csv_viewer_cell_empty">(empty)</string>
+
+    <!-- Warnings and errors -->
+    <string name="csv_viewer_notice_unclosed_quote">The quote opened on line %1$d is never closed, so everything after it is one cell.</string>
+    <!-- %1$s is a sentence with the reason -->
+    <string name="csv_viewer_error_json">Couldn\'t read the input as JSON. %1$s Use an array of objects, or CSV text.</string>
+    <!-- %1$s is csv_viewer_needed_rows, %2$s is csv_viewer_needed_columns -->
+    <string name="csv_viewer_error_too_many_cells">This JSON needs a table of %1$s and %2$s, which is too large. Its objects may each use different keys.</string>
+    <!-- Used only in csv_viewer_error_too_many_cells: "a table of 3,000 rows" -->
+    <plurals name="csv_viewer_needed_rows">
+        <item quantity="one">%1$,d row</item>
+        <item quantity="other">%1$,d rows</item>
+    </plurals>
+    <!-- Used only in csv_viewer_error_too_many_cells: "a table of ... and 3,000 columns" -->
+    <plurals name="csv_viewer_needed_columns">
+        <item quantity="one">%1$,d column</item>
+        <item quantity="other">%1$,d columns</item>
+    </plurals>
+</resources>

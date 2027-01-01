@@ -1,4 +1,5 @@
 package com.cir0cuit.devtoys.tools.generators
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
@@ -9,6 +10,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.designsystem.LocalSlabColor
@@ -22,6 +25,7 @@ import kotlin.math.ln
 import kotlin.math.ln1p
 import kotlin.math.log2
 import kotlin.math.pow
+import kotlin.math.roundToInt
 import kotlin.random.asKotlinRandom
 
 internal const val PASSWORD_UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
@@ -94,21 +98,28 @@ internal fun passwordBits(length: Int, sets: List<String>, minEach: Int = 1, noR
     return ((ways[n] + lnFactorial[n]) / ln(2.0)).coerceAtLeast(0.0)
 }
 
-internal fun strengthLabel(bits: Double): String = when {
-    bits < 40 -> "Weak"
-    bits < 60 -> "Fair"
-    bits < 80 -> "Strong"
-    else -> "Very strong"
+@StringRes
+internal fun strengthLabel(bits: Double): Int = when {
+    bits < 40 -> R.string.password_strength_weak
+    bits < 60 -> R.string.password_strength_fair
+    bits < 80 -> R.string.password_strength_strong
+    else -> R.string.password_strength_very_strong
 }
 
-/** Average time to guess a secret of [bits] at 10^10 guesses per second, as a phrase such as "about 3 days". */
-internal fun crackTime(bits: Double): String {
+/** Average time to guess a secret of [bits] at 10^10 guesses per second, as a sentence that starts with, for example, "About 3 days". */
+internal fun crackTime(bits: Double): UiText {
     val seconds = 2.0.pow(bits - 1) / 1e10
-    val units = listOf("seconds" to 1.0, "minutes" to 60.0, "hours" to 3600.0, "days" to 86400.0, "years" to 31_557_600.0)
+    val units = listOf(
+        R.plurals.password_crack_seconds to 1.0,
+        R.plurals.password_crack_minutes to 60.0,
+        R.plurals.password_crack_hours to 3600.0,
+        R.plurals.password_crack_days to 86400.0,
+        R.plurals.password_crack_years to 31_557_600.0,
+    )
     return when {
-        seconds < 1 -> "less than a second"
-        seconds >= 31_557_600.0 * 1e6 -> "more than a million years"
-        else -> units.last { seconds >= it.second }.let { (name, size) -> "about %,.0f %s".format(seconds / size, name) }
+        seconds < 1 -> uiText(R.string.password_crack_instant)
+        seconds >= 31_557_600.0 * 1e6 -> uiText(R.string.password_crack_million_years)
+        else -> units.last { seconds >= it.second }.let { (id, size) -> uiPlural(id, (seconds / size).roundToInt()) }
     }
 }
 
@@ -142,12 +153,17 @@ internal fun generatePin(length: Int, rejectTrivial: Boolean, rng: java.util.Ran
     }
 }
 
-private enum class PasswordMode(val label: String, val output: String) { CHARACTERS("Characters", "Password"), PASSPHRASE("Passphrase", "Passphrase"), PIN("PIN", "PIN") }
+private enum class PasswordMode(@StringRes val label: Int, @StringRes val output: Int) {
+    CHARACTERS(R.string.password_characters, R.string.password_output),
+    PASSPHRASE(R.string.password_passphrase, R.string.password_passphrase),
+    PIN(R.string.password_pin, R.string.password_pin),
+}
+
 private val SEPARATORS = listOf("-", ".", "_", " ")
 private val BATCH_SIZES = listOf(1, 5, 10)
 
 class PasswordGeneratorTool : Tool {
-    override val descriptor = ToolDescriptor("password-gen", "Password Generator", "Passwords, passphrases and PINs", Icons.Default.Password, ToolCategory.GENERATORS, listOf("password", "generator", "passphrase", "diceware", "pin", "entropy"))
+    override val descriptor = ToolDescriptor("password-gen", R.string.password_title, R.string.password_description, Icons.Default.Password, ToolCategory.GENERATORS, R.string.password_keywords)
     @OptIn(ExperimentalLayoutApi::class)
     @Composable override fun Content(modifier: Modifier) {
         var mode by rememberSaveable { mutableStateOf(PasswordMode.CHARACTERS) }
@@ -203,100 +219,105 @@ class PasswordGeneratorTool : Tool {
             PasswordMode.PIN -> entropyBits(pinLength, 10)
         }
 
-        ToolScaffold(descriptor.title, modifier = modifier) {
-            SegmentedRow(PasswordMode.entries, mode, { mode = it }) { it.label }
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier) {
+            SegmentedRow(PasswordMode.entries, mode, { mode = it }) { stringResource(it.label) }
             Spacer(Modifier.height(16.dp))
             when (mode) {
                 PasswordMode.CHARACTERS -> {
-                    SliderSetting("Length", length, 4..128) { length = it }
+                    SliderSetting(stringResource(R.string.password_length), length, 4..128) { length = it }
                     Spacer(Modifier.height(8.dp))
-                    Text("Characters", style = MaterialTheme.typography.titleSmall)
+                    Text(stringResource(R.string.password_characters), style = MaterialTheme.typography.titleSmall)
                     Spacer(Modifier.height(8.dp))
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         FilterChip(includeUpper, { includeUpper = !includeUpper }, { Text("A–Z") })
                         FilterChip(includeLower, { includeLower = !includeLower }, { Text("a–z") })
                         FilterChip(includeNumbers, { includeNumbers = !includeNumbers }, { Text("0–9") })
-                        FilterChip(includeSymbols, { includeSymbols = !includeSymbols }, { Text("Symbols") })
-                        FilterChip(noLookalikes, { noLookalikes = !noLookalikes }, { Text("No look-alikes") })
-                        FilterChip(noRepeat, { noRepeat = !noRepeat }, { Text("No repeats") })
+                        FilterChip(includeSymbols, { includeSymbols = !includeSymbols }, { Text(stringResource(R.string.password_symbols)) })
+                        FilterChip(noLookalikes, { noLookalikes = !noLookalikes }, { Text(stringResource(R.string.generators_no_lookalikes)) })
+                        FilterChip(noRepeat, { noRepeat = !noRepeat }, { Text(stringResource(R.string.password_no_repeats)) })
                     }
                     if (includeSymbols) {
                         Spacer(Modifier.height(8.dp))
-                        SingleLineField(symbols, { symbols = it.take(64) }, "Allowed symbols")
+                        SingleLineField(symbols, { symbols = it.take(64) }, stringResource(R.string.password_allowed_symbols))
                         if (passwordSets(includeUpper, includeLower, includeNumbers, symbols, noLookalikes).size == passwordSets(includeUpper, includeLower, includeNumbers, null, noLookalikes).size) {
                             Text(
-                                "No usable symbol. Spaces, emoji and characters from the other sets are left out.",
+                                stringResource(R.string.password_no_usable_symbol),
                                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(top = 4.dp)
                             )
                         }
                     }
                     Spacer(Modifier.height(8.dp))
-                    SliderSetting("Minimum from each set", minEach, 1..5) { minEach = it }
+                    SliderSetting(stringResource(R.string.password_minimum_each), minEach, 1..5) { minEach = it }
                     if (minimumLength > length) {
                         Text(
-                            "Length raised to $minimumLength to fit $minEach from each of ${sets.size} sets.",
+                            pluralStringResource(R.plurals.password_length_raised, sets.size, minimumLength, minEach, sets.size),
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
                 PasswordMode.PASSPHRASE -> {
-                    SliderSetting("Words", wordCount, 4..10) { wordCount = it }
+                    SliderSetting(stringResource(R.string.password_words), wordCount, 4..10) { wordCount = it }
                     Spacer(Modifier.height(8.dp))
-                    Text("Separator", style = MaterialTheme.typography.titleSmall)
+                    Text(stringResource(R.string.password_separator), style = MaterialTheme.typography.titleSmall)
                     Spacer(Modifier.height(8.dp))
-                    SegmentedRow(SEPARATORS, separator, { separator = it }) { if (it == " ") "Space" else it }
+                    SegmentedRow(SEPARATORS, separator, { separator = it }) { if (it == " ") stringResource(R.string.password_separator_space) else it }
                     Spacer(Modifier.height(8.dp))
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        FilterChip(capitalize, { capitalize = !capitalize }, { Text("Capitalize") })
-                        FilterChip(addDigit, { addDigit = !addDigit }, { Text("Add a digit") })
+                        FilterChip(capitalize, { capitalize = !capitalize }, { Text(stringResource(R.string.password_capitalize)) })
+                        FilterChip(addDigit, { addDigit = !addDigit }, { Text(stringResource(R.string.password_add_digit)) })
                     }
                 }
                 PasswordMode.PIN -> {
-                    SliderSetting("Digits", pinLength, 4..12) { pinLength = it }
+                    SliderSetting(stringResource(R.string.password_digits), pinLength, 4..12) { pinLength = it }
                     Spacer(Modifier.height(8.dp))
-                    FilterChip(rejectTrivial, { rejectTrivial = !rejectTrivial }, { Text("Reject 1234, 0000 and similar") })
+                    FilterChip(rejectTrivial, { rejectTrivial = !rejectTrivial }, { Text(stringResource(R.string.password_reject_trivial)) })
                 }
             }
             Spacer(Modifier.height(16.dp))
-            Text("How many", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.generators_how_many), style = MaterialTheme.typography.titleSmall)
             Spacer(Modifier.height(8.dp))
             SegmentedRow(BATCH_SIZES, batch, { batch = it })
             Spacer(Modifier.height(16.dp))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                RegenerateButton("Generate", enabled = output != null) { nonce++ }
+                RegenerateButton(stringResource(R.string.generators_generate), enabled = output != null) { nonce++ }
                 SensitiveCopyButton(enabled = output != null) { output?.let { copySensitive(context, it) } }
             }
             Spacer(Modifier.height(16.dp))
             when {
                 output != null -> {
-                    val label = if (batch == 1) mode.output else "$batch × ${mode.output}"
+                    val name = stringResource(mode.output)
+                    val label = if (batch == 1) name else stringResource(R.string.generators_batch, batch, name)
                     if (mode == PasswordMode.PASSPHRASE) {
                         PassphrasePanel(output.split("\n"), separator, label)
                     } else {
                         OutputPanel(output.replace("\n", "\n\n"), isCopyable = false, label = label)
                     }
                     Spacer(Modifier.height(16.dp))
-                    Text("${strengthLabel(bits)} · %.0f bits".format(bits), style = MaterialTheme.typography.titleSmall)
+                    val bitCount = bits.roundToInt()
+                    Text(
+                        pluralStringResource(R.plurals.password_strength, bitCount, stringResource(strengthLabel(bits)), bitCount),
+                        style = MaterialTheme.typography.titleSmall
+                    )
                     Spacer(Modifier.height(4.dp))
                     LinearProgressIndicator(progress = { (bits / 128).toFloat().coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        "${crackTime(bits).replaceFirstChar(Char::uppercase)} to guess at 10 billion guesses per second.",
+                        crackTime(bits).asString(),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
                 mode == PasswordMode.PASSPHRASE -> Unit // word list still loading
-                sets.isEmpty() -> Text("No character set is selected. Turn on at least one to generate a password.", color = MaterialTheme.colorScheme.error)
+                sets.isEmpty() -> Text(stringResource(R.string.password_error_no_set), color = MaterialTheme.colorScheme.error)
                 else -> Text(
-                    "Not enough different characters for these rules. Turn off No repeats, lower the minimum per set or shorten the password.",
+                    stringResource(R.string.password_error_impossible),
                     color = MaterialTheme.colorScheme.error
                 )
             }
             if (mode == PasswordMode.PASSPHRASE) {
                 Spacer(Modifier.height(16.dp))
                 Text(
-                    "Words from the EFF Large Wordlist (CC BY 3.0 US, Electronic Frontier Foundation).",
+                    stringResource(R.string.password_wordlist_credit),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

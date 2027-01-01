@@ -1,5 +1,6 @@
 package com.cir0cuit.devtoys.tools.developer
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.SelectionContainer
@@ -16,7 +17,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -33,24 +36,25 @@ import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 
-enum class CronOutputFormat(val label: String, val formatter: DateTimeFormatter) {
-    STANDARD("Standard", DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss z")),
-    ISO_8601("ISO 8601", DateTimeFormatter.ISO_OFFSET_DATE_TIME),
-    RFC_1123("RFC 1123", DateTimeFormatter.RFC_1123_DATE_TIME)
+enum class CronOutputFormat(val label: UiText, val formatter: DateTimeFormatter) {
+    STANDARD(uiText(R.string.cron_format_standard), DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss z")),
+    ISO_8601(UiText.Plain("ISO 8601"), DateTimeFormatter.ISO_OFFSET_DATE_TIME),
+    RFC_1123(UiText.Plain("RFC 1123"), DateTimeFormatter.RFC_1123_DATE_TIME)
 }
 
 private val NEXT_RUN_COUNTS = listOf(1, 5, 10, 25, 50, 100)
 
-private class CronPart(val label: String, val value: String, val onChange: (String) -> Unit, val presets: List<Pair<String, String>>)
+/** [presets] are names (string resources) with their values. */
+private class CronPart(@StringRes val label: Int, val value: String, val onChange: (String) -> Unit, val presets: List<Pair<Int, String>>)
 
 class CronTool : Tool {
     override val descriptor = ToolDescriptor(
         id = "cron",
-        title = "Cron Parser & Builder",
-        description = "Read, build and preview cron schedules",
+        title = R.string.cron_title,
+        description = R.string.cron_description,
         icon = Icons.Default.Event,
         category = ToolCategory.CONVERTERS,
-        keywords = listOf("cron", "schedule", "quartz", "spring", "crontab", "kubernetes", "systemd", "eventbridge")
+        keywords = R.string.cron_keywords
     )
 
     @Composable override fun Content(modifier: Modifier) {
@@ -74,6 +78,7 @@ class CronTool : Tool {
         var built by rememberSaveable { mutableStateOf(false) }
 
         val activeCron = if (tabIndex == 0) input.trim() else buildCron(dialect, bSec, bMin, bHour, bDay, bMonth, bDayWeek)
+        val strings = rememberStrings()
         val seconds = dialect.hasSeconds
         val unit = if (seconds) ChronoUnit.SECONDS else ChronoUnit.MINUTES
 
@@ -90,9 +95,10 @@ class CronTool : Tool {
 
         val parsed = remember(activeCron, dialect) { runCatching { parseCron(dialect, activeCron) }.getOrNull() }
         val rangeError = remember(parsed, activeCron, dialect) { if (parsed == null) cronRangeError(dialect, activeCron) else null }
+        val meaning = remember(parsed, strings) { parsed?.let { describeCron(it, strings) }.orEmpty() }
         // Null until the first result. Computed again only when the first upcoming run has started.
         val runs by produceState<CronRuns?>(null, parsed, nextExecutionsCount, zone) {
-            val cron = parsed?.first ?: return@produceState
+            val cron = parsed ?: return@produceState
             if (value != null) delay(150)
             while (true) {
                 val result = withContext(Dispatchers.Default) {
@@ -104,28 +110,28 @@ class CronTool : Tool {
             }
         }
 
-        ToolScaffold(descriptor.title, modifier = modifier) {
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier) {
             SegmentedRow(listOf(0, 1), tabIndex, { picked ->
                 if (picked == 1 && tabIndex == 0) {
                     builderFields(dialect, input)?.let { f -> bSec = f[0]; bMin = f[1]; bHour = f[2]; bDay = f[3]; bMonth = f[4]; bDayWeek = f[5] }
                 } else if (picked == 0 && tabIndex == 1 && built) input = activeCron
                 built = false
                 tabIndex = picked
-            }) { if (it == 0) "Parser" else "Builder" }
+            }) { stringResource(if (it == 0) R.string.cron_tab_parser else R.string.cron_tab_builder) }
             Spacer(Modifier.height(16.dp))
 
             if (tabIndex == 0) {
-                MonoInputField(input, { input = it }, "Cron expression", isError = activeCron.isNotEmpty() && parsed == null && !activeCron.equals("@reboot", ignoreCase = true))
+                MonoInputField(input, { input = it }, stringResource(R.string.cron_input), isError = activeCron.isNotEmpty() && parsed == null && !activeCron.equals("@reboot", ignoreCase = true))
             } else {
                 val parts = listOfNotNull(
-                    CronPart("Second", bSec, { bSec = it }, listOf("Every second" to "*", "At second 0" to "0", "Every 5 seconds" to "*/5", "Every 15 seconds" to "*/15", "Every 30 seconds" to "*/30"))
+                    CronPart(R.string.cron_field_second, bSec, { bSec = it }, listOf(R.string.cron_every_second to "*", R.string.cron_at_second_0 to "0", R.string.cron_every_5_seconds to "*/5", R.string.cron_every_15_seconds to "*/15", R.string.cron_every_30_seconds to "*/30"))
                         .takeIf { seconds },
-                    CronPart("Minute", bMin, { bMin = it }, listOf("Every minute" to "*", "At minute 0" to "0", "Every 5 minutes" to "*/5", "Every 15 minutes" to "*/15", "Every 30 minutes" to "*/30", "Minute 15" to "15", "Minute 30" to "30", "Minute 45" to "45")),
-                    CronPart("Hour", bHour, { bHour = it }, listOf("Every hour" to "*", "Midnight" to "0", "Noon" to "12", "Every 2 hours" to "*/2", "Every 6 hours" to "*/6", "Every 12 hours" to "*/12", "Working hours" to "9-17")),
-                    CronPart("Day of month", bDay, { bDay = it }, listOf("Every day" to "*", "1st of month" to "1", "15th of month" to "15", "Every 2 days" to "*/2")),
-                    CronPart("Month", bMonth, { bMonth = it }, listOf("Every month" to "*", "January" to "1", "June" to "6", "December" to "12", "Every 3 months" to "*/3", "Every 6 months" to "*/6")),
+                    CronPart(R.string.cron_field_minute, bMin, { bMin = it }, listOf(R.string.cron_every_minute to "*", R.string.cron_at_minute_0 to "0", R.string.cron_every_5_minutes to "*/5", R.string.cron_every_15_minutes to "*/15", R.string.cron_every_30_minutes to "*/30", R.string.cron_minute_15 to "15", R.string.cron_minute_30 to "30", R.string.cron_minute_45 to "45")),
+                    CronPart(R.string.cron_field_hour, bHour, { bHour = it }, listOf(R.string.cron_every_hour to "*", R.string.cron_midnight to "0", R.string.cron_noon to "12", R.string.cron_every_2_hours to "*/2", R.string.cron_every_6_hours to "*/6", R.string.cron_every_12_hours to "*/12", R.string.cron_working_hours to "9-17")),
+                    CronPart(R.string.cron_field_day_of_month, bDay, { bDay = it }, listOf(R.string.cron_every_day to "*", R.string.cron_1st_of_month to "1", R.string.cron_15th_of_month to "15", R.string.cron_every_2_days to "*/2")),
+                    CronPart(R.string.cron_field_month, bMonth, { bMonth = it }, listOf(R.string.cron_every_month to "*", R.string.cron_month_january to "1", R.string.cron_month_june to "6", R.string.cron_month_december to "12", R.string.cron_every_3_months to "*/3", R.string.cron_every_6_months to "*/6")),
                     // Names, not numbers: Quartz counts weekdays from 1 = Sunday, Unix from 0.
-                    CronPart("Day of week", bDayWeek, { bDayWeek = it }, listOf("Every day" to "*", "Monday" to "MON", "Friday" to "FRI", "Monday to Friday" to "MON-FRI", "Weekend" to "SAT,SUN"))
+                    CronPart(R.string.cron_field_day_of_week, bDayWeek, { bDayWeek = it }, listOf(R.string.cron_every_day to "*", R.string.cron_weekday_monday to "MON", R.string.cron_weekday_friday to "FRI", R.string.cron_monday_to_friday to "MON-FRI", R.string.cron_weekend to "SAT,SUN"))
                 )
                 // Two fields side by side cut their labels and values at large font sizes.
                 val columns = if (LocalDensity.current.fontScale > 1.3f) 1 else 2
@@ -140,7 +146,7 @@ class CronTool : Tool {
             Spacer(Modifier.height(16.dp))
 
             // Full width: "AWS EventBridge" does not fit a half-width field.
-            SelectField("Dialect", dialect, CronDialect.entries, {
+            SelectField(stringResource(R.string.cron_dialect), dialect, CronDialect.entries, {
                 // The untouched sample would be an error in most other dialects.
                 if (input.trim() == dialect.sample) input = it.sample
                 bDayWeek = weekdayFor(dialect, it, bDayWeek)
@@ -148,35 +154,36 @@ class CronTool : Tool {
             }, Modifier.fillMaxWidth()) { it.label }
             Spacer(Modifier.height(8.dp))
             OutlinedButton(onClick = { picking = true }, modifier = Modifier.fillMaxWidth()) {
-                Icon(Icons.Default.Public, contentDescription = "Time zone", modifier = Modifier.size(ButtonDefaults.IconSize))
+                Icon(Icons.Default.Public, contentDescription = stringResource(R.string.timestamp_zone_title), modifier = Modifier.size(ButtonDefaults.IconSize))
                 Spacer(Modifier.width(ButtonDefaults.IconSpacing))
                 FitText(cityName(zone))
             }
             Spacer(Modifier.height(8.dp))
-            SegmentedRow(CronOutputFormat.entries, outputFormat, { outputFormat = it }) { it.label }
+            SegmentedRow(CronOutputFormat.entries, outputFormat, { outputFormat = it }) { it.label.asString() }
             Spacer(Modifier.height(16.dp))
 
             if (tabIndex == 1) {
-                OutputPanel(activeCron, label = "Expression")
+                OutputPanel(activeCron, label = stringResource(R.string.cron_expression))
                 Spacer(Modifier.height(8.dp))
             }
             when {
-                activeCron.isEmpty() -> OutputPanel("", label = "Meaning", isCopyable = false)
-                activeCron.equals("@reboot", ignoreCase = true) -> OutputPanel("Once, when the machine starts. There are no scheduled runs.", label = "Meaning")
+                activeCron.isEmpty() -> OutputPanel("", label = stringResource(R.string.cron_meaning), isCopyable = false)
+                activeCron.equals("@reboot", ignoreCase = true) -> OutputPanel(stringResource(R.string.cron_reboot), label = stringResource(R.string.cron_meaning))
                 parsed == null -> Text(
-                    rangeError?.message ?: "Not a valid ${dialect.label} cron expression. Use ${dialect.hint}, or pick another dialect.",
+                    rangeError?.text?.asString() ?: stringResource(dialect.invalid, dialect.sample),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.error
                 )
                 else -> {
-                    OutputPanel(listOfNotNull(parsed.second, dayRule(dialect, activeCron)).joinToString("\n"), label = "Meaning")
+                    OutputPanel(listOfNotNull(meaning, dayRule(dialect, activeCron)?.asString()).joinToString("\n"), label = stringResource(R.string.cron_meaning))
                     Spacer(Modifier.height(8.dp))
                     CopyAsButton(dialect, activeCron, zone)
                     Spacer(Modifier.height(8.dp))
-                    val first = runs?.next?.firstOrNull()?.let { " · first " + relativeTime(it.toInstant(), now.toInstant()) }.orEmpty()
-                    RunsPanel("Next runs$first", runs?.next, outputFormat, "No upcoming runs", nextExecutionsCount) { nextExecutionsCount = it }
+                    val nextRuns = runs?.next?.firstOrNull()?.let { stringResource(R.string.cron_next_runs_first, relativeTime(it.toInstant(), now.toInstant(), strings)) }
+                        ?: stringResource(R.string.cron_next_runs)
+                    RunsPanel(nextRuns, stringResource(R.string.cron_copy_next_runs), runs?.next, outputFormat, stringResource(R.string.cron_no_next_runs), nextExecutionsCount) { nextExecutionsCount = it }
                     Spacer(Modifier.height(8.dp))
-                    RunsPanel("Previous runs", runs?.previous, outputFormat, "No earlier runs", nextExecutionsCount, null)
+                    RunsPanel(stringResource(R.string.cron_previous_runs), stringResource(R.string.cron_copy_previous_runs), runs?.previous, outputFormat, stringResource(R.string.cron_no_previous_runs), nextExecutionsCount, null)
                 }
             }
         }
@@ -194,7 +201,7 @@ private fun CopyAsButton(dialect: CronDialect, expr: String, zone: ZoneId) {
         OutlinedButton(onClick = { menu = true }) {
             Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
             Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-            Text("Copy as")
+            Text(stringResource(R.string.cron_copy_as))
             Icon(Icons.Default.ArrowDropDown, contentDescription = null)
         }
         DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
@@ -203,9 +210,9 @@ private fun CopyAsButton(dialect: CronDialect, expr: String, zone: ZoneId) {
                 DropdownMenuItem(
                     text = {
                         Column {
-                            Text(target.label)
+                            Text(target.label.asString())
                             snippet.exceptionOrNull()?.let {
-                                Text(it.message ?: "Not convertible.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(it.uiText()?.asString() ?: stringResource(R.string.cron_not_convertible), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
                     },
@@ -231,14 +238,14 @@ private fun CronPartField(part: CronPart, isError: Boolean, modifier: Modifier, 
         OutlinedTextField(
             value = part.value,
             onValueChange = ::set,
-            label = { Text(part.label, maxLines = 1) },
+            label = { Text(stringResource(part.label), maxLines = 1) },
             singleLine = true,
             isError = isError,
             textStyle = CodeTextStyle,
             shape = MaterialTheme.shapes.medium,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii, autoCorrect = false),
             trailingIcon = {
-                IconButton(onClick = { menu = true }) { Icon(Icons.Default.ArrowDropDown, contentDescription = "${part.label} presets") }
+                IconButton(onClick = { menu = true }) { Icon(Icons.Default.ArrowDropDown, contentDescription = stringResource(R.string.cron_presets, stringResource(part.label))) }
             },
             modifier = Modifier.fillMaxWidth()
         )
@@ -251,7 +258,7 @@ private fun CronPartField(part: CronPart, isError: Boolean, modifier: Modifier, 
             part.presets.forEach { (name, code) ->
                 val current = code == part.value.trim()
                 DropdownMenuItem(
-                    text = { Text(name, color = if (current) MaterialTheme.colorScheme.primary else Color.Unspecified) },
+                    text = { Text(stringResource(name), color = if (current) MaterialTheme.colorScheme.primary else Color.Unspecified) },
                     trailingIcon = { Text(code, style = CodeTextStyle, color = if (current) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant) },
                     onClick = { set(code); menu = false }
                 )
@@ -262,10 +269,15 @@ private fun CronPartField(part: CronPart, isError: Boolean, modifier: Modifier, 
 
 /** Slab of up to [count] [runs], null while they are calculated; the count picker sits in the header when [onCount] is set. */
 @Composable
-private fun RunsPanel(title: String, runs: List<ZonedDateTime>?, format: CronOutputFormat, empty: String, count: Int, onCount: ((Int) -> Unit)?) {
+private fun RunsPanel(title: String, copyLabel: String, runs: List<ZonedDateTime>?, format: CronOutputFormat, empty: String, count: Int, onCount: ((Int) -> Unit)?) {
     val clipboard = LocalClipboardManager.current
     var menu by remember { mutableStateOf(false) }
-    val text = remember(runs, format) { runs.orEmpty().joinToString("\n") { it.format(format.formatter) } }
+    // The formatter keeps the locale it was created with; the zone abbreviation follows the app's language.
+    val locale = LocalConfiguration.current.locales[0]
+    val text = remember(runs, format, locale) {
+        val formatter = format.formatter.withLocale(locale)
+        runs.orEmpty().joinToString("\n") { it.format(formatter) }
+    }
     Surface(Modifier.fillMaxWidth(), color = LocalSlabColor.current, shape = MaterialTheme.shapes.medium) {
         Column {
             Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -277,7 +289,7 @@ private fun RunsPanel(title: String, runs: List<ZonedDateTime>?, format: CronOut
                 )
                 if (onCount != null) Box {
                     TextButton(onClick = { menu = true }) {
-                        Text("Show $count")
+                        Text(stringResource(R.string.cron_show_count, count))
                         Icon(Icons.Default.ArrowDropDown, contentDescription = null)
                     }
                     DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
@@ -290,12 +302,12 @@ private fun RunsPanel(title: String, runs: List<ZonedDateTime>?, format: CronOut
                     }
                 }
                 IconButton(onClick = { clipboard.setText(AnnotatedString(text)) }, enabled = text.isNotEmpty()) {
-                    Icon(Icons.Default.ContentCopy, contentDescription = "Copy ${title.substringBefore(" ·").lowercase()}", modifier = Modifier.size(20.dp))
+                    Icon(Icons.Default.ContentCopy, contentDescription = copyLabel, modifier = Modifier.size(20.dp))
                 }
             }
             SelectionContainer {
                 Text(
-                    if (runs == null) "Calculating..." else text.ifEmpty { empty },
+                    if (runs == null) stringResource(R.string.cron_calculating) else text.ifEmpty { empty },
                     style = CodeTextStyle,
                     // As tall as the result, so the scroll position survives a rotation.
                     minLines = if (runs == null) count else 1,

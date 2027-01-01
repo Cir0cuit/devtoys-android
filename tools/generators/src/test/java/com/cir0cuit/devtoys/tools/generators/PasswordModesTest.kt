@@ -1,5 +1,6 @@
 package com.cir0cuit.devtoys.tools.generators
 
+import com.cir0cuit.devtoys.core.testing.EnglishStrings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -10,6 +11,7 @@ import java.util.Random
 import kotlin.math.log2
 
 class PasswordModesTest {
+    private val english = EnglishStrings(R.string::class.java, R.plurals::class.java)
     private val allSets = listOf(PASSWORD_UPPER, PASSWORD_LOWER, PASSWORD_DIGITS, PASSWORD_SYMBOLS)
 
     @Test
@@ -35,14 +37,13 @@ class PasswordModesTest {
     @Test
     fun entropyAndStrength() {
         assertEquals(128.0, entropyBits(16, 256), 1e-9)
-        assertEquals("Weak", strengthLabel(30.0))
-        assertEquals("Very strong", strengthLabel(100.0))
-        assertEquals("less than a second", crackTime(20.0))
-        assertEquals("more than a million years", crackTime(128.0))
-        assertEquals("about 55 seconds", crackTime(40.0))
-        // Thousands are grouped; the separator depends on the default locale.
-        val years = crackTime(1 + log2(1e10 * 31_557_600.0 * 350_270.0))
-        assertTrue(years, Regex("""about 350\D270 years""").matches(years))
+        assertEquals("Weak", english.get(strengthLabel(30.0)))
+        assertEquals("Very strong", english.get(strengthLabel(100.0)))
+        assertEquals("Less than a second to guess at 10 billion guesses per second.", english.of(crackTime(20.0)))
+        assertEquals("More than a million years to guess at 10 billion guesses per second.", english.of(crackTime(128.0)))
+        assertEquals("About 55 seconds to guess at 10 billion guesses per second.", english.of(crackTime(40.0)))
+        // Thousands are grouped.
+        assertEquals("About 350,270 years to guess at 10 billion guesses per second.", english.of(crackTime(1 + log2(1e10 * 31_557_600.0 * 350_270.0))))
     }
 
     @Test

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts the tools for hashes, keys and encryption share. -->
+<resources>
+    <!-- Tab next to "Hex" and "Base64": the input is plain text. Keep it short -->
+    <string name="crypto_encoding_text">Text</string>
+
+    <!-- Buttons of a password or key field, read out by screen readers. %1$s is the label of the field, for example "Secret key" -->
+    <string name="crypto_show_named">Show %1$s</string>
+    <string name="crypto_hide_named">Hide %1$s</string>
+
+    <!-- Read out for the check mark next to the result that equals the checksum the user entered -->
+    <string name="crypto_matches">Matches</string>
+
+    <!-- Errors. "Input", "Key" and "Message" are the texts the user entered. -->
+    <string name="crypto_error_input_hex">Input is not valid hex. Use pairs of 0-9 and a-f.</string>
+    <string name="crypto_error_key_hex">Key is not valid hex. Use pairs of 0-9 and a-f.</string>
+    <string name="crypto_error_message_hex">Message is not valid hex. Use pairs of 0-9 and a-f.</string>
+    <string name="crypto_error_input_base64">Input is not valid Base64. Check for missing or extra characters.</string>
+    <string name="crypto_error_key_base64">Key is not valid Base64. Check for missing or extra characters.</string>
+    <string name="crypto_error_message_base64">Message is not valid Base64. Check for missing or extra characters.</string>
+</resources>

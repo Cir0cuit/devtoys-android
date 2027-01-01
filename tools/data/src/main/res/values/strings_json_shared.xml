@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts of the JSON helpers that several data tools share. -->
+<resources>
+    <!-- Labels and buttons -->
+    <string name="json_save_as">Save as</string>
+    <!-- Button: puts the converted text into the input field -->
+    <string name="json_use_result">Use result as input</string>
+    <!-- Label above the choice 2, 4, Tab, Minify -->
+    <string name="json_indentation">Indentation</string>
+    <!-- Indent with the tab character. Segment, keep it short -->
+    <string name="json_indent_tab">Tab</string>
+    <!-- Option: put the keys of every object in alphabetical order -->
+    <string name="json_sort_keys">Sort keys</string>
+
+    <!-- Tree view of a JSON document. The first four are actions read out by screen readers. -->
+    <string name="json_tree_copy_value">Copy value</string>
+    <string name="json_tree_copy_path">Copy path</string>
+    <string name="json_tree_collapse">Collapse</string>
+    <string name="json_tree_expand">Expand</string>
+    <!-- Button: show %1$d more rows -->
+    <string name="json_tree_show_more">Show %1$d more</string>
+    <string name="json_tree_hint">Tap to expand or copy a value. Long-press to copy its path.</string>
+
+    <!-- Errors -->
+    <!-- %3$s is the reason, for example "malformed JSON", or an English message of the parser -->
+    <string name="json_error_position">Line %1$d, column %2$d: %3$s.</string>
+    <!-- Reasons, used after a colon in json_error_position, json_diff_error_original and json_diff_error_changed. No period. -->
+    <string name="json_reason_malformed">malformed JSON</string>
+    <string name="json_reason_invalid">invalid JSON</string>
+    <string name="json_reason_trailing">Unexpected content after the JSON value</string>
+    <string name="json_reason_end_of_input">End of input</string>
+    <!-- "Name" is the key of a value in a JSON object -->
+    <string name="json_reason_expected_name">Expected name</string>
+    <string name="json_reason_expected_colon">Expected \':\'</string>
+    <string name="json_reason_expected_value">Expected value</string>
+    <string name="json_reason_unexpected_value">Unexpected value</string>
+    <!-- Unterminated: its closing character is missing -->
+    <string name="json_reason_unterminated_array">Unterminated array</string>
+    <string name="json_reason_unterminated_object">Unterminated object</string>
+    <string name="json_reason_unterminated_string">Unterminated string</string>
+    <string name="json_reason_unterminated_comment">Unterminated comment</string>
+    <!-- Escape sequence: a backslash and the characters after it, such as \\n -->
+    <string name="json_reason_unterminated_escape">Unterminated escape sequence</string>
+    <string name="json_reason_invalid_escape">Invalid escape sequence</string>
+    <!-- %1$s is the escape sequence, such as \\u00zz -->
+    <string name="json_reason_bad_unicode_escape">Malformed Unicode escape %1$s</string>
+    <!-- Strict mode: the option json_formatter_lenient is off -->
+    <string name="json_reason_escaped_apostrophe">Invalid escaped character \"\'\" in strict mode</string>
+    <string name="json_reason_escaped_newline">Cannot escape a newline character in strict mode</string>
+    <string name="json_reason_control_characters">Unescaped control characters (\\u0000-\\u001F) are not allowed in strict mode</string>
+    <string name="json_reason_invalid_yaml">invalid YAML</string>
+    <string name="json_error_invalid">Invalid JSON.</string>
+    <string name="json_error_invalid_yaml">Invalid YAML</string>
+    <!-- Anchors are the YAML feature that repeats a part of the document -->
+    <string name="json_error_yaml_too_large">The document is too large once its anchors are expanded.</string>
+
+    <!-- Notices next to a valid result -->
+    <!-- %1$s is a key of the document -->
+    <string name="json_notice_duplicate_key">Duplicate key \"%1$s\" on line %2$d. Only the last value is kept.</string>
+    <string name="json_notice_foreign_numbers">Unquoted values that are not JSON numbers, such as 0xFF, .5 or NaN, became strings.</string>
+    <string name="json_two_lines" translatable="false">%1$s\n%2$s</string>
+</resources>

@@ -1,5 +1,11 @@
 package com.cir0cuit.devtoys.tools.data
 
+import androidx.compose.runtime.Composable
+import com.cir0cuit.devtoys.core.ui.UiException
+import com.cir0cuit.devtoys.core.ui.UiText
+import com.cir0cuit.devtoys.core.ui.asString
+import com.cir0cuit.devtoys.core.ui.uiPlural
+import com.cir0cuit.devtoys.core.ui.uiText
 import com.google.gson.FormattingStyle
 import com.google.gson.GsonBuilder
 import com.google.gson.JsonArray
@@ -14,13 +20,21 @@ import com.google.gson.stream.JsonReader
 import com.google.gson.stream.JsonToken
 import com.google.gson.stream.MalformedJsonException
 import org.yaml.snakeyaml.error.MarkedYAMLException
-import org.yaml.snakeyaml.error.YAMLException
 import java.io.StringReader
 import java.math.BigDecimal
 import java.time.format.DateTimeFormatter
 import java.util.Date
 
-internal enum class JsonIndent(val label: String) { TWO("2"), FOUR("4"), TAB("Tab"), MINIFY("Minify") }
+internal enum class JsonIndent(private val text: UiText) {
+    TWO(UiText.Plain("2")), FOUR(UiText.Plain("4")), TAB(uiText(R.string.json_indent_tab)), MINIFY(uiText(R.string.data_minify));
+
+    val label: String @Composable get() = text.asString()
+}
+
+/** Independent texts below each other, or null when there are none. */
+internal fun uiLines(texts: List<UiText>): UiText? = texts.reduceOrNull { a, b -> uiText(R.string.json_two_lines, a, b) }
+
+private const val TRAILING_CONTENT = "Unexpected content after the JSON value"
 
 private fun jsonReader(text: String, lenient: Boolean) =
     JsonReader(StringReader(text)).apply { setStrictness(if (lenient) Strictness.LENIENT else Strictness.STRICT) }
@@ -43,7 +57,7 @@ internal fun parseJson(input: String, lenient: Boolean = false): JsonElement {
         val column = m.groupValues[2].toInt() + if (e.message!!.startsWith("Expected value")) 1 else 0
         "at line ${m.groupValues[1]} column $column"
     }
-    throw JsonSyntaxException("Unexpected content after the JSON value $location")
+    throw JsonSyntaxException("$TRAILING_CONTENT $location")
 }
 
 /** Lenient input as Gson should read it, and whether it holds unquoted numbers that JSON does not know. */
@@ -102,7 +116,7 @@ internal fun scanLenientJson(input: String): LenientScan {
 }
 
 /** "Duplicate key ..." for the first repeated name in [input], which must have parsed. RFC 8259 allows it, but only the last value survives. */
-private fun duplicateKeyNotice(input: String, lenient: Boolean): String? {
+private fun duplicateKeyNotice(input: String, lenient: Boolean): UiText? {
     val reader = jsonReader(input, lenient)
     val names = ArrayDeque<HashSet<String>>()
     while (true) {
@@ -114,8 +128,8 @@ private fun duplicateKeyNotice(input: String, lenient: Boolean): String? {
             JsonToken.NAME -> {
                 val name = reader.nextName()
                 if (!names.last().add(name)) {
-                    val line = Regex("""at line (\d+)""").find(reader.toString())?.groupValues?.get(1)
-                    return "Duplicate key \"${name.take(60)}\" on line $line. Only the last value is kept."
+                    val line = Regex("""at line (\d+)""").find(reader.toString())?.groupValues?.get(1)?.toInt() ?: 0
+                    return uiText(R.string.json_notice_duplicate_key, name.take(60), line)
                 }
             }
             JsonToken.END_DOCUMENT, null -> return null
@@ -125,35 +139,78 @@ private fun duplicateKeyNotice(input: String, lenient: Boolean): String? {
 }
 
 /** What parsing [input] changed without failing: repeated keys, and in [lenient] mode numbers that became strings. */
-internal fun jsonNotice(input: String, lenient: Boolean = false): String? {
+internal fun jsonNotice(input: String, lenient: Boolean = false): UiText? {
     val scan = if (lenient) scanLenientJson(input) else LenientScan(input, false)
-    return listOfNotNull(
-        duplicateKeyNotice(scan.text, lenient),
-        if (scan.hasForeignNumber) "Unquoted values that are not JSON numbers, such as 0xFF, .5 or NaN, became strings." else null
-    ).joinToString("\n").ifEmpty { null }
+    return uiLines(
+        listOfNotNull(
+            duplicateKeyNotice(scan.text, lenient),
+            if (scan.hasForeignNumber) uiText(R.string.json_notice_foreign_numbers) else null
+        )
+    )
 }
 
+/** Where a document is wrong and why; [reason] is a [UiText], or the text of the parser. */
+internal class JsonProblem(val line: Int, val column: Int, val reason: Any) {
+    val text: UiText get() = uiText(R.string.json_error_position, line, column, reason)
+}
+
+/** Turns a Gson parse failure into "Line X, column Y: reason." without the troubleshooting URL. See [jsonProblem] for [input]. */
+internal fun describeJsonError(e: Throwable, input: String? = null): UiText {
+    jsonProblem(e, input)?.let { return it.text }
+    val c = rootCause(e)
+    if (c is UiException) return c.text
+    return c.message?.let { UiText.Plain("${withoutUrl(it).trimEnd('.')}.") } ?: uiText(R.string.json_error_invalid)
+}
+
+private fun rootCause(e: Throwable): Throwable {
+    var c = e
+    while (c !is UiException && c.cause != null && c.cause !== c) c = c.cause!!
+    return c
+}
+
+private fun withoutUrl(message: String) = message.substringBefore("\nSee ").trim()
+
 /**
- * Turns a Gson parse failure into "Line X, column Y: reason." without the troubleshooting URL.
+ * The position and reason in a Gson parse failure, or null when it names no position.
  * With the parsed [input], a column Gson reports one past the rejected character is moved back onto it.
  */
-internal fun describeJsonError(e: Throwable, input: String? = null): String {
-    var c = e
-    while (c.cause != null && c.cause !== c) c = c.cause!!
-    val msg = (c.message ?: "Invalid JSON").substringBefore("\nSee ").trim()
-    val m = Regex("""^(.*?)\s*at line (\d+) column (\d+)""", RegexOption.DOT_MATCHES_ALL).find(msg)
-        ?: return "${msg.trimEnd('.')}."
+internal fun jsonProblem(e: Throwable, input: String? = null): JsonProblem? {
+    val c = rootCause(e)
+    if (c is UiException) return null
+    val m = Regex("""^(.*?)\s*at line (\d+) column (\d+)""", RegexOption.DOT_MATCHES_ALL).find(withoutUrl(c.message.orEmpty())) ?: return null
     val raw = m.groupValues[1].trim()
-    val reason = when {
-        raw.contains("lenient", ignoreCase = true) -> "malformed JSON"
-        raw.isEmpty() -> "invalid JSON"
-        else -> raw
+    val reason: Any = when {
+        raw.contains("lenient", ignoreCase = true) -> uiText(R.string.json_reason_malformed)
+        raw.isEmpty() -> uiText(R.string.json_reason_invalid)
+        raw.startsWith(BAD_UNICODE_ESCAPE) -> uiText(R.string.json_reason_bad_unicode_escape, raw.removePrefix(BAD_UNICODE_ESCAPE))
+        else -> PARSER_REASONS[raw]?.let { uiText(it) } ?: raw
     }
     val line = m.groupValues[2].toInt()
     val reported = m.groupValues[3].toInt()
     val column = if (gsonColumnIsPastError(raw, input, line, reported)) (reported - 1).coerceAtLeast(1) else reported
-    return "Line $line, column $column: $reason."
+    return JsonProblem(line, column, reason)
 }
+
+private const val BAD_UNICODE_ESCAPE = "Malformed Unicode escape "
+
+/** The reasons of [parseJson] and Gson's JsonReader, word for word, and their texts for the user. */
+private val PARSER_REASONS = mapOf(
+    TRAILING_CONTENT to R.string.json_reason_trailing,
+    "End of input" to R.string.json_reason_end_of_input,
+    "Expected name" to R.string.json_reason_expected_name,
+    "Expected ':'" to R.string.json_reason_expected_colon,
+    "Expected value" to R.string.json_reason_expected_value,
+    "Unexpected value" to R.string.json_reason_unexpected_value,
+    "Unterminated array" to R.string.json_reason_unterminated_array,
+    "Unterminated object" to R.string.json_reason_unterminated_object,
+    "Unterminated string" to R.string.json_reason_unterminated_string,
+    "Unterminated comment" to R.string.json_reason_unterminated_comment,
+    "Unterminated escape sequence" to R.string.json_reason_unterminated_escape,
+    "Invalid escape sequence" to R.string.json_reason_invalid_escape,
+    "Invalid escaped character \"'\" in strict mode" to R.string.json_reason_escaped_apostrophe,
+    "Cannot escape a newline character in strict mode" to R.string.json_reason_escaped_newline,
+    "Unescaped control characters (\\u0000-\\u001F) are not allowed in strict mode" to R.string.json_reason_control_characters
+)
 
 private val GSON_READ_AHEAD_REASONS = Regex("""^(Unterminated (object|array)|Expected name|Expected ':'|Unexpected value|Invalid escape)""")
 
@@ -165,7 +222,7 @@ private fun isJsonLiteralChar(c: Char) = c !in "/\\;#={}[]:, \t\u000c\r\n"
  */
 private fun gsonColumnIsPastError(raw: String, input: String?, line: Int, column: Int): Boolean {
     if (GSON_READ_AHEAD_REASONS.containsMatchIn(raw)) return true
-    if (input == null || !(raw.contains("lenient", ignoreCase = true) || raw.startsWith("Unexpected content"))) return false
+    if (input == null || !(raw.contains("lenient", ignoreCase = true) || raw.startsWith(TRAILING_CONTENT))) return false
     // ponytail: a value right after a rejected '[', ',' or '=' still looks like a value start and stays one column late.
     val text = input.splitToSequence('\n').elementAtOrNull(line - 1).orEmpty()
     val at = text.getOrNull(column - 1)
@@ -174,13 +231,14 @@ private fun gsonColumnIsPastError(raw: String, input: String?, line: Int, column
     return column > 1 && !atValueStart
 }
 
-internal fun describeYamlError(e: Throwable): String {
+internal fun describeYamlError(e: Throwable): UiText {
+    if (e is UiException) return e.text
     if (e is MarkedYAMLException) {
         val mark = e.problemMark ?: e.contextMark
-        val problem = e.problem ?: e.context ?: "invalid YAML"
-        if (mark != null) return "Line ${mark.line + 1}, column ${mark.column + 1}: $problem."
+        val problem = e.problem ?: e.context ?: uiText(R.string.json_reason_invalid_yaml)
+        if (mark != null) return uiText(R.string.json_error_position, mark.line + 1, mark.column + 1, problem)
     }
-    return e.message?.lineSequence()?.firstOrNull() ?: "Invalid YAML"
+    return e.message?.lineSequence()?.firstOrNull()?.let { UiText.Plain(it) } ?: uiText(R.string.json_error_invalid_yaml)
 }
 
 /** Recursively rebuilds objects with their members in alphabetical key order. */
@@ -203,21 +261,20 @@ internal fun formatJson(e: JsonElement, indent: JsonIndent = JsonIndent.TWO, sor
 /** Text as a JSON string literal, ready to embed in another document. */
 internal fun escapeJsonString(text: String): String = formatJson(JsonPrimitive(text), JsonIndent.MINIFY)
 
-/** Decodes a JSON string literal; the surrounding quotes are optional. Throws IllegalArgumentException with the position in [input]. */
+/** Decodes a JSON string literal; the surrounding quotes are optional. Throws [UiException] with the position in [input]. */
 internal fun unescapeJsonString(input: String): String {
     val body = input.trim()
     if (body.startsWith("\"")) {
         val text = input.trimEnd()
-        return try { parseJson(text).asString } catch (e: Exception) { throw IllegalArgumentException(describeJsonError(e, text)) }
+        return try { parseJson(text).asString } catch (e: Exception) { throw UiException(describeJsonError(e, text)) }
     }
     return try { parseJson("\"$body\"").asString } catch (e: Exception) {
         // Positions count from the added quote; move them back onto the input.
-        val m = Regex("""^Line (\d+), column (\d+)(.*)""", RegexOption.DOT_MATCHES_ALL).find(describeJsonError(e, "\"$body\""))
-            ?: throw IllegalArgumentException(describeJsonError(e))
+        val problem = jsonProblem(e, "\"$body\"") ?: throw UiException(describeJsonError(e))
         val lead = input.takeWhile { it.isWhitespace() }
-        val line = m.groupValues[1].toInt()
-        val column = m.groupValues[2].toInt() + if (line == 1) lead.length - lead.lastIndexOf('\n') - 2 else 0
-        throw IllegalArgumentException("Line ${line + lead.count { it == '\n' }}, column ${column.coerceAtLeast(1)}${m.groupValues[3]}")
+        val line = problem.line
+        val column = problem.column + if (line == 1) lead.length - lead.lastIndexOf('\n') - 2 else 0
+        throw UiException(JsonProblem(line + lead.count { it == '\n' }, column.coerceAtLeast(1), problem.reason).text)
     }
 }
 
@@ -267,7 +324,7 @@ private class YamlBudget {
     fun spend(length: Int) {
         values++
         chars += length
-        if (values > MAX_YAML_VALUES || chars > MAX_YAML_CHARS) throw YAMLException("The document is too large once its anchors are expanded.")
+        if (values > MAX_YAML_VALUES || chars > MAX_YAML_CHARS) throw UiException(R.string.json_error_yaml_too_large)
     }
 }
 
@@ -355,12 +412,17 @@ internal fun describeChanges(changes: List<JsonChange>): String = changes.joinTo
     }
 }
 
-internal fun changeSummary(changes: List<JsonChange>): String {
-    if (changes.isEmpty()) return "No differences"
+internal fun changeSummary(changes: List<JsonChange>): UiText {
+    if (changes.isEmpty()) return uiText(R.string.json_diff_no_differences)
     val counts = changes.groupingBy { it.kind }.eachCount()
-    return listOfNotNull(
-        counts['+']?.let { "$it added" },
-        counts['-']?.let { "$it removed" },
-        counts['~']?.let { "$it changed" },
-    ).joinToString(", ")
+    val parts = listOfNotNull(
+        counts['+']?.let { uiPlural(R.plurals.json_diff_added, it) },
+        counts['-']?.let { uiPlural(R.plurals.json_diff_removed, it) },
+        counts['~']?.let { uiPlural(R.plurals.json_diff_modified, it) },
+    )
+    return when (parts.size) {
+        1 -> parts[0]
+        2 -> uiText(R.string.json_diff_summary_two, parts[0], parts[1])
+        else -> uiText(R.string.json_diff_summary_three, parts[0], parts[1], parts[2])
+    }
 }

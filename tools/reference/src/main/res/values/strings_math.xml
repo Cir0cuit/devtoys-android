@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Math Evaluator -->
+<resources>
+    <string name="math_title">Math Evaluator</string>
+    <string name="math_description">Evaluate math with hex, binary and bitwise ops</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="math_keywords">math, calculator, expression, programmer, hex, binary, bitwise, evaluate</string>
+
+    <!-- Label of the input field: a mathematical expression such as 2 + 3 * 4 -->
+    <string name="math_expression">Expression</string>
+    <!-- %1$s are operators ending in ^, which "(power)" explains. %2$s are more operators, %3$s names of functions. -->
+    <string name="math_help">Operators: %1$s (power), %2$s. Functions: %3$s.</string>
+
+    <!-- The result in different number systems: labels above a value. "64-bit" is the size of the shown number. -->
+    <string name="math_decimal">Decimal</string>
+    <string name="math_hex">Hex</string>
+    <string name="math_binary">Binary</string>
+    <string name="math_octal">Octal</string>
+    <string name="math_hex_64">Hex (64-bit)</string>
+    <string name="math_binary_64">Binary (64-bit)</string>
+    <string name="math_octal_64">Octal (64-bit)</string>
+
+    <!-- Errors -->
+    <string name="math_error_too_long">The expression is too long. The limit is %1$d characters.</string>
+    <string name="math_error_too_large">This expression is too large to evaluate. Use smaller numbers.</string>
+    <string name="math_error_no_certain_digit">Rounding leaves no certain digit in this result. Use smaller or whole numbers.</string>
+    <!-- %1$s is a number such as 1e100000 -->
+    <string name="math_error_number_range">A number here is too large or too small. The limit is %1$s.</string>
+    <string name="math_error_divisor_near_zero">The divisor cannot be told apart from zero after rounding. Change it to a larger value.</string>
+    <string name="math_error_division_by_zero">Division by zero. Change the divisor to a non-zero value.</string>
+    <string name="math_error_ends_early">The expression ends too early. Add the missing number or closing parenthesis.</string>
+    <!-- %1$s is a character of the expression -->
+    <string name="math_error_unexpected">Unexpected \"%1$s\" at position %2$d. Check for a missing operator or parenthesis.</string>
+    <string name="math_error_unclosed">A \"(\" is never closed. Add the missing \")\".</string>
+    <!-- %1$s is the name of a function, for example: The call to sqrt( is never closed. -->
+    <string name="math_error_unclosed_call">The call to %1$s( is never closed. Add the missing \")\".</string>
+    <!-- %1$s is what the user typed. Keep pi, e and the names of functions. -->
+    <string name="math_error_unknown_name">Unknown name \"%1$s\". Use pi, e or a function such as sqrt(2).</string>
+    <string name="math_error_unknown_function">Unknown function \"%1$s\". Try sqrt, ln, log, log2, sin, abs, round, min or max.</string>
+    <!-- %1$s is what the user typed, %2$d is the base of the number system: 2, 8 or 16 -->
+    <string name="math_error_invalid_radix">\"%1$s\" is not a valid base-%2$d number.</string>
+    <string name="math_error_invalid_number">\"%1$s\" is not a valid number.</string>
+    <!-- %1$s is a function and %2$s its argument, for example: sqrt(-1) is undefined. -->
+    <string name="math_error_undefined">%1$s(%2$s) is undefined. Check the argument\'s range.</string>
+    <!-- For example: 0 ^ -0.5 is undefined or too large. -->
+    <string name="math_error_power">%1$s ^ %2$s is undefined or too large.</string>
+    <!-- %1$s is the name of a function, %2$d the number of arguments it takes, %3$d the number it was given -->
+    <plurals name="math_error_arguments">
+        <item quantity="one">%1$s takes %2$d argument, not %3$d.</item>
+        <item quantity="other">%1$s takes %2$d arguments, not %3$d.</item>
+    </plurals>
+
+    <!-- Name of the operations << and >>, which move the bits of a number. Used as %1$s in the errors below. -->
+    <string name="math_operation_shift">shift</string>
+    <string name="math_error_shift_amount">Shift amounts above 4096 are not supported.</string>
+    <!-- In the errors below %1$s is an operator such as & or the name math_operation_shift -->
+    <string name="math_error_operand_size">\"%1$s\" supports numbers up to about 4000 bits. Use smaller operands.</string>
+    <!-- %2$s is a number. Keep round(). -->
+    <string name="math_error_not_whole">\"%1$s\" needs whole numbers, but got %2$s. Wrap it in round().</string>
+    <string name="math_error_needs_more_digits">\"%1$s\" needs more digits than are certain here. Use smaller or whole numbers.</string>
+    <!-- %2$d is a count from 0 to 20, %3$s a number -->
+    <plurals name="math_error_uncertain_digits">
+        <item quantity="one">\"%1$s\" needs every digit, but only %2$d digit of %3$s is certain. Use smaller or whole numbers.</item>
+        <item quantity="other">\"%1$s\" needs every digit, but only %2$d digits of %3$s are certain. Use smaller or whole numbers.</item>
+    </plurals>
+</resources>

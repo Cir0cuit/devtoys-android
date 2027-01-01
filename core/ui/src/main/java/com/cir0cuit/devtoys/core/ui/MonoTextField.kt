@@ -22,12 +22,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.designsystem.LocalSlabColor
-import java.util.Locale
 
 /** Longest text shown in an editable field; laying out more blocks the main thread for seconds. */
 const val MAX_EDITABLE_CHARS = 100_000
@@ -94,11 +95,11 @@ fun MonoTextField(
         )
         if (value.isNotEmpty()) {
             IconButton(onClick = { onValueChange("") }, modifier = Modifier.align(Alignment.TopEnd).padding(top = 8.dp)) {
-                Icon(Icons.Default.Clear, contentDescription = "Clear $label")
+                Icon(Icons.Default.Clear, contentDescription = stringResource(R.string.common_clear_named, label))
             }
         } else if (pasteButton) {
             IconButton(onClick = { clipboard.getText()?.text?.let(onInput) }, modifier = Modifier.align(Alignment.TopEnd).padding(top = 8.dp)) {
-                Icon(Icons.Default.ContentPaste, contentDescription = "Paste into $label", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                Icon(Icons.Default.ContentPaste, contentDescription = stringResource(R.string.common_paste_named, label), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
@@ -114,12 +115,15 @@ internal fun LongTextSummary(value: String, label: String, onClear: (() -> Unit)
                 Column(Modifier.weight(1f).padding(vertical = 8.dp)) {
                     if (label.isNotEmpty()) Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(
-                        "${"%,d".format(Locale.US, value.length)} characters, ${"%,d".format(Locale.US, lines)} lines. " +
-                            if (onClear != null) "Too long to edit here." else "Showing the beginning.",
+                        stringResource(
+                            if (onClear != null) R.string.common_long_text_locked else R.string.common_long_text_beginning,
+                            pluralStringResource(R.plurals.common_characters, value.length, value.length),
+                            pluralStringResource(R.plurals.common_lines, lines, lines)
+                        ),
                         style = MaterialTheme.typography.bodyMedium
                     )
                 }
-                if (onClear != null) IconButton(onClick = onClear) { Icon(Icons.Default.Clear, contentDescription = "Clear $label") }
+                if (onClear != null) IconButton(onClick = onClear) { Icon(Icons.Default.Clear, contentDescription = stringResource(R.string.common_clear_named, label)) }
             }
             Text(
                 previewOf(value, 2_000), style = CodeTextStyle, maxLines = 8, overflow = TextOverflow.Ellipsis,

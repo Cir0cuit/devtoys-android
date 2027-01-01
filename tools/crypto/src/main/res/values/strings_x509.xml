@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="x509_title">X.509 Certificate Decoder</string>
+    <string name="x509_description">Inspect PEM, DER and PKCS#7 certificates</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="x509_keywords">x509, certificate, pem, der, crt, cer, p7b, ssl, tls, pin</string>
+
+    <string name="x509_input">PEM or Base64 certificate</string>
+    <string name="x509_empty">Paste a certificate or open a .pem, .crt, .cer or .p7b file to see its fields.</string>
+    <string name="x509_error_input">Could not read the certificate. Paste a full PEM block or its Base64 body.</string>
+    <string name="x509_error_file">Could not read a certificate from this file. Choose a .pem, .crt, .cer or .p7b file.</string>
+    <plurals name="x509_unreadable">
+        <item quantity="one">%1$d certificate block could not be read and is not shown.</item>
+        <item quantity="other">%1$d certificate blocks could not be read and are not shown.</item>
+    </plurals>
+
+    <!-- Heading above the fields of a certificate -->
+    <string name="x509_certificate">Certificate</string>
+    <!-- %1$d is the position, %2$d the number of certificates -->
+    <string name="x509_certificate_of">Certificate %1$d of %2$d</string>
+    <string name="x509_copy_fields">Copy all fields</string>
+    <string name="x509_share_fields">Share fields</string>
+    <string name="x509_more_actions">More actions</string>
+    <string name="x509_copy_base64">Copy Base64 body</string>
+    <string name="x509_save_pem">Save as PEM</string>
+    <string name="x509_save_der">Save as DER (.crt)</string>
+    <!-- Button. %1$d is the number of certificates not shown yet -->
+    <string name="x509_show_more">Show more (%1$d left)</string>
+
+    <!-- Names of the certificate fields -->
+    <!-- The person, server or organization the certificate was issued to -->
+    <string name="x509_field_subject">Subject</string>
+    <string name="x509_field_san">Subject alternative names</string>
+    <!-- The authority that issued the certificate -->
+    <string name="x509_field_issuer">Issuer</string>
+    <string name="x509_field_status">Status</string>
+    <string name="x509_field_valid_from">Valid from</string>
+    <string name="x509_field_valid_to">Valid to</string>
+    <string name="x509_field_public_key">Public key</string>
+    <string name="x509_field_key_usage">Key usage</string>
+    <string name="x509_field_extended_key_usage">Extended key usage</string>
+    <string name="x509_field_basic_constraints">Basic constraints</string>
+    <string name="x509_field_serial">Serial number</string>
+    <string name="x509_field_signature_algorithm">Signature algorithm</string>
+    <string name="x509_field_version">Version</string>
+    <string name="x509_field_sha256">SHA-256 fingerprint</string>
+    <string name="x509_field_sha1">SHA-1 fingerprint</string>
+    <!-- Pin: the hash that apps use for certificate pinning -->
+    <string name="x509_field_pin">Public key pin (SHA-256)</string>
+    <string name="x509_field_subject_key_id">Subject key identifier</string>
+    <string name="x509_field_authority_key_id">Authority key identifier</string>
+    <!-- One line of the copied fields: %1$s is the name of the field, %2$s its value -->
+    <string name="x509_copied_field">%1$s: %2$s</string>
+
+    <!-- Values of the certificate fields -->
+    <string name="x509_status_expired">Expired</string>
+    <string name="x509_status_not_yet">Not yet valid</string>
+    <plurals name="x509_status_valid">
+        <item quantity="one">Valid, expires in %1$d day</item>
+        <item quantity="other">Valid, expires in %1$d days</item>
+    </plurals>
+    <!-- %1$s is RSA or EC, %2$d the length of the key -->
+    <plurals name="x509_key_bits">
+        <item quantity="one">%1$s %2$d bit</item>
+        <item quantity="other">%1$s %2$d bits</item>
+    </plurals>
+    <!-- Shown instead of a name that is not text -->
+    <string name="x509_san_binary">(binary)</string>
+    <!-- CA: certificate authority -->
+    <string name="x509_not_ca">Not a CA</string>
+    <!-- Path length: how many further CAs may follow in the chain -->
+    <string name="x509_ca_unlimited">CA, no path length limit</string>
+    <string name="x509_ca_path_length">CA, path length %1$d</string>
+</resources>

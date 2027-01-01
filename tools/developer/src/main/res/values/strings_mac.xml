@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mac_title">MAC Address Lookup</string>
+    <string name="mac_description">Format a MAC address and find its vendor</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="mac_keywords">mac, address, format, oui, vendor, eui-64, arp</string>
+
+    <string name="mac_input">MAC address, EUI-64 IPv6 or pasted text</string>
+    <!-- arp -a and ip neigh are commands -->
+    <string name="mac_hint">Enter 12 hex digits like 00:1A:2B:3C:4D:5E, an EUI-64 IPv6 address, or paste arp -a or ip neigh output.</string>
+    <plurals name="mac_found">
+        <item quantity="one">Found %1$d address</item>
+        <item quantity="other">Found %1$d addresses</item>
+    </plurals>
+    <!-- %1$d is the number of addresses found, %2$d the number shown -->
+    <plurals name="mac_found_capped">
+        <item quantity="one">Found %1$d address, showing the first %2$d.</item>
+        <item quantity="other">Found %1$d addresses, showing the first %2$d.</item>
+    </plurals>
+    <!-- Title of the shared list -->
+    <string name="mac_share_title">MAC addresses</string>
+    <!-- Button -->
+    <string name="mac_share_csv">Share as CSV</string>
+
+    <!-- Labels of the results -->
+    <string name="mac_address">MAC address</string>
+    <!-- The company that made the device -->
+    <string name="mac_vendor">Vendor</string>
+    <!-- Label; the value is Unicast, Multicast or Broadcast -->
+    <string name="mac_type">Type</string>
+    <!-- Label: who assigned the address, see the two values below -->
+    <string name="mac_administration">Administration</string>
+    <string name="mac_administration_local">Local (U/L bit set)</string>
+    <string name="mac_administration_universal">Universal (vendor assigned)</string>
+    <string name="mac_format_colon">Colon separated</string>
+    <string name="mac_format_hyphen">Hyphen separated</string>
+    <string name="mac_format_cisco">Cisco dot format</string>
+    <string name="mac_eui64">EUI-64 interface ID</string>
+    <string name="mac_link_local">IPv6 link-local (SLAAC)</string>
+
+    <!-- Type of the address, standing alone -->
+    <string name="mac_type_unicast">Unicast</string>
+    <string name="mac_type_multicast">Multicast</string>
+    <string name="mac_type_broadcast">Broadcast</string>
+    <!-- The same types after the name of the vendor, for example "Nokia · unicast" -->
+    <string name="mac_type_unicast_in_list">unicast</string>
+    <string name="mac_type_multicast_in_list">multicast</string>
+    <string name="mac_type_broadcast_in_list">broadcast</string>
+
+    <!-- Shown in place of the vendor. "None" means that the address has no vendor. -->
+    <string name="mac_vendor_broadcast">None: broadcast address</string>
+    <string name="mac_vendor_multicast">None: multicast address</string>
+    <string name="mac_vendor_local">None: locally administered</string>
+    <string name="mac_vendor_loading">Looking up...</string>
+    <string name="mac_vendor_no_list">No vendor list imported</string>
+    <string name="mac_vendor_unknown">Not in the imported list</string>
+    <string name="mac_local_note">The locally administered bit is set. This is usually a randomized privacy MAC (Android, iOS and Windows Wi-Fi), so no vendor applies.</string>
+
+    <!-- The list of vendors the user can import -->
+    <string name="mac_vendor_list">Vendor list</string>
+    <string name="mac_vendor_list_loading">Loading the vendor list...</string>
+    <!-- %1$,d is the number of prefixes, %2$s the date of the import -->
+    <plurals name="mac_vendor_list_imported">
+        <item quantity="one">%1$,d vendor prefix, imported %2$s.</item>
+        <item quantity="other">%1$,d vendor prefixes, imported %2$s.</item>
+    </plurals>
+    <!-- "Download" is the button mac_download, use the same word -->
+    <string name="mac_vendor_list_none">Vendor names come from the IEEE public OUI listing, which DevToys doesn\'t include. Tap Download to open oui.txt in your browser, save it with the browser\'s download option, then import it here. The file stays on this device.</string>
+    <!-- Buttons: replace, remove, download or import the vendor list -->
+    <string name="mac_replace">Replace</string>
+    <string name="mac_remove">Remove</string>
+    <string name="mac_download">Download</string>
+    <string name="mac_import">Import</string>
+    <string name="mac_error_not_oui">This doesn\'t look like the IEEE oui.txt. Download oui.txt from the IEEE and import that file.</string>
+    <string name="mac_error_read">Could not read the file.</string>
+</resources>

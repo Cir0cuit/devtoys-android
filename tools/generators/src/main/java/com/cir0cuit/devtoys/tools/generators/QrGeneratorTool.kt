@@ -8,6 +8,7 @@ import android.graphics.Bitmap
 import android.graphics.Color
 import android.net.Uri
 import android.widget.Toast
+import androidx.annotation.StringRes
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -62,6 +63,8 @@ import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -70,12 +73,17 @@ import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.ui.FitText
 import com.cir0cuit.devtoys.core.ui.MonoTextField
 import com.cir0cuit.devtoys.core.ui.OutputPanel
+import com.cir0cuit.devtoys.core.ui.R as UiR
 import com.cir0cuit.devtoys.core.ui.SegmentedRow
 import com.cir0cuit.devtoys.core.ui.SelectField
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.UiException
+import com.cir0cuit.devtoys.core.ui.UiText
+import com.cir0cuit.devtoys.core.ui.asString
 import com.cir0cuit.devtoys.core.ui.rememberFileSaver
 import com.cir0cuit.devtoys.core.ui.rememberSecret
 import com.cir0cuit.devtoys.core.ui.rememberText
+import com.cir0cuit.devtoys.core.ui.uiText
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
 import com.cir0cuit.devtoys.tools.base.ToolDescriptor
@@ -95,14 +103,28 @@ import androidx.compose.ui.graphics.Color as ComposeColor
 private const val MAX_INPUT = 7100
 private const val PREVIEW_PX = 720
 private val EXPORT_SIZES = listOf(512, 1024, 2048)
-private val BARCODE_COLORS = listOf("Black" to 0xFF000000.toInt(), "Navy" to 0xFF1A237E.toInt(), "Green" to 0xFF1B5E20.toInt(), "Maroon" to 0xFF7F1D1D.toInt())
+private val BARCODE_COLORS = listOf(
+    R.string.qr_gen_color_black to 0xFF000000.toInt(), R.string.qr_gen_color_navy to 0xFF1A237E.toInt(),
+    R.string.qr_gen_color_green to 0xFF1B5E20.toInt(), R.string.qr_gen_color_maroon to 0xFF7F1D1D.toInt(),
+)
 
 private class Generated(val matrix: BitMatrix, val layout: BarcodeLayout, val text: String?, val preview: ImageBitmap)
 
+/** Why a scan gave no result. Saved with the screen, so it holds no text. */
+private enum class ScanError { NO_CODE, UNREADABLE, TOO_LARGE }
+
+/** [detail] is the system's reason why the image could not be read, or null when it gave none. */
+@Composable
+private fun ScanError.text(detail: String?): String = when (this) {
+    ScanError.NO_CODE -> stringResource(R.string.qr_gen_scan_no_code)
+    ScanError.UNREADABLE -> stringResource(R.string.qr_gen_scan_unreadable, detail ?: stringResource(R.string.qr_gen_scan_unreadable_no_access))
+    ScanError.TOO_LARGE -> stringResource(R.string.qr_gen_scan_too_large)
+}
+
 class QrGeneratorTool : Tool {
     override val descriptor = ToolDescriptor(
-        "qr-gen", "QR & Barcode Generator", "Make and scan QR codes and barcodes", Icons.Default.QrCode, ToolCategory.GENERATORS,
-        listOf("qr", "barcode", "generator", "scanner", "scan", "ean", "upc", "datamatrix", "aztec", "pdf417", "code128", "wifi", "vcard"),
+        "qr-gen", R.string.qr_gen_title, R.string.qr_gen_description, Icons.Default.QrCode, ToolCategory.GENERATORS,
+        R.string.qr_gen_keywords,
         accepts = setOf(ShareKind.TEXT, ShareKind.IMAGE)
     )
 
@@ -122,7 +144,8 @@ class QrGeneratorTool : Tool {
         // The scan runs here and not in its pane, so it finishes while the other pane is shown.
         val context = LocalContext.current
         val scope = rememberCoroutineScope()
-        var message by rememberSaveable { mutableStateOf<String?>(null) }
+        var scanError by rememberSaveable { mutableStateOf<ScanError?>(null) }
+        var scanErrorDetail by rememberSaveable { mutableStateOf<String?>(null) }
         var busy by remember { mutableStateOf(false) }
         val job = remember { arrayOfNulls<Job>(1) }
         // Saved, so a rotation while a scan runs starts it again instead of dropping it.
@@ -132,7 +155,7 @@ class QrGeneratorTool : Tool {
             job[0]?.cancel()
             busy = true
             scanning = uri
-            message = null
+            scanError = null
             showHits(emptyList())
             job[0] = scope.launch {
                 try {
@@ -143,13 +166,14 @@ class QrGeneratorTool : Tool {
                         if (found.isNotEmpty() || !image.reduced) break
                     }
                     showHits(found)
-                    if (found.isEmpty()) message = "No code found. Use a sharp, well-lit photo where the code fills more of the frame, or crop the image to the code."
+                    if (found.isEmpty()) scanError = ScanError.NO_CODE
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
-                    message = "Could not read the image (${e.message ?: e.javaClass.simpleName}). Try another image."
+                    scanErrorDetail = if (e is UiException) null else e.message ?: e.javaClass.simpleName
+                    scanError = ScanError.UNREADABLE
                 } catch (e: OutOfMemoryError) {
-                    message = "The image is too large to scan. Crop it to the code."
+                    scanError = ScanError.TOO_LARGE
                 } finally {
                     // A cancelled scan ends after the next one has started.
                     if (job[0] === coroutineContext[Job]) busy = false
@@ -166,25 +190,25 @@ class QrGeneratorTool : Tool {
 
         // Keeps each pane's saved input while the other one is shown.
         val panes = rememberSaveableStateHolder()
-        ToolScaffold(descriptor.title, modifier = modifier) {
-            SegmentedRow(listOf(0, 1), mode, { mode = it }) { if (it == 0) "Generate" else "Scan" }
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier) {
+            SegmentedRow(listOf(0, 1), mode, { mode = it }) { stringResource(if (it == 0) R.string.qr_gen_tab_generate else R.string.qr_gen_tab_scan) }
             Spacer(Modifier.height(16.dp))
             panes.SaveableStateProvider(mode) {
                 if (mode == 0) GeneratePane(wifiPassword)
-                else ScanPane(hits, busy, message, scan)
+                else ScanPane(hits, busy, scanError?.text(scanErrorDetail), scan)
             }
         }
     }
 }
 
 @Composable
-private fun OptionLabel(text: String) {
+private fun OptionLabel(@StringRes text: Int) {
     Spacer(Modifier.height(12.dp))
-    Text(text, style = MaterialTheme.typography.labelLarge)
+    Text(stringResource(text), style = MaterialTheme.typography.labelLarge)
     Spacer(Modifier.height(4.dp))
 }
 
-private fun fileStem(kind: BarcodeKind) = "barcode-" + kind.label.lowercase().replace(Regex("[^a-z0-9]+"), "-")
+private fun fileStem(kind: BarcodeKind) = "barcode-" + kind.symbology.lowercase().replace(Regex("[^a-z0-9]+"), "-")
 
 private fun keyboardFor(kind: FieldKind) = when (kind) {
     FieldKind.URL -> KeyboardType.Uri
@@ -240,7 +264,7 @@ private fun ColumnScope.GeneratePane(wifiPasswordState: MutableState<String>) {
     val withText = showText && !kind.is2D
 
     var generated by remember { mutableStateOf<Generated?>(null) }
-    var encodeError by remember { mutableStateOf<String?>(null) }
+    var encodeError by remember { mutableStateOf<UiText?>(null) }
     LaunchedEffect(content, kind, opts, quiet, fg, bg, withText) {
         if (content.isNullOrEmpty()) {
             generated = null
@@ -258,7 +282,7 @@ private fun ColumnScope.GeneratePane(wifiPasswordState: MutableState<String>) {
             }
         }
         generated = result.getOrNull()
-        encodeError = result.exceptionOrNull()?.let { it.message ?: "Could not create the code." }
+        encodeError = result.exceptionOrNull()?.let { it.uiText() ?: uiText(R.string.qr_gen_error_create) }
     }
 
     val savePng = rememberFileSaver("image/png", secret = isWifi)
@@ -278,18 +302,18 @@ private fun ColumnScope.GeneratePane(wifiPasswordState: MutableState<String>) {
 
     // Input
     val formatField: @Composable (Modifier) -> Unit = { m ->
-        SelectField("Format", kind, BarcodeKind.entries, { kind = it; quiet = it.quiet }, m) { it.label }
+        SelectField(stringResource(R.string.qr_gen_format), kind, BarcodeKind.entries, { kind = it; quiet = it.quiet }, m) { it.label.asString() }
     }
-    if (kind.is2D) FieldPair(formatField, { m -> SelectField("Content", type, PayloadType.entries, { type = it }, m) { it.label } })
+    if (kind.is2D) FieldPair(formatField, { m -> SelectField(stringResource(R.string.qr_gen_content), type, PayloadType.entries, { type = it }, m) { stringResource(it.label) } })
     else formatField(Modifier)
     Spacer(Modifier.height(12.dp))
     val security = fields["security"].takeUnless { it.isNullOrEmpty() } ?: "WPA"
     if (usesTemplate) {
         if (isWifi) {
             SegmentedRow(WIFI_SECURITY.map { it.first }, security, { savedFields = savedFields + ("security" to it) }) { key ->
-                WIFI_SECURITY.first { it.first == key }.second
+                WIFI_SECURITY.first { it.first == key }.second.asString()
             }
-            FilterChip(selected = fields["hidden"] == "true", onClick = { savedFields = savedFields + ("hidden" to (fields["hidden"] != "true").toString()) }, label = { Text("Hidden network") })
+            FilterChip(selected = fields["hidden"] == "true", onClick = { savedFields = savedFields + ("hidden" to (fields["hidden"] != "true").toString()) }, label = { Text(stringResource(R.string.qr_gen_field_hidden_network)) })
         }
         type.fields.forEach { f ->
             if (isWifi && f.key == "password" && fields["security"] == "nopass") return@forEach
@@ -300,7 +324,7 @@ private fun ColumnScope.GeneratePane(wifiPasswordState: MutableState<String>) {
                 onValueChange = {
                     if (secret) { wifiPassword = it.take(MAX_INPUT) } else { savedFields = savedFields + (f.key to it.take(MAX_INPUT)) }
                 },
-                label = { Text(f.label) },
+                label = { Text(stringResource(f.label)) },
                 placeholder = if (f.placeholder != null) { { Text(f.placeholder) } } else null,
                 singleLine = !multiline,
                 minLines = if (multiline) 2 else 1,
@@ -316,7 +340,7 @@ private fun ColumnScope.GeneratePane(wifiPasswordState: MutableState<String>) {
                         IconButton(onClick = { showPassword = !showPassword }) {
                             Icon(
                                 if (showPassword) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                                contentDescription = if (showPassword) "Hide password" else "Show password"
+                                contentDescription = stringResource(if (showPassword) R.string.qr_gen_hide_password else R.string.qr_gen_show_password)
                             )
                         }
                     }
@@ -327,35 +351,38 @@ private fun ColumnScope.GeneratePane(wifiPasswordState: MutableState<String>) {
         }
     } else {
         if (kind.is2D) {
-            MonoTextField(text, { text = it.take(MAX_INPUT) }, "Text or link", minLines = 2, maxLines = 6)
+            MonoTextField(text, { text = it.take(MAX_INPUT) }, stringResource(R.string.qr_gen_text_or_link), minLines = 2, maxLines = 6)
         } else {
-            SingleLineField(text, { text = it.take(MAX_INPUT) }, "Content", isError = validateBarcodeInput(text, kind) != null, keyboardType = if (kind.digitsOnly) KeyboardType.Number else KeyboardType.Text)
+            SingleLineField(text, { text = it.take(MAX_INPUT) }, stringResource(R.string.qr_gen_content), isError = validateBarcodeInput(text, kind) != null, keyboardType = if (kind.digitsOnly) KeyboardType.Number else KeyboardType.Text)
         }
         val full = withCheckDigit(text, kind)
         if (full != text && validateBarcodeInput(text, kind) == null) {
-            Text("Check digit ${full.last()} is added: $full", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
+            Text(stringResource(R.string.qr_gen_check_digit_added, full.last().toString(), full), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
         }
     }
 
     // Result
     Spacer(Modifier.height(16.dp))
     val g = generated
-    val error = payload.exceptionOrNull()?.message ?: encodeError
+    val error = payload.exceptionOrNull()?.uiText() ?: encodeError
     val untouched = usesTemplate && type.fields.all { fields[it.key].isNullOrBlank() }
     // A Wi-Fi password not typed yet is a prompt, not an error.
     val passwordPending = isWifi && wifiPassword.isEmpty() && error == wifiPasswordError(security, "")
     when {
-        error != null && untouched -> Text("Fill in the fields above to create the code.", color = MaterialTheme.colorScheme.onSurfaceVariant)
-        error != null && passwordPending -> Text(error, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        error != null -> Text(error, color = MaterialTheme.colorScheme.error)
-        content.isNullOrEmpty() -> Text("Enter the content to encode" + (if (kind.example.isEmpty()) "." else ", for example ${kind.example}."), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        error != null && untouched -> Text(stringResource(R.string.qr_gen_fill_in), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        error != null && passwordPending -> Text(error.asString(), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        error != null -> Text(error.asString(), color = MaterialTheme.colorScheme.error)
+        content.isNullOrEmpty() -> Text(
+            if (kind.example.isEmpty()) stringResource(R.string.qr_gen_enter_content) else stringResource(R.string.qr_gen_enter_content_example, kind.example),
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
         g == null -> Unit
         else -> {
             val l = g.layout
             val wide = !kind.is2D || kind == BarcodeKind.PDF_417
             Image(
                 bitmap = g.preview,
-                contentDescription = "${kind.label} preview",
+                contentDescription = stringResource(R.string.qr_gen_preview, kind.label.asString()),
                 filterQuality = FilterQuality.None,
                 modifier = Modifier
                     .align(Alignment.CenterHorizontally)
@@ -366,62 +393,63 @@ private fun ColumnScope.GeneratePane(wifiPasswordState: MutableState<String>) {
                     .background(if (inverted) ComposeColor.Black else ComposeColor.White)
             )
             val m = g.matrix
-            val modules = if (m.height == 1) "${m.width} modules wide" else "${m.width} × ${m.height} modules"
-            val version = if (kind == BarcodeKind.QR) " · version ${(m.width - 17) / 4}" else ""
+            val modules = if (m.height == 1) pluralStringResource(R.plurals.qr_gen_modules_wide, m.width, m.width)
+                else pluralStringResource(R.plurals.qr_gen_modules, m.height, m.width, m.height)
+            val version = if (kind == BarcodeKind.QR) stringResource(R.string.qr_gen_qr_version, (m.width - 17) / 4) else null
             Text(
-                "$modules$version · PNG ${export?.width} × ${export?.height} px",
+                listOfNotNull(modules, version, "PNG ${export?.width} × ${export?.height} px").joinToString(" · "),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
                 modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 8.dp)
             )
             Spacer(Modifier.height(12.dp))
             val padding = PaddingValues(horizontal = 8.dp)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilledTonalButton(onClick = { exportPng { savePng("${fileStem(kind)}.png", it) } }, Modifier.weight(1f), contentPadding = padding) { FitText("Save PNG") }
+                FilledTonalButton(onClick = { exportPng { savePng("${fileStem(kind)}.png", it) } }, Modifier.weight(1f), contentPadding = padding) { FitText(stringResource(R.string.qr_gen_save_png)) }
                 FilledTonalButton(onClick = {
                     val hex = { c: Int -> "#" + (c and 0xFFFFFF).toString(16).padStart(6, '0').uppercase() }
                     val svg = barcodeSvg(m, l, hex(fg), if (transparent) null else hex(bg), g.text)
                     saveSvg("${fileStem(kind)}.svg", svg.toByteArray())
-                }, Modifier.weight(1f), contentPadding = padding) { FitText("Save SVG") }
+                }, Modifier.weight(1f), contentPadding = padding) { FitText(stringResource(R.string.qr_gen_save_svg)) }
                 OutlinedButton(onClick = { exportPng { shareFile(context, "${fileStem(kind)}.png", "image/png", it) } }, Modifier.weight(1f), contentPadding = padding) {
-                    FitText("Share")
+                    FitText(stringResource(UiR.string.common_share))
                 }
             }
         }
     }
     if (usesTemplate && content != null) {
         Spacer(Modifier.height(16.dp))
-        OutputPanel(content, label = "Encoded text", sensitive = isWifi)
+        OutputPanel(content, label = stringResource(R.string.qr_gen_encoded_text), sensitive = isWifi)
     }
     // Options
     Spacer(Modifier.height(16.dp))
-    Text("Options", style = MaterialTheme.typography.titleSmall)
+    Text(stringResource(R.string.qr_gen_options), style = MaterialTheme.typography.titleSmall)
     if (kind.hasErrorCorrection) {
-        OptionLabel("Error correction")
+        OptionLabel(R.string.qr_gen_error_correction)
         SegmentedRow(EcLevel.entries, ec, { ec = it }) { it.name }
-        Text(ec.describe(kind), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
+        Text(ec.describe(kind).asString(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
     }
     if (kind == BarcodeKind.DATA_MATRIX) {
-        OptionLabel("Shape")
-        SegmentedRow(DmShape.entries, dmShape, { dmShape = it }) { it.label }
+        OptionLabel(R.string.qr_gen_shape)
+        SegmentedRow(DmShape.entries, dmShape, { dmShape = it }) { stringResource(it.label) }
     }
-    OptionLabel("Color")
-    SegmentedRow(BARCODE_COLORS.indices.toList(), colorIndex, { colorIndex = it }) { BARCODE_COLORS[it].first }
+    OptionLabel(R.string.qr_gen_color)
+    SegmentedRow(BARCODE_COLORS.indices.toList(), colorIndex, { colorIndex = it }) { stringResource(BARCODE_COLORS[it].first) }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 8.dp)) {
-        FilterChip(selected = inverted, onClick = { inverted = !inverted }, label = { Text("Inverted") })
-        FilterChip(selected = transparent, onClick = { transparent = !transparent }, label = { Text("Transparent background") })
-        if (!kind.is2D) FilterChip(selected = showText, onClick = { showText = !showText }, label = { Text("Show text") })
+        FilterChip(selected = inverted, onClick = { inverted = !inverted }, label = { Text(stringResource(R.string.qr_gen_inverted)) })
+        FilterChip(selected = transparent, onClick = { transparent = !transparent }, label = { Text(stringResource(R.string.qr_gen_transparent)) })
+        if (!kind.is2D) FilterChip(selected = showText, onClick = { showText = !showText }, label = { Text(stringResource(R.string.qr_gen_show_text)) })
         if (kind.supportsGs1) FilterChip(selected = gs1, onClick = { gs1 = !gs1 }, label = { Text("GS1") })
-        if (kind == BarcodeKind.PDF_417) FilterChip(selected = pdfCompact, onClick = { pdfCompact = !pdfCompact }, label = { Text("Compact") })
+        if (kind == BarcodeKind.PDF_417) FilterChip(selected = pdfCompact, onClick = { pdfCompact = !pdfCompact }, label = { Text(stringResource(R.string.qr_gen_compact)) })
     }
     if (inverted) {
-        Text("Light code on a dark background. Some older scanners can't read inverted codes.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(stringResource(R.string.qr_gen_inverted_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
     if (gs1 && kind.supportsGs1) {
-        Text("Starts the code with FNC1. Enter element strings without parentheses, for example 0109501101530003.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(stringResource(R.string.qr_gen_gs1_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
     Spacer(Modifier.height(4.dp))
-    SliderSetting("Quiet zone (modules)", quiet, 0..12) { quiet = it }
-    OptionLabel("PNG size")
+    SliderSetting(stringResource(R.string.qr_gen_quiet_zone), quiet, 0..12) { quiet = it }
+    OptionLabel(R.string.qr_gen_png_size)
     SegmentedRow(EXPORT_SIZES.indices.toList(), sizeIndex, { sizeIndex = it }) { "${EXPORT_SIZES[it]} px" }
 
 }
@@ -439,25 +467,25 @@ private fun ScanPane(hits: List<ScanHit>, busy: Boolean, message: String?, scan:
         ) {
             Icon(Icons.Default.PhotoLibrary, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
             Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-            FitText("Pick image")
+            FitText(stringResource(R.string.qr_gen_pick_image))
         }
         OutlinedButton(
             onClick = {
                 try {
                     camera.launch(scanPhotoUri(context))
                 } catch (e: ActivityNotFoundException) {
-                    Toast.makeText(context, "No camera app found. Pick an image instead.", Toast.LENGTH_LONG).show()
+                    Toast.makeText(context, R.string.qr_gen_no_camera, Toast.LENGTH_LONG).show()
                 }
             },
             Modifier.weight(1f), contentPadding = ButtonDefaults.ButtonWithIconContentPadding
         ) {
             Icon(Icons.Default.PhotoCamera, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
             Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-            FitText("Take photo")
+            FitText(stringResource(R.string.qr_gen_take_photo))
         }
     }
     Text(
-        "Reads QR, Data Matrix, Aztec, PDF417 and 1D barcodes. Images are decoded on this device.",
+        stringResource(R.string.qr_gen_scan_note),
         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(top = 8.dp)
     )
@@ -466,12 +494,12 @@ private fun ScanPane(hits: List<ScanHit>, busy: Boolean, message: String?, scan:
         Row(verticalAlignment = Alignment.CenterVertically) {
             CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
             Spacer(Modifier.width(12.dp))
-            Text("Looking for codes…")
+            Text(stringResource(R.string.qr_gen_scanning))
         }
     }
     message?.let { Text(it, color = MaterialTheme.colorScheme.error) }
     if (hits.size > 1) {
-        Text("${hits.size} codes found", style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(bottom = 8.dp))
+        Text(pluralStringResource(R.plurals.qr_gen_codes_found, hits.size, hits.size), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(bottom = 8.dp))
     }
     hits.forEach { hit ->
         ScanResultCard(hit)

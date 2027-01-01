@@ -1,5 +1,8 @@
 package com.cir0cuit.devtoys.tools.developer
 
+import com.cir0cuit.devtoys.core.ui.Strings
+import com.cir0cuit.devtoys.core.ui.UiText
+import com.cir0cuit.devtoys.core.ui.uiText
 import java.math.BigDecimal
 import java.math.RoundingMode
 import java.time.Duration
@@ -16,21 +19,21 @@ import java.time.temporal.ChronoUnit
  * Epochs a number can be read in. Linear ones are [origin] Unix seconds plus value x [unit] seconds;
  * Excel and FAT/DOS are wall-clock values and are read in the chosen zone.
  */
-internal enum class Epoch(val label: String, val origin: Long = 0, unitExp: Int = 0) {
-    UNIX_S("Unix seconds"),
-    UNIX_MS("Unix milliseconds", unitExp = -3),
-    UNIX_US("Unix microseconds", unitExp = -6),
-    UNIX_NS("Unix nanoseconds", unitExp = -9),
-    DOTNET(".NET ticks", -62_135_596_800, -7),
-    FILETIME("Windows FILETIME / LDAP", -11_644_473_600, -7),
-    WEBKIT("WebKit / Chrome", -11_644_473_600, -6),
-    COCOA("Cocoa / Core Data", 978_307_200),
-    HFS("HFS+", -2_082_844_800),
+internal enum class Epoch(val label: UiText, val origin: Long = 0, unitExp: Int = 0) {
+    UNIX_S(uiText(R.string.timestamp_epoch_unix_seconds)),
+    UNIX_MS(uiText(R.string.timestamp_epoch_unix_milliseconds), unitExp = -3),
+    UNIX_US(uiText(R.string.timestamp_epoch_unix_microseconds), unitExp = -6),
+    UNIX_NS(uiText(R.string.timestamp_epoch_unix_nanoseconds), unitExp = -9),
+    DOTNET(uiText(R.string.timestamp_epoch_dotnet), -62_135_596_800, -7),
+    FILETIME(UiText.Plain("Windows FILETIME / LDAP"), -11_644_473_600, -7),
+    WEBKIT(UiText.Plain("WebKit / Chrome"), -11_644_473_600, -6),
+    COCOA(UiText.Plain("Cocoa / Core Data"), 978_307_200),
+    HFS(UiText.Plain("HFS+"), -2_082_844_800),
     /** GPS runs 18 s ahead of UTC (leap seconds since 1980, valid since 2017). */
-    GPS("GPS (18 s leap offset)", 315_964_800 - 18),
-    EXCEL_1900("Excel serial, 1900"),
-    EXCEL_1904("Excel serial, 1904"),
-    DOS("FAT / DOS packed");
+    GPS(uiText(R.string.timestamp_epoch_gps), 315_964_800 - 18),
+    EXCEL_1900(uiText(R.string.timestamp_epoch_excel_1900)),
+    EXCEL_1904(uiText(R.string.timestamp_epoch_excel_1904)),
+    DOS(uiText(R.string.timestamp_epoch_dos));
 
     val unit: BigDecimal = BigDecimal.ONE.scaleByPowerOfTen(unitExp)
 }
@@ -128,17 +131,20 @@ internal fun addIsoDuration(t: Instant, zone: ZoneId, d: Pair<Period, Duration>)
     t.atZone(zone).plus(d.first).plus(d.second).toInstant()
 
 /** "1 y 2 mo 3 d 4 h 5 min 6 s" from [start] to [end] (start <= end), calendar-aware in their zone. */
-internal fun calendarDiff(start: ZonedDateTime, end: ZonedDateTime): String {
+internal fun calendarDiff(start: ZonedDateTime, end: ZonedDateTime, strings: Strings): String {
     var cursor = start
-    val parts = listOf(ChronoUnit.YEARS to "y", ChronoUnit.MONTHS to "mo", ChronoUnit.DAYS to "d", ChronoUnit.HOURS to "h", ChronoUnit.MINUTES to "min", ChronoUnit.SECONDS to "s")
+    val parts = listOf(
+        ChronoUnit.YEARS to R.string.timestamp_diff_years, ChronoUnit.MONTHS to R.string.timestamp_diff_months, ChronoUnit.DAYS to R.string.timestamp_diff_days,
+        ChronoUnit.HOURS to R.string.timestamp_diff_hours, ChronoUnit.MINUTES to R.string.timestamp_diff_minutes, ChronoUnit.SECONDS to R.string.timestamp_diff_seconds
+    )
         .mapNotNull { (unit, name) ->
             var n = cursor.until(end, unit)
             // A local time skipped by a DST change moves forward and can land after the end.
             if (n > 0 && cursor.plus(n, unit).isAfter(end)) n--
             cursor = cursor.plus(n, unit)
-            if (n == 0L) null else "$n $name"
+            if (n == 0L) null else strings.get(name, n)
         }
-    return parts.joinToString(" ").ifEmpty { "0 s" }
+    return parts.joinToString(" ").ifEmpty { strings.get(R.string.timestamp_diff_seconds, 0L) }
 }
 
 /** Monday-to-Friday days in [from, to). */
@@ -157,17 +163,18 @@ internal fun businessDays(from: LocalDate, to: LocalDate): Long {
 private fun decimal(v: Double) = BigDecimal(v).setScale(2, RoundingMode.HALF_UP).stripTrailingZeros().toPlainString()
 
 /** Labeled rows for A - B. */
-internal fun dateDiffRows(a: Instant, b: Instant, zone: ZoneId): List<Pair<String, String>> {
+internal fun dateDiffRows(a: Instant, b: Instant, zone: ZoneId, strings: Strings): List<Pair<String, String>> {
     val d = Duration.between(b, a)
-    fun signed(text: String) = if (d.isNegative && !text.startsWith("0")) "-$text" else text
+    fun signed(text: String, isZero: Boolean) = if (d.isNegative && !isZero) "-$text" else text
     val (start, end) = if (d.isNegative) a to b else b to a
     val secs = d.seconds + if (d.isNegative && d.nano > 0) 1 else 0 // truncate toward zero
+    val workdays = businessDays(start.atZone(zone).toLocalDate(), end.atZone(zone).toLocalDate())
     return listOf(
-        "Duration (ISO 8601)" to d.toString(),
-        "Calendar difference" to signed(calendarDiff(start.atZone(zone), end.atZone(zone))),
-        "Total seconds" to secs.toString(),
-        "Total hours" to decimal(d.toMillis() / 3_600_000.0),
-        "Total days" to decimal(d.toMillis() / 86_400_000.0),
-        "Business days (Mon-Fri)" to signed(businessDays(start.atZone(zone).toLocalDate(), end.atZone(zone).toLocalDate()).toString())
+        strings.get(R.string.timestamp_row_duration) to d.toString(),
+        strings.get(R.string.timestamp_row_calendar_difference) to signed(calendarDiff(start.atZone(zone), end.atZone(zone), strings), isZero = secs == 0L),
+        strings.get(R.string.timestamp_row_total_seconds) to secs.toString(),
+        strings.get(R.string.timestamp_row_total_hours) to decimal(d.toMillis() / 3_600_000.0),
+        strings.get(R.string.timestamp_row_total_days) to decimal(d.toMillis() / 86_400_000.0),
+        strings.get(R.string.timestamp_row_business_days) to signed(workdays.toString(), isZero = workdays == 0L)
     )
 }

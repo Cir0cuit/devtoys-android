@@ -1,5 +1,6 @@
 package com.cir0cuit.devtoys.tools.generators
 
+import com.cir0cuit.devtoys.core.testing.EnglishStrings
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.BinaryBitmap
 import com.google.zxing.MultiFormatReader
@@ -15,6 +16,11 @@ import org.junit.Test
 import java.util.Random
 
 class BarcodeCodecTest {
+
+    private val english = EnglishStrings(R.string::class.java, R.plurals::class.java)
+
+    /** What the user reads when [kind] cannot encode [input]. */
+    private fun problem(input: String, kind: BarcodeKind) = english.of(validateBarcodeInput(input, kind))
 
     private val black = 0xFF000000.toInt()
     private val white = 0xFFFFFFFF.toInt()
@@ -52,7 +58,7 @@ class BarcodeCodecTest {
             }
         }
         for (kind in listOf(BarcodeKind.QR, BarcodeKind.AZTEC, BarcodeKind.DATA_MATRIX)) assertEquals("ok 😀👍", roundTrip("ok 😀👍", kind).single().text)
-        assertTrue(validateBarcodeInput("ok 😀", BarcodeKind.PDF_417)!!.contains("cannot encode emoji"))
+        assertTrue(problem("ok 😀", BarcodeKind.PDF_417)!!.contains("cannot encode emoji"))
     }
 
     @Test
@@ -98,7 +104,7 @@ class BarcodeCodecTest {
         }
         val separated = "10ABC123\u001D21987654"
         assertEquals(separated, roundTrip(separated, BarcodeKind.DATA_MATRIX, gs1).single().text)
-        assertTrue(runCatching { encodeBarcode("10Ł", BarcodeKind.DATA_MATRIX, gs1) }.exceptionOrNull()!!.message!!.contains("ASCII"))
+        assertTrue(english.of(runCatching { encodeBarcode("10Ł", BarcodeKind.DATA_MATRIX, gs1) }.exceptionOrNull())!!.contains("ASCII"))
     }
 
     @Test
@@ -160,20 +166,20 @@ class BarcodeCodecTest {
     fun tooLongForQrExplainsTheFix() {
         val e = runCatching { encodeBarcode("a".repeat(3000), BarcodeKind.QR) }.exceptionOrNull()
         assertTrue(e is IllegalArgumentException)
-        assertTrue(e!!.message!!.startsWith("The content is too long for QR code."))
+        assertTrue(english.of(e)!!.startsWith("The content is too long for QR code."))
     }
 
     @Test
     fun textOverTheKeptLimitIsRejectedNotCut() {
         for (kind in listOf(BarcodeKind.QR, BarcodeKind.AZTEC, BarcodeKind.PDF_417, BarcodeKind.DATA_MATRIX)) {
             val e = runCatching { encodeBarcode("1".repeat(7100), kind, BarcodeOptions(ec = EcLevel.L)) }.exceptionOrNull()
-            assertTrue("$kind $e", e!!.message!!.startsWith("The content is too long for ${kind.label}."))
+            assertTrue("$kind $e", english.of(e)!!.startsWith("The content is too long for ${english.of(kind.label)}."))
         }
-        assertEquals("Code 128 holds at most 80 characters. You entered 81.", validateBarcodeInput("a".repeat(81), BarcodeKind.CODE_128))
+        assertEquals("Code 128 holds at most 80 characters. You entered 81.", problem("a".repeat(81), BarcodeKind.CODE_128))
         assertNull(validateBarcodeInput("a".repeat(80), BarcodeKind.CODE_128))
-        assertEquals("ITF holds at most 80 characters. You entered 82.", validateBarcodeInput("1".repeat(82), BarcodeKind.ITF))
+        assertEquals("ITF holds at most 80 characters. You entered 82.", problem("1".repeat(82), BarcodeKind.ITF))
         val expanded = runCatching { encodeBarcode("a".repeat(60), BarcodeKind.CODE_93) }.exceptionOrNull()
-        assertEquals("The content is too long for Code 93. Shorten it.", expanded!!.message)
+        assertEquals("The content is too long for Code 93. Shorten it.", english.of(expanded))
     }
 
     @Test
@@ -194,15 +200,15 @@ class BarcodeCodecTest {
     @Test
     fun validationExplainsTheProblem() {
         assertNull(validateBarcodeInput("5901234123457", BarcodeKind.EAN_13))
-        assertEquals("The check digit should be 7, not 8. Fix it or remove it to have it added.", validateBarcodeInput("5901234123458", BarcodeKind.EAN_13))
-        assertEquals("EAN-13 takes 12 digits, or 13 with the check digit. You entered 5.", validateBarcodeInput("12345", BarcodeKind.EAN_13))
-        assertTrue(validateBarcodeInput("12a", BarcodeKind.EAN_8)!!.startsWith("EAN-8 takes digits only"))
-        assertEquals("UPC-E numbers start with 0 or 1.", validateBarcodeInput("5123456", BarcodeKind.UPC_E))
-        assertEquals("ITF needs an even number of digits. Add a leading 0.", validateBarcodeInput("123", BarcodeKind.ITF))
-        assertTrue(validateBarcodeInput("lower", BarcodeKind.CODE_39)!!.contains("Remove 'l'"))
-        assertTrue(validateBarcodeInput("Łódź", BarcodeKind.CODE_128)!!.contains("ASCII characters only"))
+        assertEquals("The check digit should be 7, not 8. Fix it or remove it to have it added.", problem("5901234123458", BarcodeKind.EAN_13))
+        assertEquals("EAN-13 takes 12 digits, or 13 with the check digit. You entered 5.", problem("12345", BarcodeKind.EAN_13))
+        assertTrue(problem("12a", BarcodeKind.EAN_8)!!.startsWith("EAN-8 takes digits only"))
+        assertEquals("UPC-E numbers start with 0 or 1.", problem("5123456", BarcodeKind.UPC_E))
+        assertEquals("ITF needs an even number of digits. Add a leading 0.", problem("123", BarcodeKind.ITF))
+        assertTrue(problem("lower", BarcodeKind.CODE_39)!!.contains("Remove 'l'"))
+        assertTrue(problem("Łódź", BarcodeKind.CODE_128)!!.contains("ASCII characters only"))
         assertNull(validateBarcodeInput("A40156B", BarcodeKind.CODABAR))
-        assertTrue(validateBarcodeInput("40x", BarcodeKind.CODABAR)!!.contains("Remove 'x'"))
+        assertTrue(problem("40x", BarcodeKind.CODABAR)!!.contains("Remove 'x'"))
     }
 
     @Test
@@ -286,8 +292,8 @@ class BarcodeCodecTest {
 
     @Test
     fun formatLabels() {
-        assertEquals("QR code", formatLabel(BarcodeFormat.QR_CODE))
-        assertEquals("GS1 DataBar", formatLabel(BarcodeFormat.RSS_14))
+        assertEquals("QR code", english.of(formatLabel(BarcodeFormat.QR_CODE)))
+        assertEquals("GS1 DataBar", english.of(formatLabel(BarcodeFormat.RSS_14)))
     }
 
     @Test

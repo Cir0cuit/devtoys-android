@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- String Escape -->
+<resources>
+    <string name="string_escape_title">String Escape</string>
+    <string name="string_escape_description">Escape strings for code, SQL, shell or CSV</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="string_escape_keywords">escape, unescape, string, json, java, kotlin, sql, shell, csv, regex, unicode, quote</string>
+
+    <!-- Label of the menu with the formats: JSON, Java, SQL string, … -->
+    <string name="string_escape_format">Format</string>
+    <string name="string_escape_format_sql">SQL string</string>
+    <string name="string_escape_format_csv">CSV field</string>
+    <!-- A pattern that matches exactly this text -->
+    <string name="string_escape_format_regex">Regex literal</string>
+
+    <!-- Two tabs, keep them short. Verbs: put escape characters into the text, or remove them. -->
+    <string name="string_escape_escape">Escape</string>
+    <string name="string_escape_unescape">Unescape</string>
+    <!-- Heading above the result -->
+    <string name="string_escape_escaped">Escaped</string>
+    <string name="string_escape_unescaped">Unescaped</string>
+
+    <!-- Errors. A position counts the characters from 1. -->
+    <string name="string_escape_error_unknown">Could not unescape the text.</string>
+    <string name="string_escape_error_code_point">Code point at position %1$d is above U+10FFFF. Use at most 6 hex digits up to 10FFFF.</string>
+    <!-- %1$d is the position, %2$d the number of digits, %3$s what to type for a backslash -->
+    <plurals name="string_escape_error_hex_digits">
+        <item quantity="one">Invalid escape at position %1$d: expected %2$d hex digit. Write a literal backslash as %3$s.</item>
+        <item quantity="other">Invalid escape at position %1$d: expected %2$d hex digits. Write a literal backslash as %3$s.</item>
+    </plurals>
+    <!-- %2$s is what to type for a backslash -->
+    <string name="string_escape_error_lone_backslash">Lone backslash at position %1$d. Write a literal backslash as %2$s.</string>
+    <!-- %1$s is a code such as \q, %3$s what to type for a backslash -->
+    <string name="string_escape_error_unknown_escape">Unknown escape %1$s at position %2$d. Write a literal backslash as %3$s.</string>
+    <!-- %1$s is the form of the code: a backslash, u and braces -->
+    <string name="string_escape_error_braces">Invalid %1$s escape at position %2$d. Use 1 to 6 hex digits between the braces.</string>
+    <!-- Keep the quote signs \' and \" as they are: the user has to type them. -->
+    <string name="string_escape_error_single_quote">Unclosed single quote at position %1$d. Add the closing \'.</string>
+    <string name="string_escape_error_double_quote">Unclosed double quote. Add the closing \".</string>
+    <string name="string_escape_error_csv_end">The field starts with a quote but does not end with one. Add the closing \".</string>
+    <string name="string_escape_error_csv_unpaired">Unpaired quote inside the field. Double every quote inside a quoted field (\"\").</string>
+</resources>

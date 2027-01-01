@@ -54,8 +54,9 @@ fun <T> SelectField(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     textStyle: TextStyle? = null,
-    optionLabel: (T) -> String = { it.toString() },
+    optionLabel: @Composable (T) -> String = { it.toString() },
 ) {
+    val selectedLabel = optionLabel(selected)
     var expanded by remember { mutableStateOf(false) }
     var fieldWidth by remember { mutableIntStateOf(0) }
     var fieldBottom by remember { mutableIntStateOf(0) }
@@ -74,7 +75,7 @@ fun <T> SelectField(
     }
     Box(modifier.onGloballyPositioned { fieldWidth = it.size.width; fieldBottom = it.boundsInWindow().bottom.toInt() }) {
         OutlinedTextField(
-            value = optionLabel(selected),
+            value = selectedLabel,
             onValueChange = {},
             readOnly = true,
             enabled = enabled,
@@ -97,7 +98,7 @@ fun <T> SelectField(
                     menuMaxHeight = if (below >= 160.dp) minOf(below, MenuMaxHeight) else MenuMaxHeight
                     expanded = true
                 }
-                .semantics { contentDescription = "$label: ${optionLabel(selected)}" }
+                .semantics { contentDescription = "$label: $selectedLabel" }
         )
         DropdownMenu(
             expanded = expanded,

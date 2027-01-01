@@ -1,5 +1,6 @@
 package com.cir0cuit.devtoys.tools.data
 
+import com.cir0cuit.devtoys.core.testing.EnglishStrings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -12,7 +13,25 @@ import javax.xml.parsers.DocumentBuilderFactory
 
 class XmlFormatterTest {
 
-    private fun fmt(s: String) = formatXml(s).replace("\r\n", "\n")
+    private val english = EnglishStrings(R.string::class.java, R.plurals::class.java)
+
+    private fun fmt(s: String, indentUnit: String? = "  "): String {
+        val result = formatXml(s, indentUnit)
+        assertNull(english.of(result.error))
+        return result.text.replace("\r\n", "\n")
+    }
+
+    /** The error the user sees; there must be no result next to it. */
+    private fun errorOf(s: String): String {
+        val result = formatXml(s)
+        assertEquals("", result.text)
+        return english.of(result.error).orEmpty()
+    }
+
+    private fun assertXPath(label: String, text: String, result: XPathResult?) {
+        assertEquals(label to text, english.of(result?.label) to result?.text)
+        assertNull(english.of(result?.error))
+    }
 
     private fun parse(s: String) = DocumentBuilderFactory.newInstance()
         .newDocumentBuilder().parse(InputSource(StringReader(s)))
@@ -54,34 +73,33 @@ class XmlFormatterTest {
         // XML 1.0 sec 2.10: whitespace in mixed content is significant; a pretty printer
         // must not inject indentation into text that sits next to non-whitespace text.
         val out = fmt("<p>Hello <b>world</b> !</p>")
-        assertFalse(out, out.startsWith("Error"))
         assertEquals("Hello world !", parse(out).documentElement.textContent)
     }
 
     @Test
     fun malformedInputReturnsError() {
-        assertTrue(fmt("<a><b/>").startsWith("Error:"))
-        assertTrue(fmt("not xml").startsWith("Error:"))
+        assertTrue(errorOf("<a><b/>").startsWith("Couldn't parse the input. "))
+        assertTrue(errorOf("not xml").startsWith("Couldn't parse the input. "))
     }
 
     @Test
     fun internalDtdSubsetIsRejected() {
         assertEquals(
-            "Error: DTD internal subsets are not supported",
-            formatXml("<!DOCTYPE a [<!ENTITY x \"y\">]><a>&x;</a>")
+            "Couldn't parse the input. DTD internal subsets are not supported",
+            errorOf("<!DOCTYPE a [<!ENTITY x \"y\">]><a>&x;</a>")
         )
     }
 
     @Test
     fun externalEntityIsRejected() {
-        val out = formatXml("<?xml version=\"1.0\"?>\n<!DOCTYPE a [<!ENTITY xxe SYSTEM \"file:///etc/passwd\">]><a>&xxe;</a>")
-        assertTrue(out, out.startsWith("Error:"))
+        val out = errorOf("<?xml version=\"1.0\"?>\n<!DOCTYPE a [<!ENTITY xxe SYSTEM \"file:///etc/passwd\">]><a>&xxe;</a>")
+        assertTrue(out, out.startsWith("Couldn't parse the input. "))
     }
 
     @Test
     fun billionLaughsIsRejected() {
         val bomb = "<!DOCTYPE lolz [<!ENTITY lol \"lol\"><!ENTITY lol2 \"&lol;&lol;&lol;&lol;&lol;&lol;&lol;&lol;&lol;&lol;\">]><lolz>&lol2;</lolz>"
-        assertTrue(formatXml(bomb).startsWith("Error:"))
+        assertTrue(errorOf(bomb).startsWith("Couldn't parse the input. "))
     }
 
     @Test
@@ -102,7 +120,6 @@ class XmlFormatterTest {
     @Test
     fun doctypeWithoutSubsetIsFormattedWithoutFetchingDtd() {
         val out = fmt("<!DOCTYPE a SYSTEM \"http://invalid.example/foo[1].dtd\"><a><b/></a>")
-        assertFalse(out, out.startsWith("Error"))
         assertTrue(out, out.contains("<a>\n  <b/>\n</a>"))
     }
 
@@ -115,13 +132,13 @@ class XmlFormatterTest {
 
     @Test
     fun indentsWithFourSpaces() {
-        val out = formatXml("<a><b>1</b></a>", "    ").replace("\r\n", "\n")
+        val out = fmt("<a><b>1</b></a>", "    ")
         assertTrue(out, out.contains("<a>\n    <b>1</b>\n</a>"))
     }
 
     @Test
     fun minifyDropsCommentsAndIndentationButKeepsMixedText() {
-        val out = formatXml("<a>\n  <!-- c -->\n  <b> x </b>\n  <p>Hi <i>u</i> !</p>\n</a>", null)
+        val out = fmt("<a>\n  <!-- c -->\n  <b> x </b>\n  <p>Hi <i>u</i> !</p>\n</a>", null)
         assertTrue(out, out.endsWith("?><a><b> x </b><p>Hi <i>u</i> !</p></a>"))
     }
 
@@ -130,40 +147,40 @@ class XmlFormatterTest {
         // XSLT 1.0 sec 3.4 keeps blank text in xsl:text; XML 1.0 sec 2.10 defines xml:space.
         val xsl = "<x:s xmlns:x=\"http://www.w3.org/1999/XSL/Transform\"><x:text> </x:text></x:s>"
         assertTrue(fmt(xsl), fmt(xsl).contains("\n  <x:text> </x:text>\n"))
-        assertTrue(formatXml(xsl, null).contains("<x:text> </x:text>"))
+        assertTrue(fmt(xsl, null).contains("<x:text> </x:text>"))
         val preserve = "<r><a xml:space=\"preserve\"> <b/> </a></r>"
         assertTrue(fmt(preserve), fmt(preserve).contains("<r>\n  <a xml:space=\"preserve\"> <b/> </a>\n</r>"))
-        assertTrue(formatXml(preserve, null).endsWith(preserve))
+        assertTrue(fmt(preserve, null).endsWith(preserve))
         val reset = "<a xml:space=\"preserve\"> <b xml:space=\"default\"> <c/> </b> </a>"
-        assertTrue(formatXml(reset, null).endsWith("<a xml:space=\"preserve\"> <b xml:space=\"default\"><c/></b> </a>"))
+        assertTrue(fmt(reset, null).endsWith("<a xml:space=\"preserve\"> <b xml:space=\"default\"><c/></b> </a>"))
     }
 
     @Test
     fun deepNestingIsAnErrorAndNotACrash() {
         val deep = "<a>".repeat(20_000) + "</a>".repeat(20_000)
-        assertTrue(formatXml(deep).startsWith("Error: "))
+        assertTrue(errorOf(deep).startsWith("Couldn't parse the input. "))
         evaluateXPath(deep, "/a")
     }
 
     @Test
     fun parseErrorReportsLineAndColumn() {
-        val out = formatXml("<a>\n<b></a>")
-        assertTrue(out, out.startsWith("Error: Line 2, column "))
+        val out = errorOf("<a>\n<b></a>")
+        assertTrue(out, out.startsWith("Couldn't parse the input. Line 2, column "))
     }
 
     @Test
     fun xpathListsMatchingAttributesAndElements() {
         val xml = "<r><i id=\"1\">a</i><i id=\"2\">b</i></r>"
-        assertEquals(XPathResult("2 matches", "id=\"1\"\nid=\"2\""), evaluateXPath(xml, "//i/@id"))
-        assertEquals(XPathResult("1 match", "<i id=\"1\">a</i>"), evaluateXPath(xml, "//i[1]"))
-        assertEquals(XPathResult("No matches", ""), evaluateXPath(xml, "//x"))
+        assertXPath("2 matches", "id=\"1\"\nid=\"2\"", evaluateXPath(xml, "//i/@id"))
+        assertXPath("1 match", "<i id=\"1\">a</i>", evaluateXPath(xml, "//i[1]"))
+        assertXPath("No matches", "", evaluateXPath(xml, "//x"))
     }
 
     @Test
     fun xpathScalarResults() {
         val xml = "<r><i>a</i><i>b</i></r>"
-        assertEquals(XPathResult("Result", "2"), evaluateXPath(xml, "count(//i)"))
-        assertEquals(XPathResult("Result", "true"), evaluateXPath(xml, "boolean(//i)"))
+        assertXPath("Result", "2", evaluateXPath(xml, "count(//i)"))
+        assertXPath("Result", "true", evaluateXPath(xml, "boolean(//i)"))
     }
 
     @Test
@@ -177,13 +194,13 @@ class XmlFormatterTest {
     fun xpathInvalidExpressionAndInvalidXml() {
         assertTrue(evaluateXPath("<r/>", "//i[")?.error != null)
         assertNull(evaluateXPath("<r>", "//r"))
-        val error = evaluateXPath("<r/>", "//to/text()[")!!.error!!
+        val error = english.of(evaluateXPath("<r/>", "//to/text()[")?.error)!!
         assertFalse(error, error.contains(".."))
     }
 
     @Test
     fun androidPullParserMessageIsCleanedUp() {
         val e = SAXParseException("expected: /b read: a (position:END_TAG </a>@1:12 in java.io.StringReader@250ebe8)", null, null, 1, 12)
-        assertEquals("Line 1, column 12: expected </b> but found </a>", xmlErrorMessage(e))
+        assertEquals("Line 1, column 12: expected </b> but found </a>", english.of(xmlErrorMessage(e)))
     }
 }

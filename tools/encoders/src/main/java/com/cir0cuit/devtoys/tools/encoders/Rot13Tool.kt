@@ -1,5 +1,6 @@
 package com.cir0cuit.devtoys.tools.encoders
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -19,6 +20,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.ui.MonoTextField
@@ -26,8 +28,11 @@ import com.cir0cuit.devtoys.core.ui.OutputPanel
 import com.cir0cuit.devtoys.core.ui.SegmentedRow
 import com.cir0cuit.devtoys.core.ui.SelectField
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.UiException
 import com.cir0cuit.devtoys.core.ui.previewOf
 import com.cir0cuit.devtoys.core.ui.rememberText
+import com.cir0cuit.devtoys.core.ui.requireUi
+import com.cir0cuit.devtoys.core.ui.uiText
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
 import com.cir0cuit.devtoys.tools.base.ToolDescriptor
@@ -119,9 +124,9 @@ internal fun englishScore(text: String): Double {
 internal fun allShifts(input: String): List<Pair<Int, String>> =
     (1..25).map { it to rotN(input, it) }.sortedByDescending { englishScore(it.second) }
 
-internal enum class Cipher(val label: String) {
-    CAESAR("Caesar / ROT-N"), ROT47("ROT47"), ROT18("ROT18 (letters + digits)"),
-    ATBASH("Atbash"), VIGENERE("Vigenère"), XOR("XOR (repeating key)")
+internal enum class Cipher(@StringRes val label: Int) {
+    CAESAR(R.string.rot13_cipher_caesar), ROT47(R.string.rot13_cipher_rot47), ROT18(R.string.rot13_cipher_rot18),
+    ATBASH(R.string.rot13_cipher_atbash), VIGENERE(R.string.rot13_cipher_vigenere), XOR(R.string.rot13_cipher_xor)
 }
 
 private const val SHIFTS_PREVIEW_CHARS = 2_000
@@ -129,11 +134,11 @@ private const val SHIFTS_PREVIEW_CHARS = 2_000
 class Rot13Tool : Tool {
     override val descriptor = ToolDescriptor(
         id = "rot13",
-        title = "ROT13 / Classic Ciphers",
-        description = "ROT13, Caesar, Vigenère, XOR and more",
+        title = R.string.rot13_title,
+        description = R.string.rot13_description,
         icon = Icons.AutoMirrored.Filled.RotateRight,
         category = ToolCategory.ENCODERS_DECODERS,
-        keywords = listOf("rot13", "cipher", "caesar", "rot47", "atbash", "vigenere", "xor", "ctf")
+        keywords = R.string.rot13_keywords
     )
 
     @OptIn(ExperimentalMaterial3Api::class) // FilterChip
@@ -146,32 +151,32 @@ class Rot13Tool : Tool {
         var key by rememberText()
         var decrypt by rememberSaveable { mutableStateOf(false) }
 
-        ToolScaffold(descriptor.title, modifier = modifier) {
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier) {
             MonoTextField(
                 input, { input = it },
-                if (cipher == Cipher.XOR && decrypt) "Hex to decrypt" else "Text",
+                stringResource(if (cipher == Cipher.XOR && decrypt) R.string.rot13_input_hex else R.string.rot13_input_text),
                 minLines = 4
             )
             Spacer(Modifier.height(16.dp))
-            SelectField("Cipher", cipher, Cipher.entries, { cipher = it }, optionLabel = { it.label })
+            SelectField(stringResource(R.string.rot13_cipher), cipher, Cipher.entries, { cipher = it }, optionLabel = { stringResource(it.label) })
             Spacer(Modifier.height(16.dp))
             when (cipher) {
                 Cipher.CAESAR -> {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("Shift", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                        Text(stringResource(R.string.rot13_shift), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
                         Text(shift.toInt().toString(), style = CodeTextStyle)
                         // ROT13 is the common case; offer a way back after sliding away from it.
                         TextButton(onClick = { shift = 13f }, enabled = shift.toInt() != 13) { Text("ROT13") }
                     }
                     // The slider reports values just below a step, such as 5.9999995.
                     Slider(value = shift, onValueChange = { shift = it.roundToInt().toFloat() }, valueRange = 1f..25f, steps = 23)
-                    FilterChip(selected = showAll, onClick = { showAll = !showAll }, label = { Text("Show all shifts") })
+                    FilterChip(selected = showAll, onClick = { showAll = !showAll }, label = { Text(stringResource(R.string.rot13_show_all_shifts)) })
                     Spacer(Modifier.height(8.dp))
                 }
                 Cipher.VIGENERE, Cipher.XOR -> {
-                    MonoTextField(key, { key = it }, "Key", minLines = 1, maxLines = 1)
+                    MonoTextField(key, { key = it }, stringResource(R.string.rot13_key), minLines = 1, maxLines = 1)
                     Spacer(Modifier.height(8.dp))
-                    SegmentedRow(listOf(false, true), decrypt, { decrypt = it }) { if (it) "Decrypt" else "Encrypt" }
+                    SegmentedRow(listOf(false, true), decrypt, { decrypt = it }) { stringResource(if (it) R.string.rot13_decrypt else R.string.rot13_encrypt) }
                     Spacer(Modifier.height(16.dp))
                 }
                 else -> Unit
@@ -183,9 +188,9 @@ class Rot13Tool : Tool {
                     Cipher.ROT47 -> Conversion(rot47(text))
                     Cipher.ROT18 -> Conversion(rot18(text))
                     Cipher.ATBASH -> Conversion(atbash(text))
-                    Cipher.VIGENERE -> Conversion(requireNotNull(vigenere(text, key, decrypt)) { "Enter a key that contains letters A-Z." })
+                    Cipher.VIGENERE -> Conversion(vigenere(text, key, decrypt) ?: throw UiException(R.string.rot13_error_key_letters))
                     Cipher.XOR -> {
-                        require(key.isNotEmpty()) { "Enter a key to XOR with." }
+                        requireUi(key.isNotEmpty()) { uiText(R.string.rot13_error_key_empty) }
                         if (decrypt) conversionOf(xorBytes(hexDecodeBytes(text), key.toByteArray()))
                         else Conversion(xorBytes(text.toByteArray(), key.toByteArray()).toHex())
                     }
@@ -197,11 +202,11 @@ class Rot13Tool : Tool {
                 bytes != null -> BinaryOutput(bytes)
                 else -> OutputPanel(
                     result?.text.orEmpty(),
-                    label = when {
-                        cipher == Cipher.XOR && !decrypt -> "Encrypted (hex)"
-                        (cipher == Cipher.XOR || cipher == Cipher.VIGENERE) && decrypt -> "Decrypted"
-                        else -> "Result"
-                    }
+                    label = stringResource(when {
+                        cipher == Cipher.XOR && !decrypt -> R.string.rot13_output_encrypted_hex
+                        (cipher == Cipher.XOR || cipher == Cipher.VIGENERE) && decrypt -> R.string.rot13_output_decrypted
+                        else -> R.string.rot13_output_result
+                    })
                 )
             }
 
@@ -211,10 +216,10 @@ class Rot13Tool : Tool {
                     value = withContext(Dispatchers.Default) { allShifts(previewOf(input, SHIFTS_PREVIEW_CHARS)) }
                 }
                 Spacer(Modifier.height(16.dp))
-                Text("All shifts, most English-like first", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.rot13_all_shifts), style = MaterialTheme.typography.titleSmall)
                 if (input.length > SHIFTS_PREVIEW_CHARS) {
                     Text(
-                        "First 2,000 characters. Copying a row copies the whole text.",
+                        stringResource(R.string.rot13_shifts_shortened, SHIFTS_PREVIEW_CHARS),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

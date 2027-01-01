@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Regex Tester: runs a regular expression on a text. -->
+<resources>
+    <string name="regex_title">Regex Tester</string>
+    <string name="regex_description">Test, replace and split text with a regex</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="regex_keywords">regex, tester, replace, split, pattern</string>
+
+    <!-- Fields and buttons -->
+    <!-- The regular expression -->
+    <string name="regex_pattern">Pattern</string>
+    <string name="regex_engine_note">Java regex engine. Lookbehind and possessive quantifiers differ from JS and PCRE.</string>
+    <!-- Button that opens a menu of programming languages: copies the pattern as code in one of them -->
+    <string name="regex_copy_as">Copy as</string>
+    <string name="regex_sample_text">Sample text</string>
+    <!-- The examples in the brackets are code, keep them; only "name" may be translated -->
+    <string name="regex_replacement">Replace with ($1, ${name}, \\$)</string>
+
+    <!-- Options of the regular expression, keep them short -->
+    <string name="regex_flag_ignore_case">Ignore case</string>
+    <!-- ^ and $ match at every line -->
+    <string name="regex_flag_multiline">Multiline</string>
+    <!-- The dot also matches a line break -->
+    <string name="regex_flag_dot_all">Dot all</string>
+    <!-- Spaces and comments in the pattern are ignored -->
+    <string name="regex_flag_comments">Comments</string>
+    <!-- The pattern is plain text without special characters -->
+    <string name="regex_flag_literal">Literal</string>
+    <!-- Only \n counts as a line break -->
+    <string name="regex_flag_unix_lines">Unix lines</string>
+
+    <!-- What to do with the text. Three tabs, keep them short. Verbs. -->
+    <string name="regex_mode_match">Match</string>
+    <string name="regex_mode_replace">Replace</string>
+    <string name="regex_mode_split">Split</string>
+
+    <!-- Results -->
+    <!-- Labels of the result of Match, Replace and Split -->
+    <string name="regex_matches">Matches</string>
+    <string name="regex_result">Result</string>
+    <string name="regex_parts">Parts</string>
+    <!-- Label of the sample text with the matches in color -->
+    <string name="regex_highlighted">Highlighted</string>
+    <string name="regex_no_matches">No matches</string>
+    <!-- "Match" is a noun. %1$d is its number, %2$d and %3$d its start and end position, %4$s the matched text. -->
+    <string name="regex_match_line">Match %1$d (%2$d-%3$d): %4$s</string>
+    <!-- A group in the pattern. %1$s is its number or name, %2$d and %3$d the start and end position, %4$s the matched text. -->
+    <string name="regex_group_line">Group %1$s (%2$d-%3$d): %4$s</string>
+    <!-- The group matched nothing. Keep "null". -->
+    <string name="regex_group_line_null">Group %1$s: null</string>
+    <!-- Last line of a list that was cut off -->
+    <plurals name="regex_matches_truncated">
+        <item quantity="one">... (truncated after %1$d match)</item>
+        <item quantity="other">... (truncated after %1$d matches)</item>
+    </plurals>
+    <plurals name="regex_parts_truncated">
+        <item quantity="one">... (truncated after %1$d part)</item>
+        <item quantity="other">... (truncated after %1$d parts)</item>
+    </plurals>
+
+    <!-- Errors and hints -->
+    <!-- %1$s is an English message of the regex engine -->
+    <string name="regex_error">Error: %1$s</string>
+    <!-- %1$s is an English message of the regex engine. $1, $n and \\$ are code, keep them. -->
+    <string name="regex_error_group">Error: %1$s. Use $1 to $n for groups in the pattern, or \\$ for a literal dollar sign.</string>
+    <!-- (a+)+ is an example of such a pattern, keep it -->
+    <string name="regex_slow">Still matching. The pattern may backtrack heavily; simplify nested repeats like (a+)+.</string>
+    <plurals name="regex_too_many_running">
+        <item quantity="one">%1$d earlier pattern is still running and cannot be stopped. Close the app in the recent apps list and open it again.</item>
+        <item quantity="other">%1$d earlier patterns are still running and cannot be stopped. Close the app in the recent apps list and open it again.</item>
+    </plurals>
+</resources>

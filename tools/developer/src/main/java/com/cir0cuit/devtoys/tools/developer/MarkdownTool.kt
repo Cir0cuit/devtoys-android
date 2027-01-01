@@ -16,6 +16,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import android.widget.Toast
+import androidx.annotation.StringRes
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
@@ -63,6 +64,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -79,6 +81,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.designsystem.LocalSlabColor
 import com.cir0cuit.devtoys.core.ui.*
+import com.cir0cuit.devtoys.core.ui.R as UiR
 import com.cir0cuit.devtoys.tools.base.*
 import io.noties.markwon.Markwon
 import io.noties.markwon.ext.strikethrough.StrikethroughPlugin
@@ -101,35 +104,43 @@ private val FOOTNOTE_LINES = Regex(
     """(?m)^\[\^[^\]]+\]:.*(?:\r?\n(?:(?: {4}|\t)[ \t]*\S|(?! {0,3}(?:#{1,6}[ \t]|>|[-*+][ \t]|1[.)][ \t]|[|<\u0000]|\[[^\]]+\]:|(?:[-*_][ \t]*){3,}$)) {0,3}\S).*)++"""
 )
 
-private val CHEATS = listOf(
-    "Heading 1" to "# Heading 1",
-    "Heading 2" to "## Heading 2",
-    "Heading 3" to "### Heading 3",
-    "Bold" to "**bold text**",
-    "Italic" to "*italicized text*",
-    "Strikethrough" to "~~crossed out~~",
-    "Blockquote" to "> blockquote",
-    "Ordered list" to "1. First item\n2. Second item",
-    "Unordered list" to "- First item\n- Second item",
-    "Task list" to "- [x] Done\n- [ ] Todo",
-    "Code" to "`code`",
-    "Code block" to "```\ncode block\n```",
-    "Horizontal rule" to "---",
-    "Link" to "[title](https://www.example.com)",
-    "Image" to "![alt text](image.jpg)",
-    "Table" to "| Header 1 | Header 2 |\n|----------|----------|\n| Cell 1 | Cell 2 |\n| Cell 3 | Cell 4 |",
-    "HTML" to "<div>Raw HTML</div>",
-    "Footnote" to "Here is a footnote reference,[^1]\n\n[^1]: Here is the footnote."
-)
+/** Title and Markdown of each element. The sample words are translated, the syntax is not. */
+private fun cheatsheet(strings: Strings): List<Pair<String, String>> {
+    fun text(@StringRes id: Int) = strings.get(id)
+    fun header(n: Int) = strings.get(R.string.markdown_placeholder_table_header, n)
+    fun cell(n: Int) = strings.get(R.string.markdown_placeholder_table_cell, n)
+    val first = text(R.string.markdown_sample_first_item)
+    val second = text(R.string.markdown_sample_second_item)
+    return listOf(
+        R.string.markdown_heading_1 to "# ${text(R.string.markdown_heading_1)}",
+        R.string.markdown_heading_2 to "## ${text(R.string.markdown_heading_2)}",
+        R.string.markdown_heading_3 to "### ${text(R.string.markdown_heading_3)}",
+        R.string.markdown_bold to "**${text(R.string.markdown_placeholder_bold)}**",
+        R.string.markdown_italic to "*${text(R.string.markdown_sample_italic)}*",
+        R.string.markdown_strikethrough to "~~${text(R.string.markdown_sample_strikethrough)}~~",
+        R.string.markdown_blockquote to "> ${text(R.string.markdown_sample_blockquote)}",
+        R.string.markdown_ordered_list to "1. $first\n2. $second",
+        R.string.markdown_unordered_list to "- $first\n- $second",
+        R.string.markdown_task_list to "- [x] ${text(R.string.markdown_sample_task_done)}\n- [ ] ${text(R.string.markdown_sample_task_todo)}",
+        R.string.markdown_code to "`${text(R.string.markdown_placeholder_code)}`",
+        R.string.markdown_code_block to "```\n${text(R.string.markdown_sample_code_block)}\n```",
+        R.string.markdown_horizontal_rule to "---",
+        R.string.markdown_link to "[${text(R.string.markdown_sample_link)}](https://www.example.com)",
+        R.string.markdown_image to "![${text(R.string.markdown_placeholder_image)}](image.jpg)",
+        R.string.markdown_table to "| ${header(1)} | ${header(2)} |\n|----------|----------|\n| ${cell(1)} | ${cell(2)} |\n| ${cell(3)} | ${cell(4)} |",
+        R.string.markdown_html to "<div>${text(R.string.markdown_sample_html)}</div>",
+        R.string.markdown_footnote to "${text(R.string.markdown_sample_footnote_reference)}\n\n[^1]: ${text(R.string.markdown_sample_footnote)}"
+    ).map { (title, markdown) -> text(title) to markdown }
+}
 
 class MarkdownTool : Tool {
     override val descriptor = ToolDescriptor(
         id = "markdown",
-        title = "Markdown Editor",
-        description = "Write Markdown and preview it as you type",
+        title = R.string.markdown_title,
+        description = R.string.markdown_description,
         icon = Icons.Default.EditNote,
         category = ToolCategory.TEXT,
-        keywords = listOf("markdown", "preview", "cheatsheet", "html", "pdf"),
+        keywords = R.string.markdown_keywords,
         accepts = setOf(ShareKind.TEXT),
         fileTypes = setOf("md", "markdown", "mdown", "mkd", "mkdn")
     )
@@ -151,6 +162,7 @@ class MarkdownTool : Tool {
         var exportMenu by remember { mutableStateOf(false) }
 
         val context = LocalContext.current
+        val strings = rememberStrings()
         val scope = rememberCoroutineScope()
         // The file that Save overwrites, and its name.
         var openedUri by rememberSaveable { mutableStateOf<Uri?>(null) }
@@ -165,7 +177,7 @@ class MarkdownTool : Tool {
         fun <T> pickFile(launcher: ActivityResultLauncher<T>, request: T) = try {
             launcher.launch(request)
         } catch (e: ActivityNotFoundException) {
-            toast("No file manager found")
+            toast(strings.get(UiR.string.common_no_file_manager))
         }
         fun attach(uri: Uri, name: String?) {
             openedUri = uri
@@ -182,7 +194,7 @@ class MarkdownTool : Tool {
                         update(TextFieldValue(text))
                         attach(uri, name)
                     }.onFailure { e ->
-                        toast("Could not open the file: ${e.message}")
+                        toast(strings.get(R.string.markdown_open_failed, e.uiText() ?: uiText(UiR.string.common_file_open_failed)))
                     }
                 }
             }
@@ -194,7 +206,7 @@ class MarkdownTool : Tool {
                 scope.launch {
                     val (ok, name) = withContext(Dispatchers.IO) { writeUri(context, uri, text.toByteArray()) to fileName(context, uri) }
                     if (ok) attach(uri, name)
-                    toast(if (ok) "Saved" else "Could not save the file. Try another location.")
+                    toast(strings.get(if (ok) UiR.string.common_saved else R.string.markdown_save_failed))
                 }
             }
         }
@@ -206,7 +218,7 @@ class MarkdownTool : Tool {
                     val ok = withContext(Dispatchers.Default) {
                         try { writeHeadlessPdf(context, text, uri) } catch (e: Exception) { Log.e("MarkdownTool", "PDF export failed", e); false }
                     }
-                    toast(if (ok) "Exported PDF" else "Could not export the PDF. Try another location.")
+                    toast(strings.get(if (ok) R.string.markdown_pdf_exported else R.string.markdown_pdf_failed))
                 }
             }
         }
@@ -227,8 +239,8 @@ class MarkdownTool : Tool {
         if (showSaveDialog) {
             AlertDialog(
                 onDismissRequest = { showSaveDialog = false },
-                title = { Text("Save changes") },
-                text = { Text("Overwrite ${openedName ?: "the opened file"}, or save a new copy?") },
+                title = { Text(stringResource(R.string.markdown_save_title)) },
+                text = { Text(openedName?.let { stringResource(R.string.markdown_save_message, it) } ?: stringResource(R.string.markdown_save_message_unnamed)) },
                 confirmButton = {
                     TextButton(onClick = {
                         showSaveDialog = false
@@ -236,25 +248,25 @@ class MarkdownTool : Tool {
                         openedUri?.let { uri ->
                             scope.launch {
                                 val ok = withContext(Dispatchers.IO) { writeUri(context, uri, text.toByteArray()) }
-                                toast(if (ok) "Saved" else "Could not overwrite the file. Use Save as instead.")
+                                toast(strings.get(if (ok) UiR.string.common_saved else R.string.markdown_overwrite_failed))
                             }
                         }
-                    }) { Text("Overwrite") }
+                    }) { Text(stringResource(R.string.markdown_overwrite)) }
                 },
                 dismissButton = {
                     TextButton(onClick = {
                         showSaveDialog = false
                         saveAs()
-                    }) { Text("Save as") }
+                    }) { Text(stringResource(R.string.markdown_save_as)) }
                 }
             )
         }
 
-        ToolScaffold(descriptor.title, modifier = modifier, scrollable = false) {
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier, scrollable = false) {
             TabRow(selectedTabIndex = tabIndex) {
-                Tab(selected = tabIndex == 0, onClick = { tabIndex = 0 }, text = { FitText("Code") })
-                Tab(selected = tabIndex == 1, onClick = { tabIndex = 1 }, text = { FitText("Preview") })
-                Tab(selected = tabIndex == 2, onClick = { tabIndex = 2 }, text = { FitText("Cheatsheet") })
+                Tab(selected = tabIndex == 0, onClick = { tabIndex = 0 }, text = { FitText(stringResource(R.string.markdown_tab_code)) })
+                Tab(selected = tabIndex == 1, onClick = { tabIndex = 1 }, text = { FitText(stringResource(R.string.markdown_tab_preview)) })
+                Tab(selected = tabIndex == 2, onClick = { tabIndex = 2 }, text = { FitText(stringResource(R.string.markdown_tab_cheatsheet)) })
             }
             Spacer(modifier = Modifier.height(16.dp))
             val editable = rememberEditable(input)
@@ -276,30 +288,30 @@ class MarkdownTool : Tool {
                 // Two groups at the edges; the second one moves to its own line when large text leaves no room.
                 FlowRow(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        ActionButton(Icons.Default.FolderOpen, "Open") {
+                        ActionButton(Icons.Default.FolderOpen, stringResource(R.string.markdown_open)) {
                             pickFile(openFileLauncher, arrayOf("text/*", "text/markdown", "application/octet-stream"))
                         }
-                        ActionButton(Icons.Default.Save, "Save") { if (openedUri != null) showSaveDialog = true else saveAs() }
+                        ActionButton(Icons.Default.Save, stringResource(UiR.string.common_save)) { if (openedUri != null) showSaveDialog = true else saveAs() }
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                         IconButton(onClick = { shareText(context, input) }) {
-                            Icon(Icons.Default.Share, contentDescription = "Share Markdown")
+                            Icon(Icons.Default.Share, contentDescription = stringResource(R.string.markdown_share))
                         }
                         Box {
-                            ActionButton(Icons.Default.SaveAlt, "Export") { exportMenu = true }
+                            ActionButton(Icons.Default.SaveAlt, stringResource(R.string.markdown_export)) { exportMenu = true }
                             DropdownMenu(expanded = exportMenu, onDismissRequest = { exportMenu = false }) {
                                 DropdownMenuItem(
-                                    text = { Text("PDF file") },
+                                    text = { Text(stringResource(R.string.markdown_export_pdf)) },
                                     leadingIcon = { Icon(Icons.Default.PictureAsPdf, contentDescription = null) },
                                     onClick = { exportMenu = false; pickFile(savePdfLauncher, "document.pdf") }
                                 )
                                 DropdownMenuItem(
-                                    text = { Text("HTML file") },
+                                    text = { Text(stringResource(R.string.markdown_export_html)) },
                                     leadingIcon = { Icon(Icons.Default.Code, contentDescription = null) },
                                     onClick = { exportMenu = false; withHtml(standalone = true) { saveHtml("document.html", it.toByteArray()) } }
                                 )
                                 DropdownMenuItem(
-                                    text = { Text("Copy as HTML") },
+                                    text = { Text(stringResource(R.string.markdown_copy_html)) },
                                     leadingIcon = { Icon(Icons.Default.ContentCopy, contentDescription = null) },
                                     onClick = { exportMenu = false; withHtml(standalone = false) { clipboard.setText(AnnotatedString(it)) } }
                                 )
@@ -313,25 +325,26 @@ class MarkdownTool : Tool {
 
     /** Scrolling row of Markdown formatting actions applied to the editor selection. */
     @Composable private fun FormattingToolbar(edit: ((TextEdit) -> TextEdit) -> Unit) {
+        val strings = rememberStrings()
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), verticalAlignment = Alignment.CenterVertically) {
-            TextAction("H1", "Heading 1") { edit { toggleLinePrefix(it, "# ") } }
-            TextAction("H2", "Heading 2") { edit { toggleLinePrefix(it, "## ") } }
-            TextAction("H3", "Heading 3") { edit { toggleLinePrefix(it, "### ") } }
-            IconAction(Icons.Default.FormatBold, "Bold") { edit { wrapSelection(it, "**", "**", "bold text") } }
-            IconAction(Icons.Default.FormatItalic, "Italic") { edit { wrapSelection(it, "*", "*", "italic text") } }
-            IconAction(Icons.Default.FormatStrikethrough, "Strikethrough") { edit { wrapSelection(it, "~~", "~~", "text") } }
-            IconAction(Icons.Default.Code, "Inline code") { edit { wrapSelection(it, "`", "`", "code") } }
-            IconAction(Icons.Default.DataObject, "Code block") { edit(::wrapCodeBlock) }
-            IconAction(Icons.Default.Link, "Link") { edit { wrapSelection(it, "[", "](https://)", "link text") } }
-            IconAction(Icons.Default.Image, "Image") { edit { wrapSelection(it, "![", "](image.png)", "alt text") } }
-            IconAction(Icons.Default.FormatListBulleted, "Bulleted list") { edit { toggleLinePrefix(it, "- ") } }
-            IconAction(Icons.Default.FormatListNumbered, "Numbered list") { edit { toggleLinePrefix(it, "1. ") } }
-            IconAction(Icons.Default.CheckBox, "Task list") { edit { toggleLinePrefix(it, "- [ ] ") } }
-            IconAction(Icons.Default.FormatQuote, "Quote") { edit { toggleLinePrefix(it, "> ") } }
-            IconAction(Icons.Default.TableChart, "Table") {
-                edit { insertBlock(it, TABLE_SNIPPET) }
+            TextAction("H1", stringResource(R.string.markdown_heading_1)) { edit { toggleLinePrefix(it, "# ") } }
+            TextAction("H2", stringResource(R.string.markdown_heading_2)) { edit { toggleLinePrefix(it, "## ") } }
+            TextAction("H3", stringResource(R.string.markdown_heading_3)) { edit { toggleLinePrefix(it, "### ") } }
+            IconAction(Icons.Default.FormatBold, stringResource(R.string.markdown_bold)) { edit { wrapSelection(it, "**", "**", strings.get(R.string.markdown_placeholder_bold)) } }
+            IconAction(Icons.Default.FormatItalic, stringResource(R.string.markdown_italic)) { edit { wrapSelection(it, "*", "*", strings.get(R.string.markdown_placeholder_italic)) } }
+            IconAction(Icons.Default.FormatStrikethrough, stringResource(R.string.markdown_strikethrough)) { edit { wrapSelection(it, "~~", "~~", strings.get(R.string.markdown_placeholder_strikethrough)) } }
+            IconAction(Icons.Default.Code, stringResource(R.string.markdown_inline_code)) { edit { wrapSelection(it, "`", "`", strings.get(R.string.markdown_placeholder_code)) } }
+            IconAction(Icons.Default.DataObject, stringResource(R.string.markdown_code_block)) { edit { wrapCodeBlock(it, strings.get(R.string.markdown_placeholder_code)) } }
+            IconAction(Icons.Default.Link, stringResource(R.string.markdown_link)) { edit { wrapSelection(it, "[", "](https://)", strings.get(R.string.markdown_placeholder_link)) } }
+            IconAction(Icons.Default.Image, stringResource(R.string.markdown_image)) { edit { wrapSelection(it, "![", "](image.png)", strings.get(R.string.markdown_placeholder_image)) } }
+            IconAction(Icons.Default.FormatListBulleted, stringResource(R.string.markdown_bulleted_list)) { edit { toggleLinePrefix(it, "- ") } }
+            IconAction(Icons.Default.FormatListNumbered, stringResource(R.string.markdown_numbered_list)) { edit { toggleLinePrefix(it, "1. ") } }
+            IconAction(Icons.Default.CheckBox, stringResource(R.string.markdown_task_list)) { edit { toggleLinePrefix(it, "- [ ] ") } }
+            IconAction(Icons.Default.FormatQuote, stringResource(R.string.markdown_quote)) { edit { toggleLinePrefix(it, "> ") } }
+            IconAction(Icons.Default.TableChart, stringResource(R.string.markdown_table)) {
+                edit { insertBlock(it, tableSnippet(strings)) }
             }
-            IconAction(Icons.Default.HorizontalRule, "Horizontal rule") { edit { insertBlock(it, "\n---") } }
+            IconAction(Icons.Default.HorizontalRule, stringResource(R.string.markdown_horizontal_rule)) { edit { insertBlock(it, "\n---") } }
         }
     }
 
@@ -535,19 +548,21 @@ class MarkdownTool : Tool {
 
     @Composable private fun CheatsheetMode() {
         val clipboardManager = LocalClipboardManager.current
+        val strings = rememberStrings()
+        val cheats = remember(strings) { cheatsheet(strings) }
         Surface(color = LocalSlabColor.current, shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxSize()) {
             LazyColumn(contentPadding = PaddingValues(vertical = 8.dp)) {
-                items(CHEATS) { cheat ->
+                items(cheats) { (title, markdown) ->
                     Row(
                         modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
-                            Text(cheat.first, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            Text(cheat.second, style = CodeTextStyle, maxLines = 4, overflow = TextOverflow.Ellipsis)
+                            Text(title, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(markdown, style = CodeTextStyle, maxLines = 4, overflow = TextOverflow.Ellipsis)
                         }
-                        IconButton(onClick = { clipboardManager.setText(AnnotatedString(cheat.second)) }) {
-                            Icon(Icons.Default.ContentCopy, contentDescription = "Copy ${cheat.first}", modifier = Modifier.size(18.dp))
+                        IconButton(onClick = { clipboardManager.setText(AnnotatedString(markdown)) }) {
+                            Icon(Icons.Default.ContentCopy, contentDescription = stringResource(UiR.string.common_copy_named, title), modifier = Modifier.size(18.dp))
                         }
                     }
                 }

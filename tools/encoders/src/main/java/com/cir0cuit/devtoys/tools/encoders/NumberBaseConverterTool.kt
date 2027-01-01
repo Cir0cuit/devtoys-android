@@ -1,5 +1,6 @@
 package com.cir0cuit.devtoys.tools.encoders
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -23,6 +24,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -80,11 +83,11 @@ internal fun byteOrder(pattern: BigInteger, bits: Int, littleEndian: Boolean): S
 class NumberBaseConverterTool : Tool {
     override val descriptor = ToolDescriptor(
         id = "base-converter",
-        title = "Number Base Converter",
-        description = "Convert numbers between bin, oct, dec and hex",
+        title = R.string.number_base_title,
+        description = R.string.number_base_description,
         icon = Icons.Default.Filter1,
         category = ToolCategory.CONVERTERS,
-        keywords = listOf("base", "converter", "binary", "hex", "two's complement", "signed", "endian", "radix")
+        keywords = R.string.number_base_keywords
     )
 
     @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class) // FilterChip, FlowRow
@@ -96,28 +99,28 @@ class NumberBaseConverterTool : Tool {
         var otherBase by rememberSaveable { mutableStateOf("36") }
         var group by rememberSaveable { mutableStateOf(false) }
         var prefix by rememberSaveable { mutableStateOf(false) }
-        val radix = RADIXES[radixIndex].second
+        val radix = BASES[radixIndex].radix
         val value = remember(input, radix) { parseBig(input, radix) }
         val pattern = remember(value, width) { if (width == 0) value else value?.let { toWidth(it, width) } }
         val other = otherBase.toIntOrNull()?.takeIf { it in 2..36 }
 
-        ToolScaffold(descriptor.title, modifier = modifier) {
-            MonoTextField(input, { input = it }, "Number", minLines = 1)
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier) {
+            MonoTextField(input, { input = it }, stringResource(R.string.number_base_number), minLines = 1)
             Spacer(Modifier.height(16.dp))
-            Text("Input base", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.number_base_input_base), style = MaterialTheme.typography.titleSmall)
             Spacer(Modifier.height(8.dp))
-            SegmentedRow(RADIXES.indices.toList(), radixIndex, { i ->
+            SegmentedRow(BASES.indices.toList(), radixIndex, { i ->
                 // Keep the same number, with its sign, when switching base, so the choice only changes how it is read.
-                value?.let { input = formatRadix(it, RADIXES[i].second) }
+                value?.let { input = formatRadix(it, BASES[i].radix) }
                 radixIndex = i
-            }) { RADIXES[it].first }
+            }) { stringResource(BASES[it].label) }
             Spacer(Modifier.height(16.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
-                SelectField("Bit width", width, WIDTHS, { width = it }, Modifier.weight(1f), optionLabel = { if (it == 0) "Any" else "$it-bit" })
+                SelectField(stringResource(R.string.number_base_width), width, WIDTHS, { width = it }, Modifier.weight(1f), optionLabel = { if (it == 0) stringResource(R.string.number_base_width_any) else stringResource(R.string.number_base_width_bits, it) })
                 Spacer(Modifier.width(8.dp))
                 OutlinedTextField(
                     otherBase, { otherBase = it.filter(Char::isDigit).take(2) },
-                    label = { Text("Other base", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    label = { Text(stringResource(R.string.number_base_other_base), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                     singleLine = true,
                     isError = other == null,
                     textStyle = CodeTextStyle,
@@ -127,31 +130,31 @@ class NumberBaseConverterTool : Tool {
             }
             Spacer(Modifier.height(8.dp))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(selected = group, onClick = { group = !group }, label = { Text("Group digits") })
-                FilterChip(selected = prefix, onClick = { prefix = !prefix }, label = { Text("Prefix") })
+                FilterChip(selected = group, onClick = { group = !group }, label = { Text(stringResource(R.string.number_base_group_digits)) })
+                FilterChip(selected = prefix, onClick = { prefix = !prefix }, label = { Text(stringResource(R.string.number_base_prefix)) })
             }
             Spacer(Modifier.height(16.dp))
             when {
-                input.isNotBlank() && value == null -> ErrorText("This is not a valid ${NAMES[radix]} number. ${HINTS[radix]}")
-                value != null && pattern == null -> ErrorText("This number does not fit in $width bits. Choose a wider bit width or Any.")
+                input.isNotBlank() && value == null -> ErrorText(stringResource(BASES[radixIndex].invalid))
+                value != null && pattern == null -> ErrorText(pluralStringResource(R.plurals.number_base_error_too_wide, width, width))
                 else -> {
                     val rows = mutableListOf<Pair<String, String>>()
                     fun fmt(r: Int, padBits: Boolean) = pattern?.let {
                         formatRadix(it, r, group, prefix, if (padBits && width != 0) (width + bitsPerDigit(r) - 1) / bitsPerDigit(r) else 0)
                     } ?: ""
                     if (width == 0) {
-                        rows += "Decimal" to fmt(10, false)
+                        rows += stringResource(R.string.number_base_decimal) to fmt(10, false)
                     } else {
-                        rows += "Unsigned" to fmt(10, false)
-                        rows += "Signed" to (pattern?.let { formatRadix(signedOf(it, width), 10, group) } ?: "")
+                        rows += stringResource(R.string.number_base_unsigned) to fmt(10, false)
+                        rows += stringResource(R.string.number_base_signed) to (pattern?.let { formatRadix(signedOf(it, width), 10, group) } ?: "")
                     }
-                    rows += "Hexadecimal" to fmt(16, true)
-                    rows += "Binary" to fmt(2, true)
-                    rows += "Octal" to fmt(8, false)
-                    if (other != null) rows += "Base $other" to fmt(other, false)
+                    rows += stringResource(R.string.number_base_hexadecimal) to fmt(16, true)
+                    rows += stringResource(R.string.number_base_binary) to fmt(2, true)
+                    rows += stringResource(R.string.number_base_octal) to fmt(8, false)
+                    if (other != null) rows += stringResource(R.string.number_base_base_n, other) to fmt(other, false)
                     if (width >= 16) {
-                        rows += "Bytes, big-endian" to (pattern?.let { byteOrder(it, width, false) } ?: "")
-                        rows += "Bytes, little-endian" to (pattern?.let { byteOrder(it, width, true) } ?: "")
+                        rows += stringResource(R.string.number_base_bytes_big_endian) to (pattern?.let { byteOrder(it, width, false) } ?: "")
+                        rows += stringResource(R.string.number_base_bytes_little_endian) to (pattern?.let { byteOrder(it, width, true) } ?: "")
                     }
                     ValueSlab(rows)
                 }
@@ -163,13 +166,14 @@ class NumberBaseConverterTool : Tool {
 // Only hex and binary are padded to the bit width.
 private fun bitsPerDigit(radix: Int) = if (radix == 16) 4 else 1
 
-private val RADIXES = listOf("Dec" to 10, "Hex" to 16, "Bin" to 2, "Oct" to 8)
+/** A base the input can be in. [invalid] says that the input is not a number in this base. */
+private class InputBase(val radix: Int, @StringRes val label: Int, @StringRes val invalid: Int)
+
+private val BASES = listOf(
+    InputBase(10, R.string.number_base_tab_dec, R.string.number_base_error_decimal),
+    InputBase(16, R.string.number_base_tab_hex, R.string.number_base_error_hexadecimal),
+    InputBase(2, R.string.number_base_tab_bin, R.string.number_base_error_binary),
+    InputBase(8, R.string.number_base_tab_oct, R.string.number_base_error_octal)
+)
 private val WIDTHS = listOf(0, 8, 16, 32, 64)
 private val PREFIXES = mapOf(16 to "0x", 2 to "0b", 8 to "0o")
-private val NAMES = mapOf(10 to "decimal", 16 to "hexadecimal", 2 to "binary", 8 to "octal")
-private val HINTS = mapOf(
-    10 to "Use digits 0-9.",
-    16 to "Use digits 0-9 and A-F.",
-    2 to "Use only 0 and 1.",
-    8 to "Use digits 0-7."
-)

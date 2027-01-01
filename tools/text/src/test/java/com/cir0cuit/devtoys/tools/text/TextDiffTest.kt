@@ -1,5 +1,7 @@
 package com.cir0cuit.devtoys.tools.text
 
+import com.cir0cuit.devtoys.core.testing.EnglishStrings
+import com.cir0cuit.devtoys.core.ui.R as UiR
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -11,7 +13,12 @@ import java.util.Locale
 
 class TextDiffTest {
 
-    private fun diff(old: String, new: String, options: DiffOptions = DiffOptions()) = buildDiff(old, new, options).text
+    private val english = EnglishStrings(R.string::class.java, R.plurals::class.java, UiR.string::class.java, UiR.plurals::class.java)
+
+    /** What the screen shows: the message, or else the differences. */
+    private fun shown(result: DiffResult) = english.of(result.message) ?: result.view.text
+
+    private fun diff(old: String, new: String, options: DiffOptions = DiffOptions()) = shown(computeDiff(old, new, options))
 
     @Test
     fun bothEmptyAsksForInput() {
@@ -148,7 +155,7 @@ class TextDiffTest {
 
     @Test
     fun summaryCountsAddedRemovedAndChanges() {
-        assertEquals("+2 \u22121 lines, 2 changes", computeDiff("a\nb\nc\nd\ne\nf\ng\nh", "a\nB\nc\nd\ne\nf\ng\nh\ni").summary)
+        assertEquals("+2 \u22121 lines, 2 changes", english.of(computeDiff("a\nb\nc\nd\ne\nf\ng\nh", "a\nB\nc\nd\ne\nf\ng\nh\ni").summary))
         assertEquals(null, computeDiff("a", "a").summary)
     }
 
@@ -164,8 +171,8 @@ class TextDiffTest {
     @Test
     fun differencesOutsideTheLinesAreNotCalledIdentical() {
         assertEquals("All lines match. Only the line endings differ.", diff("a\r\nb\r\n", "a\nb\n"))
-        assertEquals("No differences with the current ignore options.", unifiedDiffResult("a\nb", "a\nb\n", DiffOptions(trim = true)).text)
-        assertEquals("Texts are identical.", unifiedDiffResult("a\nb", "a\nb", DiffOptions()).text)
+        assertEquals("No differences with the current ignore options.", shown(unifiedDiffResult("a\nb", "a\nb\n", DiffOptions(trim = true))))
+        assertEquals("Texts are identical.", shown(unifiedDiffResult("a\nb", "a\nb", DiffOptions())))
     }
 
     @Test
@@ -204,7 +211,7 @@ class TextDiffTest {
         val start = System.nanoTime()
         val result = computeDiff(old, new)
         assertTrue((System.nanoTime() - start) / 1_000_000 < 5_000)
-        assertEquals("+20000 \u221220000 lines, 1 change", result.summary)
+        assertEquals("+20000 \u221220000 lines, 1 change", english.of(result.summary))
         assertTrue(result.view.length <= 50_000)
         assertTrue(result.text.endsWith("+ new 20000\n"))
     }
@@ -216,7 +223,7 @@ class TextDiffTest {
         val start = System.nanoTime()
         val result = computeDiff(old, new, DiffOptions(charLevel = true))
         assertTrue((System.nanoTime() - start) / 1_000_000 < 10_000)
-        assertEquals("+2000 \u22122000 lines, 1 change", result.summary)
+        assertEquals("+2000 \u22122000 lines, 1 change", english.of(result.summary))
     }
 
     @Test

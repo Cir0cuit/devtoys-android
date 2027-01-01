@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cron Parser & Builder. "Unix", "Spring", "Quartz", "cron4j", "crontab" and "Kubernetes" are names. -->
+<resources>
+    <string name="cron_title">Cron Parser &amp; Builder</string>
+    <string name="cron_description">Read, build and preview cron schedules</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="cron_keywords">cron, schedule, quartz, spring, crontab, kubernetes, systemd, eventbridge</string>
+
+    <!-- Tab that reads a schedule, keep it short -->
+    <string name="cron_tab_parser">Parser</string>
+    <!-- Tab that puts a schedule together, keep it short -->
+    <string name="cron_tab_builder">Builder</string>
+    <string name="cron_input">Cron expression</string>
+    <!-- Label: which kind of cron, for example Unix or Quartz -->
+    <string name="cron_dialect">Dialect</string>
+    <!-- Date format, next to "ISO 8601" and "RFC 1123"; keep it short -->
+    <string name="cron_format_standard">Standard</string>
+
+    <!-- Names of the parts of a cron expression. They are field labels and also start the message cron_error_out_of_range. -->
+    <string name="cron_field_second">Second</string>
+    <string name="cron_field_minute">Minute</string>
+    <string name="cron_field_hour">Hour</string>
+    <string name="cron_field_day_of_month">Day of month</string>
+    <string name="cron_field_month">Month</string>
+    <string name="cron_field_day_of_week">Day of week</string>
+    <string name="cron_field_year">Year</string>
+    <string name="cron_field_day_of_year">Day of year</string>
+    <!-- Button that opens the list of ready-made values. %1$s is the name of a field, for example "Minute". Read out by screen readers. -->
+    <string name="cron_presets">%1$s presets</string>
+
+    <!-- Ready-made values in a narrow menu, keep them short -->
+    <string name="cron_every_second">Every second</string>
+    <string name="cron_at_second_0">At second 0</string>
+    <string name="cron_every_5_seconds">Every 5 seconds</string>
+    <string name="cron_every_15_seconds">Every 15 seconds</string>
+    <string name="cron_every_30_seconds">Every 30 seconds</string>
+    <string name="cron_every_minute">Every minute</string>
+    <string name="cron_at_minute_0">At minute 0</string>
+    <string name="cron_every_5_minutes">Every 5 minutes</string>
+    <string name="cron_every_15_minutes">Every 15 minutes</string>
+    <string name="cron_every_30_minutes">Every 30 minutes</string>
+    <string name="cron_minute_15">Minute 15</string>
+    <string name="cron_minute_30">Minute 30</string>
+    <string name="cron_minute_45">Minute 45</string>
+    <string name="cron_every_hour">Every hour</string>
+    <string name="cron_midnight">Midnight</string>
+    <string name="cron_noon">Noon</string>
+    <string name="cron_every_2_hours">Every 2 hours</string>
+    <string name="cron_every_6_hours">Every 6 hours</string>
+    <string name="cron_every_12_hours">Every 12 hours</string>
+    <string name="cron_working_hours">Working hours</string>
+    <string name="cron_every_day">Every day</string>
+    <!-- The first day of the month -->
+    <string name="cron_1st_of_month">1st of month</string>
+    <string name="cron_15th_of_month">15th of month</string>
+    <string name="cron_every_2_days">Every 2 days</string>
+    <string name="cron_every_month">Every month</string>
+    <string name="cron_every_3_months">Every 3 months</string>
+    <string name="cron_every_6_months">Every 6 months</string>
+    <string name="cron_monday_to_friday">Monday to Friday</string>
+    <string name="cron_weekend">Weekend</string>
+
+    <!-- Weekdays and months, used in menus, results and inside descriptions. Basic form, written as in the middle of a sentence. -->
+    <string name="cron_weekday_monday">Monday</string>
+    <string name="cron_weekday_tuesday">Tuesday</string>
+    <string name="cron_weekday_wednesday">Wednesday</string>
+    <string name="cron_weekday_thursday">Thursday</string>
+    <string name="cron_weekday_friday">Friday</string>
+    <string name="cron_weekday_saturday">Saturday</string>
+    <string name="cron_weekday_sunday">Sunday</string>
+    <string name="cron_month_january">January</string>
+    <string name="cron_month_february">February</string>
+    <string name="cron_month_march">March</string>
+    <string name="cron_month_april">April</string>
+    <string name="cron_month_may">May</string>
+    <string name="cron_month_june">June</string>
+    <string name="cron_month_july">July</string>
+    <string name="cron_month_august">August</string>
+    <string name="cron_month_september">September</string>
+    <string name="cron_month_october">October</string>
+    <string name="cron_month_november">November</string>
+    <string name="cron_month_december">December</string>
+
+    <!-- Results -->
+    <string name="cron_expression">Expression</string>
+    <!-- Label above the description of the schedule in words -->
+    <string name="cron_meaning">Meaning</string>
+    <!-- Meaning of @reboot -->
+    <string name="cron_reboot">Once, when the machine starts. There are no scheduled runs.</string>
+    <string name="cron_next_runs">Next runs</string>
+    <!-- %1$s is the time until the first run, for example "in 3 hours" or "now" -->
+    <string name="cron_next_runs_first">Next runs · first %1$s</string>
+    <string name="cron_previous_runs">Previous runs</string>
+    <!-- Read out by screen readers -->
+    <string name="cron_copy_next_runs">Copy next runs</string>
+    <!-- Read out by screen readers -->
+    <string name="cron_copy_previous_runs">Copy previous runs</string>
+    <string name="cron_no_next_runs">No upcoming runs</string>
+    <string name="cron_no_previous_runs">No earlier runs</string>
+    <!-- Button that chooses how many runs are listed; keep it short -->
+    <string name="cron_show_count">Show %1$d</string>
+    <string name="cron_calculating">Calculating...</string>
+    <!-- Button that opens a menu of formats, for example "GitHub Actions" -->
+    <string name="cron_copy_as">Copy as</string>
+    <!-- Menu item: a line for the file "crontab" -->
+    <string name="cron_target_crontab">crontab line</string>
+
+    <!-- How the day of the month and the weekday work together -->
+    <string name="cron_rule_both_days">Runs only when both the day of month and the weekday match.</string>
+    <string name="cron_rule_star_day">crontab runs this only when both day and weekday match; Kubernetes when either does.</string>
+    <string name="cron_rule_either_day">Runs when either the day of month or the weekday matches.</string>
+
+    <!-- Errors. %1$s is a valid example. Translate the field names in the brackets, keep @daily, cron( ) and the question mark. -->
+    <string name="cron_error_invalid_unix">Not a valid Unix cron expression. Use @daily or 5 fields (minute hour day month weekday), like %1$s, or pick another dialect.</string>
+    <string name="cron_error_invalid_spring">Not a valid Spring cron expression. Use 6 fields (second minute hour day month weekday), like %1$s, or pick another dialect.</string>
+    <string name="cron_error_invalid_quartz">Not a valid Quartz cron expression. Use 6 or 7 fields (second minute hour day month weekday [year]) with ? in day or weekday, like %1$s, or pick another dialect.</string>
+    <string name="cron_error_invalid_cron4j">Not a valid cron4j cron expression. Use 5 fields (minute hour day month weekday), like %1$s, or pick another dialect.</string>
+    <string name="cron_error_invalid_aws">Not a valid AWS EventBridge cron expression. Use cron(minute hour day month weekday year) with ? in day or weekday, like %1$s, or pick another dialect.</string>
+    <!-- %1$s is the name of a field, %2$d the wrong number, %3$s a product such as Unix; %4$d-%5$d is the allowed range -->
+    <string name="cron_error_out_of_range">%1$s %2$d is out of range. %3$s allows %4$d-%5$d.</string>
+
+    <!-- Why the schedule cannot be copied in another format. The subject is the schedule. -->
+    <string name="cron_not_convertible">Not convertible.</string>
+    <string name="cron_error_needs_5_fields">Needs 5 fields.</string>
+    <string name="cron_error_needs_6_or_7_fields">Needs 6 or 7 fields.</string>
+    <string name="cron_error_uses_seconds">Runs at a second other than 0; Unix cron has minute precision.</string>
+    <string name="cron_error_uses_year">Fixed to year %1$s; Unix cron has no year field.</string>
+    <!-- L, W and # are characters of the expression -->
+    <string name="cron_error_uses_special">Uses L, W or #, which Unix cron does not have.</string>
+    <string name="cron_error_not_unix">Can\'t be written for Unix cron.</string>
+    <!-- %1$s is a product, for example "Spring" -->
+    <string name="cron_error_day_rule">Sets both day and weekday; %1$s needs both to match, Unix cron either.</string>
+    <!-- %1$s is a piece of the expression, for example "1-30/5" -->
+    <string name="cron_error_uses_part">Uses %1$s, which this conversion does not handle.</string>
+    <!-- %1$s is a piece of the expression, for example "*/2" -->
+    <string name="cron_error_uses_weekday">Uses weekday %1$s, which this conversion does not handle.</string>
+
+    <!-- The schedule in words, put together from the parts below: time, day of the month, month, weekday, year. Example:
+         "every 15 minutes every hour between 9 and 17 every day between Monday and Friday". Each part starts in lower case.
+         The English is terse; write what reads naturally in your language. -->
+    <!-- Joins two parts; use a comma if that reads better -->
+    <string name="cron_desc_join">%1$s %2$s</string>
+    <!-- Joins the items of a list, but not the last one: "9, 12" -->
+    <string name="cron_desc_comma">%1$s, %2$s</string>
+    <!-- Joins the last item of a list: "9, 12 and 18". The items may also be whole parts. -->
+    <string name="cron_desc_and">%1$s and %2$s</string>
+    <!-- %1$s is a part such as "every day" or "every 5 minutes"; %2$s and %3$s are numbers, times, weekdays or months in their basic form.
+         If your language would have to inflect them, write the range another way, for example "%1$s (%2$s–%3$s)". Both ends are included. -->
+    <string name="cron_desc_between">%1$s between %2$s and %3$s</string>
+
+    <string name="cron_desc_every_second">every second</string>
+    <string name="cron_desc_every_minute">every minute</string>
+    <string name="cron_desc_every_hour">every hour</string>
+    <string name="cron_desc_every_day">every day</string>
+    <string name="cron_desc_every_month">every month</string>
+    <string name="cron_desc_every_year">every year</string>
+    <!-- %1$d is 2 or more -->
+    <plurals name="cron_desc_every_n_seconds">
+        <item quantity="one">every %1$d second</item>
+        <item quantity="other">every %1$d seconds</item>
+    </plurals>
+    <plurals name="cron_desc_every_n_minutes">
+        <item quantity="one">every %1$d minute</item>
+        <item quantity="other">every %1$d minutes</item>
+    </plurals>
+    <plurals name="cron_desc_every_n_hours">
+        <item quantity="one">every %1$d hour</item>
+        <item quantity="other">every %1$d hours</item>
+    </plurals>
+    <plurals name="cron_desc_every_n_days">
+        <item quantity="one">every %1$d day</item>
+        <item quantity="other">every %1$d days</item>
+    </plurals>
+    <plurals name="cron_desc_every_n_months">
+        <item quantity="one">every %1$d month</item>
+        <item quantity="other">every %1$d months</item>
+    </plurals>
+    <plurals name="cron_desc_every_n_years">
+        <item quantity="one">every %1$d year</item>
+        <item quantity="other">every %1$d years</item>
+    </plurals>
+
+    <!-- At one value. %1$s is the number of the second, minute, hour (0-23), day of the month or year: "at 9 hour" means during hour 9. -->
+    <string name="cron_desc_at_second">at %1$s second</string>
+    <string name="cron_desc_at_minute">at %1$s minute</string>
+    <string name="cron_desc_at_hour">at %1$s hour</string>
+    <string name="cron_desc_at_day">at %1$s day</string>
+    <!-- %1$s is the name of a month in its basic form: in January -->
+    <string name="cron_desc_at_month">at %1$s month</string>
+    <!-- %1$s is the name of a weekday in its basic form: on Monday -->
+    <string name="cron_desc_at_weekday">at %1$s day</string>
+    <string name="cron_desc_at_year">at %1$s year</string>
+
+    <!-- The same, followed by "and" and another part: "at minute 5 and every minute between 10 and 20" -->
+    <string name="cron_desc_at_second_first">at second %1$s</string>
+    <string name="cron_desc_at_minute_first">at minute %1$s</string>
+    <string name="cron_desc_at_hour_first">at hour %1$s</string>
+    <string name="cron_desc_at_day_first">at day %1$s</string>
+    <!-- %1$s is the name of a month in its basic form -->
+    <string name="cron_desc_at_month_first">at month %1$s</string>
+    <!-- %1$s is the name of a weekday in its basic form -->
+    <string name="cron_desc_at_weekday_first">at day %1$s</string>
+    <string name="cron_desc_at_year_first">at year %1$s</string>
+
+    <!-- At several values. %1$s is a list such as "9, 12 and 18". -->
+    <string name="cron_desc_at_seconds">at %1$s seconds</string>
+    <string name="cron_desc_at_minutes">at %1$s minutes</string>
+    <string name="cron_desc_at_hours">at %1$s hours</string>
+    <!-- Days of the month: "at 1 and 15 days" -->
+    <string name="cron_desc_at_days">at %1$s days</string>
+    <!-- Names of months in their basic form -->
+    <string name="cron_desc_at_months">at %1$s months</string>
+    <!-- Names of weekdays in their basic form: "at Monday, Wednesday and Friday days" -->
+    <string name="cron_desc_at_weekdays">at %1$s days</string>
+    <string name="cron_desc_at_years">at %1$s years</string>
+
+    <!-- %1$s is a time such as 09:30 or 09:30:05 -->
+    <string name="cron_desc_at_time">at %1$s</string>
+    <!-- %1$s is a time such as 09:30; every second of that minute -->
+    <string name="cron_desc_every_second_at_time">every second at %1$s</string>
+    <!-- %1$s is the number of a minute -->
+    <string name="cron_desc_every_second_at_minute">every second at minute %1$s of every hour</string>
+    <!-- %1$s is "every minute" -->
+    <string name="cron_desc_every_at_second">%1$s at second %2$s</string>
+    <!-- %1$s is "every hour" or, for example, "every 2 hours" -->
+    <string name="cron_desc_every_at_minute">%1$s at minute %2$s</string>
+    <!-- %1$s is "every hour" or, for example, "every 2 hours" -->
+    <string name="cron_desc_every_at_minute_second">%1$s at minute %2$s and second %3$s</string>
+
+    <!-- Special days. "weekday" in the next two texts means Monday to Friday; %1$s is a day of the month. -->
+    <string name="cron_desc_nearest_weekday">the nearest weekday to the %1$s of the month</string>
+    <string name="cron_desc_last_working_day">last weekday of month</string>
+    <string name="cron_desc_last_day">last day of month</string>
+    <string name="cron_desc_day_before_last_day">one day before the last day of the month</string>
+    <plurals name="cron_desc_days_before_last_day">
+        <item quantity="one">%1$d day before the last day of the month</item>
+        <item quantity="other">%1$d days before the last day of the month</item>
+    </plurals>
+    <!-- "Friday 3 of every month" is the third Friday. %1$s is the name of a weekday, %2$s a number from 1 to 5. -->
+    <string name="cron_desc_nth_weekday">%1$s %2$s of every month</string>
+    <!-- %1$s is the name of a weekday -->
+    <string name="cron_desc_last_weekday">last %1$s of every month</string>
+</resources>

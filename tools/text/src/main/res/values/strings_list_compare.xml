@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- List Comparer -->
+<resources>
+    <string name="list_compare_title">List Comparer</string>
+    <string name="list_compare_description">Find lines in both lists or only in one</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="list_compare_keywords">list, compare, set, intersection, union, difference, missing, lines</string>
+
+    <!-- Tabs, keep them short -->
+    <string name="list_compare_list_a">List A</string>
+    <string name="list_compare_list_b">List B</string>
+    <string name="list_compare_result">Result</string>
+    <string name="list_compare_list_a_header">List A, one item per line</string>
+    <string name="list_compare_list_b_header">List B, one item per line</string>
+
+    <!-- Switches, keep them short -->
+    <string name="list_compare_trim">Trim spaces</string>
+    <!-- Leaves out empty lines -->
+    <string name="list_compare_skip_empty">Skip empty</string>
+
+    <!-- Label of the menu that chooses which items to show -->
+    <string name="list_compare_show">Show</string>
+    <!-- Options of that menu: which items. A and B are the two lists. -->
+    <string name="list_compare_set_both">In both</string>
+    <string name="list_compare_set_only_a">Only in A</string>
+    <string name="list_compare_set_only_b">Only in B</string>
+    <string name="list_compare_set_union">In either (union)</string>
+    <string name="list_compare_set_either_not_both">In one, not both</string>
+    <!-- %1$s is one of the options above, %2$d the number of its items -->
+    <string name="list_compare_set_with_count">%1$s (%2$d)</string>
+    <plurals name="list_compare_items">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
+</resources>

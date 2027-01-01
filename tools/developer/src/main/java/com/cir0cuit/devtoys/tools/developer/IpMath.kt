@@ -1,5 +1,11 @@
 package com.cir0cuit.devtoys.tools.developer
 
+import androidx.annotation.StringRes
+import com.cir0cuit.devtoys.core.ui.Strings
+import com.cir0cuit.devtoys.core.ui.UiException
+import com.cir0cuit.devtoys.core.ui.requireUi
+import com.cir0cuit.devtoys.core.ui.uiPlural
+import com.cir0cuit.devtoys.core.ui.uiText
 import java.math.BigInteger
 
 /** An IPv4 (32-bit) or IPv6 (128-bit) address as an unsigned integer. */
@@ -51,15 +57,15 @@ internal fun expandIpv6(v: BigInteger): String = hextets(v).joinToString(":") { 
 /** Parses "a/len", "a/255.255.255.0", "a 255.255.255.0" or a bare address (a host route). */
 internal fun parseCidr(text: String): Cidr {
     val t = text.trim()
-    require(t.isNotEmpty()) { "Enter an address and prefix, like 192.168.1.0/24." }
+    requireUi(t.isNotEmpty()) { uiText(R.string.cidr_error_empty) }
     val parts = t.split(Regex("\\s*/\\s*|\\s+"))
-    val ip = parseIp(parts[0]) ?: throw IllegalArgumentException("\"${parts[0]}\" is not an IPv4 or IPv6 address. Use a form like 192.168.1.0/24 or 2001:db8::/32.")
+    val ip = parseIp(parts[0]) ?: throw UiException(R.string.cidr_error_address, parts[0])
     if (parts.size == 1) return Cidr(ip, ip.bits)
-    require(parts.size == 2) { "Enter one address and one prefix, like 192.168.1.0/24." }
+    requireUi(parts.size == 2) { uiText(R.string.cidr_error_parts) }
     val p = parts[1]
     val prefix = p.toIntOrNull() ?: (if (!ip.v6 && p.contains('.')) maskToPrefix(p) else null)
-        ?: throw IllegalArgumentException("\"$p\" is not a prefix length or a contiguous netmask like 255.255.255.0.")
-    require(prefix in 0..ip.bits) { "The prefix length must be from 0 to ${ip.bits}." }
+        ?: throw UiException(R.string.cidr_error_prefix, p)
+    requireUi(prefix in 0..ip.bits) { uiText(R.string.cidr_error_prefix_range, ip.bits) }
     return Cidr(ip, prefix)
 }
 
@@ -70,52 +76,53 @@ internal fun maskToPrefix(s: String): Int? {
     return prefix.takeIf { prefixMask(32, it).toLong() == m }
 }
 
-internal fun ipv4Class(v: Long): String = when ((v shr 24).toInt()) {
+internal fun ipv4Class(v: Long, strings: Strings): String = when ((v shr 24).toInt()) {
     in 0..127 -> "A"
     in 128..191 -> "B"
     in 192..223 -> "C"
-    in 224..239 -> "D (multicast)"
-    else -> "E (reserved)"
+    in 224..239 -> strings.get(R.string.ip_class_d)
+    else -> strings.get(R.string.ip_class_e)
 }
 
-private val SPECIAL_RANGES: List<Pair<Cidr, String>> by lazy {
+private val SPECIAL_RANGES: List<Pair<Cidr, Int>> by lazy {
     listOf(
-        "0.0.0.0/8" to "\"This\" network",
-        "10.0.0.0/8" to "Private (RFC 1918)",
-        "100.64.0.0/10" to "Shared address space, CGNAT (RFC 6598)",
-        "127.0.0.0/8" to "Loopback",
-        "169.254.0.0/16" to "Link-local",
-        "172.16.0.0/12" to "Private (RFC 1918)",
-        "192.0.0.0/24" to "IETF protocol assignments",
-        "192.0.2.0/24" to "Documentation (TEST-NET-1)",
-        "192.88.99.0/24" to "6to4 relay anycast, deprecated (RFC 7526)",
-        "192.168.0.0/16" to "Private (RFC 1918)",
-        "198.18.0.0/15" to "Benchmarking (RFC 2544)",
-        "198.51.100.0/24" to "Documentation (TEST-NET-2)",
-        "203.0.113.0/24" to "Documentation (TEST-NET-3)",
-        "224.0.0.0/4" to "Multicast",
-        "255.255.255.255/32" to "Limited broadcast",
-        "240.0.0.0/4" to "Reserved",
-        "::/128" to "Unspecified",
-        "::1/128" to "Loopback",
-        "::ffff:0:0/96" to "IPv4-mapped",
-        "64:ff9b::/96" to "NAT64 (RFC 6052)",
-        "64:ff9b:1::/48" to "Local-use NAT64 (RFC 8215)",
-        "100::/64" to "Discard-only (RFC 6666)",
-        "2001::/32" to "Teredo",
-        "2001:db8::/32" to "Documentation",
-        "3fff::/20" to "Documentation",
-        "2002::/16" to "6to4",
-        "fc00::/7" to "Unique local (ULA)",
-        "fe80::/10" to "Link-local",
-        "ff00::/8" to "Multicast",
-        "2000::/3" to "Global unicast",
+        "0.0.0.0/8" to R.string.ip_type_this_network,
+        "10.0.0.0/8" to R.string.ip_type_private,
+        "100.64.0.0/10" to R.string.ip_type_cgnat,
+        "127.0.0.0/8" to R.string.ip_type_loopback,
+        "169.254.0.0/16" to R.string.ip_type_link_local,
+        "172.16.0.0/12" to R.string.ip_type_private,
+        "192.0.0.0/24" to R.string.ip_type_ietf,
+        "192.0.2.0/24" to R.string.ip_type_test_net_1,
+        "192.88.99.0/24" to R.string.ip_type_6to4_relay,
+        "192.168.0.0/16" to R.string.ip_type_private,
+        "198.18.0.0/15" to R.string.ip_type_benchmarking,
+        "198.51.100.0/24" to R.string.ip_type_test_net_2,
+        "203.0.113.0/24" to R.string.ip_type_test_net_3,
+        "224.0.0.0/4" to R.string.ip_type_multicast,
+        "255.255.255.255/32" to R.string.ip_type_limited_broadcast,
+        "240.0.0.0/4" to R.string.ip_type_reserved,
+        "::/128" to R.string.ip_type_unspecified,
+        "::1/128" to R.string.ip_type_loopback,
+        "::ffff:0:0/96" to R.string.ip_type_ipv4_mapped,
+        "64:ff9b::/96" to R.string.ip_type_nat64,
+        "64:ff9b:1::/48" to R.string.ip_type_nat64_local,
+        "100::/64" to R.string.ip_type_discard,
+        "2001::/32" to R.string.ip_type_teredo,
+        "2001:db8::/32" to R.string.ip_type_documentation,
+        "3fff::/20" to R.string.ip_type_documentation,
+        "2002::/16" to R.string.ip_type_6to4,
+        "fc00::/7" to R.string.ip_type_ula,
+        "fe80::/10" to R.string.ip_type_link_local,
+        "ff00::/8" to R.string.ip_type_multicast,
+        "2000::/3" to R.string.ip_type_global_unicast,
     ).map { (c, label) -> parseCidr(c) to label }
 }
 
-/** Special-purpose block an address belongs to (RFC 6890 and friends), or "Public" / "Reserved". */
-internal fun classifyIp(a: IpAddr): String =
-    SPECIAL_RANGES.firstOrNull { a in it.first }?.second ?: if (a.v6) "Reserved" else "Public"
+/** Name of the special-purpose block an address belongs to (RFC 6890 and friends), or "Public" / "Reserved". */
+@StringRes
+internal fun classifyIp(a: IpAddr): Int =
+    SPECIAL_RANGES.firstOrNull { a in it.first }?.second ?: if (a.v6) R.string.ip_type_reserved else R.string.ip_type_public
 
 /** PTR name of one address. */
 internal fun ptrName(a: IpAddr): String =
@@ -131,8 +138,8 @@ internal fun reverseZone(c: Cidr): String {
 
 /** Smallest list of CIDR blocks that exactly covers [start]..[end]. */
 internal fun rangeToCidrs(start: IpAddr, end: IpAddr): List<Cidr> {
-    require(start.v6 == end.v6) { "Start and end must both be IPv4 or both IPv6." }
-    require(start.value <= end.value) { "The start address is after the end address. Swap them." }
+    requireUi(start.v6 == end.v6) { uiText(R.string.cidr_error_mixed_range) }
+    requireUi(start.value <= end.value) { uiText(R.string.cidr_error_reversed_range) }
     val out = mutableListOf<Cidr>()
     var cur = start.value
     while (cur <= end.value) {
@@ -166,22 +173,22 @@ internal fun parseCidrList(text: String): List<Cidr> =
         line.substringBefore('#').split(',').map { it.trim() }.filter { it.isNotEmpty() }.map { entry ->
             try {
                 parseCidr(entry)
-            } catch (e: IllegalArgumentException) {
-                throw IllegalArgumentException("Line ${i + 1}: ${e.message}")
+            } catch (e: UiException) {
+                throw UiException(R.string.cidr_error_line, i + 1, e.text)
             }
         }
     }
 
 /** One line per tested address: which block it falls in, if any. */
-internal fun membership(addresses: String, blocks: List<Cidr>): String {
+internal fun membership(addresses: String, blocks: List<Cidr>, strings: Strings): String {
     // One lookup per prefix length instead of a scan of all blocks, so two long lists stay fast.
     val index = HashMap<Cidr, Int>()
     blocks.forEachIndexed { i, b -> index.putIfAbsent(Cidr(b.first, b.prefix), i) }
     val prefixes = blocks.map { it.prefix }.distinct()
     return addresses.lines().map { it.trim() }.filter { it.isNotEmpty() }.joinToString("\n") { s ->
-        val a = parseIp(s) ?: return@joinToString "$s: not an IP address"
+        val a = parseIp(s) ?: return@joinToString strings.get(R.string.cidr_member_invalid, s)
         val hit = prefixes.filter { it <= a.bits }.mapNotNull { index[Cidr(Cidr(a, it).first, it)] }.minOrNull()
-        if (hit != null) "$s: in ${blocks[hit]}" else "$s: not in any range"
+        if (hit != null) strings.get(R.string.cidr_member_in, s, blocks[hit].toString()) else strings.get(R.string.cidr_member_none, s)
     }
 }
 
@@ -198,7 +205,7 @@ internal data class Subnet(val cidr: Cidr, val needed: Int? = null)
 
 /** Splits [c] into /[newPrefix] blocks. Returns at most [limit] of them and the total count. */
 internal fun splitByPrefix(c: Cidr, newPrefix: Int, limit: Int): Pair<List<Subnet>, BigInteger> {
-    require(newPrefix in c.prefix..c.ip.bits) { "The new prefix must be from ${c.prefix} to ${c.ip.bits}." }
+    requireUi(newPrefix in c.prefix..c.ip.bits) { uiText(R.string.cidr_error_new_prefix_range, c.prefix, c.ip.bits) }
     val total = BigInteger.ONE.shiftLeft(newPrefix - c.prefix)
     val step = BigInteger.ONE.shiftLeft(c.ip.bits - newPrefix)
     val n = total.min(BigInteger.valueOf(limit.toLong())).toInt()
@@ -208,15 +215,15 @@ internal fun splitByPrefix(c: Cidr, newPrefix: Int, limit: Int): Pair<List<Subne
 
 /** VLSM: allocates the largest host count first, each block as small as possible. */
 internal fun splitByHosts(c: Cidr, needs: List<Int>): List<Subnet> {
-    require(needs.isNotEmpty()) { "Enter host counts separated by commas, like 50, 20, 10." }
+    requireUi(needs.isNotEmpty()) { uiText(R.string.cidr_error_no_counts) }
     var cursor = c.first.value
     return needs.sortedDescending().map { need ->
         val overhead = if (c.ip.v6) 0 else 2
         var hostBits = 0
         while (BigInteger.ONE.shiftLeft(hostBits) < BigInteger.valueOf(need.toLong() + overhead)) hostBits++
-        require(hostBits <= c.ip.bits - c.prefix) { "$need hosts do not fit in a /${c.prefix}. Use a shorter prefix." }
+        requireUi(hostBits <= c.ip.bits - c.prefix) { uiPlural(R.plurals.cidr_error_hosts_do_not_fit, need, need, c.prefix.toString()) }
         val block = Cidr(IpAddr(cursor, c.ip.v6), c.ip.bits - hostBits)
-        require(block.last.value <= c.last.value) { "Not enough room: $need hosts do not fit in what is left of $c." }
+        requireUi(block.last.value <= c.last.value) { uiPlural(R.plurals.cidr_error_no_room, need, need, c.toString()) }
         cursor = block.last.value.add(BigInteger.ONE)
         Subnet(block, need)
     }

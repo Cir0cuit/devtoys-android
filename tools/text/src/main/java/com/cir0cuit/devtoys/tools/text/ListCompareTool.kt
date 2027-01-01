@@ -1,5 +1,6 @@
 package com.cir0cuit.devtoys.tools.text
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -18,6 +19,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.ui.FitText
 import com.cir0cuit.devtoys.core.ui.NumberedTextField
@@ -32,21 +35,21 @@ internal data class ListComparison(val both: List<String>, val onlyA: List<Strin
     val eitherNotBoth get() = onlyA + onlyB
 }
 
-private enum class ListSet(val label: String, val pick: (ListComparison) -> List<String>) {
-    BOTH("In both", { it.both }),
-    ONLY_A("Only in A", { it.onlyA }),
-    ONLY_B("Only in B", { it.onlyB }),
-    UNION("In either (union)", { it.union }),
-    EITHER_NOT_BOTH("In one, not both", { it.eitherNotBoth })
+private enum class ListSet(@StringRes val label: Int, val pick: (ListComparison) -> List<String>) {
+    BOTH(R.string.list_compare_set_both, { it.both }),
+    ONLY_A(R.string.list_compare_set_only_a, { it.onlyA }),
+    ONLY_B(R.string.list_compare_set_only_b, { it.onlyB }),
+    UNION(R.string.list_compare_set_union, { it.union }),
+    EITHER_NOT_BOTH(R.string.list_compare_set_either_not_both, { it.eitherNotBoth })
 }
 
 private val EMPTY_COMPARISON = ListComparison(emptyList(), emptyList(), emptyList(), emptyList())
 
 class ListCompareTool : Tool {
     override val descriptor = ToolDescriptor(
-        "list-compare", "List Comparer", "Find lines in both lists or only in one",
+        "list-compare", R.string.list_compare_title, R.string.list_compare_description,
         Icons.Default.JoinInner, ToolCategory.TEXT,
-        listOf("list", "compare", "set", "intersection", "union", "difference", "missing", "lines")
+        R.string.list_compare_keywords
     )
 
     @OptIn(ExperimentalLayoutApi::class)
@@ -64,36 +67,36 @@ class ListCompareTool : Tool {
             compareLists(listA, listB, ignoreCase, trim, skipEmpty)
         }
 
-        ToolScaffold(descriptor.title, modifier = modifier, scrollable = false) {
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier, scrollable = false) {
             TabRow(selectedTabIndex = tab) {
-                listOf("List A", "List B", "Result").forEachIndexed { i, label ->
-                    Tab(selected = tab == i, onClick = { tab = i }, text = { FitText(label) })
+                listOf(R.string.list_compare_list_a, R.string.list_compare_list_b, R.string.list_compare_result).forEachIndexed { i, label ->
+                    Tab(selected = tab == i, onClick = { tab = i }, text = { FitText(stringResource(label)) })
                 }
             }
             Spacer(Modifier.height(8.dp))
             val paneModifier = Modifier.weight(1f).fillMaxWidth()
             when (tab) {
                 0 -> {
-                    PaneHeader("List A, one item per line", onPaste = { listA = it }, onClear = { listA = "" }.takeIf { listA.isNotEmpty() })
-                    NumberedTextField(listA, { listA = it }, modifier = paneModifier, label = "List A")
+                    PaneHeader(stringResource(R.string.list_compare_list_a_header), onPaste = { listA = it }, onClear = { listA = "" }.takeIf { listA.isNotEmpty() })
+                    NumberedTextField(listA, { listA = it }, modifier = paneModifier, label = stringResource(R.string.list_compare_list_a))
                 }
                 1 -> {
-                    PaneHeader("List B, one item per line", onPaste = { listB = it }, onClear = { listB = "" }.takeIf { listB.isNotEmpty() })
-                    NumberedTextField(listB, { listB = it }, modifier = paneModifier, label = "List B")
+                    PaneHeader(stringResource(R.string.list_compare_list_b_header), onPaste = { listB = it }, onClear = { listB = "" }.takeIf { listB.isNotEmpty() })
+                    NumberedTextField(listB, { listB = it }, modifier = paneModifier, label = stringResource(R.string.list_compare_list_b))
                 }
                 else -> {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        FilterChip(selected = ignoreCase, onClick = { ignoreCase = !ignoreCase }, label = { Text("Ignore case", maxLines = 1) })
-                        FilterChip(selected = trim, onClick = { trim = !trim }, label = { Text("Trim spaces", maxLines = 1) })
-                        FilterChip(selected = skipEmpty, onClick = { skipEmpty = !skipEmpty }, label = { Text("Skip empty", maxLines = 1) })
+                        FilterChip(selected = ignoreCase, onClick = { ignoreCase = !ignoreCase }, label = { Text(stringResource(R.string.text_shared_ignore_case), maxLines = 1) })
+                        FilterChip(selected = trim, onClick = { trim = !trim }, label = { Text(stringResource(R.string.list_compare_trim), maxLines = 1) })
+                        FilterChip(selected = skipEmpty, onClick = { skipEmpty = !skipEmpty }, label = { Text(stringResource(R.string.list_compare_skip_empty), maxLines = 1) })
                     }
-                    SelectField("Show", set, ListSet.entries, { setName = it.name }, Modifier.fillMaxWidth()) {
-                        "${it.label} (${it.pick(comparison).size})"
+                    SelectField(stringResource(R.string.list_compare_show), set, ListSet.entries, { setName = it.name }, Modifier.fillMaxWidth()) {
+                        stringResource(R.string.list_compare_set_with_count, stringResource(it.label), it.pick(comparison).size)
                     }
                     val result = set.pick(comparison)
                     val text = result.joinToString("\n")
-                    PaneHeader(if (result.size == 1) "1 item" else "${result.size} items", copyText = text)
-                    NumberedTextField(text, {}, modifier = paneModifier, readOnly = true, label = "Result")
+                    PaneHeader(pluralStringResource(R.plurals.list_compare_items, result.size, result.size), copyText = text)
+                    NumberedTextField(text, {}, modifier = paneModifier, readOnly = true, label = stringResource(R.string.list_compare_result))
                 }
             }
         }

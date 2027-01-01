@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Texts the CIDR calculator and the IP address converter share. -->
+    <!-- Label of the IPv4 address class (A to E) -->
+    <string name="ip_label_class">Class</string>
+    <!-- Label; the value is one of the address types below -->
+    <string name="ip_label_type">Address type</string>
+
+    <!-- Address classes; the letters stay -->
+    <string name="ip_class_d">D (multicast)</string>
+    <string name="ip_class_e">E (reserved)</string>
+
+    <!-- Address types: the special-purpose block an address belongs to -->
+    <!-- The block 0.0.0.0/8, which means the network the device itself is in -->
+    <string name="ip_type_this_network">\"This\" network</string>
+    <string name="ip_type_private">Private (RFC 1918)</string>
+    <string name="ip_type_cgnat">Shared address space, CGNAT (RFC 6598)</string>
+    <string name="ip_type_loopback">Loopback</string>
+    <string name="ip_type_link_local">Link-local</string>
+    <string name="ip_type_ietf">IETF protocol assignments</string>
+    <!-- Addresses reserved for examples in documentation -->
+    <string name="ip_type_documentation">Documentation</string>
+    <string name="ip_type_test_net_1">Documentation (TEST-NET-1)</string>
+    <string name="ip_type_test_net_2">Documentation (TEST-NET-2)</string>
+    <string name="ip_type_test_net_3">Documentation (TEST-NET-3)</string>
+    <string name="ip_type_6to4_relay">6to4 relay anycast, deprecated (RFC 7526)</string>
+    <!-- Addresses reserved for performance tests of network devices -->
+    <string name="ip_type_benchmarking">Benchmarking (RFC 2544)</string>
+    <string name="ip_type_multicast">Multicast</string>
+    <string name="ip_type_limited_broadcast">Limited broadcast</string>
+    <string name="ip_type_reserved">Reserved</string>
+    <!-- The address :: that stands for no address -->
+    <string name="ip_type_unspecified">Unspecified</string>
+    <string name="ip_type_ipv4_mapped">IPv4-mapped</string>
+    <string name="ip_type_nat64_local">Local-use NAT64 (RFC 8215)</string>
+    <!-- Traffic to these addresses is dropped -->
+    <string name="ip_type_discard">Discard-only (RFC 6666)</string>
+    <string name="ip_type_ula">Unique local (ULA)</string>
+    <string name="ip_type_global_unicast">Global unicast</string>
+    <!-- An ordinary address on the internet -->
+    <string name="ip_type_public">Public</string>
+    <string name="ip_type_nat64" translatable="false">NAT64 (RFC 6052)</string>
+    <string name="ip_type_teredo" translatable="false">Teredo</string>
+    <string name="ip_type_6to4" translatable="false">6to4</string>
+</resources>

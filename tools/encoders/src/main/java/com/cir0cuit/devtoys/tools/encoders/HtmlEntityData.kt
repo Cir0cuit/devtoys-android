@@ -13,8 +13,9 @@ package com.cir0cuit.devtoys.tools.encoders
  * Full licence texts: config/licenses/WHATWG-BSD-3-Clause.json and config/licenses/Unicode-3.0.json.
  */
 object HtmlEntityData {
+    /** The keys are ids: the first letter of the HTML names, or the group in emoji-test.txt. [emojiGroupLabels] has the texts for the groups. */
     val categoriesMap = mapOf(
-        "HTML Entities: A" to listOf(
+        "A" to listOf(
             "Æ" to "&AElig;",
             "&" to "&AMP;",
             "Á" to "&Aacute;",
@@ -95,7 +96,7 @@ object HtmlEntityData {
             "∳" to "&awconint;",
             "⨑" to "&awint;"
         ),
-        "HTML Entities: B" to listOf(
+        "B" to listOf(
             "∖" to "&Backslash;",
             "⫧" to "&Barv;",
             "⌆" to "&Barwed;",
@@ -224,7 +225,7 @@ object HtmlEntityData {
             "≏" to "&bumpe;",
             "≏" to "&bumpeq;"
         ),
-        "HTML Entities: C" to listOf(
+        "C" to listOf(
             "Ч" to "&CHcy;",
             "©" to "&COPY;",
             "Ć" to "&Cacute;",
@@ -354,7 +355,7 @@ object HtmlEntityData {
             "∱" to "&cwint;",
             "⌭" to "&cylcty;"
         ),
-        "HTML Entities: D" to listOf(
+        "D" to listOf(
             "ⅅ" to "&DD;",
             "⤑" to "&DDotrahd;",
             "Ђ" to "&DJcy;",
@@ -474,7 +475,7 @@ object HtmlEntityData {
             "џ" to "&dzcy;",
             "⟿" to "&dzigrarr;"
         ),
-        "HTML Entities: E" to listOf(
+        "E" to listOf(
             "Ŋ" to "&ENG;",
             "Ð" to "&ETH;",
             "É" to "&Eacute;",
@@ -563,7 +564,7 @@ object HtmlEntityData {
             "ℰ" to "&expectation;",
             "ⅇ" to "&exponentiale;"
         ),
-        "HTML Entities: F" to listOf(
+        "F" to listOf(
             "Ф" to "&Fcy;",
             "𝔉" to "&Ffr;",
             "◼" to "&FilledSmallSquare;",
@@ -609,7 +610,7 @@ object HtmlEntityData {
             "⌢" to "&frown;",
             "𝒻" to "&fscr;"
         ),
-        "HTML Entities: G" to listOf(
+        "G" to listOf(
             "Ѓ" to "&GJcy;",
             ">" to "&GT;",
             "Γ" to "&Gamma;",
@@ -691,7 +692,7 @@ object HtmlEntityData {
             "≩︀" to "&gvertneqq;",
             "≩︀" to "&gvnE;"
         ),
-        "HTML Entities: H" to listOf(
+        "H" to listOf(
             "Ъ" to "&HARDcy;",
             "ˇ" to "&Hacek;",
             "^" to "&Hat;",
@@ -733,7 +734,7 @@ object HtmlEntityData {
             "⁃" to "&hybull;",
             "‐" to "&hyphen;"
         ),
-        "HTML Entities: I" to listOf(
+        "I" to listOf(
             "Е" to "&IEcy;",
             "Ĳ" to "&IJlig;",
             "Ё" to "&IOcy;",
@@ -810,7 +811,7 @@ object HtmlEntityData {
             "і" to "&iukcy;",
             "ï" to "&iuml;"
         ),
-        "HTML Entities: J" to listOf(
+        "J" to listOf(
             "Ĵ" to "&Jcirc;",
             "Й" to "&Jcy;",
             "𝔍" to "&Jfr;",
@@ -827,7 +828,7 @@ object HtmlEntityData {
             "ј" to "&jsercy;",
             "є" to "&jukcy;"
         ),
-        "HTML Entities: K" to listOf(
+        "K" to listOf(
             "Х" to "&KHcy;",
             "Ќ" to "&KJcy;",
             "Κ" to "&Kappa;",
@@ -847,7 +848,7 @@ object HtmlEntityData {
             "𝕜" to "&kopf;",
             "𝓀" to "&kscr;"
         ),
-        "HTML Entities: L" to listOf(
+        "L" to listOf(
             "Љ" to "&LJcy;",
             "<" to "&LT;",
             "Ĺ" to "&Lacute;",
@@ -1060,7 +1061,7 @@ object HtmlEntityData {
             "≨︀" to "&lvertneqq;",
             "≨︀" to "&lvnE;"
         ),
-        "HTML Entities: M" to listOf(
+        "M" to listOf(
             "⤅" to "&Map;",
             "М" to "&Mcy;",
             " " to "&MediumSpace;",
@@ -1108,7 +1109,7 @@ object HtmlEntityData {
             "⊸" to "&multimap;",
             "⊸" to "&mumap;"
         ),
-        "HTML Entities: N" to listOf(
+        "N" to listOf(
             "Њ" to "&NJcy;",
             "Ń" to "&Nacute;",
             "Ň" to "&Ncaron;",
@@ -1346,7 +1347,7 @@ object HtmlEntityData {
             "↖" to "&nwarrow;",
             "⤧" to "&nwnear;"
         ),
-        "HTML Entities: O" to listOf(
+        "O" to listOf(
             "Œ" to "&OElig;",
             "Ó" to "&Oacute;",
             "Ô" to "&Ocirc;",
@@ -1424,7 +1425,7 @@ object HtmlEntityData {
             "ö" to "&ouml;",
             "⌽" to "&ovbar;"
         ),
-        "HTML Entities: P" to listOf(
+        "P" to listOf(
             "∂" to "&PartialD;",
             "П" to "&Pcy;",
             "𝔓" to "&Pfr;",
@@ -1511,7 +1512,7 @@ object HtmlEntityData {
             "ψ" to "&psi;",
             " " to "&puncsp;"
         ),
-        "HTML Entities: Q" to listOf(
+        "Q" to listOf(
             "\"" to "&QUOT;",
             "𝔔" to "&Qfr;",
             "ℚ" to "&Qopf;",
@@ -1527,7 +1528,7 @@ object HtmlEntityData {
             "≟" to "&questeq;",
             "\"" to "&quot;"
         ),
-        "HTML Entities: R" to listOf(
+        "R" to listOf(
             "⤐" to "&RBarr;",
             "®" to "&REG;",
             "Ŕ" to "&Racute;",
@@ -1675,7 +1676,7 @@ object HtmlEntityData {
             "⥨" to "&ruluhar;",
             "℞" to "&rx;"
         ),
-        "HTML Entities: S" to listOf(
+        "S" to listOf(
             "Щ" to "&SHCHcy;",
             "Ш" to "&SHcy;",
             "Ь" to "&SOFTcy;",
@@ -1869,7 +1870,7 @@ object HtmlEntityData {
             "⤪" to "&swnwar;",
             "ß" to "&szlig;"
         ),
-        "HTML Entities: T" to listOf(
+        "T" to listOf(
             "Þ" to "&THORN;",
             "™" to "&TRADE;",
             "Ћ" to "&TSHcy;",
@@ -1949,7 +1950,7 @@ object HtmlEntityData {
             "↞" to "&twoheadleftarrow;",
             "↠" to "&twoheadrightarrow;"
         ),
-        "HTML Entities: U" to listOf(
+        "U" to listOf(
             "Ú" to "&Uacute;",
             "↟" to "&Uarr;",
             "⥉" to "&Uarrocir;",
@@ -2034,7 +2035,7 @@ object HtmlEntityData {
             "ü" to "&uuml;",
             "⦧" to "&uwangle;"
         ),
-        "HTML Entities: V" to listOf(
+        "V" to listOf(
             "⊫" to "&VDash;",
             "⫫" to "&Vbar;",
             "В" to "&Vcy;",
@@ -2095,7 +2096,7 @@ object HtmlEntityData {
             "⊋︀" to "&vsupne;",
             "⦚" to "&vzigzag;"
         ),
-        "HTML Entities: W" to listOf(
+        "W" to listOf(
             "Ŵ" to "&Wcirc;",
             "⋀" to "&Wedge;",
             "𝔚" to "&Wfr;",
@@ -2113,7 +2114,7 @@ object HtmlEntityData {
             "≀" to "&wreath;",
             "𝓌" to "&wscr;"
         ),
-        "HTML Entities: X" to listOf(
+        "X" to listOf(
             "𝔛" to "&Xfr;",
             "Ξ" to "&Xi;",
             "𝕏" to "&Xopf;",
@@ -2143,7 +2144,7 @@ object HtmlEntityData {
             "⋁" to "&xvee;",
             "⋀" to "&xwedge;"
         ),
-        "HTML Entities: Y" to listOf(
+        "Y" to listOf(
             "Я" to "&YAcy;",
             "Ї" to "&YIcy;",
             "Ю" to "&YUcy;",
@@ -2166,7 +2167,7 @@ object HtmlEntityData {
             "ю" to "&yucy;",
             "ÿ" to "&yuml;"
         ),
-        "HTML Entities: Z" to listOf(
+        "Z" to listOf(
             "Ж" to "&ZHcy;",
             "Ź" to "&Zacute;",
             "Ž" to "&Zcaron;",
@@ -2191,7 +2192,7 @@ object HtmlEntityData {
             "‍" to "&zwj;",
             "‌" to "&zwnj;"
         ),
-        "Emoji: Smileys & Emotion" to listOf(
+        "Smileys & Emotion" to listOf(
             "😀" to "&#128512;",
             "😃" to "&#128515;",
             "😄" to "&#128516;",
@@ -2359,7 +2360,7 @@ object HtmlEntityData {
             "💭" to "&#128173;",
             "💤" to "&#128164;"
         ),
-        "Emoji: People & Body" to listOf(
+        "People & Body" to listOf(
             "👋" to "&#128075;",
             "🤚" to "&#129306;",
             "🖐️" to "&#128400;&#65039;",
@@ -2724,7 +2725,7 @@ object HtmlEntityData {
             "🫂" to "&#129730;",
             "👣" to "&#128099;"
         ),
-        "Emoji: Animals & Nature" to listOf(
+        "Animals & Nature" to listOf(
             "🐵" to "&#128053;",
             "🐒" to "&#128018;",
             "🦍" to "&#129421;",
@@ -2878,7 +2879,7 @@ object HtmlEntityData {
             "🪺" to "&#129722;",
             "🍄" to "&#127812;"
         ),
-        "Emoji: Food & Drink" to listOf(
+        "Food & Drink" to listOf(
             "🍇" to "&#127815;",
             "🍈" to "&#127816;",
             "🍉" to "&#127817;",
@@ -3013,7 +3014,7 @@ object HtmlEntityData {
             "🫙" to "&#129753;",
             "🏺" to "&#127994;"
         ),
-        "Emoji: Travel & Places" to listOf(
+        "Travel & Places" to listOf(
             "🌍" to "&#127757;",
             "🌎" to "&#127758;",
             "🌏" to "&#127759;",
@@ -3233,7 +3234,7 @@ object HtmlEntityData {
             "💧" to "&#128167;",
             "🌊" to "&#127754;"
         ),
-        "Emoji: Activities" to listOf(
+        "Activities" to listOf(
             "🎃" to "&#127875;",
             "🎄" to "&#127876;",
             "🎆" to "&#127878;",
@@ -3320,7 +3321,7 @@ object HtmlEntityData {
             "🧶" to "&#129526;",
             "🪢" to "&#129698;"
         ),
-        "Emoji: Objects" to listOf(
+        "Objects" to listOf(
             "👓" to "&#128083;",
             "🕶️" to "&#128374;&#65039;",
             "🥽" to "&#129405;",
@@ -3583,7 +3584,7 @@ object HtmlEntityData {
             "🪧" to "&#129703;",
             "🪪" to "&#129706;"
         ),
-        "Emoji: Symbols" to listOf(
+        "Symbols" to listOf(
             "🏧" to "&#127975;",
             "🚮" to "&#128686;",
             "🚰" to "&#128688;",
@@ -3808,7 +3809,7 @@ object HtmlEntityData {
             "🔳" to "&#128307;",
             "🔲" to "&#128306;"
         ),
-        "Emoji: Flags" to listOf(
+        "Flags" to listOf(
             "🏁" to "&#127937;",
             "🚩" to "&#128681;",
             "🎌" to "&#127884;",
@@ -4079,5 +4080,17 @@ object HtmlEntityData {
             "🏴󠁧󠁢󠁳󠁣󠁴󠁿" to "&#127988;&#917607;&#917602;&#917619;&#917603;&#917620;&#917631;",
             "🏴󠁧󠁢󠁷󠁬󠁳󠁿" to "&#127988;&#917607;&#917602;&#917623;&#917612;&#917619;&#917631;"
         )
+    )
+
+    val emojiGroupLabels = mapOf(
+        "Smileys & Emotion" to R.string.html_entity_emoji_smileys,
+        "People & Body" to R.string.html_entity_emoji_people,
+        "Animals & Nature" to R.string.html_entity_emoji_animals,
+        "Food & Drink" to R.string.html_entity_emoji_food,
+        "Travel & Places" to R.string.html_entity_emoji_travel,
+        "Activities" to R.string.html_entity_emoji_activities,
+        "Objects" to R.string.html_entity_emoji_objects,
+        "Symbols" to R.string.html_entity_emoji_symbols,
+        "Flags" to R.string.html_entity_emoji_flags
     )
 }

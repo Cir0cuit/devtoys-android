@@ -1,5 +1,11 @@
 package com.cir0cuit.devtoys.tools.developer
 
+import androidx.annotation.StringRes
+import com.cir0cuit.devtoys.core.ui.UiException
+import com.cir0cuit.devtoys.core.ui.UiText
+import com.cir0cuit.devtoys.core.ui.requireUi
+import com.cir0cuit.devtoys.core.ui.uiPlural
+import com.cir0cuit.devtoys.core.ui.uiText
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
@@ -28,11 +34,14 @@ private const val MAX_MERGED_ELEMENTS = 500
 /** A JSON object with its keys in the order of the text; JSONObject scrambles them. */
 internal class JsonMap : LinkedHashMap<String, Any>()
 
+/** A [problem] this app found itself; [message] only carries its position. */
+private class JsonProblem(val problem: UiText, message: String) : JSONException(message)
+
 /** Reads objects as [JsonMap], also inside arrays, which call back into [nextValue]. */
 internal class OrderedTokener(json: String) : JSONTokener(json) {
     override fun nextValue(): Any {
         val first = nextClean()
-        if (first == END) throw syntaxError("Unexpected end of the JSON")
+        if (first == END) throw problem(R.string.json_types_problem_end)
         if (first != '{') { back(); return super.nextValue() }
         val map = JsonMap()
         while (true) {
@@ -40,16 +49,19 @@ internal class OrderedTokener(json: String) : JSONTokener(json) {
             val next = nextClean()
             if (next == '}') return map
             if (next != END) back() // at the end there is nothing to step back over
-            val key = nextValue() as? String ?: throw syntaxError("A key must be a string")
-            if (nextClean() != ':') throw syntaxError("Expected ':' after a key")
+            val key = nextValue() as? String ?: throw problem(R.string.json_types_problem_key)
+            if (nextClean() != ':') throw problem(R.string.json_types_problem_colon)
             map[key] = nextValue()
             when (nextClean()) {
                 ',' -> {}
                 '}' -> return map
-                else -> throw syntaxError("Expected ',' or '}'")
+                else -> throw problem(R.string.json_types_problem_comma)
             }
         }
     }
+
+    /** Like [syntaxError], with a text for the user. */
+    fun problem(@StringRes text: Int): JSONException = JsonProblem(uiText(text), syntaxError("").message.orEmpty())
 
     /** True when only whitespace is left. */
     fun atEnd() = nextClean() == END
@@ -195,8 +207,13 @@ internal enum class TypeLang(val label: String) {
     PYTHON("Python"), CSHARP("C#"), DART("Dart"), RUST("Rust")
 }
 
-internal enum class KotlinLib(val label: String) { KOTLINX("kotlinx"), MOSHI("Moshi"), GSON("Gson"), NONE("None") }
-internal enum class JavaLib(val label: String) { JACKSON("Jackson"), GSON("Gson"), NONE("None") }
+internal enum class KotlinLib(val label: UiText) {
+    KOTLINX(UiText.Plain("kotlinx")), MOSHI(UiText.Plain("Moshi")), GSON(UiText.Plain("Gson")), NONE(uiText(R.string.json_types_library_none))
+}
+
+internal enum class JavaLib(val label: UiText) {
+    JACKSON(UiText.Plain("Jackson")), GSON(UiText.Plain("Gson")), NONE(uiText(R.string.json_types_library_none))
+}
 
 internal data class TypeOptions(
     val kotlinLib: KotlinLib = KotlinLib.KOTLINX,
@@ -334,16 +351,16 @@ private fun props(obj: TObj, lang: TypeLang, syntax: TypeSyntax, model: TypeMode
 private const val MAX_DEPTH = 512
 
 /** Generated [code], or an [error] saying what is wrong with the JSON. */
-internal data class TypesResult(val code: String = "", val error: String? = null)
+internal data class TypesResult(val code: String = "", val error: UiText? = null)
 
 internal fun convertJsonToTypes(input: String, lang: TypeLang, opts: TypeOptions): TypesResult =
     if (input.isBlank()) TypesResult() else try {
-        if (maxDepth(input) > MAX_DEPTH) TypesResult(error = "JSON is nested too deeply. Keep it under $MAX_DEPTH levels.")
+        if (maxDepth(input) > MAX_DEPTH) TypesResult(error = uiPlural(R.plurals.json_types_error_depth, MAX_DEPTH))
         else TypesResult(generateTypes(input, lang, opts))
     } catch (e: StackOverflowError) {
-        TypesResult(error = "JSON is nested too deeply to convert.")
+        TypesResult(error = uiText(R.string.json_types_error_stack))
     } catch (e: Exception) {
-        TypesResult(error = "Not valid JSON: ${e.message ?: "check brackets, quotes and commas"}")
+        TypesResult(error = uiText(R.string.json_types_error_invalid, e.uiText() ?: uiText(R.string.json_types_error_check)))
     }
 
 /** Generates type declarations for [json] (an object or array text) in [lang]. Throws on invalid JSON. */
@@ -354,26 +371,27 @@ internal fun generateTypes(json: String, lang: TypeLang, opts: TypeOptions = Typ
 internal fun parseJsonRoot(json: String): Any {
     val tokener = OrderedTokener(json)
     val value = try {
-        tokener.nextValue().also { if (!tokener.atEnd()) throw tokener.syntaxError("Unexpected text after the end of the JSON") }
+        tokener.nextValue().also { if (!tokener.atEnd()) throw tokener.problem(R.string.json_types_problem_rest) }
     } catch (e: JSONException) {
-        throw IllegalArgumentException(jsonErrorAt(json, e.message.orEmpty()))
+        throw UiException(jsonErrorAt(json, e.message.orEmpty(), (e as? JsonProblem)?.problem))
     }
-    require(value is JsonMap || value is JSONArray) { "the top level must be an object or an array." }
+    requireUi(value is JsonMap || value is JSONArray) { uiText(R.string.json_types_error_root) }
     return value
 }
 
 /**
  * Turns an org.json message into "line L, column C: problem.". Android's message ends in
  * "at character N of <input>", the JVM artifact's in "at N [character C line L]"; both carry the offset N.
+ * The text of [problem] replaces the one in the message.
  */
-internal fun jsonErrorAt(json: String, message: String): String {
+internal fun jsonErrorAt(json: String, message: String, problem: UiText? = null): UiText {
     val m = Regex("""^(.*?) at (?:character )?(\d+)""", RegexOption.DOT_MATCHES_ALL).find(message)
-        ?: return "check brackets, quotes and commas."
+        ?: return uiText(R.string.json_types_error_check)
     // N counts the characters read, so the offending one is at N - 1.
     val offset = (m.groupValues[2].toInt() - 1).coerceIn(0, json.length)
     val lineStart = json.lastIndexOf('\n', offset - 1) + 1
     val line = json.substring(0, offset).count { it == '\n' } + 1
-    return "line $line, column ${offset - lineStart + 1}: ${m.groupValues[1].trimEnd('.')}."
+    return uiText(R.string.json_types_error_at, line, offset - lineStart + 1, problem ?: m.groupValues[1].trimEnd('.'))
 }
 
 internal fun emitTypes(model: TypeModel, lang: TypeLang, opts: TypeOptions): String {

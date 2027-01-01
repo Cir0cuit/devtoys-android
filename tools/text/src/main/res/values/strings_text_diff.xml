@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="text_diff_title">Text Comparer</string>
+    <string name="text_diff_description">Compare two texts line by line</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="text_diff_keywords">diff, compare, patch, unified</string>
+
+    <!-- Tabs, keep them short. The first two are also the titles of the input fields. -->
+    <string name="text_diff_old_text">Old text</string>
+    <string name="text_diff_new_text">New text</string>
+    <string name="text_diff_differences">Differences</string>
+
+    <!-- Icon buttons, read out by screen readers -->
+    <!-- Opens a file and uses its content as the old text -->
+    <string name="text_diff_open_old">Open file as old text</string>
+    <string name="text_diff_open_new">Open file as new text</string>
+    <string name="text_diff_swap">Swap old and new text</string>
+    <string name="text_diff_copy_differences">Copy differences</string>
+    <string name="text_diff_share_patch">Share patch</string>
+    <string name="text_diff_save_patch">Save patch</string>
+
+    <!-- What is highlighted: changed words or changed characters. Tab, keep it short -->
+    <string name="text_diff_mode_words">Words</string>
+    <string name="text_diff_mode_chars">Chars</string>
+    <!-- Noun: shows the result as a patch file for git. Tab, keep it short -->
+    <string name="text_diff_mode_patch">Patch</string>
+
+    <!-- Switches -->
+    <!-- Ignore spaces at the start and end of each line -->
+    <string name="text_diff_trim_lines">Trim lines</string>
+    <string name="text_diff_ignore_spaces">Ignore spaces</string>
+    <string name="text_diff_ignore_blank_lines">Ignore blank lines</string>
+
+    <!-- Title above the result, one line. %1$s is text_diff_summary_lines, %2$s is text_diff_summary_changes -->
+    <string name="text_diff_summary">%1$s, %2$s</string>
+    <!-- %1$d lines were added, %2$d lines were removed; the removed lines pick the plural form -->
+    <plurals name="text_diff_summary_lines">
+        <item quantity="one">+%1$d −%2$d lines</item>
+        <item quantity="other">+%1$d −%2$d lines</item>
+    </plurals>
+    <!-- Number of places where the texts differ -->
+    <plurals name="text_diff_summary_changes">
+        <item quantity="one">%1$d change</item>
+        <item quantity="other">%1$d changes</item>
+    </plurals>
+
+    <!-- Messages shown in place of the result -->
+    <string name="text_diff_computing">Computing…</string>
+    <string name="text_diff_empty">Please enter text to compare.</string>
+    <string name="text_diff_identical">Texts are identical.</string>
+    <!-- Line endings are the invisible characters at the end of each line (LF, CRLF) -->
+    <string name="text_diff_only_line_endings">All lines match. Only the line endings differ.</string>
+    <!-- The ignore options are the switches "Ignore case", "Ignore spaces" and so on -->
+    <string name="text_diff_none_with_options">No differences with the current ignore options.</string>
+    <string name="text_diff_too_many_differences">The texts differ in too many places to compare. Compare shorter parts.</string>
+    <string name="text_diff_too_large">The texts are too large to compare. Compare shorter parts.</string>
+    <string name="text_diff_binary_file">This looks like a binary file. Open a text file instead.</string>
+</resources>

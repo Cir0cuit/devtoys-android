@@ -26,13 +26,19 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.ui.SegmentedRow
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.UiException
+import com.cir0cuit.devtoys.core.ui.asString
 import com.cir0cuit.devtoys.core.ui.rememberSecret
 import com.cir0cuit.devtoys.core.ui.rememberText
+import com.cir0cuit.devtoys.core.ui.requireUi
+import com.cir0cuit.devtoys.core.ui.uiText
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
 import com.cir0cuit.devtoys.tools.base.ToolDescriptor
@@ -57,7 +63,7 @@ internal fun base32Decode(input: String): ByteArray {
     var bits = 0
     for (c in input.filterNot { it.isWhitespace() || it == '-' }.trimEnd('=').uppercase()) {
         val v = BASE32_ALPHABET.indexOf(c)
-        require(v >= 0) { "'$c' is not a Base32 character. Use only the letters A-Z and the digits 2-7." }
+        requireUi(v >= 0) { uiText(R.string.otp_error_base32, c.toString()) }
         buffer = (buffer shl 5) or v
         bits += 5
         if (bits >= 8) {
@@ -123,11 +129,10 @@ internal fun parseOtpAuthUri(text: String): OtpParams {
     val uri = try {
         URI(text.trim())
     } catch (e: URISyntaxException) {
-        throw IllegalArgumentException("The otpauth URI is malformed. Write spaces in the label as %20.")
+        throw UiException(R.string.otp_error_uri_malformed)
     }
-    require(uri.scheme.equals("otpauth", ignoreCase = true)) { "The URI must start with otpauth://." }
-    val type = uri.host?.lowercase()
-    require(type == "totp" || type == "hotp") { "The URI type must be totp or hotp, as in otpauth://totp/..." }
+    requireUi(uri.scheme.equals("otpauth", ignoreCase = true)) { uiText(R.string.otp_error_uri_scheme) }
+    val type = uri.host?.lowercase()?.takeIf { it == "totp" || it == "hotp" } ?: throw UiException(R.string.otp_error_uri_type)
     val query = uri.rawQuery.orEmpty().split('&').filter { '=' in it }.associate {
         val (k, v) = it.split('=', limit = 2)
         k.lowercase() to URLDecoder.decode(v, "UTF-8")
@@ -135,15 +140,15 @@ internal fun parseOtpAuthUri(text: String): OtpParams {
     val label = uri.path.orEmpty().removePrefix("/")
     val labelIssuer = label.substringBefore(':', "").trim()
     val account = label.substringAfter(':').trim()
-    val secret = query["secret"]?.filterNot { it.isWhitespace() }?.uppercase()?.trimEnd('=')
-    require(!secret.isNullOrEmpty()) { "The URI has no secret parameter." }
+    val secret = query["secret"]?.filterNot { it.isWhitespace() }?.uppercase()?.trimEnd('=')?.takeIf { it.isNotEmpty() }
+        ?: throw UiException(R.string.otp_error_uri_no_secret)
     base32Decode(secret)
     val algorithm = query["algorithm"]?.uppercase()?.replace("-", "") ?: "SHA1"
-    require(algorithm in OTP_ALGORITHMS) { "Unsupported algorithm $algorithm. Use SHA1, SHA256 or SHA512." }
+    requireUi(algorithm in OTP_ALGORITHMS) { uiText(R.string.otp_error_algorithm, algorithm) }
     val digits = query["digits"]?.toIntOrNull() ?: 6
-    require(digits in 6..8) { "Digits must be 6, 7 or 8." }
+    requireUi(digits in 6..8) { uiText(R.string.otp_error_digits) }
     val period = query["period"]?.toIntOrNull() ?: 30
-    require(period > 0) { "The period must be a positive number of seconds." }
+    requireUi(period > 0) { uiText(R.string.otp_error_uri_period) }
     val counter = query["counter"]?.toLongOrNull() ?: 0L
     return OtpParams(type, secret, query["issuer"] ?: labelIssuer, account, algorithm, digits, period, counter)
 }
@@ -173,11 +178,11 @@ internal fun maskOtpSecret(uri: String): String = uri.replace(Regex("([?&]secret
 class OtpTool : Tool {
     override val descriptor = ToolDescriptor(
         id = "otp",
-        title = "OTP Generator",
-        description = "Generate and check TOTP and HOTP codes",
+        title = R.string.otp_title,
+        description = R.string.otp_description,
         icon = Icons.Default.Pin,
         category = ToolCategory.CRYPTOGRAPHY,
-        keywords = listOf("otp", "totp", "hotp", "2fa", "mfa", "otpauth", "authenticator")
+        keywords = R.string.otp_keywords
     )
 
     @Composable
@@ -207,18 +212,18 @@ class OtpTool : Tool {
         val counter = counterText.toLongOrNull()?.takeIf { it >= 0 }
         val keyBytes = key.getOrNull()?.takeIf { it.isNotEmpty() }
         val secretError = remember(secret) {
-            val uriError = if (isOtpAuthUri(secret)) runCatching { parseOtpAuthUri(secret) }.exceptionOrNull()?.message else null
+            val uriError = if (isOtpAuthUri(secret)) runCatching { parseOtpAuthUri(secret) }.exceptionOrNull()?.uiText() else null
             when {
                 secret.isBlank() -> null
                 uriError != null -> uriError
-                key.isFailure -> key.exceptionOrNull()?.message
-                keyBytes == null -> "The secret is too short. Enter at least 2 Base32 characters."
+                key.isFailure -> key.exceptionOrNull()?.uiText()
+                keyBytes == null -> uiText(R.string.otp_error_secret_short)
                 else -> null
             }
         }
         val step = if (isHotp) counter else period?.let { totpCounter(now / 1000, it) }
 
-        ToolScaffold(descriptor.title, modifier = modifier) {
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier) {
             SecretField(
                 value = secret,
                 // The field keeps what the user typed; rewriting it to the bare secret as soon as a
@@ -233,41 +238,41 @@ class OtpTool : Tool {
                         }
                     }
                 },
-                label = "Secret (Base32) or otpauth URI",
+                label = stringResource(R.string.otp_secret),
                 isError = secretError != null,
-                supportingText = secretError,
+                supportingText = secretError?.asString(),
                 revealed = secretRevealed,
                 extraAction = {
                     IconButton(onClick = { secret = randomBase32Secret() }) {
-                        Icon(Icons.Default.Refresh, contentDescription = "Generate a secret")
+                        Icon(Icons.Default.Refresh, contentDescription = stringResource(R.string.otp_generate_secret))
                     }
                 }
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(issuer, { issuer = it }, Modifier.weight(1f), label = { Text("Issuer", maxLines = 1) }, singleLine = true, shape = MaterialTheme.shapes.medium)
-                OutlinedTextField(account, { account = it }, Modifier.weight(1f), label = { Text("Account", maxLines = 1) }, singleLine = true, shape = MaterialTheme.shapes.medium)
+                OutlinedTextField(issuer, { issuer = it }, Modifier.weight(1f), label = { Text(stringResource(R.string.otp_issuer), maxLines = 1) }, singleLine = true, shape = MaterialTheme.shapes.medium)
+                OutlinedTextField(account, { account = it }, Modifier.weight(1f), label = { Text(stringResource(R.string.otp_account), maxLines = 1) }, singleLine = true, shape = MaterialTheme.shapes.medium)
             }
             Spacer(Modifier.height(16.dp))
-            SegmentedRow(listOf(false, true), isHotp, { isHotp = it }) { if (it) "HOTP (counter)" else "TOTP (time)" }
+            SegmentedRow(listOf(false, true), isHotp, { isHotp = it }) { stringResource(if (it) R.string.otp_type_hotp else R.string.otp_type_totp) }
             Spacer(Modifier.height(8.dp))
             SegmentedRow(OTP_ALGORITHMS, algorithm, { algorithm = it }) { it.replace("SHA", "SHA-") }
             Spacer(Modifier.height(8.dp))
-            SegmentedRow(listOf(6, 7, 8), digits, { digits = it }) { "$it digits" }
+            SegmentedRow(listOf(6, 7, 8), digits, { digits = it }) { pluralStringResource(R.plurals.otp_digits, it, it) }
             Spacer(Modifier.height(8.dp))
             if (isHotp) {
                 OutlinedTextField(
                     counterText, { counterText = it.filter(Char::isDigit) }, Modifier.fillMaxWidth(),
-                    label = { Text("Counter") }, singleLine = true, shape = MaterialTheme.shapes.medium,
+                    label = { Text(stringResource(R.string.otp_counter)) }, singleLine = true, shape = MaterialTheme.shapes.medium,
                     isError = counter == null,
-                    supportingText = if (counter == null) { { Text("Enter a whole number, 0 or more.") } } else null,
+                    supportingText = if (counter == null) { { Text(stringResource(R.string.otp_counter_invalid)) } } else null,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
                 )
             } else {
                 OutlinedTextField(
                     periodText, { periodText = it.filter(Char::isDigit) }, Modifier.fillMaxWidth(),
-                    label = { Text("Period (seconds)") }, singleLine = true, shape = MaterialTheme.shapes.medium,
+                    label = { Text(stringResource(R.string.otp_period)) }, singleLine = true, shape = MaterialTheme.shapes.medium,
                     isError = period == null,
-                    supportingText = if (period == null) { { Text("Enter a period from 1 to 86400 seconds; 30 is standard.") } } else null,
+                    supportingText = if (period == null) { { Text(stringResource(R.string.otp_period_invalid)) } } else null,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
                 )
             }
@@ -275,7 +280,7 @@ class OtpTool : Tool {
 
             if (keyBytes == null || step == null) {
                 if (secret.isBlank()) Text(
-                    "Enter a Base32 secret, paste an otpauth URI, or generate a secret.",
+                    stringResource(R.string.otp_empty),
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             } else {
@@ -285,34 +290,43 @@ class OtpTool : Tool {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         CircularProgressIndicator(progress = { left / period.toFloat() }, modifier = Modifier.size(24.dp), strokeWidth = 3.dp)
                         Spacer(Modifier.size(12.dp))
-                        Text("Next code in ${left}s", style = MaterialTheme.typography.bodyMedium)
+                        Text(stringResource(R.string.otp_next_in, left), style = MaterialTheme.typography.bodyMedium)
                     }
                     Spacer(Modifier.height(8.dp))
                 }
                 val uri = buildOtpAuthUri(
                     OtpParams(if (isHotp) "hotp" else "totp", base32, issuer, account, algorithm, digits, period ?: 30, counter ?: 0L)
                 )
-                val rows = if (isHotp) listOf("Code (counter $step)" to code(step), "Next code (counter ${step + 1})" to code(step + 1), "otpauth URI" to uri)
-                else listOf("Current code" to code(step), "Previous code" to code(step - 1), "Next code" to code(step + 1), "otpauth URI" to uri)
+                val uriLabel = stringResource(R.string.otp_uri)
+                val rows = if (isHotp) listOf(
+                    stringResource(R.string.otp_code_counter, step) to code(step),
+                    stringResource(R.string.otp_code_counter_next, step + 1) to code(step + 1),
+                    uriLabel to uri
+                ) else listOf(
+                    stringResource(R.string.otp_code_current) to code(step),
+                    stringResource(R.string.otp_code_previous) to code(step - 1),
+                    stringResource(R.string.otp_code_next) to code(step + 1),
+                    uriLabel to uri
+                )
                 ResultSlab(
                     rows,
                     sensitive = rows.mapTo(mutableSetOf()) { it.first },
-                    shownAs = if (secretRevealed.value) emptyMap() else mapOf("otpauth URI" to maskOtpSecret(uri))
+                    shownAs = if (secretRevealed.value) emptyMap() else mapOf(uriLabel to maskOtpSecret(uri))
                 )
                 Spacer(Modifier.height(16.dp))
                 val offset = if (check.isBlank()) null else otpMatchOffset(check, keyBytes, step, algorithm, digits)
                 OutlinedTextField(
                     check, { check = it.filter(Char::isDigit).take(8) }, Modifier.fillMaxWidth(),
-                    label = { Text("Check a code") }, singleLine = true, textStyle = CodeTextStyle, shape = MaterialTheme.shapes.medium,
+                    label = { Text(stringResource(R.string.otp_check)) }, singleLine = true, textStyle = CodeTextStyle, shape = MaterialTheme.shapes.medium,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
                     isError = check.isNotBlank() && offset == null,
                     supportingText = if (check.isBlank()) null else {
                         {
                             when (offset) {
-                                0 -> Text("Valid for the current step.", color = MaterialTheme.colorScheme.primary)
-                                -1 -> Text("Valid for the previous step. The other clock or counter is one step behind.", color = MaterialTheme.colorScheme.primary)
-                                1 -> Text("Valid for the next step. The other clock or counter is one step ahead.", color = MaterialTheme.colorScheme.primary)
-                                else -> Text("Not valid within one step. Check the secret, algorithm, digits and the device clock.")
+                                0 -> Text(stringResource(R.string.otp_check_current), color = MaterialTheme.colorScheme.primary)
+                                -1 -> Text(stringResource(R.string.otp_check_previous), color = MaterialTheme.colorScheme.primary)
+                                1 -> Text(stringResource(R.string.otp_check_next), color = MaterialTheme.colorScheme.primary)
+                                else -> Text(stringResource(R.string.otp_check_invalid))
                             }
                         }
                     }

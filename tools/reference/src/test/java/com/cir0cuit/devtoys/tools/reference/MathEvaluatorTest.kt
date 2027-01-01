@@ -1,5 +1,7 @@
 package com.cir0cuit.devtoys.tools.reference
 
+import com.cir0cuit.devtoys.core.testing.EnglishStrings
+import com.cir0cuit.devtoys.core.ui.UiException
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertThrows
@@ -8,10 +10,12 @@ import org.junit.Test
 import java.math.BigInteger
 
 class MathEvaluatorTest {
-    private fun rows(expr: String) = resultRows(evaluateExpression(expr)).toMap()
+    private val english = EnglishStrings(R.string::class.java, R.plurals::class.java)
+
+    private fun rows(expr: String) = resultRows(evaluateExpression(expr)).associate { (label, value) -> english.get(label) to value }
     private fun decimal(expr: String) = rows(expr).getValue("Decimal")
     private fun hex(expr: String) = rows(expr)["Hex"]
-    private fun error(expr: String) = assertThrows(expr, EvalException::class.java) { evaluateExpression(expr) }.message.orEmpty()
+    private fun error(expr: String) = english.of(assertThrows(expr, UiException::class.java) { evaluateExpression(expr) }).orEmpty()
 
     @Test fun precedence() {
         assertEquals("2048", decimal("(0xFF + 1) * 2 ^ 3"))

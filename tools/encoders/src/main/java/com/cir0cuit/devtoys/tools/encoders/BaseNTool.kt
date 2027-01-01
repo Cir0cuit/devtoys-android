@@ -10,9 +10,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.ui.SelectField
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.requireUi
+import com.cir0cuit.devtoys.core.ui.uiText
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
 import com.cir0cuit.devtoys.tools.base.ToolDescriptor
@@ -36,7 +39,7 @@ internal enum class BaseN(val label: String) {
         BASE36 -> bigBaseEncode(bytes, ALPHA_BASE36)
     }
 
-    /** Throws IllegalArgumentException with a user-facing message on bad input. */
+    /** Throws a UiException on bad input. */
     fun decode(text: String): ByteArray = when (this) {
         BASE32 -> base32Decode(text, ALPHA_BASE32)
         BASE32_HEX -> base32Decode(text, ALPHA_BASE32_HEX)
@@ -71,7 +74,7 @@ internal fun base32Decode(text: String, alphabet: String): ByteArray {
     var bits = 0
     for (c in clean) {
         val v = alphabet.indexOf(c)
-        require(v >= 0) { "'$c' is not a Base32 character. Use ${if (alphabet == ALPHA_BASE32) "A-Z and 2-7" else "0-9 and A-V"}." }
+        requireUi(v >= 0) { uiText(if (alphabet == ALPHA_BASE32) R.string.basen_error_base32_character else R.string.basen_error_base32hex_character, c) }
         buffer = (buffer shl 5) or v
         bits += 5
         if (bits >= 8) {
@@ -79,7 +82,7 @@ internal fun base32Decode(text: String, alphabet: String): ByteArray {
             bits -= 8
         }
     }
-    require(clean.length % 8 !in setOf(1, 3, 6)) { "This Base32 has the wrong length. Check that it was copied completely." }
+    requireUi(clean.length % 8 !in setOf(1, 3, 6)) { uiText(R.string.basen_error_base32_length) }
     return out.toByteArray()
 }
 
@@ -87,11 +90,11 @@ internal fun base32Decode(text: String, alphabet: String): ByteArray {
 private const val MAX_BIG_BASE_BYTES = 16 * 1024
 private const val MAX_BIG_BASE_CHARS = 26 * 1024 // 16 KB in Base36, the longer of the two
 
-private fun tooLong(alphabet: String) = "Base${alphabet.length} is meant for short data such as keys and hashes. Use up to 16 KB."
+private fun tooLong(alphabet: String) = uiText(R.string.basen_error_too_long, "Base${alphabet.length}")
 
 /** Big-number encoding (Base58, Base36); each leading zero byte becomes one leading zero digit. */
 internal fun bigBaseEncode(bytes: ByteArray, alphabet: String): String {
-    require(bytes.size <= MAX_BIG_BASE_BYTES) { tooLong(alphabet) }
+    requireUi(bytes.size <= MAX_BIG_BASE_BYTES) { tooLong(alphabet) }
     val zeros = bytes.takeWhile { it == 0.toByte() }.size
     var n = BigInteger(1, bytes)
     val base = BigInteger.valueOf(alphabet.length.toLong())
@@ -106,12 +109,12 @@ internal fun bigBaseEncode(bytes: ByteArray, alphabet: String): String {
 }
 
 internal fun bigBaseDecode(text: String, alphabet: String): ByteArray {
-    require(text.length <= MAX_BIG_BASE_CHARS) { tooLong(alphabet) }
+    requireUi(text.length <= MAX_BIG_BASE_CHARS) { tooLong(alphabet) }
     val base = BigInteger.valueOf(alphabet.length.toLong())
     var n = BigInteger.ZERO
     for (c in text) {
         val v = alphabet.indexOf(c)
-        require(v >= 0) { "'$c' is not in the Base${alphabet.length} alphabet." }
+        requireUi(v >= 0) { uiText(R.string.basen_error_alphabet, c, "Base${alphabet.length}") }
         n = n * base + BigInteger.valueOf(v.toLong())
     }
     val zeros = text.takeWhile { it == alphabet[0] }.length
@@ -124,7 +127,7 @@ internal fun bigBaseDecode(text: String, alphabet: String): ByteArray {
  * Z85 (ZeroMQ, input length a multiple of 4 bytes) otherwise.
  */
 internal fun base85Encode(bytes: ByteArray, alphabet: String?): String {
-    require(alphabet == null || bytes.size % 4 == 0) { "Z85 needs a multiple of 4 bytes. This input has ${bytes.size}; use Ascii85 for any length." }
+    requireUi(alphabet == null || bytes.size % 4 == 0) { uiText(R.string.basen_error_z85_bytes, bytes.size) }
     val sb = StringBuilder()
     for (i in bytes.indices step 4) {
         val n = minOf(4, bytes.size - i)
@@ -148,8 +151,8 @@ internal fun base85Encode(bytes: ByteArray, alphabet: String?): String {
 internal fun base85Decode(text: String, alphabet: String?): ByteArray {
     var clean = text.filterNot { it.isWhitespace() }
     if (alphabet == null) clean = clean.removePrefix("<~").removeSuffix("~>").replace("z", "!!!!!")
-    require(alphabet == null || clean.length % 5 == 0) { "Z85 text must be a multiple of 5 characters. Check that it was copied completely." }
-    require(clean.length % 5 != 1) { "This Ascii85 has one character too many or too few. Check that it was copied completely." }
+    requireUi(alphabet == null || clean.length % 5 == 0) { uiText(R.string.basen_error_z85_length) }
+    requireUi(clean.length % 5 != 1) { uiText(R.string.basen_error_ascii85_length) }
     val out = java.io.ByteArrayOutputStream()
     for (i in clean.indices step 5) {
         val n = minOf(5, clean.length - i)
@@ -158,11 +161,11 @@ internal fun base85Decode(text: String, alphabet: String?): ByteArray {
             val d = if (j < n) {
                 val c = clean[i + j]
                 (alphabet?.indexOf(c) ?: (c - '!').takeIf { c in '!'..'u' } ?: -1)
-                    .also { require(it >= 0) { "'$c' is not a valid ${if (alphabet == null) "Ascii85" else "Z85"} character." } }
+                    .also { requireUi(it >= 0) { uiText(R.string.basen_error_base85_character, c, if (alphabet == null) "Ascii85" else "Z85") } }
             } else 84 // pad with 'u'
             word = word * 85 + d
         }
-        require(word <= 0xFFFFFFFFL) { "This ${if (alphabet == null) "Ascii85" else "Z85"} group is out of range. Check the input." }
+        requireUi(word <= 0xFFFFFFFFL) { uiText(R.string.basen_error_base85_range, if (alphabet == null) "Ascii85" else "Z85") }
         for (j in 0 until n - 1) out.write(((word shr (24 - 8 * j)) and 0xFF).toInt())
     }
     return out.toByteArray()
@@ -171,23 +174,23 @@ internal fun base85Decode(text: String, alphabet: String?): ByteArray {
 class BaseNTool : Tool {
     override val descriptor = ToolDescriptor(
         id = "base-n",
-        title = "Base32 / Base58 / Base85",
-        description = "Encode text as Base32, Base58, Base85 or Base36",
+        title = R.string.basen_title,
+        description = R.string.basen_description,
         icon = Icons.Default.Abc,
         category = ToolCategory.ENCODERS_DECODERS,
-        keywords = listOf("base32", "base58", "base85", "ascii85", "z85", "base36", "totp", "bitcoin", "encode", "decode")
+        keywords = R.string.basen_keywords
     )
 
     @Composable
     override fun Content(modifier: Modifier) {
         var codec by rememberSaveable { mutableStateOf(BaseN.BASE32) }
-        ToolScaffold(descriptor.title, modifier = modifier) {
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier) {
             EncodeDecodePane(
                 encode = { codec.encode(it.toByteArray()) },
                 decodeBytes = { codec.decode(it) },
                 optionsKey = codec,
                 options = {
-                    SelectField("Encoding", codec, BaseN.entries, { codec = it }, optionLabel = { it.label })
+                    SelectField(stringResource(R.string.basen_encoding), codec, BaseN.entries, { codec = it }, optionLabel = { it.label })
                     Spacer(Modifier.height(16.dp))
                 }
             )

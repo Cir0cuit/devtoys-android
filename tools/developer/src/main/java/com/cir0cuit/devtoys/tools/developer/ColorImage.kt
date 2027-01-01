@@ -65,7 +65,7 @@ internal fun rememberPickedImage(): PickedImage {
         value = withContext(Dispatchers.IO) { runCatching { decodeSampled(context, source, 1024) }.getOrNull() }
         if (value == null) {
             uri = null
-            Toast.makeText(context, "Could not open the image. Pick a JPEG, PNG or WebP picture.", Toast.LENGTH_LONG).show()
+            Toast.makeText(context, R.string.color_image_open_failed, Toast.LENGTH_LONG).show()
         }
     }
     return PickedImage(
@@ -123,15 +123,19 @@ private fun exifMatrix(context: Context, uri: Uri): Matrix? {
     }
 }
 
-/** Swatches androidx.palette finds in [bitmap], as (label, ARGB) in a fixed order; missing ones are left out. */
+/** Swatches androidx.palette finds in [bitmap], as (string resource of the label, ARGB) in a fixed order; missing ones are left out. */
 @Composable
-internal fun rememberImageSwatches(bitmap: Bitmap?): List<Pair<String, Int>> {
-    val swatches by produceState(emptyList<Pair<String, Int>>(), bitmap) {
+internal fun rememberImageSwatches(bitmap: Bitmap?): List<Pair<Int, Int>> {
+    val swatches by produceState(emptyList<Pair<Int, Int>>(), bitmap) {
         value = if (bitmap == null) emptyList() else withContext(Dispatchers.Default) {
             val p = Palette.from(bitmap).generate()
             listOf(
-                "Light vibrant" to p.lightVibrantSwatch, "Vibrant" to p.vibrantSwatch, "Dark vibrant" to p.darkVibrantSwatch,
-                "Light muted" to p.lightMutedSwatch, "Muted" to p.mutedSwatch, "Dark muted" to p.darkMutedSwatch
+                R.string.color_swatch_light_vibrant to p.lightVibrantSwatch,
+                R.string.color_swatch_vibrant to p.vibrantSwatch,
+                R.string.color_swatch_dark_vibrant to p.darkVibrantSwatch,
+                R.string.color_swatch_light_muted to p.lightMutedSwatch,
+                R.string.color_swatch_muted to p.mutedSwatch,
+                R.string.color_swatch_dark_muted to p.darkMutedSwatch
             ).mapNotNull { (label, swatch) -> swatch?.let { label to it.rgb } }
         }
     }

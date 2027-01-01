@@ -6,18 +6,25 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.ui.*
 import com.cir0cuit.devtoys.tools.base.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-private val SQL_LAYOUTS = listOf("2 spaces", "4 spaces", "Minify")
+/** Spaces per level of the layouts; null is Minify. */
+private val SQL_LAYOUTS = listOf(2, 4, null)
 private val SQL_TYPES = arrayOf("application/sql", "text/*", "application/octet-stream")
-private val SQL_CASES = listOf("Uppercase" to SqlKeywordCase.UPPER, "Lowercase" to SqlKeywordCase.LOWER, "Keep case" to SqlKeywordCase.KEEP)
+private val SQL_CASES = listOf(
+    R.string.sql_formatter_case_upper to SqlKeywordCase.UPPER,
+    R.string.sql_formatter_case_lower to SqlKeywordCase.LOWER,
+    R.string.sql_formatter_case_keep to SqlKeywordCase.KEEP
+)
 
 class SqlFormatterTool : Tool {
-    override val descriptor = ToolDescriptor("sql-formatter", "SQL Formatter", "Format or minify SQL queries", Icons.Default.Storage, ToolCategory.FORMATTERS, listOf("sql", "format", "minify", "query"), accepts = setOf(ShareKind.TEXT), fileTypes = setOf("sql"))
+    override val descriptor = ToolDescriptor("sql-formatter", R.string.sql_formatter_title, R.string.sql_formatter_description, Icons.Default.Storage, ToolCategory.FORMATTERS, R.string.sql_formatter_keywords, accepts = setOf(ShareKind.TEXT), fileTypes = setOf("sql"))
     @Composable override fun Content(modifier: Modifier) {
         var input by rememberText("select id, name from users where active = 1 and age > 18 order by name")
         OnSharedText { input = it }
@@ -29,25 +36,27 @@ class SqlFormatterTool : Tool {
             if (input.isNotBlank()) debounce.await(200)
             val keywordCase = SQL_CASES[case].second
             result = withContext(Dispatchers.Default) {
-                converting({ "Couldn't format the input. ${it.message}" }) {
+                converting({ uiText(R.string.sql_formatter_error, it.uiText() ?: it.javaClass.simpleName) }) {
                     Converted(
                         if (layout == 2) minifySql(input, keywordCase) else formatSql(input, if (layout == 0) 2 else 4, keywordCase),
-                        notice = if (hasUnterminatedSql(input)) "A string, quoted name or comment is not closed, so everything after its start is kept as is." else null
+                        notice = if (hasUnterminatedSql(input)) uiText(R.string.sql_formatter_not_closed) else null
                     )
                 }
             }
         }
-        ToolScaffold(descriptor.title, modifier = modifier) {
-            FileInput(input, { input = it }, "SQL input", mimeTypes = SQL_TYPES, isError = result.error != null || result.notice != null)
-            SegmentedRow(SQL_LAYOUTS.indices.toList(), layout, { layout = it }) { SQL_LAYOUTS[it] }
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier) {
+            FileInput(input, { input = it }, stringResource(R.string.sql_formatter_input), mimeTypes = SQL_TYPES, isError = result.error != null || result.notice != null)
+            SegmentedRow(SQL_LAYOUTS.indices.toList(), layout, { layout = it }) {
+                SQL_LAYOUTS[it]?.let { n -> pluralStringResource(R.plurals.data_indent_spaces, n, n) } ?: stringResource(R.string.data_minify)
+            }
             Spacer(modifier = Modifier.height(8.dp))
-            SegmentedRow(SQL_CASES.indices.toList(), case, { case = it }) { SQL_CASES[it].first }
+            SegmentedRow(SQL_CASES.indices.toList(), case, { case = it }) { stringResource(SQL_CASES[it].first) }
             Spacer(modifier = Modifier.height(16.dp))
             result.notice?.let {
                 ErrorText(it)
                 Spacer(modifier = Modifier.height(8.dp))
             }
-            ResultPanel(result.text, result.error, label = if (layout == 2) "Minified SQL" else "Formatted SQL")
+            ResultPanel(result.text, result.error, label = stringResource(if (layout == 2) R.string.sql_formatter_output_minified else R.string.sql_formatter_output_formatted))
             if (result.text.isNotEmpty()) OutputActions(result.text, "formatted.sql", "application/sql")
         }
     }

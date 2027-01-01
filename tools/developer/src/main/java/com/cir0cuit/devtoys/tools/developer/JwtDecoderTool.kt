@@ -16,12 +16,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.ui.*
+import com.cir0cuit.devtoys.core.ui.R as UiR
 import com.cir0cuit.devtoys.tools.base.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -32,11 +34,11 @@ import java.time.ZoneId
 class JwtDecoderTool : Tool {
     override val descriptor = ToolDescriptor(
         id = "jwt",
-        title = "JWT Decoder",
-        description = "Decode, verify and sign JSON Web Tokens",
+        title = R.string.jwt_title,
+        description = R.string.jwt_description,
         icon = Icons.Default.VpnKey,
         category = ToolCategory.ENCODERS_DECODERS,
-        keywords = listOf("jwt", "decode", "encode", "verify", "sign", "jws", "token", "bearer"),
+        keywords = R.string.jwt_keywords,
         accepts = setOf(ShareKind.TEXT),
         fileTypes = setOf("jwt")
     )
@@ -53,8 +55,8 @@ class JwtDecoderTool : Tool {
         val encodeKey = rememberSecret()
         val encodeBase64 = rememberSaveable { mutableStateOf(false) }
         OnSharedText { token.value = it.trim(); encodeMode = false }
-        ToolScaffold(descriptor.title, modifier = modifier) {
-            SegmentedRow(listOf(false, true), encodeMode, { encodeMode = it }) { if (it) "Encode" else "Decode" }
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier) {
+            SegmentedRow(listOf(false, true), encodeMode, { encodeMode = it }) { stringResource(if (it) UiR.string.common_encode else UiR.string.common_decode) }
             Spacer(Modifier.height(16.dp))
             if (encodeMode) EncodePane(header, payload, alg, encodeKey, encodeBase64) else DecodePane(token, decodeKey, decodeBase64)
         }
@@ -69,6 +71,7 @@ class JwtDecoderTool : Tool {
         var key by keyState
         var base64Secret by base64State
         val clipboard = LocalClipboardManager.current
+        val strings = rememberStrings()
         var now by remember { mutableStateOf(Instant.now()) }
         LaunchedEffect(Unit) {
             while (true) { delay(1000); now = Instant.now() }
@@ -85,55 +88,55 @@ class JwtDecoderTool : Tool {
         }
         val tokens = decoded?.tokens.orEmpty()
 
-        MonoTextField(input, { input = it }, "Token, header, URL or JSON", minLines = 4, pasteButton = false)
+        MonoTextField(input, { input = it }, stringResource(R.string.jwt_input), minLines = 4, pasteButton = false)
         TextButton(onClick = { clipboard.getText()?.text?.let { input = it } }, modifier = Modifier.align(Alignment.End)) {
             Icon(Icons.Default.ContentPaste, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
             Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-            Text("Paste")
+            Text(stringResource(UiR.string.common_paste))
         }
         // A public key is no secret and has several lines; anything else is hidden like other secrets.
         if (tokens.any { (jwt, _) -> usesPublicKey(jwt.getOrNull()?.alg.orEmpty()) }) {
-            MonoTextField(key, { key = it }, "Public key, certificate or JWK (optional)", minLines = 1, maxLines = 6)
+            MonoTextField(key, { key = it }, stringResource(R.string.jwt_public_key), minLines = 1, maxLines = 6)
         } else {
-            JwtSecretField(key, { key = it }, "Secret or public key (optional)")
+            JwtSecretField(key, { key = it }, stringResource(R.string.jwt_secret_or_public_key))
         }
         Spacer(Modifier.height(8.dp))
-        FilterChip(base64Secret, { base64Secret = !base64Secret }, label = { Text("Base64 secret") })
+        FilterChip(base64Secret, { base64Secret = !base64Secret }, label = { Text(stringResource(R.string.jwt_base64_secret)) })
         Spacer(Modifier.height(16.dp))
 
-        if (tokens.isEmpty()) OutputPanel("", label = "Payload")
+        if (tokens.isEmpty()) OutputPanel("", label = stringResource(R.string.jwt_payload))
         val zone = ZoneId.systemDefault()
         tokens.forEachIndexed { i, (result, verdict) ->
             if (tokens.size > 1) {
-                Text("Token ${i + 1} of ${decoded?.total}", style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(R.string.jwt_token_number, i + 1, decoded?.total ?: tokens.size), style = MaterialTheme.typography.titleSmall)
                 Spacer(Modifier.height(8.dp))
             }
             result.onFailure {
-                Text(it.message ?: "Could not decode the token.", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
+                Text(it.uiText()?.asString() ?: stringResource(R.string.jwt_error_decode), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
             }.onSuccess { jwt ->
                 verdict?.let {
-                    Text(it.message, color = if (it.valid) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
+                    Text(it.message.asString(), color = if (it.valid) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
                     Spacer(Modifier.height(8.dp))
                 }
                 jwtWarning(jwt)?.let {
-                    Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                    Text(it.asString(), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
                     Spacer(Modifier.height(4.dp))
                 }
                 jwtNote(jwt)?.let {
-                    Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+                    Text(it.asString(), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
                     Spacer(Modifier.height(4.dp))
                 }
                 Spacer(Modifier.height(4.dp))
-                LabeledValueSlab(jwtClaimRows(jwt, now, zone))
+                LabeledValueSlab(jwtClaimRows(jwt, now, zone, strings))
                 Spacer(Modifier.height(16.dp))
-                OutputPanel(remember(jwt) { jwt.payload?.let(::jwtPrettyJson) } ?: "This is an encrypted token (JWE), so the payload cannot be read.", label = "Payload")
+                OutputPanel(remember(jwt) { jwt.payload?.let(::jwtPrettyJson) } ?: stringResource(R.string.jwt_encrypted_payload), label = stringResource(R.string.jwt_payload))
                 Spacer(Modifier.height(16.dp))
-                OutputPanel(remember(jwt) { jwtPrettyJson(jwt.header) }, label = "Header")
+                OutputPanel(remember(jwt) { jwtPrettyJson(jwt.header) }, label = stringResource(R.string.jwt_header))
             }
             Spacer(Modifier.height(24.dp))
         }
         decoded?.takeIf { it.total > it.tokens.size }?.let {
-            Text("Only the first ${it.tokens.size} of ${it.total} tokens are shown.", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+            Text(strings.plural(R.plurals.jwt_tokens_limited, it.total, it.tokens.size, it.total), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
         }
     }
 
@@ -147,7 +150,7 @@ class JwtDecoderTool : Tool {
         var alg by algState
         var key by keyState
         var base64Secret by base64State
-        var claimError by remember { mutableStateOf<String?>(null) }
+        var claimError by remember { mutableStateOf<UiText?>(null) }
         var result by remember { mutableStateOf<Result<String>?>(null) }
         val context = LocalContext.current
         // The sample secret signs only the untouched sample, never the user's own payload.
@@ -160,43 +163,43 @@ class JwtDecoderTool : Tool {
         fun claim(name: String, offsetSeconds: Long) {
             runCatching { setClaim(payload, name, Instant.now().epochSecond + offsetSeconds) }
                 .onSuccess { payload = it; claimError = null }
-                .onFailure { claimError = it.message }
+                .onFailure { claimError = it.uiText() }
         }
 
-        MonoTextField(header, { header = it }, "Header JSON (alg is set below)", minLines = 3)
+        MonoTextField(header, { header = it }, stringResource(R.string.jwt_header_json), minLines = 3)
         Spacer(Modifier.height(8.dp))
-        MonoTextField(payload, { payload = it; claimError = null }, "Payload JSON", minLines = 5)
+        MonoTextField(payload, { payload = it; claimError = null }, stringResource(R.string.jwt_payload_json), minLines = 5)
         Spacer(Modifier.height(8.dp))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            AssistChip({ claim("iat", 0) }, label = { Text("iat now") })
-            AssistChip({ claim("exp", 3600) }, label = { Text("exp 1 h") })
-            AssistChip({ claim("exp", 86400) }, label = { Text("exp 24 h") })
-            AssistChip({ claim("nbf", 0) }, label = { Text("nbf now") })
+            AssistChip({ claim("iat", 0) }, label = { Text(stringResource(R.string.jwt_set_iat_now)) })
+            AssistChip({ claim("exp", 3600) }, label = { Text(stringResource(R.string.jwt_set_exp_1h)) })
+            AssistChip({ claim("exp", 86400) }, label = { Text(stringResource(R.string.jwt_set_exp_24h)) })
+            AssistChip({ claim("nbf", 0) }, label = { Text(stringResource(R.string.jwt_set_nbf_now)) })
         }
-        claimError?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
+        claimError?.let { Text(it.asString(), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
         Spacer(Modifier.height(16.dp))
-        SelectField("Algorithm", alg, JWT_SIGN_ALGS, { alg = it }, Modifier.fillMaxWidth())
+        SelectField(stringResource(R.string.jwt_algorithm), alg, JWT_SIGN_ALGS, { alg = it }, Modifier.fillMaxWidth())
         Spacer(Modifier.height(8.dp))
         val hmac = alg.startsWith("HS")
-        if (!hmac) MonoTextField(key, { key = it }, "Private key (PEM, PKCS#8)", minLines = 4, maxLines = 8)
+        if (!hmac) MonoTextField(key, { key = it }, stringResource(R.string.jwt_private_key), minLines = 4, maxLines = 8)
         else {
             // A copied line ends with a line break, which would be signed with and never seen here.
-            JwtSecretField(key, { key = it.trimEnd('\r', '\n') }, "Secret", supportingText = if (isSample) "This sample is signed with $SAMPLE_SECRET" else null)
+            JwtSecretField(key, { key = it.trimEnd('\r', '\n') }, stringResource(R.string.jwt_secret), supportingText = if (isSample) stringResource(R.string.jwt_sample_secret, SAMPLE_SECRET) else null)
             Spacer(Modifier.height(8.dp))
-            FilterChip(base64Secret, { base64Secret = !base64Secret }, label = { Text("Base64 secret") })
+            FilterChip(base64Secret, { base64Secret = !base64Secret }, label = { Text(stringResource(R.string.jwt_base64_secret)) })
         }
         Spacer(Modifier.height(16.dp))
         val token = result?.getOrNull().orEmpty()
         result?.exceptionOrNull()?.let {
-            Text(it.message ?: "Could not sign the token.", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
+            Text(it.uiText()?.asString() ?: stringResource(R.string.jwt_error_sign), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
             Spacer(Modifier.height(8.dp))
         }
-        OutputPanel(token, label = "Token", sensitive = true)
+        OutputPanel(token, label = stringResource(R.string.jwt_token), sensitive = true)
         if (token.isNotEmpty()) {
             TextButton(onClick = { shareText(context, token) }, modifier = Modifier.align(Alignment.End)) {
                 Icon(Icons.Default.Share, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                 Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                Text("Share")
+                Text(stringResource(UiR.string.common_share))
             }
         }
     }
@@ -230,12 +233,12 @@ private fun JwtSecretField(value: String, onValueChange: (String) -> Unit, label
         trailingIcon = {
             Row {
                 if (value.isNotEmpty()) IconButton(onClick = { onValueChange("") }) {
-                    Icon(Icons.Default.Clear, contentDescription = "Clear $label")
+                    Icon(Icons.Default.Clear, contentDescription = stringResource(UiR.string.common_clear_named, label))
                 }
                 IconButton(onClick = { show = !show }) {
                     Icon(
                         if (show) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                        contentDescription = if (show) "Hide $label" else "Show $label"
+                        contentDescription = stringResource(if (show) R.string.jwt_hide_named else R.string.jwt_show_named, label)
                     )
                 }
             }

@@ -47,28 +47,28 @@ fun rememberTextFileOpener(
                 runCatching {
                     val bytes = context.contentResolver.openInputStream(uri)?.use { input ->
                         val data = input.readNBytesCompat(maxBytes + 1)
-                        require(data.size <= maxBytes) { tooLarge(maxBytes) }
+                        requireUi(data.size <= maxBytes) { tooLarge(maxBytes) }
                         data
-                    } ?: error("Could not open the file")
+                    } ?: throw UiException(R.string.common_file_open_failed)
                     displayName(context, uri) to decodeText(bytes)
                 }
             }
             loading = null
             result.onSuccess { (name, text) -> deliver(name, text) }
-                .onFailure { Toast.makeText(context, it.message ?: "Could not open the file", Toast.LENGTH_LONG).show() }
+                .onFailure { Toast.makeText(context, (it.uiText() ?: uiText(R.string.common_file_open_failed)).get(context.strings()), Toast.LENGTH_LONG).show() }
         }
     }
     return {
         try {
             launcher.launch(mimeTypes)
         } catch (e: ActivityNotFoundException) {
-            Toast.makeText(context, "No file manager found", Toast.LENGTH_LONG).show()
+            Toast.makeText(context, R.string.common_no_file_manager, Toast.LENGTH_LONG).show()
         }
     }
 }
 
 private fun tooLarge(maxBytes: Int) =
-    "File is larger than " + if (maxBytes >= 1024 * 1024) "${maxBytes / 1024 / 1024} MB" else "${maxBytes / 1024} KB"
+    uiText(R.string.common_file_too_large, if (maxBytes >= 1024 * 1024) "${maxBytes / 1024 / 1024} MB" else "${maxBytes / 1024} KB")
 
 /** Text of a file: UTF-16 when it starts with a UTF-16 byte order mark, otherwise UTF-8. The mark itself is dropped. */
 fun decodeText(bytes: ByteArray): String {
@@ -121,7 +121,7 @@ fun rememberFileSaver(mimeType: String, secret: Boolean = false): (fileName: Str
                 file?.delete()
                 bytes != null && writeUri(context, uri, bytes)
             }
-            Toast.makeText(context, if (ok) "Saved" else "Could not save the file", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, if (ok) R.string.common_saved else R.string.common_file_save_failed, Toast.LENGTH_SHORT).show()
         }
     }
     return remember(launcher, secret) {
@@ -138,14 +138,14 @@ fun rememberFileSaver(mimeType: String, secret: Boolean = false): (fileName: Str
                 }?.also { pendingPath = it } != null
                 if (!ready) {
                     picking[0] = false
-                    Toast.makeText(context, "Could not save the file", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, R.string.common_file_save_failed, Toast.LENGTH_SHORT).show()
                 } else try {
                     launcher.launch(fileName)
                 } catch (e: ActivityNotFoundException) {
                     picking[0] = false
                     pendingSecret = null
                     pendingPath = null
-                    Toast.makeText(context, "No file manager found", Toast.LENGTH_LONG).show()
+                    Toast.makeText(context, R.string.common_no_file_manager, Toast.LENGTH_LONG).show()
                 }
             }
         }
@@ -154,20 +154,18 @@ fun rememberFileSaver(mimeType: String, secret: Boolean = false): (fileName: Str
 
 /** Reads a content URI as text (see [decodeText]), failing with a readable message when it is larger than [maxBytes]. Call off the main thread. */
 fun readTextFile(context: Context, uri: Uri, maxBytes: Int = MAX_TEXT_FILE_BYTES): Result<String> = runCatching {
-    val bytes = context.contentResolver.openInputStream(uri)?.use { it.readNBytesCompat(maxBytes + 1) } ?: error("Could not open the file")
-    require(bytes.size <= maxBytes) { tooLarge(maxBytes) }
+    val bytes = context.contentResolver.openInputStream(uri)?.use { it.readNBytesCompat(maxBytes + 1) } ?: throw UiException(R.string.common_file_open_failed)
+    requireUi(bytes.size <= maxBytes) { tooLarge(maxBytes) }
     decodeText(bytes)
 }
 
 // The share intent carries the text twice, and the Binder limit is about 500 KB.
 private const val MAX_SHARED_CHARS = 100_000
 
-private const val TOO_LARGE_TO_SHARE = "Too large to share as text. Save it as a file instead."
-
 /** Opens the share sheet for plain text. */
 fun shareText(context: Context, text: String, subject: String? = null) {
     if (text.length > MAX_SHARED_CHARS) {
-        Toast.makeText(context, TOO_LARGE_TO_SHARE, Toast.LENGTH_LONG).show()
+        Toast.makeText(context, R.string.common_share_too_large, Toast.LENGTH_LONG).show()
         return
     }
     val send = Intent(Intent.ACTION_SEND).apply {
@@ -178,10 +176,10 @@ fun shareText(context: Context, text: String, subject: String? = null) {
     try {
         context.startActivity(Intent.createChooser(send, null))
     } catch (e: ActivityNotFoundException) {
-        Toast.makeText(context, "No app can receive shared text", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, R.string.common_no_share_target, Toast.LENGTH_SHORT).show()
     } catch (e: RuntimeException) {
         // TransactionTooLargeException arrives wrapped in a RuntimeException.
-        Toast.makeText(context, TOO_LARGE_TO_SHARE, Toast.LENGTH_LONG).show()
+        Toast.makeText(context, R.string.common_share_too_large, Toast.LENGTH_LONG).show()
     }
 }
 

@@ -9,6 +9,7 @@ import android.net.Uri
 import android.provider.OpenableColumns
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -52,6 +53,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -60,12 +63,17 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.designsystem.LocalSlabColor
 import com.cir0cuit.devtoys.core.ui.MonoTextField
+import com.cir0cuit.devtoys.core.ui.R as UiR
 import com.cir0cuit.devtoys.core.ui.SegmentedRow
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.UiText
+import com.cir0cuit.devtoys.core.ui.asString
 import com.cir0cuit.devtoys.core.ui.findActivity
 import com.cir0cuit.devtoys.core.ui.rememberText
 import com.cir0cuit.devtoys.core.ui.rememberTextFileOpener
 import com.cir0cuit.devtoys.core.ui.shareText
+import com.cir0cuit.devtoys.core.ui.uiPlural
+import com.cir0cuit.devtoys.core.ui.uiText
 import com.cir0cuit.devtoys.tools.base.Tool
 import com.cir0cuit.devtoys.tools.base.ToolCategory
 import com.cir0cuit.devtoys.tools.base.ToolDescriptor
@@ -75,7 +83,6 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import java.io.IOException
 import java.security.MessageDigest
-import java.util.Locale
 import java.util.zip.Adler32
 import java.util.zip.CRC32
 import java.util.zip.CRC32C
@@ -134,7 +141,9 @@ internal fun checksumMatches(pasted: String, digest: ByteArray): Boolean {
 /** [guessedName]: the checksum file held only the hash, so [name] comes from the checksum file's own name. */
 internal data class SumEntry(val algorithm: String, val name: String, val hex: String, val guessedName: Boolean = false)
 
-internal enum class VerifyStatus(val label: String) { OK("OK"), FAILED("Failed"), PENDING("Checking"), MISSING("Missing") }
+internal enum class VerifyStatus(@StringRes val label: Int) {
+    OK(R.string.hash_status_ok), FAILED(R.string.hash_status_failed), PENDING(R.string.hash_status_pending), MISSING(R.string.hash_status_missing)
+}
 
 private val GNU_LINE = Regex("^([0-9a-fA-F]+) [ *](.+)$")
 private val BSD_LINE = Regex("^([A-Za-z0-9-]+) ?\\((.+)\\) ?= ?([0-9a-fA-F]+)$")
@@ -218,11 +227,11 @@ internal class FileHashViewModel : ViewModel() {
 class HashCalculatorTool : Tool {
     override val descriptor = ToolDescriptor(
         id = "hash",
-        title = "Hash / Checksum",
-        description = "Hash text or files with MD5, SHA and CRC",
+        title = R.string.hash_title,
+        description = R.string.hash_description,
         icon = Icons.Default.Lock,
         category = ToolCategory.CRYPTOGRAPHY,
-        keywords = listOf("hash", "md5", "sha", "checksum", "file", "crc32", "sha256sum", "verify"),
+        keywords = R.string.hash_keywords,
         accepts = setOf(ShareKind.TEXT, ShareKind.FILE),
         fileTypes = setOf("*")
     )
@@ -249,7 +258,7 @@ class HashCalculatorTool : Tool {
         val sumsName = openedSums?.takeIf { sumsText.isNotEmpty() }
 
         var textResults by remember { mutableStateOf<List<FileHashes>>(emptyList()) }
-        var errorMessage by remember { mutableStateOf<String?>(null) }
+        var errorMessage by remember { mutableStateOf<UiText?>(null) }
         var hashing by remember { mutableStateOf(false) }
         var progress by remember { mutableFloatStateOf(0f) }
         // Counts choices, so choosing the same file again after it changed hashes it again.
@@ -292,7 +301,7 @@ class HashCalculatorTool : Tool {
                 textResults = try {
                     withContext(Dispatchers.Default) { listOf(FileHashes("", hashBytes(decodeInput(textInput, inputEncoding), needed))) }
                 } catch (e: IllegalArgumentException) {
-                    errorMessage = e.message
+                    errorMessage = e.uiText()
                     emptyList()
                 }
                 return@LaunchedEffect
@@ -310,7 +319,7 @@ class HashCalculatorTool : Tool {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                errorMessage = "Could not read the files. Choose them again."
+                errorMessage = uiText(R.string.hash_files_read_failed)
                 emptyList()
             }
             // Other files may have been chosen just now, before this effect is cancelled for them.
@@ -338,8 +347,8 @@ class HashCalculatorTool : Tool {
         val allText = if (isFileMode) checksumList(results, algorithms)
         else rows.joinToString("\n") { (label, v) -> "$label: ${v?.let { formatBytes(it, outputFormat) }.orEmpty()}" }
 
-        ToolScaffold(descriptor.title, modifier = modifier) {
-            SegmentedRow(listOf(false, true), isFileMode, { isFileMode = it }) { if (it) "Files" else "Text" }
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier) {
+            SegmentedRow(listOf(false, true), isFileMode, { isFileMode = it }) { stringResource(if (it) R.string.hash_mode_files else R.string.hash_mode_text) }
             Spacer(Modifier.height(16.dp))
 
             if (isFileMode) {
@@ -348,32 +357,32 @@ class HashCalculatorTool : Tool {
                     Icon(Icons.Default.FileOpen, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                     Spacer(Modifier.width(ButtonDefaults.IconSpacing))
                     val label = when {
-                        count == 0 -> "Choose files"
+                        count == 0 -> stringResource(R.string.hash_choose_files)
                         results.size == 1 -> results[0].name
-                        else -> "$count ${if (count == 1) "file" else "files"}"
+                        else -> pluralStringResource(R.plurals.hash_file_count, count, count)
                     }
                     Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 if (sumsName == null) {
-                    TextButton(onClick = openSums) { Text("Verify with a checksum file") }
+                    TextButton(onClick = openSums) { Text(stringResource(R.string.hash_verify_open)) }
                 } else {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            "Checking against $sumsName",
+                            stringResource(R.string.hash_verify_against, sumsName),
                             Modifier.weight(1f),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             style = MaterialTheme.typography.bodyMedium
                         )
                         IconButton(onClick = { openedSums = null; sumsText = "" }) {
-                            Icon(Icons.Default.Close, contentDescription = "Stop verifying")
+                            Icon(Icons.Default.Close, contentDescription = stringResource(R.string.hash_verify_stop))
                         }
                     }
                 }
             } else {
-                MonoTextField(textInput, { textInput = it }, "Text", minLines = 3)
+                MonoTextField(textInput, { textInput = it }, stringResource(R.string.hash_text_label), minLines = 3)
                 Spacer(Modifier.height(8.dp))
-                ChoiceRow("Input", INPUT_ENCODINGS, inputEncoding, { inputEncoding = it })
+                ChoiceRow(stringResource(R.string.hash_input_encoding), inputEncodings(), inputEncoding, { inputEncoding = it })
             }
             Spacer(Modifier.height(8.dp))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -389,32 +398,32 @@ class HashCalculatorTool : Tool {
                 }
             }
             Spacer(Modifier.height(8.dp))
-            ChoiceRow("Output", OUTPUT_FORMATS, outputFormat, { outputFormat = it })
+            ChoiceRow(stringResource(R.string.hash_output_format), OUTPUT_FORMATS, outputFormat, { outputFormat = it })
             Spacer(Modifier.height(8.dp))
             OutlinedTextField(
                 value = compareHash,
                 onValueChange = { compareHash = it },
-                label = { Text("Compare with a checksum (optional)") },
+                label = { Text(stringResource(R.string.hash_compare_label)) },
                 modifier = Modifier.fillMaxWidth(),
                 textStyle = CodeTextStyle,
                 singleLine = true,
                 shape = MaterialTheme.shapes.medium,
                 trailingIcon = {
                     IconButton(onClick = { clipboard.getText()?.text?.let { compareHash = it.trim() } }) {
-                        Icon(Icons.Default.ContentPaste, contentDescription = "Paste checksum")
+                        Icon(Icons.Default.ContentPaste, contentDescription = stringResource(R.string.hash_compare_paste))
                     }
                 },
                 isError = noMatch,
                 supportingText = when {
-                    match != null -> { { Text("Matches $match", color = MaterialTheme.colorScheme.primary) } }
-                    noMatch -> { { Text("No match. Check that the checksum is complete and its algorithm is selected.", color = MaterialTheme.colorScheme.error) } }
+                    match != null -> { { Text(stringResource(R.string.hash_compare_match, match), color = MaterialTheme.colorScheme.primary) } }
+                    noMatch -> { { Text(stringResource(R.string.hash_compare_no_match), color = MaterialTheme.colorScheme.error) } }
                     else -> null
                 }
             )
             Spacer(Modifier.height(16.dp))
 
             errorMessage?.let {
-                Text(it, color = MaterialTheme.colorScheme.error)
+                Text(it.asString(), color = MaterialTheme.colorScheme.error)
                 Spacer(Modifier.height(16.dp))
             }
             if (hashing) {
@@ -425,7 +434,7 @@ class HashCalculatorTool : Tool {
                 VerifySlab(remember(sumEntries, results, hashing) { verifyChecksums(sumEntries, results, hashing && results.isEmpty()) })
                 Spacer(Modifier.height(16.dp))
             } else if (isFileMode && sumsName != null) {
-                Text("No checksum lines found in $sumsName. Use the sha256sum or BSD format.", color = MaterialTheme.colorScheme.error)
+                Text(stringResource(R.string.hash_verify_no_lines, sumsName), color = MaterialTheme.colorScheme.error)
                 Spacer(Modifier.height(16.dp))
             }
             ResultSlab(rows.map { (label, v) -> label to (v?.let { formatBytes(it, outputFormat) } ?: "") }, marked = match)
@@ -434,12 +443,12 @@ class HashCalculatorTool : Tool {
                     TextButton(onClick = { clipboard.setText(AnnotatedString(allText)) }) {
                         Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                         Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                        Text("Copy all")
+                        Text(stringResource(R.string.hash_copy_all))
                     }
                     TextButton(onClick = { shareText(context, allText) }) {
                         Icon(Icons.Default.Share, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                         Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                        Text("Share")
+                        Text(stringResource(UiR.string.common_share))
                     }
                 }
             }
@@ -455,12 +464,11 @@ private const val MAX_OPEN_ENTRIES = 10
  * sums up what is left out. Without missing entries, for example while the file names are not known yet, the same
  * goes for the unfinished ones.
  */
-internal fun verifyRows(entries: List<Pair<String, VerifyStatus>>): Pair<List<Pair<String, VerifyStatus>>, String?> {
+internal fun verifyRows(entries: List<Pair<String, VerifyStatus>>): Pair<List<Pair<String, VerifyStatus>>, UiText?> {
     val openStatus = if (entries.any { it.second == VerifyStatus.MISSING }) VerifyStatus.MISSING else VerifyStatus.PENDING
     val (open, listed) = entries.partition { it.second == openStatus }
     if (open.size <= MAX_OPEN_ENTRIES) return listed + open to null
-    val count = "%,d".format(Locale.US, open.size)
-    return listed to if (openStatus == VerifyStatus.PENDING) "$count listed files are being checked" else "$count listed files were not chosen"
+    return listed to uiPlural(if (openStatus == VerifyStatus.PENDING) R.plurals.hash_verify_rest_pending else R.plurals.hash_verify_rest_missing, open.size)
 }
 
 @Composable
@@ -473,7 +481,7 @@ private fun VerifySlab(entries: List<Pair<String, VerifyStatus>>) {
                     Text(name, Modifier.weight(1f), style = CodeTextStyle, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Spacer(Modifier.width(8.dp))
                     Text(
-                        status.label,
+                        stringResource(status.label),
                         style = MaterialTheme.typography.labelLarge,
                         color = when (status) {
                             VerifyStatus.OK -> MaterialTheme.colorScheme.primary
@@ -483,7 +491,7 @@ private fun VerifySlab(entries: List<Pair<String, VerifyStatus>>) {
                     )
                 }
             }
-            if (summary != null) Text(summary, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (summary != null) Text(summary.asString(), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

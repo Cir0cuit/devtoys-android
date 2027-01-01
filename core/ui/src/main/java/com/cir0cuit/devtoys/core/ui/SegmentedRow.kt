@@ -39,7 +39,7 @@ fun FitText(text: String, modifier: Modifier = Modifier, style: TextStyle = Loca
 /** Full-width single choice for two to four short options. Labels shrink instead of being cut. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun <T> SegmentedRow(options: List<T>, selected: T, onSelect: (T) -> Unit, modifier: Modifier = Modifier, label: (T) -> String = { it.toString() }) {
+fun <T> SegmentedRow(options: List<T>, selected: T, onSelect: (T) -> Unit, modifier: Modifier = Modifier, label: @Composable (T) -> String = { it.toString() }) {
     SingleChoiceSegmentedButtonRow(modifier.fillMaxWidth()) {
         options.forEachIndexed { i, option ->
             SegmentedButton(

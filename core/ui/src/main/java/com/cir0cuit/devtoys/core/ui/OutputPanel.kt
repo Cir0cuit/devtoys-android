@@ -20,11 +20,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.designsystem.LocalSlabColor
-import java.util.Locale
 
 /**
  * Recessed, selectable mono pane for tool results. Only the first [MAX_SHOWN_CHARS] characters are laid out;
@@ -35,7 +35,7 @@ fun OutputPanel(
     content: String,
     modifier: Modifier = Modifier,
     isCopyable: Boolean = true,
-    label: String = "Output",
+    label: String = stringResource(R.string.common_output),
     sensitive: Boolean = false
 ) {
     val context = LocalContext.current
@@ -59,13 +59,13 @@ fun OutputPanel(
                 )
                 if (isCopyable && content.isNotEmpty()) {
                     IconButton(onClick = { if (sensitive) copySensitive(context, content) else clipboardManager.setText(AnnotatedString(content)) }) {
-                        Icon(Icons.Default.ContentCopy, contentDescription = "Copy $label", modifier = Modifier.size(20.dp))
+                        Icon(Icons.Default.ContentCopy, contentDescription = stringResource(R.string.common_copy_named, label), modifier = Modifier.size(20.dp))
                     }
                 }
             }
             SelectionContainer {
                 Text(
-                    text = shown.ifEmpty { "The result appears here." },
+                    text = shown.ifEmpty { stringResource(R.string.common_output_empty) },
                     style = CodeTextStyle,
                     color = if (content.isEmpty()) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp)
@@ -80,7 +80,7 @@ fun OutputPanel(
 @Composable
 fun LongTextNote(shown: Int, total: Int, modifier: Modifier = Modifier) {
     Text(
-        "Showing the first ${"%,d".format(Locale.US, shown)} of ${"%,d".format(Locale.US, total)} characters. Copy or save to get everything.",
+        stringResource(R.string.common_long_text_note, shown, total),
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp)

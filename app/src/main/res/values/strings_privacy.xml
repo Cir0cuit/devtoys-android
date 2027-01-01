@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The privacy policy in Settings. A translation says exactly what the English text says. -->
+<resources>
+    <string name="privacy_title">DEVTOYS PRIVACY POLICY</string>
+    <string name="privacy_updated">Last Updated: December 2026</string>
+    <string name="privacy_intro">DevToys is an open-source application maintained by Bartłomiej Aleksander Smolnik (Cir0cuit) (\"I\", \"me\", or \"my\"). This page informs you of my policies regarding the collection, use, and disclosure of personal data when you use the application (the \"Application\").</string>
+    <string name="privacy_zero_data_title">1. STRICT \"ZERO-DATA\" STANCE</string>
+    <string name="privacy_zero_data">The Application is built upon a fundamental commitment to privacy and data minimization. I do not collect, process, log, or transmit any personal data, usage analytics, telemetry data, or crash reports.</string>
+    <string name="privacy_local_title">2. LOCAL PROCESSING ONLY</string>
+    <string name="privacy_local">All operations and utilities provided by the Application process data strictly and exclusively on your local device. Your input data, configurations, and generated outputs never leave your device and are never routed through my servers or any third-party infrastructure. The Application is excluded from Android cloud backup. If you move to a new device with Android\'s direct transfer, your settings, favorites and an imported vendor list are copied to it.</string>
+    <string name="privacy_no_sharing_title">3. NO DATA COLLECTION OR SHARING</string>
+    <string name="privacy_no_sharing">Because the Application does not collect any data, there is absolutely no data sharing, selling, or distribution to any third parties, advertisers, or analytics providers. I do not track your behavior, nor do I build profiles based on your use of the Application.</string>
+    <string name="privacy_permissions_title">4. DEVICE PERMISSIONS</string>
+    <string name="privacy_permissions">The Application does not request any device permissions and has no network access. Taking a photo, picking an image and opening or saving a file go through Android\'s own screens, and the Application receives only the item you choose. The Application reads the clipboard only when you tap a Paste button, and writes to it only when you copy a result. If you import a MAC vendor list, it is stored only in the app\'s private storage and never leaves your device.</string>
+    <string name="privacy_shared_content_title">5. CONTENT SHARED FROM OTHER APPS</string>
+    <string name="privacy_shared_content">You can send text, images or files to the Application through the Android share menu, or open files with it from a file manager. Shared or opened content is only passed to the tool you choose (or the one tool that handles that file type), processed on your device and kept no longer than that tool keeps its input. Long texts may remain in the Application\'s private cache for about a day. It is never stored elsewhere or transmitted. The Application receives only what you explicitly share or open.</string>
+    <string name="privacy_children_title">6. CHILDREN\'S PRIVACY</string>
+    <string name="privacy_children">My strict zero-data policy applies universally. I do not collect any personally identifiable information from anyone, including children under the age of 13.</string>
+    <string name="privacy_changes_title">7. CHANGES TO THIS PRIVACY POLICY</string>
+    <string name="privacy_changes">Changes to this Privacy Policy are published in the Application and in the public source repository. Changes are effective when they are published.</string>
+    <string name="privacy_contact_title">8. CONTACT</string>
+    <string name="privacy_contact">If you have any questions about this Privacy Policy, please open an issue at:\n%1$s</string>
+    <!-- Shown under a translated policy only. -->
+    <string name="privacy_translation_note">This is a translation. If it differs from the English version, the English version applies.</string>
+</resources>

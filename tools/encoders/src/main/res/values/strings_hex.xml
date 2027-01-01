@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hex Encoder / Decoder. -->
+<resources>
+    <string name="hex_title">Hex Encoder / Decoder</string>
+    <string name="hex_description">Convert text to hex bytes and back</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="hex_keywords">hex, encode, hexdump, bytes, c array</string>
+
+    <!-- Label of the list to choose how the hex digits are written -->
+    <string name="hex_format">Format</string>
+    <!-- The choices: 4869, 48 69, 48:69, \x48\x69, 0x48 0x69, then source code of a language, then a hex dump -->
+    <string name="hex_format_plain">Plain</string>
+    <string name="hex_format_spaced">Spaced</string>
+    <string name="hex_format_colons">Colons</string>
+    <string name="hex_format_escaped">\\x escapes</string>
+    <string name="hex_format_list">0x list</string>
+    <string name="hex_format_c_array">C array</string>
+    <string name="hex_format_kotlin">Kotlin bytes</string>
+    <string name="hex_format_python">Python bytes</string>
+    <string name="hex_format_dump">Hex dump</string>
+    <!-- Option: write the hex digits as A-F instead of a-f -->
+    <string name="hex_uppercase">Uppercase</string>
+
+    <string name="hex_error_not_hex">The input contains characters that are not hex digits (0-9, a-f).</string>
+    <string name="hex_error_odd_length">Hex needs an even number of digits. Add a leading 0 or remove a digit.</string>
+    <!-- %1$s is the text that was found instead of a number -->
+    <string name="hex_error_byte_value">\'%1$s\' is not a byte value.</string>
+    <!-- hexdump -Cv is a command, keep it -->
+    <string name="hex_error_dump_repeated">This dump leaves out repeated lines (*). Make it again with hexdump -Cv.</string>
+    <!-- %1$s is the line -->
+    <string name="hex_error_dump_line">This line is not part of a hex dump: %1$s</string>
+</resources>

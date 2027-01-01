@@ -1,3 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">DevToys</string>
+    <string name="app_name" translatable="false">DevToys</string>
+
+    <!-- Bottom bar and screen titles -->
+    <string name="tab_tools">Tools</string>
+    <string name="tab_favorites">Favorites</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Tool list. %1$d is the number of tools, 57 or more. -->
+    <string name="tools_search">Search %1$d tools</string>
+    <string name="tools_search_clear">Clear search</string>
+    <string name="tools_search_empty">No tools match “%1$s”. Try a shorter word.</string>
+    <!-- Heading of the recently used tools -->
+    <string name="tools_recent">Recent</string>
+    <!-- A tool that is marked as a favorite. Read out by screen readers. -->
+    <string name="tools_favorite">Favorite</string>
+
+    <string name="favorites_empty">No favorites yet</string>
+    <string name="favorites_empty_note">Open a tool and tap the star, or long-press it in the list.</string>
+
+    <!-- Content sent from another app -->
+    <string name="share_no_tool">No tool can open this</string>
+    <!-- %1$s is the reason, a full sentence or a short phrase -->
+    <string name="share_open_failed">Could not open the file: %1$s</string>
+    <!-- Headings above a list of tools -->
+    <string name="share_open_image">Open image with</string>
+    <string name="share_open_text">Open text with</string>
+    <!-- %1$s is a file name -->
+    <string name="share_open_file">Open %1$s with</string>
+
+    <!-- Settings -->
+    <string name="settings_language">Language</string>
+    <!-- The app uses the language of the system -->
+    <string name="settings_language_system">System default</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_theme">Theme</string>
+    <!-- The theme follows the system -->
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <!-- Accent color -->
+    <string name="settings_accent">Accent</string>
+    <string name="settings_amoled">AMOLED black</string>
+    <string name="settings_amoled_note">Pure black background in dark theme</string>
+    <string name="settings_amoled_unavailable">Available in dark theme</string>
+    <string name="settings_display">Display</string>
+    <string name="settings_hide_status_bar">Hide status bar</string>
+    <string name="settings_accessibility">Accessibility</string>
+    <string name="settings_high_contrast">High contrast</string>
+    <string name="settings_high_contrast_note">Stronger text and outline contrast</string>
+    <string name="settings_about">About</string>
+    <string name="settings_report">Report a bug or request a feature</string>
+    <string name="settings_source">Source code</string>
+    <string name="settings_libraries">Open source licenses</string>
+    <string name="settings_license">License (Apache 2.0)</string>
+    <string name="settings_privacy">Privacy policy</string>
+    <!-- %1$s is a number such as 1.0.6 -->
+    <string name="settings_version">Version %1$s</string>
 </resources>

@@ -3,12 +3,18 @@ package com.cir0cuit.devtoys.ui
 import android.content.Context
 import android.view.inputmethod.InputMethodManager
 import android.widget.Toast
+import androidx.annotation.StringRes
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.stringResource
+import com.cir0cuit.devtoys.R
+import com.cir0cuit.devtoys.core.ui.R as UiR
 import com.cir0cuit.devtoys.core.ui.readTextFile
+import com.cir0cuit.devtoys.core.ui.strings
+import com.cir0cuit.devtoys.core.ui.uiText
 import com.cir0cuit.devtoys.tools.base.ShareKind
 import com.cir0cuit.devtoys.tools.base.extension
 import kotlinx.coroutines.Dispatchers
@@ -69,12 +75,12 @@ import com.cir0cuit.devtoys.tools.base.kind
 import com.cir0cuit.devtoys.tools.base.ToolRegistry
 import kotlinx.coroutines.launch
 
-private data class Tab(val label: String, val selectedIcon: ImageVector, val icon: ImageVector)
+private data class Tab(@StringRes val label: Int, val selectedIcon: ImageVector, val icon: ImageVector)
 
 private val tabs = listOf(
-    Tab("Tools", Icons.Filled.Build, Icons.Outlined.Build),
-    Tab("Favorites", Icons.Filled.Star, Icons.Filled.StarBorder),
-    Tab("Settings", Icons.Filled.Settings, Icons.Outlined.Settings),
+    Tab(R.string.tab_tools, Icons.Filled.Build, Icons.Outlined.Build),
+    Tab(R.string.tab_favorites, Icons.Filled.Star, Icons.Filled.StarBorder),
+    Tab(R.string.tab_settings, Icons.Filled.Settings, Icons.Outlined.Settings),
 )
 
 /** Hosts the tabs and the open tool. [onShareDone] is called once [shared] was handed to a tool or dismissed. */
@@ -166,7 +172,7 @@ fun MainScreen(
                                 selected = selected,
                                 onClick = { dropFocus(); selectedTab = index },
                                 icon = { Icon(if (selected) tab.selectedIcon else tab.icon, contentDescription = null) },
-                                label = { FitText(tab.label) }
+                                label = { FitText(stringResource(tab.label)) }
                             )
                         }
                     }
@@ -205,7 +211,7 @@ fun MainScreen(
             var picked by remember(shared) { mutableStateOf(onlyTool) }
             LaunchedEffect(shared, picked) {
                 if (candidates.isEmpty()) {
-                    Toast.makeText(context, "No tool can open this", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, R.string.share_no_tool, Toast.LENGTH_SHORT).show()
                     onShareDone()
                 }
                 val tool = picked ?: return@LaunchedEffect
@@ -216,7 +222,7 @@ fun MainScreen(
                         onShareDone()
                     }
                     .onFailure {
-                        Toast.makeText(context, "Could not open the file: ${it.message}", Toast.LENGTH_LONG).show()
+                        Toast.makeText(context, it.uiText()?.let { reason -> context.getString(R.string.share_open_failed, reason.get(context.strings())) } ?: context.getString(UiR.string.common_file_open_failed), Toast.LENGTH_LONG).show()
                         // Another tool in the list may still take it.
                         if (onlyTool == null) picked = null else onShareDone()
                     }
@@ -251,9 +257,9 @@ private fun ShareSheet(
     ModalBottomSheet(onDismissRequest = onDismiss, containerColor = MaterialTheme.colorScheme.background) {
         Text(
             when (shared) {
-                is SharedContent.Image -> "Open image with"
-                is SharedContent.File -> "Open ${shared.name} with"
-                is SharedContent.Text -> "Open text with"
+                is SharedContent.Image -> stringResource(R.string.share_open_image)
+                is SharedContent.File -> stringResource(R.string.share_open_file, shared.name)
+                is SharedContent.Text -> stringResource(R.string.share_open_text)
             },
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp)

@@ -1,5 +1,7 @@
 package com.cir0cuit.devtoys.tools.developer
 
+import com.cir0cuit.devtoys.core.testing.EnglishStrings
+import com.cronutils.descriptor.CronDescriptor
 import com.cronutils.model.time.ExecutionTime
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -7,13 +9,15 @@ import org.junit.Test
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.time.temporal.ChronoUnit
+import java.util.Locale
 
 class CronLogicTest {
+    private val english = EnglishStrings(R.string::class.java, R.plurals::class.java)
     private val utc = ZoneId.of("UTC")
     private val noon = ZonedDateTime.of(2026, 10, 17, 12, 0, 0, 0, utc) // a Saturday
 
-    private fun next(d: CronDialect, e: String) = ExecutionTime.forCron(parseCron(d, e).first).nextExecution(noon).get()
-    private fun reason(block: () -> Any) = runCatching(block).exceptionOrNull()?.message.orEmpty()
+    private fun next(d: CronDialect, e: String) = ExecutionTime.forCron(parseCron(d, e)).nextExecution(noon).get()
+    private fun reason(block: () -> Any) = english.of(runCatching(block).exceptionOrNull()).orEmpty()
 
     @Test fun dialectsParse() {
         assertEquals(ZonedDateTime.of(2026, 10, 19, 9, 0, 0, 0, utc), next(CronDialect.UNIX, "0 9 * * MON-FRI"))
@@ -25,16 +29,58 @@ class CronLogicTest {
         assertTrue(runCatching { parseCron(CronDialect.UNIX, "0 0 9 * * *") }.isFailure)
     }
 
+    /** The words match the library's own English description. */
+    @Test fun describesLikeCronUtils() {
+        fun check(d: CronDialect, vararg expressions: String) = expressions.forEach {
+            val cron = parseCron(d, it)
+            assertEquals(it, CronDescriptor.instance(Locale.ENGLISH).describe(cron), describeCron(cron, english))
+        }
+        check(
+            CronDialect.UNIX, "*/5 * * * *", "* * * * *", "0 * * * *", "7 * * * *", "30 9 * * *", "*/5 9 * * *", "* 9 * * *", "0 */2 * * *", "5 */2 * * *",
+            "0 9-17 * * *", "*/15 9-17 * * 1-5", "0 9,12,18 * * *", "0 9,12 1 1 *", "5,10-20 * * * *", "10-20 9 * * *", "10-20/5 * * * *", "0 0 1,15 * 5",
+            "0 0 */2 */3 *", "0 0 * 1-6/2 *", "0 0 * * 1,3,5", "0 0 * * 0", "0 0 * 2-4 6-7", "0 0 5 6 *", "0 0 1-5,10 * *", "0/5 * * * *", "0 1/1 * * *", "@daily"
+        )
+        check(
+            CronDialect.QUARTZ, "* * * * * ?", "7 * * * * ?", "5 7 * * * ?", "0 0 9 L * ?", "0 0 9 LW * ?", "0 0 9 L-1 * ?", "0 0 9 L-3 * ?", "0 0 9 15W * ?",
+            "0 0 9 ? * 6#3", "0 0 9 ? * 6L", "* 30 9 * * ?", "* 10-20 11 * * ?", "0 10-20 11 * * ?", "* 5 * * * ?", "* 5,10 * * * ?",
+            "* * 9,10 * * ?", "5 30 9 * * ?", "0 0 9 ? * 2-6 2027", "0 0 9 ? * 2-6 2027-2030", "0 0 9 ? * 2-6 2027/2", "0 0 9 ? * 2,4 2027,2028",
+            "5 0 9-17 * * ?", "0 0 9 ? * 1-7", "0 0 9 ? * SUN-TUE", "0 0 9 1/1 * ?", "*/5 1-10 * * * ?",
+            "0 0 9 ? * 7L", "0 0 9 ? * 1L", "0 0 9 ? * 6-2"
+        )
+        check(CronDialect.SPRING, "0 0 9 * * 0", "0 0 9 * * 7", "0 0 9 * * 5L", "0 0 9 * * 5#2", "0 0 9 L * *")
+    }
+
+    @Test fun describesWhatCronUtilsGetsWrong() {
+        fun describe(d: CronDialect, e: String) = describeCron(parseCron(d, e), english)
+        assertEquals("every hour at minute 5", describe(CronDialect.UNIX, "5 1/1 * * *"))
+        assertEquals("at 00:00 every 2 days", describe(CronDialect.UNIX, "0 0 * * */2"))
+        assertEquals("every 2 hours at minute 10 and second 5", describe(CronDialect.QUARTZ, "5 10 */2 * * ?"))
+        assertEquals("every 2 hours between 9 and 17 at minute 30 every day between Monday and Friday", describe(CronDialect.UNIX, "30 9-17/2 * * 1-5"))
+        assertEquals("every second at 11 hour", describe(CronDialect.QUARTZ, "* * 11 * * ?"))
+        assertEquals("every second at 0 minute every hour between 9 and 17", describe(CronDialect.QUARTZ, "* 0 9-17 * * ?"))
+        assertEquals("every 10 seconds at 0 minute at 9 hour", describe(CronDialect.QUARTZ, "*/10 0 9 * * ?"))
+        assertEquals("at 5 second every 5 minutes", describe(CronDialect.QUARTZ, "5 */5 * * * ?"))
+        assertEquals("at 09:00 at Saturday day", describe(CronDialect.QUARTZ, "0 0 9 ? * L"))
+        assertEquals("at 09:00 at Monday and Saturday days", describe(CronDialect.QUARTZ, "0 0 9 ? * 2,L"))
+        assertEquals("at 09:00 at day 15 and last day of month", describe(CronDialect.QUARTZ, "0 0 9 L,15 * ?"))
+        assertEquals("at 09:00 at day Monday and last Friday of every month", describe(CronDialect.QUARTZ, "0 0 9 ? * 2,6L"))
+        assertEquals(
+            "at 1 and 2 minutes and every minute between 10 and 20, every minute between 30 and 40 and every minute between 50 and 55",
+            describe(CronDialect.UNIX, "1,2,10-20,30-40,50-55 * * * *")
+        )
+    }
+
     @Test fun rangeErrorNamesFieldAndRange() {
+        fun field(d: CronDialect, e: String) = english.get(cronRangeError(d, e)!!.field)
         val unix = cronRangeError(CronDialect.UNIX, "61 * * * *")!!
-        assertEquals("Minute", unix.field)
-        assertEquals("Minute 61 is out of range. Unix allows 0-59.", unix.message)
-        assertEquals("Hour 99 is out of range. cron4j allows 0-23.", cronRangeError(CronDialect.CRON4J, "* 99 * * *")!!.message)
-        assertEquals("Day of week", cronRangeError(CronDialect.CRON4J, "0 0 * * 1-7")!!.field)
-        assertEquals("Second", cronRangeError(CronDialect.SPRING, "60 0 0 * * *")!!.field)
-        assertEquals("Day of week", cronRangeError(CronDialect.QUARTZ, "0 0 0 ? * 0")!!.field)
-        assertEquals("Month", cronRangeError(CronDialect.AWS, "cron(0 0 ? 13 * *)")!!.field)
-        assertEquals("Hour", cronRangeError(CronDialect.AWS, buildCron(CronDialect.AWS, "0", "*", "99", "*", "*", "*"))!!.field)
+        assertEquals("Minute", english.get(unix.field))
+        assertEquals("Minute 61 is out of range. Unix allows 0-59.", english.of(unix.text))
+        assertEquals("Hour 99 is out of range. cron4j allows 0-23.", english.of(cronRangeError(CronDialect.CRON4J, "* 99 * * *")!!.text))
+        assertEquals("Day of week", field(CronDialect.CRON4J, "0 0 * * 1-7"))
+        assertEquals("Second", field(CronDialect.SPRING, "60 0 0 * * *"))
+        assertEquals("Day of week", field(CronDialect.QUARTZ, "0 0 0 ? * 0"))
+        assertEquals("Month", field(CronDialect.AWS, "cron(0 0 ? 13 * *)"))
+        assertEquals("Hour", field(CronDialect.AWS, buildCron(CronDialect.AWS, "0", "*", "99", "*", "*", "*")))
         // Steps and nth weekday are not field values.
         assertEquals(null, cronRangeError(CronDialect.UNIX, "*/90 * * * *"))
         assertEquals(null, cronRangeError(CronDialect.QUARTZ, "0 0 0 ? * 2#5"))
@@ -152,10 +198,10 @@ class CronLogicTest {
     @Test fun quartzRangesMayWrapAround() {
         assertEquals("0 0,1,22,23 * * *", unix(CronDialect.QUARTZ, "0 0 22-1 * * ?"))
         assertEquals("0 0 1 1,2,11,12 *", unix(CronDialect.QUARTZ, "0 0 0 1 NOV-FEB ?"))
-        val runs = cronRuns(parseCron(CronDialect.QUARTZ, "0 0 22-1 * * ?").first, noon, ChronoUnit.SECONDS, 4)
+        val runs = cronRuns(parseCron(CronDialect.QUARTZ, "0 0 22-1 * * ?"), noon, ChronoUnit.SECONDS, 4)
         assertEquals(listOf(10L, 11L, 12L, 13L).map { noon.plusHours(it) }, runs.next)
         // 58-1 in the seconds field: 12:00:01, then :58, :59, 12:01:00 and 12:01:01.
-        val seconds = cronRuns(parseCron(CronDialect.QUARTZ, "58-1 * * * * ?").first, noon, ChronoUnit.SECONDS, 5)
+        val seconds = cronRuns(parseCron(CronDialect.QUARTZ, "58-1 * * * * ?"), noon, ChronoUnit.SECONDS, 5)
         assertEquals(listOf(1L, 58L, 59L, 60L, 61L).map { noon.plusSeconds(it) }, seconds.next)
     }
 
@@ -182,9 +228,9 @@ class CronLogicTest {
     }
 
     @Test fun dayRuleIsNamedWhenBothDaysAreSet() {
-        assertTrue(dayRule(CronDialect.UNIX, "0 0 13 * 5")!!.contains("either"))
-        assertTrue(dayRule(CronDialect.SPRING, "0 0 0 13 * 5")!!.contains("both"))
-        assertTrue(dayRule(CronDialect.UNIX, "0 0 */2 * 1")!!.contains("Kubernetes"))
+        assertTrue(english.of(dayRule(CronDialect.UNIX, "0 0 13 * 5"))!!.contains("either"))
+        assertTrue(english.of(dayRule(CronDialect.SPRING, "0 0 0 13 * 5"))!!.contains("both"))
+        assertTrue(english.of(dayRule(CronDialect.UNIX, "0 0 */2 * 1"))!!.contains("Kubernetes"))
         assertEquals(null, dayRule(CronDialect.UNIX, "0 0 * * 5"))
         assertEquals(null, dayRule(CronDialect.UNIX, "0 0 */1 * 1"))
         assertEquals(null, dayRule(CronDialect.UNIX, "0 0 13 * */1"))
@@ -193,11 +239,11 @@ class CronLogicTest {
     }
 
     @Test fun currentRunIsTheLatestPreviousOne() {
-        val cron = parseCron(CronDialect.UNIX, "*/5 * * * *").first
+        val cron = parseCron(CronDialect.UNIX, "*/5 * * * *")
         val runs = cronRuns(cron, noon.plusMinutes(5).plusSeconds(30), ChronoUnit.MINUTES, 2)
         assertEquals(listOf(noon.plusMinutes(10), noon.plusMinutes(15)), runs.next)
         assertEquals(listOf(noon.plusMinutes(5), noon), runs.previous)
-        val seconds = cronRuns(parseCron(CronDialect.SPRING, "0 */5 * * * *").first, noon.plusMinutes(4).plusSeconds(59), ChronoUnit.SECONDS, 1)
+        val seconds = cronRuns(parseCron(CronDialect.SPRING, "0 */5 * * * *"), noon.plusMinutes(4).plusSeconds(59), ChronoUnit.SECONDS, 1)
         assertEquals(listOf(noon.plusMinutes(5)), seconds.next)
         assertEquals(listOf(noon), seconds.previous)
     }

@@ -39,6 +39,7 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -52,6 +53,7 @@ import com.cir0cuit.devtoys.core.ui.rememberFileSaver
 import com.cir0cuit.devtoys.core.ui.rememberTextFileOpener
 import com.cir0cuit.devtoys.core.ui.shareText
 import com.google.gson.JsonElement
+import com.cir0cuit.devtoys.core.ui.R as UiR
 
 private const val TREE_ROW_STEP = 500
 
@@ -65,8 +67,8 @@ internal fun FileInput(value: String, onValueChange: (String) -> Unit, label: St
     val open = rememberTextFileOpener(mimeTypes) { _, text -> onValueChange(text) }
     MonoTextField(value, onValueChange, label, minLines = minLines, isError = isError, pasteButton = false)
     FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-        IconTextButton(Icons.Default.FolderOpen, "Open file", open)
-        IconTextButton(Icons.Default.ContentPaste, "Paste") { clipboard.getText()?.text?.let(onValueChange) }
+        IconTextButton(Icons.Default.FolderOpen, stringResource(UiR.string.common_open_file), open)
+        IconTextButton(Icons.Default.ContentPaste, stringResource(UiR.string.common_paste)) { clipboard.getText()?.text?.let(onValueChange) }
     }
 }
 
@@ -77,8 +79,8 @@ internal fun OutputActions(text: String, fileName: String, mimeType: String) {
     val context = LocalContext.current
     val save = rememberFileSaver(mimeType)
     FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-        IconTextButton(Icons.Default.Save, "Save as") { save(fileName, text.toByteArray()) }
-        IconTextButton(Icons.Default.Share, "Share") { shareText(context, text) }
+        IconTextButton(Icons.Default.Save, stringResource(R.string.json_save_as)) { save(fileName, text.toByteArray()) }
+        IconTextButton(Icons.Default.Share, stringResource(UiR.string.common_share)) { shareText(context, text) }
     }
 }
 
@@ -92,7 +94,7 @@ internal fun ConvertedPanel(result: Converted, label: String, fileName: String, 
     }
     if (result.text.isNotEmpty()) {
         OutputActions(result.text, fileName, mimeType)
-        IconTextButton(Icons.Default.SwapVert, "Use result as input", onUseAsInput)
+        IconTextButton(Icons.Default.SwapVert, stringResource(R.string.json_use_result), onUseAsInput)
     }
 }
 
@@ -129,16 +131,16 @@ internal fun JsonTree(root: JsonElement, modifier: Modifier = Modifier) {
                                     if (container) toggled = if (row.path in toggled) toggled - row.path else toggled + row.path
                                     else copy(if (row.value.isJsonPrimitive) row.value.asString else "null")
                                 },
-                                onClickLabel = if (!container) "Copy value" else if (row.expanded) "Collapse" else "Expand",
+                                onClickLabel = stringResource(if (!container) R.string.json_tree_copy_value else if (row.expanded) R.string.json_tree_collapse else R.string.json_tree_expand),
                                 onLongClick = { copy(row.path) },
-                                onLongClickLabel = "Copy path"
+                                onLongClickLabel = stringResource(R.string.json_tree_copy_path)
                             )
                             .padding(start = (8 + row.depth * 16).dp, end = 8.dp, top = 4.dp, bottom = 4.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         if (container) Icon(
                             Icons.Default.ExpandMore,
-                            contentDescription = if (row.expanded) "Collapse" else "Expand",
+                            contentDescription = stringResource(if (row.expanded) R.string.json_tree_collapse else R.string.json_tree_expand),
                             modifier = Modifier.size(16.dp).rotate(if (row.expanded) 0f else -90f)
                         ) else Spacer(Modifier.width(16.dp))
                         Spacer(Modifier.width(4.dp))
@@ -156,9 +158,9 @@ internal fun JsonTree(root: JsonElement, modifier: Modifier = Modifier) {
                 }
             }
             // Rows are not lazy, so more are added in steps instead of all at once.
-            if (rows.size > limit) TextButton(onClick = { limit += TREE_ROW_STEP }, modifier = Modifier.padding(horizontal = 4.dp)) { Text("Show $TREE_ROW_STEP more") }
+            if (rows.size > limit) TextButton(onClick = { limit += TREE_ROW_STEP }, modifier = Modifier.padding(horizontal = 4.dp)) { Text(stringResource(R.string.json_tree_show_more, TREE_ROW_STEP)) }
             Text(
-                "Tap to expand or copy a value. Long-press to copy its path.",
+                stringResource(R.string.json_tree_hint),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)

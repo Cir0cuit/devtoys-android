@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Text Statistics -->
+<resources>
+    <string name="text_stats_title">Text Statistics</string>
+    <string name="text_stats_description">Count characters, words, lines and bytes</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="text_stats_keywords">count, statistics, analyzer, length, words, characters, bytes, graphemes, lines</string>
+
+    <!-- Labels, each with a number below it -->
+    <string name="text_stats_chars">Characters (UTF-16 units)</string>
+    <!-- Unicode code points -->
+    <string name="text_stats_code_points">Code points</string>
+    <string name="text_stats_graphemes">Graphemes (visible characters)</string>
+    <string name="text_stats_words">Words</string>
+    <string name="text_stats_sentences">Sentences</string>
+    <string name="text_stats_lines">Lines</string>
+    <!-- %1$d is the number of all lines, %2$d the number of lines that are not blank, which picks the plural form -->
+    <plurals name="text_stats_lines_value">
+        <item quantity="one">%1$d (%2$d not blank)</item>
+        <item quantity="other">%1$d (%2$d not blank)</item>
+    </plurals>
+    <string name="text_stats_longest_line">Longest line</string>
+    <plurals name="text_stats_longest_line_value">
+        <item quantity="one">%1$d character</item>
+        <item quantity="other">%1$d characters</item>
+    </plurals>
+    <!-- The kind of line break: LF, CRLF, None or Mixed -->
+    <string name="text_stats_line_endings">Line endings</string>
+    <!-- The text has no line endings -->
+    <string name="text_stats_line_endings_none">None</string>
+    <!-- %1$s is a list such as "1 LF, 1 CRLF" -->
+    <string name="text_stats_line_endings_mixed">Mixed (%1$s)</string>
+    <string name="text_stats_bytes">Bytes</string>
+    <!-- The text has characters that the encoding Latin-1 does not have -->
+    <string name="text_stats_latin1_not_encodable">Latin-1 not encodable</string>
+    <string name="text_stats_reading_time">Reading time</string>
+    <!-- min = minutes -->
+    <string name="text_stats_under_one_minute">under 1 min</string>
+    <plurals name="text_stats_minutes">
+        <item quantity="one">%1$d min</item>
+        <item quantity="other">%1$d min</item>
+    </plurals>
+    <!-- Heading: the most frequent words -->
+    <string name="text_stats_top_words">Top words</string>
+</resources>

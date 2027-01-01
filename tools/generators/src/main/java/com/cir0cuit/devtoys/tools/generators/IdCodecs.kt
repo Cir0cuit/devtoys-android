@@ -1,5 +1,11 @@
 package com.cir0cuit.devtoys.tools.generators
 
+import androidx.annotation.StringRes
+import com.cir0cuit.devtoys.core.ui.Strings
+import com.cir0cuit.devtoys.core.ui.UiException
+import com.cir0cuit.devtoys.core.ui.UiText
+import com.cir0cuit.devtoys.core.ui.requireUi
+import com.cir0cuit.devtoys.core.ui.uiText
 import java.math.BigInteger
 import java.nio.ByteBuffer
 import java.security.MessageDigest
@@ -55,7 +61,13 @@ private fun ByteArray.toHex() = joinToString("") { "%02x".format(it) }
 
 // ---- Tokens ----
 
-internal enum class TokenEncoding(val label: String) { HEX("Hex"), BASE64("Base64"), BASE64URL("Base64url"), BASE32("Base32"), BASE58("Base58") }
+internal enum class TokenEncoding(val label: UiText) {
+    HEX(uiText(R.string.idgen_hex)),
+    BASE64(UiText.Plain("Base64")),
+    BASE64URL(UiText.Plain("Base64url")),
+    BASE32(UiText.Plain("Base32")),
+    BASE58(UiText.Plain("Base58")),
+}
 
 internal fun base32(bytes: ByteArray): String {
     val sb = StringBuilder()
@@ -89,7 +101,15 @@ internal fun encodeToken(bytes: ByteArray, encoding: TokenEncoding): String = wh
 
 // ---- UUID ----
 
-internal enum class UuidVersion(val label: String) { V4("v4 random"), V7("v7 time-ordered"), V1("v1 time + node"), V5("v5 name, SHA-1"), V3("v3 name, MD5"), NIL("Nil"), MAX("Max") }
+internal enum class UuidVersion(@StringRes val label: Int) {
+    V4(R.string.uuid_version_v4),
+    V7(R.string.uuid_version_v7),
+    V1(R.string.uuid_version_v1),
+    V5(R.string.uuid_version_v5),
+    V3(R.string.uuid_version_v3),
+    NIL(R.string.uuid_version_nil),
+    MAX(R.string.uuid_version_max),
+}
 
 internal val UUID_NAMESPACES = linkedMapOf(
     "DNS" to "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
@@ -140,7 +160,12 @@ internal fun uuidNameBased(namespace: UUID, name: String, sha1: Boolean): UUID {
 internal val UUID_NIL = UUID(0, 0)
 internal val UUID_MAX = UUID(-1, -1)
 
-internal enum class UuidFormat(val label: String) { STANDARD("Plain"), BRACES("Braces"), URN("URN"), BASE64("Base64") }
+internal enum class UuidFormat(val label: UiText) {
+    STANDARD(uiText(R.string.uuid_format_plain)),
+    BRACES(uiText(R.string.uuid_format_braces)),
+    URN(UiText.Plain("URN")),
+    BASE64(UiText.Plain("Base64")),
+}
 
 internal fun formatUuid(u: UUID, format: UuidFormat, uppercase: Boolean, hyphens: Boolean): String {
     if (format == UuidFormat.BASE64) return Base64.getEncoder().encodeToString(uuidBytes(u))
@@ -249,73 +274,84 @@ internal fun parseKsuid(text: String): ByteArray? {
 
 // ---- Inspector ----
 
-private fun timeRows(ms: Long): List<Pair<String, String>> {
+private fun timeRows(ms: Long, strings: Strings): List<Pair<String, String>> {
     val instant = Instant.ofEpochMilli(ms)
     return listOf(
-        "Time (UTC)" to instant.toString(),
-        "Local time" to instant.atZone(ZoneId.systemDefault()).truncatedTo(ChronoUnit.MILLIS).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME),
-        "Unix ms" to ms.toString(),
+        strings.get(R.string.idinspect_time_utc) to instant.toString(),
+        strings.get(R.string.idinspect_time_local) to instant.atZone(ZoneId.systemDefault()).truncatedTo(ChronoUnit.MILLIS).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME),
+        strings.get(R.string.idinspect_unix_ms) to ms.toString(),
     )
 }
 
-private fun uuidRows(u: UUID, type: String): List<Pair<String, String>> {
-    val variant = when (u.variant()) { 0 -> "NCS (legacy)"; 2 -> "RFC 9562"; 6 -> "Microsoft (legacy)"; else -> "Reserved" }
+private fun uuidRows(u: UUID, type: String, strings: Strings): List<Pair<String, String>> {
+    val variant = when (u.variant()) {
+        0 -> strings.get(R.string.idinspect_variant_ncs)
+        2 -> "RFC 9562"
+        6 -> strings.get(R.string.idinspect_variant_microsoft)
+        else -> strings.get(R.string.idinspect_variant_reserved)
+    }
     val version = when {
-        u == UUID_NIL -> "Nil"
-        u == UUID_MAX -> "Max"
+        u == UUID_NIL -> strings.get(R.string.uuid_version_nil)
+        u == UUID_MAX -> strings.get(R.string.uuid_version_max)
         u.variant() == 2 -> "v${u.version()}"
-        else -> "n/a"
+        else -> strings.get(R.string.idinspect_version_none)
     }
-    val rows = mutableListOf("Type" to type, "Version" to version, "Variant" to variant)
-    uuidTimestampMs(u)?.let { rows += timeRows(it) }
+    val rows = mutableListOf(
+        strings.get(R.string.idinspect_type) to type,
+        strings.get(R.string.idinspect_version) to version,
+        strings.get(R.string.idinspect_variant) to variant,
+    )
+    uuidTimestampMs(u)?.let { rows += timeRows(it, strings) }
     if (u.variant() == 2 && u.version() == 1) {
-        rows += "Clock sequence" to u.clockSequence().toString()
-        rows += "Node" to "%012x".format(u.node()).chunked(2).joinToString(":")
+        rows += strings.get(R.string.idinspect_clock_sequence) to u.clockSequence().toString()
+        rows += strings.get(R.string.idinspect_node) to "%012x".format(u.node()).chunked(2).joinToString(":")
     }
-    rows += "Canonical" to u.toString()
-    rows += "Braced, uppercase" to "{${u.toString().uppercase()}}"
+    rows += strings.get(R.string.idinspect_canonical) to u.toString()
+    rows += strings.get(R.string.idinspect_braced_uppercase) to "{${u.toString().uppercase()}}"
     rows += "Base64" to formatUuid(u, UuidFormat.BASE64, false, true)
-    rows += "As ULID" to encodeBase(BigInteger(1, uuidBytes(u)), CROCKFORD32, 26)
+    rows += strings.get(R.string.idinspect_as_ulid) to encodeBase(BigInteger(1, uuidBytes(u)), CROCKFORD32, 26)
     return rows
 }
 
 /**
  * Detects the ID type of [input], ignoring the spaces a wrapped ID has inside, and returns label/value rows.
- * Throws [IllegalArgumentException] with a user-facing message when nothing matches.
+ * Throws [UiException] when nothing matches.
  */
-internal fun inspectId(input: String): List<Pair<String, String>> {
+internal fun inspectId(input: String, strings: Strings): List<Pair<String, String>> {
     val s = input.filterNot(Char::isWhitespace)
-    require(s.isNotEmpty()) { "Paste an ID to inspect it." }
+    requireUi(s.isNotEmpty()) { uiText(R.string.idinspect_error_empty) }
     val isHex = s.all { it.isDigit() || it.lowercaseChar() in 'a'..'f' }
-    parseUuid(s)?.let { return uuidRows(it, "UUID") }
-    parseUuidBase64(s)?.let { return uuidRows(it, "UUID (Base64)") }
+    parseUuid(s)?.let { return uuidRows(it, "UUID", strings) }
+    parseUuidBase64(s)?.let { return uuidRows(it, "UUID (Base64)", strings) }
     if (s.length == 24 && isHex) {
         val seconds = s.substring(0, 8).toLong(16)
-        return listOf("Type" to "MongoDB ObjectId") + timeRows(seconds * 1000) +
-            listOf("Random / process" to s.substring(8, 18), "Counter" to s.substring(18).toLong(16).toString())
+        return listOf(strings.get(R.string.idinspect_type) to "MongoDB ObjectId") + timeRows(seconds * 1000, strings) +
+            listOf(
+                strings.get(R.string.idinspect_random_process) to s.substring(8, 18),
+                strings.get(R.string.idinspect_counter) to s.substring(18).toLong(16).toString(),
+            )
     }
     parseUlid(s)?.let { v ->
         val uuid = bytesToUuid(v.toFixedBytes(16))
-        return listOf("Type" to "ULID") + timeRows(v.shiftRight(80).toLong()) +
-            listOf("Randomness" to s.uppercase().substring(10), "As UUID" to uuid.toString())
+        return listOf(strings.get(R.string.idinspect_type) to "ULID") + timeRows(v.shiftRight(80).toLong(), strings) +
+            listOf(strings.get(R.string.idinspect_randomness) to s.uppercase().substring(10), strings.get(R.string.idinspect_as_uuid) to uuid.toString())
     }
     parseKsuid(s)?.let { b ->
         val seconds = ByteBuffer.wrap(b).int.toLong() and 0xFFFFFFFFL
-        return listOf("Type" to "KSUID") + timeRows((seconds + KSUID_EPOCH) * 1000) + listOf("Payload" to b.copyOfRange(4, 20).toHex())
+        return listOf(strings.get(R.string.idinspect_type) to "KSUID") + timeRows((seconds + KSUID_EPOCH) * 1000, strings) +
+            listOf(strings.get(R.string.idinspect_payload) to b.copyOfRange(4, 20).toHex())
     }
     if (s.length in 15..19 && s.all { it.isDigit() }) {
-        val id = s.toLongOrNull() ?: throw IllegalArgumentException("$s is too large for a 64-bit Snowflake ID.")
+        val id = s.toLongOrNull() ?: throw UiException(R.string.idinspect_error_snowflake_too_large, s)
         val d = decodeSnowflake(id, DISCORD_EPOCH)
         val t = decodeSnowflake(id, TWITTER_EPOCH)
         return listOf(
-            "Type" to "Snowflake",
-            "Discord time (UTC)" to Instant.ofEpochMilli(d.epochMs).toString(),
-            "Twitter / X time (UTC)" to Instant.ofEpochMilli(t.epochMs).toString(),
-            "Machine ID" to "${d.machine} (high 5 bits ${d.machine shr 5}, low 5 bits ${d.machine and 31})",
-            "Sequence" to d.sequence.toString(),
+            strings.get(R.string.idinspect_type) to "Snowflake",
+            strings.get(R.string.idinspect_time_discord) to Instant.ofEpochMilli(d.epochMs).toString(),
+            strings.get(R.string.idinspect_time_twitter) to Instant.ofEpochMilli(t.epochMs).toString(),
+            strings.get(R.string.idinspect_machine) to strings.get(R.string.idinspect_machine_value, d.machine, d.machine shr 5, d.machine and 31),
+            strings.get(R.string.idinspect_sequence) to d.sequence.toString(),
         )
     }
-    throw IllegalArgumentException(
-        "Not a recognized ID. Paste a UUID (32 hex digits or Base64), ULID (26 chars), KSUID (27 chars), ObjectId (24 hex digits) or Snowflake (15-19 digits)."
-    )
+    throw UiException(R.string.idinspect_error_unrecognized)
 }

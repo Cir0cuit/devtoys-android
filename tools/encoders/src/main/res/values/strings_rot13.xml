@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rot13_title">ROT13 / Classic Ciphers</string>
+    <string name="rot13_description">ROT13, Caesar, Vigenère, XOR and more</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="rot13_keywords">rot13, cipher, caesar, rot47, atbash, vigenere, xor, ctf</string>
+
+    <!-- Names of the ciphers. Use the usual name in your language, keep ROT-N, ROT18 and XOR -->
+    <string name="rot13_cipher">Cipher</string>
+    <string name="rot13_cipher_caesar">Caesar / ROT-N</string>
+    <string name="rot13_cipher_rot47" translatable="false">ROT47</string>
+    <string name="rot13_cipher_rot18">ROT18 (letters + digits)</string>
+    <string name="rot13_cipher_atbash">Atbash</string>
+    <string name="rot13_cipher_vigenere">Vigenère</string>
+    <string name="rot13_cipher_xor">XOR (repeating key)</string>
+
+    <!-- Input fields and options -->
+    <!-- Label of the input field: any text -->
+    <string name="rot13_input_text">Text</string>
+    <!-- Label of the input field: encrypted data written as hexadecimal digits -->
+    <string name="rot13_input_hex">Hex to decrypt</string>
+    <!-- How many letters the alphabet is moved, 1 to 25. A noun, not the Shift key -->
+    <string name="rot13_shift">Shift</string>
+    <string name="rot13_show_all_shifts">Show all shifts</string>
+    <!-- The secret key of a cipher -->
+    <string name="rot13_key">Key</string>
+    <!-- Tab, keep it short -->
+    <string name="rot13_encrypt">Encrypt</string>
+    <!-- Tab, keep it short -->
+    <string name="rot13_decrypt">Decrypt</string>
+    <string name="rot13_error_key_letters">Enter a key that contains letters A-Z.</string>
+    <string name="rot13_error_key_empty">Enter a key to XOR with.</string>
+
+    <!-- Labels of the result -->
+    <string name="rot13_output_encrypted_hex">Encrypted (hex)</string>
+    <string name="rot13_output_decrypted">Decrypted</string>
+    <string name="rot13_output_result">Result</string>
+    <!-- Heading of a list with the text moved by 1 to 25 letters. The results that look most like English text come first, in every app language -->
+    <string name="rot13_all_shifts">All shifts, most English-like first</string>
+    <!-- %1$,d is 2,000 -->
+    <string name="rot13_shifts_shortened">First %1$,d characters. Copying a row copies the whole text.</string>
+</resources>

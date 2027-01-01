@@ -20,8 +20,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
+import com.cir0cuit.devtoys.core.ui.R as UiR
 
 /** Section header: title on the left, optional Paste, Clear and Copy actions on the right. */
 @Composable
@@ -33,17 +35,17 @@ internal fun PaneHeader(title: String, onPaste: ((String) -> Unit)? = null, onCl
             TextButton(onClick = { clipboard.getText()?.text?.let(onPaste) }) {
                 Icon(Icons.Default.ContentPaste, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                 Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                Text("Paste")
+                Text(stringResource(UiR.string.common_paste))
             }
         }
         if (onClear != null) {
             IconButton(onClick = onClear) {
-                Icon(Icons.Default.Clear, contentDescription = "Clear $title", modifier = Modifier.size(20.dp))
+                Icon(Icons.Default.Clear, contentDescription = stringResource(UiR.string.common_clear_named, title), modifier = Modifier.size(20.dp))
             }
         }
         if (!copyText.isNullOrEmpty()) {
             IconButton(onClick = { clipboard.setText(AnnotatedString(copyText)) }) {
-                Icon(Icons.Default.ContentCopy, contentDescription = "Copy $title", modifier = Modifier.size(20.dp))
+                Icon(Icons.Default.ContentCopy, contentDescription = stringResource(UiR.string.common_copy_named, title), modifier = Modifier.size(20.dp))
             }
         }
     }

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_picker_title">Color Converter</string>
+    <string name="color_picker_description">Convert colors between HEX, RGB, HSL and HSV</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="color_picker_keywords">color, hex, rgb, hsl, hsv, oklch, lab, cmyk, eyedropper</string>
+
+    <!-- Button: pick a color from an image -->
+    <string name="color_picker_from_image">From image</string>
+    <string name="color_picker_dominant_colors">Dominant colors</string>
+    <!-- Action for screen readers. %1$s is a kind of color such as "Light vibrant", %2$s its hex code. -->
+    <string name="color_picker_use_swatch">Use %1$s %2$s</string>
+    <!-- Label of the CSS color name closest to the color, in a list next to "RGB" and "HSL" -->
+    <string name="color_picker_format_name">Name</string>
+</resources>

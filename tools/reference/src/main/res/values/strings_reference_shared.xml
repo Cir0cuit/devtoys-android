@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts several reference tools share. -->
+<resources>
+    <!-- Button in the search field. Read out by screen readers. -->
+    <string name="reference_search_clear">Clear search</string>
+    <!-- Arrow next to a section heading, %1$s is the heading. Read out by screen readers. -->
+    <string name="reference_collapse">Collapse %1$s</string>
+    <string name="reference_expand">Expand %1$s</string>
+</resources>

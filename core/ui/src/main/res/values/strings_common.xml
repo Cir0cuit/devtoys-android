@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts every tool shares. -->
+<resources>
+    <string name="common_back">Back</string>
+    <string name="common_about_tool">About this tool</string>
+    <string name="common_favorite_add">Add to favorites</string>
+    <string name="common_favorite_remove">Remove from favorites</string>
+
+    <!-- Buttons and labels -->
+    <string name="common_cancel">Cancel</string>
+    <string name="common_close">Close</string>
+    <string name="common_done">Done</string>
+    <string name="common_ok">OK</string>
+    <string name="common_clear">Clear</string>
+    <string name="common_copy">Copy</string>
+    <string name="common_paste">Paste</string>
+    <string name="common_save">Save</string>
+    <string name="common_share">Share</string>
+    <string name="common_open_file">Open file</string>
+    <string name="common_search">Search</string>
+    <string name="common_input">Input</string>
+    <string name="common_output">Output</string>
+    <string name="common_encode">Encode</string>
+    <string name="common_decode">Decode</string>
+
+    <!-- %1$s is the label of the field or result, for example "Output". Read out by screen readers. -->
+    <string name="common_copy_named">Copy %1$s</string>
+    <string name="common_clear_named">Clear %1$s</string>
+    <string name="common_paste_named">Paste into %1$s</string>
+
+    <string name="common_output_empty">The result appears here.</string>
+    <string name="common_long_text_note">Showing the first %1$,d of %2$,d characters. Copy or save to get everything.</string>
+    <!-- %1$s is common_characters, %2$s is common_lines -->
+    <string name="common_long_text_locked">%1$s, %2$s. Too long to edit here.</string>
+    <string name="common_long_text_beginning">%1$s, %2$s. Showing the beginning.</string>
+    <plurals name="common_characters">
+        <item quantity="one">%1$,d character</item>
+        <item quantity="other">%1$,d characters</item>
+    </plurals>
+    <plurals name="common_lines">
+        <item quantity="one">%1$,d line</item>
+        <item quantity="other">%1$,d lines</item>
+    </plurals>
+
+    <!-- Short messages at the bottom of the screen -->
+    <string name="common_copied">Copied</string>
+    <string name="common_saved">Saved</string>
+    <string name="common_clipboard_too_large">Too large for the clipboard</string>
+    <string name="common_share_too_large">Too large to share as text. Save it as a file instead.</string>
+    <string name="common_no_share_target">No app can receive shared text</string>
+    <string name="common_no_file_manager">No file manager found</string>
+    <string name="common_file_open_failed">Could not open the file</string>
+    <string name="common_file_save_failed">Could not save the file</string>
+    <!-- %1$s is a size such as "2 MB" -->
+    <string name="common_file_too_large">File is larger than %1$s</string>
+</resources>

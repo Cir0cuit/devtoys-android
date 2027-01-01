@@ -1,5 +1,6 @@
 package com.cir0cuit.devtoys.tools.developer
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AdminPanelSettings
@@ -8,6 +9,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
@@ -25,11 +27,11 @@ private const val DIR_BASE = 0x1FF
 class ChmodCalculatorTool : Tool {
     override val descriptor = ToolDescriptor(
         id = "chmod",
-        title = "Chmod Calculator",
-        description = "Turn file permissions into chmod values",
+        title = R.string.chmod_title,
+        description = R.string.chmod_description,
         icon = Icons.Default.AdminPanelSettings,
         category = ToolCategory.NETWORK_SYSTEM,
-        keywords = listOf("chmod", "permissions", "linux", "octal", "umask", "setuid", "sticky")
+        keywords = R.string.chmod_keywords
     )
 
     @OptIn(ExperimentalLayoutApi::class)
@@ -51,8 +53,8 @@ class ChmodCalculatorTool : Tool {
             text = octalMode(newMode)
         }
 
-        ToolScaffold(descriptor.title, modifier = modifier) {
-            SegmentedRow(listOf(0, 1), tab, { tab = it }) { if (it == 0) "Permissions" else "umask" }
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier) {
+            SegmentedRow(listOf(0, 1), tab, { tab = it }) { if (it == 0) stringResource(R.string.chmod_tab_permissions) else "umask" }
             Spacer(Modifier.height(16.dp))
             if (tab == 1) {
                 UmaskMode(umaskText, { umaskText = it }, desiredText, { desiredText = it })
@@ -71,19 +73,19 @@ class ChmodCalculatorTool : Tool {
                         applyChmodExpression(t.trim(), base, fileType == "d")?.let { mode = it }
                     }
                 },
-                label = "Octal, symbolic or expression",
+                label = stringResource(R.string.chmod_input),
                 isError = invalid
             )
             if (invalid) {
                 Text(
-                    "Enter octal like 755 or 4755, symbolic like rwxr-xr-x or -rw-r--r--, or an expression like u+x,go-w.",
+                    stringResource(R.string.chmod_error_input),
                     color = MaterialTheme.colorScheme.error,
                     style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.padding(start = 16.dp, top = 4.dp)
                 )
             } else if (text.isNotBlank() && parseChmodLiteral(text) == null) {
                 Text(
-                    "Applied to ${octalMode(base)} (${chmodSymbolic(base)})",
+                    stringResource(R.string.chmod_applied_to, octalMode(base), chmodSymbolic(base)),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.padding(start = 16.dp, top = 4.dp)
@@ -92,24 +94,26 @@ class ChmodCalculatorTool : Tool {
             Spacer(modifier = Modifier.height(16.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Spacer(Modifier.width(72.dp))
-                listOf("Read", "Write", "Execute").forEach {
-                    FitText(it, Modifier.weight(1f), MaterialTheme.typography.labelMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center))
+                listOf(R.string.chmod_read, R.string.chmod_write, R.string.chmod_execute).forEach {
+                    FitText(stringResource(it), Modifier.weight(1f), MaterialTheme.typography.labelMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center))
                 }
             }
-            listOf("Owner", "Group", "Public").forEachIndexed { row, who ->
+            listOf(R.string.chmod_owner, R.string.chmod_group, R.string.chmod_public).forEachIndexed { row, whoLabel ->
+                val who = stringResource(whoLabel)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     FitText(who, Modifier.width(72.dp), MaterialTheme.typography.titleSmall)
-                    listOf("read", "write", "execute").forEachIndexed { col, what ->
+                    listOf(R.string.chmod_checkbox_read, R.string.chmod_checkbox_write, R.string.chmod_checkbox_execute).forEachIndexed { col, what ->
+                        val description = stringResource(R.string.chmod_checkbox, who, stringResource(what))
                         val bit = 1 shl (8 - row * 3 - col)
                         Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                            Checkbox(checked = mode and bit != 0, onCheckedChange = { setFromGrid(mode xor bit) }, modifier = Modifier.semantics { contentDescription = "$who, $what" })
+                            Checkbox(checked = mode and bit != 0, onCheckedChange = { setFromGrid(mode xor bit) }, modifier = Modifier.semantics { contentDescription = description })
                         }
                     }
                 }
             }
             Spacer(Modifier.height(8.dp))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf("setuid" to SETUID, "setgid" to SETGID, "sticky" to STICKY).forEach { (label, bit) ->
+                listOf("setuid" to SETUID, "setgid" to SETGID, stringResource(R.string.chmod_sticky) to STICKY).forEach { (label, bit) ->
                     FilterChip(selected = mode and bit != 0, onClick = { setFromGrid(mode xor bit) }, label = { Text(label) })
                 }
             }
@@ -117,10 +121,10 @@ class ChmodCalculatorTool : Tool {
             val octal = octalMode(mode)
             LabeledValueSlab(
                 listOfNotNull(
-                    "Octal" to octal,
-                    "Symbolic" to fileType + chmodSymbolic(mode),
-                    fileTypeName(fileType)?.let { "File type" to it },
-                    "Command" to "chmod $octal"
+                    stringResource(R.string.chmod_result_octal) to octal,
+                    stringResource(R.string.chmod_result_symbolic) to fileType + chmodSymbolic(mode),
+                    fileTypeName(fileType)?.let { stringResource(R.string.chmod_result_file_type) to stringResource(it) },
+                    stringResource(R.string.chmod_result_command) to "chmod $octal"
                 )
             )
             }
@@ -134,28 +138,28 @@ private fun UmaskMode(umaskText: String, onUmask: (String) -> Unit, desiredText:
     MonoInputField(umaskText, onUmask, "umask", isError = umask == null)
     Spacer(Modifier.height(16.dp))
     if (umask == null) {
-        NetError("Enter the umask as octal digits, like 022 or 077.")
+        NetError(stringResource(R.string.chmod_umask_error))
     } else {
         val file = FILE_BASE and umask.inv()
         val dir = DIR_BASE and umask.inv()
         LabeledValueSlab(
             listOf(
-                "New files" to "${octalMode(file)}  ${chmodSymbolic(file)}",
-                "New directories" to "${octalMode(dir)}  ${chmodSymbolic(dir)}"
+                stringResource(R.string.chmod_umask_new_files) to "${octalMode(file)}  ${chmodSymbolic(file)}",
+                stringResource(R.string.chmod_umask_new_directories) to "${octalMode(dir)}  ${chmodSymbolic(dir)}"
             )
         )
     }
     Spacer(Modifier.height(16.dp))
     val desired = parseChmodLiteral(desiredText)?.first?.and(DIR_BASE)
-    MonoInputField(desiredText, onDesired, "Desired mode, like 644 or rwxr-x---", isError = desired == null)
+    MonoInputField(desiredText, onDesired, stringResource(R.string.chmod_umask_desired), isError = desired == null)
     Spacer(Modifier.height(16.dp))
     if (desired == null) {
-        NetError("Enter the desired mode as octal like 644 or symbolic like rw-r--r--.")
+        NetError(stringResource(R.string.chmod_umask_desired_error))
     } else {
         LabeledValueSlab(
             listOf(
-                "umask for files" to if (desired and 0b001_001_001 != 0) "None: new files never get execute bits" else octalMode(FILE_BASE and desired.inv()),
-                "umask for directories" to octalMode(DIR_BASE and desired.inv())
+                stringResource(R.string.chmod_umask_for_files) to if (desired and 0b001_001_001 != 0) stringResource(R.string.chmod_umask_no_execute) else octalMode(FILE_BASE and desired.inv()),
+                stringResource(R.string.chmod_umask_for_directories) to octalMode(DIR_BASE and desired.inv())
             )
         )
     }
@@ -219,14 +223,15 @@ internal fun parseChmodLiteral(text: String): Pair<Int, Char?>? {
     return null
 }
 
-internal fun fileTypeName(c: String): String? = when (c) {
-    "-" -> "Regular file"
-    "d" -> "Directory"
-    "l" -> "Symbolic link"
-    "c" -> "Character device"
-    "b" -> "Block device"
-    "p" -> "Named pipe"
-    "s" -> "Socket"
+@StringRes
+internal fun fileTypeName(c: String): Int? = when (c) {
+    "-" -> R.string.chmod_type_regular
+    "d" -> R.string.chmod_type_directory
+    "l" -> R.string.chmod_type_symlink
+    "c" -> R.string.chmod_type_character_device
+    "b" -> R.string.chmod_type_block_device
+    "p" -> R.string.chmod_type_pipe
+    "s" -> R.string.chmod_type_socket
     else -> null
 }
 

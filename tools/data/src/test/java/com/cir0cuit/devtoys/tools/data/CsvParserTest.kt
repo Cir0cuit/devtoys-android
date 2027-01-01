@@ -1,5 +1,6 @@
 package com.cir0cuit.devtoys.tools.data
 
+import com.cir0cuit.devtoys.core.testing.EnglishStrings
 import com.google.gson.JsonParser
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -7,6 +8,8 @@ import org.junit.Test
 
 /** Expectations follow RFC 4180 (Common Format and MIME Type for CSV Files). */
 class CsvParserTest {
+
+    private val english = EnglishStrings(R.string::class.java, R.plurals::class.java)
 
     @Test
     fun simpleRows() {
@@ -147,6 +150,22 @@ class CsvParserTest {
     }
 
     @Test
+    fun sizeNamesWhatIsShown() {
+        assertEquals("1 data row, 1 column.", csvSize(1, 1, false, english))
+        assertEquals("0 data rows, 2 columns, read as JSON.", csvSize(0, 2, true, english))
+        assertEquals("1,001 data rows, 3 columns, showing the first 1,000 rows.", csvSize(1001, 3, false, english))
+        assertEquals("2 data rows, 101 columns, showing the first 100 columns, read as JSON.", csvSize(2, 101, true, english))
+        assertEquals("5,000 data rows, 1,200 columns, showing the first 1,000 rows and 100 columns.", csvSize(5000, 1200, false, english))
+    }
+
+    @Test
+    fun generatedColumnNamesAreShownAndRealHeadersAreKept() {
+        assertEquals(listOf(listOf("Column 1", "Column 2"), listOf("a", "b"), listOf("1")), readCsvTable("a,b\n1", null, false).shownRows(english))
+        assertEquals(listOf(listOf("a", "b"), listOf("1")), readCsvTable("a,b\n1", null, true).shownRows(english))
+        assertTrue(readCsvTable("", null, false).shownRows(english).isEmpty())
+    }
+
+    @Test
     fun csvOutputQuotesPerRfc4180AndRoundTrips() {
         val rows = listOf(listOf("a,b", "say \"hi\"", "l1\nl2", "plain"))
         assertEquals("\"a,b\",\"say \"\"hi\"\"\",\"l1\nl2\",plain", toCsv(rows))
@@ -176,7 +195,7 @@ class CsvParserTest {
     @Test
     fun jsonInputIsDetectedAndErrorsAreReported() {
         assertTrue(readCsvTable("  [{\"a\":1}]", null, true).fromJson)
-        val error = readCsvTable("[1,", null, true).error!!
+        val error = english.of(readCsvTable("[1,", null, true).error)!!
         assertTrue(error, error.startsWith("Couldn't read the input as JSON. Line 1, column ") && !error.contains("path $"))
     }
 
@@ -233,8 +252,8 @@ class CsvParserTest {
 
     @Test
     fun unclosedQuoteIsReportedWithItsLine() {
-        assertTrue(readCsvTable("a,b\n1,\"x\n2,y", null, true).notice!!.contains("line 2 "))
-        assertTrue(readCsvTable("sep=,\na,b\n1,\"x\n2,y", null, true).notice!!.contains("line 3 "))
+        assertTrue(english.of(readCsvTable("a,b\n1,\"x\n2,y", null, true).notice)!!.contains("line 2 "))
+        assertTrue(english.of(readCsvTable("sep=,\na,b\n1,\"x\n2,y", null, true).notice)!!.contains("line 3 "))
         assertEquals(null, readCsvTable("a,b\n1,\"x\"\n2,y", null, true).notice)
     }
 
@@ -256,7 +275,8 @@ class CsvParserTest {
     fun jsonObjectsThatShareNoKeysAreRefusedInsteadOfFillingTheMemory() {
         val json = (0 until 3_000).joinToString(",", "[", "]") { "{\"key$it\":\"v\"}" }
         val table = readCsvTable(json, null, true)
-        assertTrue(table.error.orEmpty(), table.error.orEmpty().contains("3,000 rows and 3,000 columns"))
+        val error = english.of(table.error).orEmpty()
+        assertTrue(error, error.contains("3,000 rows and 3,000 columns"))
         assertTrue(table.rows.isEmpty())
     }
 }

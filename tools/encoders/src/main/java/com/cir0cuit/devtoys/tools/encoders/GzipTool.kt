@@ -32,6 +32,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
@@ -40,11 +41,17 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.ui.MonoTextField
 import com.cir0cuit.devtoys.core.ui.OutputPanel
+import com.cir0cuit.devtoys.core.ui.R as UiR
 import com.cir0cuit.devtoys.core.ui.SegmentedRow
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.UiException
+import com.cir0cuit.devtoys.core.ui.UiText
 import com.cir0cuit.devtoys.core.ui.findActivity
 import com.cir0cuit.devtoys.core.ui.rememberFileSaver
 import com.cir0cuit.devtoys.core.ui.rememberText
+import com.cir0cuit.devtoys.core.ui.requireUi
+import com.cir0cuit.devtoys.core.ui.strings
+import com.cir0cuit.devtoys.core.ui.uiText
 import com.cir0cuit.devtoys.tools.base.OnSharedFile
 import com.cir0cuit.devtoys.tools.base.ShareKind
 import com.cir0cuit.devtoys.tools.base.Tool
@@ -94,7 +101,7 @@ internal fun detectZipFormat(data: ByteArray): ZipFormat {
     return ZipFormat.DEFLATE
 }
 
-/** Decompresses [data] in its detected format. Throws IllegalArgumentException with a user-facing message. */
+/** Decompresses [data] in its detected format. Throws a UiException. */
 internal fun decompress(data: ByteArray, maxBytes: Int = MAX_ZIP_BYTES): Pair<ZipFormat, ByteArray> {
     val format = detectZipFormat(data)
     return try {
@@ -111,12 +118,12 @@ internal fun decompress(data: ByteArray, maxBytes: Int = MAX_ZIP_BYTES): Pair<Zi
                 val n = input.read(buf)
                 if (n < 0) break
                 out.write(buf, 0, n)
-                require(out.size() <= maxBytes) { "The decompressed data is larger than ${maxBytes / 1024 / 1024} MB." }
+                requireUi(out.size() <= maxBytes) { uiText(R.string.gzip_error_output_too_large, "${maxBytes / 1024 / 1024} MB") }
             }
             format to out.toByteArray()
         }
     } catch (e: IOException) {
-        throw IllegalArgumentException("This is not valid ${format.label} data, or it is incomplete. Check that the whole input was copied.")
+        throw UiException(R.string.gzip_error_invalid, format.label)
     }
 }
 
@@ -147,11 +154,13 @@ class GzipViewModel : ViewModel() {
     /** Opens [uri] in place of the current file; a load that is still running is dropped. */
     fun load(context: Context, uri: Uri) {
         val app = context.applicationContext
+        // The application context does not know a language chosen in the app before Android 13.
+        val strings = context.strings()
         loading?.cancel()
         loading = viewModelScope.launch {
             withContext(Dispatchers.IO) { runCatching { read(app, uri) } }
                 .onSuccess { file = it }
-                .onFailure { Toast.makeText(app, it.message ?: "Could not open the file", Toast.LENGTH_LONG).show() }
+                .onFailure { Toast.makeText(app, (it.uiText() ?: uiText(UiR.string.common_file_open_failed)).get(strings), Toast.LENGTH_LONG).show() }
         }
     }
 
@@ -171,16 +180,16 @@ class GzipViewModel : ViewModel() {
                 val n = s.read(buf)
                 if (n < 0) break
                 out.write(buf, 0, n)
-                require(out.size() <= MAX_ZIP_BYTES) { "This file is larger than 16 MB." }
+                requireUi(out.size() <= MAX_ZIP_BYTES) { uiText(R.string.gzip_error_file_too_large, "16 MB") }
             }
             out.toByteArray()
-        } ?: error("The file could not be opened.")
+        } ?: throw UiException(R.string.gzip_error_file_open)
         return name to bytes
     }
 }
 
 /** [text] is the compressed data as Base64 or hex, or the decompressed text; null when it is too large or binary. */
-private class ZipResult(val key: Pair<String, Any?>?, val error: String? = null, val inSize: Int = 0, val output: ByteArray? = null, val format: ZipFormat? = null, val text: String? = null)
+private class ZipResult(val key: Pair<String, Any?>?, val error: UiText? = null, val inSize: Int = 0, val output: ByteArray? = null, val format: ZipFormat? = null, val text: String? = null)
 
 /** Longest Base64 or hex text made from compressed data; more does not fit on the clipboard anyway. */
 private const val MAX_ENCODED_CHARS = 1_000_000
@@ -191,11 +200,11 @@ private const val SYNC_INPUT_CHARS = 2 * 1024
 class GzipTool : Tool {
     override val descriptor = ToolDescriptor(
         id = "gzip",
-        title = "GZip / Deflate",
-        description = "Compress and decompress GZip, Zlib, Deflate",
+        title = R.string.gzip_title,
+        description = R.string.gzip_description,
         icon = Icons.Default.Compress,
         category = ToolCategory.ENCODERS_DECODERS,
-        keywords = listOf("gzip", "zlib", "deflate", "inflate", "compress", "decompress", "gz"),
+        keywords = R.string.gzip_keywords,
         accepts = setOf(ShareKind.FILE),
         fileTypes = setOf("gz", "gzip", "tgz", "z")
     )
@@ -235,7 +244,7 @@ class GzipTool : Tool {
                 ZipResult(key, inSize = data.size, output = out, format = format, text = text)
             }
         } catch (e: IllegalArgumentException) {
-            ZipResult(key, error = e.message)
+            ZipResult(key, error = e.uiText())
         }
         // Small saved text is computed in the first frame on reopening, so the output is not blank for a moment.
         val initial = remember { if (file == null && input.length < SYNC_INPUT_CHARS) (if (input.isEmpty()) ZipResult(key) else compute()) else ZipResult(null) }
@@ -251,13 +260,13 @@ class GzipTool : Tool {
         // The previous result stays up while only the text changes.
         val current = result.takeIf { it.key?.second == settings && (file != null || input.isNotEmpty()) }
 
-        ToolScaffold(descriptor.title, modifier = modifier) {
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier) {
             SegmentedRow(listOf(false, true), decompressMode, { new ->
                 // Carry text pasted under the wrong direction over, so it does not look lost.
                 if (new && decompressInput.isEmpty()) decompressInput = compressInput
                 if (!new && compressInput.isEmpty()) compressInput = decompressInput
                 decompressMode = new
-            }) { if (it) "Decompress" else "Compress" }
+            }) { stringResource(if (it) R.string.gzip_mode_decompress else R.string.gzip_mode_compress) }
             Spacer(Modifier.height(16.dp))
             if (file != null) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -265,27 +274,27 @@ class GzipTool : Tool {
                         Text(file.first, style = CodeTextStyle, maxLines = 2, overflow = TextOverflow.Ellipsis)
                         Text(formatSize(file.second.size), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    IconButton(onClick = { vm.close() }) { Icon(Icons.Default.Clear, contentDescription = "Close file") }
+                    IconButton(onClick = { vm.close() }) { Icon(Icons.Default.Clear, contentDescription = stringResource(R.string.gzip_close_file)) }
                 }
             } else {
                 MonoTextField(
                     input,
                     { if (decompressMode) decompressInput = it else compressInput = it },
-                    if (decompressMode) "Base64 or hex to decompress" else "Text to compress",
+                    stringResource(if (decompressMode) R.string.gzip_input_decompress else R.string.gzip_input_compress),
                     minLines = 5
                 )
                 Spacer(Modifier.height(8.dp))
                 OutlinedButton(onClick = { launchPicker(context) { openFile.launch(arrayOf("*/*")) } }) {
                     Icon(Icons.Default.FileOpen, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
-                    Text("Open file")
+                    Text(stringResource(UiR.string.common_open_file))
                 }
             }
             Spacer(Modifier.height(16.dp))
             if (!decompressMode) {
                 SegmentedRow(ZipFormat.entries, format, { format = it }) { it.label }
                 Spacer(Modifier.height(8.dp))
-                SegmentedRow(listOf(false, true), asHex, { asHex = it }) { if (it) "Hex" else "Base64" }
+                SegmentedRow(listOf(false, true), asHex, { asHex = it }) { if (it) stringResource(R.string.gzip_encoding_hex) else "Base64" }
                 Spacer(Modifier.height(16.dp))
             }
 
@@ -294,10 +303,13 @@ class GzipTool : Tool {
                 current.error != null -> ErrorText(current.error)
                 current.output != null -> {
                     val output = current.output
-                    val ratio = if (current.inSize == 0) "" else " (${output.size * 100L / current.inSize}%)"
+                    val formatName = current.format?.label.orEmpty()
+                    val inSize = formatSize(current.inSize)
+                    val outSize = formatSize(output.size)
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            "${current.format?.label} · ${formatSize(current.inSize)} → ${formatSize(output.size)}$ratio",
+                            if (current.inSize == 0) stringResource(R.string.gzip_summary, formatName, inSize, outSize)
+                            else stringResource(R.string.gzip_summary_ratio, formatName, inSize, outSize, output.size * 100L / current.inSize),
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.weight(1f)
@@ -308,11 +320,11 @@ class GzipTool : Tool {
                     }
                     Spacer(Modifier.height(8.dp))
                     if (current.text != null) {
-                        OutputPanel(current.text, label = if (decompressMode) "Decompressed" else if (asHex) "Compressed (hex)" else "Compressed (Base64)")
+                        OutputPanel(current.text, label = stringResource(if (decompressMode) R.string.gzip_output_decompressed else if (asHex) R.string.gzip_output_hex else R.string.gzip_output_base64))
                     } else if (decompressMode) {
                         BinaryOutput(output, fileName = file?.first?.let { name -> unpackedName(name, "").ifEmpty { null } }, save = save)
                     } else {
-                        Text("Too large to show here. Save it as a file instead.", style = MaterialTheme.typography.bodyMedium)
+                        Text(stringResource(R.string.gzip_too_large_to_show), style = MaterialTheme.typography.bodyMedium)
                     }
                 }
             }

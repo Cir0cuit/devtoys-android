@@ -33,6 +33,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -41,10 +43,14 @@ import com.cir0cuit.devtoys.core.designsystem.CodeTextStyle
 import com.cir0cuit.devtoys.core.designsystem.LocalSlabColor
 import com.cir0cuit.devtoys.core.ui.LongTextNote
 import com.cir0cuit.devtoys.core.ui.MonoTextField
+import com.cir0cuit.devtoys.core.ui.R as UiR
 import com.cir0cuit.devtoys.core.ui.ToolScaffold
+import com.cir0cuit.devtoys.core.ui.UiText
+import com.cir0cuit.devtoys.core.ui.asString
 import com.cir0cuit.devtoys.core.ui.previewOf
 import com.cir0cuit.devtoys.core.ui.rememberText
 import com.cir0cuit.devtoys.core.ui.shareText
+import com.cir0cuit.devtoys.core.ui.uiText
 import com.cir0cuit.devtoys.tools.base.OnSharedText
 import com.cir0cuit.devtoys.tools.base.ShareKind
 import com.cir0cuit.devtoys.tools.base.Tool
@@ -63,15 +69,15 @@ internal data class ReplaceOptions(
 )
 
 /** Result text, number of matches and the ranges of the inserted replacements in the result; or an error. */
-internal data class ReplaceResult(val text: String, val count: Int, val highlights: List<IntRange>, val error: String? = null)
+internal data class ReplaceResult(val text: String, val count: Int, val highlights: List<IntRange>, val error: UiText? = null)
 
 private const val MAX_HIGHLIGHTS = 2_000
 
 class FindReplaceTool : Tool {
     override val descriptor = ToolDescriptor(
-        "find-replace", "Find & Replace", "Replace text or regex matches",
+        "find-replace", R.string.find_replace_title, R.string.find_replace_description,
         Icons.Default.FindReplace, ToolCategory.TEXT,
-        listOf("find", "replace", "search", "regex", "substitute", "sed"),
+        R.string.find_replace_keywords,
         accepts = setOf(ShareKind.TEXT)
     )
 
@@ -92,7 +98,7 @@ class FindReplaceTool : Tool {
             try {
                 if (regex) regexRunner.run { findAndReplace(input, find, replace, options) } else findAndReplace(input, find, replace, options)
             } catch (e: SlowRegexException) {
-                ReplaceResult(input, 0, emptyList(), e.message)
+                ReplaceResult(input, 0, emptyList(), e.text)
             } catch (e: OutOfMemoryError) {
                 ReplaceResult(input, 0, emptyList(), RESULT_TOO_LARGE)
             }
@@ -107,26 +113,26 @@ class FindReplaceTool : Tool {
         val clipboard = LocalClipboardManager.current
         val context = LocalContext.current
 
-        ToolScaffold(descriptor.title, modifier = modifier) {
-            MonoTextField(input, { input = it }, "Text", minLines = 4, maxLines = 10)
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier) {
+            MonoTextField(input, { input = it }, stringResource(R.string.text_shared_text), minLines = 4, maxLines = 10)
             Spacer(Modifier.height(8.dp))
-            MonoTextField(find, { find = it }, "Find", minLines = 1, maxLines = 3)
+            MonoTextField(find, { find = it }, stringResource(R.string.find_replace_find), minLines = 1, maxLines = 3)
             Spacer(Modifier.height(8.dp))
-            MonoTextField(replace, { replace = it }, if (regex) "Replace with ($1, \${name}, \\n)" else "Replace with", minLines = 1, maxLines = 3)
+            MonoTextField(replace, { replace = it }, if (regex) stringResource(R.string.find_replace_with_syntax, "$1, \${name}, \\n") else stringResource(R.string.find_replace_with), minLines = 1, maxLines = 3)
             Spacer(Modifier.height(8.dp))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(selected = regex, onClick = { regex = !regex }, label = { Text("Regex", maxLines = 1) })
-                FilterChip(selected = ignoreCase, onClick = { ignoreCase = !ignoreCase }, label = { Text("Ignore case", maxLines = 1) })
-                FilterChip(selected = wholeWord, onClick = { wholeWord = !wholeWord }, label = { Text("Whole word", maxLines = 1) })
+                FilterChip(selected = regex, onClick = { regex = !regex }, label = { Text(stringResource(R.string.text_shared_regex), maxLines = 1) })
+                FilterChip(selected = ignoreCase, onClick = { ignoreCase = !ignoreCase }, label = { Text(stringResource(R.string.text_shared_ignore_case), maxLines = 1) })
+                FilterChip(selected = wholeWord, onClick = { wholeWord = !wholeWord }, label = { Text(stringResource(R.string.find_replace_whole_word), maxLines = 1) })
                 if (regex) {
-                    FilterChip(selected = multiline, onClick = { multiline = !multiline }, label = { Text("^$ per line", maxLines = 1) })
-                    FilterChip(selected = dotAll, onClick = { dotAll = !dotAll }, label = { Text(". matches newline", maxLines = 1) })
+                    FilterChip(selected = multiline, onClick = { multiline = !multiline }, label = { Text(stringResource(R.string.find_replace_multiline), maxLines = 1) })
+                    FilterChip(selected = dotAll, onClick = { dotAll = !dotAll }, label = { Text(stringResource(R.string.find_replace_dot_all), maxLines = 1) })
                 }
             }
             Spacer(Modifier.height(16.dp))
             val error = result.error
             if (error != null) {
-                Text(error, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
+                Text(error.asString(), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
             } else {
                 Surface(Modifier.fillMaxWidth(), color = LocalSlabColor.current, shape = MaterialTheme.shapes.medium) {
                     Column {
@@ -135,27 +141,24 @@ class FindReplaceTool : Tool {
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                when {
-                                    input.isEmpty() || find.isEmpty() -> "Result"
-                                    result.count == 1 -> "1 match replaced"
-                                    else -> "${result.count} matches replaced"
-                                },
+                                if (input.isEmpty() || find.isEmpty()) stringResource(R.string.find_replace_result)
+                                else pluralStringResource(R.plurals.find_replace_count, result.count, result.count),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.weight(1f)
                             )
                             IconButton(onClick = { input = result.text }, enabled = result.count > 0) {
-                                Icon(Icons.Default.Upload, contentDescription = "Use result as input", modifier = Modifier.size(20.dp))
+                                Icon(Icons.Default.Upload, contentDescription = stringResource(R.string.text_shared_use_result), modifier = Modifier.size(20.dp))
                             }
                             IconButton(onClick = { shareText(context, result.text) }, enabled = result.text.isNotEmpty()) {
-                                Icon(Icons.Default.Share, contentDescription = "Share result", modifier = Modifier.size(20.dp))
+                                Icon(Icons.Default.Share, contentDescription = stringResource(R.string.find_replace_share_result), modifier = Modifier.size(20.dp))
                             }
                             IconButton(onClick = { clipboard.setText(AnnotatedString(result.text)) }, enabled = result.text.isNotEmpty()) {
-                                Icon(Icons.Default.ContentCopy, contentDescription = "Copy result", modifier = Modifier.size(20.dp))
+                                Icon(Icons.Default.ContentCopy, contentDescription = stringResource(R.string.find_replace_copy_result), modifier = Modifier.size(20.dp))
                             }
                         }
                         SelectionContainer {
-                            if (result.text.isEmpty()) Text("The result appears here.", style = CodeTextStyle, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp))
+                            if (result.text.isEmpty()) Text(stringResource(UiR.string.common_output_empty), style = CodeTextStyle, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp))
                             else Text(annotated, style = CodeTextStyle, modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp))
                         }
                         if (annotated.length < result.text.length) LongTextNote(annotated.length, result.text.length)
@@ -186,7 +189,11 @@ internal fun findAndReplace(input: String, find: String, replace: String, option
         Pattern.compile(body, flags)
         Pattern.compile(source, flags)
     } catch (e: PatternSyntaxException) {
-        return ReplaceResult(input, 0, emptyList(), "Invalid pattern: ${regexErrorDescription(e)}" + (if (e.index >= 0) " near position ${e.index + 1}" else "") + ". Escape special characters with \\ or turn off Regex.")
+        val description = regexErrorDescription(e)
+        return ReplaceResult(
+            input, 0, emptyList(),
+            if (e.index >= 0) uiText(R.string.find_replace_error_pattern_at, description, e.index + 1) else uiText(R.string.find_replace_error_pattern, description)
+        )
     }
     val replacement = if (options.regex) expandReplacement(replace) else Matcher.quoteReplacement(replace)
     // Checked between matches; RegexRunner covers a single match that does not end.
@@ -218,9 +225,9 @@ internal fun findAndReplace(input: String, find: String, replace: String, option
         }
     } catch (e: IllegalArgumentException) {
         // U+2060 (word joiner) stops the line from wrapping between the two backslashes of \\.
-        return ReplaceResult(input, 0, emptyList(), "Invalid replacement: ${e.message}. Write a literal \$ as \\\$ and a literal \\ as \\${Char(0x2060)}\\.")
+        return ReplaceResult(input, 0, emptyList(), uiText(R.string.find_replace_error_replacement, e.message.toString(), "\\$", "\\${Char(0x2060)}\\"))
     } catch (e: IndexOutOfBoundsException) {
-        return ReplaceResult(input, 0, emptyList(), "Invalid replacement: ${e.message}. Use a group number that exists in the pattern.")
+        return ReplaceResult(input, 0, emptyList(), uiText(R.string.find_replace_error_group, e.message.toString()))
     } catch (e: StackOverflowError) {
         return ReplaceResult(input, 0, emptyList(), DEEP_REGEX)
     } catch (e: RuntimeException) {

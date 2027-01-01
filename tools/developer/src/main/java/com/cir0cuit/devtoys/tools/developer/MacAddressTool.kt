@@ -7,6 +7,7 @@ import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.SettingsEthernet
@@ -15,9 +16,11 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.designsystem.LocalSlabColor
 import com.cir0cuit.devtoys.core.ui.*
+import com.cir0cuit.devtoys.core.ui.R as UiR
 import com.cir0cuit.devtoys.tools.base.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -32,6 +35,8 @@ import java.io.OutputStream
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import java.util.Locale
 
 private const val MAX_MAC_ROWS = 200
 private const val OUI_URL = "https://standards-oui.ieee.org/oui/oui.txt"
@@ -42,40 +47,41 @@ private const val MAX_OUI_BYTES = 32L * 1024 * 1024
 class MacAddressTool : Tool {
     override val descriptor = ToolDescriptor(
         id = "mac",
-        title = "MAC Address Lookup",
-        description = "Format a MAC address and find its vendor",
+        title = R.string.mac_title,
+        description = R.string.mac_description,
         icon = Icons.Default.SettingsEthernet,
         category = ToolCategory.NETWORK_SYSTEM,
-        keywords = listOf("mac", "address", "format", "oui", "vendor", "eui-64", "arp")
+        keywords = R.string.mac_keywords
     )
 
     @Composable
     override fun Content(modifier: Modifier) {
         var input by rememberText("00:1A:2B:3C:4D:5E")
         val context = LocalContext.current
+        val strings = rememberStrings()
         LaunchedEffect(Unit) { OuiIndex.load(context.applicationContext) }
         val vendors = OuiIndex.list?.vendors
-        fun vendorOf(mac: String) = vendorName(mac, vendors)
+        fun vendorOf(mac: String) = vendorName(mac, vendors, strings)
 
         val parsed = rememberNetResult(input) { macsFromInput(input) }?.getOrNull()
 
-        ToolScaffold(descriptor.title, modifier = modifier) {
-            MonoInputField(input, { input = it }, "MAC address, EUI-64 IPv6 or pasted text", isError = input.isNotBlank() && parsed?.macs?.isEmpty() == true, maxLines = 8)
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier) {
+            MonoInputField(input, { input = it }, stringResource(R.string.mac_input), isError = input.isNotBlank() && parsed?.macs?.isEmpty() == true, maxLines = 8)
             Spacer(modifier = Modifier.height(16.dp))
             when {
                 parsed == null -> {}
                 parsed.macs.isEmpty() -> Text(
-                    "Enter 12 hex digits like 00:1A:2B:3C:4D:5E, an EUI-64 IPv6 address, or paste arp -a or ip neigh output.",
+                    stringResource(R.string.mac_hint),
                     color = if (input.isBlank()) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.error,
                     style = MaterialTheme.typography.bodyMedium
                 )
                 parsed.macs.size == 1 -> {
                     val mac = parsed.macs[0]
-                    LabeledValueSlab(macRows(mac, vendorOf(mac), parsed.fromIpv6))
-                    if (isLocalMac(mac) && macKind(mac) == "unicast") {
+                    LabeledValueSlab(macRows(mac, vendorOf(mac), parsed.fromIpv6, strings))
+                    if (isLocalMac(mac) && macKind(mac) == MacKind.UNICAST) {
                         Spacer(Modifier.height(8.dp))
                         Text(
-                            "The locally administered bit is set. This is usually a randomized privacy MAC (Android, iOS and Windows Wi-Fi), so no vendor applies.",
+                            stringResource(R.string.mac_local_note),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -84,26 +90,28 @@ class MacAddressTool : Tool {
                 else -> {
                     val macs = parsed.macs
                     Text(
-                        if (macs.size > MAX_MAC_ROWS) "Found ${macs.size} addresses, showing the first $MAX_MAC_ROWS." else "Found ${macs.size} addresses",
+                        if (macs.size > MAX_MAC_ROWS) strings.plural(R.plurals.mac_found_capped, macs.size, macs.size, MAX_MAC_ROWS) else strings.plural(R.plurals.mac_found, macs.size),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Spacer(Modifier.height(8.dp))
-                    LabeledValueSlab(macs.take(MAX_MAC_ROWS).map { "${vendorOf(it)} · ${macKind(it)}" to formatMac(it, ":") })
+                    LabeledValueSlab(macs.take(MAX_MAC_ROWS).map { "${vendorOf(it)} · ${strings.get(macKind(it).inList)}" to formatMac(it, ":") })
                     Spacer(Modifier.height(8.dp))
                     OutlinedButton(
                         onClick = {
+                            // The file is for other programs, so it is the same in every language.
+                            val english = context.englishStrings()
                             val csv = "mac,vendor,type,administration\n" + macs.joinToString("\n") { m ->
-                                listOf(formatMac(m, ":"), vendorOf(m), macKind(m), if (isLocalMac(m)) "local" else "universal")
+                                listOf(formatMac(m, ":"), vendorName(m, vendors, english), macKind(m).id, if (isLocalMac(m)) "local" else "universal")
                                     .joinToString(",") { v -> if (v.contains(',') || v.contains('"')) "\"${v.replace("\"", "\"\"")}\"" else v }
                             }
-                            shareText(context, csv, "MAC addresses")
+                            shareText(context, csv, strings.get(R.string.mac_share_title))
                         },
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Icon(Icons.Default.Share, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                         Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                        Text("Share as CSV")
+                        Text(stringResource(R.string.mac_share_csv))
                     }
                 }
             }
@@ -118,6 +126,7 @@ class MacAddressTool : Tool {
 @Composable
 private fun VendorListCard(list: OuiList?) {
     val context = LocalContext.current
+    val strings = rememberStrings()
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) OuiIndex.import(context.applicationContext, uri)
     }
@@ -127,7 +136,7 @@ private fun VendorListCard(list: OuiList?) {
         try {
             launcher.launch(arrayOf("text/plain", "text/*", "application/octet-stream"))
         } catch (e: ActivityNotFoundException) {
-            Toast.makeText(context, "No file manager found", Toast.LENGTH_LONG).show()
+            Toast.makeText(context, UiR.string.common_no_file_manager, Toast.LENGTH_LONG).show()
         }
     }
     val busy = OuiIndex.busy
@@ -135,16 +144,18 @@ private fun VendorListCard(list: OuiList?) {
 
     Surface(Modifier.fillMaxWidth(), color = LocalSlabColor.current, shape = MaterialTheme.shapes.medium) {
         Column(Modifier.padding(16.dp)) {
-            Text("Vendor list", style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.mac_vendor_list), style = MaterialTheme.typography.titleSmall)
             Spacer(Modifier.height(4.dp))
             Text(
                 if (list == null) {
-                    "Loading the vendor list..."
+                    stringResource(R.string.mac_vendor_list_loading)
                 } else if (imported) {
-                    val date = DateTimeFormatter.ofPattern("d MMM yyyy").format(Instant.ofEpochMilli(list.importedAt).atZone(ZoneId.systemDefault()))
-                    "%,d vendor prefixes, imported %s.".format(list.vendors.size, date)
+                    // Other languages have their own order of day, month and year.
+                    val dateFormat = if (Locale.getDefault().language == "en") DateTimeFormatter.ofPattern("d MMM yyyy") else DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
+                    val date = dateFormat.format(Instant.ofEpochMilli(list.importedAt).atZone(ZoneId.systemDefault()))
+                    strings.plural(R.plurals.mac_vendor_list_imported, list.vendors.size, list.vendors.size, date)
                 } else {
-                    "Vendor names come from the IEEE public OUI listing, which DevToys doesn't include. Tap Download to open oui.txt in your browser, save it with the browser's download option, then import it here. The file stays on this device."
+                    stringResource(R.string.mac_vendor_list_none)
                 },
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -152,11 +163,11 @@ private fun VendorListCard(list: OuiList?) {
             if (list != null) Spacer(Modifier.height(12.dp))
             if (list != null) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (imported) {
-                    OutlinedButton(onClick = pick, enabled = !busy) { Text("Replace") }
-                    OutlinedButton(onClick = { OuiIndex.remove(context.applicationContext) }, enabled = !busy) { Text("Remove") }
+                    OutlinedButton(onClick = pick, enabled = !busy) { Text(stringResource(R.string.mac_replace)) }
+                    OutlinedButton(onClick = { OuiIndex.remove(context.applicationContext) }, enabled = !busy) { Text(stringResource(R.string.mac_remove)) }
                 } else {
-                    OutlinedButton(onClick = { openUrl(context, OUI_URL) }) { Text("Download") }
-                    FilledTonalButton(onClick = pick, enabled = !busy) { Text("Import") }
+                    OutlinedButton(onClick = { openUrl(context, OUI_URL) }) { Text(stringResource(R.string.mac_download)) }
+                    FilledTonalButton(onClick = pick, enabled = !busy) { Text(stringResource(R.string.mac_import)) }
                 }
             }
             if (busy) {
@@ -165,7 +176,7 @@ private fun VendorListCard(list: OuiList?) {
             }
             OuiIndex.message?.let {
                 Spacer(Modifier.height(8.dp))
-                Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
+                Text(it.asString(), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
             }
         }
     }
@@ -195,7 +206,7 @@ private object OuiIndex {
         private set
     var busy by mutableStateOf(false)
         private set
-    var message by mutableStateOf<String?>(null)
+    var message by mutableStateOf<UiText?>(null)
 
     private fun file(context: Context) = File(context.filesDir, "oui.txt")
 
@@ -212,8 +223,8 @@ private object OuiIndex {
         enqueue {
             message = when (runCatching { replaceFile(context, uri) }.getOrNull()) {
                 true -> null
-                false -> "This doesn't look like the IEEE oui.txt. Download oui.txt from the IEEE and import that file."
-                null -> "Could not read the file."
+                false -> uiText(R.string.mac_error_not_oui)
+                null -> uiText(R.string.mac_error_read)
             }
             busy = false
         }
@@ -303,12 +314,12 @@ internal fun macsFromInput(text: String): MacInput {
 }
 
 /** Vendor of [mac], or why there is none; [vendors] is null while the list loads. */
-internal fun vendorName(mac: String, vendors: Map<String, String>?): String = when {
-    macKind(mac) == "broadcast" -> "None: broadcast address"
-    isLocalMac(mac) -> if (macKind(mac) == "multicast") "None: multicast address" else "None: locally administered"
-    vendors == null -> "Looking up..."
-    vendors.isEmpty() -> "No vendor list imported"
-    else -> vendors[mac.take(6)] ?: "Not in the imported list"
+internal fun vendorName(mac: String, vendors: Map<String, String>?, strings: Strings): String = when {
+    macKind(mac) == MacKind.BROADCAST -> strings.get(R.string.mac_vendor_broadcast)
+    isLocalMac(mac) -> strings.get(if (macKind(mac) == MacKind.MULTICAST) R.string.mac_vendor_multicast else R.string.mac_vendor_local)
+    vendors == null -> strings.get(R.string.mac_vendor_loading)
+    vendors.isEmpty() -> strings.get(R.string.mac_vendor_no_list)
+    else -> vendors[mac.take(6)] ?: strings.get(R.string.mac_vendor_unknown)
 }
 
 internal fun formatMac(mac: String, sep: String) = mac.chunked(2).joinToString(sep)
@@ -317,10 +328,17 @@ private fun firstOctet(mac: String) = mac.take(2).toInt(16)
 
 internal fun isLocalMac(mac: String) = firstOctet(mac) and 2 != 0
 
+/** [id] is the name in exported files, [label] stands alone and [inList] follows the vendor. */
+internal enum class MacKind(val id: String, @StringRes val label: Int, @StringRes val inList: Int) {
+    BROADCAST("broadcast", R.string.mac_type_broadcast, R.string.mac_type_broadcast_in_list),
+    MULTICAST("multicast", R.string.mac_type_multicast, R.string.mac_type_multicast_in_list),
+    UNICAST("unicast", R.string.mac_type_unicast, R.string.mac_type_unicast_in_list)
+}
+
 internal fun macKind(mac: String) = when {
-    mac == "FFFFFFFFFFFF" -> "broadcast"
-    firstOctet(mac) and 1 != 0 -> "multicast"
-    else -> "unicast"
+    mac == "FFFFFFFFFFFF" -> MacKind.BROADCAST
+    firstOctet(mac) and 1 != 0 -> MacKind.MULTICAST
+    else -> MacKind.UNICAST
 }
 
 /** Modified EUI-64 interface ID (RFC 4291 appendix A) as four hextets. */
@@ -339,17 +357,17 @@ internal fun eui64ToMac(addr: ByteArray): String? {
     return b.joinToString("") { "%02X".format(it) }
 }
 
-private fun macRows(mac: String, vendor: String, fromIpv6: Boolean): List<Pair<String, String>> {
+private fun macRows(mac: String, vendor: String, fromIpv6: Boolean, strings: Strings): List<Pair<String, String>> {
     val eui = macToEui64(mac)
     return listOfNotNull(
-        if (fromIpv6) "MAC address" to formatMac(mac, ":") else null,
-        "Vendor" to vendor,
-        "Type" to macKind(mac).replaceFirstChar { it.uppercase() },
-        "Administration" to if (isLocalMac(mac)) "Local (U/L bit set)" else "Universal (vendor assigned)",
-        "Colon separated" to formatMac(mac, ":"),
-        "Hyphen separated" to formatMac(mac, "-"),
-        "Cisco dot format" to mac.chunked(4).joinToString(".").lowercase(),
-        "EUI-64 interface ID" to eui.joinToString(":") { "%x".format(it) },
-        "IPv6 link-local (SLAAC)" to formatIpv6Hextets(listOf(0xFE80, 0, 0, 0) + eui)
+        if (fromIpv6) strings.get(R.string.mac_address) to formatMac(mac, ":") else null,
+        strings.get(R.string.mac_vendor) to vendor,
+        strings.get(R.string.mac_type) to strings.get(macKind(mac).label),
+        strings.get(R.string.mac_administration) to strings.get(if (isLocalMac(mac)) R.string.mac_administration_local else R.string.mac_administration_universal),
+        strings.get(R.string.mac_format_colon) to formatMac(mac, ":"),
+        strings.get(R.string.mac_format_hyphen) to formatMac(mac, "-"),
+        strings.get(R.string.mac_format_cisco) to mac.chunked(4).joinToString(".").lowercase(),
+        strings.get(R.string.mac_eui64) to eui.joinToString(":") { "%x".format(it) },
+        strings.get(R.string.mac_link_local) to formatIpv6Hextets(listOf(0xFE80, 0, 0, 0) + eui)
     )
 }

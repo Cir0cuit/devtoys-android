@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xml_formatter_title">XML Formatter</string>
+    <string name="xml_formatter_description">Format, minify and query XML with XPath</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="xml_formatter_keywords">xml, format, minify, xpath</string>
+
+    <!-- Label of the input field, also used by the XML and JSON converter -->
+    <string name="xml_formatter_input">XML input</string>
+    <string name="xml_formatter_xpath">XPath query (optional)</string>
+    <!-- "d:" is typed as it is, for example //d:item -->
+    <string name="xml_formatter_xpath_hint">Use d: for a default namespace</string>
+
+    <!-- Labels of the results -->
+    <string name="xml_formatter_formatted">Formatted XML</string>
+    <string name="xml_formatter_minified">Minified XML</string>
+    <!-- Result of the query when it is a value and not a list -->
+    <string name="xml_formatter_xpath_result">Result</string>
+    <!-- Number of elements the query found -->
+    <string name="xml_formatter_no_matches">No matches</string>
+    <plurals name="xml_formatter_matches">
+        <item quantity="one">%1$d match</item>
+        <item quantity="other">%1$d matches</item>
+    </plurals>
+    <!-- %2$d is always 200 -->
+    <plurals name="xml_formatter_matches_limited">
+        <item quantity="one">%1$d match, first %2$d shown</item>
+        <item quantity="other">%1$d matches, first %2$d shown</item>
+    </plurals>
+
+    <!-- Errors. This one follows "Couldn't parse the input." or a line and column. DTD is a technical name -->
+    <string name="xml_formatter_error_dtd">DTD internal subsets are not supported</string>
+    <!-- %1$s and %2$s are XML tags such as </b>. Follows "Line 1, column 12:" -->
+    <string name="xml_formatter_error_end_tag">expected %1$s but found %2$s</string>
+    <!-- %1$s is a message of the system -->
+    <string name="xml_formatter_error_query">Couldn\'t run the query. %1$s</string>
+    <!-- %1$s is an example of an expression -->
+    <string name="xml_formatter_error_xpath">Invalid XPath expression. Check the syntax, for example %1$s.</string>
+    <!-- %1$s is a message of the system, %2$s is an example of an expression -->
+    <string name="xml_formatter_error_xpath_reason">Invalid XPath expression. %1$s. Check the syntax, for example %2$s.</string>
+</resources>

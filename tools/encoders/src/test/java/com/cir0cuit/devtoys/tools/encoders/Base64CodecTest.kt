@@ -1,5 +1,6 @@
 package com.cir0cuit.devtoys.tools.encoders
 
+import com.cir0cuit.devtoys.core.testing.EnglishStrings
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -8,6 +9,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class Base64CodecTest {
+
+    private val english = EnglishStrings(R.string::class.java)
 
     private fun decode(s: String) = base64DecodeBytes(s).toString(Charsets.UTF_8)
 
@@ -55,14 +58,14 @@ class Base64CodecTest {
                 base64DecodeBytes(bad)
                 throw AssertionError("expected '$bad' to be rejected")
             } catch (e: IllegalArgumentException) {
-                assertTrue(e.message!!.isNotEmpty())
+                assertTrue(english.of(e)!!.isNotEmpty())
             }
         }
     }
 
     @Test
     fun invalidCharactersAreReportedBeforeLength() {
-        fun message(s: String) = runCatching { base64DecodeBytes(s) }.exceptionOrNull()!!.message!!
+        fun message(s: String) = english.of(runCatching { base64DecodeBytes(s) }.exceptionOrNull())!!
         assertTrue(message("SGVsbG8$%").startsWith("This is not valid Base64"))
         assertTrue(message("Zm9vY").contains("too long or too short"))
     }

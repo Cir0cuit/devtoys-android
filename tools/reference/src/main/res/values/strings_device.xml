@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Device Information -->
+<resources>
+    <string name="device_title">Device Information</string>
+    <string name="device_description">Show OS, screen, ABI, memory and locale</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="device_keywords">device, phone, android, api, sdk, screen, dpi, abi, memory, locale, user agent, build</string>
+
+    <!-- Button: copies all the information as Markdown text -->
+    <string name="device_copy_markdown">Copy Markdown</string>
+
+    <!-- Section headings -->
+    <string name="device_section_device">Device</string>
+    <string name="device_section_screen">Screen</string>
+    <string name="device_section_memory">Memory</string>
+    <string name="device_section_locale">Locale and time</string>
+
+    <!-- Device: labels above a value -->
+    <string name="device_manufacturer">Manufacturer</string>
+    <string name="device_model">Model</string>
+    <!-- Brand name the phone is sold under -->
+    <string name="device_brand">Brand</string>
+    <!-- The internal code name of this device model -->
+    <string name="device_codename">Device</string>
+    <!-- The internal name of the product variant -->
+    <string name="device_product">Product</string>
+    <string name="device_hardware">Hardware</string>
+    <!-- System on a chip: the processor -->
+    <string name="device_soc">SoC</string>
+    <string name="device_abis">Supported ABIs</string>
+
+    <!-- Android -->
+    <string name="device_android_version">Android version</string>
+    <string name="device_api_level">API level</string>
+    <!-- The value is the date of the installed security update -->
+    <string name="device_security_patch">Security patch</string>
+    <!-- Noun: the build number of the system software -->
+    <string name="device_build">Build</string>
+    <!-- The text that identifies the system build, not a finger -->
+    <string name="device_fingerprint">Fingerprint</string>
+    <string name="device_kernel">Kernel</string>
+    <!-- The kernel version could not be read -->
+    <string name="device_unknown">Unknown</string>
+
+    <!-- Screen -->
+    <string name="device_resolution">Resolution</string>
+    <!-- Size of the window this app runs in -->
+    <string name="device_app_window">App window</string>
+    <!-- Pixel density -->
+    <string name="device_density">Density</string>
+    <string name="device_refresh_rate">Refresh rate</string>
+    <string name="device_font_scale">Font scale</string>
+    <!-- %1$s is the current and %2$s the highest refresh rate, for example "60 Hz (max 120 Hz)" -->
+    <string name="device_refresh_rate_value">%1$s Hz (max %2$s Hz)</string>
+
+    <!-- Memory -->
+    <string name="device_ram_total">Total RAM</string>
+    <string name="device_ram_available">Available RAM</string>
+    <!-- The most memory the system lets this app use -->
+    <string name="device_heap_limit">App heap limit</string>
+
+    <!-- Locale and time -->
+    <!-- Language and region, for example "en-US" -->
+    <string name="device_locale">Locale</string>
+    <string name="device_languages">Preferred languages</string>
+    <string name="device_time_zone">Time zone</string>
+
+    <!-- WebView -->
+    <!-- The text a browser identifies itself with -->
+    <string name="device_user_agent">User agent</string>
+    <!-- Shown while the user agent is read -->
+    <string name="device_loading">Loading…</string>
+    <!-- The user agent could not be read -->
+    <string name="device_not_available">Not available</string>
+</resources>

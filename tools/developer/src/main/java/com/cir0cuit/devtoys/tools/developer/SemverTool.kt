@@ -7,6 +7,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.cir0cuit.devtoys.core.ui.*
 import com.cir0cuit.devtoys.tools.base.*
@@ -20,11 +21,11 @@ private const val MAX_ROWS = 500
 class SemverTool : Tool {
     override val descriptor = ToolDescriptor(
         id = "semver",
-        title = "Semver Compare",
-        description = "Compare, sort and range-check versions",
+        title = R.string.semver_title,
+        description = R.string.semver_description,
         icon = Icons.Default.NewReleases,
         category = ToolCategory.TEXT,
-        keywords = listOf("semver", "version", "compare", "sort", "range", "npm", "cargo", "caret", "tilde", "dependency")
+        keywords = R.string.semver_keywords
     )
 
     @Composable override fun Content(modifier: Modifier) {
@@ -35,66 +36,68 @@ class SemverTool : Tool {
         var range by rememberText("^1.2.3")
         var cargo by rememberSaveable { mutableStateOf(false) }
         var descending by rememberSaveable { mutableStateOf(false) }
+        val strings = rememberStrings()
 
-        ToolScaffold(descriptor.title, modifier = modifier) {
-            SegmentedRow(listOf(0, 1, 2), mode, { mode = it }) { listOf("Compare", "Sort", "Range")[it] }
+        ToolScaffold(stringResource(descriptor.title), modifier = modifier) {
+            SegmentedRow(listOf(0, 1, 2), mode, { mode = it }) { stringResource(listOf(R.string.semver_mode_compare, R.string.semver_mode_sort, R.string.semver_mode_range)[it]) }
             Spacer(Modifier.height(16.dp))
             when (mode) {
                 0 -> {
-                    MonoTextField(a, { a = it }, "Version A", minLines = 1, maxLines = 1)
+                    MonoTextField(a, { a = it }, stringResource(R.string.semver_version_a), minLines = 1, maxLines = 1)
                     Spacer(Modifier.height(8.dp))
-                    MonoTextField(b, { b = it }, "Version B", minLines = 1, maxLines = 1)
+                    MonoTextField(b, { b = it }, stringResource(R.string.semver_version_b), minLines = 1, maxLines = 1)
                     Spacer(Modifier.height(16.dp))
                     val va = parseSemver(a)
                     val vb = parseSemver(b)
                     when {
-                        va == null -> SemverError("Version A is not SemVer. Use MAJOR.MINOR.PATCH, like 1.2.3 or 1.2.3-rc.1.")
-                        vb == null -> SemverError("Version B is not SemVer. Use MAJOR.MINOR.PATCH, like 1.2.3 or 1.2.3-rc.1.")
+                        va == null -> SemverError(stringResource(R.string.semver_error_a))
+                        vb == null -> SemverError(stringResource(R.string.semver_error_b))
                         else -> {
                             val (result, why) = explainCompare(va, vb)
-                            LabeledValueSlab(listOf("Result" to result, "Decided by" to why))
+                            LabeledValueSlab(listOf(stringResource(R.string.semver_result) to result, stringResource(R.string.semver_decided_by) to why.get(strings)))
                         }
                     }
                 }
                 1 -> {
-                    MonoTextField(list, { list = it }, "Versions, one per line", minLines = 4)
+                    MonoTextField(list, { list = it }, stringResource(R.string.semver_list), minLines = 4)
                     Spacer(Modifier.height(8.dp))
-                    SegmentedRow(listOf(false, true), descending, { descending = it }) { if (it) "Descending" else "Ascending" }
+                    SegmentedRow(listOf(false, true), descending, { descending = it }) { stringResource(if (it) R.string.semver_descending else R.string.semver_ascending) }
                     Spacer(Modifier.height(16.dp))
                     val result by produceState("" to emptyList<String>(), list, descending) {
                         if (value.first.isNotEmpty()) delay(200)
                         value = withContext(Dispatchers.Default) { sortVersions(list.lines(), descending).let { (ok, bad) -> ok.joinToString("\n") to bad } }
                     }
                     val (sorted, bad) = result
-                    OutputPanel(sorted, label = "Sorted")
+                    OutputPanel(sorted, label = stringResource(R.string.semver_sorted))
                     if (bad.isNotEmpty()) {
                         Spacer(Modifier.height(8.dp))
-                        SemverError("Skipped ${bad.size} line(s) that are not SemVer: ${bad.take(3).joinToString(", ")}${if (bad.size > 3) ", ..." else ""}")
+                        SemverError(strings.plural(R.plurals.semver_skipped, bad.size, bad.size, bad.take(3).joinToString(", ") + if (bad.size > 3) ", ..." else ""))
                     }
                 }
                 else -> {
-                    MonoTextField(list, { list = it }, "Versions, one per line", minLines = 3)
+                    MonoTextField(list, { list = it }, stringResource(R.string.semver_list), minLines = 3)
                     Spacer(Modifier.height(8.dp))
-                    MonoTextField(range, { range = it }, if (cargo) "Requirement, like >=1.2, <1.5" else "Range, like ^1.2.3 || >=2.0 <3", minLines = 1, maxLines = 2)
+                    MonoTextField(range, { range = it }, stringResource(if (cargo) R.string.semver_requirement else R.string.semver_range), minLines = 1, maxLines = 2)
                     Spacer(Modifier.height(8.dp))
                     SegmentedRow(listOf(false, true), cargo, { cargo = it }) { if (it) "Cargo" else "npm" }
                     Spacer(Modifier.height(16.dp))
                     val parsedRange = remember(range, cargo) { runCatching { parseRange(range, cargo) } }
                     val sets = parsedRange.getOrNull()
                     if (sets == null) {
-                        SemverError("${parsedRange.exceptionOrNull()?.message ?: "Can't read this range."} Use forms like ^1.2.3, ~1.2, 1.x or >=1.0 <2.0.")
+                        val reason = parsedRange.exceptionOrNull()?.uiText()?.asString() ?: stringResource(R.string.semver_error_range)
+                        SemverError(reason + " " + stringResource(R.string.semver_range_forms))
                     } else {
                         // Kept with its range, so the reasons below never belong to another one.
-                        val checked by produceState<Pair<String, RangeCheck>?>(null, list, sets) {
+                        val checked by produceState<Pair<String, RangeCheck>?>(null, list, sets, strings) {
                             if (value != null) delay(200)
-                            value = withContext(Dispatchers.Default) { sets.joinToString(" || ") { it.joinToString(" ") } to checkRange(list, sets, MAX_ROWS) }
+                            value = withContext(Dispatchers.Default) { sets.joinToString(" || ") { it.joinToString(" ") } to checkRange(list, sets, MAX_ROWS, strings) }
                         }
                         checked?.let { (meaning, check) ->
-                            LabeledValueSlab(listOf("Range means" to meaning, "Highest match" to (check.best?.toString() ?: "None")) + check.rows)
+                            LabeledValueSlab(listOf(stringResource(R.string.semver_range_means) to meaning, stringResource(R.string.semver_highest) to (check.best?.toString() ?: stringResource(R.string.semver_none))) + check.rows)
                             if (check.total > check.rows.size) {
                                 Spacer(Modifier.height(8.dp))
                                 Text(
-                                    "Showing the first ${check.rows.size} of ${check.total} versions. The highest match is from all of them.",
+                                    strings.plural(R.plurals.semver_shown, check.total, check.rows.size, check.total),
                                     style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }

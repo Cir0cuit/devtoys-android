@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Well-Known Ports -->
+<resources>
+    <string name="port_title">Well-Known Ports</string>
+    <string name="port_description">Look up common TCP and UDP port numbers</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="port_keywords">port, ports, tcp, udp, service, firewall, random port</string>
+
+    <string name="port_search_hint">Search by port, service or protocol</string>
+    <!-- Button: suggests a random port number that no known service uses -->
+    <string name="port_random">Random free port</string>
+    <!-- Action for screen readers: tapping the row copies the port number -->
+    <string name="port_copy">Copy port</string>
+    <!-- %1$s is the search text -->
+    <string name="port_no_match">No port matches \"%1$s\". Try a number like 5432 or a name like redis.</string>
+
+    <!-- Section headings: the three official ranges of port numbers -->
+    <string name="port_range_system">System ports (0-1023)</string>
+    <string name="port_range_registered">Registered ports (1024-49151)</string>
+    <string name="port_range_dynamic">Dynamic ports (49152-65535)</string>
+
+    <!-- What uses each port. Keep the names of products and protocols. -->
+    <string name="port_20_note">FTP data transfer</string>
+    <string name="port_21_note">FTP control</string>
+    <string name="port_22_note">SSH, SFTP and scp</string>
+    <string name="port_23_note">Telnet, unencrypted</string>
+    <string name="port_25_note">Mail relay between servers</string>
+    <string name="port_53_note">DNS queries</string>
+    <string name="port_67_note">DHCP server</string>
+    <string name="port_68_note">DHCP client</string>
+    <string name="port_69_note">Trivial FTP, network boot</string>
+    <string name="port_88_note">Kerberos authentication</string>
+    <string name="port_102_note">Siemens S7 PLC (ISO-TSAP)</string>
+    <string name="port_110_note">POP3 mail</string>
+    <string name="port_111_note">ONC RPC port mapper</string>
+    <string name="port_113_note">Ident protocol</string>
+    <string name="port_119_note">Usenet news</string>
+    <string name="port_123_note">Time synchronization</string>
+    <string name="port_135_note">Microsoft RPC endpoint mapper</string>
+    <string name="port_137_note">NetBIOS name service</string>
+    <string name="port_138_note">NetBIOS datagram service</string>
+    <string name="port_139_note">NetBIOS session, SMB over NetBIOS</string>
+    <string name="port_143_note">IMAP mail</string>
+    <string name="port_161_note">SNMP queries</string>
+    <string name="port_162_note">SNMP traps</string>
+    <string name="port_179_note">BGP routing</string>
+    <string name="port_389_note">LDAP directory</string>
+    <string name="port_443_note">HTTPS; UDP carries HTTP/3 (QUIC)</string>
+    <string name="port_445_note">SMB, Windows file sharing</string>
+    <string name="port_465_note">Mail submission over implicit TLS</string>
+    <string name="port_515_note">Line printer daemon</string>
+    <string name="port_520_note">RIP routing</string>
+    <string name="port_546_note">DHCPv6 client</string>
+    <string name="port_547_note">DHCPv6 server</string>
+    <string name="port_554_note">RTSP streaming, IP cameras</string>
+    <string name="port_587_note">Mail submission with STARTTLS</string>
+    <string name="port_636_note">LDAP over TLS</string>
+    <string name="port_853_note">DNS over TLS / QUIC</string>
+    <string name="port_873_note">rsync daemon</string>
+    <string name="port_989_note">FTP data over TLS</string>
+    <string name="port_990_note">FTP control over TLS</string>
+    <string name="port_993_note">IMAP over TLS</string>
+    <string name="port_995_note">POP3 over TLS</string>
+    <string name="port_1080_note">SOCKS proxy</string>
+    <string name="port_1099_note">Java RMI registry</string>
+    <string name="port_1521_note">Oracle database listener</string>
+    <string name="port_1701_note">L2TP VPN</string>
+    <string name="port_1723_note">PPTP VPN</string>
+    <string name="port_1812_note">RADIUS authentication</string>
+    <string name="port_1813_note">RADIUS accounting</string>
+    <string name="port_1900_note">SSDP / UPnP discovery</string>
+    <string name="port_1935_note">RTMP streaming</string>
+    <string name="port_2181_note">ZooKeeper client</string>
+    <string name="port_2222_note">Common alternate SSH port</string>
+    <string name="port_2375_note">Docker API without TLS. Never expose it</string>
+    <string name="port_2376_note">Docker API over TLS</string>
+    <string name="port_2377_note">Docker Swarm cluster management</string>
+    <string name="port_2379_note">etcd client API</string>
+    <string name="port_2380_note">etcd peer traffic</string>
+    <string name="port_3000_note">Grafana; Node.js and Rails dev servers</string>
+    <string name="port_3128_note">Squid HTTP proxy</string>
+    <string name="port_3260_note">iSCSI storage</string>
+    <string name="port_3268_note">Active Directory Global Catalog</string>
+    <string name="port_3306_note">MySQL and MariaDB</string>
+    <string name="port_3389_note">Remote Desktop</string>
+    <string name="port_3478_note">STUN / TURN for WebRTC</string>
+    <string name="port_4040_note">Spark application UI</string>
+    <string name="port_4200_note">Angular dev server</string>
+    <string name="port_4222_note">NATS messaging</string>
+    <string name="port_4317_note">OpenTelemetry OTLP over gRPC</string>
+    <string name="port_4318_note">OpenTelemetry OTLP over HTTP</string>
+    <string name="port_4369_note">Erlang port mapper, RabbitMQ</string>
+    <string name="port_4500_note">IPsec NAT traversal</string>
+    <string name="port_4789_note">VXLAN overlay networks</string>
+    <string name="port_4840_note">OPC UA industrial automation</string>
+    <string name="port_5000_note">Flask dev server, Docker registry, macOS AirPlay</string>
+    <string name="port_5005_note">Common Java debugger (JDWP) port</string>
+    <string name="port_5037_note">ADB server on the computer</string>
+    <string name="port_5044_note">Logstash Beats input</string>
+    <string name="port_5060_note">SIP VoIP signaling</string>
+    <string name="port_5061_note">SIP over TLS</string>
+    <string name="port_5173_note">Vite dev server</string>
+    <string name="port_5222_note">XMPP client connections</string>
+    <string name="port_5228_note">Google Play services and Firebase Cloud Messaging</string>
+    <string name="port_5353_note">Multicast DNS, Bonjour</string>
+    <string name="port_5554_note">Android emulator console</string>
+    <string name="port_5555_note">ADB over TCP/IP on the device</string>
+    <string name="port_5683_note">CoAP for IoT</string>
+    <!-- ":0" is the number of the display -->
+    <string name="port_5900_note">VNC, display :0</string>
+    <string name="port_5985_note">Windows Remote Management over HTTP</string>
+    <string name="port_5986_note">Windows Remote Management over HTTPS</string>
+    <string name="port_6000_note">X11, display :0</string>
+    <string name="port_6443_note">Kubernetes API server</string>
+    <string name="port_7000_note">Cassandra inter-node traffic</string>
+    <string name="port_7077_note">Spark standalone master</string>
+    <string name="port_7474_note">Neo4j browser</string>
+    <string name="port_7687_note">Neo4j Bolt protocol</string>
+    <string name="port_7946_note">Docker Swarm and Serf node discovery</string>
+    <string name="port_8000_note">Django and Python http.server</string>
+    <string name="port_8009_note">Tomcat AJP connector</string>
+    <string name="port_8080_note">Alternate HTTP, Tomcat, proxies</string>
+    <string name="port_8081_note">React Native Metro bundler, alternate HTTP</string>
+    <string name="port_8086_note">InfluxDB HTTP API</string>
+    <string name="port_8088_note">Hadoop YARN resource manager UI</string>
+    <string name="port_8096_note">Jellyfin media server</string>
+    <string name="port_8125_note">StatsD metrics</string>
+    <string name="port_8161_note">ActiveMQ web console</string>
+    <string name="port_8384_note">Syncthing web GUI</string>
+    <string name="port_8443_note">Alternate HTTPS</string>
+    <string name="port_8472_note">Flannel VXLAN backend</string>
+    <string name="port_8500_note">Consul HTTP API</string>
+    <string name="port_8883_note">MQTT over TLS</string>
+    <string name="port_9000_note">PHP-FPM, SonarQube, MinIO API</string>
+    <string name="port_9042_note">Cassandra CQL clients</string>
+    <string name="port_9092_note">Kafka broker</string>
+    <!-- Raw printing: print data sent straight to a printer -->
+    <string name="port_9100_note">Prometheus node exporter, raw printing</string>
+    <string name="port_9200_note">Elasticsearch HTTP API</string>
+    <string name="port_9222_note">Chrome remote debugging</string>
+    <string name="port_9229_note">Node.js inspector</string>
+    <string name="port_9300_note">Elasticsearch node transport</string>
+    <string name="port_9411_note">Zipkin tracing</string>
+    <string name="port_9418_note">Git protocol</string>
+    <string name="port_9870_note">HDFS NameNode web UI</string>
+    <string name="port_10250_note">Kubelet API</string>
+    <string name="port_15672_note">RabbitMQ management UI</string>
+    <string name="port_16686_note">Jaeger tracing UI</string>
+    <string name="port_19132_note">Minecraft Bedrock server</string>
+    <string name="port_22000_note">Syncthing file sync</string>
+    <string name="port_24224_note">Fluentd forward input</string>
+    <string name="port_25565_note">Minecraft Java server</string>
+    <string name="port_41641_note">Tailscale WireGuard traffic</string>
+    <string name="port_44818_note">EtherNet/IP industrial protocol</string>
+    <string name="port_47808_note">BACnet building automation</string>
+    <string name="port_50051_note">Common gRPC example port</string>
+    <string name="port_51820_note">WireGuard default</string>
+</resources>

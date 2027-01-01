@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chmod_title">Chmod Calculator</string>
+    <string name="chmod_description">Turn file permissions into chmod values</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="chmod_keywords">chmod, permissions, linux, octal, umask, setuid, sticky</string>
+
+    <!-- Tab next to "umask", keep it short -->
+    <string name="chmod_tab_permissions">Permissions</string>
+
+    <!-- Input -->
+    <string name="chmod_input">Octal, symbolic or expression</string>
+    <string name="chmod_error_input">Enter octal like 755 or 4755, symbolic like rwxr-xr-x or -rw-r--r--, or an expression like u+x,go-w.</string>
+    <!-- The expression that was typed, for example u+x, changes this mode. %1$s is octal such as 755, %2$s the same mode as rwxr-xr-x. -->
+    <string name="chmod_applied_to">Applied to %1$s (%2$s)</string>
+
+    <!-- Column headings of the permission table, keep them short -->
+    <string name="chmod_read">Read</string>
+    <string name="chmod_write">Write</string>
+    <string name="chmod_execute">Execute</string>
+    <!-- Rows of the permission table, keep them short: the owner of the file, its group, everybody else -->
+    <string name="chmod_owner">Owner</string>
+    <string name="chmod_group">Group</string>
+    <string name="chmod_public">Public</string>
+    <!-- A checkbox of the table for screen readers. %1$s is a row such as "Owner", %2$s one of the three words below. -->
+    <string name="chmod_checkbox">%1$s, %2$s</string>
+    <string name="chmod_checkbox_read">read</string>
+    <string name="chmod_checkbox_write">write</string>
+    <string name="chmod_checkbox_execute">execute</string>
+    <!-- The sticky bit, next to "setuid" and "setgid". Keep the English word if that is the usual term. -->
+    <string name="chmod_sticky">sticky</string>
+
+    <!-- Results -->
+    <!-- The mode as octal digits, such as 755 -->
+    <string name="chmod_result_octal">Octal</string>
+    <!-- The mode as letters, such as rwxr-xr-x -->
+    <string name="chmod_result_symbolic">Symbolic</string>
+    <string name="chmod_result_file_type">File type</string>
+    <string name="chmod_result_command">Command</string>
+
+    <!-- File types of Unix systems -->
+    <string name="chmod_type_regular">Regular file</string>
+    <string name="chmod_type_directory">Directory</string>
+    <string name="chmod_type_symlink">Symbolic link</string>
+    <string name="chmod_type_character_device">Character device</string>
+    <string name="chmod_type_block_device">Block device</string>
+    <string name="chmod_type_pipe">Named pipe</string>
+    <string name="chmod_type_socket">Socket</string>
+
+    <!-- umask tab. umask is the name of a command, do not translate it. -->
+    <string name="chmod_umask_error">Enter the umask as octal digits, like 022 or 077.</string>
+    <!-- Labels above the permissions that new files and directories get -->
+    <string name="chmod_umask_new_files">New files</string>
+    <string name="chmod_umask_new_directories">New directories</string>
+    <string name="chmod_umask_desired">Desired mode, like 644 or rwxr-x---</string>
+    <string name="chmod_umask_desired_error">Enter the desired mode as octal like 644 or symbolic like rw-r--r--.</string>
+    <string name="chmod_umask_for_files">umask for files</string>
+    <string name="chmod_umask_for_directories">umask for directories</string>
+    <!-- "None" = there is no such umask -->
+    <string name="chmod_umask_no_execute">None: new files never get execute bits</string>
+</resources>

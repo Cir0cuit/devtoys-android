@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="line_tools_title">Line Tools</string>
+    <string name="line_tools_description">Sort, filter, dedupe, join or fix lines</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="line_tools_keywords">line, sort, dedupe, count, grep, filter, join, split, crlf, uniq, shuffle</string>
+
+    <!-- Menu of operations; every entry is a command that changes the lines of the input. -->
+    <string name="line_tools_operation">Operation</string>
+    <string name="line_tools_op_sort">Sort A–Z</string>
+    <string name="line_tools_op_sort_desc">Sort Z–A</string>
+    <!-- Sorts numbers inside the text by value, so file2 comes before file10 -->
+    <string name="line_tools_op_natural">Natural sort</string>
+    <!-- "Case" means upper and lower case letters -->
+    <string name="line_tools_op_sort_ignore_case">Sort, ignoring case</string>
+    <string name="line_tools_op_sort_length">Sort by length</string>
+    <string name="line_tools_op_reverse">Reverse</string>
+    <string name="line_tools_op_shuffle">Shuffle</string>
+    <string name="line_tools_op_dedupe">Remove duplicates</string>
+    <string name="line_tools_op_dedupe_ignore_case">Remove duplicates, ignoring case</string>
+    <string name="line_tools_op_duplicates">Keep only duplicates</string>
+    <string name="line_tools_op_count_each">Count occurrences</string>
+    <!-- grep is the name of a command-line program -->
+    <string name="line_tools_op_filter">Filter lines (grep)</string>
+    <string name="line_tools_op_join">Join lines into a list</string>
+    <string name="line_tools_op_split">Split into lines</string>
+    <string name="line_tools_op_remove_blank">Remove blank lines</string>
+    <!-- Removes the spaces at the start and end of each line -->
+    <string name="line_tools_op_trim">Trim lines</string>
+    <string name="line_tools_op_trim_end">Strip trailing whitespace</string>
+    <!-- Verb: puts a number in front of each line -->
+    <string name="line_tools_op_number">Number lines</string>
+    <string name="line_tools_op_unnumber">Remove line numbers</string>
+    <!-- Tabs are tab characters -->
+    <string name="line_tools_op_tabs_to_spaces">Tabs to spaces</string>
+    <string name="line_tools_op_spaces_to_tabs">Leading spaces to tabs</string>
+    <!-- LF, CRLF and BOM are technical names -->
+    <string name="line_tools_op_to_lf">Line endings to LF</string>
+    <string name="line_tools_op_to_crlf">Line endings to CRLF</string>
+    <string name="line_tools_op_remove_bom">Remove BOM</string>
+
+    <!-- Settings of the operations -->
+    <string name="line_tools_pattern_regex">Regular expression</string>
+    <string name="line_tools_pattern_text">Text to find</string>
+    <!-- Switch: keep the lines that do not match -->
+    <string name="line_tools_invert">Invert</string>
+    <string name="line_tools_shuffle_again">Shuffle again</string>
+    <!-- Text put between the joined lines. Half the screen wide, keep it short -->
+    <string name="line_tools_separator">Separator</string>
+    <!-- Noun: the brackets put around the whole list. Half the screen wide, keep it short -->
+    <string name="line_tools_wrap">Wrap</string>
+    <!-- No brackets around the list -->
+    <string name="line_tools_wrap_none">None</string>
+    <!-- Noun: the quotation mark put around each item -->
+    <string name="line_tools_quote">Quote</string>
+    <!-- No quotation marks around the items -->
+    <string name="line_tools_quote_none">None</string>
+    <!-- Example of a quoted item; a ' inside the item is written twice. Keep the straight quotation marks. -->
+    <string name="line_tools_quote_single">\'a\' (doubles \' inside)</string>
+    <!-- Example of a quoted item; a quotation mark inside the item gets a backslash. Keep the straight quotation marks and the backslash. -->
+    <string name="line_tools_quote_double">\"a\" (\\\" inside)</string>
+    <!-- Character or text at which lines are split -->
+    <string name="line_tools_delimiter">Delimiter</string>
+    <string name="line_tools_delimiter_hint">Leave empty to split on whitespace</string>
+    <!-- Number of spaces one tab character stands for -->
+    <string name="line_tools_tab_width">Tab width</string>
+
+    <!-- Title above the result. %1$s is line_tools_lines or line_tools_lines_of, %2$s the kind of line ending, for example "CRLF" -->
+    <string name="line_tools_output_title">Output, %1$s</string>
+    <string name="line_tools_output_title_ending">Output, %1$s, %2$s</string>
+    <plurals name="line_tools_lines">
+        <item quantity="one">%1$d line</item>
+        <item quantity="other">%1$d lines</item>
+    </plurals>
+    <!-- %1$d lines were kept, %2$d is the number of all lines and picks the plural form -->
+    <plurals name="line_tools_lines_of">
+        <item quantity="one">%1$d of %2$d line</item>
+        <item quantity="other">%1$d of %2$d lines</item>
+    </plurals>
+    <string name="line_tools_mixed_endings">Mixed line endings</string>
+    <!-- %1$s is "CRLF", "CR" or line_tools_mixed_endings; BOM is the byte order mark at the start of the text -->
+    <string name="line_tools_ending_and_bom">%1$s, BOM</string>
+
+    <!-- Errors. %1$s is line_tools_error_unclosed_class or an English description from the system -->
+    <string name="line_tools_error_regex">Invalid regex: %1$s. Escape special characters such as ( [ . * with \\.</string>
+    <!-- Inserted into another sentence, so without a period. A character class is a set such as [a-z] -->
+    <string name="line_tools_error_unclosed_class">Missing ] to close the character class</string>
+    <string name="line_tools_error_too_large">The result is too large for the memory of this device.</string>
+</resources>

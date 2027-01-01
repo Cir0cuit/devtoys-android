@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lorem_title">Lorem Ipsum Generator</string>
+    <string name="lorem_description">Generate placeholder text</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="lorem_keywords">lorem, ipsum, text, placeholder, dummy</string>
+
+    <!-- What is counted -->
+    <!-- What the number counts: words, sentences, ... -->
+    <string name="lorem_unit">Unit</string>
+    <string name="lorem_unit_words">Words</string>
+    <string name="lorem_unit_sentences">Sentences</string>
+    <string name="lorem_unit_paragraphs">Paragraphs</string>
+    <string name="lorem_unit_characters">Characters</string>
+
+    <!-- Tab, keep it short: plain text, next to HTML and JSON -->
+    <string name="lorem_format_plain">Plain</string>
+    <!-- Option: the text begins with these words -->
+    <string name="lorem_start_classic">Start with \"Lorem ipsum\"</string>
+    <!-- Button: make another random text -->
+    <string name="lorem_regenerate">Regenerate</string>
+    <string name="lorem_error_count">Enter a whole number from 1 to %1$d.</string>
+
+    <!-- Heading of the result -->
+    <!-- %1$s is lorem_words, %2$s is lorem_chars -->
+    <string name="lorem_result">Text · %1$s · %2$s</string>
+    <plurals name="lorem_words">
+        <item quantity="one">%1$,d word</item>
+        <item quantity="other">%1$,d words</item>
+    </plurals>
+    <!-- Short for characters -->
+    <plurals name="lorem_chars">
+        <item quantity="one">%1$,d char</item>
+        <item quantity="other">%1$,d chars</item>
+    </plurals>
+</resources>

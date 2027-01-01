@@ -27,12 +27,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 
 private val MinPaneScreenHeight = 520.dp
@@ -58,25 +57,25 @@ fun ToolScaffold(
         topBar = {
             TopAppBar(
                 windowInsets = ScreenInsets.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top),
-                title = { Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                title = { FitText(title) },
                 navigationIcon = {
                     if (chrome != null) {
                         IconButton(onClick = chrome.onBack) {
-                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.common_back))
                         }
                     }
                 },
                 actions = {
                     if (onInfoClick != null) {
                         IconButton(onClick = onInfoClick) {
-                            Icon(Icons.Default.Info, contentDescription = "About this tool")
+                            Icon(Icons.Default.Info, contentDescription = stringResource(R.string.common_about_tool))
                         }
                     }
                     if (chrome != null) {
                         IconButton(onClick = chrome.onToggleFavorite) {
                             Icon(
                                 if (chrome.isFavorite) Icons.Default.Star else Icons.Default.StarBorder,
-                                contentDescription = if (chrome.isFavorite) "Remove from favorites" else "Add to favorites",
+                                contentDescription = stringResource(if (chrome.isFavorite) R.string.common_favorite_remove else R.string.common_favorite_add),
                                 tint = if (chrome.isFavorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pane that decodes a pasted ID, in the UUID and ID tools. -->
+    <string name="idinspect_hint">Recognizes UUID, ULID, KSUID, ObjectId and Snowflake IDs.</string>
+    <string name="idinspect_error_empty">Paste an ID to inspect it.</string>
+    <string name="idinspect_error_unknown">Not a recognized ID.</string>
+    <string name="idinspect_error_unrecognized">Not a recognized ID. Paste a UUID (32 hex digits or Base64), ULID (26 chars), KSUID (27 chars), ObjectId (24 hex digits) or Snowflake (15-19 digits).</string>
+    <!-- %1$s is the number the user entered -->
+    <string name="idinspect_error_snowflake_too_large">%1$s is too large for a 64-bit Snowflake ID.</string>
+
+    <!-- Labels of the decoded parts, shown above their values -->
+    <!-- Kind of ID, for example UUID -->
+    <string name="idinspect_type">Type</string>
+    <string name="idinspect_time_utc">Time (UTC)</string>
+    <string name="idinspect_time_local">Local time</string>
+    <!-- Unix time in milliseconds -->
+    <string name="idinspect_unix_ms">Unix ms</string>
+    <string name="idinspect_version">Version</string>
+    <!-- Not applicable: this UUID has no version -->
+    <string name="idinspect_version_none">n/a</string>
+    <!-- The variant field of a UUID: which layout it uses -->
+    <string name="idinspect_variant">Variant</string>
+    <!-- NCS is a name -->
+    <string name="idinspect_variant_ncs">NCS (legacy)</string>
+    <string name="idinspect_variant_microsoft">Microsoft (legacy)</string>
+    <!-- UUID variant reserved for future use -->
+    <string name="idinspect_variant_reserved">Reserved</string>
+    <!-- Field of a version 1 UUID -->
+    <string name="idinspect_clock_sequence">Clock sequence</string>
+    <!-- Field of a version 1 UUID that identifies the computer -->
+    <string name="idinspect_node">Node</string>
+    <!-- The UUID in its standard notation -->
+    <string name="idinspect_canonical">Canonical</string>
+    <!-- The UUID in curly braces and uppercase letters -->
+    <string name="idinspect_braced_uppercase">Braced, uppercase</string>
+    <string name="idinspect_as_ulid">As ULID</string>
+    <string name="idinspect_as_uuid">As UUID</string>
+    <!-- Part of an ObjectId: a random value for each process -->
+    <string name="idinspect_random_process">Random / process</string>
+    <string name="idinspect_counter">Counter</string>
+    <!-- The random part of a ULID -->
+    <string name="idinspect_randomness">Randomness</string>
+    <!-- The random data part of a KSUID -->
+    <string name="idinspect_payload">Payload</string>
+    <!-- The time if the ID comes from Discord -->
+    <string name="idinspect_time_discord">Discord time (UTC)</string>
+    <string name="idinspect_time_twitter">Twitter / X time (UTC)</string>
+    <string name="idinspect_machine">Machine ID</string>
+    <!-- %1$d is the machine ID, %2$d and %3$d are the values of its upper and lower half -->
+    <string name="idinspect_machine_value">%1$d (high 5 bits %2$d, low 5 bits %3$d)</string>
+    <!-- Sequence number inside a Snowflake ID -->
+    <string name="idinspect_sequence">Sequence</string>
+</resources>

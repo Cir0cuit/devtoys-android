@@ -1,5 +1,6 @@
 package com.cir0cuit.devtoys.tools.data
 
+import com.cir0cuit.devtoys.core.testing.EnglishStrings
 import com.google.gson.JsonParser
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -7,6 +8,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class XmlJsonTest {
+
+    private val english = EnglishStrings(R.string::class.java, R.plurals::class.java)
 
     private val book = "<book id=\"1\"><title>Dune</title><tag>sf</tag><tag>classic</tag></book>"
 
@@ -49,15 +52,15 @@ class XmlJsonTest {
 
     @Test
     fun conversionErrorsAreReadable() {
-        val parse = convertXmlJson("{\"a\":1}\nx", toXml = true, rootName = "").error!!
+        val parse = english.of(convertXmlJson("{\"a\":1}\nx", toXml = true, rootName = "").error)!!
         assertTrue(parse, parse.startsWith("Couldn't parse the input. Line ") && !parse.contains("setStrictness"))
         // Gson reports one column past an unquoted key; the message points at the key itself.
-        val atLineStart = convertXmlJson("{\nx: 1}", toXml = true, rootName = "").error!!
+        val atLineStart = english.of(convertXmlJson("{\nx: 1}", toXml = true, rootName = "").error)!!
         assertTrue(atLineStart, atLineStart.startsWith("Couldn't parse the input. Line 2, column 1:"))
-        val shape = convertXmlJson("{\"a\":1,\"b\":2}", toXml = true, rootName = "").error!!
+        val shape = english.of(convertXmlJson("{\"a\":1,\"b\":2}", toXml = true, rootName = "").error)!!
         assertTrue(shape, shape.startsWith("The JSON needs exactly one top-level key"))
-        val xml = convertXmlJson("<a><b>x</a>", toXml = false, rootName = "")
-        assertTrue(xml.error!!, xml.error!!.startsWith("Couldn't parse the input. Line 1, column "))
+        val xml = english.of(convertXmlJson("<a><b>x</a>", toXml = false, rootName = "").error)!!
+        assertTrue(xml, xml.startsWith("Couldn't parse the input. Line 1, column "))
     }
 
     @Test
@@ -80,9 +83,9 @@ class XmlJsonTest {
 
     @Test
     fun duplicateKeysAreReportedAndDeepNestingIsAnError() {
-        assertTrue(convertXmlJson("{\"r\":{\"a\":1,\"a\":2}}", toXml = true, rootName = "").notice!!.contains("\"a\""))
+        assertTrue(english.of(convertXmlJson("{\"r\":{\"a\":1,\"a\":2}}", toXml = true, rootName = "").notice)!!.contains("\"a\""))
         val deep = "<a>".repeat(20_000) + "</a>".repeat(20_000)
-        assertTrue(convertXmlJson(deep, toXml = false, rootName = "").error!!.isNotEmpty())
+        assertTrue(english.of(convertXmlJson(deep, toXml = false, rootName = "").error)!!.isNotEmpty())
     }
 
     @Test

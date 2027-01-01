@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- URL Encoder / Decoder. -->
+<resources>
+    <string name="url_title">URL Encoder / Decoder</string>
+    <string name="url_description">Percent-encode, decode and parse URLs</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="url_keywords">url, encode, parse, query, utm, percent</string>
+
+    <!-- Third tab next to "Encode" and "Decode", keep it short: splits a URL into its parts -->
+    <string name="url_mode_parse">Parse</string>
+    <!-- Tabs for what is encoded, keep them short: one component of a URL, a whole URL, form data -->
+    <string name="url_mode_component">Component</string>
+    <string name="url_mode_full">Full URL</string>
+    <string name="url_mode_form">Form</string>
+    <!-- Option: decode again until nothing changes -->
+    <string name="url_decode_repeatedly">Decode repeatedly</string>
+
+    <string name="url_warning_lone_percent">Some \'%\' signs are not followed by two hex digits; they were kept as they are.</string>
+    <!-- Escapes are the percent codes such as %C3%A9 -->
+    <string name="url_warning_invalid_utf8">The escapes are not valid UTF-8; invalid bytes are shown as \uFFFD.</string>
+
+    <string name="url_parse_input">URL to parse</string>
+    <!-- Parts of a URL: scheme://userinfo@host:port/path?query#fragment -->
+    <string name="url_part_scheme">Scheme</string>
+    <string name="url_part_user_info">User info</string>
+    <string name="url_part_host">Host</string>
+    <string name="url_part_port">Port</string>
+    <string name="url_part_path">Path</string>
+    <string name="url_part_fragment">Fragment</string>
+    <string name="url_query_parameters">Query parameters</string>
+    <!-- Label of the URL after parameters such as utm_source were removed -->
+    <string name="url_without_tracking">Without tracking parameters</string>
+</resources>

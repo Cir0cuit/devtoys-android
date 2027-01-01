@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keypair_title">Key Pair Generator</string>
+    <string name="keypair_description">Generate RSA and EC keys as PEM, SSH or JWK</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="keypair_keywords">rsa, ec, ecdsa, ssh, pem, jwk, public key, private key, openssh</string>
+
+    <string name="keypair_type">Key type</string>
+    <!-- Label of an optional field: a note added to the end of an SSH public key -->
+    <string name="keypair_ssh_comment">SSH comment (optional)</string>
+    <!-- Button -->
+    <string name="keypair_generate">Generate</string>
+    <string name="keypair_generating">Generating… RSA 4096 can take several seconds.</string>
+    <!-- %1$s is a technical error message -->
+    <string name="keypair_error">Could not generate the key (%1$s). Try another key type.</string>
+
+    <!-- Labels of the results -->
+    <string name="keypair_ssh_public">OpenSSH public key</string>
+    <string name="keypair_ssh_fingerprint">SSH fingerprint</string>
+    <string name="keypair_public_pem">Public key (SPKI PEM)</string>
+    <string name="keypair_private_pem">Private key (PKCS#8 PEM)</string>
+    <string name="keypair_public_jwk">Public JWK</string>
+    <string name="keypair_private_jwk">Private JWK</string>
+
+    <!-- Buttons that save a file -->
+    <string name="keypair_save_public">Save public key</string>
+    <string name="keypair_save_private">Save private key</string>
+</resources>

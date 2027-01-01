@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="color_palette_title">Color Palette Generator</string>
+    <string name="color_palette_description">Build matching color schemes from one color</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="color_palette_keywords">color, palette, hex, rgb, scheme, tailwind, shades, tints, image</string>
+
+    <!-- Button: make a palette of the colors in an image -->
+    <string name="color_palette_pick_image">Palette from image</string>
+    <string name="color_palette_hint">Tap a swatch to copy it. Long-press to make it the base color.</string>
+    <!-- Action for screen readers. %1$s is a hex code. -->
+    <string name="color_palette_use_as_base">Make %1$s the base color</string>
+
+    <!-- Headings above rows of colors; the first is for the colors found in the picked image, the others are color schemes -->
+    <string name="color_palette_from_image">From image</string>
+    <string name="color_palette_complementary">Complementary</string>
+    <string name="color_palette_analogous">Analogous</string>
+    <string name="color_palette_triadic">Triadic</string>
+    <string name="color_palette_monochromatic">Monochromatic</string>
+    <string name="color_palette_tints_and_shades">Tints and shades</string>
+
+    <!-- Export. The scale is the row of tints and shades from 50 to 950. -->
+    <string name="color_palette_export_as">Export as</string>
+    <string name="color_palette_share_scale">Share scale</string>
+    <string name="color_palette_scale">Scale</string>
+    <string name="color_palette_export_css">CSS variables</string>
+    <string name="color_palette_export_tailwind">Tailwind config</string>
+    <string name="color_palette_export_android" translatable="false">Android colors.xml</string>
+    <string name="color_palette_export_compose" translatable="false">Compose</string>
+    <string name="color_palette_export_json">Design tokens (JSON)</string>
+</resources>

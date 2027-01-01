@@ -1,5 +1,7 @@
 package com.cir0cuit.devtoys.tools.developer
 
+import androidx.annotation.StringRes
+import com.cir0cuit.devtoys.core.ui.Strings
 import java.math.BigDecimal
 import java.math.RoundingMode
 import kotlin.math.abs
@@ -338,7 +340,7 @@ internal fun nearestNamedColor(c: Int): String {
 }
 
 /** Every notation of [c] as (label, value) rows. */
-internal fun colorFormats(c: Int): List<Pair<String, String>> {
+internal fun colorFormats(c: Int, strings: Strings): List<Pair<String, String>> {
     val (r, g, b) = Triple(redOf(c), greenOf(c), blueOf(c))
     val a = alphaOf(c)
     val opaque = a == 255
@@ -376,7 +378,7 @@ internal fun colorFormats(c: Int): List<Pair<String, String>> {
         "Android int" to c.toString(),
         "Compose" to "Color(0x$argbHex)",
         "SwiftUI" to "Color(red: ${num(unit[0], 3)}, green: ${num(unit[1], 3)}, blue: ${num(unit[2], 3)}, opacity: $alpha)",
-        "Name" to if (exactName) name else "≈ $name"
+        strings.get(R.string.color_picker_format_name) to if (exactName) name else "≈ $name"
     )
 }
 
@@ -420,8 +422,12 @@ internal fun tintScale(base: Int): List<Pair<Int, Int>> {
     }
 }
 
-internal enum class ScaleFormat(val label: String) {
-    CSS("CSS variables"), TAILWIND("Tailwind config"), ANDROID("Android colors.xml"), COMPOSE("Compose"), JSON("Design tokens (JSON)")
+internal enum class ScaleFormat(@StringRes val label: Int) {
+    CSS(R.string.color_palette_export_css),
+    TAILWIND(R.string.color_palette_export_tailwind),
+    ANDROID(R.string.color_palette_export_android),
+    COMPOSE(R.string.color_palette_export_compose),
+    JSON(R.string.color_palette_export_json)
 }
 
 internal fun exportScale(scale: List<Pair<Int, Int>>, format: ScaleFormat, name: String = "primary"): String {
@@ -520,10 +526,10 @@ internal fun softenForeground(fg: Int, bg: Int, max: Double): Int {
     return at(ok)
 }
 
-internal enum class ColorVision(val label: String, private val m: DoubleArray) {
-    PROTANOPIA("Protanopia", doubleArrayOf(0.152286, 1.052583, -0.204868, 0.114503, 0.786281, 0.099216, -0.003882, -0.048116, 1.051998)),
-    DEUTERANOPIA("Deuteranopia", doubleArrayOf(0.367322, 0.860646, -0.227968, 0.280085, 0.672501, 0.047413, -0.011820, 0.042940, 0.968881)),
-    TRITANOPIA("Tritanopia", doubleArrayOf(1.255528, -0.076749, -0.178779, -0.078411, 0.930809, 0.147602, 0.004733, 0.691367, 0.303900));
+internal enum class ColorVision(@StringRes val label: Int, private val m: DoubleArray) {
+    PROTANOPIA(R.string.contrast_vision_protanopia, doubleArrayOf(0.152286, 1.052583, -0.204868, 0.114503, 0.786281, 0.099216, -0.003882, -0.048116, 1.051998)),
+    DEUTERANOPIA(R.string.contrast_vision_deuteranopia, doubleArrayOf(0.367322, 0.860646, -0.227968, 0.280085, 0.672501, 0.047413, -0.011820, 0.042940, 0.968881)),
+    TRITANOPIA(R.string.contrast_vision_tritanopia, doubleArrayOf(1.255528, -0.076749, -0.178779, -0.078411, 0.930809, 0.147602, 0.004733, 0.691367, 0.303900));
 
     /** Machado et al. (2009) simulation at full severity, applied in linear sRGB. */
     fun simulate(c: Int): Int {

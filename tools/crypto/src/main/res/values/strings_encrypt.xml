@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="encrypt_title">Text Encryption</string>
+    <string name="encrypt_description">Encrypt and decrypt text with AES</string>
+    <!-- Search words, separated by commas. Translate the words, keep the technical names. -->
+    <string name="encrypt_keywords">aes, gcm, cbc, encrypt, decrypt, cipher, openssl, pbkdf2, password</string>
+
+    <!-- Verb: tab and button, keep it short -->
+    <string name="encrypt_encrypt">Encrypt</string>
+    <!-- Verb: tab and button, keep it short -->
+    <string name="encrypt_decrypt">Decrypt</string>
+    <!-- Labels of the text fields and results -->
+    <string name="encrypt_plain_text">Plain text</string>
+    <string name="encrypt_input_encrypted">Encrypted text (Base64)</string>
+    <string name="encrypt_output_encrypted">Encrypted (Base64)</string>
+    <!-- Field label and tab, keep it short -->
+    <string name="encrypt_password">Password</string>
+    <!-- Tab, keep it short: an AES key used as it is, not made from a password -->
+    <string name="encrypt_raw_key">Raw key</string>
+    <string name="encrypt_key">Key (hex or Base64)</string>
+    <string name="encrypt_key_note">AES-128, 192 or 256 key: 16, 24 or 32 bytes</string>
+    <string name="encrypt_iterations">PBKDF2 iterations</string>
+    <string name="encrypt_iterations_invalid">Enter 1000 to 10000000 iterations.</string>
+    <!-- Output: what the encrypted result is made of, in this order -->
+    <string name="encrypt_format_gcm">AES-256 key from PBKDF2-HMAC-SHA256. Output: salt, IV, ciphertext and tag.</string>
+    <!-- %1$s is a command line -->
+    <string name="encrypt_format_openssl">OpenSSL format: %1$s</string>
+
+    <!-- The first sentence is shown alone or followed by one of the other two -->
+    <string name="encrypt_not_utf8">The result is not valid UTF-8 text.</string>
+    <string name="encrypt_not_utf8_password">The password or iteration count may be wrong.</string>
+    <string name="encrypt_not_utf8_key">The key may be wrong.</string>
+
+    <!-- Errors -->
+    <string name="encrypt_error_no_password">Enter a password.</string>
+    <string name="encrypt_error_key">The key must be 16, 24 or 32 bytes: 32, 48 or 64 hex digits, or Base64.</string>
+    <string name="encrypt_error_base64">The input is not valid Base64. Paste the whole encrypted text.</string>
+    <string name="encrypt_error_short_iv">The input is too short to hold an IV and ciphertext.</string>
+    <string name="encrypt_error_short_salt">The input is too short to hold a salt, IV and tag.</string>
+    <!-- Salted__ is literal text in the data, do not translate it -->
+    <string name="encrypt_error_no_header">The input has no OpenSSL Salted__ header. Was it encrypted with AES-GCM or a raw key?</string>
+    <string name="encrypt_error_auth_password">Authentication failed: wrong password or iteration count, or the data was changed.</string>
+    <string name="encrypt_error_auth_key">Authentication failed: wrong key, or the data was changed.</string>
+    <string name="encrypt_error_padding_password">Decryption failed: wrong password or iteration count, or the data is corrupted.</string>
+    <string name="encrypt_error_padding_key">Decryption failed: wrong key, or the data is corrupted.</string>
+    <string name="encrypt_error_invalid">Invalid input.</string>
+    <!-- %1$s is a technical error message -->
+    <string name="encrypt_error_cipher">The cipher failed (%1$s). Check the key and the input.</string>
+    <string name="encrypt_error_unknown">Something went wrong. Check the input.</string>
+</resources>
